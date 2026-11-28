@@ -78,6 +78,7 @@ später allein zu viel Last, lässt es sich herauslösen.
 | `groups` | Gruppen und Raids, Rollen (Tank/Heiler/Schaden) |
 | `guilds` | Gilden, Ränge, Rechte, Gildenbank, Kalender, Raidplanung, Gildenfortschritt |
 | `economy` | Post, Auktionshaus, Handel zwischen Spielern, Buchführung jeder Gegenstandsbewegung |
+| `conquest` | PvP-Gebiete, Burgen und ihre Besitzer, Herausforderungen zur Burgschlacht, Termine, Ergebnisse (nach dem MVP) |
 | `admin` | Werkzeuge für Spielleiter: Spieler finden, sperren, Gegenstände zurückgeben |
 
 Es gibt zwei getrennte Schnittstellen:
@@ -170,6 +171,8 @@ Das Spiel erzählt vom ersten bis zum letzten Level eine durchgehende Geschichte
   Völker untereinander feindlich. Ein Bündnis in einer Erweiterung ist dann eine Datenänderung,
   kein Umbau. Gruppen, Gilden, Chat, Handel und Auktionshaus fragen immer diese Beziehung ab,
   statt fest „gleiches Volk“ zu prüfen. Das Chronik-System nutzt die Beziehungen von damals.
+  Zum Start gilt (Thomas): Reden, Handeln und gemeinsame Dungeons sind trotz Feindschaft erlaubt;
+  angreifen kann man sich nur in **PvP-Gebieten** (Eigenschaft der Zone in `content-data/zones/`).
 - **Phasing:** Derselbe Ort kann je nach Fortschritt anders aussehen (z. B. Außenposten vor und
   nach der Rettung der Expedition). Der Zonenserver blendet je Spieler die passenden NPCs und
   Objekte ein.
@@ -209,4 +212,5 @@ Das Spiel erzählt vom ersten bis zum letzten Level eine durchgehende Geschichte
 | `mail`, `auction_listings` | Post und Auktionshaus |
 | `achievements`, `titles` | Erfolge und Titel |
 | `instance_lockouts` | Wer hat welchen Boss diese Woche schon besiegt |
+| `castles`, `castle_challenges`, `castle_battles` | Burgen, welches Volk sie hält, Herausforderungen, Schlachten und Ergebnisse |
 | `audit_log` | Aktionen von Spielleitern, Sperren |

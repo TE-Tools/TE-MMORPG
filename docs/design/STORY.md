@@ -1,6 +1,6 @@
 # Story-Bibel (Entwurf 1, 28.11.2026)
 
-> **Status:** Vorschlag der KI, wartet auf Thomas. Alle Namen sind Arbeitstitel.
+> **Status:** Grundlage von Thomas bestätigt (28.11.2026). Alle Namen sind Arbeitstitel.
 > Diese Datei ist die verbindliche Quelle für Geschichte, Völker und Orte. Jede Quest, jedes
 > Gebiet und jeder Dungeon muss sich hier einordnen lassen.
 
@@ -53,6 +53,16 @@ brechen wollen, weil sie sich Macht davon versprechen.
   anderen beiden. Welche zwei zusammengehen, bleibt bewusst offen; das ist Stoff für Erweiterungen.
 - Die Andere Seite ist eine Bedrohung für **alle**. Das ist der erzählerische Hebel, der die
   Bündnisse später glaubwürdig macht.
+- **Kampf nur in bestimmten Gebieten (PvP-Gebiete).** Im Rest der Welt greifen sich Spieler
+  verschiedener Völker nicht an.
+- **Burgen:** In den PvP-Gebieten stehen Burgen, die ein Volk erobern kann. Ein Volk, das eine Burg
+  hält, kann von einem anderen Volk zu einer **Burgschlacht herausgefordert** werden. Burgen
+  bringen ihrem Volk Vorteile (z. B. Zugang zu Pforten, Rohstoffe, Ansehen) und erzählen eigene
+  Geschichten (Pfortenbauer-Festungen, um die gestritten wird).
+- **Reden, Handeln und gemeinsame Dungeons sind erlaubt.** Begründung in der Welt: In jedem Volk
+  gibt es Leute, die den Kampf für sinnlos halten. Sie haben sich zum **Bund der Brücke**
+  (Arbeitstitel) zusammengeschlossen, einem völkerübergreifenden Bund. Er betreibt neutrale
+  Treffpunkte, Handelsplätze und gemeinsame Expeditionen gegen die Andere Seite.
 - **Folge für die Völker:** Weil jedes Volk anfangs allein dasteht, muss **jedes Volk alle Rollen
   abdecken** (Tank, Heiler, Nahkampf, Fernkampf), sonst kann es keine eigene Dungeon-Gruppe bilden.
   Die Klassenlisten unten sind daraufhin geprüft.
@@ -133,12 +143,14 @@ zusätzliche Gegner und Mechaniken, und ein Bonus-Gespräch verrät mehr über d
    (NPCs, Ruf, sichtbare Veränderungen am Ort).
 4. Eigene Namen und eigene Welt. Keine Namen, Figuren oder Orte aus anderen Spielen, Büchern oder Filmen.
 
-## Offene Fragen an Thomas
+## Von Thomas bestätigt (28.11.2026)
 
-1. Gefällt die Grundidee (Pfortenfall, Erwachen, die Andere Seite)?
-2. Höchststufe 60 – oder lieber eine andere Zahl?
-3. Passen die vier Völker? Fehlt eines, das dir wichtig ist?
-4. ~~Fraktionen?~~ **Entschieden:** anfangs alle gegen alle, später je zwei verbündet (siehe oben).
-5. Kämpfen Spieler verschiedener Völker auch direkt gegeneinander (PvP)? Überall, nur in
-   bestimmten Kampfgebieten, oder nur, wenn beide es eingeschaltet haben?
-6. Dürfen Spieler verschiedener Völker miteinander reden, handeln oder zusammen in einen Dungeon?
+1. Grundidee (Pfortenfall, Erwachen, die Andere Seite): **passt**.
+2. Höchststufe 60: **passt**.
+3. Vier Völker (Menschen von Aldren, Sylvari, Kharun, Durgen): **passen**.
+4. Fraktionen: anfangs alle gegen alle, später je zwei verbündet.
+5. PvP nur in bestimmten Gebieten, dort Burgen erobern und Burgschlachten.
+6. Reden, Handeln und gemeinsame Dungeons über Völkergrenzen hinweg erlaubt.
+
+Damit ist dieser Entwurf die **gültige Grundlage**. Details (Namen, einzelne Kapitel) werden
+weiter ausgearbeitet und bei größeren Änderungen mit Thomas abgestimmt.

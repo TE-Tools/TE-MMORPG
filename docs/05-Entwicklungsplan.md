@@ -78,6 +78,7 @@ Die Reihenfolge legen wir nach den Spieltests fest. Mein Vorschlag:
 5. Erster Raid (zuerst flexibel 10–20 Spieler, 40 später).
 6. Dynamische Ereignisse, Dimensionsrisse, Fraktionen und Ruf.
 7. Chronik-System.
+8. PvP-Gebiete mit Burgen und Burgschlachten (sinnvoll, sobald es mindestens zwei Völker gibt).
 
 ## Phase 7 – Skalierung (ab Phase 4 nebenher)
 Stufen 100, 500, 1.000 und weiter wie in [04-Skalierung.md](04-Skalierung.md) beschrieben,

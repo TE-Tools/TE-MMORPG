@@ -17,6 +17,9 @@
 | 28.11.2026 | E8 | Git-Repo `TE-Tools/TE-MMORPG` mit Git LFS; Commit und Push der Unterlagen freigegeben | Thomas |
 | 28.11.2026 | E9 | **Budget 0 €.** Nur kostenlose Werkzeuge und frei nutzbare Grafik (CC0); keine neue SSD | Thomas: „gar keins“ |
 | 28.11.2026 | E11 | **Fraktionen: zum Start alle Völker gegeneinander; in Erweiterungen verbünden sich je zwei.** Beziehungen werden als Daten geführt, damit Bündnisse ohne Umbau möglich sind. Jedes Volk muss alle Rollen abdecken. | Thomas; lässt Platz für Erweiterungen |
+| 28.11.2026 | E12 | **PvP nur in bestimmten Gebieten.** Dort gibt es Burgen, die ein Volk erobern kann; andere Völker können es zur **Burgschlacht** herausfordern (Termin-Instanz mit Obergrenze je Seite) | Thomas |
+| 28.11.2026 | E13 | **Reden, Handeln und gemeinsame Dungeons über Völkergrenzen erlaubt** (in der Welt erklärt durch den „Bund der Brücke“) | Thomas: „es gibt immer welche, die sagen, es bringt nichts, gegeneinander zu kämpfen“ |
+| 28.11.2026 | E14 | Story-Grundlage bestätigt: Pfortenfall/Erwachen/Andere Seite, Höchststufe 60, vier Völker | Thomas: „1–3 passt alles“ |
 | 28.11.2026 | E10 | **Alles auf `D:`**: Engine in `D:\MMORPG\UnrealEngine`, Projekt in `D:\MMORPG\TE-MMORPG` | Thomas schafft Platz auf D: (224 GB frei am 28.11.2026) |
 
 ## Was Thomas trotzdem einmalig selbst tun muss
@@ -36,4 +39,4 @@ Konto gefragt ist. Das darf und kann die KI nicht für ihn erledigen:
 | Nr. | Frage | Stand |
 |---|---|---|
 | – | Name des Spiels | später; Codename reicht vorerst |
-| – | Weltgeschichte, Völker, erste Region | **Entwurf 1** in [design/STORY.md](design/STORY.md) (28.11.2026), wartet auf Thomas. Vorgabe von Thomas: eine durchgehende Story vom ersten bis zum Endlevel, zu der Gebiete, Quests und Dungeons passen |
+| – | Weltgeschichte im Detail (Kapitel, Namen) | Grundlage bestätigt (E14), Ausarbeitung laufend in [design/STORY.md](design/STORY.md) |

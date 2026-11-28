@@ -71,6 +71,17 @@ Gegenmaßnahmen messen wir und entscheiden dann:
   pgBackRest), dazu kommt jede Nacht eine Vollsicherung an einem zweiten Ort. Die Wiederherstellung
   **proben** wir regelmäßig, statt nur anzunehmen, dass sie klappt.
 
+## Burgschlachten – der schwerste Fall
+
+Bei einer Burgschlacht kämpfen viele Spieler auf engem Raum, mit vielen Fähigkeiten gleichzeitig.
+Für einen einzelnen Zonenserver ist das die größte Last im ganzen Spiel. Deshalb:
+- Burgschlachten laufen als **eigene Instanz zu einem festen Termin** (Herausforderung → Termin →
+  Schlacht), nicht spontan in der offenen Welt.
+- Es gibt eine **Obergrenze** je Seite, die wir durch Lasttests festlegen (Start z. B. 40 gegen 40,
+  dann schrittweise mehr, wenn die Messungen es erlauben).
+- Effekte, die nur gut aussehen, werden in großen Schlachten auf dem Client vereinfacht; der Server
+  rechnet nur, was für die Regeln zählt.
+
 ## Ausfallsicherheit
 
 | Was fällt aus | Folge | Gegenmaßnahme |
