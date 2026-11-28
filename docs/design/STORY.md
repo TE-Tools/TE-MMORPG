@@ -152,7 +152,7 @@ Begrüßungen und Gerüchte aller NPCs: [DIALOGE.md](DIALOGE.md). Die Gerüchte 
 
 ## Akt I: Funken (Stufe 10–25) – Entwurf 1, 28.11.2026
 
-> **Status:** Entwurf von mmorpg-2a, noch **nicht** von Thomas bestätigt. Namen sind Arbeitstitel.
+> **Status:** Von Thomas bestätigt (28.11.2026), siehe Ende des Abschnitts. Namen sind Arbeitstitel.
 
 ### Worum es geht
 Die Pforte unter Falkenrast hat ein Ziel gezeigt, das auf keiner Karte steht. Bald merken alle
@@ -301,11 +301,10 @@ Anderen Seite liegt.
 um das Siegel zu halten. Aber die Erwachten sind nicht die Einzigen, die Siegelsteine sammeln, und
 in jedem Volk sitzt jemand, der davon weiß. **Haken für Akt II: Wer bricht das Siegel?**
 
-### Zu klären mit Thomas
-1. Passt die Reihenfolge Grenzland → Wald → Steppe → Gebirge?
-2. Raid 1 mit 10 Spielern (klein) und 4 Bossen, einverstanden?
-3. Sollen die Erwachten eine eigene, später spielbare Gruppe werden (zum Beispiel das „Volk mit
-   Verbindung zur Anderen Seite“ aus der Völkertabelle)?
+### Von Thomas bestätigt (28.11.2026)
+1. Reihenfolge Grenzland → Wald → Steppe → Gebirge: **passt**.
+2. Raid 1 mit 10 Spielern als Abschluss von Akt I: **passt**.
+3. Die Erwachten als spielbares Volk: **erst viel später, vielleicht**. Bis dahin bleiben sie Gegenspieler.
 
 ## Zwischensequenzen (E18) – Entwurf 1, 28.11.2026
 

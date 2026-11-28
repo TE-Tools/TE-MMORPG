@@ -1,0 +1,214 @@
+# Klassen im MVP: Krieger und Priester – Entwurf 1, 28.11.2026
+
+> **Status:** Entwurf von mmorpg-2a (Quests & Story), noch nicht von Thomas bestätigt. Alle Namen
+> sind Arbeitstitel, alle Zahlen erste Schätzungen und werden beim Spielen angepasst.
+> Grundlage: E6 (Krieger und Priester), [docs/01](../01-Gesamtarchitektur.md) „Kampf und
+> Fähigkeiten“, `content-data/classes/`. Gegenstände und Werte: [BEUTE.md](BEUTE.md).
+
+## Ziel
+
+Vier Spielweisen, die sich **wirklich unterschiedlich anfühlen**, nicht nur andere Zahlen:
+
+| Spezialisierung | Rolle | Gefühl beim Spielen | Kernfrage in jedem Kampf |
+|---|---|---|---|
+| **Krieger – Schutz** | Tank | Fels in der Brandung. Wut kommt aus **eingesteckten** Schlägen. | Wann blocke ich, wann halte ich die Gegner zusammen? |
+| **Krieger – Waffen** | Nahkampf | Wenige, schwere Schläge mit großem Zweihänder. | Spare ich Wut für den nächsten Tödlichen Stoß oder fürs Hinrichten am Ende? |
+| **Priester – Heilung** | Heiler | Haushalten. Mana reicht nie für alles. | Heile ich günstig und langsam oder teuer und schnell? |
+| **Priester – Zorn des Lichts** | Fernkampf | Lichtfunken aufbauen und in einem Strahl entladen. | Stehe ich still für den großen Zauber, oder muss ich laufen? |
+
+## Kampf-Grundregeln
+
+- **Zielauswahl (Tab-Targeting)** mit **Bewegung**: Sofortzauber und Nahkampfschläge gehen auch im
+  Laufen. **Zauber mit Zauberzeit brechen ab, wenn man sich bewegt.** Das ist der Kern des
+  Bewegungsspiels: Wer einer Gefahrenzone ausweichen muss, verliert seinen Zauber.
+- **Globale Abklingzeit:** 1,5 Sekunden nach fast jeder Fähigkeit. Eile verkürzt sie bis auf 1,0 s.
+- **Gefahrenzonen (Telegraphs):** Jede Fläche, die Schaden macht, wird **vorher am Boden angezeigt**
+  (Form, Größe, Zeit bis zum Einschlag), egal ob vom Boss oder vom Spieler. Auch die Flächen der
+  Spieler (z. B. *Flammende Säule*) sind für die eigene Gruppe sichtbar. Alle Gefahrenzonen sind
+  Datensätze (`telegraph: true` bei den Bossmechaniken), damit Anhänger-NPCs später darauf
+  reagieren können.
+- **Unterbrechen:** Beide Klassen können unterbrechen. Das ist im Dungeon Pflicht
+  (*Flüsternde Worte* bei Aldric).
+- Der **Server entscheidet** über Treffer, Schaden, Wut und Mana. Der Client zeigt nur an und darf
+  vorhersagen (Gameplay Ability System).
+
+## Werte
+
+Welche Werte es überhaupt gibt (gilt auch für die Gegenstände in [BEUTE.md](BEUTE.md)):
+
+| Wert | Wer braucht ihn | Wirkung |
+|---|---|---|
+| **Stärke** | Krieger | Angriffskraft = 2 × Stärke. Erhöht allen Nahkampfschaden. |
+| **Intellekt** | Priester | Zaubermacht = 1 × Intellekt. Erhöht Schaden und Heilung. Je Punkt +10 Mana. |
+| **Ausdauer** | alle | Je Punkt +8 Leben. |
+| **Rüstung** | alle | Mindert körperlichen Schaden. Platte viel, Stoff wenig. |
+| **Wucht** | alle | Chance auf kritische Treffer und Heilungen (doppelte Wirkung). |
+| **Eile** | alle | Schnellere Angriffe, kürzere Zauberzeiten und globale Abklingzeit. |
+| **Standfestigkeit** | Tank | Chance zu blocken und zu parieren. Für alle anderen nutzlos, darum nur auf Tank-Ausrüstung. |
+| **Willenskraft** | Priester | Mana-Erholung im Kampf. |
+
+**Umrechnung der Nebenwerte (Wucht, Eile, Standfestigkeit):** Auf Stufe 10 bringt 1 Punkt
+0,5 %. Mit jeder Stufe braucht man etwas mehr Punkte für dasselbe Prozent, damit Werte nicht
+ausufern. Grundwert ohne Ausrüstung: 5 % Wucht, 0 % Eile, Krieger 5 % Blocken und 5 % Parieren.
+
+### Grundwerte ohne Ausrüstung
+
+| Stufe | Krieger: Grundleben | Stärke | Ausdauer | → Leben | Priester: Grundleben | Intellekt | Ausdauer | → Leben | Mana |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 100 | 20 | 10 | 180 | 80 | 20 | 8 | 144 | 450 |
+| 5 | 220 | 30 | 18 | 364 | 170 | 30 | 14 | 282 | 550 |
+| 10 | 400 | 45 | 28 | 624 | 300 | 45 | 22 | 476 | 700 |
+
+Leben = Grundleben + 8 × Ausdauer. Mana = 250 + 10 × Intellekt. Mit der Ausrüstung aus dem
+Dungeon hat ein Schutzkrieger auf Stufe 10 etwa 900 Leben, ein Priester etwa 700 Leben und
+1.000 Mana.
+
+### Wut (Krieger)
+
+- 0 bis 100. Startet bei 0. Außerhalb des Kampfes sinkt sie nach 5 Sekunden um 2 pro Sekunde.
+- **Schutz:** Wut kommt vor allem aus **eingesteckten Treffern** (+4 je Treffer, +6 bei einem
+  Block) und aus *Schildschlag*. Der Tank hat also genau dann Wut, wenn er angegriffen wird.
+- **Waffen:** Wut kommt aus **eigenen Treffern** (+12 je automatischem Schlag mit einer langsamen
+  Zweihandwaffe, +6 extra bei kritischen Treffern). Schneller schlagen heißt mehr Wut.
+- *Ansturm* gibt beiden 15 Wut für den Einstieg.
+
+### Mana (Priester)
+
+- Im Kampf erholen sich 1 % des Höchstwerts je 2 Sekunden, plus Willenskraft.
+- **5-Sekunden-Regel:** Wer 5 Sekunden lang nichts wirkt, erholt sich dreimal so schnell. Das
+  belohnt kluges Pausieren.
+- Kosten stehen in % des Grundmanas (bei Stufe 10: 1 % = 7 Mana), so stimmen sie auf jeder Stufe.
+- **Zorn des Lichts** hat zusätzlich **Lichtfunken** (0 bis 3): Bestimmte Zauber erzeugen sie,
+  *Strahl des Urteils* verbraucht alle drei. Außerhalb des Kampfes verfliegen sie nach 10 Sekunden.
+
+### Bedrohung (Aggro)
+
+- 1 Schaden = 1 Bedrohung. Heilung = 0,5 Bedrohung, verteilt auf alle Gegner im Kampf.
+- **Schutzhaltung** (Schutz, dauerhaft): Bedrohung × 3, 10 % weniger erlittener Schaden.
+- Ein Gegner wechselt das Ziel erst, wenn jemand **110 %** (Nahkampf) bzw. **130 %** (Fernkampf)
+  der Bedrohung des aktuellen Ziels hat. Das gibt dem Tank Luft.
+- *Spott* setzt die eigene Bedrohung auf den Höchstwert plus 10 % und zwingt den Gegner 3 Sekunden
+  auf den Tank.
+- **Gegenprobe:** Ein Schutzkrieger macht etwa 60 % des Schadens eines Waffenkriegers, erzeugt mit
+  ×3 also rund 1,8-mal so viel Bedrohung. Auch ein gut ausgerüsteter Schadensspieler zieht die
+  Gegner nicht ab, solange der Tank seine Fähigkeiten nutzt.
+
+## Krieger
+
+Rüstung: Platte. Beide Spezialisierungen teilen sich einige Grundfähigkeiten (in den Tabellen
+mit „beide“ markiert).
+
+### Schutz (Tank)
+
+| Fähigkeit | Stufe | Kosten | Abklingzeit | Wirkung | Rolle in der Gruppe |
+|---|---|---|---|---|---|
+| **Schutzhaltung** | 1 | – | – | Dauerhaft: Bedrohung × 3, −10 % erlittener Schaden. Braucht Schild. | Grundlage fürs Tanken |
+| **Schildschlag** | 1 | 0 Wut | 6 s | 80 % Waffenschaden, **+12 Wut**, hohe Zusatzbedrohung. | Hauptschlag, Wut-Quelle |
+| **Ansturm** (beide) | 2 | 0 Wut | 15 s | Stürmt auf ein Ziel (8–25 m), betäubt 1 s, +15 Wut. | Schnell beim Gegner sein, Kampf eröffnen |
+| **Spott** | 3 | 0 Wut | 8 s | Zwingt ein Ziel 3 s auf den Krieger, Bedrohung auf Höchstwert + 10 %. | Gegner vom Heiler wegholen |
+| **Donnerstampfer** | 4 | 20 Wut | 6 s | Schaden an allen Gegnern in 8 m, Bedrohung, Angriffstempo der Getroffenen −20 % für 10 s. | Mehrere Gegner halten, Gruppenschaden mindern |
+| **Schildblock** | 5 | 25 Wut | 2 Ladungen, je 12 s | 6 s lang wird **jeder** Nahkampftreffer geblockt (−40 % Schaden). | Aktive Abwehr, Heiler entlasten |
+| **Kehlschlag** (beide) | 6 | 10 Wut | 15 s | Unterbricht einen Zauber, diese Zauberart ist 3 s gesperrt. | Gefährliche Zauber stoppen |
+| **Rache** | 7 | 10 Wut | 3 s | Nur nach Block oder Parieren: 120 % Waffenschaden, viel Bedrohung. | Belohnt gutes Blocken |
+| **Herausforderungsruf** | 8 | 0 Wut | 2 min | Spott auf alle Gegner in 10 m. | Notfall, wenn alles auf die Gruppe geht |
+| **Letztes Bollwerk** | 10 | 0 Wut | 3 min | 15 s lang +30 % maximale Leben. | Notfall-Abwehr bei Bossspitzen |
+
+**Spielablauf:** *Ansturm* hinein, *Donnerstampfer* auf die Gruppe, *Schildschlag* sobald bereit,
+die Wut aus eingesteckten Treffern für *Schildblock* nutzen, wenn ein starker Schlag kommt (bei
+*Splitterrinde* des Waldwächters), Überschuss in *Rache* stecken.
+
+### Waffen (Nahkampf)
+
+| Fähigkeit | Stufe | Kosten | Abklingzeit | Wirkung | Rolle in der Gruppe |
+|---|---|---|---|---|---|
+| **Kampfhaltung** | 1 | – | – | Dauerhaft: +10 % Schaden, Wut aus eigenen Treffern. Braucht Zweihandwaffe. | Grundlage |
+| **Tödlicher Stoß** | 1 | 30 Wut | 6 s | 180 % Waffenschaden, das Ziel erhält 8 s lang −25 % Heilung. | Hauptschlag; schwächt heilende Gegner |
+| **Ansturm** (beide) | 2 | 0 Wut | 15 s | wie oben | Schnell zum Ziel |
+| **Kniesehne** | 3 | 10 Wut | – | Verlangsamt das Ziel 10 s um 50 %. | Fliehende oder Läufer stoppen |
+| **Wirbelwind** | 4 | 30 Wut | 8 s | 100 % Waffenschaden an allen Gegnern in 8 m. | Gruppen von Gegnern (Risskriecher-Flut) |
+| **Kehlschlag** (beide) | 6 | 10 Wut | 15 s | wie oben | Unterbrechen |
+| **Hinrichten** | 7 | 20–50 Wut | – | Nur bei Zielen unter 20 % Leben. Verbraucht bis zu 50 Wut, Schaden steigt mit der Wut. | Abschluss, spannende Endphase |
+| **Schlachtrausch** | 8 | 0 Wut | 2 min | 12 s lang +20 % Schaden und +5 Wut je Sekunde. | Großer Schadensmoment (z. B. Phase bei 30 %) |
+| **Zweiter Atem** | 10 | 0 Wut | 2 min | Heilt 30 % des Lebens über 10 s. | Selbstständig überleben, Heiler entlasten |
+
+**Spielablauf:** Wut über die langsamen, harten Schläge aufbauen, *Tödlicher Stoß* bei jeder
+Gelegenheit, bei mehreren Gegnern *Wirbelwind*. Ab 20 % Leben des Bosses Wut sammeln für
+*Hinrichten*. *Schlachtrausch* für den Moment aufheben, in dem der Boss verwundbar ist.
+
+## Priester
+
+Rüstung: Stoff. Beide Spezialisierungen teilen sich einige Grundfähigkeiten.
+
+### Heilung (Heiler)
+
+| Fähigkeit | Stufe | Kosten | Zauberzeit / Abklingzeit | Wirkung | Rolle in der Gruppe |
+|---|---|---|---|---|---|
+| **Lichtschlag** (beide) | 1 | 3 % | 1,5 s / – | 100 % Zaubermacht Lichtschaden. | Allein leveln |
+| **Linderndes Licht** | 1 | 4 % | 2,5 s / – | Heilt 220 % Zaubermacht. **Günstig, aber langsam.** | Grundheilung, Mana sparen |
+| **Erneuerung** | 2 | 5 % | sofort / – | Heilt 180 % Zaubermacht über 12 s. **Im Laufen wirkbar.** | Heilen beim Ausweichen |
+| **Rasches Licht** | 3 | 9 % | 1,5 s / – | Heilt 200 % Zaubermacht. **Schnell, aber teuer.** | Notfall |
+| **Lichtschild** (beide) | 4 | 6 % | sofort / 6 s | Absorbiert 250 % Zaubermacht Schaden für 15 s. Dasselbe Ziel 15 s lang nicht erneut. | Schaden vorher abfangen (vor *Pfortenblitz*) |
+| **Läuterung** | 5 | 4 % | sofort / 8 s | Entfernt einen magischen Effekt oder eine Krankheit von einem Verbündeten. | Schwächungen von Bossen entfernen |
+| **Gebetskreis** | 6 | 12 % | 2,0 s / 10 s | Heilt bis zu 5 Verbündete im Umkreis von 10 m um das Ziel, je 120 % Zaubermacht. | Gruppenheilung (*Risswellen*) |
+| **Lichtschritt** (beide) | 7 | 2 % | sofort / 30 s | Kurzer Sprung 10 m nach vorn. | Schnell aus Gefahrenzonen |
+| **Stille Andacht** | 10 | – | 6 s kanalisiert / 3 min | Stellt 40 % Mana wieder her. Bricht ab, wenn man sich bewegt. | Lange Bosskämpfe durchhalten |
+
+**Spielablauf:** *Erneuerung* auf den Tank, *Linderndes Licht* als Grundheilung, *Lichtschild* vor
+bekannten starken Treffern, *Rasches Licht* nur im Notfall. Der Heiler muss den Kampf lesen:
+Wer zu viel *Rasches Licht* benutzt, hat im letzten Drittel kein Mana mehr.
+
+### Zorn des Lichts (Fernkampf)
+
+| Fähigkeit | Stufe | Kosten | Zauberzeit / Abklingzeit | Wirkung | Rolle in der Gruppe |
+|---|---|---|---|---|---|
+| **Lichtschlag** (beide) | 1 | 3 % | 1,5 s / – | 100 % Zaubermacht, **+1 Funke**. | Grundzauber, Funken aufbauen |
+| **Sengendes Wort** | 2 | 4 % | sofort / – | 150 % Zaubermacht über 18 s. Jeder Schadenstick hat 10 % Chance auf +1 Funke. **Im Laufen wirkbar.** | Schaden beim Laufen |
+| **Lichtlanze** | 3 | 6 % | 2,5 s / 8 s | 250 % Zaubermacht, **+2 Funken**. | Großer Zauber, Stillstehen nötig |
+| **Lichtschild** (beide) | 4 | 6 % | sofort / 6 s | wie oben | Sich selbst oder andere schützen |
+| **Strahl des Urteils** | 5 | 3 Funken | sofort / – | 320 % Zaubermacht. | Entladung, auch im Laufen |
+| **Gebot des Schweigens** | 6 | 3 % | sofort / 20 s | Unterbricht einen Zauber auf 30 m. | Unterbrechen aus der Ferne |
+| **Lichtschritt** (beide) | 7 | 2 % | sofort / 30 s | wie oben | Ausweichen |
+| **Flammende Säule** | 8 | 8 % | sofort / 12 s | Markiert einen Kreis (8 m), nach 1 s Einschlag: 150 % Zaubermacht an allen Gegnern darin. **Eigener Telegraph**, für die Gruppe sichtbar. | Gruppen von Gegnern |
+| **Zornesglut** | 10 | – | sofort / 2 min | 15 s lang erzeugen alle Zauber doppelt so viele Funken. | Großer Schadensmoment |
+
+**Spielablauf:** *Sengendes Wort* auf das Ziel, mit *Lichtschlag* und *Lichtlanze* Funken bauen,
+bei 3 Funken *Strahl des Urteils*. Der Reiz: *Lichtlanze* ist stark, aber man muss stillstehen.
+Kommt eine Gefahrenzone, lieber *Strahl des Urteils* im Laufen entladen.
+
+## Wie sich die Klassen unterscheiden (Kurzprüfung)
+
+- **Ressource:** Schutz bekommt Wut, wenn er geschlagen wird, Waffen, wenn er selbst schlägt.
+  Heilung muss Mana einteilen, Zorn spielt mit Funken.
+- **Bewegung:** Krieger sind im Nahkampf immer beweglich (Sofortschläge). Priester müssen
+  entscheiden, wann sie stillstehen (Zauberzeit) und wann sie laufen (Sofortzauber, *Lichtschritt*).
+- **Gruppenaufgaben:** Jede Spezialisierung hat eine eigene Pflicht im Dungeon: Schutz hält und
+  blockt, Waffen unterbricht und richtet hin, Heilung entfernt Schwächungen und schützt vor,
+  Zorn unterbricht aus der Ferne und räumt Gegnergruppen ab.
+
+## Ausblick: Talente ab Stufe 10 (nur Konzept)
+
+- **Ab Stufe 10 alle 5 Stufen eine Talentreihe** (10, 15, 20 … 60 = 11 Reihen). In jeder Reihe
+  **eine von drei** Möglichkeiten. Jede Möglichkeit **verändert, wie man spielt**, und erhöht nicht
+  nur Zahlen.
+- **Umstellen kostenlos** in jeder Stadt und vor jedem Dungeon, damit man ausprobieren kann.
+- Die drei Möglichkeiten einer Reihe haben immer dieselbe Art von Frage:
+  Allein spielen, Gruppe oder Boss?
+- Beispiele für die erste Reihe (Stufe 10):
+
+| Spezialisierung | Möglichkeit A | Möglichkeit B | Möglichkeit C |
+|---|---|---|---|
+| Schutz | *Schildmauer:* Schildblock hat 3 Ladungen. | *Vergeltung:* Rache trifft bis zu 3 Gegner. | *Wacht:* Spott auf einen Verbündeten lenkt 30 % seines Schadens 6 s lang auf dich. |
+| Waffen | *Blutgier:* Tödlicher Stoß heilt dich um 5 % deines Lebens. | *Schwungkraft:* Wirbelwind kostet nach einem Tödlichen Stoß nur die Hälfte. | *Henker:* Hinrichten geht schon ab 30 % Leben. |
+| Heilung | *Fürsorge:* Erneuerung springt beim Ablaufen auf einen verletzten Verbündeten über. | *Andacht:* Linderndes Licht senkt die Kosten deines nächsten Rasches Licht um 50 %. | *Schutzpatron:* Lichtschild hat keine 15-s-Sperre mehr auf demselben Ziel, kostet aber mehr. |
+| Zorn des Lichts | *Lichtfluss:* Lichtlanze kann im Laufen gewirkt werden, macht dann aber 30 % weniger. | *Gleißen:* Strahl des Urteils trifft auch 2 Gegner neben dem Ziel. | *Glut:* Sengendes Wort springt beim Tod des Ziels auf den nächsten Gegner über. |
+
+- Später kommen je Volk Unterschiede hinzu (z. B. Priester der Velthari als Naturkult, siehe
+  STORY.md). Die Grundfähigkeiten bleiben gleich, Aussehen und Name der Zauber ändern sich.
+
+## Für die Daten (Hinweis an mmorpg-01)
+
+Die Tabellen sind so aufgebaut, dass jede Zeile ein Datensatz werden kann: `id`, `name`, `class`,
+`spec` (oder „beide“), `level`, `cost` (`{ resource, amount }`, Mana in % des Grundmanas, Funken
+als eigene Ressource), `castTime`, `cooldown`, `charges`, `movable` (im Laufen wirkbar),
+`requires` (z. B. „nach Block“, „Ziel unter 20 %“), `telegraph` (für *Flammende Säule*) und
+`effects`.
