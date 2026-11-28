@@ -1,0 +1,16 @@
+{
+  "id": "aldric-erloest",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Er hat zugehört",
+  "category": "dungeons",
+  "points": 5,
+  "description": "Befreie Aldric Wendel von dem, was durch die Pforte flüstert.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "versunkene-pforte",
+      "boss": "aldric-der-besessene"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "die-versunkene-pforte-heroisch",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Heroisch: Die Versunkene Pforte",
+  "category": "dungeons",
+  "points": 15,
+  "description": "Besiege alle Bosse der Versunkenen Pforte auf Heroisch.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "versunkene-pforte",
+      "boss": "verzerrter-waldwaechter",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "versunkene-pforte",
+      "boss": "aldric-der-besessene",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "versunkene-pforte",
+      "boss": "fluesterer-jenseits",
+      "difficulty": "heroisch"
+    }
+  ],
+  "reward": {
+    "title": "Pfortenschließer"
+  }
+}

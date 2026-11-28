@@ -1,0 +1,16 @@
+{
+  "id": "wolfsplage",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Wolfsplage",
+  "category": "sammeln",
+  "points": 5,
+  "description": "Besiege 50 Graufichtenwölfe.",
+  "criteria": [
+    {
+      "type": "kreaturen-toeten",
+      "creature": "graufichtenwolf",
+      "count": 50
+    }
+  ]
+}

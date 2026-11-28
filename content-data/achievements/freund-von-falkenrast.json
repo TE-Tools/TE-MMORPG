@@ -1,0 +1,54 @@
+{
+  "id": "freund-von-falkenrast",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Freund von Falkenrast",
+  "category": "quests",
+  "points": 10,
+  "description": "Hilf allen Bewohnern von Falkenrast und dem Graufichtenwald: Schließe alle Nebenquests des Prologs ab.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "ein-dach-fuer-die-nacht"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "die-wache-am-tor"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "geruechte-im-kessel"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "aufgewuehlte-felder"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "was-die-rehe-meiden"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "der-haendler-im-hohlweg"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "kein-gewoehnlicher-raub"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "nachtwache-am-kolbhof"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "ein-lied-fuer-die-verschollenen"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "kalte-haende"
+    }
+  ],
+  "reward": {
+    "title": "Freund von Falkenrast"
+  }
+}

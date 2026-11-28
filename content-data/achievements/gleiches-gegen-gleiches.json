@@ -1,0 +1,15 @@
+{
+  "id": "gleiches-gegen-gleiches",
+  "contentVersion": 1,
+  "hidden": true,
+  "name": "Gleiches gegen Gleiches",
+  "category": "quests",
+  "points": 5,
+  "description": "Rette die Expedition mit einer Salbe aus dem Staub der Anderen Seite.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "kalte-haende"
+    }
+  ]
+}

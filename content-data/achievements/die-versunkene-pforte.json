@@ -1,0 +1,26 @@
+{
+  "id": "die-versunkene-pforte",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Die Versunkene Pforte",
+  "category": "dungeons",
+  "points": 10,
+  "description": "Besiege alle Bosse der Versunkenen Pforte.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "versunkene-pforte",
+      "boss": "verzerrter-waldwaechter"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "versunkene-pforte",
+      "boss": "aldric-der-besessene"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "versunkene-pforte",
+      "boss": "fluesterer-jenseits"
+    }
+  ]
+}

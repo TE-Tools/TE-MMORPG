@@ -1,0 +1,25 @@
+{
+  "id": "held-von-falkenrast",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Held von Falkenrast",
+  "category": "story",
+  "points": 20,
+  "description": "Schließe alle großen Erfolge des Prologs ab.",
+  "criteria": [
+    {
+      "type": "erfolge",
+      "achievements": [
+        "das-blaue-licht-von-falkenrast",
+        "freund-von-falkenrast",
+        "die-versunkene-pforte",
+        "falkenrast-erkunden",
+        "graufichtenwald-erkunden",
+        "erste-mahlzeit"
+      ]
+    }
+  ],
+  "reward": {
+    "title": "Held von Falkenrast"
+  }
+}

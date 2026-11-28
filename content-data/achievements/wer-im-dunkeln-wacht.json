@@ -1,0 +1,16 @@
+{
+  "id": "wer-im-dunkeln-wacht",
+  "contentVersion": 1,
+  "hidden": true,
+  "name": "Wer im Dunkeln wacht",
+  "category": "sammeln",
+  "points": 5,
+  "description": "Besiege 30 Schimmerwölfe. Sie kommen nur nachts.",
+  "criteria": [
+    {
+      "type": "kreaturen-toeten",
+      "creature": "schimmerwolf",
+      "count": 30
+    }
+  ]
+}

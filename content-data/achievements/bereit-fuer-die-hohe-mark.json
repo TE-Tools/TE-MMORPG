@@ -1,0 +1,15 @@
+{
+  "id": "bereit-fuer-die-hohe-mark",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Bereit für die Grenze",
+  "category": "story",
+  "points": 5,
+  "description": "Erreiche Stufe 10.",
+  "criteria": [
+    {
+      "type": "stufe-erreichen",
+      "level": 10
+    }
+  ]
+}

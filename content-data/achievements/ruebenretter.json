@@ -1,0 +1,19 @@
+{
+  "id": "ruebenretter",
+  "contentVersion": 1,
+  "hidden": true,
+  "name": "Rübenretter",
+  "category": "sammeln",
+  "points": 5,
+  "description": "Besiege 100 Keiler auf den Feldern am Kolbhof. Merten Kolb wird es dir nie vergessen.",
+  "criteria": [
+    {
+      "type": "kreaturen-toeten",
+      "creature": "keiler",
+      "count": 100
+    }
+  ],
+  "reward": {
+    "title": "Rübenretter"
+  }
+}

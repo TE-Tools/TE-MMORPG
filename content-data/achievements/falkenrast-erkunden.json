@@ -1,0 +1,31 @@
+{
+  "id": "falkenrast-erkunden",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Hinter jeder Tür",
+  "category": "erkundung",
+  "points": 5,
+  "description": "Entdecke die wichtigsten Orte von Falkenrast.",
+  "criteria": [
+    {
+      "type": "gebiet-entdecken",
+      "zone": "falkenrast",
+      "place": "Gasthaus „Zum Eisernen Kessel“"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "falkenrast",
+      "place": "Marktplatz"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "falkenrast",
+      "place": "Magierturm der Sternwacht"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "falkenrast",
+      "place": "Stadttor"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "das-blaue-licht-von-falkenrast",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Das blaue Licht von Falkenrast",
+  "category": "story",
+  "points": 10,
+  "description": "Schließe den Prolog der Menschen ab.",
+  "criteria": [
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "prolog-aldren"
+    }
+  ]
+}

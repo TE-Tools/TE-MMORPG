@@ -1,0 +1,46 @@
+{
+  "id": "graufichtenwald-erkunden",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Graue Fichten, dunkle Wege",
+  "category": "erkundung",
+  "points": 10,
+  "description": "Entdecke den Graufichtenwald.",
+  "criteria": [
+    {
+      "type": "gebiet-entdecken",
+      "zone": "graufichtenwald",
+      "place": "Kolbhof"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "graufichtenwald",
+      "place": "Bachlauf"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "graufichtenwald",
+      "place": "Nordhang"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "graufichtenwald",
+      "place": "Welke Lichtung"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "graufichtenwald",
+      "place": "Hohlweg"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "graufichtenwald",
+      "place": "Außenposten der Expedition"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "graufichtenwald",
+      "place": "Ruinentor"
+    }
+  ]
+}

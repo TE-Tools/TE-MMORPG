@@ -1,0 +1,15 @@
+{
+  "id": "die-wahrheit-ueber-die-begleitwache",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Davongelaufen",
+  "category": "quests",
+  "points": 5,
+  "description": "Finde heraus, was aus der Begleitwache der Expedition geworden ist.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "kein-gewoehnlicher-raub"
+    }
+  ]
+}

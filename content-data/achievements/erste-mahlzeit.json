@@ -1,0 +1,16 @@
+{
+  "id": "erste-mahlzeit",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Erste Mahlzeit",
+  "category": "berufe",
+  "points": 5,
+  "description": "Koche deinen ersten Reiseproviant.",
+  "criteria": [
+    {
+      "type": "herstellen",
+      "recipe": "reiseproviant",
+      "count": 1
+    }
+  ]
+}

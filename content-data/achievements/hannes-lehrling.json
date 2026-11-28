@@ -1,0 +1,19 @@
+{
+  "id": "hannes-lehrling",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Hannes Lehrling",
+  "category": "berufe",
+  "points": 10,
+  "description": "Koche 50 Reiseproviant. Hanne wäre stolz.",
+  "criteria": [
+    {
+      "type": "herstellen",
+      "recipe": "reiseproviant",
+      "count": 50
+    }
+  ],
+  "reward": {
+    "title": "Kesselkundige"
+  }
+}
