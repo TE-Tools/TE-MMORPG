@@ -165,6 +165,11 @@ Das Spiel erzählt vom ersten bis zum letzten Level eine durchgehende Geschichte
   der Hauptquestreihe und Gebiete, deren Quests nicht genug Erfahrung für ihren Stufenbereich bringen.
 - Der **Story-Fortschritt** jedes Charakters wird gespeichert (Tabelle `story_progress`: erledigte
   Kapitel, getroffene Entscheidungen).
+- **Fraktionen als Daten:** Die Beziehung zwischen zwei Völkern (feindlich, neutral, verbündet)
+  steht in `content-data/factions/` und trägt eine Inhaltsversion. Zum Start sind alle vier
+  Völker untereinander feindlich. Ein Bündnis in einer Erweiterung ist dann eine Datenänderung,
+  kein Umbau. Gruppen, Gilden, Chat, Handel und Auktionshaus fragen immer diese Beziehung ab,
+  statt fest „gleiches Volk“ zu prüfen. Das Chronik-System nutzt die Beziehungen von damals.
 - **Phasing:** Derselbe Ort kann je nach Fortschritt anders aussehen (z. B. Außenposten vor und
   nach der Rettung der Expedition). Der Zonenserver blendet je Spieler die passenden NPCs und
   Objekte ein.

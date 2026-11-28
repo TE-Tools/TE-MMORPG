@@ -44,6 +44,19 @@ Die Pfortenbauer haben die Pforten damals **absichtlich** verschlossen, um etwas
 Seite einzusperren. Das Siegel wird schwächer, und es gibt Kräfte in Vaelmar, die es mit Absicht
 brechen wollen, weil sie sich Macht davon versprechen.
 
+## Konflikt zwischen den Völkern (Entscheidung Thomas, 28.11.2026)
+
+- **Zum Start: alle gegen alle.** Jedes Volk ist eine eigene Fraktion. Nach 800 Jahren Trennung
+  begegnen sich die Völker mit Misstrauen. Jedes will die erwachenden Pforten kontrollieren und
+  hält die anderen für schuld an den Rissen.
+- **In späteren Erweiterungen verbünden sich jeweils zwei Völker** und kämpfen gemeinsam gegen die
+  anderen beiden. Welche zwei zusammengehen, bleibt bewusst offen; das ist Stoff für Erweiterungen.
+- Die Andere Seite ist eine Bedrohung für **alle**. Das ist der erzählerische Hebel, der die
+  Bündnisse später glaubwürdig macht.
+- **Folge für die Völker:** Weil jedes Volk anfangs allein dasteht, muss **jedes Volk alle Rollen
+  abdecken** (Tank, Heiler, Nahkampf, Fernkampf), sonst kann es keine eigene Dungeon-Gruppe bilden.
+  Die Klassenlisten unten sind daraufhin geprüft.
+
 ## Völker (Vorschlag)
 
 | Volk | Heimat | Kultur | Klassen (Vorschlag) | Im MVP |
@@ -51,7 +64,7 @@ brechen wollen, weil sie sich Macht davon versprechen.
 | **Menschen von Aldren** | Königreich im gemäßigten Kernland | Ritterorden, Kirche des Lichts, Magierakademie | Krieger, Paladin, Priester, Magier | **ja** |
 | **Sylvari** (Waldvolk) | Uralter Wald im Westen | bewahren die Naturmagie, misstrauen den Pforten | Druide, Waldläufer, Priester (Naturkult) | nein |
 | **Kharun** (Steppennomaden) | Steppen und Wüste im Süden | Geisterbräuche, Reiterkrieger, mündliche Überlieferung | Schamane, Krieger, Waldläufer, Assassine | nein |
-| **Durgen** (Bergvolk) | Gebirge im Norden | Bergbau, Schmiedekunst, Ahnenhallen | Krieger, Paladin, Schamane | nein |
+| **Durgen** (Bergvolk) | Gebirge im Norden | Bergbau, Schmiedekunst, Ahnenhallen | Krieger, Paladin, Schamane, Waldläufer (Armbrust) | nein |
 | *(später)* Volk mit Verbindung zur Anderen Seite | – | Hexenmeister | – | nein |
 
 Jedes Volk erhält eine eigene Startregion mit eigenem Prolog. Die Prologe führen alle zur
@@ -125,4 +138,7 @@ zusätzliche Gegner und Mechaniken, und ein Bonus-Gespräch verrät mehr über d
 1. Gefällt die Grundidee (Pfortenfall, Erwachen, die Andere Seite)?
 2. Höchststufe 60 – oder lieber eine andere Zahl?
 3. Passen die vier Völker? Fehlt eines, das dir wichtig ist?
-4. Gibt es Fraktionen gegeneinander (wie zwei Seiten im Krieg) oder spielen alle Völker zusammen?
+4. ~~Fraktionen?~~ **Entschieden:** anfangs alle gegen alle, später je zwei verbündet (siehe oben).
+5. Kämpfen Spieler verschiedener Völker auch direkt gegeneinander (PvP)? Überall, nur in
+   bestimmten Kampfgebieten, oder nur, wenn beide es eingeschaltet haben?
+6. Dürfen Spieler verschiedener Völker miteinander reden, handeln oder zusammen in einen Dungeon?
