@@ -23,5 +23,28 @@
   ],
   "climaxDungeon": "wurzelgrab",
   "chronicleHint": "Aldric hat nicht selbst geschrieben, er hat mitgeschrieben, was ihm die Pforte zuflüsterte. Im Wurzelgrab liegen Pfortenbauer, die die Pforte bewacht und nie benutzt haben.",
-  "summary": "Die Velthari lassen niemanden in ihren sterbenden Hain. Der Spieler gewinnt ihr Vertrauen, die Gelehrte Lioren Tauwind übersetzt Aldrics Tagebuch, und ein altes Lied führt hinab ins Wurzelgrab unter der Pforte."
+  "summary": "Die Velthari lassen niemanden in ihren sterbenden Hain. Der Spieler gewinnt ihr Vertrauen, die Gelehrte Lioren Tauwind übersetzt Aldrics Tagebuch, und ein altes Lied führt hinab ins Wurzelgrab unter der Pforte.",
+  "cutscenes": [
+    {
+      "id": "szene-lioren-liest",
+      "name": "Lioren liest",
+      "trigger": {
+        "type": "quest-abgeschlossen",
+        "quest": "die-schrift-der-pfortenbauer"
+      },
+      "group": false,
+      "summary": "Unter Liorens Finger leuchten die Buchstaben auf. „Er hat das nicht geschrieben. Er hat zugehört.“"
+    },
+    {
+      "id": "szene-die-waechter-im-grab",
+      "name": "Die Wächter im Grab",
+      "trigger": {
+        "type": "ort-erreicht",
+        "zone": "wurzelgrab",
+        "place": "Grabkammer"
+      },
+      "group": true,
+      "summary": "Reihen von Pfortenbauern liegen mit dem Gesicht zur Pforte, die Waffen in den Händen."
+    }
+  ]
 }

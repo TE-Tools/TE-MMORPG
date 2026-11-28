@@ -1,0 +1,27 @@
+{
+  "id": "schlackenring-heroisch",
+  "contentVersion": 1,
+  "name": "Schlackenring (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 6500,
+  "description": "Darin eingeschlossen: ein Splitter Siegelstein. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 12,
+      "wucht": 6,
+      "eile": 6
+    },
+    "effect": {
+      "id": "glutkern",
+      "text": "Treffer gegen dich erhitzen dich; bei 5 Stapeln stößt du eine Glutwelle aus."
+    }
+  },
+  "heroicOf": "schlackenring"
+}

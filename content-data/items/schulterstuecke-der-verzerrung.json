@@ -1,0 +1,25 @@
+{
+  "id": "schulterstuecke-der-verzerrung",
+  "contentVersion": 1,
+  "name": "Schulterstücke der Verzerrung",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 10935,
+  "description": "Ihre Form ändert sich, wenn niemand hinsieht.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "priester"
+    ],
+    "armor": 54,
+    "stats": {
+      "intellekt": 17,
+      "ausdauer": 12,
+      "willenskraft": 10
+    },
+    "armorType": "stoff"
+  }
+}

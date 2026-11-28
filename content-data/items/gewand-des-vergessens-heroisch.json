@@ -1,0 +1,26 @@
+{
+  "id": "gewand-des-vergessens-heroisch",
+  "contentVersion": 1,
+  "name": "Gewand des Vergessens (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 4586,
+  "description": "Wer es trägt, erinnert sich an Dinge, die er nie erlebt hat. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 23,
+    "requiredLevel": 21,
+    "classes": [
+      "priester"
+    ],
+    "armor": 59,
+    "stats": {
+      "intellekt": 17,
+      "ausdauer": 11,
+      "willenskraft": 10
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "gewand-des-vergessens"
+}

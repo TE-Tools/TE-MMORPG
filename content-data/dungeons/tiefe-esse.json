@@ -39,7 +39,23 @@
           "telegraph": false,
           "description": "Bei 50 % zerfällt er in zwei kleinere Golems, die gleichzeitig abgekühlt werden müssen."
         }
-      ]
+      ],
+      "loot": {
+        "normal": [
+          "schlackenschild",
+          "schlackenhandschuhe",
+          "essenschuerze",
+          "schlackenring"
+        ],
+        "heroisch": [
+          "schlackenschild-heroisch",
+          "schlackenhandschuhe-heroisch",
+          "essenschuerze-heroisch",
+          "schlackenring-heroisch"
+        ],
+        "mythisch": []
+      },
+      "lootCount": 2
     },
     {
       "id": "vorarbeiter-brannoc",
@@ -67,7 +83,23 @@
           "telegraph": true,
           "description": "Gaswolken ziehen durch die Halle; Feuerzauber darin explodieren und treffen die ganze Gruppe."
         }
-      ]
+      ],
+      "loot": {
+        "normal": [
+          "brannocs-peitschenklinge",
+          "grubenhelm-der-maentel",
+          "vorarbeiterstiefel",
+          "lohnbuch-der-erwachten"
+        ],
+        "heroisch": [
+          "brannocs-peitschenklinge-heroisch",
+          "grubenhelm-der-maentel-heroisch",
+          "vorarbeiterstiefel-heroisch",
+          "lohnbuch-der-erwachten-heroisch"
+        ],
+        "mythisch": []
+      },
+      "lootCount": 2
     },
     {
       "id": "essenwaechterin",
@@ -95,7 +127,23 @@
           "telegraph": false,
           "description": "Die Esse überhitzt; zwei Spieler müssen abwechselnd Kühlventile bedienen, sonst steigt der Schaden immer weiter."
         }
-      ]
+      ],
+      "loot": {
+        "normal": [
+          "hammer-der-essenwaechterin",
+          "glutpanzer",
+          "funkenrobe",
+          "essenwaechter-beinschienen"
+        ],
+        "heroisch": [
+          "hammer-der-essenwaechterin-heroisch",
+          "glutpanzer-heroisch",
+          "funkenrobe-heroisch",
+          "essenwaechter-beinschienen-heroisch"
+        ],
+        "mythisch": []
+      },
+      "lootCount": 2
     },
     {
       "id": "caldris-stimme-der-tuer",
@@ -123,7 +171,23 @@
           "telegraph": true,
           "description": "Bei 40 % öffnet sich die Pforte ein Stück; zwei Spieler müssen in das Licht treten und dort ein Echo besiegen, während der Rest Caldris hält."
         }
-      ]
+      ],
+      "loot": {
+        "normal": [
+          "caldris-tuerstab",
+          "mantel-der-stimme",
+          "klinge-der-offenen-tuer",
+          "amulett-von-ithmar"
+        ],
+        "heroisch": [
+          "caldris-tuerstab-heroisch",
+          "mantel-der-stimme-heroisch",
+          "klinge-der-offenen-tuer-heroisch",
+          "amulett-von-ithmar-heroisch"
+        ],
+        "mythisch": []
+      },
+      "lootCount": 2
     }
   ]
 }

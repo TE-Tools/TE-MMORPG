@@ -1,0 +1,30 @@
+{
+  "id": "stab-des-letzten-waechters",
+  "contentVersion": 1,
+  "name": "Stab des letzten Wächters",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 10935,
+  "description": "800 Jahre lang hielt er damit das Siegel. Jetzt hältst du ihn.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 22,
+      "ausdauer": 15,
+      "willenskraft": 12
+    },
+    "weapon": {
+      "min": 42,
+      "max": 64,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

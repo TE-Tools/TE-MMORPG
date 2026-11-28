@@ -1,0 +1,25 @@
+{
+  "id": "mantel-der-stimme",
+  "contentVersion": 1,
+  "name": "Mantel der Stimme",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 5000,
+  "description": "Caldris' grauer Mantel. Er lässt ihn zurück, als er durch die Pforte geht.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 25,
+    "requiredLevel": 23,
+    "classes": [
+      "priester"
+    ],
+    "armor": 51,
+    "stats": {
+      "intellekt": 14,
+      "ausdauer": 9,
+      "eile": 8
+    },
+    "armorType": "stoff"
+  }
+}

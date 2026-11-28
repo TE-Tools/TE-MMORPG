@@ -1,0 +1,26 @@
+{
+  "id": "essenwaechter-beinschienen-heroisch",
+  "contentVersion": 1,
+  "name": "Beinschienen der Essenwacht (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 6500,
+  "description": "800 Jahre lang an derselben Stelle gestanden. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "beine",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 340,
+    "stats": {
+      "staerke": 16,
+      "ausdauer": 20,
+      "standfestigkeit": 10
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "essenwaechter-beinschienen"
+}

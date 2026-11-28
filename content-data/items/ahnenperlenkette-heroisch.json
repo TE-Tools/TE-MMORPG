@@ -1,0 +1,27 @@
+{
+  "id": "ahnenperlenkette-heroisch",
+  "contentVersion": 1,
+  "name": "Kette aus Ahnenperlen (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 4586,
+  "description": "Yasna hat die Namen nachgeritzt. Sie halten. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 23,
+    "requiredLevel": 21,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 11,
+      "wucht": 5,
+      "eile": 5
+    },
+    "effect": {
+      "id": "erinnerung",
+      "text": "Alle 30 s ist deine nächste Fähigkeit mit Abklingzeit sofort wieder bereit."
+    }
+  },
+  "heroicOf": "ahnenperlenkette"
+}

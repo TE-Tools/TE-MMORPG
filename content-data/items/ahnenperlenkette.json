@@ -1,0 +1,22 @@
+{
+  "id": "ahnenperlenkette",
+  "contentVersion": 1,
+  "name": "Kette aus Ahnenperlen",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 3528,
+  "description": "Yasna hat die Namen nachgeritzt. Sie halten.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 21,
+    "requiredLevel": 19,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 9,
+      "wucht": 4,
+      "eile": 4
+    }
+  }
+}

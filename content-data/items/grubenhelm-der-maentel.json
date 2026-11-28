@@ -1,0 +1,25 @@
+{
+  "id": "grubenhelm-der-maentel",
+  "contentVersion": 1,
+  "name": "Grubenhelm der Grauen Mäntel",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 5000,
+  "description": "Mit einer Lampe, die blau brennt.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 25,
+    "requiredLevel": 23,
+    "classes": [
+      "priester"
+    ],
+    "armor": 57,
+    "stats": {
+      "intellekt": 15,
+      "ausdauer": 10,
+      "eile": 8
+    },
+    "armorType": "stoff"
+  }
+}

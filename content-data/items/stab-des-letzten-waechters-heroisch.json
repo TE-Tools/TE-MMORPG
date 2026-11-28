@@ -1,0 +1,35 @@
+{
+  "id": "stab-des-letzten-waechters-heroisch",
+  "contentVersion": 1,
+  "name": "Stab des letzten Wächters (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 14216,
+  "description": "800 Jahre lang hielt er damit das Siegel. Jetzt hältst du ihn. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 29,
+    "requiredLevel": 27,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 26,
+      "ausdauer": 18,
+      "willenskraft": 14
+    },
+    "weapon": {
+      "min": 45,
+      "max": 68,
+      "speed": 3,
+      "kind": "stab"
+    },
+    "effect": {
+      "id": "letzte-erinnerung",
+      "text": "Einmal je Kampf: Fällt dein Leben unter 20 %, wirst du 4 s lang zur Erinnerung und kannst nicht sterben."
+    }
+  },
+  "heroicOf": "stab-des-letzten-waechters"
+}

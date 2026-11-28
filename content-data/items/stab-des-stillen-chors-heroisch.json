@@ -1,0 +1,35 @@
+{
+  "id": "stab-des-stillen-chors-heroisch",
+  "contentVersion": 1,
+  "name": "Stab des Stillen Chors (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 14216,
+  "description": "Wenn man ihn hebt, verstummt ringsum jedes Geräusch. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 29,
+    "requiredLevel": 27,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 26,
+      "ausdauer": 18,
+      "eile": 14
+    },
+    "weapon": {
+      "min": 45,
+      "max": 68,
+      "speed": 3,
+      "kind": "stab"
+    },
+    "effect": {
+      "id": "siegelbruch",
+      "text": "Treffer haben eine Chance, einen Siegelsplitter zu erzeugen, der 8 s lang um dich kreist und Gegner trifft."
+    }
+  },
+  "heroicOf": "stab-des-stillen-chors"
+}

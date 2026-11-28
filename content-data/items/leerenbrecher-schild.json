@@ -1,0 +1,31 @@
+{
+  "id": "leerenbrecher-schild",
+  "contentVersion": 1,
+  "name": "Leerenbrecher",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 3528,
+  "description": "Ein Schild, auf den die Leere keinen Zugriff hat.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 21,
+    "requiredLevel": 19,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 302,
+    "stats": {
+      "staerke": 6,
+      "ausdauer": 8,
+      "standfestigkeit": 3
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    }
+  }
+}

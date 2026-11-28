@@ -1,0 +1,26 @@
+{
+  "id": "schmugglerstiefel-heroisch",
+  "contentVersion": 1,
+  "name": "Stiefel der Uferhöhlen (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 2340,
+  "description": "Lautlos auf nassem Stein. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "fuesse",
+    "itemLevel": 17,
+    "requiredLevel": 15,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 162,
+    "stats": {
+      "staerke": 10,
+      "ausdauer": 6,
+      "wucht": 4
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "schmugglerstiefel"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "caldris-tuerstab-heroisch",
+  "contentVersion": 1,
+  "name": "Caldris' Türstab (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 6500,
+  "description": "Ein Stab aus Pfortengold. Wer ihn trägt, hört eine Tür, die sich öffnet. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 20,
+      "ausdauer": 13,
+      "willenskraft": 11
+    },
+    "weapon": {
+      "min": 42,
+      "max": 64,
+      "speed": 3,
+      "kind": "stab"
+    },
+    "effect": {
+      "id": "stimme-der-tuer",
+      "text": "Alle 45 s kannst du für 3 s in das Licht der Pforte treten und bist dabei unverwundbar."
+    }
+  },
+  "heroicOf": "caldris-tuerstab"
+}

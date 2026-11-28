@@ -1,0 +1,27 @@
+{
+  "id": "amulett-von-ithmar-heroisch",
+  "contentVersion": 1,
+  "name": "Amulett von Ithmar (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 6500,
+  "description": "Ein Amulett der Erwachten. Das Wort darauf hat sich verändert: Es heißt jetzt ‚Warte‘. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 12,
+      "wucht": 6,
+      "eile": 6
+    },
+    "effect": {
+      "id": "stimme-der-tuer",
+      "text": "Alle 45 s kannst du für 3 s in das Licht der Pforte treten und bist dabei unverwundbar."
+    }
+  },
+  "heroicOf": "amulett-von-ithmar"
+}

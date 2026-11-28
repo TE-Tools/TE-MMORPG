@@ -1,0 +1,22 @@
+{
+  "id": "siegel-von-caldris",
+  "contentVersion": 1,
+  "name": "Siegel von Caldris",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 10935,
+  "description": "Caldris' Siegelring. Das Tor darauf ist geschlossen. Er hat es nie bemerkt.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 13,
+      "wucht": 7,
+      "eile": 7
+    }
+  }
+}

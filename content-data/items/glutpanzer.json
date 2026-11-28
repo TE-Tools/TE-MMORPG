@@ -1,0 +1,25 @@
+{
+  "id": "glutpanzer",
+  "contentVersion": 1,
+  "name": "Glutpanzer der Esse",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 5000,
+  "description": "In den Stahl ist Licht geschmiedet.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 25,
+    "requiredLevel": 23,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 318,
+    "stats": {
+      "staerke": 19,
+      "ausdauer": 11,
+      "wucht": 8
+    },
+    "armorType": "platte"
+  }
+}

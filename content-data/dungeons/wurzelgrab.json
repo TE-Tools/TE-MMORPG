@@ -39,7 +39,23 @@
           "telegraph": false,
           "description": "Stapelnde Schwächung auf allen; Läuterung entfernt sie, Heiler müssen planen, wen sie wann reinigen."
         }
-      ]
+      ],
+      "loot": {
+        "normal": [
+          "moderstab",
+          "pilzhutkappe",
+          "wurzelstiefel",
+          "ring-der-faeulnis"
+        ],
+        "heroisch": [
+          "moderstab-heroisch",
+          "pilzhutkappe-heroisch",
+          "wurzelstiefel-heroisch",
+          "ring-der-faeulnis-heroisch"
+        ],
+        "mythisch": []
+      },
+      "lootCount": 2
     },
     {
       "id": "die-stummen-waechter",
@@ -67,7 +83,23 @@
           "telegraph": false,
           "description": "Stirbt ein Wächter, rast der andere; beide müssen innerhalb von 10 Sekunden fallen."
         }
-      ]
+      ],
+      "loot": {
+        "normal": [
+          "schild-der-stummen-wacht",
+          "klinge-der-stummen-wacht",
+          "totenwacht-robe",
+          "armschienen-der-waechter"
+        ],
+        "heroisch": [
+          "schild-der-stummen-wacht-heroisch",
+          "klinge-der-stummen-wacht-heroisch",
+          "totenwacht-robe-heroisch",
+          "armschienen-der-waechter-heroisch"
+        ],
+        "mythisch": []
+      },
+      "lootCount": 2
     },
     {
       "id": "der-herzbaum",
@@ -95,7 +127,23 @@
           "telegraph": true,
           "description": "Bei 40 % wächst eine Krone aus Rissdorn. Sie muss zerstört werden, bevor sie sich schließt, sonst heilt sich der Baum vollständig."
         }
-      ]
+      ],
+      "loot": {
+        "normal": [
+          "herzholzstab",
+          "rindenpanzer-des-hains",
+          "blattgewebte-beinkleider",
+          "samen-des-herzbaums"
+        ],
+        "heroisch": [
+          "herzholzstab-heroisch",
+          "rindenpanzer-des-hains-heroisch",
+          "blattgewebte-beinkleider-heroisch",
+          "samen-des-herzbaums-heroisch"
+        ],
+        "mythisch": []
+      },
+      "lootCount": 2
     }
   ]
 }

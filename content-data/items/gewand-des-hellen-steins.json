@@ -1,0 +1,25 @@
+{
+  "id": "gewand-des-hellen-steins",
+  "contentVersion": 1,
+  "name": "Gewand aus hellem Stein",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 10935,
+  "description": "Stoff, der wie Stein aussieht und wie Seide fällt.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "priester"
+    ],
+    "armor": 68,
+    "stats": {
+      "intellekt": 22,
+      "ausdauer": 15,
+      "willenskraft": 12
+    },
+    "armorType": "stoff"
+  }
+}

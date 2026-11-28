@@ -1,0 +1,30 @@
+{
+  "id": "moderstab",
+  "contentVersion": 1,
+  "name": "Moderstab",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 2592,
+  "description": "Ein Pilzgeflecht wächst an ihm entlang und blüht, wenn man heilt.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 18,
+    "requiredLevel": 16,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 12,
+      "ausdauer": 8,
+      "willenskraft": 7
+    },
+    "weapon": {
+      "min": 30,
+      "max": 44,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

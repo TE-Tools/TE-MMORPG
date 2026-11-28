@@ -1,0 +1,30 @@
+{
+  "id": "zollhammer",
+  "contentVersion": 1,
+  "name": "Hammer des Zollwächters",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 1800,
+  "description": "Er wiegt so viel wie ein Mann und fühlt sich leicht an.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 15,
+    "requiredLevel": 13,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 11,
+      "ausdauer": 7,
+      "wucht": 5
+    },
+    "weapon": {
+      "min": 46,
+      "max": 69,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}

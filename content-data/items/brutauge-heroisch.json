@@ -1,0 +1,27 @@
+{
+  "id": "brutauge-heroisch",
+  "contentVersion": 1,
+  "name": "Brutauge (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 2340,
+  "description": "Ein Auge der Brutmutter, in Silber gefasst. Es blinzelt manchmal. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 17,
+    "requiredLevel": 15,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 7,
+      "wucht": 4,
+      "eile": 4
+    },
+    "effect": {
+      "id": "brutsaeure",
+      "text": "Treffer hinterlassen 4 s lang Säure, die die Rüstung des Ziels leicht senkt."
+    }
+  },
+  "heroicOf": "brutauge"
+}

@@ -22,5 +22,39 @@
   ],
   "climaxDungeon": "zollfeste",
   "chronicleHint": "Die Siegelsteine der Pfortenbauer sind keine Bausteine, sondern Teile eines Verschlusses. Jemand kauft sie mit Pfortengold auf.",
-  "summary": "Am Brückenmarkt des Bundes der Brücke treffen Menschen erstmals auf Durgen und Kharun. Gemeinsam schließen sie Risse am Fluss und finden heraus, dass Schmuggler Siegelsteine aus den alten Wachtürmen brechen und an einen unbekannten Käufer verkaufen."
+  "summary": "Am Brückenmarkt des Bundes der Brücke treffen Menschen erstmals auf Durgen und Kharun. Gemeinsam schließen sie Risse am Fluss und finden heraus, dass Schmuggler Siegelsteine aus den alten Wachtürmen brechen und an einen unbekannten Käufer verkaufen.",
+  "cutscenes": [
+    {
+      "id": "szene-brueckenmarkt",
+      "name": "Die einzige Brücke",
+      "trigger": {
+        "type": "ort-erreicht",
+        "zone": "hohe-mark",
+        "place": "Brückenmarkt"
+      },
+      "group": false,
+      "summary": "Menschen, Durgen und Kharun handeln nebeneinander, die Hände nah an den Waffen. Halvard: „Willkommen auf der einzigen Brücke, die noch steht.“"
+    },
+    {
+      "id": "szene-der-erste-fremde",
+      "name": "Der erste Fremde",
+      "trigger": {
+        "type": "quest-angenommen",
+        "quest": "risse-am-fluss"
+      },
+      "group": false,
+      "summary": "Ein Riss bricht zwischen dem Charakter und Hadrik auf. Beide ziehen die Waffen gegeneinander, zögern, und wenden sich gemeinsam dem Riss zu."
+    },
+    {
+      "id": "szene-zollfeste-erwacht",
+      "name": "Der Zollwächter erwacht",
+      "trigger": {
+        "type": "ort-erreicht",
+        "zone": "zollfeste",
+        "place": "Halle des Zollwächters"
+      },
+      "group": true,
+      "summary": "Ein Schmuggler hebelt den letzten Siegelstein aus der Wand, der Steinwächter öffnet die Augen."
+    }
+  ]
 }

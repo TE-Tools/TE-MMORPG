@@ -1,0 +1,25 @@
+{
+  "id": "wurzelstiefel",
+  "contentVersion": 1,
+  "name": "Wurzelstiefel",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 2592,
+  "description": "Sie halten fest, wo andere rutschen.",
+  "equipment": {
+    "slot": "fuesse",
+    "itemLevel": 18,
+    "requiredLevel": 16,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 170,
+    "stats": {
+      "staerke": 7,
+      "ausdauer": 9,
+      "standfestigkeit": 4
+    },
+    "armorType": "platte"
+  }
+}

@@ -39,7 +39,23 @@
           "telegraph": false,
           "description": "Besiegte Tiere stehen nach 20 Sekunden wieder auf, solange der Hirte über 30 % Leben hat."
         }
-      ]
+      ],
+      "loot": {
+        "normal": [
+          "hirtenstab",
+          "steppenreiter-schulterstuecke",
+          "staubgurt",
+          "hirtenhandschuhe"
+        ],
+        "heroisch": [
+          "hirtenstab-heroisch",
+          "steppenreiter-schulterstuecke-heroisch",
+          "staubgurt-heroisch",
+          "hirtenhandschuhe-heroisch"
+        ],
+        "mythisch": []
+      },
+      "lootCount": 2
     },
     {
       "id": "khoru-der-vergessene",
@@ -67,7 +83,23 @@
           "telegraph": false,
           "description": "Geister der Ahnen erscheinen und wirken Zauber; sie müssen unterbrochen werden, sonst heilen sie Khoru."
         }
-      ]
+      ],
+      "loot": {
+        "normal": [
+          "khorus-saebel",
+          "ascheknotenhelm",
+          "gewand-des-vergessens",
+          "ahnenperlenkette"
+        ],
+        "heroisch": [
+          "khorus-saebel-heroisch",
+          "ascheknotenhelm-heroisch",
+          "gewand-des-vergessens-heroisch",
+          "ahnenperlenkette-heroisch"
+        ],
+        "mythisch": []
+      },
+      "lootCount": 2
     },
     {
       "id": "der-erinnerungsfresser",
@@ -95,7 +127,23 @@
           "telegraph": false,
           "description": "Bei 60 % und 30 % erschafft er Abbilder von zwei Spielern mit deren Fähigkeiten."
         }
-      ]
+      ],
+      "loot": {
+        "normal": [
+          "schlund-der-leere",
+          "stab-der-gestohlenen-namen",
+          "leerenbrecher-schild",
+          "ring-der-erinnerung"
+        ],
+        "heroisch": [
+          "schlund-der-leere-heroisch",
+          "stab-der-gestohlenen-namen-heroisch",
+          "leerenbrecher-schild-heroisch",
+          "ring-der-erinnerung-heroisch"
+        ],
+        "mythisch": []
+      },
+      "lootCount": 2
     }
   ]
 }

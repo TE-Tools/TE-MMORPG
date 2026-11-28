@@ -1,0 +1,35 @@
+{
+  "id": "khorus-saebel-heroisch",
+  "contentVersion": 1,
+  "name": "Khorus Säbel (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 4586,
+  "description": "Die Ahnenperlen am Griff tragen keine Namen mehr. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "haupthand",
+    "itemLevel": 23,
+    "requiredLevel": 21,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 8,
+      "ausdauer": 11,
+      "standfestigkeit": 5
+    },
+    "weapon": {
+      "min": 34,
+      "max": 51,
+      "speed": 2.4,
+      "kind": "einhand"
+    },
+    "effect": {
+      "id": "erinnerung",
+      "text": "Alle 30 s ist deine nächste Fähigkeit mit Abklingzeit sofort wieder bereit."
+    }
+  },
+  "heroicOf": "khorus-saebel"
+}

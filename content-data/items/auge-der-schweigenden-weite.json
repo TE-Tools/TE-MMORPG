@@ -1,0 +1,22 @@
+{
+  "id": "auge-der-schweigenden-weite",
+  "contentVersion": 1,
+  "name": "Auge der Schweigenden Weite",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 10935,
+  "description": "Wer hineinsieht, sieht eine leere Welt.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 13,
+      "wucht": 7,
+      "eile": 7
+    }
+  }
+}

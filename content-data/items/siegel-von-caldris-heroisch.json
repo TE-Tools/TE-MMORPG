@@ -1,0 +1,27 @@
+{
+  "id": "siegel-von-caldris-heroisch",
+  "contentVersion": 1,
+  "name": "Siegel von Caldris (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 14216,
+  "description": "Caldris' Siegelring. Das Tor darauf ist geschlossen. Er hat es nie bemerkt. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 29,
+    "requiredLevel": 27,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 16,
+      "wucht": 8,
+      "eile": 8
+    },
+    "effect": {
+      "id": "siegelbruch",
+      "text": "Treffer haben eine Chance, einen Siegelsplitter zu erzeugen, der 8 s lang um dich kreist und Gegner trifft."
+    }
+  },
+  "heroicOf": "siegel-von-caldris"
+}

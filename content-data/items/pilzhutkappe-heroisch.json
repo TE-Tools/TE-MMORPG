@@ -1,0 +1,26 @@
+{
+  "id": "pilzhutkappe-heroisch",
+  "contentVersion": 1,
+  "name": "Pilzhut-Kappe (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 3370,
+  "description": "Sieht lächerlich aus. Fühlt sich mächtig an. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 20,
+    "requiredLevel": 18,
+    "classes": [
+      "priester"
+    ],
+    "armor": 48,
+    "stats": {
+      "intellekt": 13,
+      "ausdauer": 8,
+      "eile": 7
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "pilzhutkappe"
+}

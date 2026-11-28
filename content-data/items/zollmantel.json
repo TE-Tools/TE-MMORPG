@@ -1,0 +1,25 @@
+{
+  "id": "zollmantel",
+  "contentVersion": 1,
+  "name": "Zollmantel",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 1800,
+  "description": "Ein Umhang der Zöllner, aus Stoff, der nicht altert.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 15,
+    "requiredLevel": 13,
+    "classes": [
+      "priester"
+    ],
+    "armor": 34,
+    "stats": {
+      "intellekt": 8,
+      "ausdauer": 5,
+      "willenskraft": 5
+    },
+    "armorType": "stoff"
+  }
+}

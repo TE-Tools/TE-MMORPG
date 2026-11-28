@@ -1,0 +1,35 @@
+{
+  "id": "brannocs-peitschenklinge-heroisch",
+  "contentVersion": 1,
+  "name": "Brannocs Peitschenklinge (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 6500,
+  "description": "Eine Klinge mit einer Kette am Griff. Brannoc hat damit nicht gekämpft. Er hat damit angetrieben. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 23,
+      "ausdauer": 13,
+      "wucht": 10
+    },
+    "weapon": {
+      "min": 79,
+      "max": 118,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "grubengas",
+      "text": "Feuerzauber und Wirbelwind haben eine kleine Chance, eine Gasexplosion auszulösen."
+    }
+  },
+  "heroicOf": "brannocs-peitschenklinge"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "margas-schmugglerklinge-heroisch",
+  "contentVersion": 1,
+  "name": "Margas Schmugglerklinge (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 2340,
+  "description": "Schmal, leicht, mit einem Geheimfach im Griff. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "haupthand",
+    "itemLevel": 17,
+    "requiredLevel": 15,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 6,
+      "ausdauer": 7,
+      "standfestigkeit": 4
+    },
+    "weapon": {
+      "min": 26,
+      "max": 39,
+      "speed": 2.4,
+      "kind": "einhand"
+    },
+    "effect": {
+      "id": "staubfass-zuender",
+      "text": "Kritische Treffer entzünden eine kleine Staubwolke, die Gegner in 5 m trifft."
+    }
+  },
+  "heroicOf": "margas-schmugglerklinge"
+}

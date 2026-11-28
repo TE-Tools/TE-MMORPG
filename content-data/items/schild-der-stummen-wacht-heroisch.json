@@ -1,0 +1,36 @@
+{
+  "id": "schild-der-stummen-wacht-heroisch",
+  "contentVersion": 1,
+  "name": "Schild der Stummen Wacht (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 3370,
+  "description": "Er hat einen Zwilling. Irgendwo. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 20,
+    "requiredLevel": 18,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 290,
+    "stats": {
+      "staerke": 6,
+      "ausdauer": 8,
+      "standfestigkeit": 4
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    },
+    "effect": {
+      "id": "zwillingsschwur",
+      "text": "Wenn ein Gruppenmitglied in 10 m unter 30 % Leben fällt, erhältst du 6 s lang +15 % Rüstung."
+    }
+  },
+  "heroicOf": "schild-der-stummen-wacht"
+}

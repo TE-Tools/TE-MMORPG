@@ -1,0 +1,30 @@
+{
+  "id": "schlund-der-leere",
+  "contentVersion": 1,
+  "name": "Schlund der Leere",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 3528,
+  "description": "Eine Klinge, in der man nichts sieht. Auch kein Spiegelbild.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 21,
+    "requiredLevel": 19,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 16,
+      "ausdauer": 9,
+      "wucht": 6
+    },
+    "weapon": {
+      "min": 63,
+      "max": 94,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}

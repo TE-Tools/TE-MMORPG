@@ -1,0 +1,30 @@
+{
+  "id": "splitter-des-vorboten",
+  "contentVersion": 1,
+  "name": "Splitter des Vorboten",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 10935,
+  "description": "Nicht geschmiedet. Herausgebrochen.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 24,
+      "ausdauer": 15,
+      "wucht": 10
+    },
+    "weapon": {
+      "min": 79,
+      "max": 118,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}

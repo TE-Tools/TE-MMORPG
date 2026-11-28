@@ -1,0 +1,26 @@
+{
+  "id": "hirtenhandschuhe-heroisch",
+  "contentVersion": 1,
+  "name": "Hirtenhandschuhe (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 4586,
+  "description": "Weich, warm, und sie riechen nach Pferd. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 23,
+    "requiredLevel": 21,
+    "classes": [
+      "priester"
+    ],
+    "armor": 41,
+    "stats": {
+      "intellekt": 12,
+      "ausdauer": 8,
+      "eile": 7
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "hirtenhandschuhe"
+}

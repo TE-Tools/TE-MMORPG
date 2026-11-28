@@ -1,0 +1,30 @@
+{
+  "id": "klinge-der-offenen-tuer",
+  "contentVersion": 1,
+  "name": "Klinge der offenen Tür",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 5000,
+  "description": "Auf der Klinge ein offenes Tor. Auf der Rückseite: nichts.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 25,
+    "requiredLevel": 23,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 19,
+      "ausdauer": 11,
+      "wucht": 8
+    },
+    "weapon": {
+      "min": 73,
+      "max": 110,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}

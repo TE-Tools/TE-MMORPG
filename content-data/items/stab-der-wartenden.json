@@ -1,0 +1,30 @@
+{
+  "id": "stab-der-wartenden",
+  "contentVersion": 1,
+  "name": "Stab der Wartenden",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 1800,
+  "description": "800 Jahre lang hat jemand darauf gestützt gewartet.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 15,
+    "requiredLevel": 13,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 10,
+      "ausdauer": 7,
+      "eile": 6
+    },
+    "weapon": {
+      "min": 25,
+      "max": 38,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

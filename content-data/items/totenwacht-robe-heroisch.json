@@ -1,0 +1,26 @@
+{
+  "id": "totenwacht-robe-heroisch",
+  "contentVersion": 1,
+  "name": "Totenwacht-Robe (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 3370,
+  "description": "Eine Grabrobe der Pfortenbauer, mit dem Zeichen eines geschlossenen Tors. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 20,
+    "requiredLevel": 18,
+    "classes": [
+      "priester"
+    ],
+    "armor": 53,
+    "stats": {
+      "intellekt": 14,
+      "ausdauer": 10,
+      "eile": 8
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "totenwacht-robe"
+}

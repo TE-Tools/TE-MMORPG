@@ -1,0 +1,26 @@
+{
+  "id": "mantel-der-stimme-heroisch",
+  "contentVersion": 1,
+  "name": "Mantel der Stimme (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 6500,
+  "description": "Caldris' grauer Mantel. Er lässt ihn zurück, als er durch die Pforte geht. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "priester"
+    ],
+    "armor": 54,
+    "stats": {
+      "intellekt": 17,
+      "ausdauer": 11,
+      "eile": 10
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "mantel-der-stimme"
+}

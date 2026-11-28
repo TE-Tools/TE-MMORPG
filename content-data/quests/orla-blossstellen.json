@@ -26,5 +26,8 @@
     "xp": 7850,
     "copper": 1058,
     "items": []
-  }
+  },
+  "exclusiveWith": [
+    "orla-gegen-die-erwachten"
+  ]
 }

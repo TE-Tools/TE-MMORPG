@@ -1,0 +1,25 @@
+{
+  "id": "helm-der-gebrochenen-siegel",
+  "contentVersion": 1,
+  "name": "Helm der gebrochenen Siegel",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 10935,
+  "description": "Zusammengesetzt aus den Scherben eines Siegelsteins.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 306,
+    "stats": {
+      "staerke": 15,
+      "ausdauer": 20,
+      "standfestigkeit": 9
+    },
+    "armorType": "platte"
+  }
+}

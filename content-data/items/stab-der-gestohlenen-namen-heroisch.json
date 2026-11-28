@@ -1,0 +1,35 @@
+{
+  "id": "stab-der-gestohlenen-namen-heroisch",
+  "contentVersion": 1,
+  "name": "Stab der gestohlenen Namen (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 4586,
+  "description": "Manchmal flüstert er einen Namen. Nie zweimal denselben. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 23,
+    "requiredLevel": 21,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 17,
+      "ausdauer": 11,
+      "eile": 10
+    },
+    "weapon": {
+      "min": 37,
+      "max": 55,
+      "speed": 3,
+      "kind": "stab"
+    },
+    "effect": {
+      "id": "gestohlenes-gesicht",
+      "text": "Kritische Treffer und Heilungen erzeugen kurz ein Abbild, das 20 % des Effekts wiederholt."
+    }
+  },
+  "heroicOf": "stab-der-gestohlenen-namen"
+}

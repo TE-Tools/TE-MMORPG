@@ -1,0 +1,35 @@
+{
+  "id": "klinge-des-opfers-heroisch",
+  "contentVersion": 1,
+  "name": "Klinge des Opfers (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 14216,
+  "description": "Eine schlichte Klinge. Sie ist das Einzige, was er mit hinüber nahm. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "haupthand",
+    "itemLevel": 29,
+    "requiredLevel": 27,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 12,
+      "ausdauer": 16,
+      "standfestigkeit": 7
+    },
+    "weapon": {
+      "min": 42,
+      "max": 63,
+      "speed": 2.4,
+      "kind": "einhand"
+    },
+    "effect": {
+      "id": "letzte-erinnerung",
+      "text": "Einmal je Kampf: Fällt dein Leben unter 20 %, wirst du 4 s lang zur Erinnerung und kannst nicht sterben."
+    }
+  },
+  "heroicOf": "klinge-des-opfers"
+}

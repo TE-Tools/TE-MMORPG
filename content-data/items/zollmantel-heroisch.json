@@ -1,0 +1,26 @@
+{
+  "id": "zollmantel-heroisch",
+  "contentVersion": 1,
+  "name": "Zollmantel (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 2340,
+  "description": "Ein Umhang der Zöllner, aus Stoff, der nicht altert. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 17,
+    "requiredLevel": 15,
+    "classes": [
+      "priester"
+    ],
+    "armor": 37,
+    "stats": {
+      "intellekt": 10,
+      "ausdauer": 6,
+      "willenskraft": 6
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "zollmantel"
+}

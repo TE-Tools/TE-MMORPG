@@ -1,0 +1,27 @@
+{
+  "id": "auge-der-schweigenden-weite-heroisch",
+  "contentVersion": 1,
+  "name": "Auge der Schweigenden Weite (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 14216,
+  "description": "Wer hineinsieht, sieht eine leere Welt. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 29,
+    "requiredLevel": 27,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 16,
+      "wucht": 8,
+      "eile": 8
+    },
+    "effect": {
+      "id": "blick-der-anderen-seite",
+      "text": "Alle 60 s siehst du für 6 s, wohin Gegner als Nächstes treten: Gefahrenzonen erscheinen für dich eine Sekunde früher."
+    }
+  },
+  "heroicOf": "auge-der-schweigenden-weite"
+}

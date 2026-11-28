@@ -1,0 +1,30 @@
+{
+  "id": "klinge-des-opfers",
+  "contentVersion": 1,
+  "name": "Klinge des Opfers",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 10935,
+  "description": "Eine schlichte Klinge. Sie ist das Einzige, was er mit hinüber nahm.",
+  "equipment": {
+    "slot": "haupthand",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 10,
+      "ausdauer": 13,
+      "standfestigkeit": 6
+    },
+    "weapon": {
+      "min": 39,
+      "max": 59,
+      "speed": 2.4,
+      "kind": "einhand"
+    }
+  }
+}

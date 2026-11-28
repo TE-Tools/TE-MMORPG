@@ -1,0 +1,27 @@
+{
+  "id": "samen-des-herzbaums-heroisch",
+  "contentVersion": 1,
+  "name": "Samen des Herzbaums (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 3370,
+  "description": "Ein einziger Samen, in Bernstein eingeschlossen. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 20,
+    "requiredLevel": 18,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 8,
+      "wucht": 5,
+      "eile": 5
+    },
+    "effect": {
+      "id": "herzholz",
+      "text": "Erhaltene Heilung ist um 5 % erhöht; im Nebelhain um 10 %."
+    }
+  },
+  "heroicOf": "samen-des-herzbaums"
+}

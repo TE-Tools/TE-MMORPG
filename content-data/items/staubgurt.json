@@ -1,0 +1,25 @@
+{
+  "id": "staubgurt",
+  "contentVersion": 1,
+  "name": "Staubgurt",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 3528,
+  "description": "Voller Sand, egal wie oft man ihn ausschüttelt.",
+  "equipment": {
+    "slot": "taille",
+    "itemLevel": 21,
+    "requiredLevel": 19,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 192,
+    "stats": {
+      "staerke": 8,
+      "ausdauer": 10,
+      "standfestigkeit": 4
+    },
+    "armorType": "platte"
+  }
+}

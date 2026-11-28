@@ -23,5 +23,28 @@
   ],
   "climaxDungeon": "tiefe-esse",
   "chronicleHint": "Die Erwachten bezahlen die Grabung der Sippe Kaldrun. Ihr Anführer Caldris geht durch die erwachte Pforte nach Ithmar, dem Ziel, das alle Pforten zeigen.",
-  "summary": "In den Eisenzinnen gräbt die Sippe Kaldrun eine Pforte aus, bezahlt von den Erwachten. Der Spieler enttarnt sie, entscheidet über das Schicksal der Vorsteherin Orla und kann nicht verhindern, dass Caldris durch die Pforte nach Ithmar geht."
+  "summary": "In den Eisenzinnen gräbt die Sippe Kaldrun eine Pforte aus, bezahlt von den Erwachten. Der Spieler enttarnt sie, entscheidet über das Schicksal der Vorsteherin Orla und kann nicht verhindern, dass Caldris durch die Pforte nach Ithmar geht.",
+  "cutscenes": [
+    {
+      "id": "szene-orlas-wahl",
+      "name": "Orlas Wahl",
+      "trigger": {
+        "type": "quest-abgeschlossen",
+        "quest": "orlas-wahl"
+      },
+      "group": false,
+      "summary": "Der Charakter legt Orla die Lohnliste hin. Sie liest, lange. Dann reicht sie ihm ihren Vertrag."
+    },
+    {
+      "id": "szene-durch-die-pforte",
+      "name": "Durch die Pforte",
+      "trigger": {
+        "type": "boss-besiegt",
+        "dungeon": "tiefe-esse",
+        "boss": "caldris-stimme-der-tuer"
+      },
+      "group": true,
+      "summary": "Caldris öffnet die Pforte auf das Bild aus dem Prolog, lächelt die Gruppe an und tritt hindurch."
+    }
+  ]
 }

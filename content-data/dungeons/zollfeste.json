@@ -39,7 +39,23 @@
           "telegraph": true,
           "description": "Rauchwolken nehmen die Sicht; wer darin steht, kann kein Ziel auswählen. Die Gruppe muss sich außerhalb sammeln."
         }
-      ]
+      ],
+      "loot": {
+        "normal": [
+          "margas-schmugglerklinge",
+          "rauchgeschwaerzte-handschuhe",
+          "schmugglerstiefel",
+          "margas-goldring"
+        ],
+        "heroisch": [
+          "margas-schmugglerklinge-heroisch",
+          "rauchgeschwaerzte-handschuhe-heroisch",
+          "schmugglerstiefel-heroisch",
+          "margas-goldring-heroisch"
+        ],
+        "mythisch": []
+      },
+      "lootCount": 2
     },
     {
       "id": "rissbrutmutter",
@@ -67,7 +83,23 @@
           "telegraph": false,
           "description": "Bei 50 % platzen alle verbliebenen Säcke gleichzeitig. Wer vorher Säcke gezielt zerstört, macht die Welle kleiner."
         }
-      ]
+      ],
+      "loot": {
+        "normal": [
+          "chitinschild-der-brut",
+          "saeurefeste-beinschienen",
+          "gewand-der-staubgrube",
+          "brutauge"
+        ],
+        "heroisch": [
+          "chitinschild-der-brut-heroisch",
+          "saeurefeste-beinschienen-heroisch",
+          "gewand-der-staubgrube-heroisch",
+          "brutauge-heroisch"
+        ],
+        "mythisch": []
+      },
+      "lootCount": 2
     },
     {
       "id": "der-zollwaechter",
@@ -95,7 +127,23 @@
           "telegraph": true,
           "description": "Eine Lichtwand teilt den Raum. Auf beiden Seiten müssen gleich viele Spieler stehen, sonst schlägt die Schranke auf der volleren Seite ein."
         }
-      ]
+      ],
+      "loot": {
+        "normal": [
+          "zollhammer",
+          "zollhelm",
+          "stab-der-wartenden",
+          "zollmantel"
+        ],
+        "heroisch": [
+          "zollhammer-heroisch",
+          "zollhelm-heroisch",
+          "stab-der-wartenden-heroisch",
+          "zollmantel-heroisch"
+        ],
+        "mythisch": []
+      },
+      "lootCount": 2
     }
   ]
 }

@@ -1,0 +1,26 @@
+{
+  "id": "saeurefeste-beinschienen-heroisch",
+  "contentVersion": 1,
+  "name": "Säurefeste Beinschienen (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 2340,
+  "description": "Die Säure hat Muster in den Stahl geätzt. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "beine",
+    "itemLevel": 17,
+    "requiredLevel": 15,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 232,
+    "stats": {
+      "staerke": 13,
+      "ausdauer": 8,
+      "wucht": 6
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "saeurefeste-beinschienen"
+}

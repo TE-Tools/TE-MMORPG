@@ -1,0 +1,30 @@
+{
+  "id": "hirtenstab",
+  "contentVersion": 1,
+  "name": "Hirtenstab von Khorus Lager",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 3528,
+  "description": "Abgegriffen von Generationen von Hirten.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 21,
+    "requiredLevel": 19,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 14,
+      "ausdauer": 9,
+      "willenskraft": 8
+    },
+    "weapon": {
+      "min": 34,
+      "max": 51,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

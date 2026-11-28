@@ -1,0 +1,26 @@
+{
+  "id": "schulterstuecke-der-verzerrung-heroisch",
+  "contentVersion": 1,
+  "name": "Schulterstücke der Verzerrung (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 14216,
+  "description": "Ihre Form ändert sich, wenn niemand hinsieht. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 29,
+    "requiredLevel": 27,
+    "classes": [
+      "priester"
+    ],
+    "armor": 58,
+    "stats": {
+      "intellekt": 20,
+      "ausdauer": 14,
+      "willenskraft": 12
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "schulterstuecke-der-verzerrung"
+}

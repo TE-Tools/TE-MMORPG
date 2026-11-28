@@ -1,0 +1,35 @@
+{
+  "id": "hammer-der-essenwaechterin-heroisch",
+  "contentVersion": 1,
+  "name": "Hammer der Essenwächterin (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 6500,
+  "description": "Er schlägt im Takt, auch wenn niemand ihn hält. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "haupthand",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 10,
+      "ausdauer": 12,
+      "standfestigkeit": 6
+    },
+    "weapon": {
+      "min": 39,
+      "max": 59,
+      "speed": 2.4,
+      "kind": "einhand"
+    },
+    "effect": {
+      "id": "hammertakt",
+      "text": "Jeder vierte Angriff oder Zauber trifft doppelt."
+    }
+  },
+  "heroicOf": "hammer-der-essenwaechterin"
+}

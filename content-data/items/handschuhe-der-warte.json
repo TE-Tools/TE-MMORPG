@@ -1,0 +1,25 @@
+{
+  "id": "handschuhe-der-warte",
+  "contentVersion": 1,
+  "name": "Handschuhe der Warte",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 10935,
+  "description": "An den Fingerspitzen leuchtet es.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "priester"
+    ],
+    "armor": 48,
+    "stats": {
+      "intellekt": 15,
+      "ausdauer": 10,
+      "eile": 9
+    },
+    "armorType": "stoff"
+  }
+}

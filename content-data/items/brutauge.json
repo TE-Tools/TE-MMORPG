@@ -1,0 +1,22 @@
+{
+  "id": "brutauge",
+  "contentVersion": 1,
+  "name": "Brutauge",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 1800,
+  "description": "Ein Auge der Brutmutter, in Silber gefasst. Es blinzelt manchmal.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 15,
+    "requiredLevel": 13,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 6,
+      "wucht": 3,
+      "eile": 3
+    }
+  }
+}

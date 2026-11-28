@@ -1,0 +1,26 @@
+{
+  "id": "glutpanzer-heroisch",
+  "contentVersion": 1,
+  "name": "Glutpanzer der Esse (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 6500,
+  "description": "In den Stahl ist Licht geschmiedet. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 340,
+    "stats": {
+      "staerke": 23,
+      "ausdauer": 13,
+      "wucht": 10
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "glutpanzer"
+}

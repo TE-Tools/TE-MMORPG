@@ -1,0 +1,35 @@
+{
+  "id": "stab-der-wartenden-heroisch",
+  "contentVersion": 1,
+  "name": "Stab der Wartenden (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 2340,
+  "description": "800 Jahre lang hat jemand darauf gestützt gewartet. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 17,
+    "requiredLevel": 15,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 12,
+      "ausdauer": 8,
+      "eile": 7
+    },
+    "weapon": {
+      "min": 28,
+      "max": 42,
+      "speed": 3,
+      "kind": "stab"
+    },
+    "effect": {
+      "id": "zollrecht",
+      "text": "Alle 20 s blockt der nächste Treffer gegen dich 30 % zusätzlichen Schaden."
+    }
+  },
+  "heroicOf": "stab-der-wartenden"
+}

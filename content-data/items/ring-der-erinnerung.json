@@ -1,0 +1,22 @@
+{
+  "id": "ring-der-erinnerung",
+  "contentVersion": 1,
+  "name": "Ring der Erinnerung",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 3528,
+  "description": "Wer ihn dreht, erinnert sich an den ersten Tag in Falkenrast.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 21,
+    "requiredLevel": 19,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 9,
+      "wucht": 4,
+      "eile": 4
+    }
+  }
+}

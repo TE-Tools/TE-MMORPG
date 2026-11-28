@@ -1,0 +1,26 @@
+{
+  "id": "gewand-des-hellen-steins-heroisch",
+  "contentVersion": 1,
+  "name": "Gewand aus hellem Stein (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 14216,
+  "description": "Stoff, der wie Stein aussieht und wie Seide fällt. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 29,
+    "requiredLevel": 27,
+    "classes": [
+      "priester"
+    ],
+    "armor": 72,
+    "stats": {
+      "intellekt": 26,
+      "ausdauer": 18,
+      "willenskraft": 14
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "gewand-des-hellen-steins"
+}

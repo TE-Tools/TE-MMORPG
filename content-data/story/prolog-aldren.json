@@ -23,5 +23,61 @@
   ],
   "climaxDungeon": "versunkene-pforte",
   "chronicleHint": "Eine Pforte der Pfortenbauer erwacht und zeigt ein Ziel, das auf keiner Karte steht.",
-  "summary": "Seit in der Ruine ein blaues Licht leuchtet, ist der Wald unruhig und die Expedition der Sternwacht verstummt. Der Spieler versorgt die Stadt und die Expedition und folgt der Spur des verschollenen Expeditionsleiters in die Tiefe."
+  "summary": "Seit in der Ruine ein blaues Licht leuchtet, ist der Wald unruhig und die Expedition der Sternwacht verstummt. Der Spieler versorgt die Stadt und die Expedition und folgt der Spur des verschollenen Expeditionsleiters in die Tiefe.",
+  "cutscenes": [
+    {
+      "id": "szene-ankunft-falkenrast",
+      "name": "Ankunft in Falkenrast",
+      "trigger": {
+        "type": "ort-erreicht",
+        "zone": "falkenrast",
+        "place": "Stadttor"
+      },
+      "group": false,
+      "summary": "Abenddämmerung über dem Graufichtenwald, über der Ruine pulsiert ein blaues Licht. Der Charakter kommt die Straße herauf, Rudger Falk mustert ihn."
+    },
+    {
+      "id": "szene-erstes-pfortenlicht",
+      "name": "Das erste Pfortenlicht",
+      "trigger": {
+        "type": "quest-abgeschlossen",
+        "quest": "blaues-fell"
+      },
+      "group": false,
+      "summary": "Das Wolfsfell auf Elwines Tisch leuchtet im Takt des Lichts über der Ruine. „Pfortenlicht.“"
+    },
+    {
+      "id": "szene-erster-teleport",
+      "name": "Der erste Sprung",
+      "trigger": {
+        "type": "ort-erreicht",
+        "zone": "graufichtenwald",
+        "place": "Außenposten der Expedition"
+      },
+      "group": false,
+      "summary": "Der Kreis flammt auf, der Charakter landet stolpernd am Außenposten. Jorik und zwei Erschöpfte schauen auf."
+    },
+    {
+      "id": "szene-aldrics-besessenheit",
+      "name": "Aldric hört zu",
+      "trigger": {
+        "type": "ort-erreicht",
+        "zone": "versunkene-pforte",
+        "place": "Überflutete Halle"
+      },
+      "group": true,
+      "summary": "Aldric kniet vor der Pforte und schreibt im Takt eines Flüsterns. Seine Augen leuchten blau: „Ihr kommt zu spät. Die Tür ist schon offen.“"
+    },
+    {
+      "id": "szene-das-kartenlose-ziel",
+      "name": "Das kartenlose Ziel",
+      "trigger": {
+        "type": "boss-besiegt",
+        "dungeon": "versunkene-pforte",
+        "boss": "fluesterer-jenseits"
+      },
+      "group": true,
+      "summary": "Die Pforte stabilisiert sich und zeigt eine Wachstation aus hellem Stein unter einem Himmel ohne Sterne. „Das gibt es auf keiner Karte.“"
+    }
+  ]
 }

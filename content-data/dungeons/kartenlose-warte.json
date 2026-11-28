@@ -39,7 +39,23 @@
           "telegraph": false,
           "description": "Bei 60 % und 30 % erwachen zwei kleinere Wachen, die die Gruppe gleichzeitig angreifen."
         }
-      ]
+      ],
+      "loot": {
+        "normal": [
+          "torwache-schild",
+          "torwache-schulterplatten",
+          "gewand-des-hellen-steins",
+          "handschuhe-der-warte"
+        ],
+        "heroisch": [
+          "torwache-schild-heroisch",
+          "torwache-schulterplatten-heroisch",
+          "gewand-des-hellen-steins-heroisch",
+          "handschuhe-der-warte-heroisch"
+        ],
+        "mythisch": []
+      },
+      "lootCount": 3
     },
     {
       "id": "caldris-der-gestaerkte",
@@ -67,7 +83,23 @@
           "telegraph": true,
           "description": "Caldris öffnet kleine Pforten, durch die Gegner der Anderen Seite treten; jede Pforte muss von drei Spielern geschlossen werden."
         }
-      ]
+      ],
+      "loot": {
+        "normal": [
+          "siegelbrecher",
+          "stab-des-stillen-chors",
+          "helm-der-gebrochenen-siegel",
+          "siegel-von-caldris"
+        ],
+        "heroisch": [
+          "siegelbrecher-heroisch",
+          "stab-des-stillen-chors-heroisch",
+          "helm-der-gebrochenen-siegel-heroisch",
+          "siegel-von-caldris-heroisch"
+        ],
+        "mythisch": []
+      },
+      "lootCount": 3
     },
     {
       "id": "der-letzte-pfortenbauer",
@@ -95,7 +127,23 @@
           "telegraph": true,
           "description": "Bei 30 % erlebt die Gruppe den Pfortenfall: Alle Pforten im Raum erlöschen nacheinander, man muss zur letzten leuchtenden laufen."
         }
-      ]
+      ],
+      "loot": {
+        "normal": [
+          "stab-des-letzten-waechters",
+          "klinge-des-opfers",
+          "beinkleid-des-zwielichts",
+          "ring-der-pfortenbauer"
+        ],
+        "heroisch": [
+          "stab-des-letzten-waechters-heroisch",
+          "klinge-des-opfers-heroisch",
+          "beinkleid-des-zwielichts-heroisch",
+          "ring-der-pfortenbauer-heroisch"
+        ],
+        "mythisch": []
+      },
+      "lootCount": 3
     },
     {
       "id": "vorbote-der-anderen-seite",
@@ -123,7 +171,23 @@
           "telegraph": false,
           "description": "Bei 50 % zeigt der Vorbote seine zweite Gestalt; Tanks müssen einen Teil der Gruppe vor seinen Blicken schützen."
         }
-      ]
+      ],
+      "loot": {
+        "normal": [
+          "splitter-des-vorboten",
+          "auge-der-schweigenden-weite",
+          "schulterstuecke-der-verzerrung",
+          "panzer-gegen-die-leere"
+        ],
+        "heroisch": [
+          "splitter-des-vorboten-heroisch",
+          "auge-der-schweigenden-weite-heroisch",
+          "schulterstuecke-der-verzerrung-heroisch",
+          "panzer-gegen-die-leere-heroisch"
+        ],
+        "mythisch": []
+      },
+      "lootCount": 3
     }
   ]
 }

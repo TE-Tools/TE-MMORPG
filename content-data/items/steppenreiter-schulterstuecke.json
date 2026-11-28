@@ -1,0 +1,25 @@
+{
+  "id": "steppenreiter-schulterstuecke",
+  "contentVersion": 1,
+  "name": "Steppenreiter-Schulterstücke",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 3528,
+  "description": "Mit Pferdehaar verziert.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 21,
+    "requiredLevel": 19,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 220,
+    "stats": {
+      "staerke": 13,
+      "ausdauer": 8,
+      "wucht": 5
+    },
+    "armorType": "platte"
+  }
+}

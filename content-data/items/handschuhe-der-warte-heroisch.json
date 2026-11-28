@@ -1,0 +1,26 @@
+{
+  "id": "handschuhe-der-warte-heroisch",
+  "contentVersion": 1,
+  "name": "Handschuhe der Warte (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 14216,
+  "description": "An den Fingerspitzen leuchtet es. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 29,
+    "requiredLevel": 27,
+    "classes": [
+      "priester"
+    ],
+    "armor": 51,
+    "stats": {
+      "intellekt": 18,
+      "ausdauer": 12,
+      "eile": 11
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "handschuhe-der-warte"
+}

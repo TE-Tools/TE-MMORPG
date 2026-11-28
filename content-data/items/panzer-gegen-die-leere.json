@@ -1,0 +1,25 @@
+{
+  "id": "panzer-gegen-die-leere",
+  "contentVersion": 1,
+  "name": "Panzer gegen die Leere",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 10935,
+  "description": "Die Durgen, Velthari, Kharun und Menschen der Expedition haben ihn gemeinsam geschmiedet.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 340,
+    "stats": {
+      "staerke": 17,
+      "ausdauer": 22,
+      "standfestigkeit": 10
+    },
+    "armorType": "platte"
+  }
+}

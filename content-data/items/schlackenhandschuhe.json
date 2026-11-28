@@ -1,0 +1,25 @@
+{
+  "id": "schlackenhandschuhe",
+  "contentVersion": 1,
+  "name": "Schlackenhandschuhe",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 5000,
+  "description": "Hält man sie in Wasser, zischt es.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 25,
+    "requiredLevel": 23,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 223,
+    "stats": {
+      "staerke": 13,
+      "ausdauer": 8,
+      "wucht": 5
+    },
+    "armorType": "platte"
+  }
+}

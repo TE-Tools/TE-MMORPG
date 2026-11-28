@@ -1,0 +1,31 @@
+{
+  "id": "schlackenschild",
+  "contentVersion": 1,
+  "name": "Schlackenschild",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 5000,
+  "description": "Glüht im Dunkeln. Wird nie kalt.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 25,
+    "requiredLevel": 23,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 350,
+    "stats": {
+      "staerke": 7,
+      "ausdauer": 9,
+      "standfestigkeit": 4
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    }
+  }
+}

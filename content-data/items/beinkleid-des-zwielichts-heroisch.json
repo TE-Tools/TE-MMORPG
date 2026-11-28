@@ -1,0 +1,26 @@
+{
+  "id": "beinkleid-des-zwielichts-heroisch",
+  "contentVersion": 1,
+  "name": "Beinkleid des Zwielichts (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 14216,
+  "description": "Halb hier, halb dort. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "beine",
+    "itemLevel": 29,
+    "requiredLevel": 27,
+    "classes": [
+      "priester"
+    ],
+    "armor": 72,
+    "stats": {
+      "intellekt": 26,
+      "ausdauer": 18,
+      "eile": 14
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "beinkleid-des-zwielichts"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "siegelbrecher-heroisch",
+  "contentVersion": 1,
+  "name": "Siegelbrecher (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 14216,
+  "description": "Die Waffe, mit der Caldris die Wächter von Ithmar umgedreht hat. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 29,
+    "requiredLevel": 27,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 29,
+      "ausdauer": 18,
+      "wucht": 12
+    },
+    "weapon": {
+      "min": 84,
+      "max": 126,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "siegelbruch",
+      "text": "Treffer haben eine Chance, einen Siegelsplitter zu erzeugen, der 8 s lang um dich kreist und Gegner trifft."
+    }
+  },
+  "heroicOf": "siegelbrecher"
+}

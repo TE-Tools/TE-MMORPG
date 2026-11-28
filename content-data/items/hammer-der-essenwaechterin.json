@@ -1,0 +1,30 @@
+{
+  "id": "hammer-der-essenwaechterin",
+  "contentVersion": 1,
+  "name": "Hammer der Essenwächterin",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 5000,
+  "description": "Er schlägt im Takt, auch wenn niemand ihn hält.",
+  "equipment": {
+    "slot": "haupthand",
+    "itemLevel": 25,
+    "requiredLevel": 23,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 8,
+      "ausdauer": 10,
+      "standfestigkeit": 5
+    },
+    "weapon": {
+      "min": 36,
+      "max": 55,
+      "speed": 2.4,
+      "kind": "einhand"
+    }
+  }
+}

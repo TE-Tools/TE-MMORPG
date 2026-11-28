@@ -1,0 +1,25 @@
+{
+  "id": "schmugglerstiefel",
+  "contentVersion": 1,
+  "name": "Stiefel der Uferhöhlen",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 1800,
+  "description": "Lautlos auf nassem Stein.",
+  "equipment": {
+    "slot": "fuesse",
+    "itemLevel": 15,
+    "requiredLevel": 13,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 147,
+    "stats": {
+      "staerke": 8,
+      "ausdauer": 5,
+      "wucht": 3
+    },
+    "armorType": "platte"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "margas-goldring-heroisch",
+  "contentVersion": 1,
+  "name": "Margas Goldring (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 2340,
+  "description": "Pfortengold, zu einem Ring geschmolzen. Er ist kalt. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 17,
+    "requiredLevel": 15,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 7,
+      "wucht": 4,
+      "eile": 4
+    },
+    "effect": {
+      "id": "staubfass-zuender",
+      "text": "Kritische Treffer entzünden eine kleine Staubwolke, die Gegner in 5 m trifft."
+    }
+  },
+  "heroicOf": "margas-goldring"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "rindenpanzer-des-hains-heroisch",
+  "contentVersion": 1,
+  "name": "Rindenpanzer des Hains (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 3370,
+  "description": "Platte, aber mit Rinde verflochten. Die Velthari tragen kein Metall. Das hier ist ein Kompromiss. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 20,
+    "requiredLevel": 18,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 264,
+    "stats": {
+      "staerke": 11,
+      "ausdauer": 14,
+      "standfestigkeit": 6
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "rindenpanzer-des-hains"
+}

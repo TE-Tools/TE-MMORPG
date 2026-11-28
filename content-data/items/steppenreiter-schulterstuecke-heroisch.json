@@ -1,0 +1,26 @@
+{
+  "id": "steppenreiter-schulterstuecke-heroisch",
+  "contentVersion": 1,
+  "name": "Steppenreiter-Schulterstücke (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 4586,
+  "description": "Mit Pferdehaar verziert. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 23,
+    "requiredLevel": 21,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 237,
+    "stats": {
+      "staerke": 16,
+      "ausdauer": 10,
+      "wucht": 6
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "steppenreiter-schulterstuecke"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "essenschuerze",
+  "contentVersion": 1,
+  "name": "Essenschürze der Pfortenbauer",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 5000,
+  "description": "Feuerfester Stoff, der keine Hitze durchlässt.",
+  "equipment": {
+    "slot": "taille",
+    "itemLevel": 25,
+    "requiredLevel": 23,
+    "classes": [
+      "priester"
+    ],
+    "armor": 45,
+    "stats": {
+      "intellekt": 12,
+      "ausdauer": 8,
+      "willenskraft": 7
+    },
+    "armorType": "stoff"
+  }
+}

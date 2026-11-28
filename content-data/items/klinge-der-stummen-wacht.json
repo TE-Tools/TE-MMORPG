@@ -1,0 +1,30 @@
+{
+  "id": "klinge-der-stummen-wacht",
+  "contentVersion": 1,
+  "name": "Klinge der Stummen Wacht",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 2592,
+  "description": "Die Klinge trägt Namen, die niemand mehr lesen kann.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 18,
+    "requiredLevel": 16,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 14,
+      "ausdauer": 8,
+      "wucht": 5
+    },
+    "weapon": {
+      "min": 54,
+      "max": 82,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}

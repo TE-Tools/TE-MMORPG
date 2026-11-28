@@ -1,0 +1,27 @@
+{
+  "id": "ring-der-faeulnis-heroisch",
+  "contentVersion": 1,
+  "name": "Ring der Fäulnis (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 3370,
+  "description": "Ein Ring aus versteinertem Holz. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 20,
+    "requiredLevel": 18,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 8,
+      "wucht": 5,
+      "eile": 5
+    },
+    "effect": {
+      "id": "sporengriff",
+      "text": "Heilungen hinterlassen 4 s lang Sporen, die Gegner im Umkreis verlangsamen."
+    }
+  },
+  "heroicOf": "ring-der-faeulnis"
+}

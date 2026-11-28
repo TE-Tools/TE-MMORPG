@@ -1,0 +1,35 @@
+{
+  "id": "schlund-der-leere-heroisch",
+  "contentVersion": 1,
+  "name": "Schlund der Leere (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 4586,
+  "description": "Eine Klinge, in der man nichts sieht. Auch kein Spiegelbild. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 23,
+    "requiredLevel": 21,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 19,
+      "ausdauer": 11,
+      "wucht": 7
+    },
+    "weapon": {
+      "min": 68,
+      "max": 102,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "gestohlenes-gesicht",
+      "text": "Kritische Treffer und Heilungen erzeugen kurz ein Abbild, das 20 % des Effekts wiederholt."
+    }
+  },
+  "heroicOf": "schlund-der-leere"
+}

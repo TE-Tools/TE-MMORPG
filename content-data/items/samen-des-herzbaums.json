@@ -1,0 +1,22 @@
+{
+  "id": "samen-des-herzbaums",
+  "contentVersion": 1,
+  "name": "Samen des Herzbaums",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 2592,
+  "description": "Ein einziger Samen, in Bernstein eingeschlossen.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 18,
+    "requiredLevel": 16,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 7,
+      "wucht": 4,
+      "eile": 4
+    }
+  }
+}

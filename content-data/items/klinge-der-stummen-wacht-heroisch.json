@@ -1,0 +1,35 @@
+{
+  "id": "klinge-der-stummen-wacht-heroisch",
+  "contentVersion": 1,
+  "name": "Klinge der Stummen Wacht (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 3370,
+  "description": "Die Klinge trägt Namen, die niemand mehr lesen kann. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 20,
+    "requiredLevel": 18,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 17,
+      "ausdauer": 10,
+      "wucht": 6
+    },
+    "weapon": {
+      "min": 60,
+      "max": 90,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "zwillingsschwur",
+      "text": "Wenn ein Gruppenmitglied in 10 m unter 30 % Leben fällt, erhältst du 6 s lang +15 % Rüstung."
+    }
+  },
+  "heroicOf": "klinge-der-stummen-wacht"
+}

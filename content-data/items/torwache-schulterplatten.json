@@ -1,0 +1,25 @@
+{
+  "id": "torwache-schulterplatten",
+  "contentVersion": 1,
+  "name": "Schulterplatten der Torwache",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 10935,
+  "description": "Die Platten summen leise, wenn man still steht.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 272,
+    "stats": {
+      "staerke": 19,
+      "ausdauer": 12,
+      "wucht": 8
+    },
+    "armorType": "platte"
+  }
+}

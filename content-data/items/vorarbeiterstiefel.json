@@ -1,0 +1,25 @@
+{
+  "id": "vorarbeiterstiefel",
+  "contentVersion": 1,
+  "name": "Stiefel des Vorarbeiters",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 5000,
+  "description": "Schwer, eisenbeschlagen, unbequem.",
+  "equipment": {
+    "slot": "fuesse",
+    "itemLevel": 25,
+    "requiredLevel": 23,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 223,
+    "stats": {
+      "staerke": 9,
+      "ausdauer": 12,
+      "standfestigkeit": 5
+    },
+    "armorType": "platte"
+  }
+}

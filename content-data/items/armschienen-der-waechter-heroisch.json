@@ -1,0 +1,26 @@
+{
+  "id": "armschienen-der-waechter-heroisch",
+  "contentVersion": 1,
+  "name": "Armschienen der Wächter (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 3370,
+  "description": "Leicht angelaufen, nie gebrochen. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "handgelenke",
+    "itemLevel": 20,
+    "requiredLevel": 18,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 145,
+    "stats": {
+      "staerke": 8,
+      "ausdauer": 5,
+      "wucht": 4
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "armschienen-der-waechter"
+}

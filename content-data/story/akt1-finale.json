@@ -18,5 +18,39 @@
   ],
   "climaxDungeon": "kartenlose-warte",
   "chronicleHint": "Die Pfortenbauer haben die Pforten absichtlich verschlossen und sich selbst geopfert, um das Siegel zu halten. Mehr Siegelsteine fehlen, als die Erwachten gestohlen haben können.",
-  "summary": "Der Bund der Brücke führt eine Expedition aus allen vier Völkern durch die Pforte nach Ithmar. Dort trifft sie auf den letzten Pfortenbauer und den ersten Vorboten der Anderen Seite."
+  "summary": "Der Bund der Brücke führt eine Expedition aus allen vier Völkern durch die Pforte nach Ithmar. Dort trifft sie auf den letzten Pfortenbauer und den ersten Vorboten der Anderen Seite.",
+  "cutscenes": [
+    {
+      "id": "szene-vier-voelker",
+      "name": "Vier Völker",
+      "trigger": {
+        "type": "quest-abgeschlossen",
+        "quest": "die-expedition-der-voelker"
+      },
+      "group": true,
+      "summary": "Am Brückenmarkt sammelt sich die Expedition aller vier Völker. Zum ersten Mal seit 800 Jahren gehen sie gemeinsam."
+    },
+    {
+      "id": "szene-sie-blieben-dahinter",
+      "name": "Sie blieben dahinter",
+      "trigger": {
+        "type": "boss-besiegt",
+        "dungeon": "kartenlose-warte",
+        "boss": "der-letzte-pfortenbauer"
+      },
+      "group": true,
+      "summary": "Der letzte Pfortenbauer berührt die Hand des Gruppenanführers: „Wir schlossen die Tür, und wir blieben dahinter.“"
+    },
+    {
+      "id": "szene-akt-1-ende",
+      "name": "Leere Fassungen",
+      "trigger": {
+        "type": "boss-besiegt",
+        "dungeon": "kartenlose-warte",
+        "boss": "vorbote-der-anderen-seite"
+      },
+      "group": true,
+      "summary": "Auf dem Boden liegen leere Siegelfassungen, viel mehr, als die Erwachten gestohlen haben können. Am Himmel flackern weitere Pforten."
+    }
+  ]
 }

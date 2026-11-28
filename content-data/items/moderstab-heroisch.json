@@ -1,0 +1,35 @@
+{
+  "id": "moderstab-heroisch",
+  "contentVersion": 1,
+  "name": "Moderstab (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 3370,
+  "description": "Ein Pilzgeflecht wächst an ihm entlang und blüht, wenn man heilt. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 20,
+    "requiredLevel": 18,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 14,
+      "ausdauer": 10,
+      "willenskraft": 8
+    },
+    "weapon": {
+      "min": 32,
+      "max": 49,
+      "speed": 3,
+      "kind": "stab"
+    },
+    "effect": {
+      "id": "sporengriff",
+      "text": "Heilungen hinterlassen 4 s lang Sporen, die Gegner im Umkreis verlangsamen."
+    }
+  },
+  "heroicOf": "moderstab"
+}

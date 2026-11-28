@@ -1,0 +1,25 @@
+{
+  "id": "beinkleid-des-zwielichts",
+  "contentVersion": 1,
+  "name": "Beinkleid des Zwielichts",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 10935,
+  "description": "Halb hier, halb dort.",
+  "equipment": {
+    "slot": "beine",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "priester"
+    ],
+    "armor": 68,
+    "stats": {
+      "intellekt": 22,
+      "ausdauer": 15,
+      "eile": 12
+    },
+    "armorType": "stoff"
+  }
+}

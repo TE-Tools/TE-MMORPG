@@ -1,0 +1,26 @@
+{
+  "id": "torwache-schulterplatten-heroisch",
+  "contentVersion": 1,
+  "name": "Schulterplatten der Torwache (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 14216,
+  "description": "Die Platten summen leise, wenn man still steht. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 29,
+    "requiredLevel": 27,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 289,
+    "stats": {
+      "staerke": 23,
+      "ausdauer": 14,
+      "wucht": 10
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "torwache-schulterplatten"
+}

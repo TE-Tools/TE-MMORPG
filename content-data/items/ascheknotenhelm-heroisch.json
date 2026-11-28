@@ -1,0 +1,26 @@
+{
+  "id": "ascheknotenhelm-heroisch",
+  "contentVersion": 1,
+  "name": "Ascheknoten-Helm (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 4586,
+  "description": "In den Helm sind Ascheknoten eingeflochten, wie bei einem Ältesten. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 23,
+    "requiredLevel": 21,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 267,
+    "stats": {
+      "staerke": 17,
+      "ausdauer": 11,
+      "wucht": 7
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "ascheknotenhelm"
+}

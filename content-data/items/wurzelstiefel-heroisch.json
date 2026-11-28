@@ -1,0 +1,26 @@
+{
+  "id": "wurzelstiefel-heroisch",
+  "contentVersion": 1,
+  "name": "Wurzelstiefel (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 3370,
+  "description": "Sie halten fest, wo andere rutschen. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "fuesse",
+    "itemLevel": 20,
+    "requiredLevel": 18,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 185,
+    "stats": {
+      "staerke": 8,
+      "ausdauer": 11,
+      "standfestigkeit": 5
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "wurzelstiefel"
+}

@@ -23,5 +23,29 @@
   ],
   "climaxDungeon": "schweigendes-lager",
   "chronicleHint": "Eine Gruppe aus allen Völkern nennt sich ‚die Erwachten‘. Sie halten das Siegel der Pfortenbauer für ein Gefängnis und tragen den Namen Ithmar auf ihren Amuletten.",
-  "summary": "In der Glutsteppe verstummen die Ahnen der Kharun. Der Spieler gewinnt das Vertrauen des Weißen Zelts, hört das letzte Wort eines Ahnen und stößt auf die Erwachten, die ein ganzes Lager in einen Riss gestürzt haben."
+  "summary": "In der Glutsteppe verstummen die Ahnen der Kharun. Der Spieler gewinnt das Vertrauen des Weißen Zelts, hört das letzte Wort eines Ahnen und stößt auf die Erwachten, die ein ganzes Lager in einen Riss gestürzt haben.",
+  "cutscenes": [
+    {
+      "id": "szene-der-letzte-ahne",
+      "name": "Der letzte Ahne",
+      "trigger": {
+        "type": "ort-erreicht",
+        "zone": "glutsteppe",
+        "place": "Ahnenhügel"
+      },
+      "group": false,
+      "summary": "Yasnas Feuer flammt ein letztes Mal auf. Ein Ahne sieht den Charakter an: „Hütet euch vor denen, die die Tür lieben.“"
+    },
+    {
+      "id": "szene-das-leere-lager",
+      "name": "Das leere Lager",
+      "trigger": {
+        "type": "ort-erreicht",
+        "zone": "schweigendes-lager",
+        "place": "Lagereingang"
+      },
+      "group": true,
+      "summary": "Feuer brennen, Menschen sitzen daran und bewegen sich nicht. Sand rieselt aus ihren Händen."
+    }
+  ]
 }

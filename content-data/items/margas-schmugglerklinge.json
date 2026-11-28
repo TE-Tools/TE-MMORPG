@@ -1,0 +1,30 @@
+{
+  "id": "margas-schmugglerklinge",
+  "contentVersion": 1,
+  "name": "Margas Schmugglerklinge",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 1800,
+  "description": "Schmal, leicht, mit einem Geheimfach im Griff.",
+  "equipment": {
+    "slot": "haupthand",
+    "itemLevel": 15,
+    "requiredLevel": 13,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 5,
+      "ausdauer": 6,
+      "standfestigkeit": 3
+    },
+    "weapon": {
+      "min": 23,
+      "max": 35,
+      "speed": 2.4,
+      "kind": "einhand"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "stab-des-stillen-chors",
+  "contentVersion": 1,
+  "name": "Stab des Stillen Chors",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 10935,
+  "description": "Wenn man ihn hebt, verstummt ringsum jedes Geräusch.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 22,
+      "ausdauer": 15,
+      "eile": 12
+    },
+    "weapon": {
+      "min": 42,
+      "max": 64,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

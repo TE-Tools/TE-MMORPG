@@ -1,0 +1,25 @@
+{
+  "id": "funkenrobe",
+  "contentVersion": 1,
+  "name": "Funkenrobe",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 5000,
+  "description": "Funken tanzen über den Saum, ohne ihn zu verbrennen.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 25,
+    "requiredLevel": 23,
+    "classes": [
+      "priester"
+    ],
+    "armor": 64,
+    "stats": {
+      "intellekt": 17,
+      "ausdauer": 11,
+      "eile": 9
+    },
+    "armorType": "stoff"
+  }
+}

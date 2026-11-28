@@ -1,0 +1,26 @@
+{
+  "id": "blattgewebte-beinkleider-heroisch",
+  "contentVersion": 1,
+  "name": "Blattgewebte Beinkleider (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 3370,
+  "description": "Die Blätter welken nie. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "beine",
+    "itemLevel": 20,
+    "requiredLevel": 18,
+    "classes": [
+      "priester"
+    ],
+    "armor": 53,
+    "stats": {
+      "intellekt": 14,
+      "ausdauer": 10,
+      "willenskraft": 8
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "blattgewebte-beinkleider"
+}

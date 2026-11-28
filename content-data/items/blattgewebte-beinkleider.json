@@ -1,0 +1,25 @@
+{
+  "id": "blattgewebte-beinkleider",
+  "contentVersion": 1,
+  "name": "Blattgewebte Beinkleider",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 2592,
+  "description": "Die Blätter welken nie.",
+  "equipment": {
+    "slot": "beine",
+    "itemLevel": 18,
+    "requiredLevel": 16,
+    "classes": [
+      "priester"
+    ],
+    "armor": 48,
+    "stats": {
+      "intellekt": 12,
+      "ausdauer": 8,
+      "willenskraft": 7
+    },
+    "armorType": "stoff"
+  }
+}

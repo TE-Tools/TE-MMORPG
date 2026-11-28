@@ -1,0 +1,35 @@
+{
+  "id": "herzholzstab-heroisch",
+  "contentVersion": 1,
+  "name": "Herzholzstab (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 3370,
+  "description": "Geschnitten aus einem Ast des Herzbaums, mit Nerits Erlaubnis. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 20,
+    "requiredLevel": 18,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 14,
+      "ausdauer": 10,
+      "eile": 8
+    },
+    "weapon": {
+      "min": 32,
+      "max": 49,
+      "speed": 3,
+      "kind": "stab"
+    },
+    "effect": {
+      "id": "herzholz",
+      "text": "Erhaltene Heilung ist um 5 % erhöht; im Nebelhain um 10 %."
+    }
+  },
+  "heroicOf": "herzholzstab"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "margas-goldring",
+  "contentVersion": 1,
+  "name": "Margas Goldring",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 1800,
+  "description": "Pfortengold, zu einem Ring geschmolzen. Er ist kalt.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 15,
+    "requiredLevel": 13,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 6,
+      "wucht": 3,
+      "eile": 3
+    }
+  }
+}

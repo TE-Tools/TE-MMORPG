@@ -1,0 +1,25 @@
+{
+  "id": "totenwacht-robe",
+  "contentVersion": 1,
+  "name": "Totenwacht-Robe",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 2592,
+  "description": "Eine Grabrobe der Pfortenbauer, mit dem Zeichen eines geschlossenen Tors.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 18,
+    "requiredLevel": 16,
+    "classes": [
+      "priester"
+    ],
+    "armor": 48,
+    "stats": {
+      "intellekt": 12,
+      "ausdauer": 8,
+      "eile": 7
+    },
+    "armorType": "stoff"
+  }
+}

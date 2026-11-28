@@ -1,0 +1,22 @@
+{
+  "id": "schlackenring",
+  "contentVersion": 1,
+  "name": "Schlackenring",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 5000,
+  "description": "Darin eingeschlossen: ein Splitter Siegelstein.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 25,
+    "requiredLevel": 23,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 10,
+      "wucht": 5,
+      "eile": 5
+    }
+  }
+}

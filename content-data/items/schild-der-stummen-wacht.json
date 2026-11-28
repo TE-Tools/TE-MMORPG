@@ -1,0 +1,31 @@
+{
+  "id": "schild-der-stummen-wacht",
+  "contentVersion": 1,
+  "name": "Schild der Stummen Wacht",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 2592,
+  "description": "Er hat einen Zwilling. Irgendwo.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 18,
+    "requiredLevel": 16,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 267,
+    "stats": {
+      "staerke": 5,
+      "ausdauer": 7,
+      "standfestigkeit": 3
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    }
+  }
+}

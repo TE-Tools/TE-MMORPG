@@ -1,0 +1,26 @@
+{
+  "id": "funkenrobe-heroisch",
+  "contentVersion": 1,
+  "name": "Funkenrobe (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 6500,
+  "description": "Funken tanzen über den Saum, ohne ihn zu verbrennen. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "priester"
+    ],
+    "armor": 68,
+    "stats": {
+      "intellekt": 20,
+      "ausdauer": 13,
+      "eile": 11
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "funkenrobe"
+}

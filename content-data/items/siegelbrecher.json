@@ -1,0 +1,30 @@
+{
+  "id": "siegelbrecher",
+  "contentVersion": 1,
+  "name": "Siegelbrecher",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 10935,
+  "description": "Die Waffe, mit der Caldris die Wächter von Ithmar umgedreht hat.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 24,
+      "ausdauer": 15,
+      "wucht": 10
+    },
+    "weapon": {
+      "min": 79,
+      "max": 118,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "lohnbuch-der-erwachten-heroisch",
+  "contentVersion": 1,
+  "name": "Lohnbuch der Erwachten (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 6500,
+  "description": "Ein Buch voller Namen und Zahlen. Ein Priester liest darin Gebete für die, die darin stehen. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 11,
+      "ausdauer": 7,
+      "willenskraft": 6
+    },
+    "effect": {
+      "id": "grubengas",
+      "text": "Feuerzauber und Wirbelwind haben eine kleine Chance, eine Gasexplosion auszulösen."
+    }
+  },
+  "heroicOf": "lohnbuch-der-erwachten"
+}

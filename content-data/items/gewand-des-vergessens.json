@@ -1,0 +1,25 @@
+{
+  "id": "gewand-des-vergessens",
+  "contentVersion": 1,
+  "name": "Gewand des Vergessens",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 3528,
+  "description": "Wer es trägt, erinnert sich an Dinge, die er nie erlebt hat.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 21,
+    "requiredLevel": 19,
+    "classes": [
+      "priester"
+    ],
+    "armor": 55,
+    "stats": {
+      "intellekt": 14,
+      "ausdauer": 9,
+      "willenskraft": 8
+    },
+    "armorType": "stoff"
+  }
+}

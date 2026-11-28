@@ -1,0 +1,25 @@
+{
+  "id": "essenwaechter-beinschienen",
+  "contentVersion": 1,
+  "name": "Beinschienen der Essenwacht",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 5000,
+  "description": "800 Jahre lang an derselben Stelle gestanden.",
+  "equipment": {
+    "slot": "beine",
+    "itemLevel": 25,
+    "requiredLevel": 23,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 318,
+    "stats": {
+      "staerke": 13,
+      "ausdauer": 17,
+      "standfestigkeit": 8
+    },
+    "armorType": "platte"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "hirtenstab-heroisch",
+  "contentVersion": 1,
+  "name": "Hirtenstab von Khorus Lager (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 4586,
+  "description": "Abgegriffen von Generationen von Hirten. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 23,
+    "requiredLevel": 21,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 17,
+      "ausdauer": 11,
+      "willenskraft": 10
+    },
+    "weapon": {
+      "min": 37,
+      "max": 55,
+      "speed": 3,
+      "kind": "stab"
+    },
+    "effect": {
+      "id": "stampede",
+      "text": "Ansturm und Lichtschritt lassen 3 s lang eine Staubspur, die Gegner verlangsamt."
+    }
+  },
+  "heroicOf": "hirtenstab"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "chitinschild-der-brut",
+  "contentVersion": 1,
+  "name": "Chitinschild der Brut",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 1800,
+  "description": "Aus dem Panzer der Brutmutter, noch leicht klebrig.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 15,
+    "requiredLevel": 13,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 231,
+    "stats": {
+      "staerke": 4,
+      "ausdauer": 6,
+      "standfestigkeit": 2
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    }
+  }
+}

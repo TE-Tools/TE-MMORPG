@@ -30,5 +30,8 @@
     "xp": 8200,
     "copper": 1152,
     "items": []
-  }
+  },
+  "exclusiveWith": [
+    "orla-blossstellen"
+  ]
 }

@@ -1,0 +1,35 @@
+{
+  "id": "klinge-der-offenen-tuer-heroisch",
+  "contentVersion": 1,
+  "name": "Klinge der offenen Tür (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 6500,
+  "description": "Auf der Klinge ein offenes Tor. Auf der Rückseite: nichts. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 23,
+      "ausdauer": 13,
+      "wucht": 10
+    },
+    "weapon": {
+      "min": 79,
+      "max": 118,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "stimme-der-tuer",
+      "text": "Alle 45 s kannst du für 3 s in das Licht der Pforte treten und bist dabei unverwundbar."
+    }
+  },
+  "heroicOf": "klinge-der-offenen-tuer"
+}

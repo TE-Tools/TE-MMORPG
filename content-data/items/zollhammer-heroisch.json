@@ -1,0 +1,35 @@
+{
+  "id": "zollhammer-heroisch",
+  "contentVersion": 1,
+  "name": "Hammer des Zollwächters (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 2340,
+  "description": "Er wiegt so viel wie ein Mann und fühlt sich leicht an. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 17,
+    "requiredLevel": 15,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 13,
+      "ausdauer": 8,
+      "wucht": 6
+    },
+    "weapon": {
+      "min": 52,
+      "max": 78,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "zollrecht",
+      "text": "Alle 20 s blockt der nächste Treffer gegen dich 30 % zusätzlichen Schaden."
+    }
+  },
+  "heroicOf": "zollhammer"
+}

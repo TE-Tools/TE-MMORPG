@@ -1,0 +1,25 @@
+{
+  "id": "hirtenhandschuhe",
+  "contentVersion": 1,
+  "name": "Hirtenhandschuhe",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 3528,
+  "description": "Weich, warm, und sie riechen nach Pferd.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 21,
+    "requiredLevel": 19,
+    "classes": [
+      "priester"
+    ],
+    "armor": 38,
+    "stats": {
+      "intellekt": 10,
+      "ausdauer": 7,
+      "eile": 6
+    },
+    "armorType": "stoff"
+  }
+}

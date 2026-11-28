@@ -1,0 +1,30 @@
+{
+  "id": "brannocs-peitschenklinge",
+  "contentVersion": 1,
+  "name": "Brannocs Peitschenklinge",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 5000,
+  "description": "Eine Klinge mit einer Kette am Griff. Brannoc hat damit nicht gekämpft. Er hat damit angetrieben.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 25,
+    "requiredLevel": 23,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 19,
+      "ausdauer": 11,
+      "wucht": 8
+    },
+    "weapon": {
+      "min": 73,
+      "max": 110,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}

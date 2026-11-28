@@ -1,0 +1,30 @@
+{
+  "id": "caldris-tuerstab",
+  "contentVersion": 1,
+  "name": "Caldris' Türstab",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 5000,
+  "description": "Ein Stab aus Pfortengold. Wer ihn trägt, hört eine Tür, die sich öffnet.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 25,
+    "requiredLevel": 23,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 17,
+      "ausdauer": 11,
+      "willenskraft": 9
+    },
+    "weapon": {
+      "min": 40,
+      "max": 59,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

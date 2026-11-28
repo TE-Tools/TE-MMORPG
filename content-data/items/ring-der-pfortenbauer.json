@@ -1,0 +1,22 @@
+{
+  "id": "ring-der-pfortenbauer",
+  "contentVersion": 1,
+  "name": "Ring der Pfortenbauer",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 10935,
+  "description": "„Wir schlossen die Tür.“ Eingraviert, innen.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 13,
+      "wucht": 7,
+      "eile": 7
+    }
+  }
+}

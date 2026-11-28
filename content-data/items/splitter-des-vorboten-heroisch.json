@@ -1,0 +1,35 @@
+{
+  "id": "splitter-des-vorboten-heroisch",
+  "contentVersion": 1,
+  "name": "Splitter des Vorboten (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 14216,
+  "description": "Nicht geschmiedet. Herausgebrochen. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 29,
+    "requiredLevel": 27,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 29,
+      "ausdauer": 18,
+      "wucht": 12
+    },
+    "weapon": {
+      "min": 84,
+      "max": 126,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "blick-der-anderen-seite",
+      "text": "Alle 60 s siehst du für 6 s, wohin Gegner als Nächstes treten: Gefahrenzonen erscheinen für dich eine Sekunde früher."
+    }
+  },
+  "heroicOf": "splitter-des-vorboten"
+}

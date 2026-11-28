@@ -1,0 +1,25 @@
+{
+  "id": "armschienen-der-waechter",
+  "contentVersion": 1,
+  "name": "Armschienen der Wächter",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 2592,
+  "description": "Leicht angelaufen, nie gebrochen.",
+  "equipment": {
+    "slot": "handgelenke",
+    "itemLevel": 18,
+    "requiredLevel": 16,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 133,
+    "stats": {
+      "staerke": 7,
+      "ausdauer": 4,
+      "wucht": 3
+    },
+    "armorType": "platte"
+  }
+}

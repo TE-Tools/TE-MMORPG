@@ -1,0 +1,25 @@
+{
+  "id": "rindenpanzer-des-hains",
+  "contentVersion": 1,
+  "name": "Rindenpanzer des Hains",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 2592,
+  "description": "Platte, aber mit Rinde verflochten. Die Velthari tragen kein Metall. Das hier ist ein Kompromiss.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 18,
+    "requiredLevel": 16,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 242,
+    "stats": {
+      "staerke": 9,
+      "ausdauer": 12,
+      "standfestigkeit": 5
+    },
+    "armorType": "platte"
+  }
+}

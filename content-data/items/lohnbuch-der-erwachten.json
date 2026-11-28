@@ -1,0 +1,24 @@
+{
+  "id": "lohnbuch-der-erwachten",
+  "contentVersion": 1,
+  "name": "Lohnbuch der Erwachten",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 5000,
+  "description": "Ein Buch voller Namen und Zahlen. Ein Priester liest darin Gebete für die, die darin stehen.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 25,
+    "requiredLevel": 23,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 9,
+      "ausdauer": 6,
+      "willenskraft": 5
+    }
+  }
+}

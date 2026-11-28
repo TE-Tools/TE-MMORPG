@@ -1,0 +1,27 @@
+{
+  "id": "ring-der-pfortenbauer-heroisch",
+  "contentVersion": 1,
+  "name": "Ring der Pfortenbauer (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 14216,
+  "description": "„Wir schlossen die Tür.“ Eingraviert, innen. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 29,
+    "requiredLevel": 27,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 16,
+      "wucht": 8,
+      "eile": 8
+    },
+    "effect": {
+      "id": "letzte-erinnerung",
+      "text": "Einmal je Kampf: Fällt dein Leben unter 20 %, wirst du 4 s lang zur Erinnerung und kannst nicht sterben."
+    }
+  },
+  "heroicOf": "ring-der-pfortenbauer"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "gewand-der-staubgrube",
+  "contentVersion": 1,
+  "name": "Gewand der Staubgrube",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 1800,
+  "description": "Ein Grubengewand, das die Hände der Heiler sauber hält.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 15,
+    "requiredLevel": 13,
+    "classes": [
+      "priester"
+    ],
+    "armor": 42,
+    "stats": {
+      "intellekt": 10,
+      "ausdauer": 7,
+      "willenskraft": 6
+    },
+    "armorType": "stoff"
+  }
+}

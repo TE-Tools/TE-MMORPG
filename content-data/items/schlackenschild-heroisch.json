@@ -1,0 +1,36 @@
+{
+  "id": "schlackenschild-heroisch",
+  "contentVersion": 1,
+  "name": "Schlackenschild (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 6500,
+  "description": "Glüht im Dunkeln. Wird nie kalt. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 374,
+    "stats": {
+      "staerke": 8,
+      "ausdauer": 11,
+      "standfestigkeit": 5
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    },
+    "effect": {
+      "id": "glutkern",
+      "text": "Treffer gegen dich erhitzen dich; bei 5 Stapeln stößt du eine Glutwelle aus."
+    }
+  },
+  "heroicOf": "schlackenschild"
+}

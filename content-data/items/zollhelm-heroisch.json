@@ -1,0 +1,26 @@
+{
+  "id": "zollhelm-heroisch",
+  "contentVersion": 1,
+  "name": "Zollhelm der Pfortenbauer (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 2340,
+  "description": "Über dem Visier ein Zeichen: eine Waage und ein Tor. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 17,
+    "requiredLevel": 15,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 208,
+    "stats": {
+      "staerke": 8,
+      "ausdauer": 11,
+      "standfestigkeit": 5
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "zollhelm"
+}

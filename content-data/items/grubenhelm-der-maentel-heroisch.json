@@ -1,0 +1,26 @@
+{
+  "id": "grubenhelm-der-maentel-heroisch",
+  "contentVersion": 1,
+  "name": "Grubenhelm der Grauen Mäntel (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 6500,
+  "description": "Mit einer Lampe, die blau brennt. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "priester"
+    ],
+    "armor": 61,
+    "stats": {
+      "intellekt": 18,
+      "ausdauer": 12,
+      "eile": 10
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "grubenhelm-der-maentel"
+}

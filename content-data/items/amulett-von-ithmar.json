@@ -1,0 +1,22 @@
+{
+  "id": "amulett-von-ithmar",
+  "contentVersion": 1,
+  "name": "Amulett von Ithmar",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 5000,
+  "description": "Ein Amulett der Erwachten. Das Wort darauf hat sich verändert: Es heißt jetzt ‚Warte‘.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 25,
+    "requiredLevel": 23,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 10,
+      "wucht": 5,
+      "eile": 5
+    }
+  }
+}

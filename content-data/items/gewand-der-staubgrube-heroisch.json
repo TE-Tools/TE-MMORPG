@@ -1,0 +1,26 @@
+{
+  "id": "gewand-der-staubgrube-heroisch",
+  "contentVersion": 1,
+  "name": "Gewand der Staubgrube (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 2340,
+  "description": "Ein Grubengewand, das die Hände der Heiler sauber hält. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 17,
+    "requiredLevel": 15,
+    "classes": [
+      "priester"
+    ],
+    "armor": 46,
+    "stats": {
+      "intellekt": 12,
+      "ausdauer": 8,
+      "willenskraft": 7
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "gewand-der-staubgrube"
+}

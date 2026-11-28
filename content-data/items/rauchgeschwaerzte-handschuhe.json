@@ -1,0 +1,25 @@
+{
+  "id": "rauchgeschwaerzte-handschuhe",
+  "contentVersion": 1,
+  "name": "Rauchgeschwärzte Handschuhe",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 1800,
+  "description": "Riechen noch nach Rissstaub und Lampenöl.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 15,
+    "requiredLevel": 13,
+    "classes": [
+      "priester"
+    ],
+    "armor": 29,
+    "stats": {
+      "intellekt": 7,
+      "ausdauer": 5,
+      "eile": 4
+    },
+    "armorType": "stoff"
+  }
+}

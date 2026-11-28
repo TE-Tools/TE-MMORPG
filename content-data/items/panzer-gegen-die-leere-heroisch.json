@@ -1,0 +1,26 @@
+{
+  "id": "panzer-gegen-die-leere-heroisch",
+  "contentVersion": 1,
+  "name": "Panzer gegen die Leere (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 14216,
+  "description": "Die Durgen, Velthari, Kharun und Menschen der Expedition haben ihn gemeinsam geschmiedet. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 29,
+    "requiredLevel": 27,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 361,
+    "stats": {
+      "staerke": 20,
+      "ausdauer": 26,
+      "standfestigkeit": 12
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "panzer-gegen-die-leere"
+}

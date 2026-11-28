@@ -1,0 +1,26 @@
+{
+  "id": "staubgurt-heroisch",
+  "contentVersion": 1,
+  "name": "Staubgurt (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 4586,
+  "description": "Voller Sand, egal wie oft man ihn ausschüttelt. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "taille",
+    "itemLevel": 23,
+    "requiredLevel": 21,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 207,
+    "stats": {
+      "staerke": 10,
+      "ausdauer": 12,
+      "standfestigkeit": 5
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "staubgurt"
+}

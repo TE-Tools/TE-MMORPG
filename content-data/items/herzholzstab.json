@@ -1,0 +1,30 @@
+{
+  "id": "herzholzstab",
+  "contentVersion": 1,
+  "name": "Herzholzstab",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 2592,
+  "description": "Geschnitten aus einem Ast des Herzbaums, mit Nerits Erlaubnis.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 18,
+    "requiredLevel": 16,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 12,
+      "ausdauer": 8,
+      "eile": 7
+    },
+    "weapon": {
+      "min": 30,
+      "max": 44,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

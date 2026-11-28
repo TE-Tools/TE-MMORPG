@@ -1,0 +1,26 @@
+{
+  "id": "rauchgeschwaerzte-handschuhe-heroisch",
+  "contentVersion": 1,
+  "name": "Rauchgeschwärzte Handschuhe (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 2340,
+  "description": "Riechen noch nach Rissstaub und Lampenöl. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 17,
+    "requiredLevel": 15,
+    "classes": [
+      "priester"
+    ],
+    "armor": 32,
+    "stats": {
+      "intellekt": 8,
+      "ausdauer": 6,
+      "eile": 5
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "rauchgeschwaerzte-handschuhe"
+}
