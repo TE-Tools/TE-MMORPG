@@ -306,6 +306,158 @@ in jedem Volk sitzt jemand, der davon weiß. **Haken für Akt II: Wer bricht das
 2. Raid 1 mit 10 Spielern als Abschluss von Akt I: **passt**.
 3. Die Erwachten als spielbares Volk: **erst viel später, vielleicht**. Bis dahin bleiben sie Gegenspieler.
 
+### Datenstand Akt I (28.11.2026)
+
+Akt I liegt vollständig als Daten in `content-data/` (Kapitel `akt1-hohe-mark`, `akt1-nebelhain`,
+`akt1-glutsteppe`, `akt1-eisenzinnen`, `akt1-finale`). Beim Ausarbeiten entstandene Namen, die ab
+jetzt gelten:
+
+| Rolle | Name | Wo |
+|---|---|---|
+| Sprecher des Bundes der Brücke | **Halvard Esch** (Mensch) | Brückenmarkt, Hohe Mark |
+| Kreismagierin des Bundes, verließ die Sternwacht | **Ysolde Farn** | Brückenmarkt |
+| Durgen-Grenzer, erster Kontakt | **Hadrik Felsgrat** | Hohe Mark |
+| Hauptfrau der aldrischen Grenzwacht | **Adela von Harrwald** | Hohe Mark |
+| Velthari-Gelehrte, liest die Pfortenbauer-Schrift | **Lioren Tauwind** | Nebelhain |
+| Kharun-Geisterseherin | **Yasna** | Glutsteppe |
+| Ältester des Weißen Zelts | **Altan Sturmmähne** | Glutsteppe |
+| Vorsteherin der Sippe Kaldrun | **Orla Kaldrun** | Eisenzinnen |
+| Anführer der Erwachten in Akt I | **Caldris, Stimme der Tür** | Tiefe Esse, Ithmar |
+| Bund-Posten | Corwin Ahle (Nebelrand), Dorja Salzfeuer (Steppe), Hulda Breitstein (Berg) | |
+
+**Fäden, die Akt II aufnimmt:** Benno Grieß und die Begleitwache (Schuld und Vergebung),
+Ysolde gegen die Sternwacht (Teleporte nur für Aldren), Orlas Entscheidung (gespeichert),
+mehr leere Siegelfassungen in Ithmar, als die Erwachten gestohlen haben können.
+
+## Akt II: Zersplitterung (Stufe 25–40) – Entwurf 1, 28.11.2026
+
+> **Status:** Entwurf von mmorpg-2a, noch nicht von Thomas bestätigt (Rückfrageliste).
+
+### Worum es geht
+In Ithmar hat der Spieler gelernt, dass die Pfortenbauer sich selbst eingeschlossen haben, um das
+Siegel zu halten. Das Siegel hat **vier Hauptsiegel**, je eines im Herzland jedes Volkes, versteckt
+in etwas, das das Volk für heilig hält, ohne zu wissen, warum: der Sternenstein der Sternwacht, der
+Mutterbaum der Velthari, das Ewige Feuer der Kharun, der Ahnenamboss der Durgen.
+
+Akt II führt in die **Herzländer der vier Völker**. Überall sammelt jemand Siegelsteine, und es sind
+nicht nur die Erwachten: In jedem Volk gibt es Mächtige, die glauben, wer das Siegel öffnet, könne
+die Kraft der Anderen Seite beherrschen. Gemeinsam bilden sie den **Stillen Rat**. Die Erwachten
+sind ihre Werkzeuge, nicht ihre Herren.
+
+Der Spieler reist als **Gesandter des Bundes der Brücke**. Er ist überall Gast und nirgends zu Hause,
+und er muss Entscheidungen treffen, die Völker verärgern. Diese Entscheidungen werden gespeichert
+(Regel 3) und bereiten die späteren Bündnisse vor (E11).
+
+### Kapitel 5: Die Silbermark (Stufe 25–29) – Aldren
+**Gebiet:** Das Kernland von Aldren um die Hauptstadt **Hohenkron**, Weinberge, Ritterburgen, die
+große Akademie der Sternwacht.
+**Handlung:** Elwine bittet den Spieler, in der Akademie Fürsprache für den Bund zu halten. Der
+Hochmagister der Sternwacht, **Severin Aurel**, empfängt ihn freundlich und will die Siegelsteine,
+die der Bund gefunden hat, „sicher verwahren“. Mit Ysoldes Hilfe findet der Spieler heraus, dass
+Severin damit ein Teleportnetz nur für Aldren bauen will und dafür den Sternenstein, das Hauptsiegel
+von Aldren, anzapft.
+**Dungeon:** **Die Sternkammer** (5 Spieler) unter der Akademie. Endboss ist ein Wächterkonstrukt,
+das Severin mit gestohlenen Siegelsteinen umgebaut hat.
+**Chronik:** Es gibt vier Hauptsiegel. Der Sternenstein ist eines davon.
+
+### Kapitel 6: Der Tiefwald (Stufe 29–33) – Velthari
+**Gebiet:** Der uralte Wald der Velthari um den **Mutterbaum**, Baumstädte in den Kronen,
+Nebelmoore.
+**Handlung:** Der Ältestenrat der Velthari will alle Pforten zerstören, damit nie wieder etwas
+hindurchkommt. Lioren erkennt den Fehler: Wer die Pforten zerstört, zerstört auch das Siegel.
+Ratsälteste **Maerith Silberrinde** treibt den Plan voran. Sie gehört zum Stillen Rat und weiß
+genau, was sie tut.
+**Dungeon:** **Die Wurzelkrone** (5 Spieler) im Inneren des Mutterbaums.
+**Entscheidung:** Den Ältestenrat öffentlich warnen (Velthari gespalten) oder Maerith heimlich
+aufhalten (die Wahrheit bleibt verborgen).
+**Chronik:** Der Stille Rat hat Mitglieder in jedem Volk.
+
+### Kapitel 7: Das Tal der tausend Feuer (Stufe 32–36) – Kharun
+**Gebiet:** Das Herzland der Kharun, ein großes Tal mit Lagerfeuern aller Sippen, heiße Quellen, das
+**Ewige Feuer**, das nie erlöschen darf.
+**Handlung:** Ein junger Khan, **Temujar Rotmähne**, eint die Sippen für einen Krieg gegen Aldren.
+Sein Berater flüstert ihm ein, das Ewige Feuer gebe dem, der es löscht, die Kraft aller Ahnen.
+Yasna und Altan versuchen den Krieg zu verhindern. Benno Grieß erscheint als Bote Rudgers und kann
+die Kharun überzeugen, dass Aldren keinen Krieg will (wenn der Spieler ihm im Akt I geholfen hat).
+**Dungeon:** **Die Glutgrotte** (5 Spieler) unter dem Ewigen Feuer.
+**PvP (später, E12):** Am Talausgang liegt die Burg **Rotwacht**, umstritten zwischen Kharun und Aldren.
+**Chronik:** Der Berater des Khans ist ein Erwachter, aber seine Befehle kommen vom Stillen Rat.
+
+### Kapitel 8: Die Grauen Tiefen (Stufe 36–40) – Durgen
+**Gebiet:** Die unterirdischen Hallen der Durgen, Brücken über Lavaflüsse, die Schmiede des
+Königs mit dem **Ahnenamboss**.
+**Handlung:** Der Durgen-König liegt im Sterben, und seine Nachfolger streiten um den Thron. Orla
+Kaldrun (je nach Entscheidung in Akt I Verbündete oder Gegnerin) deckt auf, dass **Thane Gorvald
+Eisenhand** den Ahnenamboss zerschlagen will, um die Krone zu gewinnen. Gorvald ist der Kopf des
+Stillen Rats.
+**Dungeon:** **Die Königsschmiede** (5 Spieler).
+**Chronik:** Der Stille Rat will alle vier Hauptsiegel gleichzeitig brechen.
+
+### Finale Akt II: Raid „Die Halle des Stillen Rats“ (Stufe 40, 10 Spieler)
+Der Rat trifft sich in einer Pfortenbauer-Halle, die nur über alle vier Hauptsiegel erreichbar ist.
+Bosse: die vier Ratsmitglieder (Severin, Maerith, der Berater des Khans, Gorvald), einzeln und am
+Ende gemeinsam. **Abschluss:** Der Rat ist zerschlagen, aber ein Hauptsiegel bricht. Eine große
+Pforte öffnet sich dauerhaft und zeigt Wege in Regionen, die seit 800 Jahren niemand betreten hat.
+**Haken für Akt III:** Hinter der Pforte liegt das Land der Pfortenbauer.
+
+## Akt III: Jenseits der Pforten (Stufe 40–55) – Entwurf 1, 28.11.2026
+
+### Worum es geht
+Durch die gebrochene Pforte erreichen die Völker die **Ruinenstädte der Pfortenbauer**, ein Land
+zwischen Vaelmar und der Anderen Seite. Alle Völker schicken Expeditionen. Der Bund der Brücke
+gründet dort die einzige neutrale Siedlung, **Brückenkopf**. Die Völker wetteifern um das Wissen
+der Pfortenbauer, und erstmals gibt es PvP-Gebiete, in denen Völker um Pfortenbauer-Festungen
+kämpfen (E12, später).
+
+Die große Frage verschiebt sich: **Was war die Andere Seite, bevor sie eingesperrt wurde?**
+
+### Kapitel 9: Saelen, die Gläserne Stadt (Stufe 40–45)
+Eine Stadt, die im Moment des Pfortenfalls erstarrt ist: Menschen aus Licht, mitten in der
+Bewegung eingefroren. Wer sie berührt, sieht ihre letzten Sekunden (Chroniksteine).
+**Dungeon:** **Das Archiv von Saelen**. **Chronik:** Die Pfortenbauer kannten die Andere Seite
+lange vor dem Pfortenfall. Sie haben dort geforscht.
+
+### Kapitel 10: Die Schwebenden Gärten von Ondar (Stufe 45–50)
+Riesige Gärten auf schwebenden Felsen, verwildert. Hier züchteten die Pfortenbauer Leben aus der
+Anderen Seite. Die Wesen sind entkommen und haben sich vermischt.
+**Dungeon:** **Die Brutstätte**. **Chronik:** Die Andere Seite war einmal eine Welt wie Vaelmar.
+Sie wurde von etwas verzehrt, und die Pfortenbauer haben die Tür dorthin selbst geöffnet.
+
+### Kapitel 11: Vel Karoth, die Stadt am Rand (Stufe 50–55)
+Die letzte Stadt der Pfortenbauer, halb von der Anderen Seite verschlungen. Hier wurde der
+Pfortenfall beschlossen. Caldris taucht wieder auf. Er hat erkannt, dass die Erwachten belogen
+wurden, und bittet den Spieler um Hilfe (Entscheidung: vertrauen oder nicht).
+**Dungeon:** **Der Saal des Beschlusses**.
+**Finale Akt III:** Raid **„Das Tor von Vel Karoth“** (Stufe 55, 20 Spieler). Die Gruppe schließt
+das Tor, durch das die Andere Seite ins Pfortenland drängt, und findet den Weg zum Herz des
+Pfortennetzes.
+
+## Akt IV: Das Siegel (Stufe 55–60) – Entwurf 1, 28.11.2026
+
+### Kapitel 12: Das Herz des Netzes (Stufe 55–58)
+Der Knotenpunkt, an dem alle Pforten zusammenlaufen. Ein Ort aus schwebenden Ringen und Licht.
+Hier muss das Siegel neu geschmiedet werden, mit einem Siegelstein **aus jedem Volk** und dem
+Willen aller vier. Das gelingt nur, wenn der Spieler in den Akten I bis III Vertrauen in allen
+Völkern aufgebaut hat. Der Bund der Brücke wird zur Stimme aller.
+**Dungeon:** **Die Ringe des Netzes**.
+
+### Kapitel 13: Die Schweigende Weite (Stufe 58–60)
+Der Spieler betritt kurz die **Andere Seite** selbst: eine leere, stille Welt, die einmal voller
+Leben war. Hier lebt **der Hunger**, das Wesen, das sie verzehrt hat.
+**Endgame-Raid:** **„Das Siegel“** (Stufe 60, 20 Spieler, normal, heroisch, mythisch). Letzter
+Boss ist der Hunger. Er wird nicht vernichtet, sondern erneut eingeschlossen. Diesmal halten alle
+vier Völker gemeinsam das Siegel, nicht ein einzelnes Volk, das sich opfert.
+
+**Abschluss der Hauptgeschichte:** Das Siegel hält. Die Pforten bleiben offen, aber bewacht. Das
+Misstrauen zwischen den Völkern ist nicht verschwunden. In Erweiterungen verbünden sich je zwei
+Völker, und die Frage lautet: Wer bewacht die Wächter?
+
+### Zu klären mit Thomas (Akt II–IV)
+1. Passt die Idee, dass in jedem Volk Mächtige zum Stillen Rat gehören (nicht nur „böse Fremde“)?
+2. Raidgrößen: Akt II 10 Spieler, Akt III 20, Endgame 20 mit Mythisch?
+3. Soll das Ende („alle vier Völker halten das Siegel gemeinsam“) so bleiben, obwohl sich in
+   Erweiterungen je zwei Völker verbünden?
+
 ## Zwischensequenzen (E18) – Entwurf 1, 28.11.2026
 
 Szenen laufen in Echtzeit in der Engine. Der **eigene Charakter** ist zu sehen, in Dungeons und
