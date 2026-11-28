@@ -1,0 +1,37 @@
+# Entscheidungen
+
+## Getroffen
+
+| Datum | Nr. | Entscheidung | Begründung |
+|---|---|---|---|
+| 28.11.2026 | – | PostgreSQL für alle dauerhaften Daten | Wunsch Thomas; zuverlässig, Transaktionen, kostenlos |
+| 28.11.2026 | – | Erste Welt ist eine echte, atmosphärische Stadt (Gasthaus, Marktplatz, Magierturm, Umgebung), keine Testkarte | Wunsch Thomas |
+| 28.11.2026 | – | Projektordner `D:\MMORPG\TE-MMORPG` (nicht OneDrive), Repo `TE-Tools/TE-MMORPG` | Wunsch Thomas: Arbeitsordner `D:\MMORPG`; Unterordner, weil dort schon RunesOfMagic und aion liegen |
+| 28.11.2026 | E1 | **Unreal Engine 5. Die KI bedient die Engine selbst** über Kommandozeile, Python-Skripte im Editor und Screenshots. Thomas macht nichts Technisches von Hand. | Thomas: „Ich kann nichts selber machen.“ Siehe [02-Technologie.md](02-Technologie.md), Abschnitt „Wie die KI Unreal bedient“ |
+| 28.11.2026 | E2 | Backend in TypeScript/Node mit Hono | Vorschlag angenommen |
+| 28.11.2026 | E3 | Valkey statt Redis | Vorschlag angenommen |
+| 28.11.2026 | E4 | Codename „Portalis“ | Thomas: „passt so“ |
+| 28.11.2026 | E5 | **Klassischer MMORPG-Stil** (stilisiert, nicht fotorealistisch) | Thomas |
+| 28.11.2026 | E6 | MVP-Klassen: Krieger (Tank/Nahkampf), Priester (Heiler/Fernkampf) | Thomas: ja |
+| 28.11.2026 | E7 | Mehrspieler ab Phase 1 | Vorschlag angenommen |
+| 28.11.2026 | E8 | Git-Repo `TE-Tools/TE-MMORPG` mit Git LFS; Commit und Push der Unterlagen freigegeben | Thomas |
+| 28.11.2026 | E9 | **Budget 0 €.** Nur kostenlose Werkzeuge und frei nutzbare Grafik (CC0); keine neue SSD, die Engine kommt nach `G:\UnrealEngine` (außerhalb von OneDrive, ~208 GB frei) | Thomas: „gar keins“ |
+
+## Was Thomas trotzdem einmalig selbst tun muss
+
+Ganz ohne Thomas geht es an wenigen Stellen nicht, weil dort **seine** Zustimmung oder **sein**
+Konto gefragt ist. Das darf und kann die KI nicht für ihn erledigen:
+
+1. **Epic-Games-Konto mit GitHub verknüpfen** und dabei der Unreal-Lizenz zustimmen
+   (einmalig, ca. 5 Minuten im Browser). Erst danach darf das GitHub-Konto `TE-Tools` den
+   Quellcode der Engine herunterladen.
+2. **„Ja“ klicken**, wenn Windows beim Installieren von Visual Studio und Docker nach
+   Administratorrechten fragt.
+3. Später: **Spielen und sagen, wie es sich anfühlt.** Das kann keine KI ersetzen.
+
+## Offen
+
+| Nr. | Frage | Stand |
+|---|---|---|
+| – | Name des Spiels | später; Codename reicht vorerst |
+| – | Weltgeschichte, Völker, erste Region | Entwurf durch die KI in `docs/design/`, Abnahme durch Thomas |

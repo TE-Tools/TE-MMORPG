@@ -1,0 +1,31 @@
+# Unreal Engine – Zwischendateien
+game/Binaries/
+game/Intermediate/
+game/Saved/
+game/DerivedDataCache/
+game/Plugins/*/Binaries/
+game/Plugins/*/Intermediate/
+*.sln
+*.VC.db
+*.opensdf
+*.sdf
+*.suo
+.vs/
+.idea/
+
+# Node / Backend
+node_modules/
+dist/
+coverage/
+
+# Geheimnisse – nie ins Repo
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Sonstiges
+.DS_Store
+Thumbs.db
+*.log
