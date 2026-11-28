@@ -15,7 +15,8 @@
 | 28.11.2026 | E6 | MVP-Klassen: Krieger (Tank/Nahkampf), Priester (Heiler/Fernkampf) | Thomas: ja |
 | 28.11.2026 | E7 | Mehrspieler ab Phase 1 | Vorschlag angenommen |
 | 28.11.2026 | E8 | Git-Repo `TE-Tools/TE-MMORPG` mit Git LFS; Commit und Push der Unterlagen freigegeben | Thomas |
-| 28.11.2026 | E9 | **Budget 0 €.** Nur kostenlose Werkzeuge und frei nutzbare Grafik (CC0); keine neue SSD, die Engine kommt nach `G:\UnrealEngine` (außerhalb von OneDrive, ~208 GB frei) | Thomas: „gar keins“ |
+| 28.11.2026 | E9 | **Budget 0 €.** Nur kostenlose Werkzeuge und frei nutzbare Grafik (CC0); keine neue SSD | Thomas: „gar keins“ |
+| 28.11.2026 | E10 | **Alles auf `D:`**: Engine in `D:\MMORPG\UnrealEngine`, Projekt in `D:\MMORPG\TE-MMORPG` | Thomas schafft Platz auf D: (224 GB frei am 28.11.2026) |
 
 ## Was Thomas trotzdem einmalig selbst tun muss
 

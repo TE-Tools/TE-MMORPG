@@ -6,8 +6,7 @@ Zuerst lesen: `README.md`, dann `docs/01` bis `docs/08` und `docs/ENTSCHEIDUNGEN
 
 **Thomas macht nichts Technisches selbst.** Die KI bedient Unreal Engine 5 komplett über Kommandozeile,
 Python im Editor (`UnrealEditor-Cmd … -run=pythonscript`) und Screenshots. Budget 0 €: nur kostenlose
-Werkzeuge, Grafik nur CC0/frei (jede Fremddatei in `docs/credits.md`). Engine liegt in `G:\UnrealEngine`
-(außerhalb OneDrive).
+Werkzeuge, Grafik nur CC0/frei (jede Fremddatei in `docs/credits.md`). Engine liegt in `D:\MMORPG\UnrealEngine`.
 
 ## Regeln
 - Projekt liegt in `D:\MMORPG\TE-MMORPG`. Nie nach OneDrive verschieben. `D:\MMORPG\RunesOfMagic` und `D:\MMORPG\aion` nicht anfassen.

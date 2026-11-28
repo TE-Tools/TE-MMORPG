@@ -17,10 +17,10 @@
 | Docker | **fehlt** | muss installiert werden |
 | Unreal Engine | **fehlt** | Quellcode-Fassung nötig |
 
-**Lösung ohne Anschaffung (Budget 0 €):** Die Engine kommt nach `G:\UnrealEngine`. Das liegt
-außerhalb des OneDrive-Ordners `G:\OneDrive`, dort sind rund 208 GB frei. Das Projekt bleibt in
-`D:\MMORPG\TE-MMORPG`. Wir bauen nur das, was wir brauchen (Editor und Server für Windows und
-Linux, keine Konsolen oder Mobilgeräte), damit der Platz reicht.
+**Lösung ohne Anschaffung (Budget 0 €):** Thomas hat Platz auf `D:` geschaffen. Die Engine kommt
+nach `D:\MMORPG\UnrealEngine`, das Projekt liegt in `D:\MMORPG\TE-MMORPG`. Wir bauen nur das, was
+wir brauchen (Editor und Server für Windows und Linux, keine Konsolen oder Mobilgeräte), damit der
+Platz reicht.
 
 ## Werkzeugliste
 
