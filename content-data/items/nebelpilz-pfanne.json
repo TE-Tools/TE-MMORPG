@@ -1,0 +1,10 @@
+{
+  "id": "nebelpilz-pfanne",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 45,
+  "name": "Nebelpilz-Pfanne",
+  "kind": "nahrung",
+  "description": "Wendels Lieblingsgericht. Wärmt von innen und schärft die Sinne."
+}

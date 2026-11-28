@@ -1,0 +1,27 @@
+{
+  "id": "akt1-nebelhain",
+  "contentVersion": 1,
+  "name": "Akt I, Kapitel 2: Der Nebelhain",
+  "act": "akt-1",
+  "race": "mensch-aldren",
+  "levelRange": [
+    13,
+    17
+  ],
+  "zones": [
+    "nebelhain",
+    "wurzelgrab"
+  ],
+  "mainQuests": [
+    "der-weg-in-den-nebel",
+    "abgewiesen",
+    "kranke-baeume",
+    "vertrauen-der-grenzwaechter",
+    "die-schrift-der-pfortenbauer",
+    "das-lied-von-den-steintueren",
+    "das-wurzelgrab"
+  ],
+  "climaxDungeon": "wurzelgrab",
+  "chronicleHint": "Aldric hat nicht selbst geschrieben, er hat mitgeschrieben, was ihm die Pforte zuflüsterte. Im Wurzelgrab liegen Pfortenbauer, die die Pforte bewacht und nie benutzt haben.",
+  "summary": "Die Velthari lassen niemanden in ihren sterbenden Hain. Der Spieler gewinnt ihr Vertrauen, die Gelehrte Lioren Tauwind übersetzt Aldrics Tagebuch, und ein altes Lied führt hinab ins Wurzelgrab unter der Pforte."
+}

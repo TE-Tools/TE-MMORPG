@@ -1,0 +1,26 @@
+{
+  "id": "nerith-hainhueterin",
+  "contentVersion": 1,
+  "npc": "nerith-hainhueterin",
+  "greetings": [
+    {
+      "text": "Leise. Sie schläft. Der alte Eichenriese dort, sie ist seit dreihundert Ringen krank und will nicht sterben."
+    },
+    {
+      "text": "Der Riese hat ein neues Blatt getrieben. Eines. Ich habe geweint.",
+      "when": {
+        "after": [
+          "herzholz"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die Rissdornen wachsen nur dort, wo der Boden kalt ist. Kalt wie die Andere Seite."
+    },
+    {
+      "text": "Die Pfortenbauer haben unseren Hain nicht gepflanzt. Aber sie haben ihn gekannt. In den ältesten Ringen der Bäume finden wir ihr Licht."
+    }
+  ]
+}

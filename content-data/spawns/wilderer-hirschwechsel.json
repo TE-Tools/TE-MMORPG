@@ -1,0 +1,14 @@
+{
+  "id": "wilderer-hirschwechsel",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "nebelhain",
+  "creature": "wilderer",
+  "position": {
+    "x": 1300,
+    "y": 1700,
+    "z": 80
+  },
+  "count": 6,
+  "wanderRadius": 130
+}

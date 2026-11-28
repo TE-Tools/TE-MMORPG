@@ -1,0 +1,27 @@
+{
+  "id": "moos-auf-den-wegen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-nebelhain",
+  "prerequisites": [],
+  "name": "Moos auf den Wegen",
+  "level": 14,
+  "giver": "corwin-ahle",
+  "turnIn": "corwin-ahle",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "moosling",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Die Mooslinge haben den Weg zum Posten überwuchert. Händler bleiben weg. Ohne Händler gibt es keinen Bund und ohne Bund keinen Frieden. Räum den Weg frei, sanft, wenn es geht.",
+    "done": "Der Weg ist frei. Die ersten Velthari-Händler waren schon da. Sie haben Salz gekauft und mich gegrüßt. Mich!"
+  },
+  "rewards": {
+    "xp": 3400,
+    "copper": 392,
+    "items": []
+  }
+}

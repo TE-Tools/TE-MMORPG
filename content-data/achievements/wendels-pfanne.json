@@ -1,0 +1,16 @@
+{
+  "id": "wendels-pfanne",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Grau, nicht blau",
+  "category": "berufe",
+  "points": 5,
+  "description": "Brate eine Nebelpilz-Pfanne.",
+  "criteria": [
+    {
+      "type": "herstellen",
+      "recipe": "nebelpilz-pfanne",
+      "count": 1
+    }
+  ]
+}

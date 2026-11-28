@@ -1,0 +1,29 @@
+{
+  "id": "das-wurzelgrab-heroisch",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Heroisch: Das Wurzelgrab",
+  "category": "dungeons",
+  "points": 15,
+  "description": "Besiege alle Bosse des Wurzelgrabs auf Heroisch.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "wurzelgrab",
+      "boss": "moderherz",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "wurzelgrab",
+      "boss": "die-stummen-waechter",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "wurzelgrab",
+      "boss": "der-herzbaum",
+      "difficulty": "heroisch"
+    }
+  ]
+}

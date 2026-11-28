@@ -1,0 +1,25 @@
+{
+  "id": "nebelspinne",
+  "contentVersion": 1,
+  "activity": "nacht",
+  "idleActions": [
+    "weben",
+    "lauern",
+    "abseilen"
+  ],
+  "loot": [
+    {
+      "item": "spinnenseide",
+      "chance": 0.7,
+      "min": 1,
+      "max": 2
+    }
+  ],
+  "name": "Nebelspinne",
+  "levelRange": [
+    14,
+    16
+  ],
+  "behavior": "aggressiv",
+  "description": "Große, blasse Spinnen, die ihre Netze im Nebel zwischen die Stämme spannen."
+}

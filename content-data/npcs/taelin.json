@@ -1,0 +1,11 @@
+{
+  "id": "taelin",
+  "contentVersion": 1,
+  "name": "Taelin",
+  "title": "Velthari-Kind",
+  "zone": "nebelhain",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Ein Velthari-Kind mit Zweigen im Haar und zu viel Neugier. Hat sich bis zu den Menschen verlaufen."
+}

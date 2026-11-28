@@ -1,0 +1,12 @@
+{
+  "id": "ilvaen-moosgrund",
+  "contentVersion": 1,
+  "name": "Ilvaen Moosgrund",
+  "title": "Grenzwächterin der Velthari",
+  "zone": "nebelhain",
+  "roles": [
+    "questgeber",
+    "wache"
+  ],
+  "description": "Groß, schweigsam, mit grüner Saftmalerei über den Augen. Hält Menschen für Holzfäller mit schlechten Manieren."
+}

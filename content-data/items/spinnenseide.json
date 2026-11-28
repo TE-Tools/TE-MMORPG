@@ -1,0 +1,10 @@
+{
+  "id": "spinnenseide",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 20,
+  "name": "Nebelspinnenseide",
+  "kind": "material",
+  "description": "Feine, zähe Fäden, die im Nebel kaum zu sehen sind. Die Velthari machen daraus Verbände."
+}

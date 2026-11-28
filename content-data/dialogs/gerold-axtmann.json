@@ -1,0 +1,26 @@
+{
+  "id": "gerold-axtmann",
+  "contentVersion": 1,
+  "npc": "gerold-axtmann",
+  "greetings": [
+    {
+      "text": "Holz für Aldren, Bretter für die Grenzwacht. Wenn du helfen willst, nimm eine Axt. Wenn nicht, geh aus dem Weg."
+    },
+    {
+      "text": "Wir haben Grenzsteine gesetzt. Mit den Velthari zusammen. Ich hätte nie gedacht, dass ich das erlebe.",
+      "when": {
+        "after": [
+          "wo-der-wald-endet"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Meine Leute erzählen, die Bäume bewegen sich nachts. Ich sage: Das ist der Nebel. Sie sagen: Der Nebel hat keine Wurzeln."
+    },
+    {
+      "text": "Wer einen Nebelhirsch erlegt, bekommt in Falkenrast für das Geweih mehr als für einen Monat Arbeit. Deshalb gibt es Wilderer. Nicht meine Leute. Hoffe ich."
+    }
+  ]
+}

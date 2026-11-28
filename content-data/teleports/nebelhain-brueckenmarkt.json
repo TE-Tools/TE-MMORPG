@@ -1,0 +1,9 @@
+{
+  "id": "nebelhain-brueckenmarkt",
+  "contentVersion": 1,
+  "name": "Teleport zum Brückenmarkt",
+  "npc": "corwin-ahle",
+  "from": "nebelhain",
+  "to": "hohe-mark",
+  "costCopper": 300
+}

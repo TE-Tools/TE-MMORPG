@@ -1,0 +1,24 @@
+{
+  "id": "wurzelschreck",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "knarzen",
+    "stillstehen",
+    "wurzeln"
+  ],
+  "loot": [
+    {
+      "item": "herzholzsplitter",
+      "chance": 0.6,
+      "quest": "herzholz"
+    }
+  ],
+  "name": "Wurzelschreck",
+  "levelRange": [
+    16,
+    17
+  ],
+  "behavior": "aggressiv",
+  "description": "Junge Baumgeister, die die Andere Seite zu reißenden Wesen verdreht hat."
+}

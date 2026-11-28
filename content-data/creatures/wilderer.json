@@ -1,0 +1,33 @@
+{
+  "id": "wilderer",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "fallen-stellen",
+    "lauern",
+    "am-feuer-sitzen"
+  ],
+  "loot": [
+    {
+      "item": "hirschgeweih",
+      "chance": 0.5,
+      "quest": "wilderer-im-hain"
+    },
+    {
+      "item": "wildererabzeichen",
+      "chance": 0.3,
+      "quest": "wilderer-im-hain"
+    }
+  ],
+  "name": "Wilderer",
+  "levelRange": [
+    15,
+    17
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 2,
+    "max": 3
+  },
+  "description": "Menschen aus Aldren, die Nebelhirsche für ihr Geweih jagen."
+}

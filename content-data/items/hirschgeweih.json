@@ -1,0 +1,10 @@
+{
+  "id": "hirschgeweih",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 0,
+  "name": "Geweih eines Nebelhirschs",
+  "kind": "quest",
+  "description": "Ein silbrig schimmerndes Geweih. Für die Velthari heilig, für Alchemisten in Aldren wertvoll."
+}

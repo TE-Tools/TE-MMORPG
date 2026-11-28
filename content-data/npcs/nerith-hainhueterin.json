@@ -1,0 +1,12 @@
+{
+  "id": "nerith-hainhueterin",
+  "contentVersion": 1,
+  "name": "Nerith",
+  "title": "Hainhüterin",
+  "zone": "nebelhain",
+  "roles": [
+    "questgeber",
+    "lehrer"
+  ],
+  "description": "Heilerin der Bäume. Spricht mit den Wurzeln, als wären sie Kranke in einem Lazarett."
+}

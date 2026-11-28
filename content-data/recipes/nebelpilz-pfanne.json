@@ -1,0 +1,22 @@
+{
+  "id": "nebelpilz-pfanne",
+  "contentVersion": 1,
+  "name": "Nebelpilz-Pfanne",
+  "profession": "kochen",
+  "skill": 75,
+  "ingredients": [
+    {
+      "item": "nebelpilz",
+      "count": 3
+    },
+    {
+      "item": "baerenfett",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "nebelpilz-pfanne",
+    "count": 1
+  },
+  "station": "Lagerfeuer am Brückenposten"
+}

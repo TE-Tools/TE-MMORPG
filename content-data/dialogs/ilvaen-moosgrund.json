@@ -1,0 +1,26 @@
+{
+  "id": "ilvaen-moosgrund",
+  "contentVersion": 1,
+  "npc": "ilvaen-moosgrund",
+  "greetings": [
+    {
+      "text": "Bleib, wo du bist, Mensch. Der Hain ist krank, und ihr seid nicht die Arznei."
+    },
+    {
+      "text": "Du darfst gehen, wohin du willst. Pass trotzdem auf, wohin du trittst.",
+      "when": {
+        "after": [
+          "vertrauen-der-grenzwaechter"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Ihr nennt uns ‚Waldvolk‘, als wären wir Rehe. Wir haben Namen. Ich heiße Ilvaen. Das heißt ‚die Wurzel, die nicht nachgibt‘."
+    },
+    {
+      "text": "Metall auf der Haut stört die Wurzeln. Deshalb tragen wir keins. Ihr tragt es überall. Kein Wunder, dass ihr so laut seid."
+    }
+  ]
+}

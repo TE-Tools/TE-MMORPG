@@ -1,0 +1,14 @@
+{
+  "id": "nebelspinnen-farnsenke",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "nebelhain",
+  "creature": "nebelspinne",
+  "position": {
+    "x": -600,
+    "y": 900,
+    "z": 25
+  },
+  "count": 7,
+  "wanderRadius": 110
+}

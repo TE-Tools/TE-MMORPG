@@ -1,0 +1,29 @@
+{
+  "id": "wo-der-wald-endet",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-nebelhain",
+  "prerequisites": [
+    "holz-fuer-aldren",
+    "vertrauen-der-grenzwaechter"
+  ],
+  "name": "Wo der Wald endet",
+  "level": 15,
+  "giver": "gerold-axtmann",
+  "turnIn": "ilvaen-moosgrund",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "ilvaen-moosgrund"
+    }
+  ],
+  "text": {
+    "intro": "Du redest mit den Velthari, oder? Frag die Grenzwächterin, wo für sie der Wald anfängt. Ich will keine Bäume schlagen, die ihnen etwas bedeuten. Ich weiß nur nicht, welche.",
+    "done": "Er fragt? Ein Mensch fragt, wo der Wald endet? … Sag ihm: an der Bachlinie. Wir setzen Grenzsteine. Beide Völker. Und wer sie verschiebt, bekommt es mit mir zu tun."
+  },
+  "rewards": {
+    "xp": 3650,
+    "copper": 450,
+    "items": []
+  }
+}

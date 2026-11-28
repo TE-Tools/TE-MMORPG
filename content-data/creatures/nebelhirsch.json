@@ -1,0 +1,22 @@
+{
+  "id": "nebelhirsch",
+  "contentVersion": 1,
+  "activity": "tag",
+  "idleActions": [
+    "aesen",
+    "sichern",
+    "roehren"
+  ],
+  "loot": [],
+  "name": "Nebelhirsch",
+  "levelRange": [
+    13,
+    15
+  ],
+  "behavior": "scheu",
+  "pack": {
+    "min": 1,
+    "max": 4
+  },
+  "description": "Silbergraue Hirsche, die im Nebel fast unsichtbar sind. Den Velthari heilig."
+}

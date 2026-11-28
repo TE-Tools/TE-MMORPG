@@ -1,0 +1,34 @@
+{
+  "id": "kranke-baeume",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-nebelhain",
+  "prerequisites": [
+    "abgewiesen"
+  ],
+  "name": "Kranke Bäume",
+  "level": 14,
+  "giver": "ilvaen-moosgrund",
+  "turnIn": "nerith-hainhueterin",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "nebelhain",
+      "place": "Eichenriese"
+    },
+    {
+      "type": "toeten",
+      "creature": "rissdorn",
+      "count": 10
+    }
+  ],
+  "text": {
+    "intro": "Um den Eichenriesen wachsen Rissdornen. Sie saugen ihn aus. Reiß sie heraus, wenn du kannst. Und dann geh zu Nerith. Sie wird dir sagen, ob es geholfen hat.",
+    "done": "Die Dornen sind fort, der Riese atmet. Du hast eine sanftere Hand, als ich von einem Menschen erwartet hätte."
+  },
+  "rewards": {
+    "xp": 5100,
+    "copper": 588,
+    "items": []
+  }
+}

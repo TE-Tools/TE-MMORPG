@@ -1,0 +1,31 @@
+{
+  "id": "das-verlorene-kind",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-nebelhain",
+  "prerequisites": [],
+  "name": "Das verlorene Kind",
+  "level": 14,
+  "giver": "wendel-kropp",
+  "turnIn": "ilvaen-moosgrund",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "nebelhain",
+      "place": "Farnsenke"
+    },
+    {
+      "type": "sprechen",
+      "npc": "taelin"
+    }
+  ],
+  "text": {
+    "intro": "Ein Velthari-Kind ist in der Farnsenke, ganz allein! Es hat mir einen Pilz geklaut und ist weggelaufen. Wenn ihm etwas passiert, glauben die Velthari, wir Menschen waren es. Bring es heim!",
+    "done": "Taelin! … Du hast das Kind meiner Schwester zurückgebracht, Mensch. Das werde ich nicht vergessen."
+  },
+  "rewards": {
+    "xp": 3400,
+    "copper": 392,
+    "items": []
+  }
+}

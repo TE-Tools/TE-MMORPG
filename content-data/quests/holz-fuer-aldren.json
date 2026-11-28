@@ -1,0 +1,27 @@
+{
+  "id": "holz-fuer-aldren",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-nebelhain",
+  "prerequisites": [],
+  "name": "Holz für Aldren",
+  "level": 13,
+  "giver": "gerold-axtmann",
+  "turnIn": "gerold-axtmann",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "nebelspinne",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Nachts spannen die Nebelspinnen ihre Netze zwischen unsere Stämme. Zwei meiner Männer hingen am Morgen darin. Lebendig, zum Glück. Mach den Waldrand wieder sicher.",
+    "done": "Gut. Die Männer arbeiten wieder. Die Velthari schauen trotzdem böse. Ich weiß nicht, was ich falsch mache. Wir schlagen nur am Rand."
+  },
+  "rewards": {
+    "xp": 3150,
+    "copper": 338,
+    "items": []
+  }
+}

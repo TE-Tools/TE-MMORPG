@@ -1,0 +1,19 @@
+{
+  "id": "taelin",
+  "contentVersion": 1,
+  "npc": "taelin",
+  "greetings": [
+    {
+      "text": "Bist du ein Mensch? Riecht ihr alle so nach Eisen?"
+    },
+    {
+      "text": "Wendel hat mir gezeigt, wie man einen Pilz brät. Mit Feuer! Erzähl es nicht meiner Mutter.",
+      "when": {
+        "after": [
+          "das-verlorene-kind"
+        ]
+      }
+    }
+  ],
+  "rumors": []
+}

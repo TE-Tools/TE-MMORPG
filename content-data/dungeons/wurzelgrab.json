@@ -1,0 +1,101 @@
+{
+  "id": "wurzelgrab",
+  "contentVersion": 1,
+  "name": "Das Wurzelgrab",
+  "zone": "wurzelgrab",
+  "chapter": "akt1-nebelhain",
+  "groupSize": {
+    "min": 5,
+    "max": 5
+  },
+  "difficulties": [
+    "normal",
+    "heroisch"
+  ],
+  "bosses": [
+    {
+      "id": "moderherz",
+      "name": "Moderherz",
+      "story": "Ein riesiger Pilzwuchs, der sich vom Tod im Grab nährt und vom Pfortenlicht aufgebläht wurde.",
+      "mechanics": [
+        {
+          "id": "sporenwolke",
+          "name": "Sporenwolke",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Sporenwolken breiten sich an markierten Stellen aus; wer darin steht, wird langsamer."
+        },
+        {
+          "id": "wurzelfesseln",
+          "name": "Wurzelfesseln",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Ein Spieler wird festgehalten; die anderen müssen die Wurzeln zerschlagen."
+        },
+        {
+          "id": "faeulnis",
+          "name": "Fäulnis",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Stapelnde Schwächung auf allen; Läuterung entfernt sie, Heiler müssen planen, wen sie wann reinigen."
+        }
+      ]
+    },
+    {
+      "id": "die-stummen-waechter",
+      "name": "Die stummen Wächter",
+      "story": "Zwei Pfortenbauer, die im Tod noch Wache halten. Sie halten die Gruppe für Erwachte.",
+      "mechanics": [
+        {
+          "id": "zwillingsschwur",
+          "name": "Zwillingsschwur",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Beide Wächter teilen ihr Leben; wird einer zu stark verletzt, heilt ihn der andere."
+        },
+        {
+          "id": "schildwall",
+          "name": "Schildwall",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Ein Wächter hebt den Schild nach vorn; Angriffe von vorn werden geblockt, man muss ihn umgehen."
+        },
+        {
+          "id": "ewige-wacht",
+          "name": "Ewige Wacht",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Stirbt ein Wächter, rast der andere; beide müssen innerhalb von 10 Sekunden fallen."
+        }
+      ]
+    },
+    {
+      "id": "der-herzbaum",
+      "name": "Der Herzbaum des Hains",
+      "story": "Der älteste Baum des Nebelhains. Die Andere Seite hat ihn fast vollständig übernommen.",
+      "mechanics": [
+        {
+          "id": "lebensentzug",
+          "name": "Lebensentzug",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Ein Strahl zieht über den Boden; wer getroffen wird, verliert Leben und heilt den Baum."
+        },
+        {
+          "id": "blattsturm",
+          "name": "Blattsturm",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Schaden an der ganzen Gruppe über mehrere Sekunden; Heiler müssen Gruppenheilung nutzen."
+        },
+        {
+          "id": "zweite-krone",
+          "name": "Zweite Krone",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Bei 40 % wächst eine Krone aus Rissdorn. Sie muss zerstört werden, bevor sie sich schließt, sonst heilt sich der Baum vollständig."
+        }
+      ]
+    }
+  ]
+}

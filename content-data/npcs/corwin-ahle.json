@@ -1,0 +1,12 @@
+{
+  "id": "corwin-ahle",
+  "contentVersion": 1,
+  "name": "Corwin Ahle",
+  "title": "Bund der Brücke, Posten am Nebelrand",
+  "zone": "nebelhain",
+  "roles": [
+    "questgeber",
+    "teleporter"
+  ],
+  "description": "Ein alter Kartenzeichner aus Aldren, der den Brückenposten am Nebelrand führt. Hat zwanzig Jahre gebraucht, bis die Velthari ihn grüßten."
+}

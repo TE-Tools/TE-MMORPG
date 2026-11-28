@@ -1,0 +1,46 @@
+{
+  "id": "nebelhain-erkunden",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Im Nebel verirrt",
+  "category": "erkundung",
+  "points": 10,
+  "description": "Entdecke den Nebelhain.",
+  "criteria": [
+    {
+      "type": "gebiet-entdecken",
+      "zone": "nebelhain",
+      "place": "Nebelrand"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "nebelhain",
+      "place": "Eichenriese"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "nebelhain",
+      "place": "Farnsenke"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "nebelhain",
+      "place": "Hirschwechsel"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "nebelhain",
+      "place": "Tauweiher"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "nebelhain",
+      "place": "Steinkreis"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "nebelhain",
+      "place": "Flüsterbaum"
+    }
+  ]
+}

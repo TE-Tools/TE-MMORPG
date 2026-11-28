@@ -1,0 +1,29 @@
+{
+  "id": "herzholz",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-nebelhain",
+  "prerequisites": [
+    "seide-fuer-verbaende"
+  ],
+  "name": "Herzholz",
+  "level": 17,
+  "giver": "nerith-hainhueterin",
+  "turnIn": "nerith-hainhueterin",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "herzholzsplitter",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Die Wurzelschrecken waren einmal junge Baumgeister. In ihnen steckt noch Herzholz, das Lebendigste, was ein Baum hat. Bring es mir. Ich setze es in den Eichenriesen.",
+    "done": "Es wächst an. Fühl es! Der Riese hat ein neues Blatt getrieben. Ein einziges. Ich habe geweint, als ich es sah."
+  },
+  "rewards": {
+    "xp": 4150,
+    "copper": 578,
+    "items": []
+  }
+}

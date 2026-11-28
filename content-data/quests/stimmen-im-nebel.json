@@ -1,0 +1,34 @@
+{
+  "id": "stimmen-im-nebel",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-nebelhain",
+  "prerequisites": [
+    "die-schrift-der-pfortenbauer"
+  ],
+  "name": "Stimmen im Nebel",
+  "level": 16,
+  "giver": "lioren-tauwind",
+  "turnIn": "lioren-tauwind",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "nebelhain",
+      "place": "Flüsterbaum"
+    },
+    {
+      "type": "toeten",
+      "creature": "wurzelschreck",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Am Flüsterbaum hört man nachts Stimmen. Die Velthari sagen, es sind die Ahnen. Ich glaube, es ist etwas anderes. Geh hin und hör, was sie sagen. Wenn dich etwas angreift, war es nicht der Ahne.",
+    "done": "„Bringt uns die Steine.“ Dieselben Worte wie im Tagebuch. Die Andere Seite spricht nicht nur zu Aldric. Sie spricht zu jedem, der zuhört."
+  },
+  "rewards": {
+    "xp": 3900,
+    "copper": 512,
+    "items": []
+  }
+}

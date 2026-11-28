@@ -1,0 +1,14 @@
+{
+  "id": "wurzelschrecken-fluesterbaum",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "nebelhain",
+  "creature": "wurzelschreck",
+  "position": {
+    "x": 2200,
+    "y": 2000,
+    "z": 90
+  },
+  "count": 6,
+  "wanderRadius": 110
+}

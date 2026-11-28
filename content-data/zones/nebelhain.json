@@ -1,0 +1,12 @@
+{
+  "id": "nebelhain",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Der Nebelhain",
+  "kind": "offen",
+  "levelRange": [
+    13,
+    17
+  ],
+  "description": "Uralter, nebliger Wald an der Grenze zum Land der Velthari. Riesige Bäume, Farnsenken, Steinkreise. Mitten im Hain steht eine Pforte, die dem Wald die Lebenskraft entzieht."
+}

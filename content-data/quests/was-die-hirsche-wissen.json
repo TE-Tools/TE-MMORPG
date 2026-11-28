@@ -1,0 +1,34 @@
+{
+  "id": "was-die-hirsche-wissen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-nebelhain",
+  "prerequisites": [
+    "das-lied-von-den-steintueren"
+  ],
+  "name": "Was die Hirsche wissen",
+  "level": 16,
+  "giver": "ysra-steinsang",
+  "turnIn": "ysra-steinsang",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "nebelhain",
+      "place": "Hirschwechsel"
+    },
+    {
+      "type": "erreichen",
+      "zone": "nebelhain",
+      "place": "Tauweiher"
+    }
+  ],
+  "text": {
+    "intro": "Die Hirsche meiden die Pforte seit zwei Wintern. Wohin sie stattdessen ziehen, dort ist der Wald noch gesund. Folge ihren Wechseln, vom Hirschwechsel bis zum Tauweiher, und sag mir, was du siehst.",
+    "done": "Steine. Am Tauweiher liegen Steine im Kreis, umgestürzt. Ein zweiter Steinkreis. Die Hirsche wissen mehr als wir. Sie haben ihn nie vergessen."
+  },
+  "rewards": {
+    "xp": 3900,
+    "copper": 512,
+    "items": []
+  }
+}

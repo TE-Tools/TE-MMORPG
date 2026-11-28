@@ -1,0 +1,12 @@
+{
+  "id": "wurzelgrab",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Das Wurzelgrab",
+  "kind": "dungeon",
+  "levelRange": [
+    16,
+    18
+  ],
+  "description": "Eine Grabkammer der Pfortenbauer unter der Pforte des Hains, von den Wurzeln des Herzbaums umschlungen."
+}

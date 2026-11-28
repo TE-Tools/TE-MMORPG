@@ -1,0 +1,30 @@
+{
+  "id": "gerolds-scham",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-nebelhain",
+  "prerequisites": [
+    "wilderer-im-hain"
+  ],
+  "name": "Gerolds Scham",
+  "level": 16,
+  "giver": "ilvaen-moosgrund",
+  "turnIn": "gerold-axtmann",
+  "objectives": [
+    {
+      "type": "abgeben",
+      "item": "wildererabzeichen",
+      "count": 1,
+      "npc": "gerold-axtmann"
+    }
+  ],
+  "text": {
+    "intro": "Bring dem Holzfäller das Abzeichen. Ich will sehen, was ein Mensch tut, wenn er erfährt, dass seine eigenen Leute lügen.",
+    "done": "Das ist … unser Abzeichen. Ich jage die Kerle aus dem Lager, heute noch. Und ich gehe selbst zu der Grenzwächterin. Mit leeren Händen und gesenktem Kopf."
+  },
+  "rewards": {
+    "xp": 3900,
+    "copper": 512,
+    "items": []
+  }
+}

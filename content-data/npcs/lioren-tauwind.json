@@ -1,0 +1,11 @@
+{
+  "id": "lioren-tauwind",
+  "contentVersion": 1,
+  "name": "Lioren Tauwind",
+  "title": "Gelehrte der Velthari",
+  "zone": "nebelhain",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Eine der wenigen, die die Schrift der Pfortenbauer lesen können. Neugierig, spitzzüngig und Elwine Sternhold in alter Rivalität verbunden."
+}

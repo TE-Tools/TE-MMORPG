@@ -1,0 +1,17 @@
+{
+  "id": "rissdorn",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "pulsieren",
+    "ranken"
+  ],
+  "loot": [],
+  "name": "Rissdorn",
+  "levelRange": [
+    14,
+    16
+  ],
+  "behavior": "revierhaft",
+  "description": "Dornige Ranken aus der Anderen Seite. Größer und gefährlicher als die Rissranken im Graufichtenwald."
+}

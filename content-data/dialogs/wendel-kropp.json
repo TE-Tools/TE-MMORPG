@@ -1,0 +1,26 @@
+{
+  "id": "wendel-kropp",
+  "contentVersion": 1,
+  "npc": "wendel-kropp",
+  "greetings": [
+    {
+      "text": "Pilze! Frische Pilze! Die mit den roten Punkten nicht essen, die mit den blauen auf gar keinen Fall."
+    },
+    {
+      "text": "Taelin kommt mich jetzt besuchen. Mit Erlaubnis! Sagt, ich rieche nach Moos. Das ist bei den Velthari ein Kompliment, glaube ich.",
+      "when": {
+        "after": [
+          "das-verlorene-kind"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Seit die Pforte summt, wachsen hier Pilze, die ich nie gesehen habe. Blaue. Die esse ich nicht. Die verkaufe ich auch nicht. Die schaue ich nicht einmal an."
+    },
+    {
+      "text": "Die Velthari tauschen gegen Salz und Wolle. Nie gegen Metall. Ich habe einmal eine Gabel angeboten. Sie haben drei Tage nicht mit mir geredet."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "der-nebelhain",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Der Nebelhain",
+  "category": "story",
+  "points": 10,
+  "description": "Schließe das Kapitel „Der Nebelhain“ ab.",
+  "criteria": [
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "akt1-nebelhain"
+    }
+  ]
+}

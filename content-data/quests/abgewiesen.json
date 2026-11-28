@@ -1,0 +1,33 @@
+{
+  "id": "abgewiesen",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-nebelhain",
+  "prerequisites": [
+    "der-weg-in-den-nebel"
+  ],
+  "name": "Abgewiesen",
+  "level": 14,
+  "giver": "corwin-ahle",
+  "turnIn": "ilvaen-moosgrund",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "nebelhain",
+      "place": "Nebelrand"
+    },
+    {
+      "type": "sprechen",
+      "npc": "ilvaen-moosgrund"
+    }
+  ],
+  "text": {
+    "intro": "Geh zur Grenzwächterin am Nebelrand. Sie wird nein sagen. Lass sie ausreden. Bei den Velthari ist das Nein der Anfang eines Gesprächs.",
+    "done": "Nein. Der Hain stirbt, und die Menschen schicken uns Leute mit Büchern. Wenn du helfen willst, dann hilf. Danach reden wir."
+  },
+  "rewards": {
+    "xp": 5100,
+    "copper": 588,
+    "items": []
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "freund-der-velthari",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Freund der Velthari",
+  "category": "quests",
+  "points": 10,
+  "description": "Schließe alle Nebenquests im Nebelhain ab.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "holz-fuer-aldren"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "wo-der-wald-endet"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "seide-fuer-verbaende"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "pilze-im-nebel"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "das-verlorene-kind"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "wilderer-im-hain"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "gerolds-scham"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "was-die-hirsche-wissen"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "herzholz"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "stimmen-im-nebel"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "ein-brief-an-elwine"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "moos-auf-den-wegen"
+    }
+  ],
+  "reward": {
+    "title": "Freund des Hains"
+  }
+}

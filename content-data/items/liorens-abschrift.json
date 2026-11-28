@@ -1,0 +1,10 @@
+{
+  "id": "liorens-abschrift",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 0,
+  "name": "Liorens Abschrift",
+  "kind": "quest",
+  "description": "Liorens Übersetzung der ersten Tagebuchseiten, in einer gestochen scharfen Handschrift. Am Rand: „Für Elwine. Du hattest unrecht.“"
+}

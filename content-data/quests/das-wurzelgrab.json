@@ -1,0 +1,28 @@
+{
+  "id": "das-wurzelgrab",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-nebelhain",
+  "prerequisites": [
+    "das-lied-von-den-steintueren"
+  ],
+  "name": "Das Wurzelgrab",
+  "level": 17,
+  "giver": "ysra-steinsang",
+  "turnIn": "lioren-tauwind",
+  "objectives": [
+    {
+      "type": "dungeon-betreten",
+      "dungeon": "wurzelgrab"
+    }
+  ],
+  "text": {
+    "intro": "Unter der Pforte liegt eine Kammer, die die Wurzeln des Herzbaums seit Jahrhunderten umschlingen. Der Herzbaum ist krank. Was immer darunter liegt, er schützt es nicht mehr. Geh hinab. Nimm Gefährten mit.",
+    "done": "Sie liegen mit dem Gesicht zur Pforte. Die Pfortenbauer haben sie nicht benutzt, sie haben sie bewacht. Und jemand anderes will, dass die Wache endet. Die Spur führt nach Süden, in die Glutsteppe. Aldric schreibt von einem Ort namens Ithmar."
+  },
+  "rewards": {
+    "xp": 6200,
+    "copper": 867,
+    "items": []
+  }
+}

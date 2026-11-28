@@ -1,0 +1,10 @@
+{
+  "id": "nebelpilz",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 14,
+  "name": "Nebelpilz",
+  "kind": "material",
+  "description": "Ein blassgrauer Pilz, der nur im Nebel wächst. Würzig, mit einem Hauch von Erde."
+}

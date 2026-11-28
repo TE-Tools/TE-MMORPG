@@ -1,0 +1,34 @@
+{
+  "id": "moosling",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "wanken",
+    "graben",
+    "zittern"
+  ],
+  "loot": [
+    {
+      "item": "verdorrtes-moos",
+      "chance": 0.6,
+      "quest": "vertrauen-der-grenzwaechter"
+    },
+    {
+      "item": "nebelpilz",
+      "chance": 0.5,
+      "min": 1,
+      "max": 2
+    }
+  ],
+  "name": "Verdorrter Moosling",
+  "levelRange": [
+    13,
+    15
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 2,
+    "max": 3
+  },
+  "description": "Kleine Moosgeister, sonst freundlich. Das Pfortenlicht hat sie ausgetrocknet und wütend gemacht."
+}

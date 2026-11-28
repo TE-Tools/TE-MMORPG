@@ -1,0 +1,26 @@
+{
+  "id": "corwin-ahle",
+  "contentVersion": 1,
+  "npc": "corwin-ahle",
+  "greetings": [
+    {
+      "text": "Willkommen am Nebelrand. Weiter als bis hier kommt ein Mensch selten. Ich selbst habe zwanzig Jahre gebraucht."
+    },
+    {
+      "text": "Sie grüßen dich schon? Nach so kurzer Zeit? Ich bin fast beleidigt.",
+      "when": {
+        "after": [
+          "vertrauen-der-grenzwaechter"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die Velthari zählen nicht in Jahren, sondern in Ringen. Ich bin für sie ein Schössling. Mit siebzig."
+    },
+    {
+      "text": "Die Pforte im Hain war immer still. Seit zwei Wintern summt sie. Seitdem sterben die Bäume von innen."
+    }
+  ]
+}

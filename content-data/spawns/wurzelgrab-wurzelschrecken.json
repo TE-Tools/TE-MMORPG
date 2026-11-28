@@ -1,0 +1,14 @@
+{
+  "id": "wurzelgrab-wurzelschrecken",
+  "contentVersion": 1,
+  "respawnSeconds": 7200,
+  "zone": "wurzelgrab",
+  "creature": "wurzelschreck",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": -30
+  },
+  "count": 6,
+  "wanderRadius": 20
+}

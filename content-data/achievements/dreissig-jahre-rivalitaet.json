@@ -1,0 +1,15 @@
+{
+  "id": "dreissig-jahre-rivalitaet",
+  "contentVersion": 1,
+  "hidden": true,
+  "name": "Du hattest unrecht",
+  "category": "quests",
+  "points": 5,
+  "description": "Überbringe Elwine Sternhold einen Brief ihrer alten Rivalin.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "ein-brief-an-elwine"
+    }
+  ]
+}

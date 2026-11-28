@@ -1,0 +1,15 @@
+{
+  "id": "die-hirsche-in-ruhe",
+  "contentVersion": 1,
+  "hidden": true,
+  "name": "Heilige Tiere",
+  "category": "sammeln",
+  "points": 5,
+  "description": "Bring den Velthari die Geweihe der gewilderten Nebelhirsche zurück.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "wilderer-im-hain"
+    }
+  ]
+}

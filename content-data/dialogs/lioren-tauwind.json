@@ -1,0 +1,34 @@
+{
+  "id": "lioren-tauwind",
+  "contentVersion": 1,
+  "npc": "lioren-tauwind",
+  "greetings": [
+    {
+      "text": "Ein Mensch mit einem Buch. Das ist selten genug, dass ich zuhöre."
+    },
+    {
+      "text": "Ich habe die letzte Seite wieder gelesen. Und wieder. Sie ändert sich, glaube ich.",
+      "when": {
+        "after": [
+          "die-schrift-der-pfortenbauer"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Elwine Sternhold und ich haben einmal zusammen studiert. Sie war besser in Zahlen, ich in Sprachen. Wir haben uns nie verziehen, dass die andere recht hatte."
+    },
+    {
+      "text": "Die Pfortenbauer schrieben nicht von links nach rechts, sondern von außen nach innen. Wie man eine Tür verschließt."
+    },
+    {
+      "text": "Aldric hat nicht geschrieben. Er hat zugehört und mitgeschrieben. Das ist ein großer Unterschied.",
+      "when": {
+        "after": [
+          "die-schrift-der-pfortenbauer"
+        ]
+      }
+    }
+  ]
+}

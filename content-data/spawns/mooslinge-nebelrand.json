@@ -1,0 +1,14 @@
+{
+  "id": "mooslinge-nebelrand",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "nebelhain",
+  "creature": "moosling",
+  "position": {
+    "x": 200,
+    "y": 300,
+    "z": 40
+  },
+  "count": 9,
+  "wanderRadius": 120
+}

@@ -1,0 +1,27 @@
+{
+  "id": "pilze-im-nebel",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-nebelhain",
+  "prerequisites": [],
+  "name": "Pilze im Nebel",
+  "level": 13,
+  "giver": "wendel-kropp",
+  "turnIn": "wendel-kropp",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "nebelpilz",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Die Mooslinge sitzen auf meinen besten Pilzstellen und sind schlecht gelaunt. Bring mir Nebelpilze, die grauen, nicht die blauen! Ich zeige dir dafür mein Lieblingsrezept.",
+    "done": "Wunderbar. Riech mal! Mit etwas Bärenfett aus der Hohen Mark wird daraus eine Pfanne, für die die Velthari mir sogar Salz geben."
+  },
+  "rewards": {
+    "xp": 3150,
+    "copper": 338,
+    "items": []
+  }
+}

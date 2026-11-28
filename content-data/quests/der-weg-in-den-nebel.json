@@ -1,0 +1,32 @@
+{
+  "id": "der-weg-in-den-nebel",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-nebelhain",
+  "prerequisites": [
+    "die-zollfeste"
+  ],
+  "name": "Der Weg in den Nebel",
+  "level": 13,
+  "giver": "halvard-esch",
+  "turnIn": "corwin-ahle",
+  "objectives": [
+    {
+      "type": "teleportieren",
+      "teleport": "brueckenmarkt-nebelhain"
+    },
+    {
+      "type": "sprechen",
+      "npc": "corwin-ahle"
+    }
+  ],
+  "text": {
+    "intro": "Die einzige Gelehrte, die diese Schrift lesen kann, lebt im Nebelhain: Lioren Tauwind. Ysolde öffnet dir einen Kreis zu unserem Posten am Nebelrand. Corwin dort weiß, wie man mit den Velthari spricht. Meistens jedenfalls.",
+    "done": "Halvard schickt dich? Dann bist du entweder sehr mutig oder sehr schlecht informiert. Die Velthari lassen gerade niemanden in den Hain."
+  },
+  "rewards": {
+    "xp": 4750,
+    "copper": 507,
+    "items": []
+  }
+}

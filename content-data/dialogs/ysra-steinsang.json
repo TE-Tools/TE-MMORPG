@@ -1,0 +1,26 @@
+{
+  "id": "ysra-steinsang",
+  "contentVersion": 1,
+  "npc": "ysra-steinsang",
+  "greetings": [
+    {
+      "text": "Setz dich zu den Steinen. Sie hören gern zu."
+    },
+    {
+      "text": "Du kennst das Lied jetzt. Trag es weiter. Lieder sterben, wenn niemand sie singt.",
+      "when": {
+        "after": [
+          "das-lied-von-den-steintueren"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Bei Vollmond singen die Steine. Seit dem Pfortenfall singen sie dasselbe Lied, jeden Monat. Niemand außer mir hört noch hin."
+    },
+    {
+      "text": "Die Menschen glauben, wir hassen die Pforten. Wir fürchten sie. Wer etwas fürchtet, kennt es besser als der, der es liebt."
+    }
+  ]
+}

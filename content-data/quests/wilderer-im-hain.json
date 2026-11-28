@@ -1,0 +1,39 @@
+{
+  "id": "wilderer-im-hain",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-nebelhain",
+  "prerequisites": [
+    "vertrauen-der-grenzwaechter"
+  ],
+  "name": "Wilderer im Hain",
+  "level": 15,
+  "giver": "ilvaen-moosgrund",
+  "turnIn": "ilvaen-moosgrund",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "wilderer",
+      "count": 8
+    },
+    {
+      "type": "sammeln",
+      "item": "hirschgeweih",
+      "count": 4
+    }
+  ],
+  "text": {
+    "intro": "Am Hirschwechsel jagen Menschen die Nebelhirsche. Für ihr Geweih. Die Hirsche sind heilig. Halt sie auf, und bring uns die Geweihe zurück, damit wir sie begraben können.",
+    "done": "Danke. Und sieh dir das an: Einer trug dieses Abzeichen. Es stammt aus dem Lager des Holzfällers."
+  },
+  "rewards": {
+    "xp": 3650,
+    "copper": 450,
+    "items": [
+      {
+        "item": "wildererabzeichen",
+        "count": 1
+      }
+    ]
+  }
+}

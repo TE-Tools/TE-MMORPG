@@ -1,0 +1,27 @@
+{
+  "id": "seide-fuer-verbaende",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-nebelhain",
+  "prerequisites": [],
+  "name": "Seide für Verbände",
+  "level": 14,
+  "giver": "nerith-hainhueterin",
+  "turnIn": "nerith-hainhueterin",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "spinnenseide",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Bäume bluten auch. Ihr Saft läuft aus den Wunden, die die Dornen reißen. Ich verbinde sie mit Spinnenseide. Bring mir welche aus der Farnsenke.",
+    "done": "Danke. Sieh, wie die Seide den Saft hält. Der Riese wird diesen Winter überleben."
+  },
+  "rewards": {
+    "xp": 3400,
+    "copper": 392,
+    "items": []
+  }
+}

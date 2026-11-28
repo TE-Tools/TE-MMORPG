@@ -1,0 +1,12 @@
+{
+  "id": "wendel-kropp",
+  "contentVersion": 1,
+  "name": "Wendel Kropp",
+  "title": "Pilzsammler",
+  "zone": "nebelhain",
+  "roles": [
+    "questgeber",
+    "haendler"
+  ],
+  "description": "Ein kleiner, rundlicher Mann aus Aldren, der seit Jahren am Nebelrand Pilze sammelt und mit den Velthari tauscht. Redet viel und gern."
+}

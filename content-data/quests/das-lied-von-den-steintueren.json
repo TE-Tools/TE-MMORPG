@@ -1,0 +1,33 @@
+{
+  "id": "das-lied-von-den-steintueren",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-nebelhain",
+  "prerequisites": [
+    "die-schrift-der-pfortenbauer"
+  ],
+  "name": "Das Lied von den Steintüren",
+  "level": 16,
+  "giver": "lioren-tauwind",
+  "turnIn": "ysra-steinsang",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "nebelhain",
+      "place": "Steinkreis"
+    },
+    {
+      "type": "sprechen",
+      "npc": "ysra-steinsang"
+    }
+  ],
+  "text": {
+    "intro": "Es gibt ein Lied in unserem Volk, über Türen aus Stein, die man nie öffnen darf. Ich habe es immer für ein Kinderlied gehalten. Ysra im Steinkreis kennt es ganz. Hör es dir an.",
+    "done": "„Sie schlossen die Tür, und sie blieben dahinter. Sie wachen im Grab mit dem Blick zu der Tür.“ … Das Grab liegt unter der Pforte, Kind. Unter unserem Hain."
+  },
+  "rewards": {
+    "xp": 5800,
+    "copper": 768,
+    "items": []
+  }
+}

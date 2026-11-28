@@ -1,0 +1,35 @@
+{
+  "id": "die-schrift-der-pfortenbauer",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-nebelhain",
+  "prerequisites": [
+    "vertrauen-der-grenzwaechter"
+  ],
+  "name": "Die Schrift der Pfortenbauer",
+  "level": 15,
+  "giver": "ilvaen-moosgrund",
+  "turnIn": "lioren-tauwind",
+  "objectives": [
+    {
+      "type": "abgeben",
+      "item": "aldrics-tagebuch",
+      "count": 1,
+      "npc": "lioren-tauwind"
+    }
+  ],
+  "text": {
+    "intro": "Lioren wohnt im hohlen Stamm am Tauweiher. Gib ihr das Buch. Und sei nicht beleidigt, wenn sie dich nicht ansieht. Sie sieht niemanden an, wenn sie liest.",
+    "done": "… Das hat er nicht geschrieben. Er hat zugehört. Jemand hat zu ihm durch die Pforte gesprochen, und er hat jedes Wort mitgeschrieben. ‚Die Tür ist alt. Die Wächter sind müde. Bringt uns die Steine.‘"
+  },
+  "rewards": {
+    "xp": 5450,
+    "copper": 675,
+    "items": [
+      {
+        "item": "liorens-abschrift",
+        "count": 1
+      }
+    ]
+  }
+}

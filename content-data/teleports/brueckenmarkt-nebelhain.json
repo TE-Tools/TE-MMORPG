@@ -1,0 +1,9 @@
+{
+  "id": "brueckenmarkt-nebelhain",
+  "contentVersion": 1,
+  "name": "Teleport zum Nebelrand",
+  "npc": "ysolde-farn",
+  "from": "hohe-mark",
+  "to": "nebelhain",
+  "costCopper": 300
+}

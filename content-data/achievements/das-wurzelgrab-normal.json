@@ -1,0 +1,26 @@
+{
+  "id": "das-wurzelgrab-normal",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Das Wurzelgrab",
+  "category": "dungeons",
+  "points": 10,
+  "description": "Besiege alle Bosse des Wurzelgrabs.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "wurzelgrab",
+      "boss": "moderherz"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "wurzelgrab",
+      "boss": "die-stummen-waechter"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "wurzelgrab",
+      "boss": "der-herzbaum"
+    }
+  ]
+}

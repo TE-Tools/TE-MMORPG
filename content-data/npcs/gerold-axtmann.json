@@ -1,0 +1,12 @@
+{
+  "id": "gerold-axtmann",
+  "contentVersion": 1,
+  "name": "Gerold Axtmann",
+  "title": "Vorarbeiter der Holzfäller",
+  "zone": "nebelhain",
+  "roles": [
+    "questgeber",
+    "haendler"
+  ],
+  "description": "Führt ein aldrisches Holzfällerlager am Waldrand. Braucht Holz für die Grenzwacht, will aber keinen Krieg mit den Velthari."
+}

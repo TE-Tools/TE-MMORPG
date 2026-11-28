@@ -1,0 +1,11 @@
+{
+  "id": "ysra-steinsang",
+  "contentVersion": 1,
+  "name": "Ysra Steinsang",
+  "title": "Hüterin des Steinkreises",
+  "zone": "nebelhain",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Eine sehr alte Velthari, die die Lieder des Steinkreises bewahrt. Ihre Haare sind silbergrau, ihre Rindenmuster so tief wie Furchen."
+}

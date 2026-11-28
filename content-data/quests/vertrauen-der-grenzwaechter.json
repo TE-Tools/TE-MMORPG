@@ -1,0 +1,29 @@
+{
+  "id": "vertrauen-der-grenzwaechter",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-nebelhain",
+  "prerequisites": [
+    "kranke-baeume"
+  ],
+  "name": "Vertrauen der Grenzwächter",
+  "level": 15,
+  "giver": "nerith-hainhueterin",
+  "turnIn": "ilvaen-moosgrund",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "verdorrtes-moos",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Die Mooslinge sind ausgetrocknet und rasend geworden. Ihr totes Moos zeigt mir, wie weit die Krankheit reicht. Bring mir Proben, und ich spreche bei Ilvaen für dich.",
+    "done": "Nerith sagt, du hast dem Hain mehr geholfen als manche von uns. … Gut. Lioren erwartet dich. Und wenn ich dich mit einer Axt sehe, ist das Gespräch beendet."
+  },
+  "rewards": {
+    "xp": 5450,
+    "copper": 675,
+    "items": []
+  }
+}

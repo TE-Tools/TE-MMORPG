@@ -1,0 +1,30 @@
+{
+  "id": "ein-brief-an-elwine",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-nebelhain",
+  "prerequisites": [
+    "die-schrift-der-pfortenbauer"
+  ],
+  "name": "Ein Brief an Elwine",
+  "level": 15,
+  "giver": "lioren-tauwind",
+  "turnIn": "elwine-sternhold",
+  "objectives": [
+    {
+      "type": "abgeben",
+      "item": "liorens-abschrift",
+      "count": 1,
+      "npc": "elwine-sternhold"
+    }
+  ],
+  "text": {
+    "intro": "Bring Elwine Sternhold diese Abschrift. Sag ihr, dass ich sie gelesen habe, bevor sie es konnte. Das wird ihr nicht gefallen. Und dann sag ihr, dass ich ihre Hilfe brauche.",
+    "done": "„Du hattest unrecht.“ Natürlich schreibt sie das. … Sie braucht meine Hilfe? Das hat sie in dreißig Jahren nicht ein einziges Mal gesagt. Dann muss es ernst sein."
+  },
+  "rewards": {
+    "xp": 3650,
+    "copper": 450,
+    "items": []
+  }
+}

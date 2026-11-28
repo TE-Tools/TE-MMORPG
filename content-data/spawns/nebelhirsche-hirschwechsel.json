@@ -1,0 +1,14 @@
+{
+  "id": "nebelhirsche-hirschwechsel",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "nebelhain",
+  "creature": "nebelhirsch",
+  "position": {
+    "x": 900,
+    "y": 1200,
+    "z": 70
+  },
+  "count": 6,
+  "wanderRadius": 150
+}

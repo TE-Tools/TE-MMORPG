@@ -1,0 +1,14 @@
+{
+  "id": "rissdorn-eichenriese",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "nebelhain",
+  "creature": "rissdorn",
+  "position": {
+    "x": 1500,
+    "y": 300,
+    "z": 60
+  },
+  "count": 8,
+  "wanderRadius": 100
+}
