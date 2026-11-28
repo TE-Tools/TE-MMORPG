@@ -1,0 +1,12 @@
+{
+  "id": "hohe-mark",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Die Hohe Mark",
+  "kind": "offen",
+  "levelRange": [
+    10,
+    14
+  ],
+  "description": "Hügeliges Grenzland nordöstlich von Falkenrast. Burgruinen, verlassene Wachtürme der Pfortenbauer und der breite Fluss Varn. Am einzigen Übergang liegt der Brückenmarkt des Bundes der Brücke."
+}

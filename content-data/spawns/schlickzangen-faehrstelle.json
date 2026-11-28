@@ -1,0 +1,14 @@
+{
+  "id": "schlickzangen-faehrstelle",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "hohe-mark",
+  "creature": "schlickzange",
+  "position": {
+    "x": 400,
+    "y": 200,
+    "z": 20
+  },
+  "count": 8,
+  "wanderRadius": 110
+}

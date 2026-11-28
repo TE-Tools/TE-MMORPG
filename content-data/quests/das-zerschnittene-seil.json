@@ -1,0 +1,27 @@
+{
+  "id": "das-zerschnittene-seil",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-hohe-mark",
+  "prerequisites": [],
+  "name": "Das zerschnittene Seil",
+  "level": 10,
+  "giver": "lutz-wellbrink",
+  "turnIn": "lutz-wellbrink",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "schlickzange",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Die Schlickzangen haben mein Fährseil durchgeknabbert. Dreimal diese Woche! Früher sind die nie bis zur Fähre gekommen. Irgendwas treibt sie aus dem Schlamm.",
+    "done": "So, die frechsten sind weg. Jetzt muss ich nur noch das Seil flicken. Dafür bräuchte ich etwas Fett …"
+  },
+  "rewards": {
+    "xp": 2150,
+    "copper": 200,
+    "items": []
+  }
+}

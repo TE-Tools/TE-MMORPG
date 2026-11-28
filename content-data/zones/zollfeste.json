@@ -1,0 +1,12 @@
+{
+  "id": "zollfeste",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Die Zollfeste",
+  "kind": "dungeon",
+  "levelRange": [
+    13,
+    15
+  ],
+  "description": "Eine Zollstation der Pfortenbauer, halb in die Uferfelsen der Varn gebaut. Schmuggler haben ihre Keller zu einer Grube für Rissstaub gemacht."
+}

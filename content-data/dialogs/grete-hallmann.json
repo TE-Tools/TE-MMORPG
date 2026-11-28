@@ -1,0 +1,35 @@
+{
+  "id": "grete-hallmann",
+  "contentVersion": 1,
+  "npc": "grete-hallmann",
+  "greetings": [
+    {
+      "text": "Komm rein! Hier sitzen Menschen, Durgen und Kharun an denselben Tischen. Wer Streit will, kann draußen frieren."
+    },
+    {
+      "text": "Fenn redet von nichts anderem als von dir. Du hast jetzt einen Bewunderer.",
+      "when": {
+        "after": [
+          "kinder-am-weidenufer"
+        ]
+      }
+    },
+    {
+      "text": "Spät noch? Die Suppe ist kalt, das Bier nicht.",
+      "when": {
+        "time": "nacht"
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Der Name? Die Brücke ist ganz, aber das Gasthaus gehört zur Hälfte einem Durgen. Er wollte, dass es so heißt."
+    },
+    {
+      "text": "Fenn und die kleine Brakka vom Ostufer haben ihre eigene Sprache erfunden. Halb Durgisch, halb Aldrisch. Vielleicht sind sie klüger als wir alle."
+    },
+    {
+      "text": "Ein Schmuggler hat hier mal mit fremden Münzen bezahlt. Kalt wie Eis, mit einer Tür darauf. Ich habe sie weggeworfen. Sie lag am nächsten Morgen wieder auf dem Tresen."
+    }
+  ]
+}

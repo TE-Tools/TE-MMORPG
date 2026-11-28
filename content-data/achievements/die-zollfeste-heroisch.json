@@ -1,0 +1,29 @@
+{
+  "id": "die-zollfeste-heroisch",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Heroisch: Die Zollfeste",
+  "category": "dungeons",
+  "points": 15,
+  "description": "Besiege alle Bosse der Zollfeste auf Heroisch.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "zollfeste",
+      "boss": "marga-russfinger",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "zollfeste",
+      "boss": "rissbrutmutter",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "zollfeste",
+      "boss": "der-zollwaechter",
+      "difficulty": "heroisch"
+    }
+  ]
+}

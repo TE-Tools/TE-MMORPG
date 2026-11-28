@@ -1,0 +1,34 @@
+{
+  "id": "die-spur-der-schmuggler",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-hohe-mark",
+  "prerequisites": [
+    "leere-fassungen"
+  ],
+  "name": "Die Spur der Schmuggler",
+  "level": 13,
+  "giver": "halvard-esch",
+  "turnIn": "adela-von-harrwald",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "schmuggler",
+      "count": 8
+    },
+    {
+      "type": "sammeln",
+      "item": "schmugglerbrief",
+      "count": 1
+    }
+  ],
+  "text": {
+    "intro": "In den Uferhöhlen lagern Schmuggler. Die kaufen und verkaufen alles, was über die Grenze geht. Find heraus, wohin die Steine gehen, und bring es der Ritterin. Ich will, dass sie es von dir hört, nicht von mir.",
+    "done": "„Die Tür wartet.“ … Und diese Männer trugen Wachröcke aus Falkenrast, keine Durgen-Rüstungen. Ich habe die Falschen beschuldigt. Das sage ich Euch nur einmal."
+  },
+  "rewards": {
+    "xp": 4200,
+    "copper": 507,
+    "items": []
+  }
+}

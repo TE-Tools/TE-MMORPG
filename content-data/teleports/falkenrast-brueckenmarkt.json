@@ -1,0 +1,9 @@
+{
+  "id": "falkenrast-brueckenmarkt",
+  "contentVersion": 1,
+  "name": "Teleport zum Brückenmarkt",
+  "npc": "elwine-sternhold",
+  "from": "falkenrast",
+  "to": "hohe-mark",
+  "costCopper": 200
+}

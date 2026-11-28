@@ -1,0 +1,35 @@
+{
+  "id": "ein-brief-fuer-ottmar",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-hohe-mark",
+  "prerequisites": [
+    "ueber-die-grosse-bruecke"
+  ],
+  "name": "Ein Brief für Ottmar",
+  "level": 12,
+  "giver": "halvard-esch",
+  "turnIn": "ottmar-rehbein",
+  "objectives": [
+    {
+      "type": "abgeben",
+      "item": "halvards-brief",
+      "count": 1,
+      "npc": "ottmar-rehbein"
+    }
+  ],
+  "text": {
+    "intro": "Ottmar Rehbein fährt seit Jahren mit Kharun und Durgen Handel, ohne es laut zu sagen. Der Bund braucht solche Leute. Bring ihm diesen Brief, er sitzt im Graufichtenwald.",
+    "done": "Der Bund der Brücke? Ich? … Ich habe immer gesagt, das klingt nach gutem Geschäft. Sag Halvard: Ich bin dabei. Aber ich zahle keinen Beitrag."
+  },
+  "rewards": {
+    "xp": 2600,
+    "copper": 288,
+    "items": [
+      {
+        "item": "halvards-brief",
+        "count": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "hadrik-felsgrat",
+  "contentVersion": 1,
+  "npc": "hadrik-felsgrat",
+  "greetings": [
+    {
+      "text": "Mensch. Halt deine Hände dort, wo ich sie sehen kann."
+    },
+    {
+      "text": "Du schon wieder. Gut. Du kämpfst nicht schlecht, für einen von drüben.",
+      "when": {
+        "after": [
+          "risse-am-fluss"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Meine Großmutter sagte, die Türme am Fluss singen, wenn man das Ohr an den Stein legt. Seit einem Jahr singen sie nicht mehr."
+    },
+    {
+      "text": "Die Sippe Kaldrun gräbt in den Eisenzinnen nach etwas Großem. Sie sagen nicht, wonach. Kaldrun sagt nie etwas."
+    },
+    {
+      "text": "Ihr Menschen glaubt, wir hassen euch. Wir kennen euch nur nicht. Das ist schlimmer."
+    }
+  ]
+}

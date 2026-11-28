@@ -1,0 +1,27 @@
+{
+  "id": "rissbrut",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "zucken",
+    "kriechen",
+    "lauern"
+  ],
+  "loot": [
+    {
+      "item": "rissstaub",
+      "chance": 0.5
+    }
+  ],
+  "name": "Rissbrut",
+  "levelRange": [
+    10,
+    13
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 2,
+    "max": 4
+  },
+  "description": "Junge Risswesen, die in Gelegen aus den Rissen am Flussufer schlüpfen. Klein, schnell, nie allein."
+}

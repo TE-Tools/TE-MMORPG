@@ -1,0 +1,32 @@
+{
+  "id": "kinder-am-weidenufer",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-hohe-mark",
+  "prerequisites": [],
+  "name": "Kinder am Weidenufer",
+  "level": 13,
+  "giver": "grete-hallmann",
+  "turnIn": "grete-hallmann",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "hohe-mark",
+      "place": "Weidenufer"
+    },
+    {
+      "type": "toeten",
+      "creature": "rissbrut",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Fenn ist schon wieder mit Brakka zum Weidenufer gelaufen, die kleine Durgin vom Ostufer. Dort sind die Risse! Bitte hol die beiden zurück, bevor ihnen etwas passiert.",
+    "done": "Du hast sie beide zurückgebracht. Brakka hat mir eine Kette aus Flusssteinen geschenkt. Ihre Mutter kommt morgen zum Essen. Stell dir vor: eine Durgin an meinem Tisch, als Gast."
+  },
+  "rewards": {
+    "xp": 2800,
+    "copper": 338,
+    "items": []
+  }
+}

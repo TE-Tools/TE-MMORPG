@@ -1,0 +1,101 @@
+{
+  "id": "zollfeste",
+  "contentVersion": 1,
+  "name": "Die Zollfeste",
+  "zone": "zollfeste",
+  "chapter": "akt1-hohe-mark",
+  "groupSize": {
+    "min": 5,
+    "max": 5
+  },
+  "difficulties": [
+    "normal",
+    "heroisch"
+  ],
+  "bosses": [
+    {
+      "id": "marga-russfinger",
+      "name": "Marga Rußfinger",
+      "story": "Anführerin der Schmuggler. Hat die Feste zu ihrem Lager gemacht und weiß genau, wem sie ihre Steine verkauft, sagt es aber nicht.",
+      "mechanics": [
+        {
+          "id": "staubfaesser",
+          "name": "Staubfässer",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Marga zündet Fässer mit Rissstaub; ein Kreis zeigt, wo sie explodieren."
+        },
+        {
+          "id": "pfiff-nach-verstaerkung",
+          "name": "Pfiff nach Verstärkung",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Bei 70 % und 40 % stürmen Schmuggler herein; der Tank muss sie aufnehmen."
+        },
+        {
+          "id": "rauchtoepfe",
+          "name": "Rauchtöpfe",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Rauchwolken nehmen die Sicht; wer darin steht, kann kein Ziel auswählen. Die Gruppe muss sich außerhalb sammeln."
+        }
+      ]
+    },
+    {
+      "id": "rissbrutmutter",
+      "name": "Die Brutmutter",
+      "story": "Ein großes Risswesen in der Staubgrube unter der Feste. Die Schmuggler haben sie gefüttert, damit sie mehr Rissstaub ausscheidet.",
+      "mechanics": [
+        {
+          "id": "brutsaecke",
+          "name": "Brutsäcke",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Säcke an den Wänden platzen nach kurzer Zeit; wer daneben steht, wird umgeworfen, kleine Rissbrut schlüpft."
+        },
+        {
+          "id": "saeurestrahl",
+          "name": "Säurestrahl",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Kegel vor der Brutmutter; der Tank dreht sie von der Gruppe weg."
+        },
+        {
+          "id": "brutwelle",
+          "name": "Brutwelle",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Bei 50 % platzen alle verbliebenen Säcke gleichzeitig. Wer vorher Säcke gezielt zerstört, macht die Welle kleiner."
+        }
+      ]
+    },
+    {
+      "id": "der-zollwaechter",
+      "name": "Der Zollwächter",
+      "story": "Ein steinerner Wächter der Pfortenbauer, der seit 800 Jahren auf Reisende wartet. Die Schmuggler weckten ihn, als sie den letzten Siegelstein aus seiner Halle brachen.",
+      "mechanics": [
+        {
+          "id": "steinfaust",
+          "name": "Steinfaust",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Schwerer Schlag auf den Tank; Abwehrfähigkeit nötig (Schildblock, Lichtschild)."
+        },
+        {
+          "id": "zollplatten",
+          "name": "Zollplatten",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Bodenplatten leuchten der Reihe nach auf und schlagen ein; man muss auf die dunklen Platten wechseln."
+        },
+        {
+          "id": "zollschranke",
+          "name": "Zollschranke",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Eine Lichtwand teilt den Raum. Auf beiden Seiten müssen gleich viele Spieler stehen, sonst schlägt die Schranke auf der volleren Seite ein."
+        }
+      ]
+    }
+  ]
+}

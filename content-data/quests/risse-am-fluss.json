@@ -1,0 +1,34 @@
+{
+  "id": "risse-am-fluss",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-hohe-mark",
+  "prerequisites": [
+    "ueber-die-grosse-bruecke"
+  ],
+  "name": "Risse am Fluss",
+  "level": 11,
+  "giver": "halvard-esch",
+  "turnIn": "hadrik-felsgrat",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "hohe-mark",
+      "place": "Weidenufer"
+    },
+    {
+      "type": "toeten",
+      "creature": "rissbrut",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Am Weidenufer reißen Risse auf, auf beiden Seiten des Flusses. Die Durgen-Grenzer kämpfen dort schon. Hilf ihnen. Und bitte: Zieh nicht die Waffe gegen die falschen.",
+    "done": "… Du hast mir den Rücken freigehalten. Ein Mensch. Das erzähle ich besser nicht in der Ahnenhalle."
+  },
+  "rewards": {
+    "xp": 3550,
+    "copper": 363,
+    "items": []
+  }
+}

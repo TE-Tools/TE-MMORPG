@@ -1,0 +1,34 @@
+{
+  "id": "adela-von-harrwald",
+  "contentVersion": 1,
+  "npc": "adela-von-harrwald",
+  "greetings": [
+    {
+      "text": "Halt. Grenzwacht von Aldren. Ihr kommt aus Falkenrast? Dann seid ihr willkommen."
+    },
+    {
+      "text": "Ich habe mich in Euch getäuscht, und in den Durgen vielleicht auch.",
+      "when": {
+        "after": [
+          "die-spur-der-schmuggler"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Der Bund der Brücke. Händler, die glauben, Freundschaft lässt sich kaufen. Vielleicht haben sie recht. Ich hoffe nicht."
+    },
+    {
+      "text": "Mein Großvater fiel in der Falkenwehr gegen Räuber aus dem Osten. Ich habe gelernt, nach Osten zu schauen."
+    },
+    {
+      "text": "Unter den Schmugglern waren Männer in Wachröcken aus Falkenrast. Rudger Falk wird das nicht gern hören.",
+      "when": {
+        "after": [
+          "die-spur-der-schmuggler"
+        ]
+      }
+    }
+  ]
+}

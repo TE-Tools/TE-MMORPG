@@ -1,0 +1,15 @@
+{
+  "id": "die-hohe-mark",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Die Hohe Mark",
+  "category": "story",
+  "points": 10,
+  "description": "Schließe das Kapitel „Die Hohe Mark“ ab.",
+  "criteria": [
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "akt1-hohe-mark"
+    }
+  ]
+}

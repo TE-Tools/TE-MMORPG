@@ -1,0 +1,26 @@
+{
+  "id": "die-zollfeste-normal",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Die Zollfeste",
+  "category": "dungeons",
+  "points": 10,
+  "description": "Besiege alle Bosse der Zollfeste.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "zollfeste",
+      "boss": "marga-russfinger"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "zollfeste",
+      "boss": "rissbrutmutter"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "zollfeste",
+      "boss": "der-zollwaechter"
+    }
+  ]
+}

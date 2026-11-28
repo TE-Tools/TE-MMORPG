@@ -1,0 +1,14 @@
+{
+  "id": "luchse-osthuegel",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "hohe-mark",
+  "creature": "huegelluchs",
+  "position": {
+    "x": 1800,
+    "y": 900,
+    "z": 180
+  },
+  "count": 6,
+  "wanderRadius": 150
+}

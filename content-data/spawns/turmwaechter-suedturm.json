@@ -1,0 +1,14 @@
+{
+  "id": "turmwaechter-suedturm",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "hohe-mark",
+  "creature": "turmwaechter",
+  "position": {
+    "x": 500,
+    "y": -2200,
+    "z": 140
+  },
+  "count": 4,
+  "wanderRadius": 100
+}

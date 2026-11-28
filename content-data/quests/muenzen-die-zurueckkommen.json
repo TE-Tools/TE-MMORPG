@@ -1,0 +1,27 @@
+{
+  "id": "muenzen-die-zurueckkommen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-hohe-mark",
+  "prerequisites": [],
+  "name": "Münzen, die zurückkommen",
+  "level": 13,
+  "giver": "grete-hallmann",
+  "turnIn": "halvard-esch",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "pfortengold-muenze",
+      "count": 3
+    }
+  ],
+  "text": {
+    "intro": "Diese Münzen! Jedes Mal, wenn ich eine wegwerfe, liegt sie am nächsten Morgen wieder da. Die Schmuggler bezahlen damit. Sammle ein paar und bring sie Halvard, mir sind sie unheimlich.",
+    "done": "Pfortengold. Davon habe ich in alten Handelsbüchern gelesen: das Geld der Pfortenbauer. Es kehrt angeblich immer zu seinem Besitzer zurück. Die Frage ist: Wer ist der Besitzer?"
+  },
+  "rewards": {
+    "xp": 2800,
+    "copper": 338,
+    "items": []
+  }
+}

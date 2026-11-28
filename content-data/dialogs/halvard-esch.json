@@ -1,0 +1,40 @@
+{
+  "id": "halvard-esch",
+  "contentVersion": 1,
+  "npc": "halvard-esch",
+  "greetings": [
+    {
+      "text": "Willkommen auf der einzigen Brücke, die noch steht. Hier zählt nicht, woher du kommst, sondern was du mitbringst."
+    },
+    {
+      "text": "Ah, die Hilfe aus Falkenrast. Ottmar hat mir von dir geschrieben.",
+      "when": {
+        "after": [
+          "ueber-die-grosse-bruecke"
+        ]
+      }
+    },
+    {
+      "text": "Nachts schließen wir die Stände. Nicht wegen der Diebe, wegen der Risse.",
+      "when": {
+        "time": "nacht"
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Der Bund hat keine Armee, keine Burg und kein Gold. Nur Leute, die müde sind vom Hassen. Du wärst überrascht, wie viele das sind."
+    },
+    {
+      "text": "Ein Durgen hat mir einmal das Leben gerettet. Ich habe ihn nie nach seinem Namen gefragt. Das bereue ich bis heute."
+    },
+    {
+      "text": "Jemand kauft Siegelsteine. Viele. Und er zahlt in einer Münze, die keiner von uns je gesehen hat.",
+      "when": {
+        "after": [
+          "leere-fassungen"
+        ]
+      }
+    }
+  ]
+}

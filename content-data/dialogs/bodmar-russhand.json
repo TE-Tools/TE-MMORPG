@@ -1,0 +1,26 @@
+{
+  "id": "bodmar-russhand",
+  "contentVersion": 1,
+  "npc": "bodmar-russhand",
+  "greetings": [
+    {
+      "text": "Gute Klingen, ehrliche Preise. Nur nicht für die Grenzwacht, die will ja nicht."
+    },
+    {
+      "text": "Die Ritterin hat mir die Hand gegeben. Ich habe sie gewaschen, danach. Sie ihre auch, glaube ich. Aber sie hat sie gegeben.",
+      "when": {
+        "after": [
+          "ein-durgen-vor-dem-lager"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Kharunsalz härtet Stahl besser als alles aus den Bergen. Sagt es keinem Durgen."
+    },
+    {
+      "text": "Die Zollfeste am Fluss ist älter als jede Schmiede. Die Steine darin sind ohne Mörtel gefügt. Kein Durgen kann das heute."
+    }
+  ]
+}

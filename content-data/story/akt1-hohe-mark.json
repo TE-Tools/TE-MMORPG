@@ -1,0 +1,26 @@
+{
+  "id": "akt1-hohe-mark",
+  "contentVersion": 1,
+  "name": "Akt I, Kapitel 1: Die Hohe Mark",
+  "act": "akt-1",
+  "race": "mensch-aldren",
+  "levelRange": [
+    10,
+    14
+  ],
+  "zones": [
+    "hohe-mark",
+    "zollfeste"
+  ],
+  "mainQuests": [
+    "ueber-die-grosse-bruecke",
+    "risse-am-fluss",
+    "zwei-ufer-ein-streit",
+    "leere-fassungen",
+    "die-spur-der-schmuggler",
+    "die-zollfeste"
+  ],
+  "climaxDungeon": "zollfeste",
+  "chronicleHint": "Die Siegelsteine der Pfortenbauer sind keine Bausteine, sondern Teile eines Verschlusses. Jemand kauft sie mit Pfortengold auf.",
+  "summary": "Am Brückenmarkt des Bundes der Brücke treffen Menschen erstmals auf Durgen und Kharun. Gemeinsam schließen sie Risse am Fluss und finden heraus, dass Schmuggler Siegelsteine aus den alten Wachtürmen brechen und an einen unbekannten Käufer verkaufen."
+}

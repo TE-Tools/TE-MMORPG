@@ -1,0 +1,27 @@
+{
+  "id": "zangen-fuer-den-kessel",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-hohe-mark",
+  "prerequisites": [],
+  "name": "Zangen für den Kessel",
+  "level": 10,
+  "giver": "grete-hallmann",
+  "turnIn": "grete-hallmann",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "zangenfleisch",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Seit die Händler aus Falkenrast ausbleiben, koche ich mit dem, was der Fluss hergibt. Und der Fluss gibt Schlickzangen. Bring mir Scheren, ich zeige dir dann, was man daraus macht.",
+    "done": "Prachtvoll. Komm in die Küche. Wer meinen Zangen-Eintopf kochen kann, muss nie wieder hungern, egal auf welcher Seite der Brücke."
+  },
+  "rewards": {
+    "xp": 2150,
+    "copper": 200,
+    "items": []
+  }
+}

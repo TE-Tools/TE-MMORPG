@@ -1,0 +1,29 @@
+{
+  "id": "fett-fuer-die-winde",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-hohe-mark",
+  "prerequisites": [
+    "das-zerschnittene-seil"
+  ],
+  "name": "Fett für die Winde",
+  "level": 12,
+  "giver": "lutz-wellbrink",
+  "turnIn": "lutz-wellbrink",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "baerenfett",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Die Seilwinde quietscht, dass man es am Ostufer hört. In der Falkenwehr-Ruine hausen Graubären. Ihr Fett ist das Beste für Winden. Sag den Bären, es ist nichts Persönliches.",
+    "done": "Hörst du das? Nichts! Herrlich. Die Fähre läuft wieder, für beide Ufer. Wer jetzt noch schimpft, schwimmt."
+  },
+  "rewards": {
+    "xp": 2600,
+    "copper": 288,
+    "items": []
+  }
+}

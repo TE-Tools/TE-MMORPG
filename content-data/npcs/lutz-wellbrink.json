@@ -1,0 +1,11 @@
+{
+  "id": "lutz-wellbrink",
+  "contentVersion": 1,
+  "name": "Lutz Wellbrink",
+  "title": "Fährmann",
+  "zone": "hohe-mark",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Betreibt die alte Seilfähre unterhalb der Brücke. Wird von beiden Ufern bezahlt und von beiden Ufern beschimpft."
+}

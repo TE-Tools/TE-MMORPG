@@ -1,0 +1,39 @@
+{
+  "id": "leere-fassungen",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-hohe-mark",
+  "prerequisites": [
+    "zwei-ufer-ein-streit"
+  ],
+  "name": "Leere Fassungen",
+  "level": 12,
+  "giver": "halvard-esch",
+  "turnIn": "halvard-esch",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "hohe-mark",
+      "place": "Nordwachturm"
+    },
+    {
+      "type": "erreichen",
+      "zone": "hohe-mark",
+      "place": "Südwachturm"
+    },
+    {
+      "type": "sammeln",
+      "item": "siegelstein-bruchstueck",
+      "count": 4
+    }
+  ],
+  "text": {
+    "intro": "Zwei Wachtürme der Pfortenbauer stehen an der Varn, einer im Norden, einer im Süden. Sieh sie dir an. Wenn dort etwas fehlt, will ich wissen, was.",
+    "done": "Frisch herausgebrochen. Jemand hat die Steine mit Brecheisen aus den Wänden geholt, und die Wächter sind davon aufgewacht. Das waren weder Durgen noch Menschen aus Neugier. Das war Arbeit, und jemand hat dafür bezahlt."
+  },
+  "rewards": {
+    "xp": 3850,
+    "copper": 432,
+    "items": []
+  }
+}

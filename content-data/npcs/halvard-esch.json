@@ -1,0 +1,12 @@
+{
+  "id": "halvard-esch",
+  "contentVersion": 1,
+  "name": "Halvard Esch",
+  "title": "Gründer des Brückenmarkts",
+  "zone": "hohe-mark",
+  "roles": [
+    "questgeber",
+    "haendler"
+  ],
+  "description": "Ehemaliger Tuchhändler aus Aldren. Hat den Brückenmarkt gegründet, weil er findet, dass man mit Feinden besser handelt als kämpft. Sprecher des Bundes der Brücke in der Hohen Mark."
+}

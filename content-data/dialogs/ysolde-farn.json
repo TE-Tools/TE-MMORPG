@@ -1,0 +1,19 @@
+{
+  "id": "ysolde-farn",
+  "contentVersion": 1,
+  "npc": "ysolde-farn",
+  "greetings": [
+    {
+      "text": "Wohin? Ich frage nicht, wer du bist. Nur, wohin du willst."
+    },
+    {
+      "text": "Elwine hat dich geschickt? Grüß sie nicht von mir. Oder doch. Sie wird es verstehen.",
+      "when": {
+        "after": [
+          "ueber-die-grosse-bruecke"
+        ]
+      }
+    }
+  ],
+  "rumors": []
+}

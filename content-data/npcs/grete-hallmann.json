@@ -1,0 +1,12 @@
+{
+  "id": "grete-hallmann",
+  "contentVersion": 1,
+  "name": "Grete Hallmann",
+  "title": "Wirtin „Zur Halben Brücke“",
+  "zone": "hohe-mark",
+  "roles": [
+    "questgeber",
+    "wirt"
+  ],
+  "description": "Führt das Gasthaus am Brückenmarkt. Ihr Sohn Fenn spielt am liebsten mit den Durgen-Kindern vom Ostufer, sehr zum Ärger mancher Gäste."
+}

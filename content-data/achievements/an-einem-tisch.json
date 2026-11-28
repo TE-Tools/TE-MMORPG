@@ -1,0 +1,16 @@
+{
+  "id": "an-einem-tisch",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "An einem Tisch",
+  "category": "berufe",
+  "points": 5,
+  "description": "Koche Gretes Zangen-Eintopf.",
+  "criteria": [
+    {
+      "type": "herstellen",
+      "recipe": "zangen-eintopf",
+      "count": 1
+    }
+  ]
+}

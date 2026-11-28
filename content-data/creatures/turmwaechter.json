@@ -1,0 +1,29 @@
+{
+  "id": "turmwaechter",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "stillstehen",
+    "kreisen",
+    "summen"
+  ],
+  "loot": [
+    {
+      "item": "siegelstein-bruchstueck",
+      "chance": 0.6,
+      "quest": "leere-fassungen"
+    },
+    {
+      "item": "leuchtender-kernstein",
+      "chance": 0.5,
+      "quest": "der-alte-wachturm"
+    }
+  ],
+  "name": "Erwachter Turmwächter",
+  "levelRange": [
+    12,
+    14
+  ],
+  "behavior": "revierhaft",
+  "description": "Steinerne Wächter der Pfortenbauer. Sie standen jahrhundertelang still und erwachten erst, als jemand die Siegelsteine aus ihren Türmen brach."
+}

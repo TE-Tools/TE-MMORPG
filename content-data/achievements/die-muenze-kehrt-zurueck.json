@@ -1,0 +1,15 @@
+{
+  "id": "die-muenze-kehrt-zurueck",
+  "contentVersion": 1,
+  "hidden": true,
+  "name": "Sie kommt immer zurück",
+  "category": "sammeln",
+  "points": 5,
+  "description": "Sammle eine Münze aus Pfortengold.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "muenzen-die-zurueckkommen"
+    }
+  ]
+}

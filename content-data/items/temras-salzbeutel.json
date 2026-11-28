@@ -1,0 +1,10 @@
+{
+  "id": "temras-salzbeutel",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 0,
+  "name": "Temras Salzbeutel",
+  "kind": "quest",
+  "description": "Grobes, rosafarbenes Salz aus der Glutsteppe, in Leder eingenäht."
+}

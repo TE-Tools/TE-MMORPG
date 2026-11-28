@@ -1,0 +1,14 @@
+{
+  "id": "zollfeste-rissbrut",
+  "contentVersion": 1,
+  "respawnSeconds": 7200,
+  "zone": "zollfeste",
+  "creature": "rissbrut",
+  "position": {
+    "x": 50,
+    "y": 120,
+    "z": -20
+  },
+  "count": 6,
+  "wanderRadius": 15
+}

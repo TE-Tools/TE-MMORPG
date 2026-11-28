@@ -1,0 +1,32 @@
+{
+  "id": "die-ritter-der-falkenwehr",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-hohe-mark",
+  "prerequisites": [],
+  "name": "Die Ritter der Falkenwehr",
+  "level": 12,
+  "giver": "adela-von-harrwald",
+  "turnIn": "adela-von-harrwald",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "hohe-mark",
+      "place": "Falkenwehr-Ruine"
+    },
+    {
+      "type": "toeten",
+      "creature": "graubaer",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "In der Falkenwehr liegen die Ritter meines Großvaters begraben. Graubären haben sich dort eingenistet und wühlen in den Gräbern. Bitte bringt Ruhe an diesen Ort.",
+    "done": "Danke. Mein Großvater fiel dort im Kampf gegen Räuber aus dem Osten. Ich habe immer geglaubt, es waren Durgen. Im Grabbuch steht: Es waren Menschen."
+  },
+  "rewards": {
+    "xp": 2600,
+    "copper": 288,
+    "items": []
+  }
+}

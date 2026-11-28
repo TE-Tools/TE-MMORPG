@@ -1,0 +1,26 @@
+{
+  "id": "ein-durgen-vor-dem-lager",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-hohe-mark",
+  "prerequisites": [],
+  "name": "Ein Durgen vor dem Lager",
+  "level": 11,
+  "giver": "bodmar-russhand",
+  "turnIn": "bodmar-russhand",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "adela-von-harrwald"
+    }
+  ],
+  "text": {
+    "intro": "Die Grenzwacht lässt mich nicht ins Westlager. Ihre Soldaten tragen Klingen, die so stumpf sind, dass ich weinen könnte. Rede mit der Ritterin. Vielleicht hört sie auf einen Menschen.",
+    "done": "Sie lässt mich rein? Unter Aufsicht, nur bei Tageslicht und nur mit Bezahlung im Voraus? … Das ist mehr, als ich erwartet habe."
+  },
+  "rewards": {
+    "xp": 2350,
+    "copper": 242,
+    "items": []
+  }
+}

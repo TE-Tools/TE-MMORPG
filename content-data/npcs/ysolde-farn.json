@@ -1,0 +1,11 @@
+{
+  "id": "ysolde-farn",
+  "contentVersion": 1,
+  "name": "Ysolde Farn",
+  "title": "Kreismagierin des Bundes",
+  "zone": "hohe-mark",
+  "roles": [
+    "teleporter"
+  ],
+  "description": "Hat die Sternwacht verlassen, weil der Orden Teleporte nur für Aldren öffnen wollte. Öffnet am Brückenmarkt Kreise für alle Völker."
+}

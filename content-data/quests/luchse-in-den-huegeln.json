@@ -1,0 +1,32 @@
+{
+  "id": "luchse-in-den-huegeln",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-hohe-mark",
+  "prerequisites": [],
+  "name": "Luchse in den Hügeln",
+  "level": 11,
+  "giver": "temra-vom-salzpfad",
+  "turnIn": "temra-vom-salzpfad",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "luchsfell",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Nachts kommen Luchse aus den Osthügeln und reißen meine Lasttiere. Früher jagten sie Hasen. Die Hasen sind fort, seit die Risse aufgehen. Bring mir ihre Felle, das ist gerecht.",
+    "done": "Gute Felle. Daraus mache ich Sättel. Hier, nimm diesen Salzbeutel. Bring ihn dem Durgen-Schmied. Er weiß, was er damit anfangen soll, und dann weiß er, dass er mir etwas schuldet."
+  },
+  "rewards": {
+    "xp": 2350,
+    "copper": 242,
+    "items": [
+      {
+        "item": "temras-salzbeutel",
+        "count": 1
+      }
+    ]
+  }
+}

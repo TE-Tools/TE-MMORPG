@@ -1,0 +1,10 @@
+{
+  "id": "zangenfleisch",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 12,
+  "name": "Zangenfleisch",
+  "kind": "material",
+  "description": "Weißes, festes Fleisch aus den Scheren der Schlickzangen. In Gretes Küche eine Delikatesse."
+}

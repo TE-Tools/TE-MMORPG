@@ -1,0 +1,23 @@
+{
+  "id": "huegelluchs",
+  "contentVersion": 1,
+  "activity": "nacht",
+  "idleActions": [
+    "lauern",
+    "putzen",
+    "klettern"
+  ],
+  "loot": [
+    {
+      "item": "luchsfell",
+      "chance": 0.6
+    }
+  ],
+  "name": "Hügelluchs",
+  "levelRange": [
+    10,
+    12
+  ],
+  "behavior": "revierhaft",
+  "description": "Gefleckte Raubkatzen der Hügel. Die Risse haben ihre Beute vertrieben, jetzt jagen sie Lasttiere."
+}

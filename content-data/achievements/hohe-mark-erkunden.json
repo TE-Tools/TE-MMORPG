@@ -1,0 +1,51 @@
+{
+  "id": "hohe-mark-erkunden",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Zwischen den Ufern",
+  "category": "erkundung",
+  "points": 10,
+  "description": "Entdecke die Hohe Mark.",
+  "criteria": [
+    {
+      "type": "gebiet-entdecken",
+      "zone": "hohe-mark",
+      "place": "Brückenmarkt"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "hohe-mark",
+      "place": "Fährstelle"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "hohe-mark",
+      "place": "Weidenufer"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "hohe-mark",
+      "place": "Nordwachturm"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "hohe-mark",
+      "place": "Südwachturm"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "hohe-mark",
+      "place": "Falkenwehr-Ruine"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "hohe-mark",
+      "place": "Osthügel"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "hohe-mark",
+      "place": "Uferhöhlen"
+    }
+  ]
+}

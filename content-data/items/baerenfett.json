@@ -1,0 +1,10 @@
+{
+  "id": "baerenfett",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 10,
+  "name": "Bärenfett",
+  "kind": "material",
+  "description": "Zäh und streng riechend. Hält Achsen, Winden und Stiefel geschmeidig."
+}

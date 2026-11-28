@@ -1,0 +1,32 @@
+{
+  "id": "zwei-ufer-ein-streit",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-hohe-mark",
+  "prerequisites": [
+    "risse-am-fluss"
+  ],
+  "name": "Zwei Ufer, ein Streit",
+  "level": 11,
+  "giver": "hadrik-felsgrat",
+  "turnIn": "halvard-esch",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "adela-von-harrwald"
+    },
+    {
+      "type": "sprechen",
+      "npc": "temra-vom-salzpfad"
+    }
+  ],
+  "text": {
+    "intro": "Deine Ritterin am Westufer sagt, wir Durgen hätten die Risse aufgegraben. Ich sage, eure Teleportkreise reißen sie auf. Geh hin und hör dir an, was sie sagt. Und frag die Kharun-Händlerin, die sieht beide Ufer.",
+    "done": "Die Ritterin beschuldigt die Durgen, die Durgen beschuldigen den Turm, und Temra lacht über alle. Aber sie hat etwas gesagt, das mich nicht loslässt: Die Risse sind dort am größten, wo die alten Wachtürme stehen."
+  },
+  "rewards": {
+    "xp": 3550,
+    "copper": 363,
+    "items": []
+  }
+}

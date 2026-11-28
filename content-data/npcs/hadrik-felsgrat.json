@@ -1,0 +1,11 @@
+{
+  "id": "hadrik-felsgrat",
+  "contentVersion": 1,
+  "name": "Hadrik Felsgrat",
+  "title": "Grenzer der Durgen",
+  "zone": "hohe-mark",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Breitschultriger Durgen-Grenzer mit Erzstaub-Linien auf der Stirn. Bewacht die Hügel östlich der Varn und traut keinem Menschen, der einen Stab trägt."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "zangen-eintopf",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 30,
+  "name": "Zangen-Eintopf",
+  "kind": "nahrung",
+  "description": "Gretes Hausrezept. Wer ihn isst, bleibt eine Weile länger satt und ausdauernd."
+}

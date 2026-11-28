@@ -1,0 +1,29 @@
+{
+  "id": "der-alte-wachturm",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-hohe-mark",
+  "prerequisites": [
+    "leere-fassungen"
+  ],
+  "name": "Was die Türme sangen",
+  "level": 13,
+  "giver": "hadrik-felsgrat",
+  "turnIn": "hadrik-felsgrat",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "leuchtender-kernstein",
+      "count": 3
+    }
+  ],
+  "text": {
+    "intro": "Die Wächter in den Türmen sind erwacht. Meine Großmutter sagte, ihre Herzen sind Steine, die singen. Bring mir drei davon. Ich will hören, ob sie noch singen.",
+    "done": "… Hörst du das? Ganz leise. Es ist kein Lied. Es ist ein Zählen. Wie ein Schloss, das seine Riegel zählt. Und es fehlen welche."
+  },
+  "rewards": {
+    "xp": 2800,
+    "copper": 338,
+    "items": []
+  }
+}

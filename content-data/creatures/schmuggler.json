@@ -1,0 +1,32 @@
+{
+  "id": "schmuggler",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "kisten-schleppen",
+    "wache-halten",
+    "feilschen"
+  ],
+  "loot": [
+    {
+      "item": "schmugglerbrief",
+      "chance": 0.3,
+      "quest": "die-spur-der-schmuggler"
+    },
+    {
+      "item": "pfortengold-muenze",
+      "chance": 0.1
+    }
+  ],
+  "name": "Varn-Schmuggler",
+  "levelRange": [
+    12,
+    14
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 2,
+    "max": 3
+  },
+  "description": "Bewaffnete Banden, die Rissstaub und Siegelsteine über die Grenze bringen. Einige tragen abgerissene Wachröcke aus Falkenrast."
+}

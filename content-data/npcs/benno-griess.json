@@ -1,0 +1,11 @@
+{
+  "id": "benno-griess",
+  "contentVersion": 1,
+  "name": "Benno Grieß",
+  "title": "Fahnenflüchtiger der Stadtwache",
+  "zone": "hohe-mark",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Einer der sechs Wachen, die der Expedition aus Falkenrast davongelaufen sind. Hat sich den Schmugglern angeschlossen und schämt sich dafür."
+}

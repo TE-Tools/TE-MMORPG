@@ -1,0 +1,28 @@
+{
+  "id": "die-begleitwache",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-hohe-mark",
+  "prerequisites": [
+    "die-spur-der-schmuggler"
+  ],
+  "name": "Die Begleitwache",
+  "level": 14,
+  "giver": "benno-griess",
+  "turnIn": "rudger-falk",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "rudger-falk"
+    }
+  ],
+  "text": {
+    "intro": "Ich bin Benno Grieß. Ich war bei der Begleitwache der Expedition. Ich bin davongelaufen. Geh zum Hauptmann nach Falkenrast und sag ihm, dass ich lebe. Und dass ich zurückkomme, wenn er mich lässt.",
+    "done": "Benno lebt. … Sechs habe ich verloren, und einer kommt zurück. Sag ihm, er soll kommen. Ich verspreche nichts, außer dass ich ihn anhöre."
+  },
+  "rewards": {
+    "xp": 3000,
+    "copper": 392,
+    "items": []
+  }
+}

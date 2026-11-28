@@ -1,0 +1,26 @@
+{
+  "id": "benno-griess",
+  "contentVersion": 1,
+  "npc": "benno-griess",
+  "greetings": [
+    {
+      "text": "Wenn du mich zurückbringen willst, sag es gleich. Ich laufe nicht mehr weg."
+    },
+    {
+      "text": "Der Hauptmann hat mir verziehen? … Nein. Aber er hat mir geschrieben. Das ist mehr, als ich verdiene.",
+      "when": {
+        "after": [
+          "die-begleitwache"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "In der Ruine hat Aldric zu der Pforte gesprochen, und sie hat geantwortet. Mit unseren Stimmen. Mit meiner Stimme."
+    },
+    {
+      "text": "Die Schmuggler bekommen ihre Aufträge von einem, der nie sein Gesicht zeigt. Er nennt seine Leute ‚die Wachen‘. Nicht wie wir. Er meint ‚die Erwachten‘."
+    }
+  ]
+}

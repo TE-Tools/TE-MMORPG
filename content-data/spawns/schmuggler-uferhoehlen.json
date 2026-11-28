@@ -1,0 +1,14 @@
+{
+  "id": "schmuggler-uferhoehlen",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "hohe-mark",
+  "creature": "schmuggler",
+  "position": {
+    "x": 1500,
+    "y": -1600,
+    "z": 30
+  },
+  "count": 8,
+  "wanderRadius": 120
+}

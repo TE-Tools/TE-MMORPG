@@ -1,0 +1,15 @@
+{
+  "id": "fennas-zweite-strophe",
+  "contentVersion": 1,
+  "hidden": true,
+  "name": "Ein Brief und ein Bund",
+  "category": "quests",
+  "points": 5,
+  "description": "Hole Ottmar Rehbein in den Bund der Brücke.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "ein-brief-fuer-ottmar"
+    }
+  ]
+}

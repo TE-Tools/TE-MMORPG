@@ -1,0 +1,22 @@
+{
+  "id": "zangen-eintopf",
+  "contentVersion": 1,
+  "name": "Zangen-Eintopf",
+  "profession": "kochen",
+  "skill": 40,
+  "ingredients": [
+    {
+      "item": "zangenfleisch",
+      "count": 2
+    },
+    {
+      "item": "waldkraeuter",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "zangen-eintopf",
+    "count": 1
+  },
+  "station": "Herd im Gasthaus „Zur Halben Brücke“"
+}

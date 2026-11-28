@@ -1,0 +1,29 @@
+{
+  "id": "schlickzange",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "graben",
+    "scheren-klappern",
+    "sonnen"
+  ],
+  "loot": [
+    {
+      "item": "zangenfleisch",
+      "chance": 0.6,
+      "min": 1,
+      "max": 2
+    }
+  ],
+  "name": "Schlickzange",
+  "levelRange": [
+    10,
+    11
+  ],
+  "behavior": "neutral",
+  "pack": {
+    "min": 1,
+    "max": 2
+  },
+  "description": "Flusskrebse, so groß wie ein Hund. Friedlich, bis jemand ihr Ufer betritt, und neuerdings frech genug, Fährseile zu zerschneiden."
+}

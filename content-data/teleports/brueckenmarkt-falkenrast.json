@@ -1,0 +1,9 @@
+{
+  "id": "brueckenmarkt-falkenrast",
+  "contentVersion": 1,
+  "name": "Teleport nach Falkenrast",
+  "npc": "ysolde-farn",
+  "from": "hohe-mark",
+  "to": "falkenrast",
+  "costCopper": 200
+}

@@ -1,0 +1,29 @@
+{
+  "id": "gretes-eintopf",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-hohe-mark",
+  "prerequisites": [
+    "zangen-fuer-den-kessel"
+  ],
+  "name": "Gretes Eintopf",
+  "level": 11,
+  "giver": "grete-hallmann",
+  "turnIn": "grete-hallmann",
+  "objectives": [
+    {
+      "type": "herstellen",
+      "recipe": "zangen-eintopf",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Fünf Schüsseln. Eine für Hadrik, eine für die Ritterin, eine für Temra, eine für Bodmar und eine für dich. Wer an einem Tisch denselben Eintopf isst, streitet weniger. Das ist mein ganzes Geheimnis.",
+    "done": "Und? Hat die Ritterin aufgegessen? Ich wusste es. Niemand widersteht meinem Eintopf. Nicht einmal Aldren."
+  },
+  "rewards": {
+    "xp": 2350,
+    "copper": 242,
+    "items": []
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "lutz-wellbrink",
+  "contentVersion": 1,
+  "npc": "lutz-wellbrink",
+  "greetings": [
+    {
+      "text": "Rüber oder nicht rüber, das ist hier die Frage. Kostet dasselbe."
+    },
+    {
+      "text": "Mein Seil hält wieder. Dank dir, und dank dem Bärenfett.",
+      "when": {
+        "after": [
+          "fett-fuer-die-winde"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Seit dreißig Jahren fahre ich Menschen nach Osten und Durgen nach Westen. Die einen haben Angst vor den anderen. Bezahlen tun beide gleich schlecht."
+    },
+    {
+      "text": "Unter der Brücke liegen alte Steine im Wasser, mit Zeichen drauf. Bei Vollmond leuchten sie. Ich schaue dann nicht hin."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "temra-vom-salzpfad",
+  "contentVersion": 1,
+  "npc": "temra-vom-salzpfad",
+  "greetings": [
+    {
+      "text": "Ein Freund von Ottmar ist ein Freund des Salzpfads. Setz dich, trink etwas."
+    },
+    {
+      "text": "Du schon wieder! Meine Tiere erkennen dich schon am Schritt.",
+      "when": {
+        "after": [
+          "luchse-in-den-huegeln"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "In der Steppe sagen die Geisterseher, die Ahnen werden still. Ich sage: Die Ahnen waren noch nie so gesprächig wie behauptet."
+    },
+    {
+      "text": "Ottmar hat mir einmal Nägel verkauft, die rosteten, bevor ich zu Hause war. Ich verkaufe ihm seitdem nasses Salz. Wir sind gute Freunde."
+    },
+    {
+      "text": "Wenn Durgen und Menschen sich streiten, verdiene ich an beiden. Wenn sie sich vertragen, verdiene ich mehr."
+    }
+  ]
+}

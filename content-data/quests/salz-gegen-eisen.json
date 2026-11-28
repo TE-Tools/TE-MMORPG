@@ -1,0 +1,30 @@
+{
+  "id": "salz-gegen-eisen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-hohe-mark",
+  "prerequisites": [
+    "luchse-in-den-huegeln"
+  ],
+  "name": "Salz gegen Eisen",
+  "level": 12,
+  "giver": "temra-vom-salzpfad",
+  "turnIn": "bodmar-russhand",
+  "objectives": [
+    {
+      "type": "abgeben",
+      "item": "temras-salzbeutel",
+      "count": 1,
+      "npc": "bodmar-russhand"
+    }
+  ],
+  "text": {
+    "intro": "Bring Bodmar das Salz. Er wird so tun, als wäre es nichts. Es ist nicht nichts. Es ist der Beginn eines guten Geschäfts.",
+    "done": "Kharunsalz! Damit wird mein Stahl … also, es ist ganz brauchbar. Sag ihr, ich schicke ihr zwei Klingen. Und sag ihr nicht, dass ich gelächelt habe."
+  },
+  "rewards": {
+    "xp": 2600,
+    "copper": 288,
+    "items": []
+  }
+}

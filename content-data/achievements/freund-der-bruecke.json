@@ -1,0 +1,66 @@
+{
+  "id": "freund-der-bruecke",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Freund der Brücke",
+  "category": "quests",
+  "points": 10,
+  "description": "Schließe alle Nebenquests der Hohen Mark ab.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "das-zerschnittene-seil"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "fett-fuer-die-winde"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "zangen-fuer-den-kessel"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "gretes-eintopf"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "luchse-in-den-huegeln"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "salz-gegen-eisen"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "ein-durgen-vor-dem-lager"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "die-ritter-der-falkenwehr"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "kinder-am-weidenufer"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "der-alte-wachturm"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "ein-brief-fuer-ottmar"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "die-begleitwache"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "muenzen-die-zurueckkommen"
+    }
+  ],
+  "reward": {
+    "title": "von der Brücke"
+  }
+}

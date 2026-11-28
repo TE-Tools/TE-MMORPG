@@ -1,0 +1,32 @@
+{
+  "id": "ueber-die-grosse-bruecke",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-hohe-mark",
+  "prerequisites": [
+    "in-die-tiefe"
+  ],
+  "name": "Über die große Brücke",
+  "level": 10,
+  "giver": "elwine-sternhold",
+  "turnIn": "halvard-esch",
+  "objectives": [
+    {
+      "type": "teleportieren",
+      "teleport": "falkenrast-brueckenmarkt"
+    },
+    {
+      "type": "sprechen",
+      "npc": "halvard-esch"
+    }
+  ],
+  "text": {
+    "intro": "Aldrics letzte Seiten kann hier niemand lesen. Am Brückenmarkt in der Hohen Mark handeln Leute aller Völker, vielleicht weiß dort jemand mehr. Frag nach Halvard Esch. Und sag ihm nicht, dass der Orden dich schickt.",
+    "done": "Die Sternwacht schickt dich, das sehe ich an deinem Gesicht. Keine Sorge, hier ist jeder willkommen. Das Tagebuch? Lesen kann ich das nicht. Aber erst einmal haben wir ein anderes Problem."
+  },
+  "rewards": {
+    "xp": 3200,
+    "copper": 300,
+    "items": []
+  }
+}

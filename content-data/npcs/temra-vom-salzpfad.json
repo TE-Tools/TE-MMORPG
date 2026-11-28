@@ -1,0 +1,12 @@
+{
+  "id": "temra-vom-salzpfad",
+  "contentVersion": 1,
+  "name": "Temra vom Salzpfad",
+  "title": "Kharun-Händlerin",
+  "zone": "hohe-mark",
+  "roles": [
+    "questgeber",
+    "haendler"
+  ],
+  "description": "Führt eine kleine Karawane der Kharun, die Salz gegen Eisen tauscht. Kennt Ottmar Rehbein seit Jahren. Spricht wenig und lacht laut."
+}

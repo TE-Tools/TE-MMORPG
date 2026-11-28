@@ -1,0 +1,10 @@
+{
+  "id": "schmugglerbrief",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 0,
+  "name": "Brief eines Schmugglers",
+  "kind": "quest",
+  "description": "„Jeder Stein, den ihr bringt, wird bezahlt. Fragt nicht, wofür. Die Tür wartet.“ Kein Name, nur ein eingeprägtes Zeichen: ein offenes Tor."
+}
