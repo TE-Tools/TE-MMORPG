@@ -22,6 +22,19 @@ und Screenshots klappt (Stadt bauen, Grafik einbinden). Nach Phase 1 schätzen w
 **Fertig, wenn:** Das leere Projekt startet und ein Screenshot zeigt die Fläche, das Backend
 antwortet auf `/health`, und der Linux-Server lässt sich bauen.
 
+## Zwischenschritt „Erster Rundgang“ (Wunsch Thomas, direkt nach Phase 0)
+Thomas will die Welt so früh wie möglich selbst ansehen und Verbesserungen vorschlagen.
+- Eine erste Karte: Gelände mit dem Dorf aus ElderBoom Hollow als Grundstock für Falkenrast,
+  Himmel mit Tageszeit, Wolken, Nebel, Wasser, Wind in Bäumen und Gras.
+- Eine Spielfigur aus dem Game Animation Sample: laufen, rennen, springen, MMO-Kamera
+  (rechte Maustaste dreht, Mausrad zoomt).
+- **Start per Doppelklick:** eine Verknüpfung „Portalis – Rundgang“ auf dem Desktop, ohne Login und
+  ohne Server.
+- Thomas läuft herum und sagt, was ihm gefällt und was nicht. Die KI setzt das um, dann der
+  nächste Rundgang. Diese Schleife wiederholen wir während der ganzen Entwicklung regelmäßig.
+
+**Fertig, wenn:** Thomas per Doppelklick in der Welt steht und herumlaufen kann.
+
 ## Phase 1 – Technische Grundlage, schon mit Server (ca. 1–2 Monate)
 - Konto anlegen, Login, Charakter erstellen (1 Volk, 2 Klassen), Charakterliste.
 - Einfache Weltverwaltung: ein Zonenserver, Tickets, Laden und Speichern.
