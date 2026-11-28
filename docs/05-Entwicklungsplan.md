@@ -15,7 +15,7 @@ und Screenshots klappt (Stadt bauen, Grafik einbinden). Nach Phase 1 schätzen w
 - **Thomas (einmalig, ca. 10 Minuten):** Epic-Konto mit GitHub verknüpfen; bei den Installationen
   „Ja“ zu den Administratorrechten klicken.
 - **KI:** Visual Studio Build Tools, Linux-Werkzeuge und Docker installieren; Quellcode der Engine
-  nach `G:\UnrealEngine` laden und einmal komplett bauen (läuft mehrere Stunden von allein).
+  nach `D:\MMORPG\UnrealEngine` laden und einmal komplett bauen (läuft mehrere Stunden von allein).
 - Eigenes privates Git-Repo `TE-Tools/TE-MMORPG` (existiert bereits) mit LFS in `D:\MMORPG\TE-MMORPG`.
 - Ein leeres Unreal-Projekt, ein leeres Backend und Docker Compose (PostgreSQL, Valkey) laufen.
 
