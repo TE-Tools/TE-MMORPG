@@ -88,6 +88,17 @@ export function checkContent({ content, fileOf }: Pick<LoadResult, "content" | "
     for (const b of d.bosses) for (const m of b.mechanics)
       if (!d.difficulties.includes(m.from))
         err(d, `Mechanik "${m.name}" (${b.name}) gilt ab "${m.from}", den Schwierigkeitsgrad hat der Dungeon nicht`);
+    for (const b of d.bosses) {
+      if (!b.loot) continue;
+      for (const diff of ["normal", "heroisch", "mythisch"] as const) {
+        b.loot[diff].forEach((i) => ref(d, "items", i, `Beute ${b.name} (${diff})`));
+        if (b.loot[diff].length && !d.difficulties.includes(diff))
+          err(d, `${b.name} hat Beute für "${diff}", den Schwierigkeitsgrad hat der Dungeon nicht`);
+      }
+      for (const diff of d.difficulties)
+        if (b.loot[diff].length && b.loot[diff].length < b.lootCount)
+          warn(d, `${b.name} (${diff}): Beuteliste hat weniger Einträge (${b.loot[diff].length}) als lootCount (${b.lootCount})`);
+    }
     const extra = d.difficulties.filter((x) => x !== "normal");
     for (const diff of extra)
       if (!d.bosses.every((b) => b.mechanics.some((m) => m.from === diff)))
@@ -101,6 +112,8 @@ export function checkContent({ content, fileOf }: Pick<LoadResult, "content" | "
     ref(q, "npcs", q.turnIn, "Abgabe bei");
     q.prerequisites.forEach((p) => ref(q, "quests", p, "Voraussetzung"));
     q.rewards.items.forEach((i) => ref(q, "items", i.item, "Belohnung"));
+    q.rewards.choice.forEach((i) => ref(q, "items", i.item, "Auswahlbelohnung"));
+    if (q.rewards.choice.length === 1) warn(q, "Auswahlbelohnung mit nur einem Gegenstand – dann besser rewards.items");
     for (const o of q.objectives) {
       if (o.type === "toeten") ref(q, "creatures", o.creature, "Ziel");
       if (o.type === "sammeln") ref(q, "items", o.item, "Ziel");
@@ -114,6 +127,55 @@ export function checkContent({ content, fileOf }: Pick<LoadResult, "content" | "
         && !content.recipes.some((r) => r.result.item === o.item))
         warn(q, `Gegenstand "${o.item}" soll gesammelt werden, aber kein Gegner und kein Rezept liefert ihn`);
     }
+  }
+
+  // --- Ausrüstung, Sets, Fähigkeiten ---------------------------------------------
+  const ARMOR_ORDER = ["stoff", "leder", "kette", "platte"];
+  for (const it of content.items) {
+    ref(it, "items", it.heroicOf, "Heroisch-Fassung von");
+    const eq = it.equipment;
+    if (it.kind === "ausruestung" && !eq) err(it, "Ausrüstung ohne Feld equipment");
+    if (!eq) continue;
+    if (it.kind !== "ausruestung") warn(it, `Hat equipment, ist aber vom Typ "${it.kind}"`);
+    eq.classes.forEach((c) => ref(it, "classes", c, "Klasse"));
+    ref(it, "sets", eq.set, "Set");
+    if (eq.weapon && eq.weapon.min > eq.weapon.max) err(it, "Waffenschaden: min > max");
+    if (eq.armorType) {
+      for (const cid of eq.classes) {
+        const cls = content.classes.find((c) => c.id === cid);
+        if (cls && ARMOR_ORDER.indexOf(eq.armorType) > ARMOR_ORDER.indexOf(cls.armor))
+          err(it, `${cls.name} kann keine ${eq.armorType}-Rüstung tragen (nur bis ${cls.armor})`);
+      }
+    }
+    if (eq.stats.standfestigkeit && eq.classes.length && !eq.classes.some((cid) =>
+      content.classes.find((c) => c.id === cid)?.specs.some((s) => s.role === "tank")))
+      warn(it, "Standfestigkeit auf einem Gegenstand für Klassen ohne Tank-Spezialisierung");
+  }
+  for (const s of content.sets) {
+    s.pieces.forEach((p) => {
+      ref(s, "items", p, "Set-Teil");
+      const it = content.items.find((i) => i.id === p);
+      if (it && it.equipment?.set !== s.id) err(s, `Set-Teil "${p}" verweist nicht auf das Set "${s.id}"`);
+    });
+    for (const b of s.bonuses) {
+      if (b.count > s.pieces.length) err(s, `Bonus für ${b.count} Teile, das Set hat nur ${s.pieces.length}`);
+      if (b.spec && !content.classes.some((c) => c.specs.some((x) => x.id === b.spec)))
+        err(s, `Spezialisierung "${b.spec}" gibt es nicht`);
+    }
+  }
+  for (const it of content.items) {
+    const setId = it.equipment?.set;
+    const set = setId ? content.sets.find((s) => s.id === setId) : undefined;
+    const base = it.heroicOf ?? it.id;
+    if (set && !set.pieces.includes(it.id) && !set.pieces.includes(base))
+      err(it, `Gehört laut equipment.set zu "${set.id}", steht dort aber nicht in pieces`);
+  }
+  for (const ab of content.abilities) {
+    ref(ab, "classes", ab.class, "Klasse");
+    const cls = content.classes.find((c) => c.id === ab.class);
+    if (cls && ab.spec !== "beide" && !cls.specs.some((s) => s.id === ab.spec))
+      err(ab, `Spezialisierung "${ab.spec}" gibt es bei ${cls.name} nicht`);
+    if (ab.castTime > 0 && ab.movable) warn(ab, "Zauber mit Zauberzeit ist als im Laufen wirkbar markiert – Absicht?");
   }
 
   // --- Dialoge (DIALOGE.md) ---------------------------------------------------

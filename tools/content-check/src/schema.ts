@@ -83,6 +83,37 @@ export const Npc = z.object({
   description: z.string(),
 });
 
+/** Werte laut docs/design/KLASSEN.md, Abschnitt „Werte“. */
+export const Stat = z.enum(["staerke", "intellekt", "ausdauer", "wucht", "eile", "standfestigkeit", "willenskraft"]);
+export const ArmorType = z.enum(["stoff", "leder", "kette", "platte"]);
+
+const Equipment = z.object({
+  slot: z.enum([
+    "kopf", "hals", "schultern", "ruecken", "brust", "handgelenke", "haende", "taille", "beine", "fuesse",
+    "ring", "schmuck", "haupthand", "nebenhand", "zweihand", "fernkampf",
+  ]),
+  /** Nur bei Rüstungsteilen aus Stoff/Leder/Kette/Platte. */
+  armorType: ArmorType.optional(),
+  itemLevel: z.number().int().min(1).max(500),
+  requiredLevel: z.number().int().min(1).max(60).default(1),
+  /** Leer = alle Klassen. */
+  classes: z.array(Id).default([]),
+  weapon: z
+    .object({
+      min: z.number().int().min(1),
+      max: z.number().int().min(1),
+      /** Sekunden je Angriff. */
+      speed: z.number().min(0.5).max(5),
+      kind: z.enum(["einhand", "zweihand", "stab", "schild", "nebenhand"]).optional(),
+    })
+    .optional(),
+  armor: z.number().int().min(0).default(0),
+  stats: z.partialRecord(Stat, z.number().int().min(1)).default({}),
+  /** Besondere Wirkung: Text für Spieler, ID für die Spiellogik. */
+  effect: z.object({ id: Id, text: z.string() }).optional(),
+  set: Id.optional(),
+});
+
 export const Item = z.object({
   ...Versioned,
   name: z.string(),
@@ -92,6 +123,47 @@ export const Item = z.object({
   /** Verkaufswert beim Händler in Kupfer. */
   vendorPrice: z.number().int().min(0).default(0),
   description: z.string(),
+  equipment: Equipment.optional(),
+  /** Heroisch-Fassung eines anderen Gegenstands (eigene ID je Fassung). */
+  heroicOf: Id.optional(),
+});
+
+export const ItemSet = z.object({
+  ...Versioned,
+  name: z.string(),
+  pieces: z.array(Id).min(2),
+  bonuses: z
+    .array(
+      z.object({
+        count: z.number().int().min(2),
+        /** Nur für diese Spezialisierung (leer = alle). */
+        spec: Id.optional(),
+        effect: z.object({ id: Id, text: z.string() }),
+      }),
+    )
+    .min(1),
+});
+
+export const Ability = z.object({
+  ...Versioned,
+  name: z.string(),
+  class: Id,
+  /** Spezialisierung oder "beide" für alle der Klasse. */
+  spec: Id,
+  level: z.number().int().min(1).max(60),
+  cost: z.object({ resource: z.enum(["wut", "mana", "funken", "energie", "fokus"]), amount: z.number().min(0) }).optional(),
+  /** Sekunden; 0 = sofort. */
+  castTime: z.number().min(0).max(10).default(0),
+  cooldown: z.number().min(0).max(3600).default(0),
+  charges: z.number().int().min(1).max(5).default(1),
+  /** Im Laufen wirkbar. */
+  movable: z.boolean().default(true),
+  requires: z.string().optional(),
+  /** Erzeugt eine sichtbare Gefahrenzone (wichtig für Anhänger-NPCs). */
+  telegraph: z.boolean().default(false),
+  role: z.string().optional(),
+  effects: z.string(),
+  description: z.string().optional(),
 });
 
 export const Creature = z.object({
@@ -164,6 +236,8 @@ export const Quest = z.object({
     xp: z.number().int().min(0),
     copper: z.number().int().min(0).default(0),
     items: z.array(z.object({ item: Id, count: z.number().int().min(1) })).default([]),
+    /** Der Spieler wählt genau einen dieser Gegenstände. */
+    choice: z.array(z.object({ item: Id, count: z.number().int().min(1).default(1) })).default([]),
   }),
   text: z.object({ intro: z.string(), done: z.string() }),
 });
@@ -203,6 +277,16 @@ export const Dungeon = z.object({
             }),
           )
           .min(1),
+        /** Beuteliste je Schwierigkeitsgrad. */
+        loot: z
+          .object({
+            normal: z.array(Id).default([]),
+            heroisch: z.array(Id).default([]),
+            mythisch: z.array(Id).default([]),
+          })
+          .optional(),
+        /** Wie viele Gegenstände der Boss fallen lässt. */
+        lootCount: z.number().int().min(0).max(10).default(2),
       }),
     )
     .min(1),
@@ -278,6 +362,8 @@ export const SCHEMAS = {
   progression: XpTable,
   dialogs: Dialog,
   achievements: Achievement,
+  sets: ItemSet,
+  abilities: Ability,
 } as const;
 
 export type Kind = keyof typeof SCHEMAS;
