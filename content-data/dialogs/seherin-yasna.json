@@ -1,0 +1,32 @@
+{
+  "id": "seherin-yasna",
+  "contentVersion": 1,
+  "npc": "seherin-yasna",
+  "greetings": [
+    {
+      "text": "Du trägst etwas mit dir. Kein Gegenstand. Eine Stimme. Du warst an einer Pforte."
+    },
+    {
+      "text": "Der Ahne hat zu dir gesprochen, nicht zu mir. Ich weiß nicht, ob ich dich beneiden oder bemitleiden soll.",
+      "when": {
+        "after": [
+          "das-letzte-wort"
+        ]
+      }
+    },
+    {
+      "text": "Nachts brenne ich Feuer für die Ahnen. Sie kommen nicht mehr. Ich brenne sie trotzdem.",
+      "when": {
+        "time": "nacht"
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Jeder Punkt an meinem Arm ist ein Ahne, an den ich mich erinnere. Seit einem Jahr verblassen sie. Ich ritze sie nach. Sie verblassen wieder."
+    },
+    {
+      "text": "Die Velthari haben ein Lied über Türen. Wir haben eine Geschichte über ein Feuer, das man nie löschen darf. Ich glaube, es ist dieselbe Geschichte."
+    }
+  ]
+}

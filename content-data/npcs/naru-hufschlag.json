@@ -1,0 +1,12 @@
+{
+  "id": "naru-hufschlag",
+  "contentVersion": 1,
+  "name": "Naru Hufschlag",
+  "title": "Pferdezüchterin",
+  "zone": "glutsteppe",
+  "roles": [
+    "questgeber",
+    "haendler"
+  ],
+  "description": "Züchtet die besten Steppenpferde des Weißen Zelts. Redet mit Pferden lieber als mit Menschen und mit Menschen lieber als mit Kharun-Männern."
+}

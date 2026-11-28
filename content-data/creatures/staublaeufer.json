@@ -1,0 +1,33 @@
+{
+  "id": "staublaeufer",
+  "contentVersion": 1,
+  "activity": "tag",
+  "idleActions": [
+    "picken",
+    "rennen",
+    "balzen"
+  ],
+  "loot": [
+    {
+      "item": "laeuferfeder",
+      "chance": 0.6,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "laeuferfleisch",
+      "chance": 0.6
+    }
+  ],
+  "name": "Staubläufer",
+  "levelRange": [
+    17,
+    19
+  ],
+  "behavior": "scheu",
+  "pack": {
+    "min": 2,
+    "max": 6
+  },
+  "description": "Große, flugunfähige Laufvögel. Schneller als jedes Pferd, aber nicht so ausdauernd."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "naru-hufschlag",
+  "contentVersion": 1,
+  "npc": "naru-hufschlag",
+  "greetings": [
+    {
+      "text": "Fass das Pferd nicht an. Es mag dich nicht. Es mag niemanden. Das ist ein gutes Pferd."
+    },
+    {
+      "text": "Asche hat dich erkannt! Sie hat dich nicht gebissen. Das ist bei ihr Liebe.",
+      "when": {
+        "after": [
+          "ein-pferd-namens-asche"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Ein Pferd spürt einen Rissturm einen halben Tag vorher. Wir hören auf die Pferde. Die Menschen im Westen hören auf Magier. Ihr seid seltsam."
+    },
+    {
+      "text": "Beim Wettreiten zum Roten Felsen gewinnt seit drei Jahren dieselbe Stute. Meine. Ich sage nicht, wie."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "skorpiongift",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 35,
+  "name": "Glutskorpiongift",
+  "kind": "material",
+  "description": "Eine Phiole mit bernsteinfarbenem Gift. In kleinen Mengen ein Heilmittel, in großen keines."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "schweigendes-lager",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Das Schweigende Lager",
+  "kind": "dungeon",
+  "levelRange": [
+    19,
+    21
+  ],
+  "description": "Ein ganzes Wanderlager der Kharun, das in einen Riss gefallen ist. Die Feuer brennen noch, die Menschen sitzen daran, aber sie sind leer."
+}

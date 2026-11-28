@@ -1,0 +1,29 @@
+{
+  "id": "die-schweigenden-ahnen",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-glutsteppe",
+  "prerequisites": [
+    "vor-dem-sturm"
+  ],
+  "name": "Die schweigenden Ahnen",
+  "level": 18,
+  "giver": "altan-sturmmaehne",
+  "turnIn": "seherin-yasna",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "ahnenperle",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Der Sturm hat die Ahnenperlen aus unseren Zöpfen gerissen und über die Steppe verstreut. Ohne sie vergessen wir unsere Toten. Die Sturmgeister tragen sie in sich. Bring sie zu Yasna.",
+    "done": "Sechs Perlen, sechs Namen. Ich kenne sie alle. Aber wenn ich sie rufe, kommt keiner. Die Ahnen schweigen, seit die Risse kamen. Etwas frisst ihre Erinnerungen."
+  },
+  "rewards": {
+    "xp": 9350,
+    "copper": 972,
+    "items": []
+  }
+}

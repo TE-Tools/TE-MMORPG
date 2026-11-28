@@ -1,0 +1,12 @@
+{
+  "id": "dorja-salzfeuer",
+  "contentVersion": 1,
+  "name": "Dorja Salzfeuer",
+  "title": "Bund der Brücke, Steppenposten",
+  "zone": "glutsteppe",
+  "roles": [
+    "questgeber",
+    "teleporter"
+  ],
+  "description": "Eine Kharun, die den Bund in der Steppe vertritt. Hat zwei Brüder im Grenzkrieg gegen Aldren verloren und sagt, das reiche für ein Leben."
+}

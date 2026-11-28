@@ -1,0 +1,34 @@
+{
+  "id": "die-erwachten",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-glutsteppe",
+  "prerequisites": [
+    "das-letzte-wort"
+  ],
+  "name": "Die Erwachten",
+  "level": 20,
+  "giver": "seherin-yasna",
+  "turnIn": "folkmar-ried",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "erwachter-kultist",
+      "count": 8
+    },
+    {
+      "type": "sammeln",
+      "item": "erwachten-amulett",
+      "count": 1
+    }
+  ],
+  "text": {
+    "intro": "Im Osten lagern Leute in grauen Mänteln, aus allen Völkern. Sie singen zu den Rissen. Wer die Tür liebt, das sind sie. Bring mir etwas, das zeigt, wer sie sind, und zeig es dem Mann aus dem Turm, der den Sturm misst.",
+    "done": "Pfortengold. Und das Wort darunter … ‚Ithmar‘. Dasselbe Wort wie in Aldrics Tagebuch. Diese Leute nennen sich ‚die Erwachten‘. Sie halten das Siegel für ein Gefängnis und die Andere Seite für das Paradies."
+  },
+  "rewards": {
+    "xp": 10350,
+    "copper": 1200,
+    "items": []
+  }
+}

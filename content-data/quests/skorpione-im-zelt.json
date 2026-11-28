@@ -1,0 +1,27 @@
+{
+  "id": "skorpione-im-zelt",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-glutsteppe",
+  "prerequisites": [],
+  "name": "Skorpione im Zelt",
+  "level": 20,
+  "giver": "baru-vom-salzpfad",
+  "turnIn": "baru-vom-salzpfad",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "glutskorpion",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Drei Skorpione in meinem Salzlager. Einer in meinem Stiefel. Ich bin ein geduldiger Mann. Jetzt nicht mehr.",
+    "done": "Ich habe die Stiefel ausgeschüttelt. Es war nichts drin. Gut. Hier, Salz. Für den Weg."
+  },
+  "rewards": {
+    "xp": 6900,
+    "copper": 800,
+    "items": []
+  }
+}

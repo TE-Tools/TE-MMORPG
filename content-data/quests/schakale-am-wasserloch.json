@@ -1,0 +1,27 @@
+{
+  "id": "schakale-am-wasserloch",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-glutsteppe",
+  "prerequisites": [],
+  "name": "Schakale am Wasserloch",
+  "level": 16,
+  "giver": "naru-hufschlag",
+  "turnIn": "naru-hufschlag",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "glutschakal",
+      "count": 10
+    }
+  ],
+  "text": {
+    "intro": "Die Schakale lagern am Wasserloch und lassen meine Pferde nicht trinken. Früher sind sie geflohen, wenn ein Reiter kam. Jetzt bleiben sie. Sie haben weniger Angst vor uns als vor den Stürmen.",
+    "done": "Die Pferde trinken wieder. Du reitest nicht gut, aber du kämpfst wie ein Kharun."
+  },
+  "rewards": {
+    "xp": 5550,
+    "copper": 512,
+    "items": []
+  }
+}

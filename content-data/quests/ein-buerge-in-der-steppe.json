@@ -1,0 +1,32 @@
+{
+  "id": "ein-buerge-in-der-steppe",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-glutsteppe",
+  "prerequisites": [
+    "in-die-glutsteppe"
+  ],
+  "name": "Ein Bürge in der Steppe",
+  "level": 17,
+  "giver": "dorja-salzfeuer",
+  "turnIn": "altan-sturmmaehne",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "baru-vom-salzpfad"
+    },
+    {
+      "type": "sprechen",
+      "npc": "altan-sturmmaehne"
+    }
+  ],
+  "text": {
+    "intro": "Ins Weiße Zelt kommt kein Fremder ohne Bürgen. Baru vom Salzpfad ist ein ehrlicher Mann, und seine Schwester kennt dich. Wenn er für dich spricht, hört Altan zu.",
+    "done": "Baru bürgt für dich. Baru hat noch nie für jemanden gebürgt. … Also gut. Du darfst bleiben. Aber du kommst zu einer schlechten Zeit. Ein Sturm zieht auf."
+  },
+  "rewards": {
+    "xp": 8800,
+    "copper": 867,
+    "items": []
+  }
+}

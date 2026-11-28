@@ -1,0 +1,27 @@
+{
+  "id": "federn-fuer-die-pfeile",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-glutsteppe",
+  "prerequisites": [],
+  "name": "Federn für die Pfeile",
+  "level": 17,
+  "giver": "naru-hufschlag",
+  "turnIn": "naru-hufschlag",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "laeuferfeder",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Die Reiter brauchen Pfeile, die Stürme brauchen Reiter. Staubläuferfedern sind die besten. Fang dir einen Vogel, wenn du schnell genug bist. Du bist nicht schnell genug, aber versuch es trotzdem.",
+    "done": "Gute Federn. Du warst schneller als erwartet. Nicht schnell, aber schneller als erwartet."
+  },
+  "rewards": {
+    "xp": 5900,
+    "copper": 578,
+    "items": []
+  }
+}

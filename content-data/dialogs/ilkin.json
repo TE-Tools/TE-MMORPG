@@ -1,0 +1,19 @@
+{
+  "id": "ilkin",
+  "contentVersion": 1,
+  "npc": "ilkin",
+  "greetings": [
+    {
+      "text": "Du bist vom Bund? Nein? Aber du kennst sie. Erzähl mir von der Brücke."
+    },
+    {
+      "text": "Ich habe ein neues Zelt. Kleiner als das meiner Sippe. Aber es steht neben dem von Dorja, und die Tür ist offen.",
+      "when": {
+        "after": [
+          "ilkins-weg"
+        ]
+      }
+    }
+  ],
+  "rumors": []
+}

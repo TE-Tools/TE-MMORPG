@@ -1,0 +1,62 @@
+{
+  "id": "gast-des-weissen-zelts",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Gast des Weißen Zelts",
+  "category": "quests",
+  "points": 10,
+  "description": "Schließe alle Nebenquests in der Glutsteppe ab.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "schakale-am-wasserloch"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "federn-fuer-die-pfeile"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "ein-pferd-namens-asche"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "wettreiten-zum-roten-felsen"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "gift-fuer-die-heiler"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "skorpione-im-zelt"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "ilkins-bitte"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "ilkins-weg"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "messungen-im-sturm"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "sturmkerne"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "braten-fuer-das-fest"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "was-die-erwachten-glauben"
+    }
+  ],
+  "reward": {
+    "title": "Gast des Weißen Zelts"
+  }
+}

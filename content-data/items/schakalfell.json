@@ -1,0 +1,10 @@
+{
+  "id": "schakalfell",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 24,
+  "name": "Glutschakalfell",
+  "kind": "material",
+  "description": "Rotbraunes, kurzes Fell, staubig und warm."
+}

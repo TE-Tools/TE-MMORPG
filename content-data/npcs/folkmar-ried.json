@@ -1,0 +1,11 @@
+{
+  "id": "folkmar-ried",
+  "contentVersion": 1,
+  "name": "Magister Folkmar Ried",
+  "title": "Sternwacht, Sturmforscher",
+  "zone": "glutsteppe",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Ein Gelehrter der Sternwacht aus Aldren, der die Rissstürme vermisst. Ohne Erlaubnis der Kharun hier, mit Erlaubnis des Bundes geduldet."
+}

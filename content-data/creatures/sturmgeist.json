@@ -1,0 +1,28 @@
+{
+  "id": "sturmgeist",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "wirbeln",
+    "flackern"
+  ],
+  "loot": [
+    {
+      "item": "ahnenperle",
+      "chance": 0.5,
+      "quest": "die-schweigenden-ahnen"
+    },
+    {
+      "item": "sturmkern",
+      "chance": 0.5,
+      "quest": "sturmkerne"
+    }
+  ],
+  "name": "Sturmgeist",
+  "levelRange": [
+    17,
+    20
+  ],
+  "behavior": "aggressiv",
+  "description": "Wirbel aus Staub und blauem Licht, die mit den Rissstürmen kommen. In ihnen kreisen Dinge, die der Sturm aufgehoben hat."
+}

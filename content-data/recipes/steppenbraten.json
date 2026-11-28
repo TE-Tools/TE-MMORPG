@@ -1,0 +1,22 @@
+{
+  "id": "steppenbraten",
+  "contentVersion": 1,
+  "name": "Gewürzter Steppenbraten",
+  "profession": "kochen",
+  "skill": 110,
+  "ingredients": [
+    {
+      "item": "laeuferfleisch",
+      "count": 2
+    },
+    {
+      "item": "waldkraeuter",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "steppenbraten",
+    "count": 1
+  },
+  "station": "Feuer im Weißen Zelt"
+}

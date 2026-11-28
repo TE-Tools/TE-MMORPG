@@ -1,0 +1,33 @@
+{
+  "id": "das-letzte-wort",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-glutsteppe",
+  "prerequisites": [
+    "die-schweigenden-ahnen"
+  ],
+  "name": "Das letzte Wort",
+  "level": 19,
+  "giver": "seherin-yasna",
+  "turnIn": "seherin-yasna",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "glutsteppe",
+      "place": "Ahnenhügel"
+    },
+    {
+      "type": "sprechen",
+      "npc": "seherin-yasna"
+    }
+  ],
+  "text": {
+    "intro": "Ich will ein Ritual auf dem Ahnenhügel wagen, mit allen Perlen auf einmal. Wenn ein Ahne noch antworten kann, dann dort. Komm mit. Ich glaube, sie wollen nicht mit mir reden. Sie wollen mit dir reden.",
+    "done": "Er hat dich angesehen. Direkt. ‚Hütet euch vor denen, die die Tür lieben.‘ Dann war er fort, und diesmal ganz. Ich habe seinen Namen vergessen, während er noch sprach."
+  },
+  "rewards": {
+    "xp": 9850,
+    "copper": 1083,
+    "items": []
+  }
+}

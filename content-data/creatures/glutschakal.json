@@ -1,0 +1,27 @@
+{
+  "id": "glutschakal",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "heulen",
+    "graben",
+    "lauern"
+  ],
+  "loot": [
+    {
+      "item": "schakalfell",
+      "chance": 0.6
+    }
+  ],
+  "name": "Glutschakal",
+  "levelRange": [
+    16,
+    18
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 3,
+    "max": 5
+  },
+  "description": "Rotbraune Schakale, die in Rudeln jagen und sich an Wasserlöchern sammeln."
+}

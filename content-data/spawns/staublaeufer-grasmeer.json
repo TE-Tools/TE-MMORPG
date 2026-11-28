@@ -1,0 +1,14 @@
+{
+  "id": "staublaeufer-grasmeer",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "glutsteppe",
+  "creature": "staublaeufer",
+  "position": {
+    "x": -900,
+    "y": 1200,
+    "z": 15
+  },
+  "count": 10,
+  "wanderRadius": 150
+}

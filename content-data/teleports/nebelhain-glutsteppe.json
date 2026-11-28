@@ -1,0 +1,9 @@
+{
+  "id": "nebelhain-glutsteppe",
+  "contentVersion": 1,
+  "name": "Teleport zum Steppenposten",
+  "npc": "corwin-ahle",
+  "from": "nebelhain",
+  "to": "glutsteppe",
+  "costCopper": 400
+}

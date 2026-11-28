@@ -1,0 +1,9 @@
+{
+  "id": "glutsteppe-nebelhain",
+  "contentVersion": 1,
+  "name": "Teleport zum Nebelrand",
+  "npc": "dorja-salzfeuer",
+  "from": "glutsteppe",
+  "to": "nebelhain",
+  "costCopper": 400
+}

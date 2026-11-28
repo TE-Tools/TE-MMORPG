@@ -1,0 +1,10 @@
+{
+  "id": "sturmkern",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 0,
+  "name": "Sturmkern",
+  "kind": "quest",
+  "description": "Ein faustgroßer, kalter Kern, um den sich der Wind dreht, auch wenn keiner weht."
+}

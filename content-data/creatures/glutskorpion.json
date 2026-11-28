@@ -1,0 +1,23 @@
+{
+  "id": "glutskorpion",
+  "contentVersion": 1,
+  "activity": "nacht",
+  "idleActions": [
+    "eingraben",
+    "lauern",
+    "scheren-heben"
+  ],
+  "loot": [
+    {
+      "item": "skorpiongift",
+      "chance": 0.5
+    }
+  ],
+  "name": "Glutskorpion",
+  "levelRange": [
+    18,
+    20
+  ],
+  "behavior": "revierhaft",
+  "description": "Skorpione, so groß wie ein Schild. Kriechen nachts in die Zelte, weil der Riss ihre Höhlen kalt gemacht hat."
+}

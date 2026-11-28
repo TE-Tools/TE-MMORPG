@@ -1,0 +1,15 @@
+{
+  "id": "asche-mag-dich",
+  "contentVersion": 1,
+  "hidden": true,
+  "name": "Asche mag dich",
+  "category": "quests",
+  "points": 5,
+  "description": "Reite die Stute Asche beim Wettreiten zum Roten Felsen.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "wettreiten-zum-roten-felsen"
+    }
+  ]
+}

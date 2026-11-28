@@ -1,0 +1,32 @@
+{
+  "id": "in-die-glutsteppe",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-glutsteppe",
+  "prerequisites": [
+    "das-wurzelgrab"
+  ],
+  "name": "In die Glutsteppe",
+  "level": 16,
+  "giver": "lioren-tauwind",
+  "turnIn": "dorja-salzfeuer",
+  "objectives": [
+    {
+      "type": "teleportieren",
+      "teleport": "nebelhain-glutsteppe"
+    },
+    {
+      "type": "sprechen",
+      "npc": "dorja-salzfeuer"
+    }
+  ],
+  "text": {
+    "intro": "Ithmar. Ich kenne das Wort nicht, aber die Geisterseher der Kharun bewahren Namen, die älter sind als unsere Bäume. Corwin bringt dich zum Steppenposten des Bundes. Frag nach Dorja Salzfeuer.",
+    "done": "Ein Mensch, von einer Velthari geschickt, zum Bund in der Steppe. Halvard würde weinen vor Glück. Aber die Kharun im Weißen Zelt werden nicht so glücklich sein."
+  },
+  "rewards": {
+    "xp": 8300,
+    "copper": 768,
+    "items": []
+  }
+}

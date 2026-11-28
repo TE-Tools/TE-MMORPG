@@ -1,0 +1,34 @@
+{
+  "id": "wettreiten-zum-roten-felsen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-glutsteppe",
+  "prerequisites": [
+    "ein-pferd-namens-asche"
+  ],
+  "name": "Wettreiten zum Roten Felsen",
+  "level": 19,
+  "giver": "naru-hufschlag",
+  "turnIn": "naru-hufschlag",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "glutsteppe",
+      "place": "Roter Felsen"
+    },
+    {
+      "type": "erreichen",
+      "zone": "glutsteppe",
+      "place": "Weißes Zelt"
+    }
+  ],
+  "text": {
+    "intro": "Heute ist Wettreiten. Vom Weißen Zelt zum Roten Felsen und zurück. Asche will, dass du sie reitest. Ich will das nicht. Asche gewinnt.",
+    "done": "Du hast nicht gewonnen. Aber Asche hat gewonnen, und du saßt darauf. Das zählt. Morgen erzählt das ganze Lager davon, und du wirst dich schämen."
+  },
+  "rewards": {
+    "xp": 6550,
+    "copper": 722,
+    "items": []
+  }
+}

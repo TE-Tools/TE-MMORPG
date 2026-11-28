@@ -1,0 +1,34 @@
+{
+  "id": "ein-pferd-namens-asche",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-glutsteppe",
+  "prerequisites": [
+    "schakale-am-wasserloch"
+  ],
+  "name": "Ein Pferd namens Asche",
+  "level": 18,
+  "giver": "naru-hufschlag",
+  "turnIn": "naru-hufschlag",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "glutsteppe",
+      "place": "Salzpfanne"
+    },
+    {
+      "type": "erreichen",
+      "zone": "glutsteppe",
+      "place": "Glasfeld"
+    }
+  ],
+  "text": {
+    "intro": "Asche ist im Sturm davongelaufen, meine beste Stute. Sie läuft immer zu den Orten, die sie fürchtet, um nachzusehen. Sieh in der Salzpfanne nach und auf dem Glasfeld.",
+    "done": "Du hast sie gefunden, und sie ist mit dir gekommen. Freiwillig! Asche geht mit niemandem freiwillig. Sie mag dich. Das tut mir leid für dich."
+  },
+  "rewards": {
+    "xp": 6200,
+    "copper": 648,
+    "items": []
+  }
+}

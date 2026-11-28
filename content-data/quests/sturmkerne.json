@@ -1,0 +1,29 @@
+{
+  "id": "sturmkerne",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-glutsteppe",
+  "prerequisites": [
+    "messungen-im-sturm"
+  ],
+  "name": "Sturmkerne",
+  "level": 19,
+  "giver": "folkmar-ried",
+  "turnIn": "folkmar-ried",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "sturmkern",
+      "count": 4
+    }
+  ],
+  "text": {
+    "intro": "In jedem Sturmgeist steckt ein Kern, kalt wie der Rissstaub in Falkenrast. Bring mir vier. Ich will wissen, ob sie alle in dieselbe Richtung zeigen.",
+    "done": "Sie drehen sich alle nach Norden. Wie Kompassnadeln. Etwas in den Eisenzinnen zieht sie an."
+  },
+  "rewards": {
+    "xp": 6550,
+    "copper": 722,
+    "items": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "das-schweigende-lager",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-glutsteppe",
+  "prerequisites": [
+    "die-erwachten"
+  ],
+  "name": "Das Schweigende Lager",
+  "level": 21,
+  "giver": "folkmar-ried",
+  "turnIn": "altan-sturmmaehne",
+  "objectives": [
+    {
+      "type": "dungeon-betreten",
+      "dungeon": "schweigendes-lager"
+    }
+  ],
+  "text": {
+    "intro": "Khorus Lager ist nicht verschwunden. Es ist in einen Riss gefallen, und meine Messungen zeigen, dass es noch dort ist. Die Erwachten haben den Riss geöffnet, um zu sehen, was er mit Menschen macht. Geh hinein. Und bring jemanden mit, der heilen kann.",
+    "done": "Khoru ist tot. Sein Lager auch. Aber jetzt können wir sie betrauern. Das ist mehr, als die Erwachten ihnen lassen wollten. Folkmar sagt, die Stürme zeigen nach Norden. In die Eisenzinnen. Reite mit dem Wind."
+  },
+  "rewards": {
+    "xp": 10900,
+    "copper": 1323,
+    "items": []
+  }
+}

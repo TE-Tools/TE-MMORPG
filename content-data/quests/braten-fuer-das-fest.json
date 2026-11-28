@@ -1,0 +1,29 @@
+{
+  "id": "braten-fuer-das-fest",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-glutsteppe",
+  "prerequisites": [
+    "vor-dem-sturm"
+  ],
+  "name": "Braten für das Fest",
+  "level": 17,
+  "giver": "altan-sturmmaehne",
+  "turnIn": "altan-sturmmaehne",
+  "objectives": [
+    {
+      "type": "herstellen",
+      "recipe": "steppenbraten",
+      "count": 4
+    }
+  ],
+  "text": {
+    "intro": "Wir haben den Sturm überlebt. Das feiern wir. Wer am Feuer rechts von mir sitzt, kocht auch. So ist es Brauch. Nein, ich habe den Brauch nicht gerade erfunden.",
+    "done": "Scharf genug, dass mir die Tränen kommen. Gut. Die Kinder werden von diesem Braten erzählen. Und von dem Menschen, der ihn gekocht hat."
+  },
+  "rewards": {
+    "xp": 5900,
+    "copper": 578,
+    "items": []
+  }
+}

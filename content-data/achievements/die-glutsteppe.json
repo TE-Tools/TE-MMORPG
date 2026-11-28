@@ -1,0 +1,15 @@
+{
+  "id": "die-glutsteppe",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Die Glutsteppe",
+  "category": "story",
+  "points": 10,
+  "description": "Schließe das Kapitel „Die Glutsteppe“ ab.",
+  "criteria": [
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "akt1-glutsteppe"
+    }
+  ]
+}

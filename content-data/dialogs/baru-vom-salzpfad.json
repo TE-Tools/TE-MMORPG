@@ -1,0 +1,26 @@
+{
+  "id": "baru-vom-salzpfad",
+  "contentVersion": 1,
+  "npc": "baru-vom-salzpfad",
+  "greetings": [
+    {
+      "text": "Temra schreibt von dir. Sie schreibt sonst nie. Setz dich."
+    },
+    {
+      "text": "Du bist zurück. Gut. Ich habe dir Salz aufgehoben.",
+      "when": {
+        "after": [
+          "skorpione-im-zelt"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Ottmar Rehbein. Ein Mensch, der mit Rost bezahlt. Aber er kommt jedes Jahr. Wer jedes Jahr kommt, ist ein Freund."
+    },
+    {
+      "text": "Die Salzpfanne im Osten glänzt nachts blau. Ich verkaufe kein Salz aus der Pfanne mehr. Ich weiß nicht, was darin ist."
+    }
+  ]
+}

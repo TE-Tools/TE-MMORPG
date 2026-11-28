@@ -1,0 +1,28 @@
+{
+  "id": "ilkins-bitte",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-glutsteppe",
+  "prerequisites": [
+    "vor-dem-sturm"
+  ],
+  "name": "Ilkins Bitte",
+  "level": 19,
+  "giver": "ilkin",
+  "turnIn": "altan-sturmmaehne",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "altan-sturmmaehne"
+    }
+  ],
+  "text": {
+    "intro": "Ich will zum Bund der Brücke. Meine Sippe sagt, dann bin ich tot für sie. Rede mit Altan. Auf dich hört er. Ich will nicht im Streit gehen.",
+    "done": "Er will zu denen, die mit Aldren handeln. … Sag ihm: Ein Kharun, der geht, ist nicht tot. Er ist nur weit weg. Und wenn er zurückkommt, sitzt er links von mir."
+  },
+  "rewards": {
+    "xp": 6550,
+    "copper": 722,
+    "items": []
+  }
+}

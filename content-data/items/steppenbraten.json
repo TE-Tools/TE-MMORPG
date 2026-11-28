@@ -1,0 +1,10 @@
+{
+  "id": "steppenbraten",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 60,
+  "name": "Gewürzter Steppenbraten",
+  "kind": "nahrung",
+  "description": "Das Festessen des Weißen Zelts. Scharf, salzig, unvergesslich."
+}

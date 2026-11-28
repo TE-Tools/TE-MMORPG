@@ -1,0 +1,34 @@
+{
+  "id": "dorja-salzfeuer",
+  "contentVersion": 1,
+  "npc": "dorja-salzfeuer",
+  "greetings": [
+    {
+      "text": "Wasser zuerst, Fragen danach. So halten wir es in der Steppe."
+    },
+    {
+      "text": "Du bist jetzt ein Gast des Weißen Zelts. Das ist mehr, als die meisten Menschen je werden.",
+      "when": {
+        "after": [
+          "ein-buerge-in-der-steppe"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Meine Brüder starben gegen Aldren. Meine Mutter sagte: Hass ist ein Pferd, das dich nie absetzt. Ich bin abgestiegen."
+    },
+    {
+      "text": "Die Rissstürme kommen jetzt jede Woche. Früher alle zehn Jahre, sagen die Alten. Und früher hatten sie keine Augen."
+    },
+    {
+      "text": "Ilkin will zum Bund. Seine Sippe sagt, dann sei er tot für sie. Ich habe ihm gesagt: Tote bekommen bei uns warmes Essen.",
+      "when": {
+        "after": [
+          "ilkins-weg"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "folkmar-ried",
+  "contentVersion": 1,
+  "npc": "folkmar-ried",
+  "greetings": [
+    {
+      "text": "Nicht stehen bleiben, die Instrumente sind empfindlich! … Ach, Sie sind von der Magistra? Dann bleiben Sie ruhig stehen."
+    },
+    {
+      "text": "Ithmar. Ich habe den Namen auf drei Karten gesucht, die älter sind als Aldren. Er steht auf keiner.",
+      "when": {
+        "after": [
+          "die-erwachten"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die Stürme ziehen nicht zufällig. Sie ziehen auf einer Linie. Die Linie zeigt nach Norden, in die Eisenzinnen."
+    },
+    {
+      "text": "Elwine schreibt mir, ich soll vorsichtig sein. Sie hat das noch nie geschrieben. Sie ist besorgt, und das macht mir mehr Angst als jeder Sturm."
+    }
+  ]
+}

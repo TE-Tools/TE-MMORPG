@@ -1,0 +1,29 @@
+{
+  "id": "das-schweigende-lager-heroisch",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Heroisch: Das Schweigende Lager",
+  "category": "dungeons",
+  "points": 15,
+  "description": "Besiege alle Bosse des Schweigenden Lagers auf Heroisch.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "schweigendes-lager",
+      "boss": "der-hirte-ohne-herde",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "schweigendes-lager",
+      "boss": "khoru-der-vergessene",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "schweigendes-lager",
+      "boss": "der-erinnerungsfresser",
+      "difficulty": "heroisch"
+    }
+  ]
+}

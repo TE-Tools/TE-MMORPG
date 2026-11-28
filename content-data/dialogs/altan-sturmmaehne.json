@@ -1,0 +1,26 @@
+{
+  "id": "altan-sturmmaehne",
+  "contentVersion": 1,
+  "npc": "altan-sturmmaehne",
+  "greetings": [
+    {
+      "text": "Ein Mensch im Weißen Zelt. Sprich, oder geh. Beides ist mir recht."
+    },
+    {
+      "text": "Du hast mein Lager durch den Sturm gebracht. Setz dich ans Feuer, rechts von mir.",
+      "when": {
+        "after": [
+          "vor-dem-sturm"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Mein Großvater ritt bis an die Mauern von Falkenrast. Meine Enkel wissen nicht einmal, wo das liegt. Vielleicht ist das gut so."
+    },
+    {
+      "text": "Ein Lager fehlt. Das Lager von Khoru. Vier Familien, zwanzig Pferde. Kein Rauch, keine Spur. Nur ein Riss, wo es stand."
+    }
+  ]
+}

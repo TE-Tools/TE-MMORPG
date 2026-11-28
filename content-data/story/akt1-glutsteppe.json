@@ -1,0 +1,27 @@
+{
+  "id": "akt1-glutsteppe",
+  "contentVersion": 1,
+  "name": "Akt I, Kapitel 3: Die Glutsteppe",
+  "act": "akt-1",
+  "race": "mensch-aldren",
+  "levelRange": [
+    16,
+    21
+  ],
+  "zones": [
+    "glutsteppe",
+    "schweigendes-lager"
+  ],
+  "mainQuests": [
+    "in-die-glutsteppe",
+    "ein-buerge-in-der-steppe",
+    "vor-dem-sturm",
+    "die-schweigenden-ahnen",
+    "das-letzte-wort",
+    "die-erwachten",
+    "das-schweigende-lager"
+  ],
+  "climaxDungeon": "schweigendes-lager",
+  "chronicleHint": "Eine Gruppe aus allen Völkern nennt sich ‚die Erwachten‘. Sie halten das Siegel der Pfortenbauer für ein Gefängnis und tragen den Namen Ithmar auf ihren Amuletten.",
+  "summary": "In der Glutsteppe verstummen die Ahnen der Kharun. Der Spieler gewinnt das Vertrauen des Weißen Zelts, hört das letzte Wort eines Ahnen und stößt auf die Erwachten, die ein ganzes Lager in einen Riss gestürzt haben."
+}

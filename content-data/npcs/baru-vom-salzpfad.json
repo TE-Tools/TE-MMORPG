@@ -1,0 +1,12 @@
+{
+  "id": "baru-vom-salzpfad",
+  "contentVersion": 1,
+  "name": "Baru vom Salzpfad",
+  "title": "Salzhändler",
+  "zone": "glutsteppe",
+  "roles": [
+    "questgeber",
+    "haendler"
+  ],
+  "description": "Temras älterer Bruder. Spricht noch weniger als sie und lacht nie, aber seine Waagen sind die ehrlichsten der Steppe."
+}

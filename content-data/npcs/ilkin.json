@@ -1,0 +1,11 @@
+{
+  "id": "ilkin",
+  "contentVersion": 1,
+  "name": "Ilkin",
+  "title": "Junger Reiter",
+  "zone": "glutsteppe",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Ein junger Kharun, der zum Bund der Brücke gehen will. Seine Sippe sieht darin Verrat."
+}

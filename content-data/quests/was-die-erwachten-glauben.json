@@ -1,0 +1,34 @@
+{
+  "id": "was-die-erwachten-glauben",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-glutsteppe",
+  "prerequisites": [
+    "die-erwachten"
+  ],
+  "name": "Was die Erwachten glauben",
+  "level": 21,
+  "giver": "folkmar-ried",
+  "turnIn": "folkmar-ried",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "glutsteppe",
+      "place": "Lager der Erwachten"
+    },
+    {
+      "type": "toeten",
+      "creature": "erwachter-kultist",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Im Lager der Erwachten hängen Schriften an den Zeltwänden. Ich will wissen, was sie glauben. Wer seinen Feind nicht versteht, verliert gegen ihn.",
+    "done": "„Die Pfortenbauer waren Feiglinge. Sie schlossen die Tür vor dem Licht. Wir öffnen sie wieder.“ … Sie glauben das wirklich. Das ist das Gefährlichste an ihnen."
+  },
+  "rewards": {
+    "xp": 7250,
+    "copper": 882,
+    "items": []
+  }
+}

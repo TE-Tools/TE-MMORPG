@@ -1,0 +1,28 @@
+{
+  "id": "ilkins-weg",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-glutsteppe",
+  "prerequisites": [
+    "ilkins-bitte"
+  ],
+  "name": "Ilkins Weg",
+  "level": 20,
+  "giver": "ilkin",
+  "turnIn": "dorja-salzfeuer",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "dorja-salzfeuer"
+    }
+  ],
+  "text": {
+    "intro": "Altan hat mich nicht verstoßen. Er hat mir eine Perle für meinen Zopf gegeben. Bring Dorja die Nachricht, dass ich komme. Ich packe mein Zelt.",
+    "done": "Ilkin kommt? Gut. Wir haben Platz. Ich stelle sein Zelt neben meins und lasse die Tür offen."
+  },
+  "rewards": {
+    "xp": 6900,
+    "copper": 800,
+    "items": []
+  }
+}

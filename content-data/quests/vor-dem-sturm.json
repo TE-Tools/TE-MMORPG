@@ -1,0 +1,34 @@
+{
+  "id": "vor-dem-sturm",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-glutsteppe",
+  "prerequisites": [
+    "ein-buerge-in-der-steppe"
+  ],
+  "name": "Vor dem Sturm",
+  "level": 17,
+  "giver": "altan-sturmmaehne",
+  "turnIn": "altan-sturmmaehne",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "glutsteppe",
+      "place": "Sturmkante"
+    },
+    {
+      "type": "toeten",
+      "creature": "sturmgeist",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Der Sturm kommt von der Sturmkante. Wir brechen die Zelte ab und ziehen zum Roten Felsen. Halt die Sturmgeister vom Zug fern, bis die letzte Familie in Sicherheit ist.",
+    "done": "Alle Familien sind am Felsen. Alle Pferde. Kein Kind verloren. Setz dich an mein Feuer. Rechts von mir. Das ist der Platz meines Sohnes. Heute ist es deiner."
+  },
+  "rewards": {
+    "xp": 8800,
+    "copper": 867,
+    "items": []
+  }
+}

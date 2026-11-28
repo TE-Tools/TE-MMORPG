@@ -1,0 +1,12 @@
+{
+  "id": "glutsteppe",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Die Glutsteppe",
+  "kind": "offen",
+  "levelRange": [
+    16,
+    21
+  ],
+  "description": "Weite, heiße Steppe an der Grenze zum Land der Kharun. Wanderlager, Salzpfannen, ein Feld aus geschmolzenem Glas und Rissstürme, die über die Ebene ziehen."
+}

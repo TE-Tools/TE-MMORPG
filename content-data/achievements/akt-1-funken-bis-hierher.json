@@ -1,0 +1,23 @@
+{
+  "id": "akt-1-funken-bis-hierher",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Drei Völker",
+  "category": "story",
+  "points": 10,
+  "description": "Gewinne das Vertrauen der Durgen in der Hohen Mark, der Velthari im Nebelhain und der Kharun in der Glutsteppe.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "risse-am-fluss"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "vertrauen-der-grenzwaechter"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "ein-buerge-in-der-steppe"
+    }
+  ]
+}

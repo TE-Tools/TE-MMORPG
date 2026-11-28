@@ -1,0 +1,101 @@
+{
+  "id": "schweigendes-lager",
+  "contentVersion": 1,
+  "name": "Das Schweigende Lager",
+  "zone": "schweigendes-lager",
+  "chapter": "akt1-glutsteppe",
+  "groupSize": {
+    "min": 5,
+    "max": 5
+  },
+  "difficulties": [
+    "normal",
+    "heroisch"
+  ],
+  "bosses": [
+    {
+      "id": "der-hirte-ohne-herde",
+      "name": "Der Hirte ohne Herde",
+      "story": "Khorus Hirte. Er treibt immer noch seine Tiere, die so leer sind wie er.",
+      "mechanics": [
+        {
+          "id": "stampede",
+          "name": "Stampede",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Leere Pferde stürmen auf markierten Bahnen durch das Lager; man muss zwischen die Bahnen."
+        },
+        {
+          "id": "leerer-blick",
+          "name": "Leerer Blick",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Ein Spieler erstarrt vor Furcht; Läuterung befreit ihn."
+        },
+        {
+          "id": "herde-ohne-ende",
+          "name": "Herde ohne Ende",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Besiegte Tiere stehen nach 20 Sekunden wieder auf, solange der Hirte über 30 % Leben hat."
+        }
+      ]
+    },
+    {
+      "id": "khoru-der-vergessene",
+      "name": "Khoru, der Vergessene",
+      "story": "Der Älteste des Lagers. Die Andere Seite hat ihm alle Erinnerungen genommen, nur nicht die an seine Waffe.",
+      "mechanics": [
+        {
+          "id": "gedaechtnisluecke",
+          "name": "Gedächtnislücke",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Ein Spieler vergisst 8 Sekunden lang eine seiner Fähigkeiten (sie ist gesperrt)."
+        },
+        {
+          "id": "aschenkreis",
+          "name": "Aschenkreis",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Ein Ring aus Asche zieht sich um Khoru zusammen; man muss in die Mitte oder ganz hinaus."
+        },
+        {
+          "id": "echos-der-ahnen",
+          "name": "Echos der Ahnen",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Geister der Ahnen erscheinen und wirken Zauber; sie müssen unterbrochen werden, sonst heilen sie Khoru."
+        }
+      ]
+    },
+    {
+      "id": "der-erinnerungsfresser",
+      "name": "Der Erinnerungsfresser",
+      "story": "Ein Wesen der Anderen Seite, das sich von Erinnerungen ernährt. Die Erwachten haben es durch den Riss gelockt.",
+      "mechanics": [
+        {
+          "id": "verschlingen",
+          "name": "Verschlingen",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Ein Spieler wird verschlungen; die Gruppe muss den Tentakel zerstören, der ihn hält."
+        },
+        {
+          "id": "leere-zone",
+          "name": "Leere Zone",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Eine Fläche aus Leere wächst langsam; wer darin steht, verliert Leben und Mana."
+        },
+        {
+          "id": "gestohlene-gesichter",
+          "name": "Gestohlene Gesichter",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Bei 60 % und 30 % erschafft er Abbilder von zwei Spielern mit deren Fähigkeiten."
+        }
+      ]
+    }
+  ]
+}

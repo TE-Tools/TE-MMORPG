@@ -1,0 +1,10 @@
+{
+  "id": "laeuferfleisch",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 18,
+  "name": "Staubläuferfleisch",
+  "kind": "material",
+  "description": "Dunkles, kräftiges Fleisch der großen Laufvögel."
+}

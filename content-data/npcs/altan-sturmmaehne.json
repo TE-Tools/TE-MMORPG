@@ -1,0 +1,11 @@
+{
+  "id": "altan-sturmmaehne",
+  "contentVersion": 1,
+  "name": "Altan Sturmmähne",
+  "title": "Ältester des Weißen Zelts",
+  "zone": "glutsteppe",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Führt das größte Wanderlager der Grenzsteppe. Ein alter Reiterkrieger mit Ascheknoten im grauen Haar, der den Menschen nichts schuldet und nichts verzeiht."
+}

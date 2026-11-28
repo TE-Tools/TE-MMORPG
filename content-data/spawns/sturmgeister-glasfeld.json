@@ -1,0 +1,14 @@
+{
+  "id": "sturmgeister-glasfeld",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "glutsteppe",
+  "creature": "sturmgeist",
+  "position": {
+    "x": 2600,
+    "y": 900,
+    "z": 25
+  },
+  "count": 6,
+  "wanderRadius": 130
+}

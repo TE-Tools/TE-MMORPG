@@ -1,0 +1,56 @@
+{
+  "id": "glutsteppe-erkunden",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Mit dem Wind",
+  "category": "erkundung",
+  "points": 10,
+  "description": "Entdecke die Glutsteppe.",
+  "criteria": [
+    {
+      "type": "gebiet-entdecken",
+      "zone": "glutsteppe",
+      "place": "Steppenposten"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "glutsteppe",
+      "place": "Weißes Zelt"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "glutsteppe",
+      "place": "Wasserloch"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "glutsteppe",
+      "place": "Roter Felsen"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "glutsteppe",
+      "place": "Sturmkante"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "glutsteppe",
+      "place": "Glasfeld"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "glutsteppe",
+      "place": "Salzpfanne"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "glutsteppe",
+      "place": "Ahnenhügel"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "glutsteppe",
+      "place": "Lager der Erwachten"
+    }
+  ]
+}

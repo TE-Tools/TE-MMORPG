@@ -1,0 +1,14 @@
+{
+  "id": "erwachte-lager",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "glutsteppe",
+  "creature": "erwachter-kultist",
+  "position": {
+    "x": 3200,
+    "y": 2400,
+    "z": 60
+  },
+  "count": 8,
+  "wanderRadius": 110
+}

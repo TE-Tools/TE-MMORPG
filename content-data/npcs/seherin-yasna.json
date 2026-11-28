@@ -1,0 +1,11 @@
+{
+  "id": "seherin-yasna",
+  "contentVersion": 1,
+  "name": "Yasna",
+  "title": "Geisterseherin",
+  "zone": "glutsteppe",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Eine junge Seherin mit hellgrauen Geisteraugen. Ihre Ahnen haben aufgehört, ihr zu antworten, und sie glaubt, dass die Andere Seite ihre Erinnerungen frisst."
+}

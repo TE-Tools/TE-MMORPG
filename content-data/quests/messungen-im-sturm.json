@@ -1,0 +1,37 @@
+{
+  "id": "messungen-im-sturm",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-glutsteppe",
+  "prerequisites": [],
+  "name": "Messungen im Sturm",
+  "level": 18,
+  "giver": "folkmar-ried",
+  "turnIn": "folkmar-ried",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "glutsteppe",
+      "place": "Sturmkante"
+    },
+    {
+      "type": "erreichen",
+      "zone": "glutsteppe",
+      "place": "Glasfeld"
+    },
+    {
+      "type": "erreichen",
+      "zone": "glutsteppe",
+      "place": "Salzpfanne"
+    }
+  ],
+  "text": {
+    "intro": "Ich brauche Messungen an drei Orten: Sturmkante, Glasfeld und Salzpfanne. Steck einfach diesen Messstab in den Boden. Nein, nicht so. Ja, so. Und lauf, wenn er zu singen anfängt.",
+    "done": "Drei Punkte, eine Linie. Sie zeigt nach Norden, genau auf die Eisenzinnen. Die Stürme sind keine Wetter. Sie sind ein Weg."
+  },
+  "rewards": {
+    "xp": 6200,
+    "copper": 648,
+    "items": []
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "leerer-wanderer",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "sitzen",
+    "starren",
+    "wanken"
+  ],
+  "loot": [],
+  "name": "Leerer Wanderer",
+  "levelRange": [
+    19,
+    21
+  ],
+  "behavior": "neutral",
+  "description": "Kharun aus Khorus Lager. Ihre Augen sind offen, aber niemand ist mehr darin."
+}

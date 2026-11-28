@@ -1,0 +1,14 @@
+{
+  "id": "sturmgeister-sturmkante",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "glutsteppe",
+  "creature": "sturmgeist",
+  "position": {
+    "x": 1500,
+    "y": 1800,
+    "z": 30
+  },
+  "count": 8,
+  "wanderRadius": 150
+}

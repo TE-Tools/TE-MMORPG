@@ -1,0 +1,16 @@
+{
+  "id": "festmahl",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Rechts von Altan",
+  "category": "berufe",
+  "points": 5,
+  "description": "Koche einen Gewürzten Steppenbraten.",
+  "criteria": [
+    {
+      "type": "herstellen",
+      "recipe": "steppenbraten",
+      "count": 1
+    }
+  ]
+}

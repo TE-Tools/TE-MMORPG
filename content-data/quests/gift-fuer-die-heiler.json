@@ -1,0 +1,27 @@
+{
+  "id": "gift-fuer-die-heiler",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-glutsteppe",
+  "prerequisites": [],
+  "name": "Gift für die Heiler",
+  "level": 18,
+  "giver": "seherin-yasna",
+  "turnIn": "seherin-yasna",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "skorpiongift",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Die Skorpione kriechen in die Zelte. Wer gestochen wird, braucht ein Gegengift, und das Gegengift macht man aus dem Gift selbst. Bring mir welches vom Roten Felsen, nachts, wenn sie jagen.",
+    "done": "Genug für zwanzig Gegengifte. Gleiches gegen Gleiches. Das wissen die Heiler in jedem Volk, nur die Krieger vergessen es immer wieder."
+  },
+  "rewards": {
+    "xp": 6200,
+    "copper": 648,
+    "items": []
+  }
+}

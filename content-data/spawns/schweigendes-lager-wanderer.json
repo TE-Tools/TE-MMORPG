@@ -1,0 +1,14 @@
+{
+  "id": "schweigendes-lager-wanderer",
+  "contentVersion": 1,
+  "respawnSeconds": 7200,
+  "zone": "schweigendes-lager",
+  "creature": "leerer-wanderer",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "count": 10,
+  "wanderRadius": 25
+}

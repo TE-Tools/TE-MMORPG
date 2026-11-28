@@ -1,0 +1,10 @@
+{
+  "id": "laeuferfeder",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 20,
+  "name": "Staubläuferfeder",
+  "kind": "material",
+  "description": "Lange, gestreifte Federn. Die Kharun befiedern damit ihre Pfeile."
+}
