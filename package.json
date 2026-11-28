@@ -1,0 +1,6 @@
+{
+  "name": "portalis",
+  "private": true,
+  "description": "MMORPG Portalis – Monorepo",
+  "workspaces": ["backend", "tools/content-check"]
+}
