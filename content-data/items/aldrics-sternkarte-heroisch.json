@@ -1,0 +1,29 @@
+{
+  "id": "aldrics-sternkarte-heroisch",
+  "contentVersion": 1,
+  "name": "Aldrics Sternkarte (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "description": "Eine Karte des Himmels. Ein Stern darauf steht an keinem Himmel, den du kennst. Die Nähte schimmern blau.",
+  "equipment": {
+    "requiredLevel": 8,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 4,
+      "willenskraft": 4,
+      "eile": 2
+    },
+    "itemLevel": 12,
+    "slot": "nebenhand",
+    "effect": {
+      "id": "fluestern",
+      "text": "Alle 30 s kostet der nächste Zauber kein Mana."
+    }
+  },
+  "heroicOf": "aldrics-sternkarte"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "ottmars-wanderstab",
+  "contentVersion": 1,
+  "name": "Ottmars Wanderstab",
+  "kind": "ausruestung",
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 100,
+  "description": "Ein Stab aus Eschenholz mit eingeritzten Kerben, eine für jede Reise.",
+  "equipment": {
+    "requiredLevel": 3,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 3,
+      "ausdauer": 2,
+      "willenskraft": 1
+    },
+    "slot": "zweihand",
+    "itemLevel": 5,
+    "weapon": {
+      "min": 13,
+      "max": 20,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

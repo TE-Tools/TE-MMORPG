@@ -1,0 +1,17 @@
+{
+  "id": "kehlschlag",
+  "contentVersion": 1,
+  "name": "Kehlschlag",
+  "class": "krieger",
+  "spec": "beide",
+  "level": 6,
+  "cost": {
+    "resource": "wut",
+    "amount": 10
+  },
+  "castTime": 0,
+  "cooldown": 15,
+  "movable": true,
+  "effects": "Unterbricht einen Zauber; diese Zauberart ist 3 s gesperrt.",
+  "role": "Unterbrechen"
+}

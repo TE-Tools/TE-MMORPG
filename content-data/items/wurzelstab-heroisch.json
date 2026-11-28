@@ -1,0 +1,35 @@
+{
+  "id": "wurzelstab-heroisch",
+  "contentVersion": 1,
+  "name": "Wurzelstab (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "description": "Eine Wurzel, die sich nicht entscheiden kann, ob sie tot ist. Die Nähte schimmern blau.",
+  "equipment": {
+    "requiredLevel": 8,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 8,
+      "ausdauer": 6,
+      "willenskraft": 4
+    },
+    "itemLevel": 12,
+    "slot": "zweihand",
+    "weapon": {
+      "min": 22,
+      "max": 32,
+      "speed": 3,
+      "kind": "stab"
+    },
+    "effect": {
+      "id": "wurzelgriff",
+      "text": "Erneuerung auf einem Verbündeten verlangsamt Gegner, die ihn angreifen, 3 s um 30 %."
+    }
+  },
+  "heroicOf": "wurzelstab"
+}

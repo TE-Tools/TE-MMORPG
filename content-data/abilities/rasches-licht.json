@@ -1,0 +1,17 @@
+{
+  "id": "rasches-licht",
+  "contentVersion": 1,
+  "name": "Rasches Licht",
+  "class": "priester",
+  "spec": "heilung",
+  "level": 3,
+  "cost": {
+    "resource": "mana",
+    "amount": 9
+  },
+  "castTime": 1.5,
+  "cooldown": 0,
+  "movable": false,
+  "effects": "Heilt 200 % Zaubermacht. Schnell, aber teuer.",
+  "role": "Notfall"
+}

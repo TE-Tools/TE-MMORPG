@@ -1,0 +1,17 @@
+{
+  "id": "strahl-des-urteils",
+  "contentVersion": 1,
+  "name": "Strahl des Urteils",
+  "class": "priester",
+  "spec": "zorn-des-lichts",
+  "level": 5,
+  "cost": {
+    "resource": "funken",
+    "amount": 3
+  },
+  "castTime": 0,
+  "cooldown": 0,
+  "movable": true,
+  "effects": "320 % Zaubermacht.",
+  "role": "Entladung"
+}

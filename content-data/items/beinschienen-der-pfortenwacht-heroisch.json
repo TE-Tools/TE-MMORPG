@@ -1,0 +1,27 @@
+{
+  "id": "beinschienen-der-pfortenwacht-heroisch",
+  "contentVersion": 1,
+  "name": "Beinschienen der Pfortenwacht (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "description": "Schwer, aber sie bewegen sich, als wüssten sie, wohin. Die Nähte schimmern blau.",
+  "equipment": {
+    "requiredLevel": 8,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 187,
+    "stats": {
+      "staerke": 7,
+      "ausdauer": 8,
+      "standfestigkeit": 2
+    },
+    "itemLevel": 12,
+    "slot": "beine",
+    "armorType": "platte",
+    "set": "ruestung-der-pfortenwacht"
+  },
+  "heroicOf": "beinschienen-der-pfortenwacht"
+}

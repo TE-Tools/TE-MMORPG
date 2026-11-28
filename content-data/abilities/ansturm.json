@@ -1,0 +1,17 @@
+{
+  "id": "ansturm",
+  "contentVersion": 1,
+  "name": "Ansturm",
+  "class": "krieger",
+  "spec": "beide",
+  "level": 2,
+  "cost": {
+    "resource": "wut",
+    "amount": 0
+  },
+  "castTime": 0,
+  "cooldown": 15,
+  "movable": true,
+  "effects": "Stürmt auf ein Ziel in 8–25 m, betäubt es 1 s, +15 Wut.",
+  "role": "Kampf eröffnen"
+}

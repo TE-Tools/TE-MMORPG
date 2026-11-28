@@ -1,0 +1,18 @@
+{
+  "id": "rache",
+  "contentVersion": 1,
+  "name": "Rache",
+  "class": "krieger",
+  "spec": "schutz",
+  "level": 7,
+  "cost": {
+    "resource": "wut",
+    "amount": 10
+  },
+  "castTime": 0,
+  "cooldown": 3,
+  "movable": true,
+  "effects": "120 % Waffenschaden, viel Bedrohung.",
+  "requires": "Nach Block oder Parieren",
+  "role": "Belohnt Blocken"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "brustpanzer-der-pfortenwacht-heroisch",
+  "contentVersion": 1,
+  "name": "Brustpanzer der Pfortenwacht (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "description": "Auf der Brust ein Zeichen: ein geschlossenes Tor. Die Nähte schimmern blau.",
+  "equipment": {
+    "requiredLevel": 8,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 187,
+    "stats": {
+      "staerke": 7,
+      "ausdauer": 8,
+      "standfestigkeit": 2
+    },
+    "itemLevel": 12,
+    "slot": "brust",
+    "armorType": "platte",
+    "set": "ruestung-der-pfortenwacht"
+  },
+  "heroicOf": "brustpanzer-der-pfortenwacht"
+}

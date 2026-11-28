@@ -1,0 +1,30 @@
+{
+  "id": "rindenschild-des-waechters",
+  "contentVersion": 1,
+  "name": "Rindenschild des Waldwächters",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "description": "Aus der Rinde des Waldwächters. Sie wächst langsam nach.",
+  "equipment": {
+    "requiredLevel": 8,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 156,
+    "stats": {
+      "ausdauer": 5,
+      "standfestigkeit": 3
+    },
+    "itemLevel": 10,
+    "slot": "nebenhand",
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    }
+  }
+}

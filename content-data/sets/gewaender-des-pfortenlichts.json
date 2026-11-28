@@ -1,0 +1,35 @@
+{
+  "id": "gewaender-des-pfortenlichts",
+  "contentVersion": 1,
+  "name": "Gewänder des Pfortenlichts",
+  "pieces": [
+    "kapuze-des-pfortenlichts",
+    "robe-des-pfortenlichts",
+    "beinkleid-des-pfortenlichts"
+  ],
+  "bonuses": [
+    {
+      "count": 2,
+      "effect": {
+        "id": "pfortenlicht-2",
+        "text": "Lichtschritt: Abklingzeit −5 s."
+      }
+    },
+    {
+      "count": 3,
+      "spec": "heilung",
+      "effect": {
+        "id": "pfortenlicht-3-heilung",
+        "text": "Erneuerung hält 3 s länger."
+      }
+    },
+    {
+      "count": 3,
+      "spec": "zorn-des-lichts",
+      "effect": {
+        "id": "pfortenlicht-3-zorn",
+        "text": "Strahl des Urteils +10 % Schaden."
+      }
+    }
+  ]
+}

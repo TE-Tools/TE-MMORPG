@@ -1,0 +1,30 @@
+{
+  "id": "klinge-des-fluesterers",
+  "contentVersion": 1,
+  "name": "Klinge des Flüsterers",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "description": "Wer sie zieht, hört kurz ein Flüstern. Dann ist es still.",
+  "equipment": {
+    "requiredLevel": 8,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 7,
+      "ausdauer": 5,
+      "wucht": 3
+    },
+    "itemLevel": 10,
+    "slot": "zweihand",
+    "weapon": {
+      "min": 28,
+      "max": 42,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}

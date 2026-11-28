@@ -1,0 +1,17 @@
+{
+  "id": "lichtlanze",
+  "contentVersion": 1,
+  "name": "Lichtlanze",
+  "class": "priester",
+  "spec": "zorn-des-lichts",
+  "level": 3,
+  "cost": {
+    "resource": "mana",
+    "amount": 6
+  },
+  "castTime": 2.5,
+  "cooldown": 8,
+  "movable": false,
+  "effects": "250 % Zaubermacht, +2 Funken.",
+  "role": "Großer Zauber"
+}

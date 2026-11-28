@@ -1,0 +1,17 @@
+{
+  "id": "wirbelwind",
+  "contentVersion": 1,
+  "name": "Wirbelwind",
+  "class": "krieger",
+  "spec": "waffen",
+  "level": 4,
+  "cost": {
+    "resource": "wut",
+    "amount": 30
+  },
+  "castTime": 0,
+  "cooldown": 8,
+  "movable": true,
+  "effects": "100 % Waffenschaden an allen Gegnern in 8 m.",
+  "role": "Gegnergruppen"
+}

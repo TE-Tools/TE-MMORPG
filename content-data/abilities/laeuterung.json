@@ -1,0 +1,17 @@
+{
+  "id": "laeuterung",
+  "contentVersion": 1,
+  "name": "Läuterung",
+  "class": "priester",
+  "spec": "heilung",
+  "level": 5,
+  "cost": {
+    "resource": "mana",
+    "amount": 4
+  },
+  "castTime": 0,
+  "cooldown": 8,
+  "movable": true,
+  "effects": "Entfernt einen magischen Effekt oder eine Krankheit von einem Verbündeten.",
+  "role": "Schwächungen entfernen"
+}

@@ -24,7 +24,12 @@
   ],
   "rewards": {
     "copper": 120,
-    "items": [],
+    "items": [
+      {
+        "item": "fennas-gluecksring",
+        "count": 1
+      }
+    ],
     "xp": 2400
   },
   "text": {

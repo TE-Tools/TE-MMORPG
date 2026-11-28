@@ -1,0 +1,35 @@
+{
+  "id": "stab-der-kartenlosen-sterne-heroisch",
+  "contentVersion": 1,
+  "name": "Stab der kartenlosen Sterne (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "description": "An seiner Spitze dreht sich ein winziges Licht, als zeige es auf etwas. Die Nähte schimmern blau.",
+  "equipment": {
+    "requiredLevel": 8,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 8,
+      "ausdauer": 5,
+      "eile": 5
+    },
+    "itemLevel": 12,
+    "slot": "zweihand",
+    "weapon": {
+      "min": 22,
+      "max": 32,
+      "speed": 3,
+      "kind": "stab"
+    },
+    "effect": {
+      "id": "sternenlicht",
+      "text": "Lichtlanze erzeugt 3 statt 2 Funken; Gebetskreis heilt einen sechsten Verbündeten."
+    }
+  },
+  "heroicOf": "stab-der-kartenlosen-sterne"
+}

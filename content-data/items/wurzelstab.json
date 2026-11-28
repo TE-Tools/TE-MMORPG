@@ -1,0 +1,30 @@
+{
+  "id": "wurzelstab",
+  "contentVersion": 1,
+  "name": "Wurzelstab",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "description": "Eine Wurzel, die sich nicht entscheiden kann, ob sie tot ist.",
+  "equipment": {
+    "requiredLevel": 8,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 7,
+      "ausdauer": 5,
+      "willenskraft": 3
+    },
+    "itemLevel": 10,
+    "slot": "zweihand",
+    "weapon": {
+      "min": 18,
+      "max": 27,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

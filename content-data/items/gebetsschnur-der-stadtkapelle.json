@@ -1,0 +1,23 @@
+{
+  "id": "gebetsschnur-der-stadtkapelle",
+  "contentVersion": 1,
+  "name": "Gebetsschnur der Stadtkapelle",
+  "kind": "ausruestung",
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 144,
+  "description": "Rudger gibt sie widerwillig her. „Für die Magier ist das nichts. Für dich vielleicht.“",
+  "equipment": {
+    "requiredLevel": 4,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 2,
+      "willenskraft": 2
+    },
+    "slot": "nebenhand",
+    "itemLevel": 6
+  }
+}

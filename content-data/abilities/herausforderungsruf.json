@@ -1,0 +1,17 @@
+{
+  "id": "herausforderungsruf",
+  "contentVersion": 1,
+  "name": "Herausforderungsruf",
+  "class": "krieger",
+  "spec": "schutz",
+  "level": 8,
+  "cost": {
+    "resource": "wut",
+    "amount": 0
+  },
+  "castTime": 0,
+  "cooldown": 120,
+  "movable": true,
+  "effects": "Spott auf alle Gegner in 10 m.",
+  "role": "Notfall"
+}

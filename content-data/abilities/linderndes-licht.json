@@ -1,0 +1,17 @@
+{
+  "id": "linderndes-licht",
+  "contentVersion": 1,
+  "name": "Linderndes Licht",
+  "class": "priester",
+  "spec": "heilung",
+  "level": 1,
+  "cost": {
+    "resource": "mana",
+    "amount": 4
+  },
+  "castTime": 2.5,
+  "cooldown": 0,
+  "movable": false,
+  "effects": "Heilt 220 % Zaubermacht. Günstig, aber langsam.",
+  "role": "Grundheilung"
+}

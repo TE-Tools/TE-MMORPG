@@ -1,0 +1,35 @@
+{
+  "id": "rindenschild-des-waechters-heroisch",
+  "contentVersion": 1,
+  "name": "Rindenschild des Waldwächters (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "description": "Aus der Rinde des Waldwächters. Sie wächst langsam nach. Die Nähte schimmern blau.",
+  "equipment": {
+    "requiredLevel": 8,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 187,
+    "stats": {
+      "ausdauer": 6,
+      "standfestigkeit": 4
+    },
+    "itemLevel": 12,
+    "slot": "nebenhand",
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    },
+    "effect": {
+      "id": "splitterrinde",
+      "text": "Wer dich im Nahkampf trifft, erleidet geringen Schaden."
+    }
+  },
+  "heroicOf": "rindenschild-des-waechters"
+}

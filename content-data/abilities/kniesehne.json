@@ -1,0 +1,17 @@
+{
+  "id": "kniesehne",
+  "contentVersion": 1,
+  "name": "Kniesehne",
+  "class": "krieger",
+  "spec": "waffen",
+  "level": 3,
+  "cost": {
+    "resource": "wut",
+    "amount": 10
+  },
+  "castTime": 0,
+  "cooldown": 0,
+  "movable": true,
+  "effects": "Verlangsamt das Ziel 10 s um 50 %.",
+  "role": "Läufer stoppen"
+}

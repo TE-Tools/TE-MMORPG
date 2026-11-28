@@ -1,0 +1,30 @@
+{
+  "id": "fuhrmannsaxt",
+  "contentVersion": 1,
+  "name": "Fuhrmannsaxt",
+  "kind": "ausruestung",
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 100,
+  "description": "Ottmar hat damit zwanzig Jahre lang Bäume vom Weg geräumt. Jetzt räumt sie anderes.",
+  "equipment": {
+    "requiredLevel": 3,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 3,
+      "ausdauer": 2,
+      "wucht": 1
+    },
+    "slot": "zweihand",
+    "itemLevel": 5,
+    "weapon": {
+      "min": 18,
+      "max": 27,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}

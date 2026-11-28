@@ -1,0 +1,17 @@
+{
+  "id": "letztes-bollwerk",
+  "contentVersion": 1,
+  "name": "Letztes Bollwerk",
+  "class": "krieger",
+  "spec": "schutz",
+  "level": 10,
+  "cost": {
+    "resource": "wut",
+    "amount": 0
+  },
+  "castTime": 0,
+  "cooldown": 180,
+  "movable": true,
+  "effects": "15 s lang +30 % maximale Leben.",
+  "role": "Notfall-Abwehr"
+}

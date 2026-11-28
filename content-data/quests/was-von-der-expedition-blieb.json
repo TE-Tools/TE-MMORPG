@@ -24,7 +24,17 @@
   ],
   "rewards": {
     "xp": 3200,
-    "copper": 200
+    "copper": 200,
+    "choice": [
+      {
+        "item": "expeditions-beinschienen",
+        "count": 1
+      },
+      {
+        "item": "expeditions-beinkleid",
+        "count": 1
+      }
+    ]
   },
   "text": {
     "intro": "Am Ruinentor kriechen Dinge aus der Erde. Halt sie uns vom Leib und bring Proben für die Magistra.",

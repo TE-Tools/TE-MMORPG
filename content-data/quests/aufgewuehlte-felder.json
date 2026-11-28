@@ -18,7 +18,17 @@
   "rewards": {
     "copper": 70,
     "items": [],
-    "xp": 1800
+    "xp": 1800,
+    "choice": [
+      {
+        "item": "beschlagene-hofstiefel",
+        "count": 1
+      },
+      {
+        "item": "gefuetterte-wanderschuhe",
+        "count": 1
+      }
+    ]
   },
   "text": {
     "intro": "Keiler, mitten am Tag, in meinen Rüben! Die kommen sonst nie so weit aus dem Wald. Irgendwas treibt sie heraus. Wenn sie das Feld umgraben, haben wir im Winter nichts.",

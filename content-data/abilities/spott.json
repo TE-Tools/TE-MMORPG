@@ -1,0 +1,17 @@
+{
+  "id": "spott",
+  "contentVersion": 1,
+  "name": "Spott",
+  "class": "krieger",
+  "spec": "schutz",
+  "level": 3,
+  "cost": {
+    "resource": "wut",
+    "amount": 0
+  },
+  "castTime": 0,
+  "cooldown": 8,
+  "movable": true,
+  "effects": "Zwingt das Ziel 3 s auf den Krieger; Bedrohung auf Höchstwert +10 %.",
+  "role": "Gegner vom Heiler holen"
+}

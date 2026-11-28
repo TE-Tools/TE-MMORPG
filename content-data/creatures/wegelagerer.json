@@ -22,6 +22,10 @@
       "item": "ottmars-ware",
       "chance": 0.5,
       "quest": "der-haendler-im-hohlweg"
+    },
+    {
+      "item": "graufichten-kurzschwert",
+      "chance": 0.04
     }
   ],
   "description": "Bewaffnete Männer in abgerissenen Wachröcken. Sie lauern im Hohlweg und nehmen sich, was durchkommt."

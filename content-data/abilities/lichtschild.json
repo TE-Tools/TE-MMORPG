@@ -1,0 +1,17 @@
+{
+  "id": "lichtschild",
+  "contentVersion": 1,
+  "name": "Lichtschild",
+  "class": "priester",
+  "spec": "beide",
+  "level": 4,
+  "cost": {
+    "resource": "mana",
+    "amount": 6
+  },
+  "castTime": 0,
+  "cooldown": 6,
+  "movable": true,
+  "effects": "Absorbiert 250 % Zaubermacht Schaden für 15 s. Dasselbe Ziel 15 s lang nicht erneut.",
+  "role": "Schaden vorher abfangen"
+}

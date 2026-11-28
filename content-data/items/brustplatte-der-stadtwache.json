@@ -1,0 +1,24 @@
+{
+  "id": "brustplatte-der-stadtwache",
+  "contentVersion": 1,
+  "name": "Brustplatte der Stadtwache",
+  "kind": "ausruestung",
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 144,
+  "description": "Rudgers Ersatzrüstung. Er hat sie nie gebraucht, weil er nie jemanden gefunden hat, dem er sie geben wollte.",
+  "equipment": {
+    "requiredLevel": 4,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 103,
+    "stats": {
+      "staerke": 3,
+      "ausdauer": 4
+    },
+    "slot": "brust",
+    "itemLevel": 6,
+    "armorType": "platte"
+  }
+}

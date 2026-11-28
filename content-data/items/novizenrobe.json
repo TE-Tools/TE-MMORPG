@@ -1,0 +1,23 @@
+{
+  "id": "novizenrobe",
+  "contentVersion": 1,
+  "name": "Novizenrobe",
+  "kind": "ausruestung",
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 2,
+  "description": "Kratzig. Das soll die Demut fördern.",
+  "equipment": {
+    "requiredLevel": 1,
+    "classes": [
+      "priester"
+    ],
+    "armor": 10,
+    "stats": {
+      "intellekt": 1
+    },
+    "slot": "brust",
+    "itemLevel": 1,
+    "armorType": "stoff"
+  }
+}

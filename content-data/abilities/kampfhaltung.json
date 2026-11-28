@@ -1,0 +1,14 @@
+{
+  "id": "kampfhaltung",
+  "contentVersion": 1,
+  "name": "Kampfhaltung",
+  "class": "krieger",
+  "spec": "waffen",
+  "level": 1,
+  "castTime": 0,
+  "cooldown": 0,
+  "movable": true,
+  "effects": "Dauerhaft: +10 % Schaden, Wut aus eigenen Treffern.",
+  "requires": "Zweihandwaffe angelegt",
+  "role": "Grundlage"
+}

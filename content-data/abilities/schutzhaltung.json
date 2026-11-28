@@ -1,0 +1,14 @@
+{
+  "id": "schutzhaltung",
+  "contentVersion": 1,
+  "name": "Schutzhaltung",
+  "class": "krieger",
+  "spec": "schutz",
+  "level": 1,
+  "castTime": 0,
+  "cooldown": 0,
+  "movable": true,
+  "effects": "Dauerhaft: Bedrohung ×3, −10 % erlittener Schaden.",
+  "requires": "Schild angelegt",
+  "role": "Grundlage fürs Tanken"
+}

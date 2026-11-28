@@ -1,0 +1,25 @@
+{
+  "id": "splitter-der-anderen-seite",
+  "contentVersion": 1,
+  "name": "Splitter der Anderen Seite",
+  "kind": "ausruestung",
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 2160,
+  "description": "Kalt wie Winterwasser. Wenn man ihn ans Ohr hält, hört man ein Flüstern, das man nicht verstehen will.",
+  "equipment": {
+    "requiredLevel": 10,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 5,
+      "wucht": 4
+    },
+    "slot": "hals",
+    "itemLevel": 12,
+    "effect": {
+      "id": "andere-seite-schimmer",
+      "text": "Bei Treffer oder Heilung 5 % Chance: 6 s lang +10 % Eile, der Charakter schimmert dabei blau."
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "waermende-handschuhe",
+  "contentVersion": 1,
+  "name": "Wärmende Handschuhe",
+  "kind": "ausruestung",
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 324,
+  "description": "Mit Miras Salbe getränkt. Riechen nach Feuer und Kräutern.",
+  "equipment": {
+    "requiredLevel": 7,
+    "classes": [
+      "priester"
+    ],
+    "armor": 15,
+    "stats": {
+      "intellekt": 3,
+      "ausdauer": 2,
+      "willenskraft": 3
+    },
+    "slot": "haende",
+    "itemLevel": 9,
+    "armorType": "stoff"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "toedlicher-stoss",
+  "contentVersion": 1,
+  "name": "Tödlicher Stoß",
+  "class": "krieger",
+  "spec": "waffen",
+  "level": 1,
+  "cost": {
+    "resource": "wut",
+    "amount": 30
+  },
+  "castTime": 0,
+  "cooldown": 6,
+  "movable": true,
+  "effects": "180 % Waffenschaden, das Ziel erhält 8 s lang −25 % Heilung.",
+  "role": "Hauptschlag"
+}

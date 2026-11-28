@@ -1,0 +1,28 @@
+{
+  "id": "rekrutenschwert",
+  "contentVersion": 1,
+  "name": "Rekrutenschwert",
+  "kind": "ausruestung",
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 2,
+  "description": "Stumpf, schwer, zuverlässig.",
+  "equipment": {
+    "requiredLevel": 1,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 1
+    },
+    "slot": "haupthand",
+    "itemLevel": 1,
+    "weapon": {
+      "min": 2,
+      "max": 4,
+      "speed": 2.4,
+      "kind": "einhand"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "gefuetterte-wanderschuhe",
+  "contentVersion": 1,
+  "name": "Gefütterte Wanderschuhe",
+  "kind": "ausruestung",
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 36,
+  "description": "Mit Schafwolle gefüttert. Warm genug für die Nächte im Graufichtenwald.",
+  "equipment": {
+    "requiredLevel": 1,
+    "classes": [
+      "priester"
+    ],
+    "armor": 9,
+    "stats": {
+      "intellekt": 1,
+      "ausdauer": 1,
+      "willenskraft": 1
+    },
+    "slot": "fuesse",
+    "itemLevel": 3,
+    "armorType": "stoff"
+  }
+}

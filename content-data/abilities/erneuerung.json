@@ -1,0 +1,17 @@
+{
+  "id": "erneuerung",
+  "contentVersion": 1,
+  "name": "Erneuerung",
+  "class": "priester",
+  "spec": "heilung",
+  "level": 2,
+  "cost": {
+    "resource": "mana",
+    "amount": 5
+  },
+  "castTime": 0,
+  "cooldown": 0,
+  "movable": true,
+  "effects": "Heilt 180 % Zaubermacht über 12 s.",
+  "role": "Heilen beim Ausweichen"
+}

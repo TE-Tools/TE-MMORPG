@@ -18,6 +18,10 @@
       "chance": 0.8,
       "min": 1,
       "max": 3
+    },
+    {
+      "item": "rissgezeichnetes-amulett",
+      "chance": 0.01
     }
   ],
   "description": "Vielgliedrige Wesen der Anderen Seite, die aus kleinen Rissen am Ruinenrand kriechen."

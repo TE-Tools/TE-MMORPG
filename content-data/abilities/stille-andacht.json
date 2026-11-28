@@ -1,0 +1,13 @@
+{
+  "id": "stille-andacht",
+  "contentVersion": 1,
+  "name": "Stille Andacht",
+  "class": "priester",
+  "spec": "heilung",
+  "level": 10,
+  "castTime": 6,
+  "cooldown": 180,
+  "movable": false,
+  "effects": "Kanalisiert: stellt 40 % Mana wieder her. Bricht bei Bewegung ab.",
+  "role": "Lange Kämpfe durchhalten"
+}

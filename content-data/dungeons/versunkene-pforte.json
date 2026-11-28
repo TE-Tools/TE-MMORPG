@@ -39,7 +39,23 @@
           "telegraph": true,
           "description": "Sporenwolken wandern durch den Raum; wer hineingerät, heilt den Boss."
         }
-      ]
+      ],
+      "loot": {
+        "normal": [
+          "rindenschild-des-waechters",
+          "wurzelstab",
+          "helm-der-pfortenwacht",
+          "kapuze-des-pfortenlichts"
+        ],
+        "heroisch": [
+          "rindenschild-des-waechters-heroisch",
+          "wurzelstab-heroisch",
+          "helm-der-pfortenwacht-heroisch",
+          "kapuze-des-pfortenlichts-heroisch"
+        ],
+        "mythisch": []
+      },
+      "lootCount": 2
     },
     {
       "id": "aldric-der-besessene",
@@ -67,7 +83,23 @@
           "telegraph": false,
           "description": "Bei 50 % spaltet sich ein Schatten ab, der parallel besiegt werden muss."
         }
-      ]
+      ],
+      "loot": {
+        "normal": [
+          "aldrics-expeditionsklinge",
+          "aldrics-sternkarte",
+          "brustpanzer-der-pfortenwacht",
+          "robe-des-pfortenlichts"
+        ],
+        "heroisch": [
+          "aldrics-expeditionsklinge-heroisch",
+          "aldrics-sternkarte-heroisch",
+          "brustpanzer-der-pfortenwacht-heroisch",
+          "robe-des-pfortenlichts-heroisch"
+        ],
+        "mythisch": []
+      },
+      "lootCount": 2
     },
     {
       "id": "fluesterer-jenseits",
@@ -95,7 +127,24 @@
           "telegraph": true,
           "description": "Die Pforte zieht alle Spieler an; wer hineingezogen wird, stirbt. Neue Phase bei 30 %."
         }
-      ]
+      ],
+      "loot": {
+        "normal": [
+          "klinge-des-fluesterers",
+          "stab-der-kartenlosen-sterne",
+          "beinschienen-der-pfortenwacht",
+          "beinkleid-des-pfortenlichts"
+        ],
+        "heroisch": [
+          "klinge-des-fluesterers-heroisch",
+          "stab-der-kartenlosen-sterne-heroisch",
+          "beinschienen-der-pfortenwacht-heroisch",
+          "beinkleid-des-pfortenlichts-heroisch",
+          "splitter-der-anderen-seite"
+        ],
+        "mythisch": []
+      },
+      "lootCount": 2
     }
   ]
 }

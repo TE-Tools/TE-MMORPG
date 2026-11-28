@@ -1,0 +1,27 @@
+{
+  "id": "helm-der-pfortenwacht-heroisch",
+  "contentVersion": 1,
+  "name": "Helm der Pfortenwacht (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "description": "Teil einer Rüstung, die die Pfortenbauer ihren Wächtern gaben. Die Nähte schimmern blau.",
+  "equipment": {
+    "requiredLevel": 8,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 150,
+    "stats": {
+      "staerke": 6,
+      "ausdauer": 7,
+      "standfestigkeit": 2
+    },
+    "itemLevel": 12,
+    "slot": "kopf",
+    "armorType": "platte",
+    "set": "ruestung-der-pfortenwacht"
+  },
+  "heroicOf": "helm-der-pfortenwacht"
+}

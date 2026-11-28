@@ -1,0 +1,20 @@
+{
+  "id": "rehhorn-ring",
+  "contentVersion": 1,
+  "name": "Ring aus Rehhorn",
+  "kind": "ausruestung",
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 64,
+  "description": "Mira schnitzt ihn aus abgeworfenem Horn. „Für die, die die Rehe in Ruhe lassen.“",
+  "equipment": {
+    "requiredLevel": 2,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 3
+    },
+    "slot": "ring",
+    "itemLevel": 4
+  }
+}

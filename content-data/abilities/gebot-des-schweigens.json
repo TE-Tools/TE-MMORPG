@@ -1,0 +1,17 @@
+{
+  "id": "gebot-des-schweigens",
+  "contentVersion": 1,
+  "name": "Gebot des Schweigens",
+  "class": "priester",
+  "spec": "zorn-des-lichts",
+  "level": 6,
+  "cost": {
+    "resource": "mana",
+    "amount": 3
+  },
+  "castTime": 0,
+  "cooldown": 20,
+  "movable": true,
+  "effects": "Unterbricht einen Zauber auf 30 m.",
+  "role": "Unterbrechen"
+}

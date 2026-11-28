@@ -26,7 +26,17 @@
         "count": 3
       }
     ],
-    "xp": 3000
+    "xp": 3000,
+    "choice": [
+      {
+        "item": "faeustlinge-der-expedition",
+        "count": 1
+      },
+      {
+        "item": "waermende-handschuhe",
+        "count": 1
+      }
+    ]
   },
   "text": {
     "intro": "Jorik schreibt, seine Leute haben Wunden, die nicht warm werden wollen. Kälte aus den Rissen. Hier ist eine Wärmesalbe. Sammle am Ruinentor etwas von dem Staub, rühr ihn darunter, wie ich es dir zeige – Gleiches gegen Gleiches –, und bring sie Jorik.",

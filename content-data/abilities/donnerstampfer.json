@@ -1,0 +1,17 @@
+{
+  "id": "donnerstampfer",
+  "contentVersion": 1,
+  "name": "Donnerstampfer",
+  "class": "krieger",
+  "spec": "schutz",
+  "level": 4,
+  "cost": {
+    "resource": "wut",
+    "amount": 20
+  },
+  "castTime": 0,
+  "cooldown": 6,
+  "movable": true,
+  "effects": "Schaden an allen Gegnern in 8 m, Bedrohung, Angriffstempo der Getroffenen −20 % für 10 s.",
+  "role": "Mehrere Gegner halten"
+}

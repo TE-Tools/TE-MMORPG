@@ -1,0 +1,17 @@
+{
+  "id": "gebetskreis",
+  "contentVersion": 1,
+  "name": "Gebetskreis",
+  "class": "priester",
+  "spec": "heilung",
+  "level": 6,
+  "cost": {
+    "resource": "mana",
+    "amount": 12
+  },
+  "castTime": 2,
+  "cooldown": 10,
+  "movable": false,
+  "effects": "Heilt bis zu 5 Verbündete in 10 m um das Ziel, je 120 % Zaubermacht.",
+  "role": "Gruppenheilung"
+}

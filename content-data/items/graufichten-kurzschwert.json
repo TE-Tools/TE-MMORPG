@@ -1,0 +1,29 @@
+{
+  "id": "graufichten-kurzschwert",
+  "contentVersion": 1,
+  "name": "Graufichten-Kurzschwert",
+  "kind": "ausruestung",
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 100,
+  "description": "Eine Klinge der Stadtwache, die ein Wegelagerer nicht mehr braucht.",
+  "equipment": {
+    "requiredLevel": 3,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 2,
+      "ausdauer": 2
+    },
+    "slot": "haupthand",
+    "itemLevel": 5,
+    "weapon": {
+      "min": 7,
+      "max": 11,
+      "speed": 2.4,
+      "kind": "einhand"
+    }
+  }
+}

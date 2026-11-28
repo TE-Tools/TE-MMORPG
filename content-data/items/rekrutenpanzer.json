@@ -1,0 +1,23 @@
+{
+  "id": "rekrutenpanzer",
+  "contentVersion": 1,
+  "name": "Rekrutenpanzer",
+  "kind": "ausruestung",
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 2,
+  "description": "Verbeult an genau den richtigen Stellen.",
+  "equipment": {
+    "requiredLevel": 1,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 49,
+    "stats": {
+      "ausdauer": 1
+    },
+    "slot": "brust",
+    "itemLevel": 1,
+    "armorType": "platte"
+  }
+}

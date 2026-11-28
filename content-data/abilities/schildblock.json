@@ -1,0 +1,19 @@
+{
+  "id": "schildblock",
+  "contentVersion": 1,
+  "name": "Schildblock",
+  "class": "krieger",
+  "spec": "schutz",
+  "level": 5,
+  "cost": {
+    "resource": "wut",
+    "amount": 25
+  },
+  "castTime": 0,
+  "cooldown": 12,
+  "movable": true,
+  "effects": "6 s lang wird jeder Nahkampftreffer geblockt (−40 % Schaden).",
+  "charges": 2,
+  "requires": "Schild angelegt",
+  "role": "Aktive Abwehr"
+}

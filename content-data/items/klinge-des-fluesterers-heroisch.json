@@ -1,0 +1,35 @@
+{
+  "id": "klinge-des-fluesterers-heroisch",
+  "contentVersion": 1,
+  "name": "Klinge des Flüsterers (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "description": "Wer sie zieht, hört kurz ein Flüstern. Dann ist es still. Die Nähte schimmern blau.",
+  "equipment": {
+    "requiredLevel": 8,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 8,
+      "ausdauer": 6,
+      "wucht": 4
+    },
+    "itemLevel": 12,
+    "slot": "zweihand",
+    "weapon": {
+      "min": 34,
+      "max": 50,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "zwei-stimmen",
+      "text": "Nach Hinrichten ist Tödlicher Stoß sofort wieder bereit."
+    }
+  },
+  "heroicOf": "klinge-des-fluesterers"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "expeditions-beinschienen",
+  "contentVersion": 1,
+  "name": "Beinschienen der Expedition",
+  "kind": "ausruestung",
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 196,
+  "description": "Aus der Ausrüstung der Begleitwache. Ihr Besitzer braucht sie nicht mehr.",
+  "equipment": {
+    "requiredLevel": 5,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 113,
+    "stats": {
+      "staerke": 4,
+      "ausdauer": 4,
+      "standfestigkeit": 1
+    },
+    "slot": "beine",
+    "itemLevel": 7,
+    "armorType": "platte"
+  }
+}

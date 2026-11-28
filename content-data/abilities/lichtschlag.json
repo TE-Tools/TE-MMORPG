@@ -1,0 +1,17 @@
+{
+  "id": "lichtschlag",
+  "contentVersion": 1,
+  "name": "Lichtschlag",
+  "class": "priester",
+  "spec": "beide",
+  "level": 1,
+  "cost": {
+    "resource": "mana",
+    "amount": 3
+  },
+  "castTime": 1.5,
+  "cooldown": 0,
+  "movable": false,
+  "effects": "100 % Zaubermacht Lichtschaden. Zorn des Lichts: +1 Funke.",
+  "role": "Grundzauber"
+}

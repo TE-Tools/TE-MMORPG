@@ -1,0 +1,26 @@
+{
+  "id": "robe-des-pfortenlichts",
+  "contentVersion": 1,
+  "name": "Robe des Pfortenlichts",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "description": "Im Dunkeln leuchten die Säume ganz schwach.",
+  "equipment": {
+    "requiredLevel": 8,
+    "classes": [
+      "priester"
+    ],
+    "armor": 31,
+    "stats": {
+      "intellekt": 6,
+      "ausdauer": 5,
+      "willenskraft": 4
+    },
+    "itemLevel": 10,
+    "slot": "brust",
+    "armorType": "stoff",
+    "set": "gewaender-des-pfortenlichts"
+  }
+}

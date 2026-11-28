@@ -1,0 +1,30 @@
+{
+  "id": "stab-der-kartenlosen-sterne",
+  "contentVersion": 1,
+  "name": "Stab der kartenlosen Sterne",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "description": "An seiner Spitze dreht sich ein winziges Licht, als zeige es auf etwas.",
+  "equipment": {
+    "requiredLevel": 8,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 7,
+      "ausdauer": 4,
+      "eile": 4
+    },
+    "itemLevel": 10,
+    "slot": "zweihand",
+    "weapon": {
+      "min": 18,
+      "max": 27,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

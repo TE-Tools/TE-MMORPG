@@ -1,0 +1,17 @@
+{
+  "id": "sengendes-wort",
+  "contentVersion": 1,
+  "name": "Sengendes Wort",
+  "class": "priester",
+  "spec": "zorn-des-lichts",
+  "level": 2,
+  "cost": {
+    "resource": "mana",
+    "amount": 4
+  },
+  "castTime": 0,
+  "cooldown": 0,
+  "movable": true,
+  "effects": "150 % Zaubermacht über 18 s; jeder Tick 10 % Chance auf +1 Funke.",
+  "role": "Schaden beim Laufen"
+}

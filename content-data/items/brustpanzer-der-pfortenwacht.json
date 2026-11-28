@@ -1,0 +1,26 @@
+{
+  "id": "brustpanzer-der-pfortenwacht",
+  "contentVersion": 1,
+  "name": "Brustpanzer der Pfortenwacht",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "description": "Auf der Brust ein Zeichen: ein geschlossenes Tor.",
+  "equipment": {
+    "requiredLevel": 8,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 156,
+    "stats": {
+      "staerke": 6,
+      "ausdauer": 7,
+      "standfestigkeit": 2
+    },
+    "itemLevel": 10,
+    "slot": "brust",
+    "armorType": "platte",
+    "set": "ruestung-der-pfortenwacht"
+  }
+}

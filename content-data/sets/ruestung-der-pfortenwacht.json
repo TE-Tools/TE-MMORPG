@@ -1,0 +1,35 @@
+{
+  "id": "ruestung-der-pfortenwacht",
+  "contentVersion": 1,
+  "name": "Rüstung der Pfortenwacht",
+  "pieces": [
+    "helm-der-pfortenwacht",
+    "brustpanzer-der-pfortenwacht",
+    "beinschienen-der-pfortenwacht"
+  ],
+  "bonuses": [
+    {
+      "count": 2,
+      "effect": {
+        "id": "pfortenwacht-2",
+        "text": "Ansturm: Abklingzeit −3 s."
+      }
+    },
+    {
+      "count": 3,
+      "spec": "schutz",
+      "effect": {
+        "id": "pfortenwacht-3-schutz",
+        "text": "Schildblock hält 2 s länger."
+      }
+    },
+    {
+      "count": 3,
+      "spec": "waffen",
+      "effect": {
+        "id": "pfortenwacht-3-waffen",
+        "text": "Tödlicher Stoß +10 % Schaden."
+      }
+    }
+  ]
+}

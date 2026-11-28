@@ -1,0 +1,21 @@
+{
+  "id": "fennas-gluecksring",
+  "contentVersion": 1,
+  "name": "Fennas Glücksring",
+  "kind": "ausruestung",
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 256,
+  "description": "Fenna sagt, er hat ihr dreimal das Leben gerettet. Sie sagt nicht, wie.",
+  "equipment": {
+    "requiredLevel": 6,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 3,
+      "wucht": 2
+    },
+    "slot": "ring",
+    "itemLevel": 8
+  }
+}

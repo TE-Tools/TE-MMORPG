@@ -1,0 +1,27 @@
+{
+  "id": "beinkleid-des-pfortenlichts-heroisch",
+  "contentVersion": 1,
+  "name": "Beinkleid des Pfortenlichts (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "description": "Leicht wie Nebel, fest wie Leinen. Die Nähte schimmern blau.",
+  "equipment": {
+    "requiredLevel": 8,
+    "classes": [
+      "priester"
+    ],
+    "armor": 37,
+    "stats": {
+      "intellekt": 7,
+      "ausdauer": 6,
+      "eile": 5
+    },
+    "itemLevel": 12,
+    "slot": "beine",
+    "armorType": "stoff",
+    "set": "gewaender-des-pfortenlichts"
+  },
+  "heroicOf": "beinkleid-des-pfortenlichts"
+}

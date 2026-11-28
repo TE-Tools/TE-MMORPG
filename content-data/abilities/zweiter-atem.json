@@ -1,0 +1,17 @@
+{
+  "id": "zweiter-atem",
+  "contentVersion": 1,
+  "name": "Zweiter Atem",
+  "class": "krieger",
+  "spec": "waffen",
+  "level": 10,
+  "cost": {
+    "resource": "wut",
+    "amount": 0
+  },
+  "castTime": 0,
+  "cooldown": 120,
+  "movable": true,
+  "effects": "Heilt 30 % des Lebens über 10 s.",
+  "role": "Selbstständig überleben"
+}

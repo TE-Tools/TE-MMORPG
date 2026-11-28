@@ -1,0 +1,24 @@
+{
+  "id": "aldrics-sternkarte",
+  "contentVersion": 1,
+  "name": "Aldrics Sternkarte",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "description": "Eine Karte des Himmels. Ein Stern darauf steht an keinem Himmel, den du kennst.",
+  "equipment": {
+    "requiredLevel": 8,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 3,
+      "willenskraft": 3,
+      "eile": 2
+    },
+    "itemLevel": 10,
+    "slot": "nebenhand"
+  }
+}

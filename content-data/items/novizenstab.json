@@ -1,0 +1,28 @@
+{
+  "id": "novizenstab",
+  "contentVersion": 1,
+  "name": "Novizenstab",
+  "kind": "ausruestung",
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 2,
+  "description": "Glatt gegriffen von Generationen von Novizen.",
+  "equipment": {
+    "requiredLevel": 1,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 1
+    },
+    "slot": "zweihand",
+    "itemLevel": 1,
+    "weapon": {
+      "min": 6,
+      "max": 11,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

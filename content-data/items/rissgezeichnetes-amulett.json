@@ -1,0 +1,21 @@
+{
+  "id": "rissgezeichnetes-amulett",
+  "contentVersion": 1,
+  "name": "Rissgezeichnetes Amulett",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 392,
+  "description": "Ein einfaches Amulett, über das ein haarfeiner blauer Riss läuft. Es wird nie warm.",
+  "equipment": {
+    "requiredLevel": 5,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 3,
+      "wucht": 3
+    },
+    "slot": "hals",
+    "itemLevel": 7
+  }
+}

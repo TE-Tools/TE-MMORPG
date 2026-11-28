@@ -1,0 +1,24 @@
+{
+  "id": "beschlagene-hofstiefel",
+  "contentVersion": 1,
+  "name": "Beschlagene Hofstiefel",
+  "kind": "ausruestung",
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 36,
+  "description": "Merten Kolbs zweitbeste Stiefel. Die besten trägt er selbst.",
+  "equipment": {
+    "requiredLevel": 1,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 44,
+    "stats": {
+      "staerke": 1,
+      "ausdauer": 2
+    },
+    "slot": "fuesse",
+    "itemLevel": 3,
+    "armorType": "platte"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "kapuze-des-pfortenlichts-heroisch",
+  "contentVersion": 1,
+  "name": "Kapuze des Pfortenlichts (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "description": "Gewebt aus einem Stoff, der Licht festhält. Die Nähte schimmern blau.",
+  "equipment": {
+    "requiredLevel": 8,
+    "classes": [
+      "priester"
+    ],
+    "armor": 30,
+    "stats": {
+      "intellekt": 6,
+      "ausdauer": 6,
+      "willenskraft": 4
+    },
+    "itemLevel": 12,
+    "slot": "kopf",
+    "armorType": "stoff",
+    "set": "gewaender-des-pfortenlichts"
+  },
+  "heroicOf": "kapuze-des-pfortenlichts"
+}

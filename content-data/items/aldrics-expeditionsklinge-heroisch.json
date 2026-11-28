@@ -1,0 +1,35 @@
+{
+  "id": "aldrics-expeditionsklinge-heroisch",
+  "contentVersion": 1,
+  "name": "Aldrics Expeditionsklinge (Pfortenlicht)",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "description": "Aldric trug sie nie im Kampf. Er hat damit Proben aus dem Stein geschabt. Die Nähte schimmern blau.",
+  "equipment": {
+    "requiredLevel": 8,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 5,
+      "ausdauer": 4,
+      "eile": 2
+    },
+    "itemLevel": 12,
+    "slot": "haupthand",
+    "weapon": {
+      "min": 12,
+      "max": 18,
+      "speed": 2.4,
+      "kind": "einhand"
+    },
+    "effect": {
+      "id": "pfortenblitz",
+      "text": "Treffer haben 5 % Chance auf eine kurze Lichtlinie, die Gegner dahinter trifft."
+    }
+  },
+  "heroicOf": "aldrics-expeditionsklinge"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "siegelring-der-sternwacht",
+  "contentVersion": 1,
+  "name": "Siegelring der Sternwacht",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "description": "Elwine gibt ihn nur denen, denen sie vertraut. Es sind nicht viele.",
+  "equipment": {
+    "requiredLevel": 8,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 4,
+      "wucht": 2,
+      "eile": 2
+    },
+    "slot": "ring",
+    "itemLevel": 10
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "rekrutenschild",
+  "contentVersion": 1,
+  "name": "Rekrutenschild",
+  "kind": "ausruestung",
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 2,
+  "description": "Das Wappen ist abgekratzt. Der Vorbesitzer wollte vergessen werden.",
+  "equipment": {
+    "requiredLevel": 1,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 54,
+    "stats": {
+      "ausdauer": 1
+    },
+    "slot": "nebenhand",
+    "itemLevel": 1,
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    }
+  }
+}

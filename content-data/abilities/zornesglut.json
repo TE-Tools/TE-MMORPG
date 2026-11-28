@@ -1,0 +1,13 @@
+{
+  "id": "zornesglut",
+  "contentVersion": 1,
+  "name": "Zornesglut",
+  "class": "priester",
+  "spec": "zorn-des-lichts",
+  "level": 10,
+  "castTime": 0,
+  "cooldown": 120,
+  "movable": true,
+  "effects": "15 s lang erzeugen alle Zauber doppelt so viele Funken.",
+  "role": "Großer Schadensmoment"
+}

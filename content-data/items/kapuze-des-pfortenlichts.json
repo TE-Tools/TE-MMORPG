@@ -1,0 +1,26 @@
+{
+  "id": "kapuze-des-pfortenlichts",
+  "contentVersion": 1,
+  "name": "Kapuze des Pfortenlichts",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "description": "Gewebt aus einem Stoff, der Licht festhält.",
+  "equipment": {
+    "requiredLevel": 8,
+    "classes": [
+      "priester"
+    ],
+    "armor": 25,
+    "stats": {
+      "intellekt": 5,
+      "ausdauer": 5,
+      "willenskraft": 3
+    },
+    "itemLevel": 10,
+    "slot": "kopf",
+    "armorType": "stoff",
+    "set": "gewaender-des-pfortenlichts"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "aldrics-expeditionsklinge",
+  "contentVersion": 1,
+  "name": "Aldrics Expeditionsklinge",
+  "kind": "ausruestung",
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "description": "Aldric trug sie nie im Kampf. Er hat damit Proben aus dem Stein geschabt.",
+  "equipment": {
+    "requiredLevel": 8,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 4,
+      "ausdauer": 3,
+      "eile": 2
+    },
+    "itemLevel": 10,
+    "slot": "haupthand",
+    "weapon": {
+      "min": 10,
+      "max": 15,
+      "speed": 2.4,
+      "kind": "einhand"
+    }
+  }
+}

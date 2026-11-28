@@ -21,7 +21,17 @@
   "rewards": {
     "copper": 100,
     "items": [],
-    "xp": 1800
+    "xp": 1800,
+    "choice": [
+      {
+        "item": "brustplatte-der-stadtwache",
+        "count": 1
+      },
+      {
+        "item": "gebetsschnur-der-stadtkapelle",
+        "count": 1
+      }
+    ]
   },
   "text": {
     "intro": "Ich fasse das Ding nicht mehr an. Gib es Hauptmann Falk, er soll selbst sehen, wer da im Wald sitzt.",

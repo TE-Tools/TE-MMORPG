@@ -1,0 +1,17 @@
+{
+  "id": "lichtschritt",
+  "contentVersion": 1,
+  "name": "Lichtschritt",
+  "class": "priester",
+  "spec": "beide",
+  "level": 7,
+  "cost": {
+    "resource": "mana",
+    "amount": 2
+  },
+  "castTime": 0,
+  "cooldown": 30,
+  "movable": true,
+  "effects": "Kurzer Sprung 10 m nach vorn.",
+  "role": "Aus Gefahrenzonen"
+}

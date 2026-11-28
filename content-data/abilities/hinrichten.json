@@ -1,0 +1,18 @@
+{
+  "id": "hinrichten",
+  "contentVersion": 1,
+  "name": "Hinrichten",
+  "class": "krieger",
+  "spec": "waffen",
+  "level": 7,
+  "cost": {
+    "resource": "wut",
+    "amount": 20
+  },
+  "castTime": 0,
+  "cooldown": 0,
+  "movable": true,
+  "effects": "Verbraucht bis zu 50 Wut; Schaden steigt mit der verbrauchten Wut.",
+  "requires": "Ziel unter 20 % Leben",
+  "role": "Abschluss"
+}

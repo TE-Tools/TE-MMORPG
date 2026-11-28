@@ -1,0 +1,25 @@
+{
+  "id": "expeditions-beinkleid",
+  "contentVersion": 1,
+  "name": "Beinkleid der Expedition",
+  "kind": "ausruestung",
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 196,
+  "description": "Mit Taschen für Notizbücher, Kreide und Messinstrumente.",
+  "equipment": {
+    "requiredLevel": 5,
+    "classes": [
+      "priester"
+    ],
+    "armor": 23,
+    "stats": {
+      "intellekt": 4,
+      "ausdauer": 3,
+      "eile": 2
+    },
+    "slot": "beine",
+    "itemLevel": 7,
+    "armorType": "stoff"
+  }
+}

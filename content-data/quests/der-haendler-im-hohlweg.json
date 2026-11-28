@@ -23,7 +23,17 @@
         "count": 1
       }
     ],
-    "xp": 2600
+    "xp": 2600,
+    "choice": [
+      {
+        "item": "fuhrmannsaxt",
+        "count": 1
+      },
+      {
+        "item": "ottmars-wanderstab",
+        "count": 1
+      }
+    ]
   },
   "text": {
     "intro": "Zwanzig Jahre fahre ich diesen Weg, nie ist mir etwas passiert. Und dann das: Achse gebrochen, und keine Stunde später sind sie über mich hergefallen. Hol mir meine Ware zurück, sonst fährt keiner mehr nach Falkenrast.",

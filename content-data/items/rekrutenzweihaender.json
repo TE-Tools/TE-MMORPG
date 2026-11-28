@@ -1,0 +1,28 @@
+{
+  "id": "rekrutenzweihaender",
+  "contentVersion": 1,
+  "name": "Rekrutenzweihänder",
+  "kind": "ausruestung",
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 2,
+  "description": "Zu lang für einen Rekruten. Genau richtig für einen Krieger.",
+  "equipment": {
+    "requiredLevel": 1,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 1
+    },
+    "slot": "zweihand",
+    "itemLevel": 1,
+    "weapon": {
+      "min": 8,
+      "max": 12,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}
