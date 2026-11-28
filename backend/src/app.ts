@@ -1,13 +1,20 @@
 import { Hono } from "hono";
 import type { Config } from "./shared/config.js";
+import type { Db } from "./shared/db.js";
+import { AuthService } from "./modules/auth/service.js";
+import { authRoutes } from "./modules/auth/routes.js";
+
+export interface Deps {
+  db: Db;
+}
 
 /**
  * Baut die öffentliche API zusammen. Jedes Modul (auth, characters, world, …)
- * hängt später hier seine Routen ein. Die App ist ohne Netzwerk testbar
- * (siehe app.test.ts), weil sie nur aus der Konfiguration erzeugt wird.
+ * hängt hier seine Routen ein. Die App ist ohne Netzwerk testbar.
  */
-export function createPublicApp(config: Config): Hono {
+export function createPublicApp(config: Pick<Config, "version" | "jwtSecret">, deps: Deps): Hono {
   const app = new Hono();
+  const auth = new AuthService(deps.db, config.jwtSecret);
 
   app.get("/health", (c) =>
     c.json({
@@ -16,6 +23,8 @@ export function createPublicApp(config: Config): Hono {
       version: config.version,
     }),
   );
+
+  app.route("/auth", authRoutes(auth));
 
   app.notFound((c) => c.json({ error: "not_found" }, 404));
 
