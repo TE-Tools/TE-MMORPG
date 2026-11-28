@@ -4,7 +4,7 @@
   "relations": [
     {
       "a": "aldren",
-      "b": "sylvari",
+      "b": "velthari",
       "stance": "feindlich",
       "allow": [
         "chat",
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "a": "sylvari",
+      "a": "velthari",
       "b": "kharun",
       "stance": "feindlich",
       "allow": [
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "a": "sylvari",
+      "a": "velthari",
       "b": "durgen",
       "stance": "feindlich",
       "allow": [
