@@ -17,5 +17,7 @@ Werkzeuge, Grafik nur CC0/frei (jede Fremddatei in `docs/credits.md`). Engine li
 - Keine Messergebnisse oder Funktionen behaupten, die nicht belegt sind. Lasttests mit Protokoll in `docs/betrieb/lasttests/`.
 - Neue Ideen nach `docs/design/IDEEN.md`, nicht direkt in den MVP-Umfang.
 - Entscheidungen in `docs/ENTSCHEIDUNGEN.md` festhalten.
-- Committen und pushen nur nach Freigabe durch Thomas; keine Geheimnisse (`.env`) ins Repo.
+- **Dauerfreigabe (Thomas, 28.11.2026):** fertige, getestete Schritte ohne Rückfrage committen, pushen und
+  deployen. Ausnahme: alles, was Geld kostet (Budget 0 €), und Löschen von Daten – dafür weiterhin fragen.
+  Keine Geheimnisse (`.env`) ins Repo.
   Commit-Nachrichten auf Deutsch.
