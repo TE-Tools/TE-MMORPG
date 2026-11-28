@@ -1,0 +1,11 @@
+{
+  "id": "tilda-sternhold",
+  "contentVersion": 1,
+  "name": "Tilda Sternhold",
+  "title": "Teleport-Lehrling",
+  "zone": "graufichtenwald",
+  "roles": [
+    "teleporter"
+  ],
+  "description": "Elwines Nichte. Hält den Rück-Teleport zum Magierturm offen."
+}

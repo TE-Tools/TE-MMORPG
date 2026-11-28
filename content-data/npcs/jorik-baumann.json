@@ -1,0 +1,12 @@
+{
+  "id": "jorik-baumann",
+  "contentVersion": 1,
+  "name": "Jorik Baumann",
+  "title": "Quartiermeister der Expedition",
+  "zone": "graufichtenwald",
+  "roles": [
+    "questgeber",
+    "haendler"
+  ],
+  "description": "Einer der wenigen, die im Außenposten geblieben sind. Erschöpft, hungrig, voller Sorge."
+}

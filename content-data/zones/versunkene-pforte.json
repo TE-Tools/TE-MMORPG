@@ -1,0 +1,12 @@
+{
+  "id": "versunkene-pforte",
+  "contentVersion": 1,
+  "name": "Die Versunkene Pforte",
+  "kind": "dungeon",
+  "levelRange": [
+    8,
+    10
+  ],
+  "pvp": false,
+  "description": "Die überflutete Tiefe der Ruine, in der eine halb erwachte Pforte flackert."
+}

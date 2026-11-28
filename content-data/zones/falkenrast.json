@@ -1,0 +1,12 @@
+{
+  "id": "falkenrast",
+  "contentVersion": 1,
+  "name": "Falkenrast",
+  "kind": "stadt",
+  "levelRange": [
+    1,
+    10
+  ],
+  "pvp": false,
+  "description": "Grenzstadt am Rand Aldrens: Gasthaus „Zum Eisernen Kessel“, Marktplatz, Magierturm der Sternwacht, Stadttor."
+}

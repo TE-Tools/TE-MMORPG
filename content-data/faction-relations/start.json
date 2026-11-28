@@ -1,0 +1,72 @@
+{
+  "id": "start",
+  "contentVersion": 1,
+  "relations": [
+    {
+      "a": "aldren",
+      "b": "sylvari",
+      "stance": "feindlich",
+      "allow": [
+        "chat",
+        "handel",
+        "gruppe",
+        "dungeon"
+      ]
+    },
+    {
+      "a": "aldren",
+      "b": "kharun",
+      "stance": "feindlich",
+      "allow": [
+        "chat",
+        "handel",
+        "gruppe",
+        "dungeon"
+      ]
+    },
+    {
+      "a": "aldren",
+      "b": "durgen",
+      "stance": "feindlich",
+      "allow": [
+        "chat",
+        "handel",
+        "gruppe",
+        "dungeon"
+      ]
+    },
+    {
+      "a": "sylvari",
+      "b": "kharun",
+      "stance": "feindlich",
+      "allow": [
+        "chat",
+        "handel",
+        "gruppe",
+        "dungeon"
+      ]
+    },
+    {
+      "a": "sylvari",
+      "b": "durgen",
+      "stance": "feindlich",
+      "allow": [
+        "chat",
+        "handel",
+        "gruppe",
+        "dungeon"
+      ]
+    },
+    {
+      "a": "kharun",
+      "b": "durgen",
+      "stance": "feindlich",
+      "allow": [
+        "chat",
+        "handel",
+        "gruppe",
+        "dungeon"
+      ]
+    }
+  ]
+}

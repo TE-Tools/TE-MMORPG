@@ -1,0 +1,12 @@
+{
+  "id": "mensch-aldren",
+  "contentVersion": 1,
+  "name": "Mensch von Aldren",
+  "faction": "aldren",
+  "startZone": "falkenrast",
+  "classes": [
+    "krieger",
+    "priester"
+  ],
+  "description": "Menschen aus dem Königreich Aldren. Später kommen Paladin und Magier hinzu."
+}

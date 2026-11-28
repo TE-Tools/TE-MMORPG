@@ -1,0 +1,14 @@
+{
+  "id": "wolfsrudel-nordhang",
+  "contentVersion": 1,
+  "zone": "graufichtenwald",
+  "creature": "graufichtenwolf",
+  "position": {
+    "x": 1200,
+    "y": -800,
+    "z": 120
+  },
+  "count": 4,
+  "wanderRadius": 130,
+  "respawnSeconds": 240
+}

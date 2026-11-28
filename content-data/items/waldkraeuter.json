@@ -1,0 +1,10 @@
+{
+  "id": "waldkraeuter",
+  "contentVersion": 1,
+  "name": "Waldkräuter",
+  "kind": "material",
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 3,
+  "description": "Würzige Kräuter vom Waldrand."
+}

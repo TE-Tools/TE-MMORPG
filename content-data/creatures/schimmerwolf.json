@@ -1,0 +1,32 @@
+{
+  "id": "schimmerwolf",
+  "contentVersion": 1,
+  "name": "Schimmerwolf",
+  "levelRange": [
+    4,
+    6
+  ],
+  "behavior": "aggressiv",
+  "activity": "nacht",
+  "pack": {
+    "min": 1,
+    "max": 3
+  },
+  "idleActions": [
+    "schnueffeln",
+    "starren",
+    "zucken"
+  ],
+  "loot": [
+    {
+      "item": "wolfsfleisch",
+      "chance": 0.5
+    },
+    {
+      "item": "schimmerndes-fell",
+      "chance": 0.6,
+      "quest": "blaues-fell"
+    }
+  ],
+  "description": "Wölfe, deren Fell blau schimmert. Sie wirken unruhig, als hörten sie etwas, das sonst niemand hört."
+}

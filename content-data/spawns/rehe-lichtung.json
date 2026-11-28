@@ -1,0 +1,14 @@
+{
+  "id": "rehe-lichtung",
+  "contentVersion": 1,
+  "zone": "graufichtenwald",
+  "creature": "reh",
+  "position": {
+    "x": 300,
+    "y": -400,
+    "z": 60
+  },
+  "count": 5,
+  "wanderRadius": 150,
+  "respawnSeconds": 180
+}

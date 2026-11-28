@@ -1,0 +1,27 @@
+{
+  "id": "prolog-aldren",
+  "contentVersion": 1,
+  "name": "Prolog: Das blaue Licht von Falkenrast",
+  "act": "prolog",
+  "race": "mensch-aldren",
+  "levelRange": [
+    1,
+    10
+  ],
+  "zones": [
+    "falkenrast",
+    "graufichtenwald",
+    "versunkene-pforte"
+  ],
+  "mainQuests": [
+    "leere-toepfe",
+    "blaues-fell",
+    "proviant-fuer-die-expedition",
+    "der-weg-zum-aussenposten",
+    "was-von-der-expedition-blieb",
+    "in-die-tiefe"
+  ],
+  "climaxDungeon": "versunkene-pforte",
+  "chronicleHint": "Eine Pforte der Pfortenbauer erwacht und zeigt ein Ziel, das auf keiner Karte steht.",
+  "summary": "Seit in der Ruine ein blaues Licht leuchtet, ist der Wald unruhig und die Expedition der Sternwacht verstummt. Der Spieler versorgt die Stadt und die Expedition und folgt der Spur des verschollenen Expeditionsleiters in die Tiefe."
+}

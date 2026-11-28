@@ -1,0 +1,19 @@
+{
+  "id": "krieger",
+  "contentVersion": 1,
+  "name": "Krieger",
+  "resource": "wut",
+  "armor": "platte",
+  "specs": [
+    {
+      "id": "schutz",
+      "name": "Schutz",
+      "role": "tank"
+    },
+    {
+      "id": "waffen",
+      "name": "Waffen",
+      "role": "melee"
+    }
+  ]
+}

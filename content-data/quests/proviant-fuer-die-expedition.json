@@ -1,0 +1,28 @@
+{
+  "id": "proviant-fuer-die-expedition",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-aldren",
+  "prerequisites": [
+    "blaues-fell"
+  ],
+  "name": "Proviant für die Expedition",
+  "level": 5,
+  "giver": "elwine-sternhold",
+  "turnIn": "hanne-grauhut",
+  "objectives": [
+    {
+      "type": "herstellen",
+      "recipe": "reiseproviant",
+      "count": 5
+    }
+  ],
+  "rewards": {
+    "xp": 2400,
+    "copper": 150
+  },
+  "text": {
+    "intro": "Die Expedition meldet sich kaum noch. Sie hungern. Hanne zeigt dir, wie man Proviant einkocht.",
+    "done": "Gut gemacht! Fürs erste Mal kann sich das sehen lassen. Bring es der Magistra, sie schickt dich hin."
+  }
+}

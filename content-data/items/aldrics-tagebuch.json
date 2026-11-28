@@ -1,0 +1,10 @@
+{
+  "id": "aldrics-tagebuch",
+  "contentVersion": 1,
+  "name": "Aldrics Tagebuch",
+  "kind": "quest",
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 0,
+  "description": "Die letzten Seiten sind in einer fremden Schrift geschrieben."
+}

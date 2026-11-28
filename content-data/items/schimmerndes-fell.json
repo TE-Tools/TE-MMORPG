@@ -1,0 +1,10 @@
+{
+  "id": "schimmerndes-fell",
+  "contentVersion": 1,
+  "name": "Schimmerndes Wolfsfell",
+  "kind": "quest",
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 0,
+  "description": "Das Fell schimmert blau, als wäre Licht darin gefangen."
+}

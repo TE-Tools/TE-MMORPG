@@ -1,0 +1,14 @@
+{
+  "id": "schimmerwoelfe-ruinenrand",
+  "contentVersion": 1,
+  "zone": "graufichtenwald",
+  "creature": "schimmerwolf",
+  "position": {
+    "x": 2100,
+    "y": -2300,
+    "z": 140
+  },
+  "count": 5,
+  "wanderRadius": 110,
+  "respawnSeconds": 300
+}

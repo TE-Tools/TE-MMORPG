@@ -1,0 +1,19 @@
+{
+  "id": "priester",
+  "contentVersion": 1,
+  "name": "Priester",
+  "resource": "mana",
+  "armor": "stoff",
+  "specs": [
+    {
+      "id": "heilung",
+      "name": "Heilung",
+      "role": "healer"
+    },
+    {
+      "id": "zorn-des-lichts",
+      "name": "Zorn des Lichts",
+      "role": "ranged"
+    }
+  ]
+}

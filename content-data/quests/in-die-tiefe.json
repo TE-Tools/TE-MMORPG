@@ -1,0 +1,33 @@
+{
+  "id": "in-die-tiefe",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-aldren",
+  "prerequisites": [
+    "was-von-der-expedition-blieb"
+  ],
+  "name": "In die Tiefe",
+  "level": 8,
+  "giver": "jorik-baumann",
+  "turnIn": "elwine-sternhold",
+  "objectives": [
+    {
+      "type": "dungeon-betreten",
+      "dungeon": "versunkene-pforte"
+    }
+  ],
+  "rewards": {
+    "xp": 4000,
+    "copper": 400,
+    "items": [
+      {
+        "item": "aldrics-tagebuch",
+        "count": 1
+      }
+    ]
+  },
+  "text": {
+    "intro": "Aldric ist hinabgestiegen und nicht zurückgekehrt. Allein schaffst du das nicht. Such dir Gefährten.",
+    "done": "Die Pforte ist vorerst still. Aber sie hat ein Ziel gezeigt, das es auf keiner Karte gibt. Das ist erst der Anfang."
+  }
+}

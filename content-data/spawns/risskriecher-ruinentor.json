@@ -1,0 +1,14 @@
+{
+  "id": "risskriecher-ruinentor",
+  "contentVersion": 1,
+  "zone": "graufichtenwald",
+  "creature": "risskriecher",
+  "position": {
+    "x": 2600,
+    "y": -2700,
+    "z": 150
+  },
+  "count": 6,
+  "wanderRadius": 100,
+  "respawnSeconds": 300
+}

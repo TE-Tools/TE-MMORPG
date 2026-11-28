@@ -1,0 +1,28 @@
+{
+  "id": "blaues-fell",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-aldren",
+  "prerequisites": [
+    "leere-toepfe"
+  ],
+  "name": "Blaues Fell",
+  "level": 4,
+  "giver": "hanne-grauhut",
+  "turnIn": "elwine-sternhold",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "schimmerndes-fell",
+      "count": 3
+    }
+  ],
+  "rewards": {
+    "xp": 2000,
+    "copper": 120
+  },
+  "text": {
+    "intro": "Die Jäger schwören, manche Wölfe leuchten nachts blau. Bring ein paar Felle zur Magistra im Turm.",
+    "done": "Das ist Pfortenlicht. Genau das, was die Expedition in der Ruine gesehen hat. Und es breitet sich aus."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "reiseproviant",
+  "contentVersion": 1,
+  "name": "Reiseproviant",
+  "kind": "nahrung",
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 15,
+  "description": "Eingekochtes Fleisch mit Kräutern. Hält lange und macht satt."
+}

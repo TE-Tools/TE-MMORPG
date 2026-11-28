@@ -1,0 +1,9 @@
+{
+  "id": "falkenrast-aussenposten",
+  "contentVersion": 1,
+  "name": "Teleport zum Außenposten",
+  "npc": "elwine-sternhold",
+  "from": "falkenrast",
+  "to": "graufichtenwald",
+  "costCopper": 50
+}

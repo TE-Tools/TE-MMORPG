@@ -1,0 +1,33 @@
+{
+  "id": "was-von-der-expedition-blieb",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-aldren",
+  "prerequisites": [
+    "der-weg-zum-aussenposten"
+  ],
+  "name": "Was von der Expedition blieb",
+  "level": 7,
+  "giver": "jorik-baumann",
+  "turnIn": "jorik-baumann",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "risskriecher",
+      "count": 8
+    },
+    {
+      "type": "sammeln",
+      "item": "rissstaub",
+      "count": 5
+    }
+  ],
+  "rewards": {
+    "xp": 3200,
+    "copper": 200
+  },
+  "text": {
+    "intro": "Am Ruinentor kriechen Dinge aus der Erde. Halt sie uns vom Leib und bring Proben für die Magistra.",
+    "done": "Das hält sie fürs Erste zurück. Aldric hat sein Tagebuch dagelassen. Lies selbst, was er zuletzt geschrieben hat."
+  }
+}

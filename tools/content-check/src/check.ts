@@ -1,0 +1,144 @@
+/**
+ * Inhaltliche Prüfungen über alle Dateien hinweg:
+ * Verweise, Story-Regeln (STORY.md), Rollen je Volk (E11), Fraktionen, Streifradius (E15).
+ */
+import type { Content, Kind, Role } from "./schema.js";
+import type { LoadResult, Problem } from "./load.js";
+
+const ALL_ROLES: Role[] = ["tank", "healer", "melee", "ranged"];
+
+export function checkContent({ content, fileOf }: Pick<LoadResult, "content" | "fileOf">): Problem[] {
+  const problems: Problem[] = [];
+  const err = (entry: object | undefined, message: string) =>
+    problems.push({ level: "fehler", ...(entry && fileOf.get(entry) ? { file: fileOf.get(entry)! } : {}), message });
+  const warn = (entry: object | undefined, message: string) =>
+    problems.push({ level: "warnung", ...(entry && fileOf.get(entry) ? { file: fileOf.get(entry)! } : {}), message });
+
+  // --- eindeutige IDs je Art -------------------------------------------------
+  const ids = {} as Record<Kind, Map<string, object>>;
+  for (const kind of Object.keys(content) as Kind[]) {
+    ids[kind] = new Map();
+    for (const e of content[kind] as { id: string }[]) {
+      if (ids[kind].has(e.id)) err(e, `ID "${e.id}" gibt es doppelt (${kind})`);
+      ids[kind].set(e.id, e);
+    }
+  }
+  const ref = (entry: object, kind: Kind, id: string | undefined, what: string) => {
+    if (id !== undefined && !ids[kind].has(id)) err(entry, `${what}: "${id}" gibt es nicht (${kind})`);
+  };
+
+  // --- Völker und Klassen ----------------------------------------------------
+  for (const race of content.races) {
+    ref(race, "factions", race.faction, "Fraktion");
+    ref(race, "zones", race.startZone, "Startgebiet");
+    const roles = new Set<Role>();
+    for (const c of race.classes) {
+      ref(race, "classes", c, "Klasse");
+      content.classes.find((k) => k.id === c)?.specs.forEach((s) => roles.add(s.role));
+    }
+    const missing = ALL_ROLES.filter((r) => !roles.has(r));
+    if (missing.length) err(race, `Volk "${race.name}" deckt nicht alle Rollen ab, es fehlt: ${missing.join(", ")} (E11)`);
+  }
+
+  // --- Fraktionen: jedes Paar muss eine Beziehung haben ----------------------
+  const pairs = new Set<string>();
+  for (const rel of content["faction-relations"]) {
+    for (const r of rel.relations) {
+      ref(rel, "factions", r.a, "Fraktion");
+      ref(rel, "factions", r.b, "Fraktion");
+      pairs.add([r.a, r.b].sort().join("|"));
+    }
+  }
+  const fs = content.factions.map((f) => f.id);
+  for (let i = 0; i < fs.length; i++)
+    for (let j = i + 1; j < fs.length; j++)
+      if (!pairs.has([fs[i], fs[j]].sort().join("|")))
+        err(undefined, `Keine Beziehung zwischen den Fraktionen "${fs[i]}" und "${fs[j]}" festgelegt`);
+
+  // --- Orte, NPCs, Gegner ----------------------------------------------------
+  for (const npc of content.npcs) ref(npc, "zones", npc.zone, "Gebiet");
+  for (const cr of content.creatures) for (const l of cr.loot) {
+    ref(cr, "items", l.item, "Beute");
+    ref(cr, "quests", l.quest, "Quest der Beute");
+  }
+  for (const sp of content.spawns) {
+    ref(sp, "zones", sp.zone, "Gebiet");
+    ref(sp, "creatures", sp.creature, "Kreatur");
+    const zone = content.zones.find((z) => z.id === sp.zone);
+    if (zone?.kind === "offen" && (sp.wanderRadius < 100 || sp.wanderRadius > 150))
+      warn(sp, `Streifradius ${sp.wanderRadius} m liegt außerhalb der Vorgabe 100–150 m für die offene Welt (E15)`);
+    if ((zone?.kind === "dungeon" || zone?.kind === "raid") && sp.wanderRadius > 40)
+      warn(sp, `Streifradius ${sp.wanderRadius} m ist für einen Dungeon groß; Gruppen müssen planen können (KREATUREN.md)`);
+  }
+  for (const r of content.recipes) {
+    r.ingredients.forEach((i) => ref(r, "items", i.item, "Zutat"));
+    ref(r, "items", r.result.item, "Ergebnis");
+  }
+  for (const t of content.teleports) {
+    ref(t, "npcs", t.npc, "Teleport-NPC");
+    ref(t, "zones", t.from, "Start");
+    ref(t, "zones", t.to, "Ziel");
+    const npc = content.npcs.find((n) => n.id === t.npc);
+    if (npc && !npc.roles.includes("teleporter")) err(t, `NPC "${npc.name}" ist kein Teleporter`);
+  }
+  for (const d of content.dungeons) {
+    ref(d, "zones", d.zone, "Gebiet");
+    ref(d, "story", d.chapter, "Kapitel");
+    if (d.groupSize.min > d.groupSize.max) err(d, "Gruppengröße: min > max");
+    for (const b of d.bosses) for (const m of b.mechanics)
+      if (!d.difficulties.includes(m.from))
+        err(d, `Mechanik "${m.name}" (${b.name}) gilt ab "${m.from}", den Schwierigkeitsgrad hat der Dungeon nicht`);
+    const extra = d.difficulties.filter((x) => x !== "normal");
+    for (const diff of extra)
+      if (!d.bosses.every((b) => b.mechanics.some((m) => m.from === diff)))
+        warn(d, `Nicht jeder Boss hat eine eigene Mechanik für "${diff}" – Schwierigkeit soll nicht nur Zahlen ändern`);
+  }
+
+  // --- Quests ----------------------------------------------------------------
+  for (const q of content.quests) {
+    ref(q, "story", q.chapter, "Kapitel");
+    ref(q, "npcs", q.giver, "Questgeber");
+    ref(q, "npcs", q.turnIn, "Abgabe bei");
+    q.prerequisites.forEach((p) => ref(q, "quests", p, "Voraussetzung"));
+    q.rewards.items.forEach((i) => ref(q, "items", i.item, "Belohnung"));
+    for (const o of q.objectives) {
+      if (o.type === "toeten") ref(q, "creatures", o.creature, "Ziel");
+      if (o.type === "sammeln") ref(q, "items", o.item, "Ziel");
+      if (o.type === "herstellen") ref(q, "recipes", o.recipe, "Ziel");
+      if (o.type === "abgeben") { ref(q, "items", o.item, "Ziel"); ref(q, "npcs", o.npc, "Ziel"); }
+      if (o.type === "sprechen") ref(q, "npcs", o.npc, "Ziel");
+      if (o.type === "erreichen") ref(q, "zones", o.zone, "Ziel");
+      if (o.type === "teleportieren") ref(q, "teleports", o.teleport, "Ziel");
+      if (o.type === "dungeon-betreten") ref(q, "dungeons", o.dungeon, "Ziel");
+      if (o.type === "sammeln" && !content.creatures.some((c) => c.loot.some((l) => l.item === o.item))
+        && !content.recipes.some((r) => r.result.item === o.item))
+        warn(q, `Gegenstand "${o.item}" soll gesammelt werden, aber kein Gegner und kein Rezept liefert ihn`);
+    }
+  }
+
+  // --- Story: Kapitel und Hauptquestreihe ------------------------------------
+  const xp = content.progression[0]?.xpToNext;
+  for (const ch of content.story) {
+    ref(ch, "races", ch.race, "Volk");
+    ch.zones.forEach((z) => ref(ch, "zones", z, "Gebiet"));
+    ref(ch, "dungeons", ch.climaxDungeon, "Höhepunkt-Dungeon");
+    ch.mainQuests.forEach((id, i) => {
+      const q = content.quests.find((x) => x.id === id);
+      if (!q) return ref(ch, "quests", id, "Hauptquest");
+      if (q.chapter !== ch.id) err(ch, `Hauptquest "${id}" gehört zu Kapitel "${q.chapter}", nicht zu "${ch.id}"`);
+      if (q.kind !== "haupt") warn(ch, `Quest "${id}" steht in der Hauptquestreihe, ist aber vom Typ "${q.kind}"`);
+      const prev = ch.mainQuests[i - 1];
+      if (prev && !q.prerequisites.includes(prev))
+        err(ch, `Hauptquestreihe unterbrochen: "${id}" setzt "${prev}" nicht voraus`);
+    });
+    if (xp) {
+      const [from, to] = ch.levelRange;
+      const needed = xp.slice(from - 1, to - 1).reduce((a, b) => a + b, 0);
+      const fromQuests = content.quests.filter((q) => q.chapter === ch.id).reduce((a, q) => a + q.rewards.xp, 0);
+      if (needed > 0 && fromQuests < needed * 0.6)
+        warn(ch, `Quests im Kapitel bringen ${fromQuests} EP, für Stufe ${from}–${to} braucht man ${needed}. ` +
+          `Ziel: mindestens 60 % aus Quests (Rest aus Gegnern), es fehlen noch ${Math.ceil(needed * 0.6 - fromQuests)} EP`);
+    }
+  }
+  return problems;
+}

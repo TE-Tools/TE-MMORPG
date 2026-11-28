@@ -1,0 +1,14 @@
+{
+  "id": "wolfsrudel-bachlauf",
+  "contentVersion": 1,
+  "zone": "graufichtenwald",
+  "creature": "graufichtenwolf",
+  "position": {
+    "x": 600,
+    "y": -1500,
+    "z": 80
+  },
+  "count": 3,
+  "wanderRadius": 120,
+  "respawnSeconds": 240
+}

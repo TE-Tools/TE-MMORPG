@@ -1,0 +1,10 @@
+{
+  "id": "rissstaub",
+  "contentVersion": 1,
+  "name": "Rissstaub",
+  "kind": "material",
+  "quality": "gut",
+  "stack": 20,
+  "vendorPrice": 25,
+  "description": "Feiner, kalter Staub, den Risswesen hinterlassen."
+}

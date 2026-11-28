@@ -1,0 +1,33 @@
+{
+  "id": "der-weg-zum-aussenposten",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-aldren",
+  "prerequisites": [
+    "proviant-fuer-die-expedition"
+  ],
+  "name": "Der Weg zum Außenposten",
+  "level": 6,
+  "giver": "elwine-sternhold",
+  "turnIn": "jorik-baumann",
+  "objectives": [
+    {
+      "type": "teleportieren",
+      "teleport": "falkenrast-aussenposten"
+    },
+    {
+      "type": "abgeben",
+      "item": "reiseproviant",
+      "count": 5,
+      "npc": "jorik-baumann"
+    }
+  ],
+  "rewards": {
+    "xp": 2600,
+    "copper": 150
+  },
+  "text": {
+    "intro": "Ich öffne dir einen Kreis zum Außenposten. Halt den Proviant fest – das Ziehen im Magen ist normal.",
+    "done": "Proviant? Den Göttern sei Dank. Aber wir sind nur noch zu dritt. Die anderen … sind in die Ruine gegangen."
+  }
+}

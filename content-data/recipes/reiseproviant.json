@@ -1,0 +1,22 @@
+{
+  "id": "reiseproviant",
+  "contentVersion": 1,
+  "name": "Reiseproviant",
+  "profession": "kochen",
+  "skill": 1,
+  "ingredients": [
+    {
+      "item": "wolfsfleisch",
+      "count": 2
+    },
+    {
+      "item": "waldkraeuter",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "reiseproviant",
+    "count": 1
+  },
+  "station": "Herd im Gasthaus"
+}

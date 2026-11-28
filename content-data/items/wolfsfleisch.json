@@ -1,0 +1,10 @@
+{
+  "id": "wolfsfleisch",
+  "contentVersion": 1,
+  "name": "Zähes Wolfsfleisch",
+  "kind": "material",
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 5,
+  "description": "Zäh, aber in Hannes Töpfen wird es genießbar."
+}

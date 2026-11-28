@@ -1,0 +1,238 @@
+/**
+ * Aufbau aller Spielinhalte. Jeder Ordner in content-data/ hat hier sein Schema.
+ * Backend und Importwerkzeug für Unreal verwenden dieselben Schemas.
+ */
+import { z } from "zod";
+
+export const Id = z
+  .string()
+  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "IDs nur aus Kleinbuchstaben, Ziffern und Bindestrichen");
+
+/** Jede Datei trägt eine Inhaltsversion (Grundlage für das Chronik-System). */
+const Versioned = { id: Id, contentVersion: z.number().int().min(1) };
+
+const LevelRange = z
+  .tuple([z.number().int().min(1).max(60), z.number().int().min(1).max(60)])
+  .refine(([a, b]) => a <= b, "Stufenbereich: erste Zahl muss <= zweite sein");
+
+export const Role = z.enum(["tank", "healer", "melee", "ranged"]);
+export type Role = z.infer<typeof Role>;
+
+export const Faction = z.object({ ...Versioned, name: z.string(), description: z.string() });
+
+export const FactionRelations = z.object({
+  ...Versioned,
+  relations: z.array(
+    z.object({
+      a: Id,
+      b: Id,
+      stance: z.enum(["feindlich", "neutral", "verbuendet"]),
+      /** Feindlich heißt nicht stumm: diese Dinge sind trotzdem erlaubt (E13). */
+      allow: z.array(z.enum(["chat", "handel", "gruppe", "dungeon", "gilde"])).default([]),
+    }),
+  ),
+});
+
+export const Race = z.object({
+  ...Versioned,
+  name: z.string(),
+  faction: Id,
+  startZone: Id,
+  classes: z.array(Id).min(1),
+  description: z.string(),
+});
+
+export const GameClass = z.object({
+  ...Versioned,
+  name: z.string(),
+  resource: z.enum(["wut", "mana", "energie", "fokus"]),
+  armor: z.enum(["stoff", "leder", "kette", "platte"]),
+  specs: z.array(z.object({ id: Id, name: z.string(), role: Role })).min(1),
+});
+
+export const Zone = z.object({
+  ...Versioned,
+  name: z.string(),
+  kind: z.enum(["stadt", "offen", "dungeon", "raid", "schlachtfeld"]),
+  levelRange: LevelRange,
+  pvp: z.boolean(),
+  description: z.string(),
+});
+
+export const StoryChapter = z.object({
+  ...Versioned,
+  name: z.string(),
+  act: z.enum(["prolog", "akt-1", "akt-2", "akt-3", "akt-4"]),
+  race: Id.optional(),
+  levelRange: LevelRange,
+  zones: z.array(Id).min(1),
+  /** Hauptquestreihe in Reihenfolge. */
+  mainQuests: z.array(Id).min(1),
+  climaxDungeon: Id.optional(),
+  /** Was der Spieler hier über die große Frage erfährt (Chronik im Questlog). */
+  chronicleHint: z.string(),
+  summary: z.string(),
+});
+
+export const Npc = z.object({
+  ...Versioned,
+  name: z.string(),
+  title: z.string().optional(),
+  zone: Id,
+  roles: z.array(z.enum(["questgeber", "haendler", "teleporter", "lehrer", "wirt", "wache"])).min(1),
+  description: z.string(),
+});
+
+export const Item = z.object({
+  ...Versioned,
+  name: z.string(),
+  kind: z.enum(["material", "nahrung", "quest", "ausruestung", "sonstiges"]),
+  quality: z.enum(["schlecht", "normal", "gut", "selten", "episch"]).default("normal"),
+  stack: z.number().int().min(1).max(1000).default(1),
+  /** Verkaufswert beim Händler in Kupfer. */
+  vendorPrice: z.number().int().min(0).default(0),
+  description: z.string(),
+});
+
+export const Creature = z.object({
+  ...Versioned,
+  name: z.string(),
+  levelRange: LevelRange,
+  behavior: z.enum(["scheu", "neutral", "revierhaft", "aggressiv"]),
+  activity: z.enum(["tag", "nacht", "immer"]).default("immer"),
+  pack: z.object({ min: z.number().int().min(1), max: z.number().int().min(1) }).optional(),
+  idleActions: z.array(z.string()).default([]),
+  loot: z
+    .array(
+      z.object({
+        item: Id,
+        chance: z.number().min(0).max(1),
+        min: z.number().int().min(1).default(1),
+        max: z.number().int().min(1).default(1),
+        /** Nur für Spieler mit dieser Quest (Questgegenstand). */
+        quest: Id.optional(),
+      }),
+    )
+    .default([]),
+  description: z.string(),
+});
+
+export const Spawn = z.object({
+  ...Versioned,
+  zone: Id,
+  creature: Id,
+  position: z.object({ x: z.number(), y: z.number(), z: z.number() }),
+  count: z.number().int().min(1),
+  /** Freier Streifradius in Metern um den Erscheinungsort (E15). */
+  wanderRadius: z.number().min(0).max(250),
+  respawnSeconds: z.number().int().min(10).default(300),
+});
+
+export const Recipe = z.object({
+  ...Versioned,
+  name: z.string(),
+  profession: z.enum(["kochen", "schmied", "schneider", "leder", "alchemie", "verzauberung", "ingenieur"]),
+  skill: z.number().int().min(0).max(300),
+  ingredients: z.array(z.object({ item: Id, count: z.number().int().min(1) })).min(1),
+  result: z.object({ item: Id, count: z.number().int().min(1) }),
+  station: z.string().optional(),
+});
+
+const Objective = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("toeten"), creature: Id, count: z.number().int().min(1) }),
+  z.object({ type: z.literal("sammeln"), item: Id, count: z.number().int().min(1) }),
+  z.object({ type: z.literal("herstellen"), recipe: Id, count: z.number().int().min(1) }),
+  z.object({ type: z.literal("abgeben"), item: Id, count: z.number().int().min(1), npc: Id }),
+  z.object({ type: z.literal("sprechen"), npc: Id }),
+  z.object({ type: z.literal("erreichen"), zone: Id, place: z.string() }),
+  z.object({ type: z.literal("teleportieren"), teleport: Id }),
+  z.object({ type: z.literal("dungeon-betreten"), dungeon: Id }),
+]);
+export type Objective = z.infer<typeof Objective>;
+
+export const Quest = z.object({
+  ...Versioned,
+  name: z.string(),
+  kind: z.enum(["haupt", "neben", "handwerk", "gilde", "ereignis"]),
+  chapter: Id,
+  level: z.number().int().min(1).max(60),
+  giver: Id,
+  turnIn: Id,
+  prerequisites: z.array(Id).default([]),
+  objectives: z.array(Objective).min(1),
+  rewards: z.object({
+    xp: z.number().int().min(0),
+    copper: z.number().int().min(0).default(0),
+    items: z.array(z.object({ item: Id, count: z.number().int().min(1) })).default([]),
+  }),
+  text: z.object({ intro: z.string(), done: z.string() }),
+});
+
+export const Teleport = z.object({
+  ...Versioned,
+  name: z.string(),
+  npc: Id,
+  from: Id,
+  to: Id,
+  costCopper: z.number().int().min(0),
+});
+
+export const Dungeon = z.object({
+  ...Versioned,
+  name: z.string(),
+  zone: Id,
+  chapter: Id,
+  groupSize: z.object({ min: z.number().int().min(1), max: z.number().int().min(1) }),
+  difficulties: z.array(z.enum(["normal", "heroisch", "mythisch"])).min(1),
+  bosses: z
+    .array(
+      z.object({
+        id: Id,
+        name: z.string(),
+        story: z.string(),
+        mechanics: z
+          .array(
+            z.object({
+              id: Id,
+              name: z.string(),
+              /** Ab welchem Schwierigkeitsgrad die Mechanik aktiv ist. */
+              from: z.enum(["normal", "heroisch", "mythisch"]),
+              /** Gefahrenzone als Daten, damit Anhänger-NPCs später reagieren können. */
+              telegraph: z.boolean(),
+              description: z.string(),
+            }),
+          )
+          .min(1),
+      }),
+    )
+    .min(1),
+});
+
+export const XpTable = z.object({
+  ...Versioned,
+  /** xpToNext[i] = Erfahrung von Stufe i+1 auf i+2. */
+  xpToNext: z.array(z.number().int().min(1)).min(1),
+});
+
+/** Ordnername in content-data/ → Schema. */
+export const SCHEMAS = {
+  factions: Faction,
+  "faction-relations": FactionRelations,
+  races: Race,
+  classes: GameClass,
+  zones: Zone,
+  story: StoryChapter,
+  npcs: Npc,
+  items: Item,
+  creatures: Creature,
+  spawns: Spawn,
+  recipes: Recipe,
+  quests: Quest,
+  teleports: Teleport,
+  dungeons: Dungeon,
+  progression: XpTable,
+} as const;
+
+export type Kind = keyof typeof SCHEMAS;
+export type ContentOf<K extends Kind> = z.infer<(typeof SCHEMAS)[K]>;
+export type Content = { [K in Kind]: ContentOf<K>[] };

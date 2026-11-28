@@ -1,0 +1,26 @@
+{
+  "id": "leere-toepfe",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-aldren",
+  "prerequisites": [],
+  "name": "Leere Töpfe",
+  "level": 2,
+  "giver": "hanne-grauhut",
+  "turnIn": "hanne-grauhut",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "wolfsfleisch",
+      "count": 6
+    }
+  ],
+  "rewards": {
+    "xp": 1200,
+    "copper": 80
+  },
+  "text": {
+    "intro": "Seit Wochen kommt kein Händler mehr durch den Wald. Bring mir Fleisch, sonst bleibt der Kessel kalt.",
+    "done": "Zäh, aber es reicht. Sag mal … hast du dir die Wölfe angesehen? Die Jäger erzählen seltsame Dinge."
+  }
+}

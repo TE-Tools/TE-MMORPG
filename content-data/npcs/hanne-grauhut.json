@@ -1,0 +1,14 @@
+{
+  "id": "hanne-grauhut",
+  "contentVersion": 1,
+  "name": "Hanne Grauhut",
+  "title": "Wirtin und Köchin",
+  "zone": "falkenrast",
+  "roles": [
+    "questgeber",
+    "wirt",
+    "lehrer",
+    "haendler"
+  ],
+  "description": "Führt das Gasthaus „Zum Eisernen Kessel“. Lehrt Kochen. Seit die Händler ausbleiben, sind ihre Töpfe leer."
+}

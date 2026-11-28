@@ -1,0 +1,30 @@
+{
+  "id": "graufichtenwolf",
+  "contentVersion": 1,
+  "name": "Graufichtenwolf",
+  "levelRange": [
+    2,
+    4
+  ],
+  "behavior": "revierhaft",
+  "activity": "immer",
+  "pack": {
+    "min": 2,
+    "max": 4
+  },
+  "idleActions": [
+    "schnueffeln",
+    "liegen",
+    "heulen",
+    "trinken"
+  ],
+  "loot": [
+    {
+      "item": "wolfsfleisch",
+      "chance": 0.7,
+      "min": 1,
+      "max": 2
+    }
+  ],
+  "description": "Graue Waldwölfe. Ziehen als Rudel mit Leittier, nachts aktiver."
+}

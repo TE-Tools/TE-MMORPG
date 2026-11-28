@@ -1,0 +1,12 @@
+{
+  "id": "rudger-falk",
+  "contentVersion": 1,
+  "name": "Hauptmann Rudger Falk",
+  "title": "Stadtwache",
+  "zone": "falkenrast",
+  "roles": [
+    "questgeber",
+    "wache"
+  ],
+  "description": "Hält die Stadt zusammen und traut den Magiern nicht über den Weg."
+}

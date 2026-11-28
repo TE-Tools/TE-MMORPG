@@ -1,0 +1,12 @@
+{
+  "id": "graufichtenwald",
+  "contentVersion": 1,
+  "name": "Graufichtenwald",
+  "kind": "offen",
+  "levelRange": [
+    1,
+    10
+  ],
+  "pvp": false,
+  "description": "Wald, Bauernhöfe und die Ruine aus der Zeit der Pfortenbauer. Außenposten der Expedition am Ruinenrand."
+}

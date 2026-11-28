@@ -1,0 +1,9 @@
+{
+  "id": "aussenposten-falkenrast",
+  "contentVersion": 1,
+  "name": "Teleport nach Falkenrast",
+  "npc": "tilda-sternhold",
+  "from": "graufichtenwald",
+  "to": "falkenrast",
+  "costCopper": 50
+}

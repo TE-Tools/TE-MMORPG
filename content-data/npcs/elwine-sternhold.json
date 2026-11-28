@@ -1,0 +1,12 @@
+{
+  "id": "elwine-sternhold",
+  "contentVersion": 1,
+  "name": "Magistra Elwine Sternhold",
+  "title": "Orden der Sternwacht",
+  "zone": "falkenrast",
+  "roles": [
+    "questgeber",
+    "teleporter"
+  ],
+  "description": "Hütet den Magierturm. Hat die Expedition ausgesandt und öffnet kleine Teleport-Kreise – gegen Bezahlung, die Kristalle sind teuer."
+}
