@@ -32,3 +32,16 @@ Thumbs.db
 
 # Lokale Datenbank (PGlite)
 backend/.data/
+
+# Fab-Pakete (zu groß fürs Repo, Lizenz erlaubt keine Weitergabe) – tools/assets/fab-sync.ps1 holt sie
+game/Content/Audio/
+game/Content/Blueprints/
+game/Content/Characters/
+game/Content/Input/
+game/Content/IsolatedExamples/
+game/Content/Levels/
+game/Content/MetaHumans/
+game/Content/Misc/
+game/Content/Movies/
+game/Content/Widgets/
+game/Content/ElderboomVillage/

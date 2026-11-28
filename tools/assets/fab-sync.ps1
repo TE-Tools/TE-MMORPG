@@ -1,0 +1,35 @@
+﻿<#
+  Kopiert die Fab-Pakete aus ihren Launcher-Projekten in game/Content.
+  Diese Dateien kommen NICHT ins Git-Repo (zu groß, Fab-Lizenz erlaubt keine Weitergabe der Rohdateien),
+  deshalb stehen die Zielordner in .gitignore. Nach einem frischen Klon einfach erneut ausführen.
+
+  Aufruf:  powershell -NoProfile -ExecutionPolicy Bypass -File tools/assets/fab-sync.ps1
+#>
+$ErrorActionPreference = 'Stop'
+$root    = Resolve-Path (Join-Path $PSScriptRoot '..\..')
+$content = Join-Path $root 'game\Content'
+
+# Quelle => Liste der Ordner unter Content, die übernommen werden (Pfade bleiben gleich, damit Verweise stimmen)
+$packs = @(
+  @{ Name = 'Game Animation Sample (Epic Games, 5.8)'
+     Source = 'D:\Program Files (x86)\Epic Games\GameAnimationSample\Content'
+     Folders = @('Audio','Blueprints','Characters','Input','IsolatedExamples','Levels','MetaHumans','Misc','Movies','Widgets') },
+  @{ Name = 'ElderBoom Hollow (Fab, 5.7)'
+     Source = 'D:\MMORPG\FabStaging\ElderBoomHollowMassiveMed\Content'
+     Folders = @('ElderboomVillage') }
+)
+
+foreach ($p in $packs) {
+  if (-not (Test-Path $p.Source)) { Write-Warning "Fehlt: $($p.Name) unter $($p.Source) – im Epic Launcher aus der Fab-Bibliothek neu anlegen."; continue }
+  Write-Host "== $($p.Name)"
+  foreach ($f in $p.Folders) {
+    $src = Join-Path $p.Source $f
+    if (-not (Test-Path $src)) { Write-Warning "  Ordner fehlt in der Quelle: $f"; continue }
+    $dst = Join-Path $content $f
+    # /MIR spiegelt, /NFL /NDL /NJH /NJS /NP halten die Ausgabe kurz
+    robocopy $src $dst /MIR /NFL /NDL /NJH /NJS /NP /R:1 /W:1 | Out-Null
+    if ($LASTEXITCODE -ge 8) { throw "robocopy-Fehler bei $f (Code $LASTEXITCODE)" }
+    Write-Host "  $f übernommen"
+  }
+}
+Write-Host "Fertig."

@@ -1,0 +1,13 @@
+# Fremde Inhalte (Credits und Lizenzen)
+
+Jede fremde Datei bzw. jedes fremde Paket steht hier mit Quelle, Lizenz und Datum.
+Fab-Pakete liegen **nicht** im Git-Repo; `tools/assets/fab-sync.ps1` kopiert sie aus den
+Launcher-Projekten nach `game/Content`.
+
+| Paket | Quelle | Lizenz | Wo im Projekt | Übernommen |
+|---|---|---|---|---|
+| Game Animation Sample (Epic Games), Version 5.8 | [Fab](https://www.fab.com/listings/880e319a-a59e-4ed2-b268-b32dac7fa016) | Fab-Standardlizenz (Nutzung in Unreal-Projekten) | `game/Content/{Audio, Blueprints, Characters, Input, IsolatedExamples, Levels, MetaHumans, Misc, Movies, Widgets}`; Einstellungen als Grundlage von `game/Config/*.ini` und die Plugin-Liste in `Portalis.uproject` | 28.11.2026 |
+| ElderBoom Hollow – Massive Medieval Village Environment, Version 5.7 | [Fab](https://www.fab.com/listings/e12de9d5-be28-40df-a387-42ae6f84e05c) | Fab-Standardlizenz | `game/Content/ElderboomVillage` | 28.11.2026 |
+
+**Regel:** Unsere eigenen Inhalte liegen unter `game/Content/Portalis/`, damit sie nie mit den
+Ordnern fremder Pakete kollidieren.
