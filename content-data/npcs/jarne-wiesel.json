@@ -1,0 +1,11 @@
+{
+  "id": "jarne-wiesel",
+  "contentVersion": 1,
+  "name": "Jarne Wiesel",
+  "title": "Kundschafter der Grenzwacht",
+  "zone": "eisenzinnen",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Ein junger Kundschafter, den Adela von Harrwald in die Berge geschickt hat. Klettert besser, als er kämpft."
+}

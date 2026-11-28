@@ -1,0 +1,10 @@
+{
+  "id": "bockhorn",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 30,
+  "name": "Felsbockhorn",
+  "kind": "material",
+  "description": "Gewundenes, hartes Horn. Durgen-Schmiede machen daraus Griffe."
+}

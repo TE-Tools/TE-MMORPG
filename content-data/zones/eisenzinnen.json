@@ -1,0 +1,12 @@
+{
+  "id": "eisenzinnen",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Die Eisenzinnen",
+  "kind": "offen",
+  "levelRange": [
+    20,
+    25
+  ],
+  "description": "Schroffes Gebirge an der Grenze zum Land der Durgen. Bergwerke, Hängebrücken über Schluchten, die Ahnenhalle der Sippe Kaldrun und auf dem Gipfel die Ruine der Kronfeste, einer Festung der Pfortenbauer."
+}

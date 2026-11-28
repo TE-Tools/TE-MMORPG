@@ -1,0 +1,27 @@
+{
+  "id": "akt-1-funken",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Funken",
+  "category": "story",
+  "points": 25,
+  "description": "Schließe Akt I ab.",
+  "criteria": [
+    {
+      "type": "erfolge",
+      "achievements": [
+        "die-hohe-mark",
+        "der-nebelhain",
+        "die-glutsteppe",
+        "die-eisenzinnen"
+      ]
+    },
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "akt1-finale"
+    }
+  ],
+  "reward": {
+    "title": "der Brückengänger"
+  }
+}

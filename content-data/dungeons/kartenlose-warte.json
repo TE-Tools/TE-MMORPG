@@ -1,0 +1,129 @@
+{
+  "id": "kartenlose-warte",
+  "contentVersion": 1,
+  "name": "Die Kartenlose Warte",
+  "zone": "kartenlose-warte",
+  "chapter": "akt1-finale",
+  "groupSize": {
+    "min": 10,
+    "max": 10
+  },
+  "difficulties": [
+    "normal",
+    "heroisch"
+  ],
+  "bosses": [
+    {
+      "id": "torwache-von-ithmar",
+      "name": "Die Torwache von Ithmar",
+      "story": "Der größte Wächter der Warte. Er hält die Gruppe für Erwachte.",
+      "mechanics": [
+        {
+          "id": "steinschwur",
+          "name": "Steinschwur",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Stapelnde Schwächung auf dem Tank; die beiden Tanks müssen sich abwechseln."
+        },
+        {
+          "id": "torbogen",
+          "name": "Torbogen",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Lichtbögen schlagen in Reihen ein; Lücken wandern von links nach rechts."
+        },
+        {
+          "id": "wachablosung",
+          "name": "Wachablösung",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Bei 60 % und 30 % erwachen zwei kleinere Wachen, die die Gruppe gleichzeitig angreifen."
+        }
+      ]
+    },
+    {
+      "id": "caldris-der-gestaerkte",
+      "name": "Caldris, Stimme der Tür",
+      "story": "Caldris hat in Ithmar die Wächter mit gestohlenen Siegelsteinen umgedreht und ist stärker als in der Esse.",
+      "mechanics": [
+        {
+          "id": "umgedrehte-siegel",
+          "name": "Umgedrehte Siegel",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Siegelsteine am Boden laden sich auf; Spieler müssen sie paarweise berühren, um sie zu entladen."
+        },
+        {
+          "id": "chor-der-erwachten",
+          "name": "Chor der Erwachten",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Erwachte singen; jeder Gesang muss unterbrochen werden, sonst schützt er Caldris."
+        },
+        {
+          "id": "tuer-in-der-tuer",
+          "name": "Tür in der Tür",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Caldris öffnet kleine Pforten, durch die Gegner der Anderen Seite treten; jede Pforte muss von drei Spielern geschlossen werden."
+        }
+      ]
+    },
+    {
+      "id": "der-letzte-pfortenbauer",
+      "name": "Der letzte Pfortenbauer",
+      "story": "Seit 800 Jahren im Zwielicht gefangen, halb Mensch, halb Erinnerung. Er erkennt zu spät, dass die Spieler keine Erwachten sind.",
+      "mechanics": [
+        {
+          "id": "erinnerungsschleier",
+          "name": "Erinnerungsschleier",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Der Raum füllt sich mit Bildern aus der Vergangenheit; in markierten Bildern erleiden Spieler Schaden."
+        },
+        {
+          "id": "siegelhueter",
+          "name": "Siegelhüter",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Er bindet einen Spieler an das Siegel; dessen Heilung ist halbiert, bis ein Mitspieler die Fessel löst."
+        },
+        {
+          "id": "der-pfortenfall",
+          "name": "Der Pfortenfall",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Bei 30 % erlebt die Gruppe den Pfortenfall: Alle Pforten im Raum erlöschen nacheinander, man muss zur letzten leuchtenden laufen."
+        }
+      ]
+    },
+    {
+      "id": "vorbote-der-anderen-seite",
+      "name": "Der Vorbote der Anderen Seite",
+      "story": "Ein Wesen der Anderen Seite, das durch das geschwächte Siegel drängt. Der erste wirkliche Blick auf das, was die Pfortenbauer einsperrten.",
+      "mechanics": [
+        {
+          "id": "riss-im-himmel",
+          "name": "Riss im Himmel",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Risse öffnen sich über der Plattform; darunter wird der Boden zu Leere."
+        },
+        {
+          "id": "verzerrung",
+          "name": "Verzerrung",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Steuerung und Sicht der Spieler werden kurz verzerrt; Heiler müssen vorausplanen."
+        },
+        {
+          "id": "zweite-gestalt",
+          "name": "Zweite Gestalt",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Bei 50 % zeigt der Vorbote seine zweite Gestalt; Tanks müssen einen Teil der Gruppe vor seinen Blicken schützen."
+        }
+      ]
+    }
+  ]
+}

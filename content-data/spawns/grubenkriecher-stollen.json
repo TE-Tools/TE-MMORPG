@@ -1,0 +1,14 @@
+{
+  "id": "grubenkriecher-stollen",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "eisenzinnen",
+  "creature": "grubenkriecher",
+  "position": {
+    "x": 1200,
+    "y": -300,
+    "z": 200
+  },
+  "count": 10,
+  "wanderRadius": 110
+}

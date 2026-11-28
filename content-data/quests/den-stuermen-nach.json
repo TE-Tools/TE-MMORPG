@@ -1,0 +1,32 @@
+{
+  "id": "den-stuermen-nach",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-eisenzinnen",
+  "prerequisites": [
+    "das-schweigende-lager"
+  ],
+  "name": "Den Stürmen nach",
+  "level": 20,
+  "giver": "folkmar-ried",
+  "turnIn": "hulda-breitstein",
+  "objectives": [
+    {
+      "type": "teleportieren",
+      "teleport": "glutsteppe-eisenzinnen"
+    },
+    {
+      "type": "sprechen",
+      "npc": "hulda-breitstein"
+    }
+  ],
+  "text": {
+    "intro": "Alle Stürme zeigen auf die Eisenzinnen. Dorja öffnet dir einen Kreis zum Bergposten des Bundes. Hulda Breitstein führt ihn. Sie ist laut. Sehr laut. Aber sie kennt jeden Stollen.",
+    "done": "Ein Mensch, der den Stürmen folgt! Das ist entweder klug oder dumm. Wir finden es heraus. Die Stürme ziehen zu den Kaldrun-Gruben, und dort graben sie tiefer als je zuvor."
+  },
+  "rewards": {
+    "xp": 10250,
+    "copper": 1200,
+    "items": []
+  }
+}

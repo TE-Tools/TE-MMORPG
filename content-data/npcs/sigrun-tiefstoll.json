@@ -1,0 +1,11 @@
+{
+  "id": "sigrun-tiefstoll",
+  "contentVersion": 1,
+  "name": "Sigrun Tiefstoll",
+  "title": "Grubenmeisterin",
+  "zone": "eisenzinnen",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Leitet die Arbeit in den Kaldrun-Gruben. Treu zur Sippe, aber die neuen Arbeiter in grauen Mänteln sind ihr unheimlich."
+}

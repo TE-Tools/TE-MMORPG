@@ -1,0 +1,129 @@
+{
+  "id": "tiefe-esse",
+  "contentVersion": 1,
+  "name": "Die Tiefe Esse",
+  "zone": "tiefe-esse",
+  "chapter": "akt1-eisenzinnen",
+  "groupSize": {
+    "min": 5,
+    "max": 5
+  },
+  "difficulties": [
+    "normal",
+    "heroisch"
+  ],
+  "bosses": [
+    {
+      "id": "schlackenfuerst",
+      "name": "Der Schlackenfürst",
+      "story": "Der größte Golem der Erwachten, aus Dutzenden Siegelsteinen geschmolzen.",
+      "mechanics": [
+        {
+          "id": "glutschlacke",
+          "name": "Glutschlacke",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Pfützen aus glühender Schlacke bilden sich an markierten Stellen und bleiben liegen."
+        },
+        {
+          "id": "abkuehlen",
+          "name": "Abkühlen",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Der Tank muss den Golem durch das Kühlbecken ziehen, sonst ist er kaum verwundbar."
+        },
+        {
+          "id": "zweite-schmelze",
+          "name": "Zweite Schmelze",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Bei 50 % zerfällt er in zwei kleinere Golems, die gleichzeitig abgekühlt werden müssen."
+        }
+      ]
+    },
+    {
+      "id": "vorarbeiter-brannoc",
+      "name": "Vorarbeiter Brannoc",
+      "story": "Ein Durgen, der zu den Erwachten übergelaufen ist und die Arbeiter in der Esse antreibt.",
+      "mechanics": [
+        {
+          "id": "peitschenhieb",
+          "name": "Peitschenhieb",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Starker Schlag auf den Tank, der dessen Rüstung kurz senkt."
+        },
+        {
+          "id": "arbeiter-aufhetzen",
+          "name": "Arbeiter aufhetzen",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Graue Mäntel stürmen herbei; sie müssen gebunden oder unterbrochen werden."
+        },
+        {
+          "id": "grubengas",
+          "name": "Grubengas",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Gaswolken ziehen durch die Halle; Feuerzauber darin explodieren und treffen die ganze Gruppe."
+        }
+      ]
+    },
+    {
+      "id": "essenwaechterin",
+      "name": "Die Essenwächterin",
+      "story": "Ein Wächter der Pfortenbauer, der seit 800 Jahren die Esse betreibt, im immer gleichen Takt.",
+      "mechanics": [
+        {
+          "id": "hammertakt",
+          "name": "Hammertakt",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Im Takt des Hammers schlagen Wellen aus der Mitte; der Rhythmus wird schneller."
+        },
+        {
+          "id": "funkenregen",
+          "name": "Funkenregen",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Funken fallen auf markierte Stellen; man muss sich verteilen."
+        },
+        {
+          "id": "ueberhitzung",
+          "name": "Überhitzung",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Die Esse überhitzt; zwei Spieler müssen abwechselnd Kühlventile bedienen, sonst steigt der Schaden immer weiter."
+        }
+      ]
+    },
+    {
+      "id": "caldris-stimme-der-tuer",
+      "name": "Caldris, Stimme der Tür",
+      "story": "Der Anführer der Erwachten in den Eisenzinnen. Er will durch die Pforte nach Ithmar und flieht bei 10 % hindurch.",
+      "mechanics": [
+        {
+          "id": "ruf-der-tuer",
+          "name": "Ruf der Tür",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Die Pforte zieht alle Spieler an; wer die markierte Linie überschreitet, wird hineingezogen und kurz ausgeschaltet."
+        },
+        {
+          "id": "siegelsplitter",
+          "name": "Siegelsplitter",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Splitter von Siegelsteinen schweben um Caldris und stärken ihn; sie müssen zerstört werden."
+        },
+        {
+          "id": "ithmars-licht",
+          "name": "Ithmars Licht",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Bei 40 % öffnet sich die Pforte ein Stück; zwei Spieler müssen in das Licht treten und dort ein Echo besiegen, während der Rest Caldris hält."
+        }
+      ]
+    }
+  ]
+}

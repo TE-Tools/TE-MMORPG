@@ -1,0 +1,32 @@
+{
+  "id": "die-expedition-der-voelker",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-finale",
+  "prerequisites": [
+    "die-tiefe-esse"
+  ],
+  "name": "Die Expedition der Völker",
+  "level": 25,
+  "giver": "hulda-breitstein",
+  "turnIn": "halvard-esch",
+  "objectives": [
+    {
+      "type": "teleportieren",
+      "teleport": "eisenzinnen-brueckenmarkt"
+    },
+    {
+      "type": "sprechen",
+      "npc": "halvard-esch"
+    }
+  ],
+  "text": {
+    "intro": "Halvard ruft alle zum Brückenmarkt: Menschen, Velthari, Kharun, Durgen. Ich öffne dir den Kreis. Ich komme nach, sobald ich meine Stiefel gefunden habe.",
+    "done": "Sieh dich um. Ritterin von Harrwald neben Hadrik Felsgrat. Lioren neben Elwine, die sich anschweigen. Dorja, Hulda, Temra. Zum ersten Mal seit 800 Jahren. Ich habe immer gewusst, dass es geht."
+  },
+  "rewards": {
+    "xp": 12800,
+    "copper": 1875,
+    "items": []
+  }
+}

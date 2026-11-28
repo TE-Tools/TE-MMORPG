@@ -1,0 +1,14 @@
+{
+  "id": "felsboecke-gipfelpfad",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "eisenzinnen",
+  "creature": "felsbock",
+  "position": {
+    "x": -800,
+    "y": 1800,
+    "z": 900
+  },
+  "count": 8,
+  "wanderRadius": 150
+}

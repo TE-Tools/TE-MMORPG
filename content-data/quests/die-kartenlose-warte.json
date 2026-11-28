@@ -1,0 +1,28 @@
+{
+  "id": "die-kartenlose-warte",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-finale",
+  "prerequisites": [
+    "die-expedition-der-voelker"
+  ],
+  "name": "Die Kartenlose Warte",
+  "level": 25,
+  "giver": "halvard-esch",
+  "turnIn": "halvard-esch",
+  "objectives": [
+    {
+      "type": "dungeon-betreten",
+      "dungeon": "kartenlose-warte"
+    }
+  ],
+  "text": {
+    "intro": "Die Pforte in den Eisenzinnen steht offen. Dahinter liegt Ithmar. Zehn von uns gehen hindurch, aus allen Völkern. Folgt Caldris. Und bringt mir zurück, was ihr findet. Und euch selbst, wenn es geht.",
+    "done": "„Wir schlossen die Tür, und wir blieben dahinter.“ Sie haben sich geopfert, alle. Und auf dem Boden lagen mehr leere Fassungen, als die Erwachten gestohlen haben können. Jemand anderes sammelt auch Siegelsteine. In jedem Volk. Wer bricht das Siegel?"
+  },
+  "rewards": {
+    "xp": 12800,
+    "copper": 1875,
+    "items": []
+  }
+}

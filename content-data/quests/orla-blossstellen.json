@@ -1,0 +1,30 @@
+{
+  "id": "orla-blossstellen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-eisenzinnen",
+  "prerequisites": [
+    "orlas-wahl"
+  ],
+  "name": "Die Wahrheit vor der Sippe",
+  "level": 23,
+  "giver": "orla-kaldrun",
+  "turnIn": "ahnenhueter-torm",
+  "objectives": [
+    {
+      "type": "abgeben",
+      "item": "kaldrun-vertrag",
+      "count": 1,
+      "npc": "ahnenhueter-torm"
+    }
+  ],
+  "text": {
+    "intro": "[Entscheidung, schließt „Orla gegen die Erwachten“ aus] Bring den Vertrag dem Ahnenhüter. Er wird ihn vor der ganzen Sippe verlesen. Danach bin ich keine Vorsteherin mehr. Vielleicht ist das gerecht.",
+    "done": "Ich habe ihn verlesen. Die Sippe hat geschwiegen. Dann ist Orla gegangen, ohne ein Wort. Du hast die Wahrheit gesagt, Mensch. Die Wahrheit ist schwer. Trag sie gut."
+  },
+  "rewards": {
+    "xp": 7850,
+    "copper": 1058,
+    "items": []
+  }
+}

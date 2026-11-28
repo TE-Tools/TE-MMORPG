@@ -1,0 +1,14 @@
+{
+  "id": "gratwoelfe-hoher-grat",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "eisenzinnen",
+  "creature": "gratwolf",
+  "position": {
+    "x": 400,
+    "y": 1400,
+    "z": 700
+  },
+  "count": 9,
+  "wanderRadius": 140
+}

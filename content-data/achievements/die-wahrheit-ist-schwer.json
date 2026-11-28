@@ -1,0 +1,15 @@
+{
+  "id": "die-wahrheit-ist-schwer",
+  "contentVersion": 1,
+  "hidden": true,
+  "name": "Die Wahrheit ist schwer",
+  "category": "quests",
+  "points": 5,
+  "description": "Stelle Orla Kaldrun vor ihrer Sippe bloß.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "orla-blossstellen"
+    }
+  ]
+}

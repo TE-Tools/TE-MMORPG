@@ -1,0 +1,38 @@
+{
+  "id": "die-kartenlose-warte-heroisch",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Heroisch: Die Kartenlose Warte",
+  "category": "raids",
+  "points": 50,
+  "description": "Besiege alle Bosse der Kartenlosen Warte auf Heroisch.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "kartenlose-warte",
+      "boss": "torwache-von-ithmar",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "kartenlose-warte",
+      "boss": "caldris-der-gestaerkte",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "kartenlose-warte",
+      "boss": "der-letzte-pfortenbauer",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "kartenlose-warte",
+      "boss": "vorbote-der-anderen-seite",
+      "difficulty": "heroisch"
+    }
+  ],
+  "reward": {
+    "title": "Siegelwahrer"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "gratsuppe",
+  "contentVersion": 1,
+  "name": "Gratsuppe",
+  "profession": "kochen",
+  "skill": 140,
+  "ingredients": [
+    {
+      "item": "bockfleisch",
+      "count": 2
+    },
+    {
+      "item": "nebelpilz",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "gratsuppe",
+    "count": 1
+  },
+  "station": "Kessel am Bergposten"
+}

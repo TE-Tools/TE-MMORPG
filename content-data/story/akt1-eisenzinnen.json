@@ -1,0 +1,27 @@
+{
+  "id": "akt1-eisenzinnen",
+  "contentVersion": 1,
+  "name": "Akt I, Kapitel 4: Die Eisenzinnen",
+  "act": "akt-1",
+  "race": "mensch-aldren",
+  "levelRange": [
+    20,
+    25
+  ],
+  "zones": [
+    "eisenzinnen",
+    "tiefe-esse"
+  ],
+  "mainQuests": [
+    "den-stuermen-nach",
+    "die-gruben-der-kaldrun",
+    "arbeit-unter-tage",
+    "graue-maentel",
+    "orlas-wahl",
+    "die-pforte-erwacht-zu-frueh",
+    "die-tiefe-esse"
+  ],
+  "climaxDungeon": "tiefe-esse",
+  "chronicleHint": "Die Erwachten bezahlen die Grabung der Sippe Kaldrun. Ihr Anführer Caldris geht durch die erwachte Pforte nach Ithmar, dem Ziel, das alle Pforten zeigen.",
+  "summary": "In den Eisenzinnen gräbt die Sippe Kaldrun eine Pforte aus, bezahlt von den Erwachten. Der Spieler enttarnt sie, entscheidet über das Schicksal der Vorsteherin Orla und kann nicht verhindern, dass Caldris durch die Pforte nach Ithmar geht."
+}

@@ -1,0 +1,27 @@
+{
+  "id": "gratwoelfe",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-eisenzinnen",
+  "prerequisites": [],
+  "name": "Wölfe am Hohen Grat",
+  "level": 21,
+  "giver": "jarne-wiesel",
+  "turnIn": "jarne-wiesel",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "gratwolf",
+      "count": 10
+    }
+  ],
+  "text": {
+    "intro": "Ich soll für die Ritterin den Weg über den Hohen Grat erkunden. Aber die Gratwölfe sehen mich als Mittagessen. Kannst du … du weißt schon.",
+    "done": "Danke! Jetzt kann ich die Karte fertig zeichnen. Die Ritterin wird stolz sein. Hoffentlich. Manchmal ist sie schwer zu lesen."
+  },
+  "rewards": {
+    "xp": 7150,
+    "copper": 882,
+    "items": []
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tiefe-esse-maentel",
+  "contentVersion": 1,
+  "respawnSeconds": 7200,
+  "zone": "tiefe-esse",
+  "creature": "erwachter-vorarbeiter",
+  "position": {
+    "x": 80,
+    "y": 40,
+    "z": -60
+  },
+  "count": 8,
+  "wanderRadius": 20
+}

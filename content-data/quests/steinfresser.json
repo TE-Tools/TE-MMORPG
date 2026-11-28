@@ -1,0 +1,27 @@
+{
+  "id": "steinfresser",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-eisenzinnen",
+  "prerequisites": [],
+  "name": "Steinfresser",
+  "level": 22,
+  "giver": "sigrun-tiefstoll",
+  "turnIn": "sigrun-tiefstoll",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "steinfresser",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "In den alten Gruben fressen die Steinfresser das Erz und die Stützbalken gleich mit. Wenn das so weitergeht, kommt uns der Berg entgegen. Halt sie auf.",
+    "done": "Die Balken stehen. Der Berg bleibt, wo er ist. So mag ich das."
+  },
+  "rewards": {
+    "xp": 7500,
+    "copper": 968,
+    "items": []
+  }
+}

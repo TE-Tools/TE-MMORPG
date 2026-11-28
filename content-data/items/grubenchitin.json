@@ -1,0 +1,10 @@
+{
+  "id": "grubenchitin",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 32,
+  "name": "Grubenchitin",
+  "kind": "material",
+  "description": "Schwarze, glänzende Panzerplatten der Grubenkriecher, leicht und hart."
+}

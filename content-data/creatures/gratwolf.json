@@ -1,0 +1,22 @@
+{
+  "id": "gratwolf",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "heulen",
+    "lauern",
+    "schnueffeln"
+  ],
+  "loot": [],
+  "name": "Gratwolf",
+  "levelRange": [
+    20,
+    22
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 3,
+    "max": 5
+  },
+  "description": "Graue Wölfe mit dichtem Winterfell, die auf den Graten jagen."
+}

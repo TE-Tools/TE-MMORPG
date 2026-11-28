@@ -1,0 +1,35 @@
+{
+  "id": "die-tiefe-esse-heroisch",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Heroisch: Die Tiefe Esse",
+  "category": "dungeons",
+  "points": 15,
+  "description": "Besiege alle Bosse der Tiefen Esse auf Heroisch.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "tiefe-esse",
+      "boss": "schlackenfuerst",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "tiefe-esse",
+      "boss": "vorarbeiter-brannoc",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "tiefe-esse",
+      "boss": "essenwaechterin",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "tiefe-esse",
+      "boss": "caldris-stimme-der-tuer",
+      "difficulty": "heroisch"
+    }
+  ]
+}

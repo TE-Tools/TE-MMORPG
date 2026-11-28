@@ -1,0 +1,14 @@
+{
+  "id": "steinfresser-alte-gruben",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "eisenzinnen",
+  "creature": "steinfresser",
+  "position": {
+    "x": 1700,
+    "y": -900,
+    "z": 180
+  },
+  "count": 7,
+  "wanderRadius": 100
+}

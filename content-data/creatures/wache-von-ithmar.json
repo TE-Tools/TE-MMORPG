@@ -1,0 +1,17 @@
+{
+  "id": "wache-von-ithmar",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "stillstehen",
+    "kreisen"
+  ],
+  "loot": [],
+  "name": "Wache von Ithmar",
+  "levelRange": [
+    25,
+    25
+  ],
+  "behavior": "revierhaft",
+  "description": "Steinerne Wächter der Warte, die seit 800 Jahren jeden Eindringling abwehren."
+}

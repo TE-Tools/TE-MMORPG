@@ -1,0 +1,27 @@
+{
+  "id": "boecke-am-grat",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-eisenzinnen",
+  "prerequisites": [],
+  "name": "Böcke am Grat",
+  "level": 20,
+  "giver": "runa-hammerschlag",
+  "turnIn": "runa-hammerschlag",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "bockhorn",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Griffe aus Felsbockhorn brechen nie. Die Böcke klettern am Gipfelpfad. Sie sind schneller als du. Das ist kein Grund, es nicht zu versuchen.",
+    "done": "Gutes Horn. Fest, gewunden, ohne Risse. Daraus wird ein Griff, den deine Enkel noch tragen."
+  },
+  "rewards": {
+    "xp": 6800,
+    "copper": 800,
+    "items": []
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "kaldrun-erz",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 40,
+  "name": "Kaldrun-Erz",
+  "kind": "material",
+  "description": "Dunkles Eisenerz aus den Kaldrun-Gruben, das beste der Eisenzinnen."
+}

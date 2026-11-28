@@ -1,0 +1,33 @@
+{
+  "id": "felsbock",
+  "contentVersion": 1,
+  "activity": "tag",
+  "idleActions": [
+    "klettern",
+    "aesen",
+    "stossen"
+  ],
+  "loot": [
+    {
+      "item": "bockhorn",
+      "chance": 0.5
+    },
+    {
+      "item": "bockfleisch",
+      "chance": 0.6,
+      "min": 1,
+      "max": 2
+    }
+  ],
+  "name": "Felsbock",
+  "levelRange": [
+    20,
+    22
+  ],
+  "behavior": "scheu",
+  "pack": {
+    "min": 2,
+    "max": 5
+  },
+  "description": "Gewandte Bergziegen mit gewundenen Hörnern."
+}

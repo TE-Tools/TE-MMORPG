@@ -1,0 +1,34 @@
+{
+  "id": "arbeit-unter-tage",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-eisenzinnen",
+  "prerequisites": [
+    "die-gruben-der-kaldrun"
+  ],
+  "name": "Arbeit unter Tage",
+  "level": 21,
+  "giver": "sigrun-tiefstoll",
+  "turnIn": "sigrun-tiefstoll",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "grubenkriecher",
+      "count": 10
+    },
+    {
+      "type": "sammeln",
+      "item": "glimmendes-erz",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Die Grubenkriecher kommen aus der Tiefe und fressen meine Leute fast. Halt sie fern und bring mir das Erz, das glimmt. Die Vorsteherin will jeden Brocken davon.",
+    "done": "Siehst du, wie es leuchtet? Das ist kein Erz. Das ist Licht, das im Stein steckt. Je tiefer wir graben, desto mehr davon. Und desto mehr dieser grauen Arbeiter tauchen auf."
+  },
+  "rewards": {
+    "xp": 10750,
+    "copper": 1323,
+    "items": []
+  }
+}

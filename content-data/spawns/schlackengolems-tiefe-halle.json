@@ -1,0 +1,14 @@
+{
+  "id": "schlackengolems-tiefe-halle",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "eisenzinnen",
+  "creature": "schlackengolem",
+  "position": {
+    "x": 2000,
+    "y": -1400,
+    "z": 50
+  },
+  "count": 6,
+  "wanderRadius": 100
+}

@@ -1,0 +1,32 @@
+{
+  "id": "die-ahnenhalle",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-eisenzinnen",
+  "prerequisites": [],
+  "name": "Die Ahnenhalle",
+  "level": 22,
+  "giver": "ahnenhueter-torm",
+  "turnIn": "ahnenhueter-torm",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "eisenzinnen",
+      "place": "Ahnenhalle"
+    },
+    {
+      "type": "erreichen",
+      "zone": "eisenzinnen",
+      "place": "Halle der Namen"
+    }
+  ],
+  "text": {
+    "intro": "Du willst die Kaldrun verstehen? Dann geh durch die Ahnenhalle bis zur Halle der Namen. Lies, wenn du kannst. Wenn nicht, zähle. Es sind viele.",
+    "done": "Und? Wie viele? Du hast aufgehört zu zählen. Gut. So geht es jedem. Aber hast du die leeren Stellen gesehen? Dort fehlen Tafeln. Seit diesem Frühjahr."
+  },
+  "rewards": {
+    "xp": 7500,
+    "copper": 968,
+    "items": []
+  }
+}

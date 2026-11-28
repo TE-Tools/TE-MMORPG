@@ -1,0 +1,27 @@
+{
+  "id": "huldas-gratsuppe",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-eisenzinnen",
+  "prerequisites": [],
+  "name": "Huldas Gratsuppe",
+  "level": 21,
+  "giver": "hulda-breitstein",
+  "turnIn": "hulda-breitstein",
+  "objectives": [
+    {
+      "type": "herstellen",
+      "recipe": "gratsuppe",
+      "count": 4
+    }
+  ],
+  "text": {
+    "intro": "Wer auf dem Berg nicht friert, ist entweder tot oder hat meine Suppe gegessen. Koch vier Schüsseln für die Wachen auf der Hängebrücke. Rezept? Bock, Pilze, viel Geduld.",
+    "done": "Die Wachen danken dir. Mit vollem Mund, aber sie danken dir."
+  },
+  "rewards": {
+    "xp": 7150,
+    "copper": 882,
+    "items": []
+  }
+}

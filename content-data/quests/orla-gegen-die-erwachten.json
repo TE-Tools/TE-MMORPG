@@ -1,0 +1,34 @@
+{
+  "id": "orla-gegen-die-erwachten",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-eisenzinnen",
+  "prerequisites": [
+    "orlas-wahl"
+  ],
+  "name": "Orla gegen die Erwachten",
+  "level": 24,
+  "giver": "orla-kaldrun",
+  "turnIn": "orla-kaldrun",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "eisenzinnen",
+      "place": "Lohnhaus der Grauen Mäntel"
+    },
+    {
+      "type": "toeten",
+      "creature": "erwachter-vorarbeiter",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "[Entscheidung, schließt „Die Wahrheit vor der Sippe“ aus] Gib mir eine Woche. Hilf mir, die Grauen Mäntel aus meinen Gruben zu werfen, mit meinen eigenen Leuten. Dann sage ich es der Sippe selbst. Als Vorsteherin, die einen Fehler gemacht hat, nicht als Verräterin.",
+    "done": "Das Lohnhaus brennt, die Mäntel sind fort. Ich habe es der Sippe gesagt. Sie haben gemurrt. Dann haben sie mir die Hand gegeben, einer nach dem anderen. Wenn du je etwas brauchst: Die Kaldrun stehen dir bei."
+  },
+  "rewards": {
+    "xp": 8200,
+    "copper": 1152,
+    "items": []
+  }
+}

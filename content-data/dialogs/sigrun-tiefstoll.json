@@ -1,0 +1,26 @@
+{
+  "id": "sigrun-tiefstoll",
+  "contentVersion": 1,
+  "npc": "sigrun-tiefstoll",
+  "greetings": [
+    {
+      "text": "Helm auf, Kopf runter, Mund zu. So überlebt man in meinen Stollen."
+    },
+    {
+      "text": "Seit die Grauen Mäntel fort sind, singen meine Leute wieder bei der Arbeit. Falsch, aber laut.",
+      "when": {
+        "after": [
+          "graue-maentel"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die Neuen arbeiten ohne Pause und ohne Lohn. Sie sagen, die Arbeit selbst ist ihr Lohn. Kein Durgen sagt so etwas. Kein vernünftiger jedenfalls."
+    },
+    {
+      "text": "Unten in der Tiefen Halle ist der Stein warm. Warm! In dieser Tiefe! Irgendwo darunter brennt noch eine Esse."
+    }
+  ]
+}

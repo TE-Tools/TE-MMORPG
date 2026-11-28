@@ -1,0 +1,9 @@
+{
+  "id": "glutsteppe-eisenzinnen",
+  "contentVersion": 1,
+  "name": "Teleport zum Bergposten",
+  "npc": "dorja-salzfeuer",
+  "from": "glutsteppe",
+  "to": "eisenzinnen",
+  "costCopper": 500
+}

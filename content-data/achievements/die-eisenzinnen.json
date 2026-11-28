@@ -1,0 +1,15 @@
+{
+  "id": "die-eisenzinnen",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Die Eisenzinnen",
+  "category": "story",
+  "points": 10,
+  "description": "Schließe das Kapitel „Die Eisenzinnen“ ab.",
+  "criteria": [
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "akt1-eisenzinnen"
+    }
+  ]
+}

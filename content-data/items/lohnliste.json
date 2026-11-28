@@ -1,0 +1,10 @@
+{
+  "id": "lohnliste",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 0,
+  "name": "Lohnliste der Grauen Mäntel",
+  "kind": "quest",
+  "description": "Eine Liste mit Namen, daneben Beträge in Pfortengold. Unterschrift: Caldris, Stimme der Tür."
+}

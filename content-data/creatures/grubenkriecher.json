@@ -1,0 +1,32 @@
+{
+  "id": "grubenkriecher",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "graben",
+    "klicken",
+    "lauern"
+  ],
+  "loot": [
+    {
+      "item": "grubenchitin",
+      "chance": 0.6
+    },
+    {
+      "item": "glimmendes-erz",
+      "chance": 0.5,
+      "quest": "arbeit-unter-tage"
+    }
+  ],
+  "name": "Grubenkriecher",
+  "levelRange": [
+    21,
+    23
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 2,
+    "max": 4
+  },
+  "description": "Große Käfer, die aus den tiefsten Stollen heraufkommen, seit dort unten etwas erwacht."
+}

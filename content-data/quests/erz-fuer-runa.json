@@ -1,0 +1,29 @@
+{
+  "id": "erz-fuer-runa",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-eisenzinnen",
+  "prerequisites": [
+    "boecke-am-grat"
+  ],
+  "name": "Erz für Runa",
+  "level": 23,
+  "giver": "runa-hammerschlag",
+  "turnIn": "runa-hammerschlag",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "kaldrun-erz",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Die Steinfresser fressen das beste Erz. Und was gefressen ist, ist in ihnen. Ich sage nur: Hol es dir zurück. Wie, ist deine Sache.",
+    "done": "Kaldrun-Erz. Das beste, das es gibt. Die Kaldrun werden toben, dass ich es habe. Das ist der schönste Teil."
+  },
+  "rewards": {
+    "xp": 7850,
+    "copper": 1058,
+    "items": []
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "graue-maentel",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-eisenzinnen",
+  "prerequisites": [
+    "arbeit-unter-tage"
+  ],
+  "name": "Graue Mäntel",
+  "level": 22,
+  "giver": "sigrun-tiefstoll",
+  "turnIn": "hulda-breitstein",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "erwachter-vorarbeiter",
+      "count": 8
+    },
+    {
+      "type": "sammeln",
+      "item": "lohnliste",
+      "count": 1
+    }
+  ],
+  "text": {
+    "intro": "Die Neuen in den grauen Mänteln arbeiten ohne Lohn, ohne Pause, ohne Namen. Sie haben ein eigenes Haus am Stollen. Finde heraus, wer sie bezahlt. Und wenn sie sich wehren: Sie sind keine Kaldrun.",
+    "done": "„Caldris, Stimme der Tür.“ Die Erwachten bezahlen Orlas Grabung, und sie weiß es nicht. Oder sie weiß es und will es nicht wissen. Du musst es ihr sagen. Ich kann nicht. Ich bin keine Kaldrun mehr."
+  },
+  "rewards": {
+    "xp": 11250,
+    "copper": 1452,
+    "items": []
+  }
+}

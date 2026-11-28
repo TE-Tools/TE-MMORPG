@@ -1,0 +1,12 @@
+{
+  "id": "kartenlose-warte",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Die Kartenlose Warte",
+  "kind": "raid",
+  "levelRange": [
+    25,
+    25
+  ],
+  "description": "Ithmar, eine Wachstation der Pfortenbauer zwischen Vaelmar und der Anderen Seite. Heller Stein, ein Himmel ohne Sterne, Stille."
+}

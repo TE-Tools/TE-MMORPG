@@ -1,0 +1,14 @@
+{
+  "id": "graue-maentel-lohnhaus",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "eisenzinnen",
+  "creature": "erwachter-vorarbeiter",
+  "position": {
+    "x": 1500,
+    "y": 200,
+    "z": 260
+  },
+  "count": 8,
+  "wanderRadius": 100
+}

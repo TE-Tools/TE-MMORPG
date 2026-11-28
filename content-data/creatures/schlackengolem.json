@@ -1,0 +1,23 @@
+{
+  "id": "schlackengolem",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "gluehen",
+    "stampfen"
+  ],
+  "loot": [
+    {
+      "item": "ahnentafel-splitter",
+      "chance": 0.6,
+      "quest": "namen-im-stein"
+    }
+  ],
+  "name": "Schlackengolem",
+  "levelRange": [
+    23,
+    25
+  ],
+  "behavior": "aggressiv",
+  "description": "Golems aus Schlacke, eingeschmolzenen Siegelsteinen und geraubten Ahnentafeln. Die Erwachten haben sie gebaut."
+}

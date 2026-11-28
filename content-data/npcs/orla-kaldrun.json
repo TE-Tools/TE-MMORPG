@@ -1,0 +1,11 @@
+{
+  "id": "orla-kaldrun",
+  "contentVersion": 1,
+  "name": "Orla Kaldrun",
+  "title": "Vorsteherin der Sippe Kaldrun",
+  "zone": "eisenzinnen",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Führt die Sippe Kaldrun mit eiserner Hand. Will ihrem Volk mit der ausgegrabenen Pforte die Kontrolle über das Pfortennetz sichern und weiß nicht, wer ihre Grabung bezahlt."
+}

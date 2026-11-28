@@ -1,0 +1,15 @@
+{
+  "id": "klinge-aus-drei-voelkern",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Klinge aus drei Völkern",
+  "category": "berufe",
+  "points": 5,
+  "description": "Hilf Runa Hammerschlag bei ihrem Meisterstück.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "runas-meisterstueck"
+    }
+  ]
+}

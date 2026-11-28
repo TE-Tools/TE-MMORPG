@@ -1,0 +1,32 @@
+{
+  "id": "erwachter-vorarbeiter",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "arbeiten",
+    "beten",
+    "beobachten"
+  ],
+  "loot": [
+    {
+      "item": "lohnliste",
+      "chance": 0.3,
+      "quest": "graue-maentel"
+    },
+    {
+      "item": "pfortengold-muenze",
+      "chance": 0.2
+    }
+  ],
+  "name": "Grauer Mantel",
+  "levelRange": [
+    22,
+    24
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 2,
+    "max": 3
+  },
+  "description": "Erwachte, die sich als Arbeiter in die Kaldrun-Gruben geschlichen haben."
+}

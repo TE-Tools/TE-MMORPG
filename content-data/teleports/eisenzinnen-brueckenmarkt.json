@@ -1,0 +1,9 @@
+{
+  "id": "eisenzinnen-brueckenmarkt",
+  "contentVersion": 1,
+  "name": "Teleport zum Brückenmarkt",
+  "npc": "hulda-breitstein",
+  "from": "eisenzinnen",
+  "to": "hohe-mark",
+  "costCopper": 500
+}

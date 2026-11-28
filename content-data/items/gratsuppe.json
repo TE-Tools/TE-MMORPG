@@ -1,0 +1,10 @@
+{
+  "id": "gratsuppe",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 75,
+  "name": "Gratsuppe",
+  "kind": "nahrung",
+  "description": "Huldas Suppe gegen die Kälte. Wer sie isst, friert eine Stunde lang nicht."
+}

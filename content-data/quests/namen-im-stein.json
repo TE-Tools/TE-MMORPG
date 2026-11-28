@@ -1,0 +1,29 @@
+{
+  "id": "namen-im-stein",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-eisenzinnen",
+  "prerequisites": [
+    "die-ahnenhalle"
+  ],
+  "name": "Namen im Stein",
+  "level": 23,
+  "giver": "ahnenhueter-torm",
+  "turnIn": "ahnenhueter-torm",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "ahnentafel-splitter",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Jemand hat Ahnentafeln gestohlen und eingeschmolzen. In den Golems unten stecken die Namen meiner Sippe. Bring sie mir zurück, Stück für Stück. Ich setze sie wieder zusammen.",
+    "done": "Hier: Bram, Sohn des Kel. Und hier: Ilda, die zwölf Stollen grub. Sie sind zurück. Nicht ganz. Aber zurück."
+  },
+  "rewards": {
+    "xp": 7850,
+    "copper": 1058,
+    "items": []
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "ahnenhueter-torm",
+  "contentVersion": 1,
+  "name": "Torm",
+  "title": "Hüter der Ahnenhalle",
+  "zone": "eisenzinnen",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Ein uralter Durgen, der die Namen aller Kaldrun-Ahnen in den Stein der Ahnenhalle meißelt. Sieht schlecht, hört alles."
+}

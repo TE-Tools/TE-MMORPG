@@ -1,0 +1,14 @@
+{
+  "id": "warte-wachen",
+  "contentVersion": 1,
+  "respawnSeconds": 604800,
+  "zone": "kartenlose-warte",
+  "creature": "wache-von-ithmar",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "count": 12,
+  "wanderRadius": 30
+}

@@ -1,0 +1,12 @@
+{
+  "id": "hulda-breitstein",
+  "contentVersion": 1,
+  "name": "Hulda Breitstein",
+  "title": "Bund der Brücke, Bergposten",
+  "zone": "eisenzinnen",
+  "roles": [
+    "questgeber",
+    "teleporter"
+  ],
+  "description": "Eine Durgin, die ihre Sippe verlassen hat, um den Bergposten des Bundes zu führen. Hat Hände wie Schaufeln und eine Stimme, die durch jeden Stollen trägt."
+}

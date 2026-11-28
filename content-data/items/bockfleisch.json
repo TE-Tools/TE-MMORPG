@@ -1,0 +1,10 @@
+{
+  "id": "bockfleisch",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 22,
+  "name": "Felsbockfleisch",
+  "kind": "material",
+  "description": "Mageres, würziges Fleisch aus den Bergen."
+}

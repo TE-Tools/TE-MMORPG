@@ -1,0 +1,31 @@
+{
+  "id": "die-tiefe-esse-normal",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Die Tiefe Esse",
+  "category": "dungeons",
+  "points": 10,
+  "description": "Besiege alle Bosse der Tiefen Esse.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "tiefe-esse",
+      "boss": "schlackenfuerst"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "tiefe-esse",
+      "boss": "vorarbeiter-brannoc"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "tiefe-esse",
+      "boss": "essenwaechterin"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "tiefe-esse",
+      "boss": "caldris-stimme-der-tuer"
+    }
+  ]
+}

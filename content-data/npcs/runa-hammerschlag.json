@@ -1,0 +1,12 @@
+{
+  "id": "runa-hammerschlag",
+  "contentVersion": 1,
+  "name": "Runa Hammerschlag",
+  "title": "Schmiedin",
+  "zone": "eisenzinnen",
+  "roles": [
+    "questgeber",
+    "haendler"
+  ],
+  "description": "Die beste Schmiedin am Bergposten. Arbeitet für jeden, der gutes Material bringt, und spricht über Stahl wie andere über Liebe."
+}

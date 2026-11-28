@@ -1,0 +1,54 @@
+{
+  "id": "freund-der-berge",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Freund der Berge",
+  "category": "quests",
+  "points": 10,
+  "description": "Schließe alle Nebenquests in den Eisenzinnen ab (die Entscheidung um Orla zählt nicht).",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "boecke-am-grat"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "gratwoelfe"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "ein-kundschafter-aus-aldren"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "steinfresser"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "erz-fuer-runa"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "runas-meisterstueck"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "die-ahnenhalle"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "namen-im-stein"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "die-kronfeste"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "huldas-gratsuppe"
+    }
+  ],
+  "reward": {
+    "title": "der Bergfreund"
+  }
+}

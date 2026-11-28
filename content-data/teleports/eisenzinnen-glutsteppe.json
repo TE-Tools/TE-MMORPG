@@ -1,0 +1,9 @@
+{
+  "id": "eisenzinnen-glutsteppe",
+  "contentVersion": 1,
+  "name": "Teleport zum Steppenposten",
+  "npc": "hulda-breitstein",
+  "from": "eisenzinnen",
+  "to": "glutsteppe",
+  "costCopper": 500
+}

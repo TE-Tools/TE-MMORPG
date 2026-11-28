@@ -1,0 +1,33 @@
+{
+  "id": "die-gruben-der-kaldrun",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-eisenzinnen",
+  "prerequisites": [
+    "den-stuermen-nach"
+  ],
+  "name": "Die Gruben der Kaldrun",
+  "level": 21,
+  "giver": "hulda-breitstein",
+  "turnIn": "sigrun-tiefstoll",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "eisenzinnen",
+      "place": "Kaldrun-Gruben"
+    },
+    {
+      "type": "sprechen",
+      "npc": "sigrun-tiefstoll"
+    }
+  ],
+  "text": {
+    "intro": "Die Kaldrun lassen niemanden in ihre Gruben. Aber Sigrun Tiefstoll, die Grubenmeisterin, braucht Hände. Viele Hände. Sag ihr, du kommst vom Bund und willst arbeiten. Das stimmt sogar halb.",
+    "done": "Arbeiten willst du? Gut. Dann frag nicht, wonach wir graben. Das frage ich selbst nicht mehr."
+  },
+  "rewards": {
+    "xp": 10750,
+    "copper": 1323,
+    "items": []
+  }
+}

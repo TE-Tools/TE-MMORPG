@@ -1,0 +1,22 @@
+{
+  "id": "akt1-finale",
+  "contentVersion": 1,
+  "name": "Akt I, Finale: Die Kartenlose Warte",
+  "act": "akt-1",
+  "race": "mensch-aldren",
+  "levelRange": [
+    25,
+    25
+  ],
+  "zones": [
+    "kartenlose-warte",
+    "hohe-mark"
+  ],
+  "mainQuests": [
+    "die-expedition-der-voelker",
+    "die-kartenlose-warte"
+  ],
+  "climaxDungeon": "kartenlose-warte",
+  "chronicleHint": "Die Pfortenbauer haben die Pforten absichtlich verschlossen und sich selbst geopfert, um das Siegel zu halten. Mehr Siegelsteine fehlen, als die Erwachten gestohlen haben können.",
+  "summary": "Der Bund der Brücke führt eine Expedition aus allen vier Völkern durch die Pforte nach Ithmar. Dort trifft sie auf den letzten Pfortenbauer und den ersten Vorboten der Anderen Seite."
+}

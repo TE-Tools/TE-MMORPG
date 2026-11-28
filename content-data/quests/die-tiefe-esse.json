@@ -1,0 +1,28 @@
+{
+  "id": "die-tiefe-esse",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-eisenzinnen",
+  "prerequisites": [
+    "die-pforte-erwacht-zu-frueh"
+  ],
+  "name": "Die Tiefe Esse",
+  "level": 25,
+  "giver": "orla-kaldrun",
+  "turnIn": "hulda-breitstein",
+  "objectives": [
+    {
+      "type": "dungeon-betreten",
+      "dungeon": "tiefe-esse"
+    }
+  ],
+  "text": {
+    "intro": "Unter der Tiefen Halle liegt die Esse der Pfortenbauer und mit ihr die Pforte. Caldris ist dort. Halte ihn auf. Nimm die Besten mit, die du findest, egal aus welchem Volk.",
+    "done": "Er ist durch. Die Pforte zeigt dasselbe Bild wie in Falkenrast, wie im Hain, wie in der Steppe: Ithmar. Und sie steht noch offen. Halvard ruft alle zum Brückenmarkt. Zum ersten Mal seit 800 Jahren gehen die Völker gemeinsam."
+  },
+  "rewards": {
+    "xp": 12800,
+    "copper": 1875,
+    "items": []
+  }
+}

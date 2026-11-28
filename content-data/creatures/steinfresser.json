@@ -1,0 +1,25 @@
+{
+  "id": "steinfresser",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "nagen",
+    "schlafen",
+    "brummen"
+  ],
+  "loot": [
+    {
+      "item": "kaldrun-erz",
+      "chance": 0.7,
+      "min": 1,
+      "max": 2
+    }
+  ],
+  "name": "Steinfresser",
+  "levelRange": [
+    22,
+    24
+  ],
+  "behavior": "revierhaft",
+  "description": "Plumpe, gepanzerte Höhlentiere, die Erz fressen und dabei die Stützbalken der Stollen gleich mit."
+}

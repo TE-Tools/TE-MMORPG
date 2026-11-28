@@ -1,0 +1,28 @@
+{
+  "id": "ein-kundschafter-aus-aldren",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-eisenzinnen",
+  "prerequisites": [
+    "gratwoelfe"
+  ],
+  "name": "Ein Kundschafter aus Aldren",
+  "level": 22,
+  "giver": "jarne-wiesel",
+  "turnIn": "hulda-breitstein",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "hulda-breitstein"
+    }
+  ],
+  "text": {
+    "intro": "Die Ritterin hat mir einen Brief an den Bund mitgegeben, aber ich traue mich nicht zu Hulda. Sie ist so … laut. Bring du ihr die Nachricht: Die Grenzwacht von Aldren bietet dem Bund Hilfe an.",
+    "done": "Die Ritterin von Harrwald bietet Hilfe an? Dem Bund? Halvard wird in Ohnmacht fallen. Sag dem Jungen, er kann hierbleiben und von uns lernen. Und dass er nicht so leise sein muss."
+  },
+  "rewards": {
+    "xp": 7500,
+    "copper": 968,
+    "items": []
+  }
+}

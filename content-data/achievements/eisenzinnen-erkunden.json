@@ -1,0 +1,51 @@
+{
+  "id": "eisenzinnen-erkunden",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Über den Graten",
+  "category": "erkundung",
+  "points": 10,
+  "description": "Entdecke die Eisenzinnen.",
+  "criteria": [
+    {
+      "type": "gebiet-entdecken",
+      "zone": "eisenzinnen",
+      "place": "Bergposten"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "eisenzinnen",
+      "place": "Kaldrun-Gruben"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "eisenzinnen",
+      "place": "Hoher Grat"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "eisenzinnen",
+      "place": "Gipfelpfad"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "eisenzinnen",
+      "place": "Ahnenhalle"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "eisenzinnen",
+      "place": "Halle der Namen"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "eisenzinnen",
+      "place": "Tiefe Halle"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "eisenzinnen",
+      "place": "Kronfeste"
+    }
+  ]
+}

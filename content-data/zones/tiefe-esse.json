@@ -1,0 +1,12 @@
+{
+  "id": "tiefe-esse",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Die Tiefe Esse",
+  "kind": "dungeon",
+  "levelRange": [
+    23,
+    25
+  ],
+  "description": "Eine Schmiedehalle der Pfortenbauer tief unter dem Berg. Die Sippe Kaldrun hat sie freigelegt und darin eine vollständig erhaltene Pforte gefunden."
+}

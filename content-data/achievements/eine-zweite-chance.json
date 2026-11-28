@@ -1,0 +1,15 @@
+{
+  "id": "eine-zweite-chance",
+  "contentVersion": 1,
+  "hidden": true,
+  "name": "Eine zweite Chance",
+  "category": "quests",
+  "points": 5,
+  "description": "Hilf Orla Kaldrun, ihren Fehler selbst in Ordnung zu bringen.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "orla-gegen-die-erwachten"
+    }
+  ]
+}

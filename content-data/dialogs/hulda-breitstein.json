@@ -1,0 +1,26 @@
+{
+  "id": "hulda-breitstein",
+  "contentVersion": 1,
+  "npc": "hulda-breitstein",
+  "greetings": [
+    {
+      "text": "Willkommen auf dem Berg! Die Luft ist dünn, das Bier ist dick. Setz dich."
+    },
+    {
+      "text": "Du hast die Grauen Mäntel aus den Gruben geholt. Die halbe Sippe redet von dir, die andere Hälfte flucht.",
+      "when": {
+        "after": [
+          "graue-maentel"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Ich war eine Kaldrun. Jetzt bin ich eine Breitstein. Den Namen habe ich mir selbst gegeben. Das darf man bei uns, wenn man mutig genug ist und taub genug für das Gerede."
+    },
+    {
+      "text": "Hadrik Felsgrat am Fluss ist mein Vetter. Er schreibt, du bist für einen Menschen ganz in Ordnung. Das ist bei ihm ein Liebesbrief."
+    }
+  ]
+}

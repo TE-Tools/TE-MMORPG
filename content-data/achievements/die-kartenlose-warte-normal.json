@@ -1,0 +1,34 @@
+{
+  "id": "die-kartenlose-warte-normal",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Die Kartenlose Warte",
+  "category": "raids",
+  "points": 25,
+  "description": "Besiege alle Bosse der Kartenlosen Warte.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "kartenlose-warte",
+      "boss": "torwache-von-ithmar"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "kartenlose-warte",
+      "boss": "caldris-der-gestaerkte"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "kartenlose-warte",
+      "boss": "der-letzte-pfortenbauer"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "kartenlose-warte",
+      "boss": "vorbote-der-anderen-seite"
+    }
+  ],
+  "reward": {
+    "title": "von Ithmar"
+  }
+}

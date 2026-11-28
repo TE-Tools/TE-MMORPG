@@ -1,0 +1,35 @@
+{
+  "id": "orlas-wahl",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-eisenzinnen",
+  "prerequisites": [
+    "graue-maentel"
+  ],
+  "name": "Orlas Wahl",
+  "level": 23,
+  "giver": "hulda-breitstein",
+  "turnIn": "orla-kaldrun",
+  "objectives": [
+    {
+      "type": "abgeben",
+      "item": "lohnliste",
+      "count": 1,
+      "npc": "orla-kaldrun"
+    }
+  ],
+  "text": {
+    "intro": "Geh zu Orla in die Halle der Kaldrun. Zeig ihr die Liste. Und dann entscheide, was du tust: Du kannst sie vor ihrer Sippe bloßstellen, oder du überzeugst sie, selbst gegen die Erwachten zu kämpfen. Beides hat seinen Preis.",
+    "done": "… Caldris. Er kam als Händler, mit Gold und Plänen. Hier ist mein Vertrag mit ihm. Nimm ihn. Bring ihn dem Ahnenhüter, und meine Sippe weiß, was ich getan habe. Oder hilf mir, es selbst in Ordnung zu bringen. Ich bitte nicht oft. Ich bitte jetzt."
+  },
+  "rewards": {
+    "xp": 11750,
+    "copper": 1587,
+    "items": [
+      {
+        "item": "kaldrun-vertrag",
+        "count": 1
+      }
+    ]
+  }
+}

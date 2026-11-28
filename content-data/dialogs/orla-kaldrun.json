@@ -1,0 +1,31 @@
+{
+  "id": "orla-kaldrun",
+  "contentVersion": 1,
+  "npc": "orla-kaldrun",
+  "greetings": [
+    {
+      "text": "Ein Mensch in meiner Halle. Der Bund schickt mir neuerdings seltsame Gäste."
+    },
+    {
+      "text": "Du hast mir die Wahrheit gesagt, obwohl sie dir nichts bringt. Das tun nicht einmal meine eigenen Leute.",
+      "when": {
+        "after": [
+          "orla-gegen-die-erwachten"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Wer die Pforten hält, hält die Welt. Die Menschen haben ihren Turm, die Velthari ihren Hain. Wir haben den Berg. Und unter dem Berg liegt mehr als Erz."
+    },
+    {
+      "text": "Meine Geldgeber sind großzügig. Zu großzügig. Ich habe nie gefragt, warum. Ich hätte fragen sollen.",
+      "when": {
+        "after": [
+          "orlas-wahl"
+        ]
+      }
+    }
+  ]
+}

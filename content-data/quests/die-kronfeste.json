@@ -1,0 +1,34 @@
+{
+  "id": "die-kronfeste",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-eisenzinnen",
+  "prerequisites": [
+    "ein-kundschafter-aus-aldren"
+  ],
+  "name": "Die Kronfeste",
+  "level": 24,
+  "giver": "jarne-wiesel",
+  "turnIn": "jarne-wiesel",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "eisenzinnen",
+      "place": "Gipfelpfad"
+    },
+    {
+      "type": "erreichen",
+      "zone": "eisenzinnen",
+      "place": "Kronfeste"
+    }
+  ],
+  "text": {
+    "intro": "Oben auf dem Gipfel steht die Kronfeste. Eine Festung der Pfortenbauer. Die Ritterin will wissen, ob sie bewohnt ist. Ich will einfach nur einmal hinauf. Kommst du mit?",
+    "done": "Leer. Nur Wind und Steine. Aber sieh dir die Mauern an: Sie sind ganz. 800 Jahre und nicht ein Riss. Wer diese Burg hält, hält den Pass. Irgendwann kämpft hier jemand darum. Hoffentlich nicht wir."
+  },
+  "rewards": {
+    "xp": 8200,
+    "copper": 1152,
+    "items": []
+  }
+}

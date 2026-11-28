@@ -1,0 +1,26 @@
+{
+  "id": "ahnenhueter-torm",
+  "contentVersion": 1,
+  "npc": "ahnenhueter-torm",
+  "greetings": [
+    {
+      "text": "Tritt näher, ich sehe dich nicht. … Ah. Ein Mensch. Du riechst nach Gras."
+    },
+    {
+      "text": "Die Namen sind zurück an der Wand. Ich habe sie gezählt. Zweimal.",
+      "when": {
+        "after": [
+          "namen-im-stein"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die Erzstaub-Linien auf unserer Stirn sind die Wege unserer Sippe. Eisen für Schmiede, Kupfer für Bergleute, Silber für Hüter. Ich trage alle drei. Ich bin sehr alt."
+    },
+    {
+      "text": "Die Pfortenbauer haben nicht in Stein gemeißelt. Sie haben den Stein gebeten, eine Form anzunehmen. So steht es in den ältesten Tafeln."
+    }
+  ]
+}

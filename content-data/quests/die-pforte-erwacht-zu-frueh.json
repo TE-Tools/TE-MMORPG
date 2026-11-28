@@ -1,0 +1,34 @@
+{
+  "id": "die-pforte-erwacht-zu-frueh",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt1-eisenzinnen",
+  "prerequisites": [
+    "orlas-wahl"
+  ],
+  "name": "Die Pforte erwacht zu früh",
+  "level": 24,
+  "giver": "orla-kaldrun",
+  "turnIn": "orla-kaldrun",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "eisenzinnen",
+      "place": "Tiefe Halle"
+    },
+    {
+      "type": "toeten",
+      "creature": "schlackengolem",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Die Pforte in der Tiefe glüht. Caldris hat sie zu früh geweckt. In der Tiefen Halle stehen Golems aus Schlacke und Siegelsteinen und lassen niemanden durch. Brich ihren Widerstand.",
+    "done": "Der Weg zur Esse ist frei. Darunter … hörst du es? Ein Hammer. Ein einzelner Hammer, der seit 800 Jahren schlägt. Caldris ist dort unten. Er will hindurch."
+  },
+  "rewards": {
+    "xp": 12300,
+    "copper": 1728,
+    "items": []
+  }
+}
