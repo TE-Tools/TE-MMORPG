@@ -46,25 +46,44 @@ Platz reicht.
 | Unreal Automation Tests | Tests in C++ |
 | DBeaver oder pgAdmin | in die Datenbank schauen |
 
-### Grafik und Ton – woher? (Budget 0 €)
-Die Grafik ist der größte Aufwand. Entschieden ist der **klassische MMORPG-Stil** (stilisiert).
-Das passt gut zu freier Grafik unter der Lizenz **CC0**: Sie darf ohne Kosten und ohne Nennung
-verwendet werden, auch in einem kommerziellen Spiel.
+### Grafik und Ton – woher? (Budget 0 €, realistischer Stil)
+Entschieden ist **realistische Grafik** (E5): detailreich, bewegtes Wasser, Wind, Regen, Wetter,
+Tag und Nacht.
 
-| Quelle | Inhalt | Lizenz |
+**Was Unreal 5 kostenlos mitbringt** (das ist der große Vorteil dieser Engine):
+
+| Effekt | Eingebautes Werkzeug |
+|---|---|
+| Licht, Schatten, Spiegelungen | Lumen |
+| Sehr detaillierte Felsen, Gebäude, Gelände | Nanite, Landscape |
+| Seen, Flüsse, Meer mit Wellen und Strömung | Water-Plugin |
+| Regen, Schnee, Funken, Magie, Portale | Niagara (Partikel) |
+| Wolken, Himmel, Sonnenstand, Nebel | Sky Atmosphere, Volumetric Clouds, Exponential Height Fog |
+| Wind in Bäumen und Gras | Wind-Einstellungen der Pflanzen-Materialien |
+| Wälder und Wiesen automatisch verteilen | PCG (prozedurale Erzeugung) |
+| Realistische Menschen | MetaHuman (in Unreal integriert, für Unreal-Projekte kostenlos) |
+
+**Woher die Modelle und Oberflächen kommen:**
+
+| Quelle | Inhalt | Lizenz / Zugang |
 |---|---|---|
-| **Quaternius** | stilisierte Fantasy-Figuren **mit Animationen**, Monster, mittelalterliche Dorfgebäude, Waffen | CC0 |
-| **Kenney** | Fantasy-Städte, Burgen, Requisiten, Oberflächen-Grafik, Töne | CC0 |
-| **Poly Haven** | Oberflächen (Stein, Holz, Erde), Himmel, einige Modelle | CC0 |
-| **Blender** (per Skript, ohne Fenster) | eigene einfache Gebäude, Anpassungen, Umwandeln von Formaten | Blender kostenlos; Ergebnis gehört uns |
-| Freie Musik und Töne (nur CC0 oder CC-BY, Nennung in den Credits) | Musik, Geräusche | je Datei prüfen |
-| Fab (Marktplatz von Epic), Mixamo (Adobe) | weitere Gratispakete und Animationen | kostenlos, **benötigt aber Thomas' Konto** und Klicks im Browser, daher nur als Ergänzung |
+| **Poly Haven** | fotorealistische Oberflächen (Stein, Holz, Erde), Himmel (HDRIs), Modelle | CC0, KI kann selbst herunterladen |
+| **ambientCG** | fotorealistische Oberflächen | CC0, KI kann selbst herunterladen |
+| **Kostenlose Beispielprojekte von Epic** (u. a. Game Animation Sample mit vielen Bewegungsaufnahmen) | Animationen, Natur, Effekte | kostenlos für Unreal-Projekte; **Zugang über Thomas' Epic-Konto** |
+| **Fab** (Marktplatz von Epic) | regelmäßig kostenlose Pakete, darunter realistische Natur und Gebäude | kostenlos, **benötigt Thomas' Konto** |
+| **Blender** (per Skript) | eigene Gebäude, Anpassungen | kostenlos; Ergebnis gehört uns |
+| Freie Musik und Töne (nur CC0 oder CC-BY) | Musik, Geräusche | je Datei prüfen |
 
-Jede Fremddatei bekommt einen Eintrag in `docs/credits.md` (Quelle, Lizenz, Datum). So bleibt
-nachweisbar, dass wir alles verwenden dürfen.
+Jede Fremddatei bekommt einen Eintrag in `docs/credits.md` (Quelle, Lizenz, Datum).
 
-**Wichtig:** Ein **einheitlicher Stil** ist wichtiger als die einzelne Qualität. Freie Pakete
-mischen wir deshalb nur, wenn sie zusammenpassen, und gleichen Farben und Materialien per Skript an.
+**Ehrliche Einschätzung:**
+- **Landschaft, Wasser, Wetter, Licht, Gebäude aus Stein und Holz** können mit diesen Mitteln
+  wirklich beeindruckend aussehen.
+- **Figuren, Rüstungen und Fantasy-Monster** in realistischer Qualität sind bei 0 € der schwerste
+  Teil. Menschen gehen mit MetaHuman gut. Für Elfen-, Zwergen- und Nomadenvölker, Rüstungssets und
+  Monster wird es lange Zwischenlösungen geben.
+- Realistische Grafik braucht **starke Rechner** bei den Spielern. Deshalb bekommt das Spiel von
+  Anfang an Grafikstufen (niedrig bis episch), damit es auch auf schwächeren PCs läuft.
 
 ### Später (Betrieb)
 | Werkzeug | Wofür | Kosten |

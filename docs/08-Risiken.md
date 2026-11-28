@@ -9,7 +9,8 @@ Schritt für Schritt wachsen**. Die Technik ist dabei das kleinere Problem.
 | # | Risiko | Wie wahrscheinlich | Gegenmaßnahme |
 |---|---|---|---|
 | 1 | **Umfang wächst schneller als die Arbeit vorankommt** | sehr hoch | strenges MVP; jede neue Idee kommt in `docs/design/IDEEN.md` und wird erst nach dem MVP eingeplant |
-| 2 | **Grafik und Animationen** (Völker, Rüstungen, Monster, Gebäude) bei Budget 0 € | sehr hoch | freie CC0-Pakete im klassischen Stil (Quaternius, Kenney, Poly Haven); eigene einfache Modelle per Blender-Skript; erst Platzhalter, dann echte Grafik. Die Auswahl an freien Völkern und Rüstungen ist begrenzt, das prägt, wie die Völker aussehen können |
+| 2 | **Realistische Grafik bei Budget 0 €** (vor allem Figuren, Rüstungen, Monster) | sehr hoch | Landschaft, Wasser, Wetter und Licht mit eingebauten UE5-Mitteln; fotorealistische CC0-Oberflächen (Poly Haven, ambientCG); Menschen mit MetaHuman; kostenlose Epic-/Fab-Pakete über Thomas' Konto; erst Platzhalter, dann echte Grafik. Bei Fantasy-Völkern und Monstern wird es länger Zwischenlösungen geben |
+| 2b | **Realistische Grafik + viele Spieler = hohe Last beim Spieler-PC** | hoch | Grafikstufen von Anfang an; Burgschlachten und Raids mit vereinfachten Effekten; regelmäßig auf diesem Rechner (RTX 2060 Super) als „Mittelklasse-Prüfstand“ messen |
 | 3 | **Die KI kann im Unreal-Editor nicht klicken** | sicher | alles über Kommandozeile, Python im Editor, C++ und Textdaten; Ergebnis per Screenshot prüfen; Entscheidungspunkt nach Phase 1 (sonst Godot) |
 | 3b | **Niemand spielt zwischendurch Probe** | mittel | Test-Bots und Screenshots ersetzen viel, aber nicht das Spielgefühl. Thomas sollte ab Phase 1 gelegentlich kurz spielen und sagen, was ihm auffällt |
 | 4 | **Einrichten der Engine** (Quellcode-Build, Linux-Werkzeuge, Speicherplatz) | hoch, aber einmalig | genaue Anleitung; zusätzliche SSD; Engine-Version festlegen |

@@ -11,13 +11,13 @@
 | 28.11.2026 | E2 | Backend in TypeScript/Node mit Hono | Vorschlag angenommen |
 | 28.11.2026 | E3 | Valkey statt Redis | Vorschlag angenommen |
 | 28.11.2026 | E4 | Codename „Portalis“ | Thomas: „passt so“ |
-| 28.11.2026 | E5 | **Klassischer MMORPG-Stil** (stilisiert, nicht fotorealistisch) | Thomas |
+| 28.11.2026 | E5 | ~~Klassischer, stilisierter Stil~~ → **geändert: realistische Grafik, die „vom Hocker haut“**: detailreich, bewegtes Wasser, Wind in Bäumen und Gras, Regen und Wetter, Tag und Nacht. Spielweise bleibt klassisches MMORPG. Umsetzung mit den eingebauten Mitteln von UE5 (Lumen, Nanite, Water, Niagara, Volumetrische Wolken, PCG) und freier realistischer Grafik, siehe [06-Werkzeuge.md](06-Werkzeuge.md) | Thomas (Korrektur am selben Tag) |
 | 28.11.2026 | E6 | MVP-Klassen: Krieger (Tank/Nahkampf), Priester (Heiler/Fernkampf) | Thomas: ja |
 | 28.11.2026 | E7 | Mehrspieler ab Phase 1 | Vorschlag angenommen |
 | 28.11.2026 | E8 | Git-Repo `TE-Tools/TE-MMORPG` mit Git LFS; Commit und Push der Unterlagen freigegeben | Thomas |
 | 28.11.2026 | E9 | **Budget 0 €.** Nur kostenlose Werkzeuge und frei nutzbare Grafik (CC0); keine neue SSD | Thomas: „gar keins“ |
 | 28.11.2026 | E11 | **Fraktionen: zum Start alle Völker gegeneinander; in Erweiterungen verbünden sich je zwei.** Beziehungen werden als Daten geführt, damit Bündnisse ohne Umbau möglich sind. Jedes Volk muss alle Rollen abdecken. | Thomas; lässt Platz für Erweiterungen |
-| 28.11.2026 | E12 | **PvP nur in bestimmten Gebieten.** Dort gibt es Burgen, die ein Volk erobern kann; andere Völker können es zur **Burgschlacht** herausfordern (Termin-Instanz mit Obergrenze je Seite) | Thomas |
+| 28.11.2026 | E12 | **PvP nur in bestimmten Gebieten.** Dort gibt es Burgen, die ein Volk erobern kann; andere Völker können es zur **Burgschlacht** herausfordern (eigene Termin-Instanz mit Obergrenze je Seite). **Feature für später.** Vorbilder für die Mechanik: Burgschlachten aus Laghaim (Shilon) und Seven Eden (GWH) – nur als Ideengeber, nichts übernehmen | Thomas |
 | 28.11.2026 | E13 | **Reden, Handeln und gemeinsame Dungeons über Völkergrenzen erlaubt** (in der Welt erklärt durch den „Bund der Brücke“) | Thomas: „es gibt immer welche, die sagen, es bringt nichts, gegeneinander zu kämpfen“ |
 | 28.11.2026 | E14 | Story-Grundlage bestätigt: Pfortenfall/Erwachen/Andere Seite, Höchststufe 60, vier Völker | Thomas: „1–3 passt alles“ |
 | 28.11.2026 | E10 | **Alles auf `D:`**: Engine in `D:\MMORPG\UnrealEngine`, Projekt in `D:\MMORPG\TE-MMORPG` | Thomas schafft Platz auf D: (224 GB frei am 28.11.2026) |

@@ -58,7 +58,10 @@ brechen wollen, weil sie sich Macht davon versprechen.
 - **Burgen:** In den PvP-Gebieten stehen Burgen, die ein Volk erobern kann. Ein Volk, das eine Burg
   hält, kann von einem anderen Volk zu einer **Burgschlacht herausgefordert** werden. Burgen
   bringen ihrem Volk Vorteile (z. B. Zugang zu Pforten, Rohstoffe, Ansehen) und erzählen eigene
-  Geschichten (Pfortenbauer-Festungen, um die gestritten wird).
+  Geschichten (Pfortenbauer-Festungen, um die gestritten wird). Eine Burgschlacht findet in einer
+  **eigenen Instanz** statt. **Feature für später** (nach dem MVP). Thomas nennt als Vorbilder die
+  Burgschlachten aus Laghaim (Shilon) und Seven Eden (GWH); die Details klären wir, wenn das
+  Feature an der Reihe ist.
 - **Reden, Handeln und gemeinsame Dungeons sind erlaubt.** Begründung in der Welt: In jedem Volk
   gibt es Leute, die den Kampf für sinnlos halten. Sie haben sich zum **Bund der Brücke**
   (Arbeitstitel) zusammengeschlossen, einem völkerübergreifenden Bund. Er betreibt neutrale
