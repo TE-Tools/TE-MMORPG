@@ -154,6 +154,21 @@ zusammengeklickt. Das hat vier Gründe:
 
 Ein Importwerkzeug überträgt die Daten in Unreal-Tabellen (DataTables/DataAssets).
 
+## Geschichte als Teil der Daten
+
+Das Spiel erzählt vom ersten bis zum letzten Level eine durchgehende Geschichte
+(siehe [design/STORY.md](design/STORY.md)). Technisch heißt das:
+
+- `content-data/story/` beschreibt **Akte und Kapitel**: Stufenbereich, Gebiete, Hauptquestreihe,
+  Dungeon als Höhepunkt, Hinweise auf die große Frage.
+- Jede Quest verweist auf ihr Kapitel. Das **Prüfwerkzeug** meldet Quests ohne Kapitel, Lücken in
+  der Hauptquestreihe und Gebiete, deren Quests nicht genug Erfahrung für ihren Stufenbereich bringen.
+- Der **Story-Fortschritt** jedes Charakters wird gespeichert (Tabelle `story_progress`: erledigte
+  Kapitel, getroffene Entscheidungen).
+- **Phasing:** Derselbe Ort kann je nach Fortschritt anders aussehen (z. B. Außenposten vor und
+  nach der Rettung der Expedition). Der Zonenserver blendet je Spieler die passenden NPCs und
+  Objekte ein.
+
 ## Kampf und Fähigkeiten
 
 - **Gameplay Ability System (GAS)** von Unreal: ein fertiges, in Fortnite erprobtes System für
@@ -181,6 +196,7 @@ Ein Importwerkzeug überträgt die Daten in Unreal-Tabellen (DataTables/DataAsse
 | `item_instances` | **jeder** Gegenstand mit eindeutiger ID, Besitzer (Charakter/Gildenbank/Post/Auktion), Platz |
 | `item_ledger` | Buchführung: welcher Gegenstand wann von wem zu wem (Schutz gegen Verdopplung, Hilfe beim Support) |
 | `quest_progress` | Quest, Schritt, Zähler, Entscheidungen |
+| `story_progress` | erledigte Kapitel, Story-Entscheidungen, gesammelte Chronik-Hinweise |
 | `guilds`, `guild_ranks`, `guild_members` | Gilde, Ränge mit Rechten, Mitglieder |
 | `guild_bank_items`, `guild_bank_log` | Gildenbank und Protokoll |
 | `guild_events`, `guild_event_signups` | Kalender und Raidanmeldungen |
