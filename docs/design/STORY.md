@@ -60,8 +60,16 @@ brechen wollen, weil sie sich Macht davon versprechen.
   bringen ihrem Volk Vorteile (z. B. Zugang zu Pforten, Rohstoffe, Ansehen) und erzählen eigene
   Geschichten (Pfortenbauer-Festungen, um die gestritten wird). Eine Burgschlacht findet in einer
   **eigenen Instanz** statt. **Feature für später** (nach dem MVP). Thomas nennt als Vorbilder die
-  Burgschlachten aus Laghaim (Shilon) und Seven Eden (GWH); die Details klären wir, wenn das
-  Feature an der Reihe ist.
+  Burgschlachten aus Laghaim (Shilon) und Seven Eden (GWH).
+- **Ablauf der Burgschlacht (Vorgabe Thomas, nach dem Vorbild GWH):**
+  - Um die Burg stehen **4 Flaggen**, in der Mitte steht ein **Kristall**.
+  - Wer eine Flagge oder den Kristall **hält**, sammelt laufend **Punkte für seine Gilde**. Je
+    länger man hält, desto mehr Punkte.
+  - Der **Träger** muss von seinen Mitstreitern **beschützt** werden.
+  - **Flaggenträger** bekommen etwas mehr Leben, Schaden und Heilung.
+  - Der **Kristallträger** bekommt deutlich mehr. Er ist dadurch stark, aber auch das Hauptziel.
+  - Wir übernehmen nur diese Spielidee, keine Namen, Karten oder Grafiken aus dem Vorbild.
+  - Noch offen: Wie hängen Gildenpunkte und Volk zusammen (siehe Fragen unten)?
 - **Reden, Handeln und gemeinsame Dungeons sind erlaubt.** Begründung in der Welt: In jedem Volk
   gibt es Leute, die den Kampf für sinnlos halten. Sie haben sich zum **Bund der Brücke**
   (Arbeitstitel) zusammengeschlossen, einem völkerübergreifenden Bund. Er betreibt neutrale
@@ -154,6 +162,12 @@ zusätzliche Gegner und Mechaniken, und ein Bonus-Gespräch verrät mehr über d
 4. Fraktionen: anfangs alle gegen alle, später je zwei verbündet.
 5. PvP nur in bestimmten Gebieten, dort Burgen erobern und Burgschlachten.
 6. Reden, Handeln und gemeinsame Dungeons über Völkergrenzen hinweg erlaubt.
+
+## Noch offen (Burgschlacht, erst wichtig, wenn das Feature drankommt)
+
+- Gewinnt am Ende die **Gilde** mit den meisten Punkten die Burg, und ihr Volk erhält die Vorteile?
+  Oder zählen die Punkte aller Gilden eines Volkes zusammen?
+- Wie lange dauert eine Schlacht, und wie oft darf man herausfordern?
 
 Damit ist dieser Entwurf die **gültige Grundlage**. Details (Namen, einzelne Kapitel) werden
 weiter ausgearbeitet und bei größeren Änderungen mit Thomas abgestimmt.

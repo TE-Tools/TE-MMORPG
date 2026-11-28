@@ -20,6 +20,9 @@
 | 28.11.2026 | E12 | **PvP nur in bestimmten Gebieten.** Dort gibt es Burgen, die ein Volk erobern kann; andere Völker können es zur **Burgschlacht** herausfordern (eigene Termin-Instanz mit Obergrenze je Seite). **Feature für später.** Vorbilder für die Mechanik: Burgschlachten aus Laghaim (Shilon) und Seven Eden (GWH) – nur als Ideengeber, nichts übernehmen | Thomas |
 | 28.11.2026 | E13 | **Reden, Handeln und gemeinsame Dungeons über Völkergrenzen erlaubt** (in der Welt erklärt durch den „Bund der Brücke“) | Thomas: „es gibt immer welche, die sagen, es bringt nichts, gegeneinander zu kämpfen“ |
 | 28.11.2026 | E14 | Story-Grundlage bestätigt: Pfortenfall/Erwachen/Andere Seite, Höchststufe 60, vier Völker | Thomas: „1–3 passt alles“ |
+| 28.11.2026 | E15 | **Kreaturen streifen frei** um einen festen Erscheinungsort (Radius ca. 100–150 m), mit Tätigkeiten, Rudeln, Tageszeit und Wetter; in Dungeons kleinerer Radius plus Wanderer. Siehe [design/KREATUREN.md](design/KREATUREN.md) | Thomas: „soll nicht fest gescriptet aussehen“ |
+| 28.11.2026 | E16 | **Burgschlacht-Ablauf:** 4 Flaggen außen, Kristall in der Mitte; Halten bringt laufend Gildenpunkte; Träger erhalten Stärkungen (Kristall deutlich mehr). Siehe [design/STORY.md](design/STORY.md) | Thomas, Vorbild GWH |
+| 28.11.2026 | E17 | **Betrieb:** bis auf Weiteres alles kostenlos auf Thomas' Rechner; gemietete Server erst später | Thomas |
 | 28.11.2026 | E10 | **Alles auf `D:`**: Engine in `D:\MMORPG\UnrealEngine`, Projekt in `D:\MMORPG\TE-MMORPG` | Thomas schafft Platz auf D: (224 GB frei am 28.11.2026) |
 
 ## Was Thomas trotzdem einmalig selbst tun muss
