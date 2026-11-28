@@ -1,0 +1,34 @@
+{
+  "id": "ein-lied-fuer-die-verschollenen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-aldren",
+  "prerequisites": [
+    "geruechte-im-kessel",
+    "der-weg-zum-aussenposten"
+  ],
+  "name": "Ein Lied für die Verschollenen",
+  "level": 8,
+  "giver": "fenna-lautwind",
+  "turnIn": "fenna-lautwind",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "jorik-baumann"
+    },
+    {
+      "type": "erreichen",
+      "zone": "graufichtenwald",
+      "place": "Ruinentor"
+    }
+  ],
+  "rewards": {
+    "copper": 120,
+    "items": [],
+    "xp": 2400
+  },
+  "text": {
+    "intro": "Du warst am Außenposten! Dann erzähl mir nicht, was die Leute sagen, sondern was du siehst. Sprich mit denen, die geblieben sind, und sieh dir das Tor an. Ich will die Namen der Expedition in mein Lied schreiben.",
+    "done": "Zwölf sind gegangen, drei sind geblieben, sechs sind davongelaufen. Und drei sind hinabgestiegen, allen voran Aldric. Das wird kein Lied fürs Wirtshaus. Aber man wird es singen, wenn wir längst nicht mehr da sind."
+  }
+}

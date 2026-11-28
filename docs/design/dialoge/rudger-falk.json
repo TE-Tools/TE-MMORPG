@@ -1,0 +1,48 @@
+{
+  "id": "rudger-falk",
+  "contentVersion": 1,
+  "npc": "rudger-falk",
+  "greetings": [
+    {
+      "text": "Halt. Name, Herkunft, Grund. … Schon gut. Geh weiter, aber ich behalte dich im Auge."
+    },
+    {
+      "text": "Ah, du. Hanne hat für dich gebürgt, das reicht mir.",
+      "when": {
+        "after": [
+          "ein-dach-fuer-die-nacht"
+        ]
+      }
+    },
+    {
+      "text": "Nachts bleibt das Tor zu. Wer jetzt noch raus will, tut das auf eigene Gefahr.",
+      "when": {
+        "time": "nacht"
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Teleport-Kreise. Früher hat man Wege gebaut und Brücken. Jetzt verbrennt der Turm Kristalle, die mehr kosten als mein Jahressold."
+    },
+    {
+      "text": "Sechs gute Männer habe ich der Expedition mitgegeben. Sechs. Und keiner von denen hat sich gemeldet.",
+      "when": {
+        "before": [
+          "kein-gewoehnlicher-raub"
+        ]
+      }
+    },
+    {
+      "text": "Ich habe die Namen von der Liste gestrichen. Nicht, weil sie tot sind. Weil ich nicht weiß, was sie jetzt sind.",
+      "when": {
+        "after": [
+          "kein-gewoehnlicher-raub"
+        ]
+      }
+    },
+    {
+      "text": "Man sagt, jenseits der Hohen Mark sind Bergleute aus dem Norden gesehen worden. Durgen, so nah an der Grenze. Das gefällt mir nicht."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "tilda-sternhold",
+  "contentVersion": 1,
+  "npc": "tilda-sternhold",
+  "greetings": [
+    {
+      "text": "Zurück nach Falkenrast? Stell dich in den Kreis und halt still. Ich bin noch nicht so gut wie meine Tante."
+    },
+    {
+      "text": "Ich darf hier nicht weg, bis der Kreis stabil ist. Manchmal flackert er, wenn das Licht in der Ruine stärker wird.",
+      "when": {
+        "time": "nacht"
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Tante Elwine sagt, ich soll keine Angst haben. Aber sie schreibt mir jeden Tag. Das hat sie früher nie getan."
+    },
+    {
+      "text": "Wenn ich den Kreis öffne, höre ich manchmal ein Flüstern. Jorik sagt, das ist der Wind. Hier geht aber kein Wind."
+    }
+  ]
+}

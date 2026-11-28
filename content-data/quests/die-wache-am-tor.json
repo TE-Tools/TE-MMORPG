@@ -1,0 +1,28 @@
+{
+  "id": "die-wache-am-tor",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-aldren",
+  "prerequisites": [
+    "ein-dach-fuer-die-nacht"
+  ],
+  "name": "Die Wache am Tor",
+  "level": 2,
+  "giver": "rudger-falk",
+  "turnIn": "rudger-falk",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "elwine-sternhold"
+    }
+  ],
+  "rewards": {
+    "copper": 40,
+    "items": [],
+    "xp": 1000
+  },
+  "text": {
+    "intro": "Die Sternwacht hat zwölf Leute in die Ruine geschickt, sechs davon meine Wachen. Seitdem kein Wort. Frag die Magistra, was sie weiß. Mir sagt sie ja nichts.",
+    "done": "„Die Expedition kommt gut voran.“ Natürlich sagt sie das. Wenn es so gut läuft, warum kauft sie dann Kristalle für Teleporte, während die Stadt hungert?"
+  }
+}

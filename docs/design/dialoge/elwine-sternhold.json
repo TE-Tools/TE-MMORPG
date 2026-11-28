@@ -1,0 +1,48 @@
+{
+  "id": "elwine-sternhold",
+  "contentVersion": 1,
+  "npc": "elwine-sternhold",
+  "greetings": [
+    {
+      "text": "Der Turm ist kein Wirtshaus. Wenn du reisen willst, sprich. Wenn nicht, stör meine Berechnungen nicht."
+    },
+    {
+      "text": "Du hast ein Auge für das, was andere übersehen. Das ist selten. Und gefährlich.",
+      "when": {
+        "after": [
+          "blaues-fell"
+        ]
+      }
+    },
+    {
+      "text": "Nachts kann ich das Licht in der Ruine von hier oben sehen. Es pulsiert. Wie ein Herzschlag.",
+      "when": {
+        "time": "nacht"
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die Pfortenbauer haben nichts dem Zufall überlassen. Wenn ihre Pforten erloschen sind, dann weil jemand es so wollte."
+    },
+    {
+      "text": "Der Hauptmann hält mich für eine Diebin, die die Stadtkasse in Kristalle steckt. Soll er. Ohne die Kreise wäre die Expedition längst verhungert."
+    },
+    {
+      "text": "Aldric war mein bester Schüler. Er hat immer gesagt, die Pforte spricht zu ihm. Ich habe gelacht.",
+      "when": {
+        "after": [
+          "was-von-der-expedition-blieb"
+        ]
+      }
+    },
+    {
+      "text": "Die Schrift in Aldrics Tagebuch … ich kenne nur drei Gelehrte, die so etwas lesen könnten. Und keiner davon ist ein Mensch.",
+      "when": {
+        "after": [
+          "in-die-tiefe"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "zerknitterter-befehl",
+  "contentVersion": 1,
+  "name": "Zerknitterter Befehl",
+  "kind": "quest",
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 0,
+  "description": "Ein Marschbefehl mit dem Siegel der Stadtwache von Falkenrast. Darauf stehen die Namen der Begleitwache der Expedition."
+}

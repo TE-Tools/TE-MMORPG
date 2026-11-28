@@ -1,0 +1,34 @@
+{
+  "id": "mira-holler",
+  "contentVersion": 1,
+  "npc": "mira-holler",
+  "greetings": [
+    {
+      "text": "Kräuter, Salben, Tee gegen alles außer Dummheit. Sieh dich um."
+    },
+    {
+      "text": "Du schon wieder. Hast du dir die Hände gewaschen, seit du im Wald warst? Gut.",
+      "when": {
+        "after": [
+          "was-die-rehe-meiden"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Der Wald riecht anders. Kalt. Wie Eisen im Winter. Das hat er nie getan."
+    },
+    {
+      "text": "Die Bleichen Blüten habe ich in Salz eingelegt. Sie werden trotzdem jeden Tag ein wenig blauer.",
+      "when": {
+        "after": [
+          "was-die-rehe-meiden"
+        ]
+      }
+    },
+    {
+      "text": "Meine Großmutter kannte ein Lied über die Pfortenbauer. Es ging so: ‚Sie schlossen die Tür, und sie blieben dahinter.‘ Den Rest habe ich vergessen."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "fenna-lautwind",
+  "contentVersion": 1,
+  "npc": "fenna-lautwind",
+  "greetings": [
+    {
+      "text": "Ein neues Gesicht! Setz dich. Wer Geschichten mitbringt, trinkt bei mir umsonst. Gut, bei Hanne. Aber ich lade dich ein."
+    },
+    {
+      "text": "Mein liebster Zuhörer. Ich habe eine neue Strophe, willst du sie hören?",
+      "when": {
+        "after": [
+          "geruechte-im-kessel"
+        ]
+      }
+    },
+    {
+      "text": "Abends spiele ich, wenn genug Leute da sind. In letzter Zeit sind es immer weniger.",
+      "when": {
+        "time": "nacht"
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Auf meinen Reisen habe ich ein Lied der Sylvari gehört, im Westen. Sie singen von Türen aus Stein, die man nie öffnen darf. Ich dachte immer, das sei ein Kinderlied."
+    },
+    {
+      "text": "Das Lied über die Expedition ist fertig. Niemand klatscht, wenn ich es spiele. Aber alle bleiben bis zum Ende.",
+      "when": {
+        "after": [
+          "ein-lied-fuer-die-verschollenen"
+        ]
+      }
+    },
+    {
+      "text": "Weißt du, was das Schlimmste an Gerüchten ist? Manchmal stimmen sie."
+    }
+  ]
+}

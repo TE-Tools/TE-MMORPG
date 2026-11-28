@@ -1,0 +1,11 @@
+{
+  "id": "merten-kolb",
+  "contentVersion": 1,
+  "name": "Merten Kolb",
+  "title": "Bauer am Bachlauf",
+  "zone": "graufichtenwald",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Bewirtschaftet mit seiner Familie den Kolbhof am Waldrand. Sturer Mann, der seinen Hof nicht aufgibt, auch wenn die Nächte unruhig werden."
+}

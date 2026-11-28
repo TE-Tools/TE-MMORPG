@@ -1,0 +1,37 @@
+{
+  "id": "ottmar-rehbein",
+  "contentVersion": 1,
+  "npc": "ottmar-rehbein",
+  "greetings": [
+    {
+      "text": "Vorsicht, der Wagen kippt, wenn du dich anlehnst. Was kann ich für dich tun?"
+    },
+    {
+      "text": "Mein Retter! Für dich gibt es Salz zum halben Preis. Aber erzähl es nicht Hanne.",
+      "when": {
+        "after": [
+          "der-haendler-im-hohlweg"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Auf der Straße von Osten habe ich Händler aus der Steppe getroffen. Kharun. Die tauschen Salz gegen Eisen und sagen kein Wort zu viel. Ehrliche Leute, im Grunde."
+    },
+    {
+      "text": "Es gibt Händler, die sagen, man soll mit allen Völkern handeln, Krieg hin oder her. Sie nennen sich den Bund der Brücke. Klingt verrückt. Klingt aber auch nach gutem Geschäft."
+    },
+    {
+      "text": "Die Räuber im Hohlweg trugen Wachröcke. Und keiner von denen hat gelacht. Räuber lachen sonst immer.",
+      "when": {
+        "after": [
+          "der-haendler-im-hohlweg"
+        ],
+        "before": [
+          "kein-gewoehnlicher-raub"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "rissranke",
+  "contentVersion": 1,
+  "name": "Rissranke",
+  "levelRange": [
+    4,
+    5
+  ],
+  "behavior": "revierhaft",
+  "activity": "immer",
+  "idleActions": [
+    "wiegen",
+    "pulsieren",
+    "ranken"
+  ],
+  "loot": [
+    {
+      "item": "bleiche-bluete",
+      "chance": 0.7,
+      "quest": "was-die-rehe-meiden"
+    }
+  ],
+  "description": "Ranken, die aus haarfeinen Rissen im Waldboden wachsen. Sie ziehen den Pflanzen ringsum die Farbe aus und peitschen nach allem, was ihnen zu nahe kommt."
+}

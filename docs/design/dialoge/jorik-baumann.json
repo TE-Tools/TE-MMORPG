@@ -1,0 +1,53 @@
+{
+  "id": "jorik-baumann",
+  "contentVersion": 1,
+  "npc": "jorik-baumann",
+  "greetings": [
+    {
+      "text": "Wer bist du? … Ach, die Magistra schickt dich. Endlich."
+    },
+    {
+      "text": "Gut, dass du da bist. Hier draußen redet sonst keiner mehr viel.",
+      "when": {
+        "after": [
+          "der-weg-zum-aussenposten"
+        ]
+      }
+    },
+    {
+      "text": "Leise. Nachts hört man sie unter der Erde kratzen.",
+      "when": {
+        "time": "nacht"
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Aldric hat in den letzten Tagen kaum geschlafen. Er saß am Tor und hat mitgeschrieben. Nur: Da hat keiner gesprochen."
+    },
+    {
+      "text": "Die Begleitwache ist in der dritten Nacht verschwunden. Kein Kampf, keine Spuren. Nur die Feuerstelle, noch warm.",
+      "when": {
+        "before": [
+          "kein-gewoehnlicher-raub"
+        ]
+      }
+    },
+    {
+      "text": "Davongelaufen also. Ich kann es ihnen nicht einmal übelnehmen. Ich hätte es auch getan, wenn ich nicht so stur wäre.",
+      "when": {
+        "after": [
+          "kein-gewoehnlicher-raub"
+        ]
+      }
+    },
+    {
+      "text": "Die Salbe wirkt. Sag Mira, wenn sie je etwas braucht, schulde ich ihr mehr als Proviant.",
+      "when": {
+        "after": [
+          "kalte-haende"
+        ]
+      }
+    }
+  ]
+}

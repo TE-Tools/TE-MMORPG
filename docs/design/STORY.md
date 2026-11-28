@@ -134,6 +134,179 @@ aus, die Expedition meldet sich immer seltener.
 **Heroisch** erzählt dieselbe Geschichte, aber die Pforte ist weiter geöffnet: Es gibt
 zusätzliche Gegner und Mechaniken, und ein Bonus-Gespräch verrät mehr über die Andere Seite.
 
+### Nebenquests des Prologs (Stand 28.11.2026, in `content-data/quests`)
+
+Die Nebenquests erzählen, **was das blaue Licht mit den Menschen in Falkenrast macht**. Drei Fäden
+laufen nebeneinander:
+
+| Faden | Quests (Stufe) | Worum es geht |
+|---|---|---|
+| **Die Stadtwache** | Ein Dach für die Nacht (1) → Die Wache am Tor (2) | Hauptmann Rudger Falk misstraut dem Turm: Die Sternwacht verbrennt teure Kristalle, während die Stadt hungert. Sechs seiner Wachen gingen mit der Expedition. |
+| **Der Hohlweg** | Der Händler im Hohlweg (5) → Kein gewöhnlicher Raub (6) | Fuhrhändler Ottmar Rehbein wird ausgeraubt. Die Räuber sind die **Begleitwache der Expedition**, die aus Angst vor dem, was sie in der Ruine sah, davongelaufen ist. Rudgers Misstrauen gegen den Turm wächst. |
+| **Der Hof und der Wald** | Aufgewühlte Felder (3) → Nachtwache am Kolbhof (7) | Keiler fliehen vor den Schimmerwölfen auf die Felder von Bauer Merten Kolb, später kommen die Wölfe selbst. |
+| **Die Kräuterfrau** | Was die Rehe meiden (4) → Kalte Hände (9) | Mira Holler findet eine Lichtung, auf der Rissranken den Pflanzen die Farbe entziehen. Später mischt sie aus Rissstaub eine Salbe gegen die kalten Wunden der Expedition („Gleiches gegen Gleiches“, erster Hinweis, dass man die Andere Seite mit ihren eigenen Mitteln bekämpfen kann). |
+| **Die Spielfrau** | Gerüchte im Kessel (3) → Ein Lied für die Verschollenen (8) | Fenna Lautwind sammelt Geschichten und schreibt ein Lied über die Expedition: Zwölf sind gegangen, drei geblieben, sechs davongelaufen, drei hinabgestiegen, allen voran Aldric. |
+
+Begrüßungen und Gerüchte aller NPCs: [DIALOGE.md](DIALOGE.md). Die Gerüchte legen Fäden für Akt I
+(Durgen an der Grenze, Kharun-Händler, Bund der Brücke, das Sylvari-Lied von den Steintüren).
+
+## Akt I: Funken (Stufe 10–25) – Entwurf 1, 28.11.2026
+
+> **Status:** Entwurf von mmorpg-2a, noch **nicht** von Thomas bestätigt. Namen sind Arbeitstitel.
+
+### Worum es geht
+Die Pforte unter Falkenrast hat ein Ziel gezeigt, das auf keiner Karte steht. Bald merken alle
+vier Völker: **Ihre** Pforten zeigen dasselbe Ziel. Risse reißen in allen Grenzländern auf, und dort
+treffen die Völker nach 800 Jahren zum ersten Mal wieder aufeinander, misstrauisch und jedes
+überzeugt, die anderen hätten die Risse verursacht.
+
+Der Spieler verfolgt drei Fragen:
+1. **Was steht in Aldrics Tagebuch?** Die fremde Schrift kann kein Mensch lesen.
+2. **Wohin zeigen die Pforten?** Das kartenlose Ziel.
+3. **Wer profitiert?** Jemand sammelt gezielt Bruchstücke der Pfortenbauer-Siegel.
+
+### Aufbau
+- Die vier Gebiete von Akt I sind **Grenzländer zwischen den Völkern**. Jedes Volk betritt sie von
+  seiner eigenen Seite und hat dort eigene Questgeber, die Handlung ist für alle dieselbe.
+- In jedem Gebiet unterhält der **Bund der Brücke** einen neutralen Treffpunkt. Dort gibt es
+  völkerübergreifende Quests, Handel und den Einstieg in den Dungeon (E13).
+- Akt I ist **kein PvP-Akt**. Im letzten Gebiet steht aber die erste Pfortenbauer-Festung, um die
+  später Burgschlachten geführt werden (E12, Feature für später).
+- Die Reihenfolge der Kapitel ist für Menschen vorgegeben (1 → 2 → 3 → 4). Andere Völker beginnen
+  im Gebiet an ihrer eigenen Grenze. Das klären wir, wenn ihre Prologe drankommen.
+
+### Kapitel 1: Die Hohe Mark (Stufe 10–14)
+**Gebiet:** Hügeliges Grenzland nordöstlich von Falkenrast, Burgruinen, ein breiter Fluss. Am
+einzigen Übergang liegt der **Brückenmarkt**, ein Handelsplatz des Bundes der Brücke. Dort treffen
+Menschen erstmals Durgen-Grenzer und Kharun-Händler.
+
+**Handlung:** Die Sternwacht schickt den Spieler mit Aldrics Tagebuch zum Brückenmarkt, weil dort
+angeblich jemand die alte Schrift lesen kann. Unterwegs reißen Risse am Fluss auf. Die Durgen
+behaupten, die Menschen hätten sie mit ihren Teleportkreisen geöffnet. Die Menschen verdächtigen
+die Durgen, die in den Hügeln nach Pfortenbauer-Steinen graben. Der Spieler findet heraus: Beide
+liegen falsch. Die Risse öffnen sich dort, wo jemand Siegelsteine aus den alten Grenzwachtürmen
+gebrochen hat.
+
+**Hauptquestreihe (Stichworte):**
+1. Ankunft am Brückenmarkt, Halvard Esch (Gründer des Marktes, ein Mensch) stellt den Bund vor.
+2. Risse am Fluss schließen, gemeinsam mit einem Durgen-Grenzer (erste Begegnung mit einem anderen Volk, keine Kampfhandlung).
+3. Streit am Markt schlichten: Menschen und Durgen beschuldigen sich gegenseitig.
+4. Spuren an den Wachtürmen: Siegelsteine fehlen, frisch herausgebrochen.
+5. Die Spur führt zur alten Zollfeste der Pfortenbauer am Fluss.
+6. → **Dungeon „Die Zollfeste“** (5 Spieler, 3 Bosse): Schmuggler bauen dort Rissstaub ab und
+   verkaufen Siegelsteine an einen unbekannten Käufer. Endboss ist ein Pfortenbauer-Wächter aus
+   Stein, den die Schmuggler aus Versehen geweckt haben.
+
+**Nebenquest-Ideen:** Flussfähre, deren Fährmann von beiden Ufern bezahlt wird; ein Durgen-Händler,
+den die Menschen nicht in die Stadt lassen; Burgruine eines aldrischen Ritterordens.
+
+**Chronik:** Die Siegelsteine sind keine Bausteine, sondern **Teile eines Verschlusses**. Wer sie
+entfernt, schwächt das Siegel.
+
+### Kapitel 2: Der Nebelhain (Stufe 13–17)
+**Gebiet:** Uralter, nebliger Wald an der Grenze zum Land der Sylvari. Riesige Bäume, verborgene
+Lichtungen, Steinkreise.
+
+**Handlung:** Die einzige Gelehrte, die die Schrift lesen kann, ist die Sylvari **Lioren Tauwind**.
+Die Sylvari lassen keine Fremden in den Hain, denn eine Pforte mitten im Wald zieht ihm die
+Lebenskraft aus, und sie halten das für das Werk der Menschen. Der Spieler muss sich das Vertrauen
+der Grenzwächter erarbeiten. Lioren übersetzt die ersten Seiten: Aldric hat nicht selbst
+geschrieben, er hat **mitgeschrieben**, was ihm die Pforte zuflüsterte.
+
+**Hauptquestreihe (Stichworte):**
+1. Am Waldrand abgewiesen, Hilfe über den Bund der Brücke.
+2. Kranke Bäume heilen, Rissranken ausreißen (Rückgriff auf Mira Hollers Lichtung im Prolog).
+3. Vertrauen der Grenzwächter gewinnen.
+4. Lioren übersetzt das Tagebuch, Teil 1.
+5. Das Sylvari-Lied von den Steintüren (Fenna Lautwinds Gerücht wird wahr).
+6. → **Dungeon „Das Wurzelgrab“** (5 Spieler, 3 Bosse): Unter der Pforte im Hain liegt eine
+   Grabkammer der Pfortenbauer, die Wurzeln des Waldes haben sie umschlungen. Endboss ist der
+   Herzbaum des Hains, den die Andere Seite fast vollständig übernommen hat.
+
+**Nebenquest-Ideen:** Sylvari-Kind, das sich zu den Menschen verlaufen hat; Pilzsammler im Nebel;
+Steinkreis, der nur bei Vollmond singt.
+
+**Chronik:** Im Wurzelgrab liegen Pfortenbauer, die **auf dieser Seite** gestorben sind, mit dem
+Gesicht zur Pforte. Sie haben sie bewacht, nicht benutzt.
+
+### Kapitel 3: Die Glutsteppe (Stufe 16–21)
+**Gebiet:** Weite, heiße Steppe an der Grenze zum Land der Kharun. Wanderlager, Grasbrände,
+Rissstürme, die über die Ebene ziehen.
+
+**Handlung:** Die Geisterseher der Kharun berichten, dass ihre Ahnen **verstummen**. Wo ein Riss
+aufgeht, antworten die Geister nicht mehr. Die Seherin **Yasna** glaubt, die Andere Seite fresse
+die Erinnerungen der Toten. Der Spieler begleitet ein Wanderlager durch die Rissstürme. Lioren
+übersetzt weiter: Aldric schreibt von einem Ort namens **Ithmar** und davon, dass „die Tür von
+innen geöffnet werden muss“.
+
+**Hauptquestreihe (Stichworte):**
+1. Ankunft am Brückenposten in der Steppe, ein Kharun-Händler (Ottmars Bekannter) bürgt für den Spieler.
+2. Ein Wanderlager vor einem Rissturm in Sicherheit bringen.
+3. Geisterritual mit Yasna: Die Ahnen schweigen.
+4. Ein Ahne spricht doch, ein letztes Mal, und warnt vor „denen, die die Tür lieben“.
+5. Tagebuch, Teil 2: Ithmar.
+6. → **Dungeon „Das Schweigende Lager“** (5 Spieler, 3 Bosse): ein ganzes Wanderlager, das in
+   einen Riss gefallen ist. Die Bewohner sind noch da, aber leer. Endboss ist ein Wesen der Anderen
+   Seite, das sich von Erinnerungen ernährt.
+
+**Nebenquest-Ideen:** Pferdezucht der Kharun, Wettreiten; Salzhandel; ein Kharun, der zum Bund
+der Brücke überlaufen will und von seiner Sippe verstoßen wird.
+
+**Chronik:** Erste Spur einer Gruppe, die sich **„die Erwachten“** nennt. Sie halten die Andere
+Seite für ein verlorenes Paradies und das Siegel für ein Gefängnis, das man brechen muss.
+
+### Kapitel 4: Die Eisenzinnen (Stufe 20–25)
+**Gebiet:** Schroffes Gebirge an der Grenze zum Land der Durgen. Bergwerke, Brücken über Schluchten,
+hoch oben eine Festung der Pfortenbauer, die **Kronfeste**.
+
+**Handlung:** Die Durgen-Sippe Kaldrun gräbt unter ihrer Vorsteherin **Orla Kaldrun** eine
+vollständig erhaltene Pforte aus. Sie will damit ihrem Volk die Kontrolle über das Pfortennetz
+sichern. Ihr Geldgeber ist derselbe unbekannte Käufer, der in der Zollfeste die Siegelsteine
+gekauft hat: die Erwachten. Orla weiß nicht, wem sie dient. Der Spieler muss entscheiden, ob er
+Orla bloßstellt (Ruf bei den Durgen sinkt, Bund der Brücke steigt) oder sie überzeugt, selbst
+gegen die Erwachten vorzugehen (schwerer, aber Orla wird später zur Verbündeten). Diese
+Entscheidung wird gespeichert (Regel 3).
+
+**Hauptquestreihe (Stichworte):**
+1. Ankunft am Brückenposten in den Bergen.
+2. Arbeit in den Gruben der Kaldrun, das Ausmaß der Grabung erkennen.
+3. Die Erwachten unter den Arbeitern enttarnen.
+4. Entscheidung: Orla bloßstellen oder überzeugen.
+5. Die ausgegrabene Pforte erwacht zu früh.
+6. → **Dungeon „Die Tiefe Esse“** (5 Spieler, 4 Bosse): die Schmiedehalle unter dem Berg, in der
+   die Pforte steht. Endboss ist ein Anführer der Erwachten, der die Pforte zum kartenlosen Ziel
+   öffnet und hindurchgeht.
+
+**PvP (später, E12):** Die **Kronfeste** auf dem Gipfel ist die erste Burg, um die Völker kämpfen
+können. Die Eisenzinnen selbst bleiben PvE, nur der Gipfel wird PvP-Gebiet. In Akt I ist die
+Festung noch eine Ruine, die man besichtigen kann.
+
+**Chronik:** Die Pforte in der Tiefen Esse zeigt dasselbe kartenlose Ziel wie alle anderen:
+**Ithmar**.
+
+### Finale Akt I: Raid „Die Kartenlose Warte“ (Stufe 25, 10 Spieler)
+Der Bund der Brücke stellt eine Expedition aus **allen vier Völkern** zusammen, zum ersten Mal seit
+800 Jahren (E13). Sie folgt dem Anführer der Erwachten durch die Pforte nach **Ithmar**, einer
+Wachstation der Pfortenbauer, die auf keiner Karte steht, weil sie **zwischen** Vaelmar und der
+Anderen Seite liegt.
+
+- Boss 1: Die Wache von Ithmar, Steinwächter der Pfortenbauer, die jeden Eindringling angreifen.
+- Boss 2: Der Anführer der Erwachten, der die Wache mit gestohlenen Siegelsteinen umgedreht hat.
+- Boss 3: Der letzte Pfortenbauer, seit 800 Jahren im Zwielicht gefangen, halb Mensch, halb
+  Erinnerung. Er erkennt zu spät, dass die Spieler keine Erwachten sind.
+- Boss 4 (Endboss): Ein Vorbote der Anderen Seite, der durch das geschwächte Siegel drängt.
+
+**Abschluss:** Der letzte Pfortenbauer bestätigt im Sterben, was Mira Hollers Großmutter sang:
+„Sie schlossen die Tür, und sie blieben dahinter.“ Die Pfortenbauer haben sich selbst geopfert,
+um das Siegel zu halten. Aber die Erwachten sind nicht die Einzigen, die Siegelsteine sammeln, und
+in jedem Volk sitzt jemand, der davon weiß. **Haken für Akt II: Wer bricht das Siegel?**
+
+### Zu klären mit Thomas
+1. Passt die Reihenfolge Grenzland → Wald → Steppe → Gebirge?
+2. Raid 1 mit 10 Spielern (klein) und 4 Bossen, einverstanden?
+3. Sollen die Erwachten eine eigene, später spielbare Gruppe werden (zum Beispiel das „Volk mit
+   Verbindung zur Anderen Seite“ aus der Völkertabelle)?
+
 ## Wo die besonderen Systeme in die Geschichte passen
 
 | System | Erklärung in der Welt |

@@ -1,0 +1,14 @@
+{
+  "id": "wegelagerer-hohlweg",
+  "contentVersion": 1,
+  "zone": "graufichtenwald",
+  "creature": "wegelagerer",
+  "position": {
+    "x": 1600,
+    "y": -1800,
+    "z": 110
+  },
+  "count": 6,
+  "wanderRadius": 110,
+  "respawnSeconds": 300
+}

@@ -1,0 +1,14 @@
+{
+  "id": "rissranken-welke-lichtung",
+  "contentVersion": 1,
+  "zone": "graufichtenwald",
+  "creature": "rissranke",
+  "position": {
+    "x": 900,
+    "y": -1100,
+    "z": 90
+  },
+  "count": 6,
+  "wanderRadius": 100,
+  "respawnSeconds": 240
+}

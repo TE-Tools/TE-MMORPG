@@ -1,0 +1,30 @@
+{
+  "id": "kein-gewoehnlicher-raub",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-aldren",
+  "prerequisites": [
+    "der-haendler-im-hohlweg"
+  ],
+  "name": "Kein gewöhnlicher Raub",
+  "level": 6,
+  "giver": "ottmar-rehbein",
+  "turnIn": "rudger-falk",
+  "objectives": [
+    {
+      "type": "abgeben",
+      "item": "zerknitterter-befehl",
+      "count": 1,
+      "npc": "rudger-falk"
+    }
+  ],
+  "rewards": {
+    "copper": 100,
+    "items": [],
+    "xp": 1800
+  },
+  "text": {
+    "intro": "Ich fasse das Ding nicht mehr an. Gib es Hauptmann Falk, er soll selbst sehen, wer da im Wald sitzt.",
+    "done": "Das ist mein Befehl. Das sind meine Männer, die Begleitwache der Expedition. Sie sind nicht verschollen, sie sind davongelaufen. Was haben sie in dieser Ruine gesehen, dass sie lieber Händler ausrauben, als zurückzukommen?"
+  }
+}

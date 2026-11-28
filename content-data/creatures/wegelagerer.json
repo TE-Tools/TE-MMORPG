@@ -1,0 +1,28 @@
+{
+  "id": "wegelagerer",
+  "contentVersion": 1,
+  "name": "Wegelagerer",
+  "levelRange": [
+    5,
+    7
+  ],
+  "behavior": "aggressiv",
+  "activity": "immer",
+  "pack": {
+    "min": 2,
+    "max": 3
+  },
+  "idleActions": [
+    "wache-halten",
+    "wuerfeln",
+    "am-feuer-sitzen"
+  ],
+  "loot": [
+    {
+      "item": "ottmars-ware",
+      "chance": 0.5,
+      "quest": "der-haendler-im-hohlweg"
+    }
+  ],
+  "description": "Bewaffnete Männer in abgerissenen Wachröcken. Sie lauern im Hohlweg und nehmen sich, was durchkommt."
+}

@@ -1,0 +1,30 @@
+{
+  "id": "nachtwache-am-kolbhof",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-aldren",
+  "prerequisites": [
+    "aufgewuehlte-felder",
+    "blaues-fell"
+  ],
+  "name": "Nachtwache am Kolbhof",
+  "level": 7,
+  "giver": "merten-kolb",
+  "turnIn": "rudger-falk",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "schimmerwolf",
+      "count": 6
+    }
+  ],
+  "rewards": {
+    "copper": 160,
+    "items": [],
+    "xp": 2600
+  },
+  "text": {
+    "intro": "Letzte Nacht waren sie am Stall. Wölfe, die leuchten, als hätte jemand eine Laterne in sie gesteckt. Der Hauptmann schickt keine Wachen, er hat keine mehr. Bleib bis zum Morgen und halt sie vom Hof fern.",
+    "done": "Kolb lebt, sein Vieh auch. Gut gemacht. Ich kann ihm keine Männer schicken – die Hälfte meiner Leute sitzt im Wald und raubt Händler aus. Das verdanken wir dem Turm."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "merten-kolb",
+  "contentVersion": 1,
+  "npc": "merten-kolb",
+  "greetings": [
+    {
+      "text": "Pass auf, wo du hintrittst, das sind meine Rüben. Was willst du?"
+    },
+    {
+      "text": "Ah, der Keilerjäger! Komm, setz dich auf den Zaun.",
+      "when": {
+        "after": [
+          "aufgewuehlte-felder"
+        ]
+      }
+    },
+    {
+      "text": "Mach, dass du reinkommst oder weiterziehst. Nachts bleibt hier keiner draußen.",
+      "when": {
+        "time": "nacht"
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Mein Vater hat gesagt, die Ruine war schon immer still. Kein Vogel singt dort. Wir haben nie gefragt, warum."
+    },
+    {
+      "text": "Meine Frau will in die Stadt ziehen. Ich sage: Dieser Hof steht seit vier Generationen. Den gebe ich nicht wegen ein paar Wölfen auf.",
+      "when": {
+        "before": [
+          "nachtwache-am-kolbhof"
+        ]
+      }
+    },
+    {
+      "text": "Seit der Nacht am Stall schläft meine Frau mit der Mistgabel neben dem Bett. Ich übrigens auch.",
+      "when": {
+        "after": [
+          "nachtwache-am-kolbhof"
+        ]
+      }
+    }
+  ]
+}

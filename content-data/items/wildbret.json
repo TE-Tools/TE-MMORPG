@@ -1,0 +1,10 @@
+{
+  "id": "wildbret",
+  "contentVersion": 1,
+  "name": "Wildbret",
+  "kind": "material",
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 8,
+  "description": "Kräftiges Fleisch vom Keiler. Hanne zahlt dafür lieber als für Wolfsfleisch."
+}

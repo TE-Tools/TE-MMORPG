@@ -1,0 +1,11 @@
+{
+  "id": "fenna-lautwind",
+  "contentVersion": 1,
+  "name": "Fenna Lautwind",
+  "title": "Spielfrau",
+  "zone": "falkenrast",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Reisende Spielfrau, die im Gasthaus „Zum Eisernen Kessel“ festsitzt, seit die Straßen unsicher sind. Sammelt Geschichten für ein neues Lied."
+}

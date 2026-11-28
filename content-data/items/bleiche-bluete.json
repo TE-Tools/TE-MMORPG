@@ -1,0 +1,10 @@
+{
+  "id": "bleiche-bluete",
+  "contentVersion": 1,
+  "name": "Bleiche Blüte",
+  "kind": "quest",
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 0,
+  "description": "Eine Waldblüte, der alle Farbe entzogen wurde. An den Rändern glimmt ein schwaches Blau."
+}

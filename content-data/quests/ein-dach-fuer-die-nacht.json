@@ -1,0 +1,26 @@
+{
+  "id": "ein-dach-fuer-die-nacht",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-aldren",
+  "prerequisites": [],
+  "name": "Ein Dach für die Nacht",
+  "level": 1,
+  "giver": "hanne-grauhut",
+  "turnIn": "rudger-falk",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "rudger-falk"
+    }
+  ],
+  "rewards": {
+    "copper": 20,
+    "items": [],
+    "xp": 600
+  },
+  "text": {
+    "intro": "Neu in der Stadt? Dann melde dich beim Hauptmann am Tor. Seit es im Wald unruhig ist, will Rudger jeden Fremden selbst gesehen haben.",
+    "done": "Hanne schickt dich? Gut. Wer bei ihr isst, macht keinen Ärger. Halt die Augen offen – und halt dich vom Turm fern, wenn du klug bist."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "der-haendler-im-hohlweg",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-aldren",
+  "prerequisites": [],
+  "name": "Der Händler im Hohlweg",
+  "level": 5,
+  "giver": "ottmar-rehbein",
+  "turnIn": "ottmar-rehbein",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "ottmars-ware",
+      "count": 5
+    }
+  ],
+  "rewards": {
+    "copper": 150,
+    "items": [
+      {
+        "item": "zerknitterter-befehl",
+        "count": 1
+      }
+    ],
+    "xp": 2600
+  },
+  "text": {
+    "intro": "Zwanzig Jahre fahre ich diesen Weg, nie ist mir etwas passiert. Und dann das: Achse gebrochen, und keine Stunde später sind sie über mich hergefallen. Hol mir meine Ware zurück, sonst fährt keiner mehr nach Falkenrast.",
+    "done": "Das meiste ist wieder da. Aber sieh dir an, was einer von denen verloren hat: ein Befehl mit dem Siegel der Stadtwache. Das waren keine gewöhnlichen Räuber. Bring das dem Hauptmann."
+  }
+}

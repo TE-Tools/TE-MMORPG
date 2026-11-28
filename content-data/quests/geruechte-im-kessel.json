@@ -1,0 +1,36 @@
+{
+  "id": "geruechte-im-kessel",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-aldren",
+  "prerequisites": [
+    "ein-dach-fuer-die-nacht"
+  ],
+  "name": "Gerüchte im Kessel",
+  "level": 3,
+  "giver": "fenna-lautwind",
+  "turnIn": "fenna-lautwind",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "mira-holler"
+    },
+    {
+      "type": "sprechen",
+      "npc": "merten-kolb"
+    },
+    {
+      "type": "sprechen",
+      "npc": "rudger-falk"
+    }
+  ],
+  "rewards": {
+    "copper": 60,
+    "items": [],
+    "xp": 1400
+  },
+  "text": {
+    "intro": "Jeder hier erzählt etwas anderes über das blaue Licht. Hör dich für mich um: bei der Kräuterfrau, beim Bauern Kolb und beim Hauptmann. Aus Gerüchten werden die besten Lieder.",
+    "done": "Welkende Blumen, Keiler auf den Feldern und ein Hauptmann, der den Magiern nicht traut … Daraus wird keine fröhliche Weise. Aber eine wahre."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "hanne-grauhut",
+  "contentVersion": 1,
+  "npc": "hanne-grauhut",
+  "greetings": [
+    {
+      "text": "Komm rein, mach die Tür zu, es zieht. Der Kessel ist kalt, aber das Feuer brennt noch."
+    },
+    {
+      "text": "Na, wieder da? Setz dich, für dich findet sich immer eine Schale.",
+      "when": {
+        "after": [
+          "leere-toepfe"
+        ]
+      }
+    },
+    {
+      "text": "So spät noch unterwegs? Die Jäger sagen, nachts ist der Wald nicht mehr derselbe.",
+      "when": {
+        "time": "nacht"
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Ottmar Rehbein hätte schon vor zwei Wochen mit Salz kommen sollen. Ottmar kommt nie zu spät.",
+      "when": {
+        "before": [
+          "der-haendler-im-hohlweg"
+        ]
+      }
+    },
+    {
+      "text": "Ottmar ist wieder da! Mit Salz! Ich hätte den alten Kerl fast geküsst.",
+      "when": {
+        "after": [
+          "der-haendler-im-hohlweg"
+        ]
+      }
+    },
+    {
+      "text": "Die Magistra isst nie hier. Sie lässt sich das Essen in den Turm bringen. Als hätte sie Angst, jemand fragt sie etwas."
+    },
+    {
+      "text": "Seit du am Außenposten warst, fragen mich alle nach dir. Du bist jetzt Stadtgespräch, gewöhn dich dran.",
+      "when": {
+        "after": [
+          "der-weg-zum-aussenposten"
+        ]
+      }
+    }
+  ]
+}

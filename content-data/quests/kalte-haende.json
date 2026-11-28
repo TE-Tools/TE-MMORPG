@@ -1,0 +1,35 @@
+{
+  "id": "kalte-haende",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-aldren",
+  "prerequisites": [
+    "was-die-rehe-meiden",
+    "der-weg-zum-aussenposten"
+  ],
+  "name": "Kalte Hände",
+  "level": 9,
+  "giver": "mira-holler",
+  "turnIn": "jorik-baumann",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "rissstaub",
+      "count": 4
+    }
+  ],
+  "rewards": {
+    "copper": 200,
+    "items": [
+      {
+        "item": "reiseproviant",
+        "count": 3
+      }
+    ],
+    "xp": 3000
+  },
+  "text": {
+    "intro": "Jorik schreibt, seine Leute haben Wunden, die nicht warm werden wollen. Kälte aus den Rissen. Hier ist eine Wärmesalbe. Sammle am Ruinentor etwas von dem Staub, rühr ihn darunter, wie ich es dir zeige – Gleiches gegen Gleiches –, und bring sie Jorik.",
+    "done": "Die Salbe brennt wie Feuer … und das ist gut so. Zum ersten Mal seit Tagen spüre ich meine Finger wieder. Sag der Kräuterfrau, sie hat drei Leben gerettet."
+  }
+}

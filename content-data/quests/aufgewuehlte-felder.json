@@ -1,0 +1,27 @@
+{
+  "id": "aufgewuehlte-felder",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-aldren",
+  "prerequisites": [],
+  "name": "Aufgewühlte Felder",
+  "level": 3,
+  "giver": "merten-kolb",
+  "turnIn": "merten-kolb",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "keiler",
+      "count": 6
+    }
+  ],
+  "rewards": {
+    "copper": 70,
+    "items": [],
+    "xp": 1800
+  },
+  "text": {
+    "intro": "Keiler, mitten am Tag, in meinen Rüben! Die kommen sonst nie so weit aus dem Wald. Irgendwas treibt sie heraus. Wenn sie das Feld umgraben, haben wir im Winter nichts.",
+    "done": "Das hält die Rotte erst mal fern. Bring das Fleisch zu Hanne, die zahlt gut. Und hast du gesehen, wovor die Tiere davonlaufen? Ich nicht. Ich will es auch nicht."
+  }
+}

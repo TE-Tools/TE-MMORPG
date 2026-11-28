@@ -1,0 +1,10 @@
+{
+  "id": "ottmars-ware",
+  "contentVersion": 1,
+  "name": "Ottmars Ware",
+  "kind": "quest",
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 0,
+  "description": "Ein Bündel aus Ottmars Ladung: Salz, Tuch, Nägel. Mit seinem Zeichen auf dem Sackleinen."
+}

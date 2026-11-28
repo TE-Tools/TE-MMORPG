@@ -1,0 +1,39 @@
+{
+  "id": "was-die-rehe-meiden",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-aldren",
+  "prerequisites": [
+    "geruechte-im-kessel"
+  ],
+  "name": "Was die Rehe meiden",
+  "level": 4,
+  "giver": "mira-holler",
+  "turnIn": "mira-holler",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "graufichtenwald",
+      "place": "Welke Lichtung"
+    },
+    {
+      "type": "sammeln",
+      "item": "bleiche-bluete",
+      "count": 4
+    }
+  ],
+  "rewards": {
+    "copper": 80,
+    "items": [
+      {
+        "item": "waldkraeuter",
+        "count": 5
+      }
+    ],
+    "xp": 2200
+  },
+  "text": {
+    "intro": "Die Rehe grasen nicht mehr auf der Lichtung am oberen Bach. Dort wuchsen meine besten Kräuter. Sieh nach, was da los ist, und bring mir Proben mit, aber pass auf, wo du hintrittst.",
+    "done": "Alle Farbe ist heraus … und hier, das Blau am Rand. Genau wie bei den Wölfen. Nimm die Kräuter, die ich noch habe. Wer weiß, wie lange es im Wald noch welche gibt."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "ottmar-rehbein",
+  "contentVersion": 1,
+  "name": "Ottmar Rehbein",
+  "title": "Fuhrhändler",
+  "zone": "graufichtenwald",
+  "roles": [
+    "questgeber",
+    "haendler"
+  ],
+  "description": "Fährt seit zwanzig Jahren dieselbe Strecke nach Falkenrast. Sitzt mit gebrochener Achse im Hohlweg fest, seine Ladung ist geplündert."
+}
