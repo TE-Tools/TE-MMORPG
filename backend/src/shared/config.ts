@@ -14,6 +14,23 @@ export interface Config {
   jwtSecret: string;
   /** Datenordner für PGlite oder "memory". */
   dataDir: string;
+  /** Port der internen API (nur Zonenserver, nicht aus dem Internet erreichbar). */
+  internalPort: number;
+  /** Adresse, an die die interne API gebunden wird (Standard: nur dieser Rechner). */
+  internalHost: string;
+  /** Gemeinsamer Schlüssel für Zonenserver. */
+  serverKey: string;
+}
+
+function secret(env: NodeJS.ProcessEnv, name: string): string {
+  const v = env[name] ?? "";
+  if (v === "") {
+    if (env.NODE_ENV === "production") throw new Error(`${name} fehlt`);
+    // Entwicklung: zufälliger Schlüssel, gilt nur bis zum Neustart.
+    return randomBytes(32).toString("hex");
+  }
+  if (v.length < 32) throw new Error(`${name} muss mindestens 32 Zeichen lang sein`);
+  return v;
 }
 
 function readPort(value: string | undefined, fallback: number): number {
@@ -26,18 +43,13 @@ function readPort(value: string | undefined, fallback: number): number {
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
-  let jwtSecret = env.PORTALIS_JWT_SECRET ?? "";
-  if (jwtSecret === "") {
-    if (env.NODE_ENV === "production") throw new Error("PORTALIS_JWT_SECRET fehlt");
-    // Entwicklung: zufälliger Schlüssel; Anmeldungen gelten dann nur bis zum Neustart.
-    jwtSecret = randomBytes(32).toString("hex");
-  } else if (jwtSecret.length < 32) {
-    throw new Error("PORTALIS_JWT_SECRET muss mindestens 32 Zeichen lang sein");
-  }
   return {
     publicPort: readPort(env.PORTALIS_PUBLIC_PORT, 8080),
     version: env.PORTALIS_VERSION ?? "0.1.0-dev",
-    jwtSecret,
+    jwtSecret: secret(env, "PORTALIS_JWT_SECRET"),
     dataDir: env.PORTALIS_DATA_DIR ?? ".data/pglite",
+    internalPort: readPort(env.PORTALIS_INTERNAL_PORT, 8081),
+    internalHost: env.PORTALIS_INTERNAL_HOST ?? "127.0.0.1",
+    serverKey: secret(env, "PORTALIS_SERVER_KEY"),
   };
 }

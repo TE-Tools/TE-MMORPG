@@ -1,3 +1,4 @@
+import { WorldRegistry } from "../world/registry.js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Hono } from "hono";
 import { createPublicApp } from "../../app.js";
@@ -27,7 +28,7 @@ async function account(name: string): Promise<string> {
 beforeAll(async () => {
   db = await openPglite("memory");
   await migrate(db);
-  app = createPublicApp({ version: "test", jwtSecret: "y".repeat(40) }, { db, content: loadGameContent() });
+  app = createPublicApp({ version: "test", jwtSecret: "y".repeat(40) }, { db, content: loadGameContent(), world: new WorldRegistry() });
   tokenA = await account("Spieler_A");
   tokenB = await account("Spieler_B");
 });
