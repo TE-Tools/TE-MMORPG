@@ -35,4 +35,4 @@ Konto gefragt ist. Das darf und kann die KI nicht für ihn erledigen:
 | Nr. | Frage | Stand |
 |---|---|---|
 | – | Name des Spiels | später; Codename reicht vorerst |
-| – | Weltgeschichte, Völker, erste Region | Entwurf durch die KI in `docs/design/`, Abnahme durch Thomas |
+| – | Weltgeschichte, Völker, erste Region | **Entwurf 1** in [design/STORY.md](design/STORY.md) (28.11.2026), wartet auf Thomas. Vorgabe von Thomas: eine durchgehende Story vom ersten bis zum Endlevel, zu der Gebiete, Quests und Dungeons passen |

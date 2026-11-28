@@ -1,0 +1,128 @@
+# Story-Bibel (Entwurf 1, 28.11.2026)
+
+> **Status:** Vorschlag der KI, wartet auf Thomas. Alle Namen sind Arbeitstitel.
+> Diese Datei ist die verbindliche Quelle für Geschichte, Völker und Orte. Jede Quest, jedes
+> Gebiet und jeder Dungeon muss sich hier einordnen lassen.
+
+## Grundsatz
+
+**Vom ersten Level bis zum Endlevel erzählt das Spiel eine zusammenhängende Geschichte.**
+- Jedes **Gebiet** ist ein **Kapitel** mit eigener, abgeschlossener Handlung.
+- Jedes Kapitel liefert ein **Stück der großen Geschichte**.
+- Jeder **Dungeon** ist der **Höhepunkt eines Kapitels**, kein beliebiger Ort.
+- Jeder **Raid** ist das **Finale eines Akts**.
+- Nebenquests vertiefen die Geschichte des Gebiets und haben immer einen Grund in der Welt.
+  „Töte 10 Wölfe“ gibt es nur, wenn klar ist, warum die Wölfe ein Problem sind.
+- Die Geschichte wird **durch Spielen** erzählt (Ereignisse, Dialoge, veränderte Orte), nicht
+  durch lange Texttafeln.
+
+## Die Welt: Vaelmar (Arbeitstitel)
+
+### Die Vorgeschichte – der Pfortenfall
+Vor rund 800 Jahren verband ein Netz aus steinernen **Pforten** alle Länder Vaelmars. Gebaut
+hatte es ein längst verschwundenes Volk, die **Pfortenbauer**. Durch die Pforten reisten Händler,
+Gelehrte und Heere in einem Atemzug von einem Ende der Welt zum anderen.
+
+Dann kam der **Pfortenfall**: In einer einzigen Nacht erloschen alle Pforten. Ganze Städte, die
+von ihnen lebten, gingen unter. Die Völker waren plötzlich voneinander abgeschnitten.
+
+**Warum das wichtig ist:** Jahrhunderte der Trennung erklären, warum die Völker so
+unterschiedliche Kulturen, Traditionen und **Klassen** entwickelt haben. Das Waldvolk bewahrte die
+Naturmagie, die Steppenvölker ihre Geisterbräuche, das Königreich gründete Ritterorden und
+Magierschulen. Die Rasse-Klasse-Regeln sind damit Teil der Geschichte.
+
+### Die Gegenwart – das Erwachen
+Seit einigen Jahren **flackern alte Pforten wieder auf**. Die Magierorden haben gelernt, kleine
+Teleportationen nachzubilden, und daraus entstanden die **Teleport-Magier** in den Städten. Doch
+gleichzeitig reißen **Dimensionsrisse** auf. Durch sie kommt etwas von der **Anderen Seite**:
+fremde Wesen, verzerrte Magie und Spuren der Pfortenbauer selbst.
+
+### Die große Frage
+Wer oder was hat den Pfortenfall ausgelöst, und warum erwachen die Pforten gerade jetzt?
+Die Antwort setzt sich Kapitel für Kapitel zusammen. Grobe Richtung (nur für uns, nicht verraten):
+Die Pfortenbauer haben die Pforten damals **absichtlich** verschlossen, um etwas auf der Anderen
+Seite einzusperren. Das Siegel wird schwächer, und es gibt Kräfte in Vaelmar, die es mit Absicht
+brechen wollen, weil sie sich Macht davon versprechen.
+
+## Völker (Vorschlag)
+
+| Volk | Heimat | Kultur | Klassen (Vorschlag) | Im MVP |
+|---|---|---|---|---|
+| **Menschen von Aldren** | Königreich im gemäßigten Kernland | Ritterorden, Kirche des Lichts, Magierakademie | Krieger, Paladin, Priester, Magier | **ja** |
+| **Sylvari** (Waldvolk) | Uralter Wald im Westen | bewahren die Naturmagie, misstrauen den Pforten | Druide, Waldläufer, Priester (Naturkult) | nein |
+| **Kharun** (Steppennomaden) | Steppen und Wüste im Süden | Geisterbräuche, Reiterkrieger, mündliche Überlieferung | Schamane, Krieger, Waldläufer, Assassine | nein |
+| **Durgen** (Bergvolk) | Gebirge im Norden | Bergbau, Schmiedekunst, Ahnenhallen | Krieger, Paladin, Schamane | nein |
+| *(später)* Volk mit Verbindung zur Anderen Seite | – | Hexenmeister | – | nein |
+
+Jedes Volk erhält eine eigene Startregion mit eigenem Prolog. Die Prologe führen alle zur
+**selben** großen Geschichte, aber aus der Sicht des jeweiligen Volkes.
+
+## Aufbau: Akte, Kapitel, Stufen (Vorschlag: Höchststufe 60)
+
+| Akt | Stufen | Thema | Gebiete (Kapitel) | Abschluss |
+|---|---|---|---|---|
+| **Prolog** | 1–10 | Die erste Pforte flackert | Startregion je Volk (Menschen: **Falkenrast** und Umland) | Dungeon **„Die Versunkene Pforte“** |
+| **Akt I: Funken** | 10–25 | Risse tauchen überall auf; die Völker treffen wieder aufeinander | 3–4 Gebiete (Grenzland, Wald, Steppe, Gebirge) | Raid 1 (klein) |
+| **Akt II: Zersplitterung** | 25–40 | Wer bricht das Siegel? Fraktionen, Verrat, Entscheidungen | 3–4 Gebiete | Raid 2 |
+| **Akt III: Jenseits der Pforten** | 40–55 | Reisen in unbekannte Regionen, nur über erwachte Pforten erreichbar | 3 Gebiete (Ruinenstädte der Pfortenbauer) | Raid 3 |
+| **Akt IV: Das Siegel** | 55–60 | Das Herz des Pfortennetzes | 1–2 Gebiete | **Endgame-Raid** |
+
+Jedes Gebiet hat:
+- eine **Hauptquestreihe** (führt durch das Gebiet und liefert genug Erfahrung, um es zu durchleben),
+- **Nebenquests** (vertiefen Personen und Orte),
+- mindestens einen **Dungeon** als Höhepunkt,
+- einen **Hinweis auf die große Frage**, der im Questlog unter „Chronik“ gesammelt wird.
+
+## Prolog der Menschen (MVP): Falkenrast
+
+**Ort:** Falkenrast, eine Grenzstadt am Rand des Königreichs Aldren. Gasthaus „Zum Eisernen
+Kessel“, Marktplatz, Magierturm des **Ordens der Sternwacht**, umgeben von Wald, Bauernhöfen und
+einer Ruine aus der Zeit der Pfortenbauer.
+
+**Ausgangslage:** Der Orden hat eine **Expedition** in die Ruine geschickt, weil dort nachts ein
+blaues Licht zu sehen ist. Seitdem ist es im Wald unruhig: Wölfe greifen Höfe an, Händler bleiben
+aus, die Expedition meldet sich immer seltener.
+
+**Questkette „Versorgung der Expedition“** (aus dem Auftrag, jetzt mit Story):
+1. Der Wirt und Koch im Gasthaus braucht Fleisch, weil die Händler ausbleiben → Jagd im Wald.
+2. Die Wölfe verhalten sich seltsam: Ihr Fell schimmert blau → erster Hinweis auf die Risse.
+3. Der Spieler kocht mit dem Koch Proviant (Einstieg in den Beruf **Kochen**).
+4. Lieferung zum Außenposten der Expedition, dorthin bringt der **Teleport-Magier** der Sternwacht.
+5. Die Expedition ist halb verschwunden. Der Rest braucht Hilfe, Material und Mut.
+6. Der Expeditionsleiter ist in die Tiefe der Ruine gegangen und nicht zurückgekehrt.
+7. → **Dungeon „Die Versunkene Pforte“** (5 Spieler, 3 Bosse):
+   - Boss 1: Ein vom Riss verzerrter Waldwächter.
+   - Boss 2: Der Expeditionsleiter, besessen von etwas, das durch die Pforte flüstert.
+   - Boss 3: Ein Wesen der Anderen Seite, das durch die halb erwachte Pforte drängt.
+8. **Abschluss:** Die Pforte wird vorerst stabilisiert. Sie zeigt aber ein Ziel, das es auf keiner
+   Karte gibt. Das ist der Haken in Akt I.
+
+**Heroisch** erzählt dieselbe Geschichte, aber die Pforte ist weiter geöffnet: Es gibt
+zusätzliche Gegner und Mechaniken, und ein Bonus-Gespräch verrät mehr über die Andere Seite.
+
+## Wo die besonderen Systeme in die Geschichte passen
+
+| System | Erklärung in der Welt |
+|---|---|
+| **Teleport-Magier** | Die Magierorden haben kleine Teleportationen nach dem Vorbild der Pforten nachgebildet. Sie kosten Gold, weil sie teure Kristalle verbrauchen. |
+| **Pforten-Reisen** | Erwachte Pforten muss der Spieler erst **freischalten** (Quest am Ort). Die Welt bleibt also bedeutsam, man muss sie zuerst erkunden. |
+| **Dimensionsrisse** | Dynamische Ereignisse: Ein Riss öffnet sich, Gegner strömen heraus, Spieler in der Nähe schließen ihn gemeinsam. |
+| **Anhänger-NPCs** | Mitglieder der Expedition und der Orden, die der Spieler in der Geschichte kennengelernt hat, begleiten ihn in Dungeons. |
+| **Gilden** | Gilden können eine eigene **Gildenpforte** in ihrer Gildenhalle wiedererwecken (langfristige Gildenaufgabe, Gildenfortschritt). |
+| **Chronik-System** | **Chroniksteine** der Pfortenbauer speichern Erinnerungen. Wer einen berührt, erlebt einen vergangenen Kampf so, wie er damals war, mit den Kräften von damals. So spielt man alte Raids im ursprünglichen Schwierigkeitsgrad. |
+| **Berufe** | Kristalle, Erze und Kräuter aus den Rissgebieten sind gefragt. Die Wirtschaft hängt am Erwachen der Pforten. |
+
+## Regeln für alle künftigen Inhalte
+
+1. Jede Quest gehört zu einem **Kapitel** und hat einen **Grund** in der Welt.
+2. Keine Quest widerspricht dieser Datei. Ändert sich die Geschichte, wird **zuerst diese Datei** angepasst.
+3. Wichtige Entscheidungen des Spielers werden gespeichert und dürfen die Welt verändern
+   (NPCs, Ruf, sichtbare Veränderungen am Ort).
+4. Eigene Namen und eigene Welt. Keine Namen, Figuren oder Orte aus anderen Spielen, Büchern oder Filmen.
+
+## Offene Fragen an Thomas
+
+1. Gefällt die Grundidee (Pfortenfall, Erwachen, die Andere Seite)?
+2. Höchststufe 60 – oder lieber eine andere Zahl?
+3. Passen die vier Völker? Fehlt eines, das dir wichtig ist?
+4. Gibt es Fraktionen gegeneinander (wie zwei Seiten im Krieg) oder spielen alle Völker zusammen?
