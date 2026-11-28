@@ -72,6 +72,24 @@ export const StoryChapter = z.object({
   /** Was der Spieler hier über die große Frage erfährt (Chronik im Questlog). */
   chronicleHint: z.string(),
   summary: z.string(),
+  /** Zwischensequenzen mit dem eigenen Charakter (E18). */
+  cutscenes: z
+    .array(
+      z.object({
+        id: Id,
+        name: z.string(),
+        trigger: z.discriminatedUnion("type", [
+          z.object({ type: z.literal("quest-angenommen"), quest: Id }),
+          z.object({ type: z.literal("quest-abgeschlossen"), quest: Id }),
+          z.object({ type: z.literal("boss-besiegt"), dungeon: Id, boss: Id }),
+          z.object({ type: z.literal("ort-erreicht"), zone: Id, place: z.string() }),
+        ]),
+        /** true = ganze Gruppe ist zu sehen (z. B. im Dungeon). */
+        group: z.boolean().default(false),
+        summary: z.string(),
+      }),
+    )
+    .default([]),
 });
 
 export const Npc = z.object({
@@ -231,6 +249,8 @@ export const Quest = z.object({
   giver: Id,
   turnIn: Id,
   prerequisites: z.array(Id).default([]),
+  /** Entscheidung: Wer eine dieser Quests annimmt, kann diese hier nicht mehr bekommen (gegenseitig eintragen). */
+  exclusiveWith: z.array(Id).default([]),
   objectives: z.array(Objective).min(1),
   rewards: z.object({
     xp: z.number().int().min(0),

@@ -111,6 +111,13 @@ export function checkContent({ content, fileOf }: Pick<LoadResult, "content" | "
     ref(q, "npcs", q.giver, "Questgeber");
     ref(q, "npcs", q.turnIn, "Abgabe bei");
     q.prerequisites.forEach((p) => ref(q, "quests", p, "Voraussetzung"));
+    for (const x of q.exclusiveWith) {
+      ref(q, "quests", x, "Schließt aus");
+      if (x === q.id) err(q, "Quest schließt sich selbst aus");
+      const other = content.quests.find((o) => o.id === x);
+      if (other && !other.exclusiveWith.includes(q.id)) err(q, `"${x}" muss "${q.id}" ebenfalls in exclusiveWith haben`);
+      if (q.prerequisites.includes(x)) err(q, `"${x}" ist zugleich Voraussetzung und ausgeschlossen`);
+    }
     q.rewards.items.forEach((i) => ref(q, "items", i.item, "Belohnung"));
     q.rewards.choice.forEach((i) => ref(q, "items", i.item, "Auswahlbelohnung"));
     if (q.rewards.choice.length === 1) warn(q, "Auswahlbelohnung mit nur einem Gegenstand – dann besser rewards.items");
@@ -219,7 +226,24 @@ export function checkContent({ content, fileOf }: Pick<LoadResult, "content" | "
 
   // --- Story: Kapitel und Hauptquestreihe ------------------------------------
   const xp = content.progression[0]?.xpToNext;
+  const sceneIds = new Set<string>();
   for (const ch of content.story) {
+    for (const sc of ch.cutscenes) {
+      if (sceneIds.has(sc.id)) err(ch, `Zwischensequenz "${sc.id}" gibt es doppelt`);
+      sceneIds.add(sc.id);
+      const t = sc.trigger;
+      if (t.type === "quest-angenommen" || t.type === "quest-abgeschlossen") {
+        ref(ch, "quests", t.quest, `Auslöser von ${sc.id}`);
+        const q = content.quests.find((x) => x.id === t.quest);
+        if (q && q.chapter !== ch.id) warn(ch, `Zwischensequenz "${sc.id}" hängt an Quest "${q.id}" aus Kapitel "${q.chapter}"`);
+      }
+      if (t.type === "ort-erreicht") ref(ch, "zones", t.zone, `Auslöser von ${sc.id}`);
+      if (t.type === "boss-besiegt") {
+        ref(ch, "dungeons", t.dungeon, `Auslöser von ${sc.id}`);
+        const d = content.dungeons.find((x) => x.id === t.dungeon);
+        if (d && !d.bosses.some((b) => b.id === t.boss)) err(ch, `Boss "${t.boss}" gibt es in "${t.dungeon}" nicht`);
+      }
+    }
     ref(ch, "races", ch.race, "Volk");
     ch.zones.forEach((z) => ref(ch, "zones", z, "Gebiet"));
     ref(ch, "dungeons", ch.climaxDungeon, "Höhepunkt-Dungeon");
