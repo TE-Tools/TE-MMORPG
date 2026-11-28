@@ -307,6 +307,53 @@ in jedem Volk sitzt jemand, der davon weiß. **Haken für Akt II: Wer bricht das
 3. Sollen die Erwachten eine eigene, später spielbare Gruppe werden (zum Beispiel das „Volk mit
    Verbindung zur Anderen Seite“ aus der Völkertabelle)?
 
+## Zwischensequenzen (E18) – Entwurf 1, 28.11.2026
+
+Szenen laufen in Echtzeit in der Engine. Der **eigene Charakter** ist zu sehen, in Dungeons und
+Raids die **ganze Gruppe**. Grundsätze für die Auswahl:
+- Nur an **Wendepunkten**: wenn sich die Lage ändert oder ein Stück der großen Frage auftaucht.
+  Pro Kapitel höchstens 3 bis 4 Szenen, jede **kurz (20–60 Sekunden)**.
+- Der Charakter **handelt** in der Szene (greift zu, weicht zurück, zieht die Waffe), er sagt aber
+  nichts. So passt jede Szene zu jedem Charakter, egal welches Volk und welche Stimme (E19).
+- Was man selbst spielen kann, wird nicht als Szene gezeigt. Szenen zeigen, was **danach** passiert
+  oder was der Spieler **nicht** beeinflussen kann.
+- Die IDs (`szene-…`) sind Vorschläge für die Verweise aus `content-data/story/` (E18).
+
+**Legende:** Allein = nur der eigene Charakter (mit NPCs); Gruppe = alle Gruppenmitglieder;
+**MVP** = die eine Szene, die laut E18 schon im MVP vorkommen darf.
+
+### Prolog: Das blaue Licht von Falkenrast
+
+| ID | Wann | Inhalt | Wer |
+|---|---|---|---|
+| `szene-ankunft-falkenrast` | Spielbeginn, vor „Leere Töpfe“ | Kamera über den Graufichtenwald bei Abenddämmerung, über der Ruine pulsiert kurz ein blaues Licht. Schnitt aufs Stadttor: Der Charakter kommt die Straße herauf, Rudger Falk mustert ihn, im Hintergrund schließt Hanne die Fensterläden. | Allein |
+| `szene-erstes-pfortenlicht` | Abgabe „Blaues Fell“ bei Elwine | Elwine legt das Fell auf den Tisch im Turm. Es beginnt zu leuchten, im selben Takt wie das Licht über der Ruine, das man durchs Fenster sieht. Der Charakter tritt einen Schritt zurück. Elwine, leise: „Pfortenlicht.“ | Allein |
+| `szene-erster-teleport` | „Der Weg zum Außenposten“ | Erster Sprung durch einen Teleport-Kreis: Der Kreis flammt auf, die Welt verzerrt sich, der Charakter landet stolpernd am Außenposten. Jorik und zwei erschöpfte Leute schauen auf; mehr sind nicht da. | Allein |
+| `szene-aldrics-besessenheit` | Dungeon, vor Boss 2 | Die Gruppe betritt die überflutete Halle. Aldric kniet vor der Pforte und schreibt im Takt eines Flüsterns, das man nur halb hört. Er dreht sich um, die Augen leuchten blau, seine Stimme ist doppelt: „Ihr kommt zu spät. Die Tür ist schon offen.“ | Gruppe |
+| `szene-das-kartenlose-ziel` | Dungeon, nach Boss 3 (**MVP**) | Der Flüsterer zerfällt. Die Pforte flackert, dann stabilisiert sie sich und zeigt ein Bild: eine Wachstation aus hellem Stein über einem Himmel ohne Sterne. Die Gruppe steht im Licht. Das Bild verschwindet. Jorik, im Eingang: „Das … das gibt es auf keiner Karte.“ | Gruppe |
+
+### Akt I: Funken
+
+| ID | Kapitel | Wann | Inhalt | Wer |
+|---|---|---|---|---|
+| `szene-brueckenmarkt` | Hohe Mark | Erste Ankunft | Der Charakter überquert die große Brücke. Auf dem Markt stehen Menschen, Durgen und Kharun nebeneinander, die Hände nahe an den Waffen, und handeln trotzdem. Halvard Esch breitet die Arme aus: „Willkommen auf der einzigen Brücke, die noch steht.“ | Allein |
+| `szene-der-erste-fremde` | Hohe Mark | Riss am Fluss | Ein Riss bricht zwischen dem Charakter und einem Durgen-Grenzer auf. Beide ziehen die Waffen gegeneinander, zögern, und wenden sich dann gemeinsam dem Riss zu. | Allein |
+| `szene-zollfeste-erwacht` | Hohe Mark | Dungeon, vor dem Endboss | Ein Schmuggler hebelt den letzten Siegelstein aus der Wand. Der Steinwächter öffnet die Augen. Die Schmuggler fliehen und lassen die Gruppe allein zurück. | Gruppe |
+| `szene-lioren-liest` | Nebelhain | Tagebuch, Teil 1 | Lioren fährt mit dem Finger über die Schrift, die Buchstaben leuchten auf, wo sie sie berührt. Ihre Stimme wird leiser: „Er hat das nicht geschrieben. Er hat zugehört.“ | Allein |
+| `szene-die-waechter-im-grab` | Nebelhain | Dungeon, Grabkammer | Die Gruppe tritt in die Grabkammer. Reihen von Pfortenbauern liegen da, alle mit dem Gesicht zur Pforte, die Waffen in den Händen. | Gruppe |
+| `szene-der-letzte-ahne` | Glutsteppe | Geisterritual | Yasnas Feuer brennt herunter, alle Geister schweigen. Dann flammt es noch einmal auf, ein alter Kharun erscheint im Rauch, sieht den Charakter direkt an: „Hütet euch vor denen, die die Tür lieben.“ Das Feuer erlischt. | Allein |
+| `szene-das-leere-lager` | Glutsteppe | Dungeon, Eingang | Die Gruppe betritt das Lager: Feuer brennen, Menschen sitzen daran, bewegen sich nicht, Sand rieselt aus ihren offenen Händen. | Gruppe |
+| `szene-orlas-wahl` | Eisenzinnen | Entscheidung | Der Charakter legt Orla Kaldrun die Beweise hin. Zwei Fassungen, je nach Entscheidung: Orla zerreißt den Vertrag mit den Erwachten, oder ihre Sippe wendet sich von ihr ab. | Allein |
+| `szene-durch-die-pforte` | Eisenzinnen | Dungeon, nach dem Endboss | Der Anführer der Erwachten hebt die Hände, die Pforte öffnet sich auf das bekannte Bild aus dem Prolog. Er lächelt die Gruppe an und tritt hindurch. Die Pforte bleibt offen. | Gruppe |
+| `szene-vier-voelker` | Raid | Vor dem Aufbruch | Am Brückenmarkt sammelt sich die Expedition: Spieler aller vier Völker, dahinter Halvard, Lioren, Yasna und (je nach Wahl) Orla. Zum ersten Mal seit 800 Jahren gehen die Völker gemeinsam durch eine Pforte. | Gruppe |
+| `szene-sie-blieben-dahinter` | Raid | Nach Boss 3 | Der letzte Pfortenbauer sinkt zusammen und berührt die Hand des Gruppenanführers: „Wir schlossen die Tür, und wir blieben dahinter.“ Er zerfällt zu Licht. | Gruppe |
+| `szene-akt-1-ende` | Raid | Nach dem Endboss | Ithmar ist still. Auf dem Boden liegen leere Fassungen für Siegelsteine, viel mehr, als die Erwachten gestohlen haben können. Kamera hoch: Am sternlosen Himmel flackern in der Ferne weitere Pforten auf. | Gruppe |
+
+**Für die Technik (an mmorpg-01):** Szenen mit „Gruppe“ brauchen bis zu 5 (Dungeon) bzw. 10
+(Raid) Charaktere an festen Plätzen; die Szenen sollten mit weniger Spielern genauso funktionieren
+(leere Plätze einfach weglassen). `szene-orlas-wahl` braucht zwei Fassungen, abhängig von einer
+gespeicherten Entscheidung.
+
 ## Wo die besonderen Systeme in die Geschichte passen
 
 | System | Erklärung in der Welt |
