@@ -58,7 +58,7 @@ Lichts, Magierschulen. Das „normalste“ Volk, damit sich Neulinge sofort zure
 wichtigsten Gesichtsregler, 10 Frisuren, 6 Bärte, Haut- und Haarfarbe, 3 Ordenszeichen, 2 Stimmen
 je Körper.
 
-## Sylvari, das Waldvolk (später) – Name muss geändert werden, siehe unten
+## Velthari, das Waldvolk (später)
 
 **Heimat und Lebensweise:** Uralter Wald im Westen, leben in und unter riesigen Bäumen, bewahren
 die Naturmagie, misstrauen den Pforten. Wenig Sonne, viel Nebel und Grün.
@@ -123,9 +123,6 @@ unter Tage. Kälte, Dunkelheit, Feuer der Essen.
 
 ## Zu klären mit Thomas
 
-1. **Name „Sylvari“ ändern.** So heißt bereits ein spielbares Volk in einem bekannten Online-Spiel
-   (Guild Wars 2). Unsere Regel: keine fremden Namen. Vorschläge: **Velthari**, **Aeloren**,
-   **Taunwald-Volk** („die Taun“). Die Änderung betrifft auch `content-data/factions/sylvari.json`
-   (Bereich mmorpg-01).
+1. ~~Name des Waldvolks~~ → **erledigt:** Thomas hat am 28.11.2026 **Velthari** gewählt (vorher „Sylvari“, das in Guild Wars 2 vergeben ist).
 2. Passt die Richtung „alle Völker menschenähnlich, Unterschiede über Körperbau, Haut und Kultur“?
    Oder sollen einzelne Völker deutlich fremder aussehen (das wäre deutlich mehr Arbeit, E19)?

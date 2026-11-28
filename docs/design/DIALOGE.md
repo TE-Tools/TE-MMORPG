@@ -65,6 +65,6 @@ legen bewusst **Fäden für Akt I**:
 |---|---|---|
 | Durgen an der Grenze, Hohe Mark | Rudger Falk | Akt I, Kapitel 1 |
 | Kharun-Händler, Bund der Brücke | Ottmar Rehbein | Akt I, Kapitel 1 (Brückenmarkt) |
-| Sylvari-Lied von den Steintüren | Fenna Lautwind | Akt I, Kapitel 2 |
+| Velthari-Lied von den Steintüren | Fenna Lautwind | Akt I, Kapitel 2 |
 | „Sie schlossen die Tür und blieben dahinter“ | Mira Holler | große Frage (Siegel) |
 | Aldrics fremde Schrift, „kein Mensch kann sie lesen“ | Elwine Sternhold | Akt I, Einstieg |

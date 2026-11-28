@@ -83,7 +83,7 @@ brechen wollen, weil sie sich Macht davon versprechen.
 | Volk | Heimat | Kultur | Klassen (Vorschlag) | Im MVP |
 |---|---|---|---|---|
 | **Menschen von Aldren** | Königreich im gemäßigten Kernland | Ritterorden, Kirche des Lichts, Magierakademie | Krieger, Paladin, Priester, Magier | **ja** |
-| **Sylvari** (Waldvolk) | Uralter Wald im Westen | bewahren die Naturmagie, misstrauen den Pforten | Druide, Waldläufer, Priester (Naturkult) | nein |
+| **Velthari** (Waldvolk) | Uralter Wald im Westen | bewahren die Naturmagie, misstrauen den Pforten | Druide, Waldläufer, Priester (Naturkult) | nein |
 | **Kharun** (Steppennomaden) | Steppen und Wüste im Süden | Geisterbräuche, Reiterkrieger, mündliche Überlieferung | Schamane, Krieger, Waldläufer, Assassine | nein |
 | **Durgen** (Bergvolk) | Gebirge im Norden | Bergbau, Schmiedekunst, Ahnenhallen | Krieger, Paladin, Schamane, Waldläufer (Armbrust) | nein |
 | *(später)* Volk mit Verbindung zur Anderen Seite | – | Hexenmeister | – | nein |
@@ -148,7 +148,7 @@ laufen nebeneinander:
 | **Die Spielfrau** | Gerüchte im Kessel (3) → Ein Lied für die Verschollenen (8) | Fenna Lautwind sammelt Geschichten und schreibt ein Lied über die Expedition: Zwölf sind gegangen, drei geblieben, sechs davongelaufen, drei hinabgestiegen, allen voran Aldric. |
 
 Begrüßungen und Gerüchte aller NPCs: [DIALOGE.md](DIALOGE.md). Die Gerüchte legen Fäden für Akt I
-(Durgen an der Grenze, Kharun-Händler, Bund der Brücke, das Sylvari-Lied von den Steintüren).
+(Durgen an der Grenze, Kharun-Händler, Bund der Brücke, das Velthari-Lied von den Steintüren).
 
 ## Akt I: Funken (Stufe 10–25) – Entwurf 1, 28.11.2026
 
@@ -204,11 +204,11 @@ den die Menschen nicht in die Stadt lassen; Burgruine eines aldrischen Ritterord
 entfernt, schwächt das Siegel.
 
 ### Kapitel 2: Der Nebelhain (Stufe 13–17)
-**Gebiet:** Uralter, nebliger Wald an der Grenze zum Land der Sylvari. Riesige Bäume, verborgene
+**Gebiet:** Uralter, nebliger Wald an der Grenze zum Land der Velthari. Riesige Bäume, verborgene
 Lichtungen, Steinkreise.
 
-**Handlung:** Die einzige Gelehrte, die die Schrift lesen kann, ist die Sylvari **Lioren Tauwind**.
-Die Sylvari lassen keine Fremden in den Hain, denn eine Pforte mitten im Wald zieht ihm die
+**Handlung:** Die einzige Gelehrte, die die Schrift lesen kann, ist die Velthari **Lioren Tauwind**.
+Die Velthari lassen keine Fremden in den Hain, denn eine Pforte mitten im Wald zieht ihm die
 Lebenskraft aus, und sie halten das für das Werk der Menschen. Der Spieler muss sich das Vertrauen
 der Grenzwächter erarbeiten. Lioren übersetzt die ersten Seiten: Aldric hat nicht selbst
 geschrieben, er hat **mitgeschrieben**, was ihm die Pforte zuflüsterte.
@@ -218,12 +218,12 @@ geschrieben, er hat **mitgeschrieben**, was ihm die Pforte zuflüsterte.
 2. Kranke Bäume heilen, Rissranken ausreißen (Rückgriff auf Mira Hollers Lichtung im Prolog).
 3. Vertrauen der Grenzwächter gewinnen.
 4. Lioren übersetzt das Tagebuch, Teil 1.
-5. Das Sylvari-Lied von den Steintüren (Fenna Lautwinds Gerücht wird wahr).
+5. Das Velthari-Lied von den Steintüren (Fenna Lautwinds Gerücht wird wahr).
 6. → **Dungeon „Das Wurzelgrab“** (5 Spieler, 3 Bosse): Unter der Pforte im Hain liegt eine
    Grabkammer der Pfortenbauer, die Wurzeln des Waldes haben sie umschlungen. Endboss ist der
    Herzbaum des Hains, den die Andere Seite fast vollständig übernommen hat.
 
-**Nebenquest-Ideen:** Sylvari-Kind, das sich zu den Menschen verlaufen hat; Pilzsammler im Nebel;
+**Nebenquest-Ideen:** Velthari-Kind, das sich zu den Menschen verlaufen hat; Pilzsammler im Nebel;
 Steinkreis, der nur bei Vollmond singt.
 
 **Chronik:** Im Wurzelgrab liegen Pfortenbauer, die **auf dieser Seite** gestorben sind, mit dem
@@ -378,7 +378,7 @@ gespeicherten Entscheidung.
 
 1. Grundidee (Pfortenfall, Erwachen, die Andere Seite): **passt**.
 2. Höchststufe 60: **passt**.
-3. Vier Völker (Menschen von Aldren, Sylvari, Kharun, Durgen): **passen**.
+3. Vier Völker (Menschen von Aldren, Velthari, Kharun, Durgen): **passen**. (Das Waldvolk hieß zuerst „Sylvari“; am 28.11.2026 umbenannt, weil der Name schon in einem anderen Spiel vergeben ist.)
 4. Fraktionen: anfangs alle gegen alle, später je zwei verbündet.
 5. PvP nur in bestimmten Gebieten, dort Burgen erobern und Burgschlachten.
 6. Reden, Handeln und gemeinsame Dungeons über Völkergrenzen hinweg erlaubt.
