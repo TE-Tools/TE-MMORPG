@@ -214,6 +214,51 @@ export const XpTable = z.object({
   xpToNext: z.array(z.number().int().min(1)).min(1),
 });
 
+const DialogLine = z.object({
+  text: z.string().min(1),
+  when: z
+    .object({
+      after: z.array(Id).optional(),
+      before: z.array(Id).optional(),
+      time: z.enum(["tag", "nacht"]).optional(),
+      race: z.array(Id).optional(),
+      faction: z.array(Id).optional(),
+    })
+    .optional(),
+});
+
+/** Begrüßungen und Gerüchte je NPC (Format: docs/design/DIALOGE.md). */
+export const Dialog = z.object({
+  ...Versioned,
+  npc: Id,
+  greetings: z.array(DialogLine).min(1),
+  rumors: z.array(DialogLine).default([]),
+});
+
+const Criterion = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("quest-abschliessen"), quest: Id }),
+  z.object({ type: z.literal("kapitel-abschliessen"), chapter: Id }),
+  z.object({ type: z.literal("boss-besiegen"), dungeon: Id, boss: Id, difficulty: z.enum(["normal", "heroisch", "mythisch"]).optional() }),
+  z.object({ type: z.literal("kreaturen-toeten"), creature: Id, count: z.number().int().min(1) }),
+  z.object({ type: z.literal("gebiet-entdecken"), zone: Id, place: z.string().optional() }),
+  z.object({ type: z.literal("herstellen"), recipe: Id, count: z.number().int().min(1) }),
+  z.object({ type: z.literal("stufe-erreichen"), level: z.number().int().min(2).max(60) }),
+  z.object({ type: z.literal("erfolge"), achievements: z.array(Id).min(1) }),
+]);
+
+/** Erfolge (Auftrag Abschnitt 12). */
+export const Achievement = z.object({
+  ...Versioned,
+  name: z.string(),
+  description: z.string(),
+  category: z.enum(["story", "quests", "dungeons", "raids", "erkundung", "berufe", "pvp", "gilde", "sammeln"]),
+  points: z.number().int().min(0).max(100),
+  /** Alle Kriterien müssen erfüllt sein. */
+  criteria: z.array(Criterion).min(1),
+  hidden: z.boolean().default(false),
+  reward: z.object({ title: z.string().optional(), item: Id.optional() }).optional(),
+});
+
 /** Ordnername in content-data/ → Schema. */
 export const SCHEMAS = {
   factions: Faction,
@@ -231,6 +276,8 @@ export const SCHEMAS = {
   teleports: Teleport,
   dungeons: Dungeon,
   progression: XpTable,
+  dialogs: Dialog,
+  achievements: Achievement,
 } as const;
 
 export type Kind = keyof typeof SCHEMAS;

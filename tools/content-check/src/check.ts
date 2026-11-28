@@ -116,6 +116,45 @@ export function checkContent({ content, fileOf }: Pick<LoadResult, "content" | "
     }
   }
 
+  // --- Dialoge (DIALOGE.md) ---------------------------------------------------
+  for (const d of content.dialogs) {
+    ref(d, "npcs", d.npc, "NPC");
+    if (d.id !== d.npc) err(d, `Dialog-ID "${d.id}" muss gleich der NPC-ID "${d.npc}" sein`);
+    if (!d.greetings.some((g) => !g.when)) err(d, "Mindestens eine Begrüßung ohne Bedingung nötig");
+    for (const line of [...d.greetings, ...d.rumors]) {
+      const w = line.when;
+      if (!w) continue;
+      w.after?.forEach((q) => ref(d, "quests", q, "Bedingung after"));
+      w.before?.forEach((q) => ref(d, "quests", q, "Bedingung before"));
+      w.race?.forEach((r) => ref(d, "races", r, "Bedingung race"));
+      w.faction?.forEach((f) => ref(d, "factions", f, "Bedingung faction"));
+      const both = (w.after ?? []).filter((q) => w.before?.includes(q));
+      if (both.length) err(d, `Quest "${both[0]}" steht in after und before desselben Eintrags`);
+    }
+  }
+  for (const npc of content.npcs)
+    if (npc.roles.some((r) => r === "questgeber" || r === "wirt" || r === "haendler") && !ids.dialogs.has(npc.id))
+      warn(npc, `NPC "${npc.name}" hat keine Dialogdatei`);
+
+  // --- Erfolge ------------------------------------------------------------------
+  for (const a of content.achievements) {
+    ref(a, "items", a.reward?.item, "Belohnung");
+    for (const c of a.criteria) {
+      if (c.type === "quest-abschliessen") ref(a, "quests", c.quest, "Kriterium");
+      if (c.type === "kapitel-abschliessen") ref(a, "story", c.chapter, "Kriterium");
+      if (c.type === "kreaturen-toeten") ref(a, "creatures", c.creature, "Kriterium");
+      if (c.type === "gebiet-entdecken") ref(a, "zones", c.zone, "Kriterium");
+      if (c.type === "herstellen") ref(a, "recipes", c.recipe, "Kriterium");
+      if (c.type === "erfolge") c.achievements.forEach((x) => ref(a, "achievements", x, "Kriterium"));
+      if (c.type === "boss-besiegen") {
+        ref(a, "dungeons", c.dungeon, "Kriterium");
+        const d = content.dungeons.find((x) => x.id === c.dungeon);
+        if (d && !d.bosses.some((b) => b.id === c.boss)) err(a, `Boss "${c.boss}" gibt es in "${c.dungeon}" nicht`);
+        if (d && c.difficulty && !d.difficulties.includes(c.difficulty)) err(a, `"${c.dungeon}" hat keinen Schwierigkeitsgrad "${c.difficulty}"`);
+      }
+    }
+  }
+
   // --- Story: Kapitel und Hauptquestreihe ------------------------------------
   const xp = content.progression[0]?.xpToNext;
   for (const ch of content.story) {
