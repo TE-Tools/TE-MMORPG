@@ -1,0 +1,10 @@
+{
+  "id": "rune-der-schaerfe",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 40,
+  "name": "Rune der Schärfe",
+  "kind": "sonstiges",
+  "description": "Auf eine Waffe gelegt: +1 Stärke."
+}

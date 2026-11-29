@@ -1,0 +1,19 @@
+{
+  "id": "gilde-erstes-licht",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Erstes Licht",
+  "description": "Lass die Gildenpforte zum ersten Mal flackern.",
+  "category": "gilde",
+  "points": 25,
+  "criteria": [
+    {
+      "type": "gildenprojekt-schritt",
+      "project": "gildenpforte",
+      "step": "erstes-licht"
+    }
+  ],
+  "reward": {
+    "title": "vom ersten Licht"
+  }
+}

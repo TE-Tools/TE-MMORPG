@@ -18,5 +18,15 @@
     "item": "gratsuppe",
     "count": 1
   },
-  "station": "Kessel am Bergposten"
+  "station": "Kessel am Bergposten",
+  "skillColors": {
+    "orange": 140,
+    "gelb": 150,
+    "gruen": 160,
+    "grau": 175
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "hulda-breitstein"
+  }
 }

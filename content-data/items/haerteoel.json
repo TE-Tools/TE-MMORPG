@@ -1,0 +1,10 @@
+{
+  "id": "haerteoel",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 18,
+  "name": "Härteöl",
+  "kind": "material",
+  "description": "Ein Öl aus Harz und Kräutern. Schmiede härten damit ihre Klingen."
+}

@@ -1,0 +1,34 @@
+{
+  "id": "gilde-jagd-silbermark",
+  "contentVersion": 1,
+  "giver": "gildenverwalter-jost",
+  "turnIn": "gildenverwalter-jost",
+  "prerequisites": [
+    "gildenurkunde"
+  ],
+  "exclusiveWith": [],
+  "minGuildLevel": 2,
+  "name": "Ruhe im Weinberg",
+  "cadence": "taeglich",
+  "levelRange": [
+    25,
+    29
+  ],
+  "guildReputation": 150,
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "rebenschnecke",
+      "count": 20
+    }
+  ],
+  "rewards": {
+    "xp": 0,
+    "copper": 500,
+    "items": []
+  },
+  "text": {
+    "intro": "Ada Rebholz' Weinberg wird wieder gefressen. Eure Gilde soll helfen. Gegen Wein, versteht sich.",
+    "done": "Ada schickt ein Fass. Es ist für die Halle. Angeblich."
+  }
+}

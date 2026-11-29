@@ -1,0 +1,12 @@
+{
+  "id": "gildenstufe-18",
+  "contentVersion": 1,
+  "level": 18,
+  "reputation": 765000,
+  "unlocks": [
+    {
+      "id": "pforte-4",
+      "text": "Gildenpforte, Schritt 4: Ausrichtung"
+    }
+  ]
+}

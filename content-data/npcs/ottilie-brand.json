@@ -1,0 +1,12 @@
+{
+  "id": "ottilie-brand",
+  "contentVersion": 1,
+  "name": "Ottilie Brand",
+  "title": "Zunftmeisterin des Bundes",
+  "zone": "hohe-mark",
+  "roles": [
+    "lehrer",
+    "haendler"
+  ],
+  "description": "Leitet die Zünfte am Brückenmarkt und unterrichtet Handwerker aller Völker. Sie sagt, Hände haben keine Nationalität."
+}

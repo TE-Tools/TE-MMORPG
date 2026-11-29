@@ -1,0 +1,12 @@
+{
+  "id": "gildenstufe-2",
+  "contentVersion": 1,
+  "level": 2,
+  "reputation": 5000,
+  "unlocks": [
+    {
+      "id": "gildenquests",
+      "text": "Gildenquests (täglich 3)"
+    }
+  ]
+}

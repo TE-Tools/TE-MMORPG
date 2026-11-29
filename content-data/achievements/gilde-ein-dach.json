@@ -1,0 +1,15 @@
+{
+  "id": "gilde-ein-dach",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Ein Dach über dem Kopf",
+  "description": "Erreiche Gildenstufe 3 und bezieh eine Gildenhalle.",
+  "category": "gilde",
+  "points": 10,
+  "criteria": [
+    {
+      "type": "gildenstufe-erreichen",
+      "level": 3
+    }
+  ]
+}

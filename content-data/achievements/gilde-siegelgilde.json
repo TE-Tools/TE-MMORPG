@@ -1,0 +1,25 @@
+{
+  "id": "gilde-siegelgilde",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Siegelgilde",
+  "description": "Schließe den Hunger auf Mythisch mit einer Gildengruppe ein.",
+  "category": "gilde",
+  "points": 100,
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "das-siegel",
+      "boss": "der-hunger",
+      "difficulty": "mythisch"
+    },
+    {
+      "type": "gildendungeon",
+      "count": 1,
+      "difficulty": "mythisch"
+    }
+  ],
+  "reward": {
+    "title": "Siegelwahrer"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "einfaches-fernrohr",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 80,
+  "name": "Einfaches Fernrohr",
+  "kind": "sonstiges",
+  "description": "Zeigt Gegner und Orte in großer Entfernung. Bastian schwört, man sieht damit in die Ruine."
+}

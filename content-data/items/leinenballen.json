@@ -1,0 +1,10 @@
+{
+  "id": "leinenballen",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 10,
+  "name": "Leinenballen",
+  "kind": "material",
+  "description": "Ein Ballen gewebtes Leinen."
+}

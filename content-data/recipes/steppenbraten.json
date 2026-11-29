@@ -18,5 +18,15 @@
     "item": "steppenbraten",
     "count": 1
   },
-  "station": "Feuer im Weißen Zelt"
+  "station": "Feuer im Weißen Zelt",
+  "skillColors": {
+    "orange": 110,
+    "gelb": 120,
+    "gruen": 130,
+    "grau": 145
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "altan-sturmmaehne"
+  }
 }

@@ -1,0 +1,10 @@
+{
+  "id": "gilde",
+  "contentVersion": 1,
+  "values": {
+    "maxReputationPerMemberWeek": 2500,
+    "guildQuestsPerDay": 3,
+    "guildChallengesPerWeek": 3,
+    "guestsCountForCastleSiege": false
+  }
+}

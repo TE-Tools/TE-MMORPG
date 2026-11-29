@@ -1,0 +1,29 @@
+{
+  "id": "gegerbtes-fell",
+  "contentVersion": 1,
+  "name": "Gegerbtes Fell",
+  "profession": "leder",
+  "skill": 1,
+  "ingredients": [
+    {
+      "item": "wolfsfell",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "gegerbtes-fell",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 1,
+    "gelb": 11,
+    "gruen": 21,
+    "grau": 36
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "liese-fell"
+  },
+  "tools": [],
+  "station": "Gerberei am Bach"
+}

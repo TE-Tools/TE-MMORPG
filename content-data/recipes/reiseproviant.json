@@ -18,5 +18,15 @@
     "item": "reiseproviant",
     "count": 1
   },
-  "station": "Herd im Gasthaus"
+  "station": "Herd im Gasthaus",
+  "skillColors": {
+    "orange": 1,
+    "gelb": 11,
+    "gruen": 21,
+    "grau": 36
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "hanne-grauhut"
+  }
 }

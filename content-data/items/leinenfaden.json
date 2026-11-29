@@ -1,0 +1,10 @@
+{
+  "id": "leinenfaden",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 4,
+  "name": "Leinenfaden",
+  "kind": "material",
+  "description": "Starker Faden für feste Nähte."
+}

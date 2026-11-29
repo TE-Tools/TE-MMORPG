@@ -1,0 +1,15 @@
+{
+  "id": "gernot-esse",
+  "contentVersion": 1,
+  "npc": "gernot-esse",
+  "greetings": [
+    {
+      "text": "Erz findet man nicht. Erz findet dich, wenn du lange genug hinschaust. Und dann haust du drauf."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Seit die Risse aufgehen, ist das Kupfer am Nordhang bläulich. Es lässt sich trotzdem schmieden. Ich frage nicht, warum."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "kleiner-heiltrank",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 10,
+  "name": "Kleiner Heiltrank",
+  "kind": "sonstiges",
+  "description": "Heilt sofort einen kleinen Teil des Lebens."
+}

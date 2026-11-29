@@ -1,0 +1,22 @@
+{
+  "id": "handwerk-der-gilde",
+  "contentVersion": 1,
+  "name": "Handwerk der Gilde",
+  "description": "Gemeinsam 100 Kupferbarren schmelzen und 50 Leinenballen weben.",
+  "difficulty": "leicht",
+  "cadence": "woechentlich",
+  "minGuildLevel": 5,
+  "criteria": [
+    {
+      "type": "herstellen",
+      "recipe": "kupferbarren",
+      "count": 100
+    },
+    {
+      "type": "herstellen",
+      "recipe": "leinenballen",
+      "count": 50
+    }
+  ],
+  "guildReputation": 2500
+}

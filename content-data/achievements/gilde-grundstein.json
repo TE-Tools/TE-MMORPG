@@ -1,0 +1,16 @@
+{
+  "id": "gilde-grundstein",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Der Grundstein",
+  "description": "Lege den Grundstein der Gildenpforte.",
+  "category": "gilde",
+  "points": 10,
+  "criteria": [
+    {
+      "type": "gildenprojekt-schritt",
+      "project": "gildenpforte",
+      "step": "grundstein"
+    }
+  ]
+}

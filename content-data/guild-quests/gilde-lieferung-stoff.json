@@ -1,0 +1,34 @@
+{
+  "id": "gilde-lieferung-stoff",
+  "contentVersion": 1,
+  "giver": "gildenverwalter-jost",
+  "turnIn": "gildenverwalter-jost",
+  "prerequisites": [
+    "gildenurkunde"
+  ],
+  "exclusiveWith": [],
+  "minGuildLevel": 2,
+  "name": "Stoff für die Banner",
+  "cadence": "taeglich",
+  "levelRange": [
+    10,
+    25
+  ],
+  "guildReputation": 150,
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "leinenballen",
+      "count": 5
+    }
+  ],
+  "rewards": {
+    "xp": 0,
+    "copper": 200,
+    "items": []
+  },
+  "text": {
+    "intro": "Banner nutzen sich ab, wenn eine Gilde viel unterwegs ist. Fünf Ballen Leinen, bitte.",
+    "done": "Neue Banner! Eure Farben sehen gut aus."
+  }
+}

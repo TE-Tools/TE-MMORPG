@@ -1,0 +1,31 @@
+{
+  "id": "gildenurkunde",
+  "contentVersion": 1,
+  "giver": "gildenverwalter-jost",
+  "turnIn": "gildenverwalter-jost",
+  "prerequisites": [],
+  "exclusiveWith": [],
+  "minGuildLevel": 1,
+  "name": "Die Gildenurkunde",
+  "cadence": "einmalig",
+  "levelRange": [
+    10,
+    60
+  ],
+  "guildReputation": 500,
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "halvard-esch"
+    }
+  ],
+  "rewards": {
+    "xp": 0,
+    "copper": 500,
+    "items": []
+  },
+  "text": {
+    "intro": "Eine neue Gilde braucht eine Urkunde, und eine Urkunde braucht die Unterschrift des Bundes. Geh zu Halvard. Er unterschreibt alles, was nach Zusammenhalt aussieht.",
+    "done": "Unterschrieben und gesiegelt. Willkommen im Bund, Gilde. Ab jetzt habe ich Aufträge für euch."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "rune-der-zaehigkeit",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 50,
+  "name": "Rune der Zähigkeit",
+  "kind": "sonstiges",
+  "description": "Auf eine Brustrüstung gelegt: +2 Ausdauer."
+}

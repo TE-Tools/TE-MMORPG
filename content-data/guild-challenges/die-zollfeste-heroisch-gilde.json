@@ -1,0 +1,19 @@
+{
+  "id": "die-zollfeste-heroisch-gilde",
+  "contentVersion": 1,
+  "name": "Die Zollfeste fällt",
+  "description": "Den Zollwächter auf Heroisch mit einer reinen Gildengruppe besiegen.",
+  "difficulty": "mittel",
+  "cadence": "woechentlich",
+  "minGuildLevel": 5,
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "zollfeste",
+      "boss": "der-zollwaechter",
+      "difficulty": "heroisch",
+      "minGuildMembers": 5
+    }
+  ],
+  "guildReputation": 4000
+}

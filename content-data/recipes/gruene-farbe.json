@@ -1,0 +1,33 @@
+{
+  "id": "gruene-farbe",
+  "contentVersion": 1,
+  "name": "Grüne Farbe",
+  "profession": "alchemie",
+  "skill": 30,
+  "ingredients": [
+    {
+      "item": "bachminze",
+      "count": 1
+    },
+    {
+      "item": "waldkraeuter",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "gruene-farbe",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 30,
+    "gelb": 40,
+    "gruen": 50,
+    "grau": 65
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "mira-holler"
+  },
+  "tools": [],
+  "station": "Miras Kräuterstand"
+}

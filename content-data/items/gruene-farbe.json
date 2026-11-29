@@ -1,0 +1,10 @@
+{
+  "id": "gruene-farbe",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 15,
+  "name": "Grüne Farbe",
+  "kind": "material",
+  "description": "Aus Bachminze und Waldkräutern. Färbt Leinen in das Grün des Graufichtenwalds."
+}

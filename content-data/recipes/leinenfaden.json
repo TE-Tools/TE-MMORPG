@@ -1,0 +1,29 @@
+{
+  "id": "leinenfaden",
+  "contentVersion": 1,
+  "name": "Leinenfaden",
+  "profession": "schneider",
+  "skill": 1,
+  "ingredients": [
+    {
+      "item": "leinenfetzen",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "leinenfaden",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 1,
+    "gelb": 11,
+    "gruen": 21,
+    "grau": 36
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "agathe-nadel"
+  },
+  "tools": [],
+  "station": "Webstube in Falkenrast"
+}

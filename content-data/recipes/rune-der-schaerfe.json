@@ -1,0 +1,33 @@
+{
+  "id": "rune-der-schaerfe",
+  "contentVersion": 1,
+  "name": "Rune der Schärfe",
+  "profession": "verzauberung",
+  "skill": 1,
+  "ingredients": [
+    {
+      "item": "rissstaub",
+      "count": 2
+    },
+    {
+      "item": "kupferbarren",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "rune-der-schaerfe",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 1,
+    "gelb": 11,
+    "gruen": 21,
+    "grau": 36
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "elwine-sternhold"
+  },
+  "tools": [],
+  "station": "Magierturm der Sternwacht"
+}

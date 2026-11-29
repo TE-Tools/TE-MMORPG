@@ -1,0 +1,143 @@
+{
+  "id": "gildenpforte",
+  "contentVersion": 1,
+  "name": "Die Gildenpforte",
+  "description": "Der Bund hat in den alten Hallen Bruchstücke kleiner Pfortenbauer-Pforten gefunden. Eine Gilde kann eine davon in ihrer Halle wieder in Gang setzen, mit Arbeit, Material und Wissen.",
+  "steps": [
+    {
+      "id": "grundstein",
+      "name": "Der Grundstein",
+      "minGuildLevel": 10,
+      "description": "Ein steinerner Bogen in der Gildenhalle, aus Material der Gilde und den Siegeln der ersten Dungeons.",
+      "requirements": {
+        "items": [
+          {
+            "item": "kupferbarren",
+            "count": 300
+          },
+          {
+            "item": "grausteinbrocken",
+            "count": 300
+          }
+        ],
+        "criteria": [
+          {
+            "type": "boss-besiegen",
+            "dungeon": "zollfeste",
+            "boss": "der-zollwaechter"
+          },
+          {
+            "type": "boss-besiegen",
+            "dungeon": "wurzelgrab",
+            "boss": "der-herzbaum"
+          },
+          {
+            "type": "boss-besiegen",
+            "dungeon": "schweigendes-lager",
+            "boss": "der-erinnerungsfresser"
+          },
+          {
+            "type": "boss-besiegen",
+            "dungeon": "tiefe-esse",
+            "boss": "caldris-stimme-der-tuer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inschrift",
+      "name": "Die Inschrift",
+      "minGuildLevel": 12,
+      "description": "Eine Gelehrte übersetzt die Inschrift des Bogens. Die Gilde liefert die Erinnerungen, die sie braucht.",
+      "requirements": {
+        "items": [
+          {
+            "item": "chronikscherbe",
+            "count": 20
+          }
+        ],
+        "criteria": [
+          {
+            "type": "quest-abschliessen",
+            "quest": "die-schrift-der-pfortenbauer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "erstes-licht",
+      "name": "Das erste Licht",
+      "minGuildLevel": 15,
+      "description": "Verzauberer der Gilde legen Runen in den Bogen. Er beginnt zu flackern.",
+      "requirements": {
+        "items": [
+          {
+            "item": "rune-der-klarheit",
+            "count": 20
+          },
+          {
+            "item": "rissstaub",
+            "count": 100
+          }
+        ],
+        "criteria": [
+          {
+            "type": "boss-besiegen",
+            "dungeon": "halle-des-stillen-rats",
+            "boss": "der-stille-rat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ausrichtung",
+      "name": "Die Ausrichtung",
+      "minGuildLevel": 18,
+      "description": "Mitglieder besuchen die großen Pforten der Welt, damit die Gildenpforte ihre Ziele kennt.",
+      "requirements": {
+        "items": [
+          {
+            "item": "netzstaub",
+            "count": 50
+          }
+        ],
+        "criteria": [
+          {
+            "type": "gebiet-entdecken",
+            "zone": "saelen",
+            "place": "Brückenkopf"
+          },
+          {
+            "type": "gebiet-entdecken",
+            "zone": "herz-des-netzes",
+            "place": "Erster Ring"
+          },
+          {
+            "type": "gebiet-entdecken",
+            "zone": "hohe-mark",
+            "place": "Brückenmarkt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "erwachen",
+      "name": "Das Erwachen",
+      "minGuildLevel": 20,
+      "description": "Ein gemeinsames Ritual: zwanzig Mitglieder in der Halle. Die Pforte erwacht.",
+      "requirements": {
+        "items": [],
+        "criteria": [
+          {
+            "type": "gildenstufe-erreichen",
+            "level": 20
+          }
+        ]
+      }
+    }
+  ],
+  "reward": {
+    "title": "Pfortenhüter",
+    "unlock": "Gildenpforte zu jeder freigeschalteten Hauptpforte, kostenlos für Mitglieder"
+  }
+}

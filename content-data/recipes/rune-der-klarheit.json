@@ -1,0 +1,33 @@
+{
+  "id": "rune-der-klarheit",
+  "contentVersion": 1,
+  "name": "Rune der Klarheit",
+  "profession": "verzauberung",
+  "skill": 15,
+  "ingredients": [
+    {
+      "item": "rissstaub",
+      "count": 2
+    },
+    {
+      "item": "bachminze",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "rune-der-klarheit",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 15,
+    "gelb": 25,
+    "gruen": 35,
+    "grau": 50
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "elwine-sternhold"
+  },
+  "tools": [],
+  "station": "Magierturm der Sternwacht"
+}

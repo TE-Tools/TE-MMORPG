@@ -18,5 +18,15 @@
     "item": "feuertopf",
     "count": 1
   },
-  "station": "Feuer am Talposten"
+  "station": "Feuer am Talposten",
+  "skillColors": {
+    "orange": 230,
+    "gelb": 240,
+    "gruen": 250,
+    "grau": 265
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "sela-aschenhand"
+  }
 }

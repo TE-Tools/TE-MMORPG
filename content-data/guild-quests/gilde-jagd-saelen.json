@@ -1,0 +1,34 @@
+{
+  "id": "gilde-jagd-saelen",
+  "contentVersion": 1,
+  "giver": "gildenverwalter-jost",
+  "turnIn": "gildenverwalter-jost",
+  "prerequisites": [
+    "gildenurkunde"
+  ],
+  "exclusiveWith": [],
+  "minGuildLevel": 2,
+  "name": "Schatzjäger vertreiben",
+  "cadence": "taeglich",
+  "levelRange": [
+    40,
+    45
+  ],
+  "guildReputation": 150,
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "schatzjaeger",
+      "count": 12
+    }
+  ],
+  "rewards": {
+    "xp": 0,
+    "copper": 800,
+    "items": []
+  },
+  "text": {
+    "intro": "Marten in Brückenkopf meldet neue Schatzjäger auf dem Gläsernen Markt.",
+    "done": "Der Markt ist sicher. Marten will eure Gilde auf die Mauer schreiben."
+  }
+}

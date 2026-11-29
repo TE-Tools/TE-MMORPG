@@ -1,0 +1,18 @@
+{
+  "id": "ein-raid-boss",
+  "contentVersion": 1,
+  "name": "Ein Raid-Boss",
+  "description": "Einen Boss der Kartenlosen Warte mit mindestens 6 Gildenmitgliedern besiegen.",
+  "difficulty": "schwer",
+  "cadence": "woechentlich",
+  "minGuildLevel": 7,
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "kartenlose-warte",
+      "boss": "torwache-von-ithmar",
+      "minGuildMembers": 6
+    }
+  ],
+  "guildReputation": 8000
+}

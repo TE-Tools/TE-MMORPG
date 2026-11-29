@@ -1,0 +1,37 @@
+{
+  "id": "kupferklinge",
+  "contentVersion": 1,
+  "name": "Kupferklinge",
+  "profession": "schmied",
+  "skill": 15,
+  "ingredients": [
+    {
+      "item": "kupferbarren",
+      "count": 4
+    },
+    {
+      "item": "lederriemen",
+      "count": 1
+    },
+    {
+      "item": "haerteoel",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "kupferklinge",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 15,
+    "gelb": 25,
+    "gruen": 35,
+    "grau": 50
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "gernot-esse"
+  },
+  "tools": [],
+  "station": "Esse in Falkenrast"
+}

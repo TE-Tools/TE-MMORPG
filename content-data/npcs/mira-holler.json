@@ -6,7 +6,8 @@
   "zone": "falkenrast",
   "roles": [
     "questgeber",
-    "haendler"
+    "haendler",
+    "lehrer"
   ],
   "description": "Hat ihren Stand am Marktplatz und verkauft Kräuter und Salben. Kennt jede Lichtung im Graufichtenwald und merkt als Erste, wenn dort etwas nicht stimmt."
 }

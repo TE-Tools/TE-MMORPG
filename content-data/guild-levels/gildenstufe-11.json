@@ -1,0 +1,12 @@
+{
+  "id": "gildenstufe-11",
+  "contentVersion": 1,
+  "level": 11,
+  "reputation": 280000,
+  "unlocks": [
+    {
+      "id": "gildenreittier",
+      "text": "Reittier mit Gildenwappen"
+    }
+  ]
+}

@@ -18,5 +18,15 @@
     "item": "rebhuhn-in-wein",
     "count": 1
   },
-  "station": "Küche im Weingut Rebholz"
+  "station": "Küche im Weingut Rebholz",
+  "skillColors": {
+    "orange": 170,
+    "gelb": 180,
+    "gruen": 190,
+    "grau": 205
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ada-rebholz"
+  }
 }

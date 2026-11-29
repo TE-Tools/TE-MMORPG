@@ -1,0 +1,17 @@
+{
+  "id": "das-grosse-fest",
+  "contentVersion": 1,
+  "name": "Das große Fest",
+  "description": "Gemeinsam 200 Gerichte kochen.",
+  "difficulty": "leicht",
+  "cadence": "woechentlich",
+  "minGuildLevel": 5,
+  "criteria": [
+    {
+      "type": "herstellen",
+      "recipe": "zangen-eintopf",
+      "count": 200
+    }
+  ],
+  "guildReputation": 2000
+}

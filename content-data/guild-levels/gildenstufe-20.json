@@ -1,0 +1,12 @@
+{
+  "id": "gildenstufe-20",
+  "contentVersion": 1,
+  "level": 20,
+  "reputation": 925000,
+  "unlocks": [
+    {
+      "id": "pforte-5",
+      "text": "Gildenpforte, Schritt 5: Die Pforte erwacht"
+    }
+  ]
+}

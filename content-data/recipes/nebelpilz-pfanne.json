@@ -18,5 +18,15 @@
     "item": "nebelpilz-pfanne",
     "count": 1
   },
-  "station": "Lagerfeuer am Brückenposten"
+  "station": "Lagerfeuer am Brückenposten",
+  "skillColors": {
+    "orange": 75,
+    "gelb": 85,
+    "gruen": 95,
+    "grau": 110
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "wendel-kropp"
+  }
 }

@@ -1,0 +1,10 @@
+{
+  "id": "lederriemen",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 8,
+  "name": "Lederriemen",
+  "kind": "material",
+  "description": "Ein fester Riemen für Griffe, Gurte und Schnallen."
+}

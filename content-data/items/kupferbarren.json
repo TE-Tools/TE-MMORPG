@@ -1,0 +1,10 @@
+{
+  "id": "kupferbarren",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 12,
+  "name": "Kupferbarren",
+  "kind": "material",
+  "description": "Ein Barren aus geschmolzenem Kupfer."
+}

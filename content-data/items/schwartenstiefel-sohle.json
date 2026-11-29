@@ -1,0 +1,10 @@
+{
+  "id": "schwartenstiefel-sohle",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 20,
+  "name": "Schwartensohle",
+  "kind": "material",
+  "description": "Eine Sohle aus Keilerschwarte. Hält jeden Weg aus."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "das-tor-schliessen-gilde",
+  "contentVersion": 1,
+  "name": "Zwanzig einer Gilde",
+  "description": "Das Tor von Vel Karoth mit mindestens 12 Gildenmitgliedern schließen.",
+  "difficulty": "schwer",
+  "cadence": "monatlich",
+  "minGuildLevel": 12,
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "tor-von-vel-karoth",
+      "boss": "die-hand-des-hungers",
+      "minGuildMembers": 12
+    }
+  ],
+  "guildReputation": 10000
+}

@@ -1,0 +1,15 @@
+{
+  "id": "agathe-nadel",
+  "contentVersion": 1,
+  "npc": "agathe-nadel",
+  "greetings": [
+    {
+      "text": "Zeig mir deine Nähte, und ich sage dir, wer du bist."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Elwine Sternhold lässt ihre Roben in Hohenkron nähen. Hohenkron! Als könnten wir hier keinen Saum."
+    }
+  ]
+}

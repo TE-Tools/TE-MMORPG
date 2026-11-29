@@ -18,5 +18,15 @@
     "item": "echsenspiess",
     "count": 1
   },
-  "station": "Esse am Tiefenposten"
+  "station": "Esse am Tiefenposten",
+  "skillColors": {
+    "orange": 260,
+    "gelb": 270,
+    "gruen": 280,
+    "grau": 295
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "kessa-lavaschritt"
+  }
 }

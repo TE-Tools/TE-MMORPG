@@ -1,0 +1,34 @@
+{
+  "id": "gilde-jagd-vel-karoth",
+  "contentVersion": 1,
+  "giver": "gildenverwalter-jost",
+  "turnIn": "gildenverwalter-jost",
+  "prerequisites": [
+    "gildenurkunde"
+  ],
+  "exclusiveWith": [],
+  "minGuildLevel": 2,
+  "name": "Den Rand halten",
+  "cadence": "taeglich",
+  "levelRange": [
+    50,
+    55
+  ],
+  "guildReputation": 150,
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "leerenkriecher",
+      "count": 20
+    }
+  ],
+  "rewards": {
+    "xp": 0,
+    "copper": 1000,
+    "items": []
+  },
+  "text": {
+    "intro": "Rhea Morgenwind braucht eine Gilde, die den Rand der Stadt hält, während sie zeichnet.",
+    "done": "Heute musste Rhea kein Haus streichen. Sie dankt eurer Gilde."
+  }
+}

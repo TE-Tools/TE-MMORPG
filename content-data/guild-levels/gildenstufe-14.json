@@ -1,0 +1,12 @@
+{
+  "id": "gildenstufe-14",
+  "contentVersion": 1,
+  "level": 14,
+  "reputation": 445000,
+  "unlocks": [
+    {
+      "id": "halle-3",
+      "text": "Gildenhalle Stufe 3"
+    }
+  ]
+}

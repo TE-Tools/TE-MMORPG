@@ -1,0 +1,25 @@
+{
+  "id": "kupferbeschlagene-handschuhe",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 196,
+  "name": "Kupferbeschlagene Handschuhe",
+  "kind": "ausruestung",
+  "description": "Platte über Leder, mit Kupfernieten.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 7,
+    "requiredLevel": 5,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 87,
+    "stats": {
+      "staerke": 3,
+      "ausdauer": 2,
+      "wucht": 1
+    },
+    "armorType": "platte"
+  }
+}

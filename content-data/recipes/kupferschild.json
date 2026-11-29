@@ -1,0 +1,37 @@
+{
+  "id": "kupferschild",
+  "contentVersion": 1,
+  "name": "Kupferschild",
+  "profession": "schmied",
+  "skill": 40,
+  "ingredients": [
+    {
+      "item": "kupferbarren",
+      "count": 6
+    },
+    {
+      "item": "grausteinbrocken",
+      "count": 2
+    },
+    {
+      "item": "lederriemen",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "kupferschild",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 40,
+    "gelb": 50,
+    "gruen": 60,
+    "grau": 75
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "gernot-esse"
+  },
+  "tools": [],
+  "station": "Esse in Falkenrast"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "gildenstufe-3",
+  "contentVersion": 1,
+  "level": 3,
+  "reputation": 15000,
+  "unlocks": [
+    {
+      "id": "gildenhalle",
+      "text": "Gildenhalle in einer Stadt nach Wahl"
+    }
+  ]
+}

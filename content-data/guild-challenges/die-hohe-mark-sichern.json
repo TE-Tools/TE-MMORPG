@@ -1,0 +1,17 @@
+{
+  "id": "die-hohe-mark-sichern",
+  "contentVersion": 1,
+  "name": "Die Hohe Mark sichern",
+  "description": "Gemeinsam 300 Rissbrut in der Hohen Mark besiegen.",
+  "difficulty": "leicht",
+  "cadence": "woechentlich",
+  "minGuildLevel": 5,
+  "criteria": [
+    {
+      "type": "kreaturen-toeten",
+      "creature": "rissbrut",
+      "count": 300
+    }
+  ],
+  "guildReputation": 2000
+}

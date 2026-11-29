@@ -1,0 +1,29 @@
+{
+  "id": "kupferbarren",
+  "contentVersion": 1,
+  "name": "Kupferbarren",
+  "profession": "schmied",
+  "skill": 1,
+  "ingredients": [
+    {
+      "item": "kupfererz",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "kupferbarren",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 1,
+    "gelb": 11,
+    "gruen": 21,
+    "grau": 36
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "gernot-esse"
+  },
+  "tools": [],
+  "station": "Esse in Falkenrast"
+}

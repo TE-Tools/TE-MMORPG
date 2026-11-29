@@ -26,6 +26,12 @@
     {
       "item": "graufichten-kurzschwert",
       "chance": 0.04
+    },
+    {
+      "item": "leinenfetzen",
+      "chance": 0.6,
+      "min": 1,
+      "max": 3
     }
   ],
   "description": "Bewaffnete Männer in abgerissenen Wachröcken. Sie lauern im Hohlweg und nehmen sich, was durchkommt."

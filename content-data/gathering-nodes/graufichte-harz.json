@@ -1,0 +1,19 @@
+{
+  "id": "graufichte-harz",
+  "contentVersion": 1,
+  "name": "Harzende Graufichte",
+  "profession": "kraeuterkunde",
+  "skill": 30,
+  "zone": "graufichtenwald",
+  "yields": [
+    {
+      "item": "graufichtenharz",
+      "min": 1,
+      "max": 2,
+      "chance": 1
+    }
+  ],
+  "respawnSeconds": 300,
+  "count": 12,
+  "positions": []
+}

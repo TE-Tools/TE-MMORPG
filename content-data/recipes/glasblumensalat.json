@@ -18,5 +18,15 @@
     "item": "glasblumensalat",
     "count": 1
   },
-  "station": "Feuer am Gartenposten"
+  "station": "Feuer am Gartenposten",
+  "skillColors": {
+    "orange": 300,
+    "gelb": 300,
+    "gruen": 300,
+    "grau": 300
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "nira-wolkengang"
+  }
 }

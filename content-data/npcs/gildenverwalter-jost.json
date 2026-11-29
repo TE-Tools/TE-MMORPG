@@ -1,0 +1,11 @@
+{
+  "id": "gildenverwalter-jost",
+  "contentVersion": 1,
+  "name": "Jost Siegler",
+  "title": "Gildenverwalter des Bundes",
+  "zone": "hohe-mark",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Verwaltet am Brückenmarkt die Gildenurkunden, Gildenhallen und Gildenaufträge des Bundes der Brücke."
+}

@@ -1,0 +1,33 @@
+{
+  "id": "schwartenstiefel-sohle",
+  "contentVersion": 1,
+  "name": "Schwartensohle",
+  "profession": "leder",
+  "skill": 40,
+  "ingredients": [
+    {
+      "item": "keilerschwarte",
+      "count": 2
+    },
+    {
+      "item": "lederriemen",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "schwartenstiefel-sohle",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 40,
+    "gelb": 50,
+    "gruen": 60,
+    "grau": 75
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "liese-fell"
+  },
+  "tools": [],
+  "station": "Gerberei am Bach"
+}

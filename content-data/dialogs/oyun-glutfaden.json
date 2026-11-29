@@ -1,0 +1,11 @@
+{
+  "id": "oyun-glutfaden",
+  "contentVersion": 1,
+  "npc": "oyun-glutfaden",
+  "greetings": [
+    {
+      "text": "Ein Meister ist, wer weiß, was er nicht weiß. Du weißt schon viel nicht. Gut."
+    }
+  ],
+  "rumors": []
+}

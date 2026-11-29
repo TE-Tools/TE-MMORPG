@@ -1,0 +1,21 @@
+{
+  "id": "berufe-lehrling-zwei",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Zwei Handwerke",
+  "category": "berufe",
+  "points": 5,
+  "description": "Stelle einen Kupferbarren und einen Kleinen Heiltrank her.",
+  "criteria": [
+    {
+      "type": "herstellen",
+      "recipe": "kupferbarren",
+      "count": 1
+    },
+    {
+      "type": "herstellen",
+      "recipe": "kleiner-heiltrank",
+      "count": 1
+    }
+  ]
+}

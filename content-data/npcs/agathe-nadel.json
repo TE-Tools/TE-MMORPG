@@ -1,0 +1,12 @@
+{
+  "id": "agathe-nadel",
+  "contentVersion": 1,
+  "name": "Agathe Nadel",
+  "title": "Schneiderin",
+  "zone": "falkenrast",
+  "roles": [
+    "lehrer",
+    "haendler"
+  ],
+  "description": "Schneidert für halb Falkenrast. Die Novizenroben der Sternwacht hält sie für eine Beleidigung jedes Webstuhls."
+}

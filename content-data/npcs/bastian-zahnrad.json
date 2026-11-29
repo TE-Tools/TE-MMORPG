@@ -1,0 +1,12 @@
+{
+  "id": "bastian-zahnrad",
+  "contentVersion": 1,
+  "name": "Bastian Zahnrad",
+  "title": "Tüftler",
+  "zone": "falkenrast",
+  "roles": [
+    "lehrer",
+    "haendler"
+  ],
+  "description": "Ein junger Tüftler mit verbrannten Augenbrauen, der jedes Gerät auseinandernimmt und manche wieder zusammensetzt."
+}

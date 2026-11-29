@@ -1,0 +1,29 @@
+{
+  "id": "kleiner-manatrank",
+  "contentVersion": 1,
+  "name": "Kleiner Manatrank",
+  "profession": "alchemie",
+  "skill": 10,
+  "ingredients": [
+    {
+      "item": "bachminze",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "kleiner-manatrank",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 10,
+    "gelb": 20,
+    "gruen": 30,
+    "grau": 45
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "mira-holler"
+  },
+  "tools": [],
+  "station": "Miras Kräuterstand"
+}

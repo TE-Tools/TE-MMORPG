@@ -1,0 +1,30 @@
+{
+  "id": "kupferklinge",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 256,
+  "name": "Kupferklinge",
+  "kind": "ausruestung",
+  "description": "Eine einfache, ehrliche Klinge aus Gernots Lehrwerkstatt.",
+  "equipment": {
+    "slot": "haupthand",
+    "itemLevel": 8,
+    "requiredLevel": 6,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 2,
+      "ausdauer": 3,
+      "standfestigkeit": 1
+    },
+    "weapon": {
+      "min": 14,
+      "max": 20,
+      "speed": 2.4,
+      "kind": "einhand"
+    }
+  }
+}

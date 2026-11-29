@@ -1,0 +1,10 @@
+{
+  "id": "bachminze",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 4,
+  "name": "Bachminze",
+  "kind": "material",
+  "description": "Wächst am Bachlauf. Riecht frisch und klärt den Kopf."
+}

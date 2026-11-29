@@ -1,0 +1,34 @@
+{
+  "id": "gilde-jagd-tal",
+  "contentVersion": 1,
+  "giver": "gildenverwalter-jost",
+  "turnIn": "gildenverwalter-jost",
+  "prerequisites": [
+    "gildenurkunde"
+  ],
+  "exclusiveWith": [],
+  "minGuildLevel": 2,
+  "name": "Geier über dem Tal",
+  "cadence": "taeglich",
+  "levelRange": [
+    32,
+    36
+  ],
+  "guildReputation": 150,
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "aschegeier",
+      "count": 15
+    }
+  ],
+  "rewards": {
+    "xp": 0,
+    "copper": 640,
+    "items": []
+  },
+  "text": {
+    "intro": "Die Aschegeier kreisen wieder über den Feuern. Sela am Talposten bittet um Hilfe.",
+    "done": "Der Himmel ist frei. Sela sagt, eure Gilde darf ans Feuer."
+  }
+}

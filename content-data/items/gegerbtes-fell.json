@@ -1,0 +1,10 @@
+{
+  "id": "gegerbtes-fell",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 14,
+  "name": "Gegerbtes Fell",
+  "kind": "material",
+  "description": "Weich gegerbtes Fell, bereit zur Verarbeitung."
+}

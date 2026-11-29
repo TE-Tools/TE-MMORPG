@@ -1,0 +1,15 @@
+{
+  "id": "bastian-zahnrad",
+  "contentVersion": 1,
+  "npc": "bastian-zahnrad",
+  "greetings": [
+    {
+      "text": "Nicht anfassen, das explodiert. Wahrscheinlich nicht. Aber nicht anfassen."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Ich baue ein Fernrohr, mit dem man in die Ruine sehen kann. Elwine sagt, das will niemand. Ich sage, das will jeder."
+    }
+  ]
+}

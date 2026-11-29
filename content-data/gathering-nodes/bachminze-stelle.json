@@ -1,0 +1,19 @@
+{
+  "id": "bachminze-stelle",
+  "contentVersion": 1,
+  "name": "Bachminze",
+  "profession": "kraeuterkunde",
+  "skill": 15,
+  "zone": "graufichtenwald",
+  "yields": [
+    {
+      "item": "bachminze",
+      "min": 1,
+      "max": 2,
+      "chance": 1
+    }
+  ],
+  "respawnSeconds": 300,
+  "count": 14,
+  "positions": []
+}

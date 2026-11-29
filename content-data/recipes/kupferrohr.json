@@ -1,0 +1,29 @@
+{
+  "id": "kupferrohr",
+  "contentVersion": 1,
+  "name": "Kupferrohr",
+  "profession": "ingenieur",
+  "skill": 1,
+  "ingredients": [
+    {
+      "item": "kupferbarren",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "kupferrohr",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 1,
+    "gelb": 11,
+    "gruen": 21,
+    "grau": 36
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "bastian-zahnrad"
+  },
+  "tools": [],
+  "station": "Bastians Werkbank"
+}

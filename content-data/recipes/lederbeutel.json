@@ -1,0 +1,33 @@
+{
+  "id": "lederbeutel",
+  "contentVersion": 1,
+  "name": "Lederbeutel",
+  "profession": "leder",
+  "skill": 25,
+  "ingredients": [
+    {
+      "item": "gegerbtes-fell",
+      "count": 3
+    },
+    {
+      "item": "leinenfaden",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "lederbeutel",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 25,
+    "gelb": 35,
+    "gruen": 45,
+    "grau": 60
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "liese-fell"
+  },
+  "tools": [],
+  "station": "Gerberei am Bach"
+}

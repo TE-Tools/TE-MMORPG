@@ -6,7 +6,8 @@
   "zone": "falkenrast",
   "roles": [
     "questgeber",
-    "teleporter"
+    "teleporter",
+    "lehrer"
   ],
   "description": "Hütet den Magierturm. Hat die Expedition ausgesandt und öffnet kleine Teleport-Kreise – gegen Bezahlung, die Kristalle sind teuer."
 }

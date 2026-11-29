@@ -1,0 +1,19 @@
+{
+  "id": "gilde-die-pforte-erwacht",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Die Pforte erwacht",
+  "description": "Erwecke die Gildenpforte.",
+  "category": "gilde",
+  "points": 50,
+  "criteria": [
+    {
+      "type": "gildenprojekt-schritt",
+      "project": "gildenpforte",
+      "step": "erwachen"
+    }
+  ],
+  "reward": {
+    "title": "Pfortenhüter"
+  }
+}

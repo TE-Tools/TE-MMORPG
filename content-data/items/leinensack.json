@@ -1,0 +1,10 @@
+{
+  "id": "leinensack",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 50,
+  "name": "Leinensack",
+  "kind": "sonstiges",
+  "description": "Eine Tasche mit 6 Plätzen. Leichter als Leder, weniger haltbar."
+}

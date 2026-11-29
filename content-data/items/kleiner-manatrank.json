@@ -1,0 +1,10 @@
+{
+  "id": "kleiner-manatrank",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 12,
+  "name": "Kleiner Manatrank",
+  "kind": "sonstiges",
+  "description": "Stellt sofort einen kleinen Teil des Manas wieder her."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "ilse-brueckner",
+  "contentVersion": 1,
+  "npc": "ilse-brueckner",
+  "greetings": [
+    {
+      "text": "Die Pfortenbauer haben Glas gepflanzt und Licht geschmiedet. Wir lernen noch. Lern mit."
+    }
+  ],
+  "rumors": []
+}

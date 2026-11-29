@@ -1,0 +1,29 @@
+{
+  "id": "kleiner-heiltrank",
+  "contentVersion": 1,
+  "name": "Kleiner Heiltrank",
+  "profession": "alchemie",
+  "skill": 1,
+  "ingredients": [
+    {
+      "item": "waldkraeuter",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "kleiner-heiltrank",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 1,
+    "gelb": 11,
+    "gruen": 21,
+    "grau": 36
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "mira-holler"
+  },
+  "tools": [],
+  "station": "Miras Kräuterstand"
+}

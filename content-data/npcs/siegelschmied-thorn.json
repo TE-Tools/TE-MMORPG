@@ -6,7 +6,8 @@
   "zone": "herz-des-netzes",
   "roles": [
     "questgeber",
-    "haendler"
+    "haendler",
+    "lehrer"
   ],
   "description": "Kels Lehrling aus der Königsschmiede, von Königin Brynja geschickt, um das Siegel mit den Pfortenbauer-Werkzeugen zu schmieden. Jung, nervös und begabt."
 }

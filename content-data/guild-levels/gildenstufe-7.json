@@ -1,0 +1,12 @@
+{
+  "id": "gildenstufe-7",
+  "contentVersion": 1,
+  "level": 7,
+  "reputation": 105000,
+  "unlocks": [
+    {
+      "id": "gruppen-ep",
+      "text": "+5 % Erfahrung in Gruppen mit Gildenmitgliedern"
+    }
+  ]
+}

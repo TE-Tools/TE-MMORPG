@@ -1,0 +1,11 @@
+{
+  "id": "hedda-grat",
+  "contentVersion": 1,
+  "npc": "hedda-grat",
+  "greetings": [
+    {
+      "text": "Fachmann willst du werden? Dann zeig mir, dass du ein Geselle warst."
+    }
+  ],
+  "rumors": []
+}

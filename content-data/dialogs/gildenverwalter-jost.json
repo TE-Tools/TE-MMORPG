@@ -1,0 +1,15 @@
+{
+  "id": "gildenverwalter-jost",
+  "contentVersion": 1,
+  "npc": "gildenverwalter-jost",
+  "greetings": [
+    {
+      "text": "Eine Gilde! Ich liebe Gilden. Viele Leute, ein Name, und Formulare. Wunderbare Formulare."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die erste Gilde mit Gästen aus allen vier Völkern hat sich gestern eingetragen. Halvard hat das Formular einrahmen lassen."
+    }
+  ]
+}

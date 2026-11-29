@@ -1,0 +1,11 @@
+{
+  "id": "ottilie-brand",
+  "contentVersion": 1,
+  "npc": "ottilie-brand",
+  "greetings": [
+    {
+      "text": "Am Brückenmarkt lernt ein Mensch von einem Durgen schmieden und ein Durgen von einer Kharun färben. So soll es sein."
+    }
+  ],
+  "rumors": []
+}

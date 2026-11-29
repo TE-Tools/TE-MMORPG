@@ -1,0 +1,15 @@
+{
+  "id": "gilde-bruecke-im-kleinen",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Brücke im Kleinen",
+  "description": "Schließe 50 Dungeons mit Gästen anderer Völker ab.",
+  "category": "gilde",
+  "points": 25,
+  "criteria": [
+    {
+      "type": "gildendungeon",
+      "count": 50
+    }
+  ]
+}

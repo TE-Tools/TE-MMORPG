@@ -1,0 +1,15 @@
+{
+  "id": "gilde-zehn",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Eine Gilde mit Namen",
+  "description": "Erreiche Gildenstufe 10.",
+  "category": "gilde",
+  "points": 25,
+  "criteria": [
+    {
+      "type": "gildenstufe-erreichen",
+      "level": 10
+    }
+  ]
+}

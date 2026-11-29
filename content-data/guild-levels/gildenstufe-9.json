@@ -1,0 +1,12 @@
+{
+  "id": "gildenstufe-9",
+  "contentVersion": 1,
+  "level": 9,
+  "reputation": 180000,
+  "unlocks": [
+    {
+      "id": "halle-2",
+      "text": "Gildenhalle Stufe 2: Werkstätten für alle Berufe"
+    }
+  ]
+}

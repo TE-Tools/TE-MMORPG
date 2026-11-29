@@ -1,0 +1,34 @@
+{
+  "id": "gilde-jagd-hohe-mark",
+  "contentVersion": 1,
+  "giver": "gildenverwalter-jost",
+  "turnIn": "gildenverwalter-jost",
+  "prerequisites": [
+    "gildenurkunde"
+  ],
+  "exclusiveWith": [],
+  "minGuildLevel": 2,
+  "name": "Freier Weg am Fluss",
+  "cadence": "taeglich",
+  "levelRange": [
+    10,
+    15
+  ],
+  "guildReputation": 150,
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "rissbrut",
+      "count": 15
+    }
+  ],
+  "rewards": {
+    "xp": 0,
+    "copper": 200,
+    "items": []
+  },
+  "text": {
+    "intro": "Ein Händler des Bundes will über die Brücke, und die Rissbrut am Weidenufer ist wieder da. Eure Gilde nimmt den Weg unter Schutz.",
+    "done": "Der Händler ist durch. Er hat eure Gilde in sein Buch geschrieben."
+  }
+}

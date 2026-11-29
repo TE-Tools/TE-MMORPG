@@ -1,0 +1,12 @@
+{
+  "id": "gildenstufe-17",
+  "contentVersion": 1,
+  "level": 17,
+  "reputation": 685000,
+  "unlocks": [
+    {
+      "id": "dungeonbanner",
+      "text": "Gildenbanner in Dungeons (+2 % Erfahrung für Gruppen der Gilde)"
+    }
+  ]
+}

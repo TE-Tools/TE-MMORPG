@@ -1,0 +1,33 @@
+{
+  "id": "einfaches-fernrohr",
+  "contentVersion": 1,
+  "name": "Einfaches Fernrohr",
+  "profession": "ingenieur",
+  "skill": 20,
+  "ingredients": [
+    {
+      "item": "kupferrohr",
+      "count": 1
+    },
+    {
+      "item": "grausteinbrocken",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "einfaches-fernrohr",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 20,
+    "gelb": 30,
+    "gruen": 40,
+    "grau": 55
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "bastian-zahnrad"
+  },
+  "tools": [],
+  "station": "Bastians Werkbank"
+}

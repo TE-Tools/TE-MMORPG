@@ -1,0 +1,12 @@
+{
+  "id": "liese-fell",
+  "contentVersion": 1,
+  "name": "Liese Fell",
+  "title": "Gerberin",
+  "zone": "falkenrast",
+  "roles": [
+    "lehrer",
+    "haendler"
+  ],
+  "description": "Gerbt am Bach hinter dem Stadttor Felle und Häute. Riecht entsprechend und ist stolz darauf."
+}

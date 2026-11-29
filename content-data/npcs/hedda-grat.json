@@ -1,0 +1,12 @@
+{
+  "id": "hedda-grat",
+  "contentVersion": 1,
+  "name": "Hedda Grat",
+  "title": "Zunftmeisterin am Bergposten",
+  "zone": "eisenzinnen",
+  "roles": [
+    "lehrer",
+    "haendler"
+  ],
+  "description": "Eine Durgin, die am Bergposten die Fachleute aller Zünfte ausbildet. Streng, gerecht, und sie hört jeden falschen Hammerschlag."
+}

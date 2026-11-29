@@ -1,0 +1,10 @@
+{
+  "id": "wolfsfalle",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 30,
+  "name": "Wolfsfalle",
+  "kind": "sonstiges",
+  "description": "Hält einen Gegner 4 Sekunden fest. Bastian sagt, sie funktioniert auch bei Risswesen. Er hat es nicht ausprobiert."
+}

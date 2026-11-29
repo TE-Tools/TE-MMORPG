@@ -1,0 +1,18 @@
+{
+  "id": "der-stille-rat-faellt",
+  "contentVersion": 1,
+  "name": "Der Stille Rat fällt",
+  "description": "Den Stillen Rat mit mindestens 6 Gildenmitgliedern besiegen.",
+  "difficulty": "schwer",
+  "cadence": "woechentlich",
+  "minGuildLevel": 10,
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "halle-des-stillen-rats",
+      "boss": "der-stille-rat",
+      "minGuildMembers": 6
+    }
+  ],
+  "guildReputation": 10000
+}

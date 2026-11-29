@@ -1,0 +1,12 @@
+{
+  "id": "gildenstufe-19",
+  "contentVersion": 1,
+  "level": 19,
+  "reputation": 845000,
+  "unlocks": [
+    {
+      "id": "banklager-5",
+      "text": "5. Banklager"
+    }
+  ]
+}

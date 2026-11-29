@@ -1,0 +1,25 @@
+{
+  "id": "leinenkapuze",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 144,
+  "name": "Leinenkapuze",
+  "kind": "ausruestung",
+  "description": "Agathe sagt, sie ist besser als jede Novizenkapuze aus Hohenkron.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 6,
+    "requiredLevel": 4,
+    "classes": [
+      "priester"
+    ],
+    "armor": 20,
+    "stats": {
+      "intellekt": 3,
+      "ausdauer": 2,
+      "willenskraft": 2
+    },
+    "armorType": "stoff"
+  }
+}

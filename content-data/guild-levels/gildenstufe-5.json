@@ -1,0 +1,12 @@
+{
+  "id": "gildenstufe-5",
+  "contentVersion": 1,
+  "level": 5,
+  "reputation": 50000,
+  "unlocks": [
+    {
+      "id": "herausforderungen",
+      "text": "Wöchentliche Gildenherausforderungen"
+    }
+  ]
+}

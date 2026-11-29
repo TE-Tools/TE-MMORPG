@@ -1,0 +1,12 @@
+{
+  "id": "ilse-brueckner",
+  "contentVersion": 1,
+  "name": "Ilse Brückner",
+  "title": "Zunftmeisterin in Brückenkopf",
+  "zone": "saelen",
+  "roles": [
+    "lehrer",
+    "haendler"
+  ],
+  "description": "Bildet in Brückenkopf Großmeister aus und lernt selbst jeden Tag von den Werkstätten der Pfortenbauer."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "gernot-esse",
+  "contentVersion": 1,
+  "name": "Gernot Esse",
+  "title": "Schmied und Bergmann",
+  "zone": "falkenrast",
+  "roles": [
+    "lehrer",
+    "haendler"
+  ],
+  "description": "Der Schmied von Falkenrast. Bringt jedem bei, wie man Erz findet und Kupfer schmiedet, und schimpft über jeden schiefen Schlag."
+}

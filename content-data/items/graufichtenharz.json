@@ -1,0 +1,10 @@
+{
+  "id": "graufichtenharz",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 5,
+  "name": "Graufichtenharz",
+  "kind": "material",
+  "description": "Zähes Harz der Graufichten. Brennt gut und klebt besser."
+}

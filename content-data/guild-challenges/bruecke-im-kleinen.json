@@ -1,0 +1,17 @@
+{
+  "id": "bruecke-im-kleinen",
+  "contentVersion": 1,
+  "name": "Brücke im Kleinen",
+  "description": "Zwei Dungeons mit Gästen aus anderen Völkern in der Gruppe.",
+  "difficulty": "mittel",
+  "cadence": "woechentlich",
+  "minGuildLevel": 6,
+  "criteria": [
+    {
+      "type": "gildendungeon",
+      "count": 2,
+      "withGuests": true
+    }
+  ],
+  "guildReputation": 5000
+}

@@ -1,0 +1,34 @@
+{
+  "id": "gilde-das-gildenfest",
+  "contentVersion": 1,
+  "giver": "gildenverwalter-jost",
+  "turnIn": "gildenverwalter-jost",
+  "prerequisites": [
+    "gildenurkunde"
+  ],
+  "exclusiveWith": [],
+  "minGuildLevel": 8,
+  "name": "Das Gildenfest",
+  "cadence": "woechentlich",
+  "levelRange": [
+    10,
+    60
+  ],
+  "guildReputation": 600,
+  "objectives": [
+    {
+      "type": "herstellen",
+      "recipe": "zangen-eintopf",
+      "count": 10
+    }
+  ],
+  "rewards": {
+    "xp": 0,
+    "copper": 1000,
+    "items": []
+  },
+  "text": {
+    "intro": "Einmal in der Woche feiert eine Gilde, die etwas auf sich hält. Kocht Gretes Zangen-Eintopf für alle. Zehn Töpfe mindestens.",
+    "done": "Das Fest war laut, das Essen gut, und keiner hat sich geprügelt. Fast keiner."
+  }
+}

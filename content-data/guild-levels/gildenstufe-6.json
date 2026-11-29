@@ -1,0 +1,12 @@
+{
+  "id": "gildenstufe-6",
+  "contentVersion": 1,
+  "level": 6,
+  "reputation": 75000,
+  "unlocks": [
+    {
+      "id": "gildenhaendler",
+      "text": "Gildenhändler: Wappenrock und Banner"
+    }
+  ]
+}

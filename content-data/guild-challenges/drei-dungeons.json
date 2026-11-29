@@ -1,0 +1,18 @@
+{
+  "id": "drei-dungeons",
+  "contentVersion": 1,
+  "name": "Drei Dungeons, eine Gilde",
+  "description": "Drei Dungeons auf Heroisch mit einer Gruppe aus mindestens 4 Gildenmitgliedern.",
+  "difficulty": "mittel",
+  "cadence": "woechentlich",
+  "minGuildLevel": 5,
+  "criteria": [
+    {
+      "type": "gildendungeon",
+      "count": 3,
+      "difficulty": "heroisch",
+      "minGuildMembers": 4
+    }
+  ],
+  "guildReputation": 5000
+}

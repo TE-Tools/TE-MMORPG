@@ -1,0 +1,33 @@
+{
+  "id": "rune-der-zaehigkeit",
+  "contentVersion": 1,
+  "name": "Rune der Zähigkeit",
+  "profession": "verzauberung",
+  "skill": 30,
+  "ingredients": [
+    {
+      "item": "rissstaub",
+      "count": 3
+    },
+    {
+      "item": "gegerbtes-fell",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "rune-der-zaehigkeit",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 30,
+    "gelb": 40,
+    "gruen": 50,
+    "grau": 65
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "elwine-sternhold"
+  },
+  "tools": [],
+  "station": "Magierturm der Sternwacht"
+}

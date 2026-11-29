@@ -1,0 +1,16 @@
+{
+  "id": "gildenstufe-4",
+  "contentVersion": 1,
+  "level": 4,
+  "reputation": 30000,
+  "unlocks": [
+    {
+      "id": "banklager-2",
+      "text": "2. Banklager"
+    },
+    {
+      "id": "reparatur-5",
+      "text": "Reparaturen 5 % günstiger"
+    }
+  ]
+}

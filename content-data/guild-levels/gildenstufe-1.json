@@ -1,0 +1,12 @@
+{
+  "id": "gildenstufe-1",
+  "contentVersion": 1,
+  "level": 1,
+  "reputation": 0,
+  "unlocks": [
+    {
+      "id": "gildenchat",
+      "text": "Gildenchat, Gildenwappen, 1 Banklager"
+    }
+  ]
+}

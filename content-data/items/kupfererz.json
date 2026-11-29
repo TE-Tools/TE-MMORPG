@@ -1,0 +1,10 @@
+{
+  "id": "kupfererz",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 4,
+  "name": "Kupfererz",
+  "kind": "material",
+  "description": "Grünlich angelaufenes Erz vom Nordhang. Manchmal schimmert es bläulich."
+}

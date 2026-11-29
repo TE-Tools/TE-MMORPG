@@ -1,0 +1,63 @@
+{
+  "id": "kraeuterkunde",
+  "contentVersion": 1,
+  "name": "Kräuterkunde",
+  "kind": "sammeln",
+  "description": "Kräuter, Harze und Pilze sammeln. Liefert an Alchemie, Kochen und Schneider.",
+  "tiers": [
+    {
+      "id": "lehrling",
+      "name": "Lehrling",
+      "skillRange": [
+        1,
+        50
+      ],
+      "trainer": "mira-holler"
+    },
+    {
+      "id": "geselle",
+      "name": "Geselle",
+      "skillRange": [
+        51,
+        100
+      ],
+      "trainer": "ottilie-brand"
+    },
+    {
+      "id": "fachmann",
+      "name": "Fachmann",
+      "skillRange": [
+        101,
+        150
+      ],
+      "trainer": "hedda-grat"
+    },
+    {
+      "id": "meister",
+      "name": "Meister",
+      "skillRange": [
+        151,
+        200
+      ],
+      "trainer": "oyun-glutfaden"
+    },
+    {
+      "id": "grossmeister",
+      "name": "Großmeister",
+      "skillRange": [
+        201,
+        250
+      ],
+      "trainer": "ilse-brueckner"
+    },
+    {
+      "id": "pfortenmeister",
+      "name": "Pfortenmeister",
+      "skillRange": [
+        251,
+        300
+      ],
+      "trainer": "siegelschmied-thorn"
+    }
+  ]
+}

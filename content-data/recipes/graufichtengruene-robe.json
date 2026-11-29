@@ -1,0 +1,37 @@
+{
+  "id": "graufichtengruene-robe",
+  "contentVersion": 1,
+  "name": "Graufichtengrüne Robe",
+  "profession": "schneider",
+  "skill": 45,
+  "ingredients": [
+    {
+      "item": "leinenballen",
+      "count": 4
+    },
+    {
+      "item": "leinenfaden",
+      "count": 2
+    },
+    {
+      "item": "gruene-farbe",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "graufichtengruene-robe",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 45,
+    "gelb": 55,
+    "gruen": 65,
+    "grau": 80
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "agathe-nadel"
+  },
+  "tools": [],
+  "station": "Webstube in Falkenrast"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "wolfsfalle",
+  "contentVersion": 1,
+  "name": "Wolfsfalle",
+  "profession": "ingenieur",
+  "skill": 35,
+  "ingredients": [
+    {
+      "item": "kupferbarren",
+      "count": 3
+    },
+    {
+      "item": "lederriemen",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "wolfsfalle",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 35,
+    "gelb": 45,
+    "gruen": 55,
+    "grau": 70
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "bastian-zahnrad"
+  },
+  "tools": [],
+  "station": "Bastians Werkbank"
+}

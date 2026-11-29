@@ -1,0 +1,12 @@
+{
+  "id": "gildenstufe-10",
+  "contentVersion": 1,
+  "level": 10,
+  "reputation": 225000,
+  "unlocks": [
+    {
+      "id": "pforte-1",
+      "text": "Gildenpforte, Schritt 1: Grundstein"
+    }
+  ]
+}

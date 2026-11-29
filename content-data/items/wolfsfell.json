@@ -1,0 +1,10 @@
+{
+  "id": "wolfsfell",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 6,
+  "name": "Wolfsfell",
+  "kind": "material",
+  "description": "Graues, dichtes Fell eines Graufichtenwolfs."
+}

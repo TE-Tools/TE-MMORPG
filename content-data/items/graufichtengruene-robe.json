@@ -1,0 +1,25 @@
+{
+  "id": "graufichtengruene-robe",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 324,
+  "name": "Graufichtengrüne Robe",
+  "kind": "ausruestung",
+  "description": "Mit Miras Farbe gefärbt. Die Sternwacht findet sie zu bäuerlich. Agathe findet das gut.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 9,
+    "requiredLevel": 7,
+    "classes": [
+      "priester"
+    ],
+    "armor": 29,
+    "stats": {
+      "intellekt": 5,
+      "ausdauer": 3,
+      "eile": 3
+    },
+    "armorType": "stoff"
+  }
+}

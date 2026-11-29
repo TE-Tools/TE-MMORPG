@@ -1,0 +1,29 @@
+{
+  "id": "lederriemen",
+  "contentVersion": 1,
+  "name": "Lederriemen",
+  "profession": "leder",
+  "skill": 10,
+  "ingredients": [
+    {
+      "item": "gegerbtes-fell",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "lederriemen",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 10,
+    "gelb": 20,
+    "gruen": 30,
+    "grau": 45
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "liese-fell"
+  },
+  "tools": [],
+  "station": "Gerberei am Bach"
+}

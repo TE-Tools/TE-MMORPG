@@ -1,0 +1,10 @@
+{
+  "id": "lederbeutel",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 60,
+  "name": "Lederbeutel",
+  "kind": "sonstiges",
+  "description": "Eine Tasche mit 6 Plätzen."
+}

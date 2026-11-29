@@ -1,0 +1,12 @@
+{
+  "id": "oyun-glutfaden",
+  "contentVersion": 1,
+  "name": "Oyun Glutfaden",
+  "title": "Zunftmeister im Tal",
+  "zone": "tal-der-tausend-feuer",
+  "roles": [
+    "lehrer",
+    "haendler"
+  ],
+  "description": "Ein Kharun, der Meister aller Zünfte ausbildet. Färbt Stoffe mit Glutasche in Farben, die man sonst nicht kennt."
+}

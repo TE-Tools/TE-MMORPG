@@ -1,0 +1,15 @@
+{
+  "id": "gilde-zusammen-stark",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Zusammen stark",
+  "description": "Schließe 10 Dungeons mit einer Gildengruppe ab.",
+  "category": "gilde",
+  "points": 10,
+  "criteria": [
+    {
+      "type": "gildendungeon",
+      "count": 10
+    }
+  ]
+}

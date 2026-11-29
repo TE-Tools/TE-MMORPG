@@ -1,0 +1,15 @@
+{
+  "id": "liese-fell",
+  "contentVersion": 1,
+  "npc": "liese-fell",
+  "greetings": [
+    {
+      "text": "Ja, es riecht. Nein, man gewöhnt sich nicht daran. Was willst du lernen?"
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Wolfsfell ist dieses Jahr billig. Zu viele Wölfe. Das ist kein gutes Zeichen, aber ein gutes Geschäft."
+    }
+  ]
+}

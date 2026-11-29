@@ -1,0 +1,34 @@
+{
+  "id": "gilde-erkundung-gildenstein",
+  "contentVersion": 1,
+  "giver": "gildenverwalter-jost",
+  "turnIn": "gildenverwalter-jost",
+  "prerequisites": [
+    "gildenurkunde"
+  ],
+  "exclusiveWith": [],
+  "minGuildLevel": 2,
+  "name": "Ein Gildenstein am Weg",
+  "cadence": "taeglich",
+  "levelRange": [
+    10,
+    60
+  ],
+  "guildReputation": 150,
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "hohe-mark",
+      "place": "Falkenwehr-Ruine"
+    }
+  ],
+  "rewards": {
+    "xp": 0,
+    "copper": 200,
+    "items": []
+  },
+  "text": {
+    "intro": "Setzt einen Gildenstein an der Falkenwehr-Ruine. Dann weiß jeder Reisende, dass eure Gilde den Weg schützt.",
+    "done": "Der Stein steht. Möge er lange stehen."
+  }
+}

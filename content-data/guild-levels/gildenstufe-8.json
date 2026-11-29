@@ -1,0 +1,16 @@
+{
+  "id": "gildenstufe-8",
+  "contentVersion": 1,
+  "level": 8,
+  "reputation": 140000,
+  "unlocks": [
+    {
+      "id": "banklager-3",
+      "text": "3. Banklager"
+    },
+    {
+      "id": "gildenfest",
+      "text": "Gildenfest: Buffet für alle Mitglieder"
+    }
+  ]
+}

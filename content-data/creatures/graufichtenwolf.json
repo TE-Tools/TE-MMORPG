@@ -24,6 +24,10 @@
       "chance": 0.7,
       "min": 1,
       "max": 2
+    },
+    {
+      "item": "wolfsfell",
+      "chance": 0.5
     }
   ],
   "description": "Graue Waldwölfe. Ziehen als Rudel mit Leittier, nachts aktiver."

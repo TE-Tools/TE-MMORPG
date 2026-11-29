@@ -1,0 +1,10 @@
+{
+  "id": "rune-der-klarheit",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 40,
+  "name": "Rune der Klarheit",
+  "kind": "sonstiges",
+  "description": "Auf eine Waffe gelegt: +1 Intellekt."
+}

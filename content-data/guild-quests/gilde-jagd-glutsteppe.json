@@ -1,0 +1,34 @@
+{
+  "id": "gilde-jagd-glutsteppe",
+  "contentVersion": 1,
+  "giver": "gildenverwalter-jost",
+  "turnIn": "gildenverwalter-jost",
+  "prerequisites": [
+    "gildenurkunde"
+  ],
+  "exclusiveWith": [],
+  "minGuildLevel": 2,
+  "name": "Das Wasserloch halten",
+  "cadence": "taeglich",
+  "levelRange": [
+    16,
+    21
+  ],
+  "guildReputation": 150,
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "glutschakal",
+      "count": 15
+    }
+  ],
+  "rewards": {
+    "xp": 0,
+    "copper": 320,
+    "items": []
+  },
+  "text": {
+    "intro": "Naru Hufschlag bittet um Hilfe: Die Schakale sind zurück am Wasserloch.",
+    "done": "Die Pferde trinken. Naru lässt grüßen, kurz und knapp, wie immer."
+  }
+}

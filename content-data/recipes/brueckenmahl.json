@@ -26,5 +26,15 @@
     "item": "brueckenmahl",
     "count": 1
   },
-  "station": "Feuer am Herzposten"
+  "station": "Feuer am Herzposten",
+  "skillColors": {
+    "orange": 300,
+    "gelb": 300,
+    "gruen": 300,
+    "grau": 300
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "liesel-esch"
+  }
 }

@@ -1,0 +1,33 @@
+{
+  "id": "leinenkapuze",
+  "contentVersion": 1,
+  "name": "Leinenkapuze",
+  "profession": "schneider",
+  "skill": 20,
+  "ingredients": [
+    {
+      "item": "leinenballen",
+      "count": 2
+    },
+    {
+      "item": "leinenfaden",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "leinenkapuze",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 20,
+    "gelb": 30,
+    "gruen": 40,
+    "grau": 55
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "agathe-nadel"
+  },
+  "tools": [],
+  "station": "Webstube in Falkenrast"
+}

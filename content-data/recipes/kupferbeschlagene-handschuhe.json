@@ -1,0 +1,33 @@
+{
+  "id": "kupferbeschlagene-handschuhe",
+  "contentVersion": 1,
+  "name": "Kupferbeschlagene Handschuhe",
+  "profession": "schmied",
+  "skill": 30,
+  "ingredients": [
+    {
+      "item": "kupferbarren",
+      "count": 3
+    },
+    {
+      "item": "gegerbtes-fell",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "kupferbeschlagene-handschuhe",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 30,
+    "gelb": 40,
+    "gruen": 50,
+    "grau": 65
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "gernot-esse"
+  },
+  "tools": [],
+  "station": "Esse in Falkenrast"
+}

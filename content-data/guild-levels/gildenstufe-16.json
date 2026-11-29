@@ -1,0 +1,12 @@
+{
+  "id": "gildenstufe-16",
+  "contentVersion": 1,
+  "level": 16,
+  "reputation": 605000,
+  "unlocks": [
+    {
+      "id": "gildentitel",
+      "text": "Titel „von der Gilde …“"
+    }
+  ]
+}

@@ -18,5 +18,15 @@
     "item": "moorsuppe",
     "count": 1
   },
-  "station": "Feuer in Tobias' Hütte"
+  "station": "Feuer in Tobias' Hütte",
+  "skillColors": {
+    "orange": 200,
+    "gelb": 210,
+    "gruen": 220,
+    "grau": 235
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "tobias-mur"
+  }
 }

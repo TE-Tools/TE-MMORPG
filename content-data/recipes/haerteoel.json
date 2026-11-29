@@ -1,0 +1,33 @@
+{
+  "id": "haerteoel",
+  "contentVersion": 1,
+  "name": "Härteöl",
+  "profession": "alchemie",
+  "skill": 25,
+  "ingredients": [
+    {
+      "item": "graufichtenharz",
+      "count": 1
+    },
+    {
+      "item": "waldkraeuter",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "haerteoel",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 25,
+    "gelb": 35,
+    "gruen": 45,
+    "grau": 60
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "mira-holler"
+  },
+  "tools": [],
+  "station": "Miras Kräuterstand"
+}

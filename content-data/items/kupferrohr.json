@@ -1,0 +1,10 @@
+{
+  "id": "kupferrohr",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 20,
+  "name": "Kupferrohr",
+  "kind": "material",
+  "description": "Ein sauber gebogenes Rohr aus Kupfer."
+}

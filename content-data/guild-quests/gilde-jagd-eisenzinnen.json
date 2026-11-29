@@ -1,0 +1,34 @@
+{
+  "id": "gilde-jagd-eisenzinnen",
+  "contentVersion": 1,
+  "giver": "gildenverwalter-jost",
+  "turnIn": "gildenverwalter-jost",
+  "prerequisites": [
+    "gildenurkunde"
+  ],
+  "exclusiveWith": [],
+  "minGuildLevel": 2,
+  "name": "Die Hängebrücke",
+  "cadence": "taeglich",
+  "levelRange": [
+    20,
+    25
+  ],
+  "guildReputation": 150,
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "gratwolf",
+      "count": 15
+    }
+  ],
+  "rewards": {
+    "xp": 0,
+    "copper": 400,
+    "items": []
+  },
+  "text": {
+    "intro": "Die Wachen auf der Hängebrücke der Eisenzinnen brauchen Ruhe vor den Gratwölfen.",
+    "done": "Die Brücke ist sicher. Hulda hat einen Schluck auf eure Gilde getrunken. Einen großen."
+  }
+}

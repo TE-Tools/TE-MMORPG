@@ -1,0 +1,34 @@
+{
+  "id": "gilde-lieferung-erz",
+  "contentVersion": 1,
+  "giver": "gildenverwalter-jost",
+  "turnIn": "gildenverwalter-jost",
+  "prerequisites": [
+    "gildenurkunde"
+  ],
+  "exclusiveWith": [],
+  "minGuildLevel": 2,
+  "name": "Erz für die Halle",
+  "cadence": "taeglich",
+  "levelRange": [
+    10,
+    25
+  ],
+  "guildReputation": 150,
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "kupfererz",
+      "count": 20
+    }
+  ],
+  "rewards": {
+    "xp": 0,
+    "copper": 200,
+    "items": []
+  },
+  "text": {
+    "intro": "Die Gildenhalle braucht Erz für neue Beschläge. Zwanzig Brocken, und die Halle glänzt.",
+    "done": "Danke. Die Schmiede der Halle hat schon angefangen."
+  }
+}

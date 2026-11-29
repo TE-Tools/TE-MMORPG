@@ -1,0 +1,29 @@
+{
+  "id": "leinenballen",
+  "contentVersion": 1,
+  "name": "Leinenballen",
+  "profession": "schneider",
+  "skill": 5,
+  "ingredients": [
+    {
+      "item": "leinenfetzen",
+      "count": 3
+    }
+  ],
+  "result": {
+    "item": "leinenballen",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 5,
+    "gelb": 15,
+    "gruen": 25,
+    "grau": 40
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "agathe-nadel"
+  },
+  "tools": [],
+  "station": "Webstube in Falkenrast"
+}

@@ -18,5 +18,15 @@
     "item": "zangen-eintopf",
     "count": 1
   },
-  "station": "Herd im Gasthaus „Zur Halben Brücke“"
+  "station": "Herd im Gasthaus „Zur Halben Brücke“",
+  "skillColors": {
+    "orange": 40,
+    "gelb": 50,
+    "gruen": 60,
+    "grau": 75
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "grete-hallmann"
+  }
 }
