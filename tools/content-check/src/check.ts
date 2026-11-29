@@ -27,6 +27,11 @@ export function checkContent({ content, fileOf }: Pick<LoadResult, "content" | "
     if (id !== undefined && !ids[kind].has(id)) err(entry, `${what}: "${id}" gibt es nicht (${kind})`);
   };
 
+  /** Verweis auf eine normale Quest oder eine Gildenquest. */
+  const anyQuestRef = (entry: object, id: string, what: string) => {
+    if (!ids.quests.has(id) && !ids["guild-quests"].has(id)) err(entry, `${what}: "${id}" gibt es nicht (quests oder guild-quests)`);
+  };
+
   /** Woher bekommt man einen Gegenstand? */
   const itemHasSource = (item: string) =>
     content.creatures.some((cr) => cr.loot.some((l) => l.item === item)) ||
@@ -215,8 +220,8 @@ export function checkContent({ content, fileOf }: Pick<LoadResult, "content" | "
     for (const line of [...d.greetings, ...d.rumors]) {
       const w = line.when;
       if (!w) continue;
-      w.after?.forEach((q) => ref(d, "quests", q, "Bedingung after"));
-      w.before?.forEach((q) => ref(d, "quests", q, "Bedingung before"));
+      w.after?.forEach((q) => anyQuestRef(d, q, "Bedingung after"));
+      w.before?.forEach((q) => anyQuestRef(d, q, "Bedingung before"));
       w.race?.forEach((r) => ref(d, "races", r, "Bedingung race"));
       w.faction?.forEach((f) => ref(d, "factions", f, "Bedingung faction"));
       const both = (w.after ?? []).filter((q) => w.before?.includes(q));
@@ -229,7 +234,7 @@ export function checkContent({ content, fileOf }: Pick<LoadResult, "content" | "
 
   // --- Erfolge ------------------------------------------------------------------
   const checkCriterion = (owner: object, cr: Criterion) => {
-    if (cr.type === "quest-abschliessen") ref(owner, "quests", cr.quest, "Kriterium");
+    if (cr.type === "quest-abschliessen") anyQuestRef(owner, cr.quest, "Kriterium");
     if (cr.type === "kapitel-abschliessen") ref(owner, "story", cr.chapter, "Kriterium");
     if (cr.type === "kreaturen-toeten") ref(owner, "creatures", cr.creature, "Kriterium");
     if (cr.type === "gebiet-entdecken") ref(owner, "zones", cr.zone, "Kriterium");
