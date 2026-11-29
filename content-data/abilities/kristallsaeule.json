@@ -1,0 +1,19 @@
+{
+  "id": "kristallsaeule",
+  "contentVersion": 1,
+  "name": "Kristallsäule",
+  "class": "priester",
+  "spec": "zorn-des-lichts",
+  "level": 8,
+  "cost": {
+    "resource": "mana",
+    "amount": 8
+  },
+  "castTime": 0,
+  "cooldown": 12,
+  "movable": true,
+  "effects": "Markiert einen Kreis (8 m); nach 1 s brechen Kristalle aus dem Boden: 150 % Zaubermacht an allen Gegnern darin. Umgebung: Feuer erstickt, Eis zerbricht.",
+  "telegraph": true,
+  "role": "Gegnergruppen",
+  "description": "Element Erde: Kristalle der Sternwacht brechen aus dem Boden."
+}

@@ -143,7 +143,9 @@ Fähigkeiten der MVP-Klassen und die Elementzuordnung stehen in [KLASSEN.md](KLA
 | Fähigkeit (Beispiel) | Element | Umgebungswirkung |
 |---|---|---|
 | *Donnerstampfer* (Krieger, Erde) | Erde | 8 m um den Krieger: Feuer erstickt, Eis zerbricht, nass wird Schlamm |
-| *Flammende Säule* (Priester) | Erde (Glutkristall) | entzündet Gras und Unterholz im Kreis mit 50 % Chance je Feld |
+| *Kristallsäule* (Priester) | Erde | Kreis 8 m: Feuer erstickt, Eis zerbricht |
+| *Erdstoß* (Krieger) | Erde | Kreis 6 m: Feuer erstickt, Eis zerbricht, nass wird Schlamm |
+| *Funkenschlag* (Krieger, Beruf) | Feuer (Funke) | Haufen Äste in 3 m wird Lagerfeuer |
 | *Glutwurf* (Ezhari, später) | Feuer | Ziel und 2 Felder darum: brennt |
 | *Raureifwelle* (Rhimen, später) | Frost | Kegel 10 m: vereist, löscht Feuer |
 | *Rankengriff* (Velthari, später) | Natur | 4 m um das Ziel: bewachsen, Ziel umrankt |

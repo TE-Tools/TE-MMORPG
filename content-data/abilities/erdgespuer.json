@@ -1,0 +1,14 @@
+{
+  "id": "erdgespuer",
+  "contentVersion": 1,
+  "castTime": 0,
+  "movable": true,
+  "name": "Erdgespür",
+  "class": "krieger",
+  "spec": "beide",
+  "level": 5,
+  "cooldown": 0,
+  "effects": "Zeigt 10 min lang Erzadern und Edelsteinvorkommen in 60 m auf der Karte. Außerhalb des Kampfes.",
+  "role": "Beruf: Bergbau",
+  "description": "Element Erde."
+}

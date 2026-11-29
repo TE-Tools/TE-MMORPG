@@ -1,0 +1,18 @@
+{
+  "id": "steinwurf",
+  "contentVersion": 1,
+  "castTime": 0,
+  "movable": true,
+  "name": "Steinwurf",
+  "class": "krieger",
+  "spec": "beide",
+  "level": 4,
+  "cost": {
+    "resource": "wut",
+    "amount": 0
+  },
+  "cooldown": 10,
+  "effects": "Wirft einen Stein auf ein Ziel in 5–25 m: 50 % Waffenschaden, verlangsamt 3 s um 20 %, +5 Wut. Zieht den Gegner aus seiner Gruppe heraus.",
+  "role": "Gegner einzeln anlocken",
+  "description": "Element Erde. Zerbricht Eis am Ziel."
+}

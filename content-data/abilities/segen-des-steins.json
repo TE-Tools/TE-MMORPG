@@ -1,0 +1,18 @@
+{
+  "id": "segen-des-steins",
+  "contentVersion": 1,
+  "castTime": 0,
+  "movable": true,
+  "name": "Segen des Steins",
+  "class": "priester",
+  "spec": "beide",
+  "level": 12,
+  "cost": {
+    "resource": "mana",
+    "amount": 4
+  },
+  "cooldown": 0,
+  "effects": "Alle Gruppenmitglieder in 30 m: +5 % Intellekt und +3 % Rüstung für 60 min. Nicht stapelbar.",
+  "role": "Gruppenstärkung",
+  "description": "Element Erde."
+}

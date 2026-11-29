@@ -1,7 +1,7 @@
 {
-  "id": "zornesglut",
+  "id": "sternenzorn",
   "contentVersion": 1,
-  "name": "Zornesglut",
+  "name": "Sternenzorn",
   "class": "priester",
   "spec": "zorn-des-lichts",
   "level": 10,
@@ -9,5 +9,6 @@
   "cooldown": 120,
   "movable": true,
   "effects": "15 s lang erzeugen alle Zauber doppelt so viele Funken.",
-  "role": "Großer Schadensmoment"
+  "role": "Großer Schadensmoment",
+  "description": "Element Erde: das Licht des Sternensteins."
 }

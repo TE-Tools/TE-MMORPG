@@ -1,0 +1,17 @@
+{
+  "id": "segen-der-ernte",
+  "contentVersion": 1,
+  "castTime": 0,
+  "movable": true,
+  "name": "Segen der Ernte",
+  "class": "priester",
+  "spec": "beide",
+  "level": 8,
+  "cost": {
+    "resource": "mana",
+    "amount": 5
+  },
+  "cooldown": 300,
+  "effects": "Die nächsten 5 Sammelaktionen der Gruppe in 20 m gehen 30 % schneller und bringen mit 25 % Chance einen Rohstoff mehr.",
+  "role": "Beruf: Sammeln"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ruhe-am-feuer",
+  "contentVersion": 1,
+  "castTime": 0,
+  "movable": true,
+  "name": "Ruhe am Feuer",
+  "class": "priester",
+  "spec": "beide",
+  "level": 15,
+  "cooldown": 1800,
+  "effects": "An einem Lagerfeuer: Der Erfahrungsbonus aller Gruppenmitglieder in 5 m hält 15 min länger.",
+  "role": "Beruf: Lagerfeuer"
+}

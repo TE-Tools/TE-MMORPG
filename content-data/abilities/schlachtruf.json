@@ -1,0 +1,18 @@
+{
+  "id": "schlachtruf",
+  "contentVersion": 1,
+  "castTime": 0,
+  "movable": true,
+  "name": "Schlachtruf",
+  "class": "krieger",
+  "spec": "beide",
+  "level": 12,
+  "cost": {
+    "resource": "wut",
+    "amount": 10
+  },
+  "cooldown": 0,
+  "effects": "Alle Gruppenmitglieder in 30 m: +5 % Ausdauer für 60 min. Nicht stapelbar.",
+  "role": "Gruppenstärkung",
+  "description": "Element Erde: der Boden bebt leise unter dem Ruf."
+}

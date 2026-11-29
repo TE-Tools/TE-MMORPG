@@ -1,0 +1,14 @@
+{
+  "id": "funkenschlag",
+  "contentVersion": 1,
+  "castTime": 1.5,
+  "movable": false,
+  "name": "Funkenschlag",
+  "class": "krieger",
+  "spec": "beide",
+  "level": 3,
+  "cooldown": 60,
+  "effects": "Schlägt Stahl auf Stein und entzündet einen Haufen Äste in 3 m: ein Lagerfeuer ohne Feuerstein.",
+  "role": "Beruf: Lagerfeuer, Kochen",
+  "description": "E32: Äste + Funke = Lagerfeuer."
+}

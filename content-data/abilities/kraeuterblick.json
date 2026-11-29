@@ -1,0 +1,13 @@
+{
+  "id": "kraeuterblick",
+  "contentVersion": 1,
+  "castTime": 0,
+  "movable": true,
+  "name": "Kräuterblick",
+  "class": "priester",
+  "spec": "beide",
+  "level": 5,
+  "cooldown": 0,
+  "effects": "Zeigt 10 min lang Kräuterstellen in 60 m auf der Karte. Außerhalb des Kampfes.",
+  "role": "Beruf: Kräuterkunde"
+}

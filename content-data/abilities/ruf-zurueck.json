@@ -1,0 +1,17 @@
+{
+  "id": "ruf-zurueck",
+  "contentVersion": 1,
+  "castTime": 8,
+  "movable": false,
+  "name": "Ruf zurück",
+  "class": "priester",
+  "spec": "beide",
+  "level": 10,
+  "cost": {
+    "resource": "mana",
+    "amount": 20
+  },
+  "cooldown": 0,
+  "effects": "Belebt einen toten Verbündeten mit 30 % Leben und Mana wieder. Nur außerhalb des Kampfes.",
+  "role": "Wiederbelebung"
+}

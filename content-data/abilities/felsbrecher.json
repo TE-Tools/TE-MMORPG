@@ -1,0 +1,14 @@
+{
+  "id": "felsbrecher",
+  "contentVersion": 1,
+  "castTime": 2,
+  "movable": false,
+  "name": "Felsbrecher",
+  "class": "krieger",
+  "spec": "beide",
+  "level": 8,
+  "cooldown": 30,
+  "effects": "Zerschlägt einen Felsbrocken oder eine Steinsperre. Beim Abbauen einer Erzader 30 % Chance auf +1 Erz.",
+  "role": "Beruf: Bergbau, Wege öffnen",
+  "description": "Element Erde."
+}

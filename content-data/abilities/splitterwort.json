@@ -1,7 +1,7 @@
 {
-  "id": "sengendes-wort",
+  "id": "splitterwort",
   "contentVersion": 1,
-  "name": "Sengendes Wort",
+  "name": "Splitterwort",
   "class": "priester",
   "spec": "zorn-des-lichts",
   "level": 2,
@@ -13,5 +13,6 @@
   "cooldown": 0,
   "movable": true,
   "effects": "150 % Zaubermacht über 18 s; jeder Tick 10 % Chance auf +1 Funke.",
-  "role": "Schaden beim Laufen"
+  "role": "Schaden beim Laufen",
+  "description": "Element Erde: feine Kristallsplitter in der Wunde, die nachglühen."
 }

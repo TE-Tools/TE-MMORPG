@@ -24,7 +24,7 @@ Vier Spielweisen, die sich **wirklich unterschiedlich anfühlen**, nicht nur and
 - **Globale Abklingzeit:** 1,5 Sekunden nach fast jeder Fähigkeit. Eile verkürzt sie bis auf 1,0 s.
 - **Gefahrenzonen (Telegraphs):** Jede Fläche, die Schaden macht, wird **vorher am Boden angezeigt**
   (Form, Größe, Zeit bis zum Einschlag), egal ob vom Boss oder vom Spieler. Auch die Flächen der
-  Spieler (z. B. *Flammende Säule*) sind für die eigene Gruppe sichtbar. Alle Gefahrenzonen sind
+  Spieler (z. B. *Kristallsäule*) sind für die eigene Gruppe sichtbar. Alle Gefahrenzonen sind
   Datensätze (`telegraph: true` bei den Bossmechaniken), damit Anhänger-NPCs später darauf
   reagieren können.
 - **Unterbrechen:** Beide Klassen können unterbrechen. Das ist im Dungeon Pflicht
@@ -212,18 +212,73 @@ Wer zu viel *Rasches Licht* benutzt, hat im letzten Drittel kein Mana mehr.
 | Fähigkeit | Stufe | Kosten | Zauberzeit / Abklingzeit | Wirkung | Rolle in der Gruppe |
 |---|---|---|---|---|---|
 | **Lichtschlag** (beide) | 1 | 3 % | 1,5 s / – | 100 % Zaubermacht, **+1 Funke**. | Grundzauber, Funken aufbauen |
-| **Sengendes Wort** | 2 | 4 % | sofort / – | 150 % Zaubermacht über 18 s. Jeder Schadenstick hat 10 % Chance auf +1 Funke. **Im Laufen wirkbar.** | Schaden beim Laufen |
+| **Splitterwort** | 2 | 4 % | sofort / – | 150 % Zaubermacht über 18 s. Jeder Schadenstick hat 10 % Chance auf +1 Funke. **Im Laufen wirkbar.** | Schaden beim Laufen |
 | **Lichtlanze** | 3 | 6 % | 2,5 s / 8 s | 250 % Zaubermacht, **+2 Funken**. | Großer Zauber, Stillstehen nötig |
 | **Lichtschild** (beide) | 4 | 6 % | sofort / 6 s | wie oben | Sich selbst oder andere schützen |
 | **Strahl des Urteils** | 5 | 3 Funken | sofort / – | 320 % Zaubermacht. | Entladung, auch im Laufen |
 | **Gebot des Schweigens** | 6 | 3 % | sofort / 20 s | Unterbricht einen Zauber auf 30 m. | Unterbrechen aus der Ferne |
 | **Lichtschritt** (beide) | 7 | 2 % | sofort / 30 s | wie oben | Ausweichen |
-| **Flammende Säule** | 8 | 8 % | sofort / 12 s | Markiert einen Kreis (8 m), nach 1 s Einschlag: 150 % Zaubermacht an allen Gegnern darin. **Eigener Telegraph**, für die Gruppe sichtbar. | Gruppen von Gegnern |
-| **Zornesglut** | 10 | – | sofort / 2 min | 15 s lang erzeugen alle Zauber doppelt so viele Funken. | Großer Schadensmoment |
+| **Kristallsäule** | 8 | 8 % | sofort / 12 s | Markiert einen Kreis (8 m), nach 1 s brechen Kristalle aus dem Boden: 150 % Zaubermacht an allen Gegnern darin. **Eigener Telegraph**, für die Gruppe sichtbar. | Gruppen von Gegnern |
+| **Sternenzorn** | 10 | – | sofort / 2 min | 15 s lang erzeugen alle Zauber doppelt so viele Funken. | Großer Schadensmoment |
 
-**Spielablauf:** *Sengendes Wort* auf das Ziel, mit *Lichtschlag* und *Lichtlanze* Funken bauen,
+**Spielablauf:** *Splitterwort* auf das Ziel, mit *Lichtschlag* und *Lichtlanze* Funken bauen,
 bei 3 Funken *Strahl des Urteils*. Der Reiz: *Lichtlanze* ist stark, aber man muss stillstehen.
 Kommt eine Gefahrenzone, lieber *Strahl des Urteils* im Laufen entladen.
+
+## Fähigkeitenleiste je Spezialisierung (E34, 29.11.2026)
+
+> **E34 (Thomas):** bis etwa **16 Fähigkeiten** je Klasse, davon **6–8 für den Kampf**, **2–4 für
+> Berufe**, der Rest Stärkungen und Sonstiges. Beim Heiler zählen Heilzauber als Kampffähigkeiten.
+> **Element der Menschen ist Erde (E31).** Deshalb heißen drei Priesterzauber jetzt anders:
+> *Flammende Säule* → **Kristallsäule**, *Sengendes Wort* → **Splitterwort**, *Zornesglut* →
+> **Sternenzorn**. Die Lichtmagie der Priester von Aldren kommt aus den Kristallen der Sternwacht.
+
+**Passen Krieger und Priester zu den Menschen (Erde)?** Ja, mit kleinen Änderungen:
+- **Krieger:** passt sehr gut. Stein, Staub und Schwere sind Kern des Kriegers: *Felsenhieb*,
+  *Erdstoß*, *Steinwurf*. Rolle und Wut bleiben.
+- **Priester:** passt, wenn sein Licht aus **Kristall und Stein** kommt statt aus Feuer. Heilung,
+  Schilde und Kristallsäule wirken wie Edelsteine, die Licht sammeln. Der Name „Priester“ bleibt.
+- Später für die Menschen: **Paladin** (Steinwächter mit Hammer) und **Magier** (Kristallmagie).
+
+Neue Fähigkeiten (Daten in `content-data/abilities`): *Steinwurf*, *Schlachtruf*, *Erdgespür*,
+*Felsbrecher*, *Funkenschlag* (Krieger); *Segen des Steins*, *Ruf zurück*, *Steinschwere*,
+*Kräuterblick*, *Segen der Ernte*, *Ruhe am Feuer* (Priester).
+
+### Krieger – Schutz (16)
+| Bereich | Fähigkeiten |
+|---|---|
+| Kampf (7) | Felsenhieb (1), Ansturm (1), Erdstoß (1, ab Stufe 4 ersetzt durch **Donnerstampfer** auf derselben Taste), Schildschlag (1), Steinwurf (4), Kehlschlag (6), Rache (7) |
+| Stärkung und Sonstiges (6) | Schutzhaltung (1), Spott (3), Schildblock (5), Herausforderungsruf (8), Letztes Bollwerk (10), Schlachtruf (12) |
+| Berufe (3) | Funkenschlag (3, Lagerfeuer), Erdgespür (5, Bergbau), Felsbrecher (8, Bergbau) |
+
+### Krieger – Waffen (16)
+| Bereich | Fähigkeiten |
+|---|---|
+| Kampf (8) | Felsenhieb (1), Ansturm (1), Erdstoß (1), Tödlicher Stoß (1), Steinwurf (4), Wirbelwind (4), Kehlschlag (6), Hinrichten (7) |
+| Stärkung und Sonstiges (5) | Kampfhaltung (1), Kniesehne (3), Schlachtrausch (8), Zweiter Atem (10), Schlachtruf (12) |
+| Berufe (3) | Funkenschlag (3), Erdgespür (5), Felsbrecher (8) |
+
+### Priester – Heilung (16)
+| Bereich | Fähigkeiten |
+|---|---|
+| Kampf (8) | Lichtschlag (1), Linderndes Licht (1), Erneuerung (2), Rasches Licht (3), Lichtschild (4), Läuterung (5), Gebetskreis (6), Steinschwere (6) |
+| Stärkung und Sonstiges (5) | Lichtschritt (7), Stille Andacht (10), Ruf zurück (10), Segen des Steins (12), Gebot des Schweigens (später auch für Heilung, Stufe 14) |
+| Berufe (3) | Kräuterblick (5, Kräuterkunde), Segen der Ernte (8, Sammeln), Ruhe am Feuer (15, Lagerfeuer) |
+
+### Priester – Zorn des Lichts (16)
+| Bereich | Fähigkeiten |
+|---|---|
+| Kampf (8) | Lichtschlag (1), Splitterwort (2), Lichtlanze (3), Strahl des Urteils (5), Gebot des Schweigens (6), Steinschwere (6), Kristallsäule (8), Sternenzorn (10) |
+| Stärkung und Sonstiges (5) | Lichtschild (4), Lichtschritt (7), Ruf zurück (10), Segen des Steins (12), Stille Andacht (10) |
+| Berufe (3) | Kräuterblick (5), Segen der Ernte (8), Ruhe am Feuer (15) |
+
+**Leiste:** Tasten 1–8 für Kampf, Shift+1–5 (oder eine zweite Leiste) für Stärkungen, Berufe auf
+einer eigenen kleinen Leiste neben der Karte. So bleibt die Hauptleiste übersichtlich.
+
+**Andere Völker (später):** Dieselben Grundklassen, aber mit dem Element des Volkes (Vorschlag,
+Rückfrage an Thomas in STORY.md): Der Krieger der Ezhari hat statt *Erdstoß* einen *Glutstoß*, der
+Gras entzündet; der Krieger der Rhimen einen *Froststoß*, der den Boden vereist; der Borkenhüter
+der Velthari einen *Wurzelstoß*, der Gegner festhält. Zahlen und Rolle bleiben gleich.
 
 ## Wie sich die Klassen unterscheiden (Kurzprüfung)
 
@@ -250,7 +305,7 @@ Kommt eine Gefahrenzone, lieber *Strahl des Urteils* im Laufen entladen.
 | Schutz | *Schildmauer:* Schildblock hat 3 Ladungen. | *Vergeltung:* Rache trifft bis zu 3 Gegner. | *Wacht:* Spott auf einen Verbündeten lenkt 30 % seines Schadens 6 s lang auf dich. |
 | Waffen | *Blutgier:* Tödlicher Stoß heilt dich um 5 % deines Lebens. | *Schwungkraft:* Wirbelwind kostet nach einem Tödlichen Stoß nur die Hälfte. | *Henker:* Hinrichten geht schon ab 30 % Leben. |
 | Heilung | *Fürsorge:* Erneuerung springt beim Ablaufen auf einen verletzten Verbündeten über. | *Andacht:* Linderndes Licht senkt die Kosten deines nächsten Rasches Licht um 50 %. | *Schutzpatron:* Lichtschild hat keine 15-s-Sperre mehr auf demselben Ziel, kostet aber mehr. |
-| Zorn des Lichts | *Lichtfluss:* Lichtlanze kann im Laufen gewirkt werden, macht dann aber 30 % weniger. | *Gleißen:* Strahl des Urteils trifft auch 2 Gegner neben dem Ziel. | *Glut:* Sengendes Wort springt beim Tod des Ziels auf den nächsten Gegner über. |
+| Zorn des Lichts | *Lichtfluss:* Lichtlanze kann im Laufen gewirkt werden, macht dann aber 30 % weniger. | *Gleißen:* Strahl des Urteils trifft auch 2 Gegner neben dem Ziel. | *Glut:* Splitterwort springt beim Tod des Ziels auf den nächsten Gegner über. |
 
 - Später kommen je Volk Unterschiede hinzu (z. B. Priester der Velthari als Naturkult, siehe
   STORY.md). Die Grundfähigkeiten bleiben gleich, Aussehen und Name der Zauber ändern sich.
@@ -260,5 +315,5 @@ Kommt eine Gefahrenzone, lieber *Strahl des Urteils* im Laufen entladen.
 Die Tabellen sind so aufgebaut, dass jede Zeile ein Datensatz werden kann: `id`, `name`, `class`,
 `spec` (oder „beide“), `level`, `cost` (`{ resource, amount }`, Mana in % des Grundmanas, Funken
 als eigene Ressource), `castTime`, `cooldown`, `charges`, `movable` (im Laufen wirkbar),
-`requires` (z. B. „nach Block“, „Ziel unter 20 %“), `telegraph` (für *Flammende Säule*) und
+`requires` (z. B. „nach Block“, „Ziel unter 20 %“), `telegraph` (für *Kristallsäule*) und
 `effects`.

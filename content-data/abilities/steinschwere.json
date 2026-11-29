@@ -1,0 +1,18 @@
+{
+  "id": "steinschwere",
+  "contentVersion": 1,
+  "castTime": 0,
+  "movable": true,
+  "name": "Steinschwere",
+  "class": "priester",
+  "spec": "beide",
+  "level": 6,
+  "cost": {
+    "resource": "mana",
+    "amount": 3
+  },
+  "cooldown": 15,
+  "effects": "Ein Gegner in 30 m wird 6 s um 40 % verlangsamt. Auf nassem Boden entsteht zusätzlich Schlamm.",
+  "role": "Gegner bremsen, Abstand halten",
+  "description": "Element Erde."
+}
