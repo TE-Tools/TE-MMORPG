@@ -1,0 +1,25 @@
+{
+  "id": "robe-des-stillen-rats",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 27735,
+  "name": "Robe des Stillen Rats",
+  "kind": "ausruestung",
+  "description": "Grau, mit vier Toren. Jetzt ein Siegeszeichen.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 43,
+    "requiredLevel": 41,
+    "classes": [
+      "priester"
+    ],
+    "armor": 102,
+    "stats": {
+      "intellekt": 35,
+      "ausdauer": 23,
+      "willenskraft": 19
+    },
+    "armorType": "stoff"
+  }
+}

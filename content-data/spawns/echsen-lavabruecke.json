@@ -1,0 +1,14 @@
+{
+  "id": "echsen-lavabruecke",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "graue-tiefen",
+  "creature": "tiefenechse",
+  "position": {
+    "x": 1200,
+    "y": 400,
+    "z": -200
+  },
+  "count": 8,
+  "wanderRadius": 130
+}

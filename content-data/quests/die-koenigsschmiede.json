@@ -1,0 +1,28 @@
+{
+  "id": "die-koenigsschmiede",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-graue-tiefen",
+  "prerequisites": [
+    "der-ahnenamboss"
+  ],
+  "name": "Die Königsschmiede",
+  "level": 40,
+  "giver": "aldrun-felsherz",
+  "turnIn": "brynja-erzklang",
+  "objectives": [
+    {
+      "type": "dungeon-betreten",
+      "dungeon": "koenigsschmiede"
+    }
+  ],
+  "text": {
+    "intro": "Der Weg in die Königsschmiede führt am Schmiedegang vorbei. Gorvald hat ihn mit Söldnern besetzt. Kämpft euch durch. Brynja geht voran.",
+    "done": "Der Amboss steht. Gorvald ist entkommen, durch einen Riss, wie die anderen. Aber jetzt wissen wir alles: Severin, Maerith, Qorin, Gorvald. Der Stille Rat. Halvard ruft wieder alle zum Brückenmarkt."
+  },
+  "rewards": {
+    "xp": 28900,
+    "copper": 4800,
+    "items": []
+  }
+}

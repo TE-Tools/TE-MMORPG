@@ -1,0 +1,25 @@
+{
+  "id": "gorvalds-ratskrone",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 27735,
+  "name": "Gorvalds Ratskrone",
+  "kind": "ausruestung",
+  "description": "Er hat sie selbst geschmiedet. Auf dem Amboss, den er zerschlagen wollte.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 43,
+    "requiredLevel": 41,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 461,
+    "stats": {
+      "staerke": 35,
+      "ausdauer": 21,
+      "wucht": 14
+    },
+    "armorType": "platte"
+  }
+}

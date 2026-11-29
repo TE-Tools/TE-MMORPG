@@ -1,0 +1,10 @@
+{
+  "id": "magmastein",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 50,
+  "name": "Magmastein",
+  "kind": "material",
+  "description": "Ein Stein, der von innen glüht. Durgen-Schmiede härten damit Klingen."
+}

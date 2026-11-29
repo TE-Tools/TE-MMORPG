@@ -1,0 +1,26 @@
+{
+  "id": "maeriths-dornenkrone-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 36056,
+  "name": "Maeriths Dornenkrone (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Eine Krone aus Silberrinde und Dorn. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 45,
+    "requiredLevel": 43,
+    "classes": [
+      "priester"
+    ],
+    "armor": 96,
+    "stats": {
+      "intellekt": 37,
+      "ausdauer": 25,
+      "willenskraft": 20
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "maeriths-dornenkrone"
+}

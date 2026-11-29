@@ -1,0 +1,10 @@
+{
+  "id": "echsenfleisch",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 44,
+  "name": "Tiefenechsenfleisch",
+  "kind": "material",
+  "description": "Zäh, aber nahrhaft. Durgen schwören darauf."
+}

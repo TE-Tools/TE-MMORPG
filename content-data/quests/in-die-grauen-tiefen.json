@@ -1,0 +1,32 @@
+{
+  "id": "in-die-grauen-tiefen",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-graue-tiefen",
+  "prerequisites": [
+    "die-glutgrotte"
+  ],
+  "name": "In die Grauen Tiefen",
+  "level": 36,
+  "giver": "orla-kaldrun",
+  "turnIn": "kessa-lavaschritt",
+  "objectives": [
+    {
+      "type": "teleportieren",
+      "teleport": "eisenzinnen-graue-tiefen"
+    },
+    {
+      "type": "sprechen",
+      "npc": "kessa-lavaschritt"
+    }
+  ],
+  "text": {
+    "intro": "Der König liegt im Sterben, und zwei Thane streiten um die Krone. Einer davon ist Gorvald Eisenhand. Er hat mir einmal angeboten, meine Grabung zu bezahlen. Ich habe abgelehnt. Caldris nicht. Geh in die Tiefen. Kessa vom Bund bringt dich zum König.",
+    "done": "Orla schickt dich? Die Welt steht kopf. Komm, der König hat nicht mehr viel Zeit, und er will dich sehen."
+  },
+  "rewards": {
+    "xp": 26000,
+    "copper": 3888,
+    "items": []
+  }
+}

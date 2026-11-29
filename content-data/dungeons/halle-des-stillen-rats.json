@@ -1,0 +1,224 @@
+{
+  "id": "halle-des-stillen-rats",
+  "contentVersion": 1,
+  "name": "Die Halle des Stillen Rats",
+  "zone": "halle-des-stillen-rats",
+  "chapter": "akt2-finale",
+  "groupSize": {
+    "min": 10,
+    "max": 10
+  },
+  "difficulties": [
+    "normal",
+    "heroisch"
+  ],
+  "bosses": [
+    {
+      "id": "rat-severin",
+      "name": "Hochmagister Severin Aurel",
+      "story": "Er verteidigt das Tor zum Sternenstein mit allen Kreisen der Sternwacht.",
+      "mechanics": [
+        {
+          "id": "kreisnetz",
+          "name": "Kreisnetz",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Teleportkreise überziehen den Boden; wer darin steht, wird an eine zufällige Stelle geschickt."
+        },
+        {
+          "id": "kristallbrand",
+          "name": "Kristallbrand",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Zwei Spieler brennen; ihre Flammen springen über, wenn sie zu nah stehen."
+        },
+        {
+          "id": "sternenstein-ruf",
+          "name": "Ruf des Sternensteins",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Severin zieht Kraft aus dem Siegel; fünf Spieler müssen die Kreise um das Tor besetzen."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "severins-sternenstab",
+          "schild-der-sternwacht",
+          "handschuhe-der-kreise"
+        ],
+        "heroisch": [
+          "severins-sternenstab-heroisch",
+          "schild-der-sternwacht-heroisch",
+          "handschuhe-der-kreise-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "rat-maerith",
+      "name": "Maerith Silberrinde",
+      "story": "Sie hat das Tor zum Mutterbaum mit Dornen überwuchert.",
+      "mechanics": [
+        {
+          "id": "dornenwall",
+          "name": "Dornenwall",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Dornenwände wachsen und teilen den Raum."
+        },
+        {
+          "id": "moorlichtfeuer",
+          "name": "Moorlichtfeuer",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Brennende Linien, die sich in Richtung der Heiler bewegen."
+        },
+        {
+          "id": "wurzelfluch",
+          "name": "Wurzelfluch",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Spieler, die zu lange stillstehen, werden festgewurzelt; Läuterung löst den Fluch."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "maeriths-dornenkrone",
+          "klinge-aus-silberrinde",
+          "moorlicht-amulett"
+        ],
+        "heroisch": [
+          "maeriths-dornenkrone-heroisch",
+          "klinge-aus-silberrinde-heroisch",
+          "moorlicht-amulett-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "rat-qorin",
+      "name": "Qorin Rauchzunge",
+      "story": "Er verteidigt das Tor zum Ewigen Feuer mit kaltem Rauch.",
+      "mechanics": [
+        {
+          "id": "kalter-rauch",
+          "name": "Kalter Rauch",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Rauchwolken füllen Teile der Halle; darin sieht man keine Gefahrenzonen."
+        },
+        {
+          "id": "luegenwort",
+          "name": "Lügenwort",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Ein Spieler sieht seine Verbündeten als Feinde und greift sie an; Unterbrechen beendet es."
+        },
+        {
+          "id": "rauchschlangen-rat",
+          "name": "Rauchschlangen",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Schlangen aus kaltem Rauch kriechen auf markierten Bahnen; jede, die das Tor erreicht, stärkt Qorin."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "qorins-rauchklinge",
+          "mantel-des-beraters",
+          "beinkleid-des-kalten-rauchs"
+        ],
+        "heroisch": [
+          "qorins-rauchklinge-heroisch",
+          "mantel-des-beraters-heroisch",
+          "beinkleid-des-kalten-rauchs-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "rat-gorvald",
+      "name": "Thane Gorvald Eisenhand",
+      "story": "Der Kopf des Rats, am Tor zum Ahnenamboss.",
+      "mechanics": [
+        {
+          "id": "thronbeben",
+          "name": "Thronbeben",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Der Boden bebt in Wellen vom Thron aus."
+        },
+        {
+          "id": "eisenschwur",
+          "name": "Eisenschwur",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Stapelnde Schwächung auf dem Tank; Tankwechsel nötig."
+        },
+        {
+          "id": "ambosshall",
+          "name": "Ambosshall",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Jeder Hammerschlag hallt nach und trifft zwei Sekunden später dieselbe Stelle erneut."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "ratsschild-der-tiefen",
+          "gorvalds-ratskrone",
+          "robe-des-stillen-rats"
+        ],
+        "heroisch": [
+          "ratsschild-der-tiefen-heroisch",
+          "gorvalds-ratskrone-heroisch",
+          "robe-des-stillen-rats-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "der-stille-rat",
+      "name": "Der Stille Rat",
+      "story": "Alle vier zusammen, am runden Tisch. Sie öffnen gemeinsam die vier Tore.",
+      "mechanics": [
+        {
+          "id": "vier-tore-rat",
+          "name": "Vier Tore",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Die vier Tore öffnen sich nacheinander; jedes Tor bringt die Mechanik seines Ratsmitglieds zurück."
+        },
+        {
+          "id": "gemeinsamer-schwur",
+          "name": "Gemeinsamer Schwur",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Solange zwei Ratsmitglieder nah beieinander stehen, heilen sie sich gegenseitig."
+        },
+        {
+          "id": "das-siegel-bricht",
+          "name": "Das Siegel bricht",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Bei 20 % beginnt ein Siegel zu brechen; die Gruppe muss sich auf vier Plattformen verteilen und es halten."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "klinge-der-vier-tore",
+          "stab-der-vier-tore",
+          "panzer-der-vier-voelker",
+          "siegel-des-bundes"
+        ],
+        "heroisch": [
+          "klinge-der-vier-tore-heroisch",
+          "stab-der-vier-tore-heroisch",
+          "panzer-der-vier-voelker-heroisch",
+          "siegel-des-bundes-heroisch"
+        ],
+        "mythisch": []
+      }
+    }
+  ]
+}

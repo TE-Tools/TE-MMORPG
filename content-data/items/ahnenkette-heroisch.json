@@ -1,0 +1,27 @@
+{
+  "id": "ahnenkette-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 17482,
+  "name": "Ahnenkette (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Jedes Glied ein Name. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 43,
+    "requiredLevel": 41,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 20,
+      "wucht": 10,
+      "eile": 10
+    },
+    "effect": {
+      "id": "ahnenurteil",
+      "text": "Wer dich angreift, wird 6 s lang von den Ahnen geprüft und erleidet 5 % mehr Schaden."
+    }
+  },
+  "heroicOf": "ahnenkette"
+}

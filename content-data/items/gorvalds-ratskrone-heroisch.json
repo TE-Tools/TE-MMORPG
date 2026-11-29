@@ -1,0 +1,26 @@
+{
+  "id": "gorvalds-ratskrone-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 36056,
+  "name": "Gorvalds Ratskrone (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Er hat sie selbst geschmiedet. Auf dem Amboss, den er zerschlagen wollte. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 45,
+    "requiredLevel": 43,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 481,
+    "stats": {
+      "staerke": 42,
+      "ausdauer": 25,
+      "wucht": 17
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "gorvalds-ratskrone"
+}

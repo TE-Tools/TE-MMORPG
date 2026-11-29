@@ -1,0 +1,36 @@
+{
+  "id": "thanenschild-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 17482,
+  "name": "Thanenschild (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Der Schild eines Thane, der König werden wollte. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 43,
+    "requiredLevel": 41,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 564,
+    "stats": {
+      "staerke": 14,
+      "ausdauer": 18,
+      "standfestigkeit": 8
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    },
+    "effect": {
+      "id": "eisenhand",
+      "text": "Alle 30 s ist dein nächster Schlag oder Zauber garantiert kritisch."
+    }
+  },
+  "heroicOf": "thanenschild"
+}

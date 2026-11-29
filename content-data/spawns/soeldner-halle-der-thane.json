@@ -1,0 +1,14 @@
+{
+  "id": "soeldner-halle-der-thane",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "graue-tiefen",
+  "creature": "eisenhand-soeldner",
+  "position": {
+    "x": -700,
+    "y": 900,
+    "z": -200
+  },
+  "count": 8,
+  "wanderRadius": 110
+}

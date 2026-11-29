@@ -1,0 +1,26 @@
+{
+  "id": "ambosswart-kel",
+  "contentVersion": 1,
+  "npc": "ambosswart-kel",
+  "greetings": [
+    {
+      "text": "Fass nichts an. Das hier ist älter als dein Volk."
+    },
+    {
+      "text": "Der Amboss klingt wieder rein. Hörst du es? Nein? Dann hörst du nicht richtig zu.",
+      "when": {
+        "after": [
+          "ambossgeister"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Runa Hammerschlag in den Eisenzinnen hat eine Klinge aus drei Völkern geschmiedet, sagt man. Ich will sie sehen. Ich will sie nicht mögen. Ich werde sie mögen."
+    },
+    {
+      "text": "Wenn der Amboss bricht, bricht etwas Größeres. Das sagen die Ahnen. Gorvald hat sie nie gehört."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "ambosswart-kel",
+  "contentVersion": 1,
+  "name": "Ambosswart Kel",
+  "title": "Hüter der Königsschmiede",
+  "zone": "graue-tiefen",
+  "roles": [
+    "questgeber",
+    "haendler"
+  ],
+  "description": "Ein stämmiger Schmied, der die Königsschmiede hütet. Spricht nur über Metall und den König, und über beides mit Ehrfurcht."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "moorlicht-amulett",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 27735,
+  "name": "Moorlicht-Amulett",
+  "kind": "ausruestung",
+  "description": "Ein gefangenes Irrlicht.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 43,
+    "requiredLevel": 41,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 21,
+      "wucht": 11,
+      "eile": 11
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "handschuhe-des-verrats",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 13448,
+  "name": "Handschuhe des Verrats",
+  "kind": "ausruestung",
+  "description": "Sie haben eine Krone gewollt.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 41,
+    "requiredLevel": 39,
+    "classes": [
+      "priester"
+    ],
+    "armor": 69,
+    "stats": {
+      "intellekt": 19,
+      "ausdauer": 13,
+      "eile": 11
+    },
+    "armorType": "stoff"
+  }
+}

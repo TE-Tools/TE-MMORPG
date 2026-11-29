@@ -1,0 +1,46 @@
+{
+  "id": "akt2-finale",
+  "contentVersion": 1,
+  "name": "Akt II, Finale: Die Halle des Stillen Rats",
+  "act": "akt-2",
+  "race": "mensch-aldren",
+  "levelRange": [
+    40,
+    40
+  ],
+  "zones": [
+    "halle-des-stillen-rats",
+    "hohe-mark"
+  ],
+  "mainQuests": [
+    "der-stille-rat",
+    "die-halle-des-stillen-rats"
+  ],
+  "climaxDungeon": "halle-des-stillen-rats",
+  "chronicleHint": "Der Stille Rat ist zerschlagen, aber ein Hauptsiegel ist gebrochen. Ein großes Tor führt in das Land der Pfortenbauer.",
+  "summary": "Die vier Völker stellen den Stillen Rat in seiner Halle zwischen den vier Hauptsiegeln. Sie zerschlagen ihn, doch ein Siegel bricht, und ein Tor in das Land der Pfortenbauer öffnet sich.",
+  "cutscenes": [
+    {
+      "id": "szene-der-runde-tisch",
+      "name": "Der runde Tisch",
+      "trigger": {
+        "type": "ort-erreicht",
+        "zone": "halle-des-stillen-rats",
+        "place": "Runder Tisch"
+      },
+      "group": true,
+      "summary": "Severin, Maerith, Qorin und Gorvald sitzen am runden Tisch. Severin steht auf, höflich wie immer: „Wir haben auf Sie gewartet. Bitte, setzen Sie sich. Es ist ohnehin zu spät.“"
+    },
+    {
+      "id": "szene-das-grosse-tor",
+      "name": "Das große Tor",
+      "trigger": {
+        "type": "boss-besiegt",
+        "dungeon": "halle-des-stillen-rats",
+        "boss": "der-stille-rat"
+      },
+      "group": true,
+      "summary": "Ein Siegel bricht mit einem Laut wie Glas. Hinter der Halle öffnet sich ein Tor so groß wie eine Stadt. Dahinter: Türme aus hellem Stein, eine Stadt aus Glas, schwebende Gärten."
+    }
+  ]
+}

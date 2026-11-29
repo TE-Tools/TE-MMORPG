@@ -1,0 +1,146 @@
+{
+  "id": "koenigsschmiede",
+  "contentVersion": 1,
+  "name": "Die Königsschmiede",
+  "zone": "koenigsschmiede",
+  "chapter": "akt2-graue-tiefen",
+  "groupSize": {
+    "min": 5,
+    "max": 5
+  },
+  "difficulties": [
+    "normal",
+    "heroisch"
+  ],
+  "bosses": [
+    {
+      "id": "schmiedemeister-hargrim",
+      "name": "Schmiedemeister Hargrim",
+      "story": "Gorvalds Schmied, der den Amboss zum Glühen bringt.",
+      "mechanics": [
+        {
+          "id": "gluehendes-eisen",
+          "name": "Glühendes Eisen",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Ein Spieler wird markiert und verbrennt; er muss zum Kühlbecken."
+        },
+        {
+          "id": "hammerwurf",
+          "name": "Hammerwurf",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Hargrim wirft seinen Hammer in einer Linie; er kehrt zurück."
+        },
+        {
+          "id": "funkenschmiede",
+          "name": "Funkenschmiede",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Jeder Schlag auf den Amboss sprüht Funken auf markierte Kreise; je länger der Kampf, desto mehr."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "hargrims-hammer",
+          "schmiedepanzer-der-tiefen",
+          "robe-der-esse",
+          "funkenring"
+        ],
+        "heroisch": [
+          "hargrims-hammer-heroisch",
+          "schmiedepanzer-der-tiefen-heroisch",
+          "robe-der-esse-heroisch",
+          "funkenring-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "geist-des-ersten-koenigs",
+      "name": "Der Geist des ersten Königs",
+      "story": "Der erste König der Durgen, der den Amboss im Berg fand. Er prüft jeden, der die Schmiede betritt.",
+      "mechanics": [
+        {
+          "id": "ahnenurteil",
+          "name": "Ahnenurteil",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Zwei Spieler werden geprüft; sie müssen weit auseinander stehen, sonst trifft das Urteil beide doppelt."
+        },
+        {
+          "id": "steingesang",
+          "name": "Steingesang",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Wellen aus Stein laufen von den Wänden zur Mitte."
+        },
+        {
+          "id": "chor-der-koenige",
+          "name": "Chor der Könige",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Geister früherer Könige singen; jeder Gesang muss unterbrochen werden, sonst wird der Geist unverwundbar."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "krone-des-ersten-koenigs",
+          "ahnenstab-der-durgen",
+          "beinschienen-der-koenige",
+          "ahnenkette"
+        ],
+        "heroisch": [
+          "krone-des-ersten-koenigs-heroisch",
+          "ahnenstab-der-durgen-heroisch",
+          "beinschienen-der-koenige-heroisch",
+          "ahnenkette-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "gorvald-boss",
+      "name": "Thane Gorvald Eisenhand",
+      "story": "Der Kopf des Stillen Rats. Er will den Ahnenamboss zerschlagen und flieht bei 10 % durch einen Riss.",
+      "mechanics": [
+        {
+          "id": "thronschlag",
+          "name": "Thronschlag",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Ein gewaltiger Schlag auf den Tank; ohne Abwehr kaum zu überleben."
+        },
+        {
+          "id": "ambossbruch",
+          "name": "Ambossbruch",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Risse laufen vom Amboss über den Boden; wer darauf steht, wird in die Luft geschleudert."
+        },
+        {
+          "id": "eisenhand-garde",
+          "name": "Eisenhand-Garde",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Bei 60 % und 30 % kommen Söldner, die Gorvald schützen; solange sie leben, nimmt er weniger Schaden."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "eisenhand",
+          "thanenschild",
+          "gorvalds-ratsmantel",
+          "handschuhe-des-verrats"
+        ],
+        "heroisch": [
+          "eisenhand-heroisch",
+          "thanenschild-heroisch",
+          "gorvalds-ratsmantel-heroisch",
+          "handschuhe-des-verrats-heroisch"
+        ],
+        "mythisch": []
+      }
+    }
+  ]
+}

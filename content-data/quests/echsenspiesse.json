@@ -1,0 +1,27 @@
+{
+  "id": "echsenspiesse",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-graue-tiefen",
+  "prerequisites": [],
+  "name": "Echsenspieße für die Schicht",
+  "level": 38,
+  "giver": "kessa-lavaschritt",
+  "turnIn": "kessa-lavaschritt",
+  "objectives": [
+    {
+      "type": "herstellen",
+      "recipe": "echsenspiess",
+      "count": 4
+    }
+  ],
+  "text": {
+    "intro": "Die Schmiede der Nachtschicht essen Echsenspieße. Immer. Seit tausend Jahren. Koch vier, und du hast vier Freunde fürs Leben.",
+    "done": "Vier Freunde fürs Leben. Sie werden dir nie verzeihen, wenn du nicht wiederkommst."
+  },
+  "rewards": {
+    "xp": 18300,
+    "copper": 2888,
+    "items": []
+  }
+}

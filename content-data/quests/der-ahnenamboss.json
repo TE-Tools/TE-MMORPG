@@ -1,0 +1,35 @@
+{
+  "id": "der-ahnenamboss",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-graue-tiefen",
+  "prerequisites": [
+    "das-eis-ueber-den-hallen"
+  ],
+  "name": "Der Ahnenamboss",
+  "level": 39,
+  "giver": "hrimvar",
+  "turnIn": "aldrun-felsherz",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "graue-tiefen",
+      "place": "Königsschmiede"
+    },
+    {
+      "type": "abgeben",
+      "item": "thronbrief",
+      "count": 1,
+      "npc": "aldrun-felsherz"
+    }
+  ],
+  "text": {
+    "intro": "Geh zur Königsschmiede, sieh dir den Amboss an. Er glüht schon. Dann geh zu eurem König. Er muss wissen, was Gorvald vorhat, bevor es zu spät ist.",
+    "done": "Gorvald. Der Sohn meines besten Freundes. … Er ist in die Schmiede gegangen, mit seinen Söldnern. Er wartet nicht, bis ich sterbe. Geh, mit Brynja. Rettet den Amboss. Rettet, was darunter liegt."
+  },
+  "rewards": {
+    "xp": 28150,
+    "copper": 4563,
+    "items": []
+  }
+}

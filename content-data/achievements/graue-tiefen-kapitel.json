@@ -1,0 +1,15 @@
+{
+  "id": "graue-tiefen-kapitel",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Akt II, Kapitel 8: Die Grauen Tiefen",
+  "category": "story",
+  "points": 10,
+  "description": "Schließe das Kapitel „Akt II, Kapitel 8: Die Grauen Tiefen“ ab.",
+  "criteria": [
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "akt2-graue-tiefen"
+    }
+  ]
+}

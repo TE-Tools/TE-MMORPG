@@ -1,0 +1,26 @@
+{
+  "id": "beinkleid-des-kalten-rauchs-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 36056,
+  "name": "Beinkleid des kalten Rauchs (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Kühl bei jeder Hitze. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "beine",
+    "itemLevel": 45,
+    "requiredLevel": 43,
+    "classes": [
+      "priester"
+    ],
+    "armor": 107,
+    "stats": {
+      "intellekt": 42,
+      "ausdauer": 28,
+      "willenskraft": 23
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "beinkleid-des-kalten-rauchs"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "klinge-aus-silberrinde-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 36056,
+  "name": "Klinge aus Silberrinde (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Holz, das schneidet wie Stahl. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 45,
+    "requiredLevel": 43,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 47,
+      "ausdauer": 28,
+      "wucht": 18
+    },
+    "weapon": {
+      "min": 128,
+      "max": 192,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "dornenwall",
+      "text": "Unter 40 % Leben umgibt dich 6 s lang ein Dornenwall (einmal je Minute)."
+    }
+  },
+  "heroicOf": "klinge-aus-silberrinde"
+}

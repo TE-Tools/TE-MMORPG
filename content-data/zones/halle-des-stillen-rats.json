@@ -1,0 +1,12 @@
+{
+  "id": "halle-des-stillen-rats",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Die Halle des Stillen Rats",
+  "kind": "raid",
+  "levelRange": [
+    40,
+    40
+  ],
+  "description": "Eine Halle der Pfortenbauer zwischen den vier Hauptsiegeln. Vier Tore an den Wänden, in der Mitte ein runder Tisch aus Stein."
+}

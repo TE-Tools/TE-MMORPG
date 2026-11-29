@@ -1,0 +1,39 @@
+{
+  "id": "die-frostgebundenen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-graue-tiefen",
+  "prerequisites": [
+    "das-eis-ueber-den-hallen"
+  ],
+  "name": "Die Frostgebundenen",
+  "level": 39,
+  "giver": "hrimvar",
+  "turnIn": "hrimvar",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "reifkristall",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "In jedem Reifkristall steckt ein Stück meiner Geschwister. Bring sie mir. Ich setze sie zurück ins Eis, und sie hören auf zu flüstern.",
+    "done": "Sie sind still. Wach und still. Danke. Ashvar hat recht: Ihr Kleinen aus Fleisch seid seltsam, aber nicht schlecht."
+  },
+  "rewards": {
+    "xp": 18750,
+    "copper": 3042,
+    "items": [],
+    "choice": [
+      {
+        "item": "gletscherpanzer",
+        "count": 1
+      },
+      {
+        "item": "reifgewand",
+        "count": 1
+      }
+    ]
+  }
+}

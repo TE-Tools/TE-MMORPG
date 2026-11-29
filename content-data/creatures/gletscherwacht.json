@@ -1,0 +1,25 @@
+{
+  "id": "gletscherwacht",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "erstarren",
+    "knistern",
+    "wachen"
+  ],
+  "loot": [
+    {
+      "item": "reifkristall",
+      "chance": 0.7,
+      "min": 1,
+      "max": 2
+    }
+  ],
+  "name": "Gletscherwacht",
+  "levelRange": [
+    38,
+    40
+  ],
+  "behavior": "revierhaft",
+  "description": "Frostgebundene im Gletscher über den Hallen. Das Flüstern der Risse hat sie aufgeschreckt."
+}

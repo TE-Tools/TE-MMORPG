@@ -1,0 +1,46 @@
+{
+  "id": "graue-tiefen-nebenquests",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Freund der Tiefen",
+  "category": "quests",
+  "points": 10,
+  "description": "Schließe alle Nebenquests im Kapitel „Akt II, Kapitel 8: Die Grauen Tiefen“ ab.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "magmakriecher"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "echsenhaut-fuer-kel"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "kel-schmiedet"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "echsenspiesse"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "brynjas-schwur"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "orlas-rueckkehr"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "die-frostgebundenen"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "ambossgeister"
+    }
+  ],
+  "reward": {
+    "title": "Freund der Tiefen"
+  }
+}

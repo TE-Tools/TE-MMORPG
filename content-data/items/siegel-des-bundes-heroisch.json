@@ -1,0 +1,27 @@
+{
+  "id": "siegel-des-bundes-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 36056,
+  "name": "Siegel des Bundes (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Zwei Hände über einer Brücke. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 45,
+    "requiredLevel": 43,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 25,
+      "wucht": 13,
+      "eile": 13
+    },
+    "effect": {
+      "id": "vier-tore",
+      "text": "Alle 60 s öffnet sich hinter dir ein kleines Tor, aus dem für 6 s ein Lichtstrahl Gegner trifft."
+    }
+  },
+  "heroicOf": "siegel-des-bundes"
+}

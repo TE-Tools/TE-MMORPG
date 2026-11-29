@@ -1,0 +1,12 @@
+{
+  "id": "brynja-erzklang",
+  "contentVersion": 1,
+  "name": "Thane Brynja Erzklang",
+  "title": "Thane der Oberen Hallen",
+  "zone": "graue-tiefen",
+  "roles": [
+    "questgeber",
+    "wache"
+  ],
+  "description": "Gorvalds Rivalin um die Krone. Jünger, ungeduldiger und überzeugt, dass Gorvald etwas verbirgt."
+}

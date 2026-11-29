@@ -1,0 +1,26 @@
+{
+  "id": "koenigsschmiede-normal",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Die Königsschmiede",
+  "category": "dungeons",
+  "points": 10,
+  "description": "Besiege alle Bosse: Die Königsschmiede.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "koenigsschmiede",
+      "boss": "schmiedemeister-hargrim"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "koenigsschmiede",
+      "boss": "geist-des-ersten-koenigs"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "koenigsschmiede",
+      "boss": "gorvald-boss"
+    }
+  ]
+}

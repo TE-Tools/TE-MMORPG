@@ -1,0 +1,34 @@
+{
+  "id": "akt-2-zersplitterung",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Zersplitterung",
+  "category": "story",
+  "points": 25,
+  "description": "Schließe Akt II ab.",
+  "criteria": [
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "akt2-silbermark"
+    },
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "akt2-tiefwald"
+    },
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "akt2-tal-der-tausend-feuer"
+    },
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "akt2-graue-tiefen"
+    },
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "akt2-finale"
+    }
+  ],
+  "reward": {
+    "title": "Gesandter der vier Völker"
+  }
+}

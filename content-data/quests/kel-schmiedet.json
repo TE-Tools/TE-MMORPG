@@ -1,0 +1,39 @@
+{
+  "id": "kel-schmiedet",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-graue-tiefen",
+  "prerequisites": [
+    "echsenhaut-fuer-kel"
+  ],
+  "name": "Kel schmiedet",
+  "level": 38,
+  "giver": "ambosswart-kel",
+  "turnIn": "ambosswart-kel",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "magmastein",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Für meine Arbeit brauche ich Magmastein, frisch aus den Kriechern. Ich schmiede dir etwas dafür. Etwas Gutes. Nicht so gut wie der Amboss. Aber gut.",
+    "done": "Hier. Mit Magmastein gehärtet. Wenn du damit zuschlägst, hörst du die Schmiede singen."
+  },
+  "rewards": {
+    "xp": 18300,
+    "copper": 2888,
+    "items": [],
+    "choice": [
+      {
+        "item": "kels-tiefenklinge",
+        "count": 1
+      },
+      {
+        "item": "kels-schmiedestab",
+        "count": 1
+      }
+    ]
+  }
+}

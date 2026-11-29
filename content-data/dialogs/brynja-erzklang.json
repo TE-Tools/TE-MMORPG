@@ -1,0 +1,26 @@
+{
+  "id": "brynja-erzklang",
+  "contentVersion": 1,
+  "npc": "brynja-erzklang",
+  "greetings": [
+    {
+      "text": "Du bist der, den man in allen vier Ländern kennt. Gut. Ich brauche jemanden, den Gorvald nicht kaufen kann."
+    },
+    {
+      "text": "Der Amboss steht. Die Krone ist noch nicht geschmiedet. Aber der Amboss steht.",
+      "when": {
+        "after": [
+          "die-koenigsschmiede"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Gorvald hat Söldner aus dem Westen in den Hallen. Menschen, Kharun, sogar Velthari. Alle mit grauen Mänteln unter der Rüstung."
+    },
+    {
+      "text": "Orla Kaldrun hat mir geschrieben. Ich habe den Brief dreimal gelesen. Sie warnt vor Gorvald."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "echsenspiess",
+  "contentVersion": 1,
+  "name": "Echsenspieß",
+  "profession": "kochen",
+  "skill": 260,
+  "ingredients": [
+    {
+      "item": "echsenfleisch",
+      "count": 2
+    },
+    {
+      "item": "glutasche",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "echsenspiess",
+    "count": 1
+  },
+  "station": "Esse am Tiefenposten"
+}

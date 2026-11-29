@@ -1,0 +1,26 @@
+{
+  "id": "gorvald-eisenhand",
+  "contentVersion": 1,
+  "npc": "gorvald-eisenhand",
+  "greetings": [
+    {
+      "text": "Der Bund schickt Boten in meine Hallen. Wie mutig. Oder wie dumm."
+    },
+    {
+      "text": "Du bist mir in drei Ländern in die Quere gekommen. Das vierte gehört mir.",
+      "when": {
+        "after": [
+          "soeldner-in-den-hallen"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Severin wollte Kreise, Maerith Feuer, Qorin Krieg. Kleine Ziele. Ich will das Siegel selbst."
+    },
+    {
+      "text": "Die Pfortenbauer haben sich hinter der Tür versteckt. Ich verstecke mich nicht."
+    }
+  ]
+}

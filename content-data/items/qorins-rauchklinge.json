@@ -1,0 +1,30 @@
+{
+  "id": "qorins-rauchklinge",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 27735,
+  "name": "Qorins Rauchklinge",
+  "kind": "ausruestung",
+  "description": "Eine Klinge aus kaltem Rauch, die doch schneidet.",
+  "equipment": {
+    "slot": "haupthand",
+    "itemLevel": 43,
+    "requiredLevel": 41,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 16,
+      "ausdauer": 21,
+      "standfestigkeit": 9
+    },
+    "weapon": {
+      "min": 61,
+      "max": 91,
+      "speed": 2.4,
+      "kind": "einhand"
+    }
+  }
+}

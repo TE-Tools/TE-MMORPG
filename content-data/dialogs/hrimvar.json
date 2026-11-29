@@ -1,0 +1,26 @@
+{
+  "id": "hrimvar",
+  "contentVersion": 1,
+  "npc": "hrimvar",
+  "greetings": [
+    {
+      "text": "Warm. Du bist so warm. Bleib einen Schritt weg, sonst schmelze ich, oder du frierst."
+    },
+    {
+      "text": "Meine Geschwister im Eis sind wieder still. Nicht schlafend. Wach und still. Das ist besser.",
+      "when": {
+        "after": [
+          "die-frostgebundenen"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Ashvar aus dem Feuer hat mir eine Botschaft geschickt, durch die Risse. Er nennt uns die Ungebundenen. Ich mag den Namen. Er klingt nach Wind."
+    },
+    {
+      "text": "Wir kühlen den Amboss, seit die Pfortenbauer uns hierher gebracht haben. Ohne uns würde er glühen, bis er bricht. Gorvald weiß das."
+    }
+  ]
+}

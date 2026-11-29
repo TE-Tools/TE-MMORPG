@@ -1,0 +1,30 @@
+{
+  "id": "kels-schmiedestab",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 5776,
+  "name": "Kels Schmiedestab",
+  "kind": "ausruestung",
+  "description": "Ein Stab aus Tiefenstahl, für Priester, die an Schmiede glauben.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 38,
+    "requiredLevel": 36,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 21,
+      "ausdauer": 14,
+      "willenskraft": 12
+    },
+    "weapon": {
+      "min": 58,
+      "max": 87,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

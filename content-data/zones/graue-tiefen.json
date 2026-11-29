@@ -1,0 +1,12 @@
+{
+  "id": "graue-tiefen",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Die Grauen Tiefen",
+  "kind": "offen",
+  "levelRange": [
+    36,
+    40
+  ],
+  "description": "Die unterirdischen Hallen der Durgen: Säulenwälder aus Stein, Brücken über Lavaflüsse, die Königshalle und tief unten die Königsschmiede mit dem Ahnenamboss. Über den Hallen liegt ein Gletscher, der sie kühlt."
+}

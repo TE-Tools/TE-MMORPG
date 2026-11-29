@@ -1,0 +1,35 @@
+{
+  "id": "stab-der-vier-tore-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 36056,
+  "name": "Stab der vier Tore (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Wer ihn hebt, hört vier Türen zugleich. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 45,
+    "requiredLevel": 43,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 42,
+      "ausdauer": 28,
+      "willenskraft": 23
+    },
+    "weapon": {
+      "min": 68,
+      "max": 103,
+      "speed": 3,
+      "kind": "stab"
+    },
+    "effect": {
+      "id": "vier-tore",
+      "text": "Alle 60 s öffnet sich hinter dir ein kleines Tor, aus dem für 6 s ein Lichtstrahl Gegner trifft."
+    }
+  },
+  "heroicOf": "stab-der-vier-tore"
+}

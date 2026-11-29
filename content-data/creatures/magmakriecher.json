@@ -1,0 +1,27 @@
+{
+  "id": "magmakriecher",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "kriechen",
+    "baden",
+    "glimmen"
+  ],
+  "loot": [
+    {
+      "item": "magmastein",
+      "chance": 0.6
+    }
+  ],
+  "name": "Magmakriecher",
+  "levelRange": [
+    36,
+    38
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 2,
+    "max": 3
+  },
+  "description": "Schnecken aus erkaltender Lava, die aus den Flüssen kriechen."
+}

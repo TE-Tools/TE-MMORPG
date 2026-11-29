@@ -1,0 +1,26 @@
+{
+  "id": "krone-des-ersten-koenigs-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 17482,
+  "name": "Krone des ersten Königs (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Eine schlichte Eisenkrone. Sie passt auf jeden Kopf, der sie verdient. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 43,
+    "requiredLevel": 41,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 461,
+    "stats": {
+      "staerke": 23,
+      "ausdauer": 30,
+      "standfestigkeit": 13
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "krone-des-ersten-koenigs"
+}

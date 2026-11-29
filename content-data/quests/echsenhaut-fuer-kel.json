@@ -1,0 +1,27 @@
+{
+  "id": "echsenhaut-fuer-kel",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-graue-tiefen",
+  "prerequisites": [],
+  "name": "Echsenhaut für Kel",
+  "level": 37,
+  "giver": "ambosswart-kel",
+  "turnIn": "ambosswart-kel",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "echsenhaut",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Schmiedeschürzen aus Echsenhaut brennen nicht. Meine ist durch. Bring mir neue Haut von den Lavabrücken.",
+    "done": "Gute Haut. Dick, feuerfest. Die Echsen werden sie nicht vermissen. Sie haben noch genug."
+  },
+  "rewards": {
+    "xp": 17800,
+    "copper": 2738,
+    "items": []
+  }
+}

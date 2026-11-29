@@ -1,0 +1,25 @@
+{
+  "id": "maeriths-dornenkrone",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 27735,
+  "name": "Maeriths Dornenkrone",
+  "kind": "ausruestung",
+  "description": "Eine Krone aus Silberrinde und Dorn.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 43,
+    "requiredLevel": 41,
+    "classes": [
+      "priester"
+    ],
+    "armor": 92,
+    "stats": {
+      "intellekt": 31,
+      "ausdauer": 21,
+      "willenskraft": 17
+    },
+    "armorType": "stoff"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "beinkleid-des-kalten-rauchs",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 27735,
+  "name": "Beinkleid des kalten Rauchs",
+  "kind": "ausruestung",
+  "description": "Kühl bei jeder Hitze.",
+  "equipment": {
+    "slot": "beine",
+    "itemLevel": 43,
+    "requiredLevel": 41,
+    "classes": [
+      "priester"
+    ],
+    "armor": 102,
+    "stats": {
+      "intellekt": 35,
+      "ausdauer": 23,
+      "willenskraft": 19
+    },
+    "armorType": "stoff"
+  }
+}

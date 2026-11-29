@@ -1,0 +1,56 @@
+{
+  "id": "graue-tiefen-erkunden",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Entdecker: Die Grauen Tiefen",
+  "category": "erkundung",
+  "points": 10,
+  "description": "Entdecke alle Orte im Kapitel „Akt II, Kapitel 8: Die Grauen Tiefen“.",
+  "criteria": [
+    {
+      "type": "gebiet-entdecken",
+      "zone": "graue-tiefen",
+      "place": "Tiefenposten"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "graue-tiefen",
+      "place": "Königshalle"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "graue-tiefen",
+      "place": "Halle der Thane"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "graue-tiefen",
+      "place": "Obere Hallen"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "graue-tiefen",
+      "place": "Lavabrücke"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "graue-tiefen",
+      "place": "Lavafluss"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "graue-tiefen",
+      "place": "Gletscherdecke"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "graue-tiefen",
+      "place": "Königsschmiede"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "graue-tiefen",
+      "place": "Schmiedegang"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "die-ungebundenen-finden",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Glut und Reif",
+  "category": "story",
+  "points": 10,
+  "description": "Sprich mit Ashvar und Hrimvar, den ersten Ungebundenen.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "ashvar-spricht"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "das-eis-ueber-den-hallen"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "koenigsschmiede-geister",
+  "contentVersion": 1,
+  "respawnSeconds": 7200,
+  "zone": "koenigsschmiede",
+  "creature": "ambossgeist",
+  "position": {
+    "x": 60,
+    "y": 40,
+    "z": -420
+  },
+  "count": 6,
+  "wanderRadius": 20
+}

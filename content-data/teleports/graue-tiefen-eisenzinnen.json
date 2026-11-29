@@ -1,0 +1,9 @@
+{
+  "id": "graue-tiefen-eisenzinnen",
+  "contentVersion": 1,
+  "name": "Teleport zum Bergposten",
+  "npc": "kessa-lavaschritt",
+  "from": "graue-tiefen",
+  "to": "eisenzinnen",
+  "costCopper": 1100
+}

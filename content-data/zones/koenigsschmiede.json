@@ -1,0 +1,12 @@
+{
+  "id": "koenigsschmiede",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Die Königsschmiede",
+  "kind": "dungeon",
+  "levelRange": [
+    39,
+    41
+  ],
+  "description": "Die heiligste Schmiede der Durgen, in der der Ahnenamboss steht. Jeder König hat darauf seine Krone geschmiedet."
+}

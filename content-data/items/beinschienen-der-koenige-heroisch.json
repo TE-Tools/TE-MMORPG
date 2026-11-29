@@ -1,0 +1,26 @@
+{
+  "id": "beinschienen-der-koenige-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 17482,
+  "name": "Beinschienen der Könige (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Darin eingraviert: jeder König, der sie trug. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "beine",
+    "itemLevel": 43,
+    "requiredLevel": 41,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 512,
+    "stats": {
+      "staerke": 37,
+      "ausdauer": 22,
+      "wucht": 14
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "beinschienen-der-koenige"
+}

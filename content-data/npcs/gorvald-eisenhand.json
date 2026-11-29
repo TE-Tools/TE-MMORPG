@@ -1,0 +1,11 @@
+{
+  "id": "gorvald-eisenhand",
+  "contentVersion": 1,
+  "name": "Thane Gorvald Eisenhand",
+  "title": "Thane der Grauen Tiefen",
+  "zone": "graue-tiefen",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Der mächtigste Thane der Durgen, Anwärter auf die Krone. Kopf des Stillen Rats. Er will den Ahnenamboss zerschlagen und mit der Kraft des Siegels herrschen."
+}

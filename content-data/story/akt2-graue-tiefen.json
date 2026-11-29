@@ -1,0 +1,50 @@
+{
+  "id": "akt2-graue-tiefen",
+  "contentVersion": 1,
+  "name": "Akt II, Kapitel 8: Die Grauen Tiefen",
+  "act": "akt-2",
+  "race": "mensch-aldren",
+  "levelRange": [
+    36,
+    40
+  ],
+  "zones": [
+    "graue-tiefen",
+    "koenigsschmiede"
+  ],
+  "mainQuests": [
+    "in-die-grauen-tiefen",
+    "der-sterbende-koenig",
+    "zwei-thane",
+    "soeldner-in-den-hallen",
+    "das-eis-ueber-den-hallen",
+    "der-ahnenamboss",
+    "die-koenigsschmiede"
+  ],
+  "climaxDungeon": "koenigsschmiede",
+  "chronicleHint": "Der Ahnenamboss ist das vierte Hauptsiegel. Thane Gorvald Eisenhand ist der Kopf des Stillen Rats. Die Frostgebundenen kühlen den Amboss seit 800 Jahren.",
+  "summary": "Der Durgen-König liegt im Sterben. Thane Gorvald will den Ahnenamboss zerschlagen, um mit der Kraft des Siegels zu herrschen. Mit Thane Brynja und dem Frostgebundenen Hrimvar hält der Spieler ihn in der Königsschmiede auf.",
+  "cutscenes": [
+    {
+      "id": "szene-der-sterbende-koenig",
+      "name": "Der sterbende König",
+      "trigger": {
+        "type": "quest-angenommen",
+        "quest": "zwei-thane"
+      },
+      "group": false,
+      "summary": "Der König greift nach der Hand des Charakters, schwer wie Stein. „Einer von beiden will mehr als die Krone.“"
+    },
+    {
+      "id": "szene-hrimvar",
+      "name": "Das Eis spricht",
+      "trigger": {
+        "type": "ort-erreicht",
+        "zone": "graue-tiefen",
+        "place": "Gletscherdecke"
+      },
+      "group": false,
+      "summary": "Im Gletscher bewegt sich eine Gestalt aus Eis. Sie dreht den Kopf, langsam, und Raureif breitet sich über den Boden zum Charakter aus. Dann bleibt er stehen, eine Handbreit vor ihm."
+    }
+  ]
+}

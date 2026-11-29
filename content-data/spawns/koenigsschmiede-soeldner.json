@@ -1,0 +1,14 @@
+{
+  "id": "koenigsschmiede-soeldner",
+  "contentVersion": 1,
+  "respawnSeconds": 7200,
+  "zone": "koenigsschmiede",
+  "creature": "eisenhand-soeldner",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": -400
+  },
+  "count": 8,
+  "wanderRadius": 20
+}

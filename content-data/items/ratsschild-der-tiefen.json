@@ -1,0 +1,31 @@
+{
+  "id": "ratsschild-der-tiefen",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 27735,
+  "name": "Ratsschild der Tiefen",
+  "kind": "ausruestung",
+  "description": "Schwer wie ein Thron.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 43,
+    "requiredLevel": 41,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 564,
+    "stats": {
+      "staerke": 15,
+      "ausdauer": 19,
+      "standfestigkeit": 9
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    }
+  }
+}

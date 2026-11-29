@@ -1,0 +1,25 @@
+{
+  "id": "panzer-der-vier-voelker",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 27735,
+  "name": "Panzer der vier Völker",
+  "kind": "ausruestung",
+  "description": "Von Kel, Runa, Bodmar und Ada Rebholz' Schmied gemeinsam geschmiedet.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 43,
+    "requiredLevel": 41,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 512,
+    "stats": {
+      "staerke": 27,
+      "ausdauer": 35,
+      "standfestigkeit": 15
+    },
+    "armorType": "platte"
+  }
+}

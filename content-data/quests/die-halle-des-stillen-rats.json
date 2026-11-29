@@ -1,0 +1,28 @@
+{
+  "id": "die-halle-des-stillen-rats",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-finale",
+  "prerequisites": [
+    "der-stille-rat"
+  ],
+  "name": "Die Halle des Stillen Rats",
+  "level": 40,
+  "giver": "halvard-esch",
+  "turnIn": "halvard-esch",
+  "objectives": [
+    {
+      "type": "dungeon-betreten",
+      "dungeon": "halle-des-stillen-rats"
+    }
+  ],
+  "text": {
+    "intro": "Severin, Maerith, Qorin, Gorvald. Sie wollen alle vier Siegel gleichzeitig brechen. Haltet sie auf. Alle vier. Dies ist das wichtigste, was der Bund je getan hat.",
+    "done": "Ihr habt den Rat zerschlagen. Aber ein Siegel ist gebrochen, und hinter der Halle steht ein Tor offen, so groß wie eine Stadt. Dahinter liegt ein Land, das seit 800 Jahren niemand betreten hat. Das Land der Pfortenbauer."
+  },
+  "rewards": {
+    "xp": 28900,
+    "copper": 4800,
+    "items": []
+  }
+}

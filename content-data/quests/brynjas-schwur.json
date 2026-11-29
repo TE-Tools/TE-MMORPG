@@ -1,0 +1,34 @@
+{
+  "id": "brynjas-schwur",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-graue-tiefen",
+  "prerequisites": [
+    "zwei-thane"
+  ],
+  "name": "Brynjas Schwur",
+  "level": 38,
+  "giver": "brynja-erzklang",
+  "turnIn": "brynja-erzklang",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "graue-tiefen",
+      "place": "Halle der Thane"
+    },
+    {
+      "type": "erreichen",
+      "zone": "graue-tiefen",
+      "place": "Lavabrücke"
+    }
+  ],
+  "text": {
+    "intro": "Wenn ich Königin werde, schwöre ich in der Halle der Thane und auf der Lavabrücke, wie es Brauch ist. Komm mit. Ich will, dass ein Fremder dabei ist. Damit sich alle erinnern, dass wir nicht allein sind.",
+    "done": "Ich habe geschworen, vorher, falls ich nicht zurückkomme. Du bist mein Zeuge. Vergiss es nicht."
+  },
+  "rewards": {
+    "xp": 18300,
+    "copper": 2888,
+    "items": []
+  }
+}

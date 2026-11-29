@@ -1,0 +1,32 @@
+{
+  "id": "der-stille-rat",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-finale",
+  "prerequisites": [
+    "die-koenigsschmiede"
+  ],
+  "name": "Der Stille Rat",
+  "level": 40,
+  "giver": "brynja-erzklang",
+  "turnIn": "halvard-esch",
+  "objectives": [
+    {
+      "type": "teleportieren",
+      "teleport": "graue-tiefen-brueckenmarkt"
+    },
+    {
+      "type": "sprechen",
+      "npc": "halvard-esch"
+    }
+  ],
+  "text": {
+    "intro": "Kessa bringt dich zum Brückenmarkt. Halvard sagt, er weiß, wo sich der Rat trifft. Geh. Ich bleibe hier und sorge dafür, dass der König in Frieden stirbt.",
+    "done": "Vier Hauptsiegel, vier Verräter. Und eine Halle, die nur über alle vier Siegel zu erreichen ist. Dort treffen sie sich. Lioren hat den Weg gefunden. Ysolde öffnet den Kreis. Die vier Völker gehen zusammen, wie in Ithmar."
+  },
+  "rewards": {
+    "xp": 28900,
+    "copper": 4800,
+    "items": []
+  }
+}

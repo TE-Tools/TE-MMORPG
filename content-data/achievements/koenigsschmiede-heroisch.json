@@ -1,0 +1,29 @@
+{
+  "id": "koenigsschmiede-heroisch",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Heroisch: Die Königsschmiede",
+  "category": "dungeons",
+  "points": 15,
+  "description": "Besiege alle Bosse auf Heroisch: Die Königsschmiede.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "koenigsschmiede",
+      "boss": "schmiedemeister-hargrim",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "koenigsschmiede",
+      "boss": "geist-des-ersten-koenigs",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "koenigsschmiede",
+      "boss": "gorvald-boss",
+      "difficulty": "heroisch"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ambossgeister",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-graue-tiefen",
+  "prerequisites": [
+    "der-ahnenamboss"
+  ],
+  "name": "Ambossgeister",
+  "level": 40,
+  "giver": "ambosswart-kel",
+  "turnIn": "ambosswart-kel",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "ambossgeist",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Im Schmiedegang hämmern Geister. Die Geister alter Schmiede. Der Riss hat sie geweckt. Sie wissen nicht, dass sie tot sind. Zeig es ihnen. Sanft.",
+    "done": "Sie ruhen. Der Amboss klingt wieder rein. Hörst du es jetzt?"
+  },
+  "rewards": {
+    "xp": 19250,
+    "copper": 3200,
+    "items": []
+  }
+}

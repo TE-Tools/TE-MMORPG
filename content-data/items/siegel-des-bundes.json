@@ -1,0 +1,22 @@
+{
+  "id": "siegel-des-bundes",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 27735,
+  "name": "Siegel des Bundes",
+  "kind": "ausruestung",
+  "description": "Zwei Hände über einer Brücke.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 43,
+    "requiredLevel": 41,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 21,
+      "wucht": 11,
+      "eile": 11
+    }
+  }
+}

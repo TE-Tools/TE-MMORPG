@@ -1,0 +1,26 @@
+{
+  "id": "panzer-der-vier-voelker-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 36056,
+  "name": "Panzer der vier Völker (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Von Kel, Runa, Bodmar und Ada Rebholz' Schmied gemeinsam geschmiedet. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 45,
+    "requiredLevel": 43,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 534,
+    "stats": {
+      "staerke": 32,
+      "ausdauer": 42,
+      "standfestigkeit": 18
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "panzer-der-vier-voelker"
+}

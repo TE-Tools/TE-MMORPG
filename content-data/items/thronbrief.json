@@ -1,0 +1,10 @@
+{
+  "id": "thronbrief",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 0,
+  "name": "Gorvalds Thronbrief",
+  "kind": "quest",
+  "description": "Ein Brief an die Söldner: „Wenn der Amboss bricht, gehört die Krone dem, der ihn bricht. Der Rat steht bereit.“ Siegel: vier Tore."
+}

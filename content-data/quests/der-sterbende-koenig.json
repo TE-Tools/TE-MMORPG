@@ -1,0 +1,33 @@
+{
+  "id": "der-sterbende-koenig",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-graue-tiefen",
+  "prerequisites": [
+    "in-die-grauen-tiefen"
+  ],
+  "name": "Der sterbende König",
+  "level": 37,
+  "giver": "kessa-lavaschritt",
+  "turnIn": "aldrun-felsherz",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "graue-tiefen",
+      "place": "Königshalle"
+    },
+    {
+      "type": "sprechen",
+      "npc": "aldrun-felsherz"
+    }
+  ],
+  "text": {
+    "intro": "Die Königshalle liegt hinter der großen Lavabrücke. Sprich leise. Und sag die Wahrheit. Der König hört Lügen, auch wenn er nichts mehr sieht.",
+    "done": "Du warst in der Sternkammer, im Mutterbaum, im Ewigen Feuer. Du weißt, was unter meinem Amboss liegt, besser als ich. Ich habe zwei Thane, die meine Krone wollen. Einer von ihnen will mehr als die Krone. Finde heraus, welcher."
+  },
+  "rewards": {
+    "xp": 26700,
+    "copper": 4107,
+    "items": []
+  }
+}

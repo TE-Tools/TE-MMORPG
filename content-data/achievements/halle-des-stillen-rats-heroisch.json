@@ -1,0 +1,44 @@
+{
+  "id": "halle-des-stillen-rats-heroisch",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Heroisch: Die Halle des Stillen Rats",
+  "category": "raids",
+  "points": 50,
+  "description": "Besiege den Stillen Rat auf Heroisch.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "halle-des-stillen-rats",
+      "boss": "rat-severin",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "halle-des-stillen-rats",
+      "boss": "rat-maerith",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "halle-des-stillen-rats",
+      "boss": "rat-qorin",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "halle-des-stillen-rats",
+      "boss": "rat-gorvald",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "halle-des-stillen-rats",
+      "boss": "der-stille-rat",
+      "difficulty": "heroisch"
+    }
+  ],
+  "reward": {
+    "title": "Hüter der vier Siegel"
+  }
+}

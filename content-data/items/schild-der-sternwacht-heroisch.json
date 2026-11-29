@@ -1,0 +1,36 @@
+{
+  "id": "schild-der-sternwacht-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 36056,
+  "name": "Schild der Sternwacht (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Mit einem Stern, der gebrochen ist. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 45,
+    "requiredLevel": 43,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 587,
+    "stats": {
+      "staerke": 18,
+      "ausdauer": 23,
+      "standfestigkeit": 11
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    },
+    "effect": {
+      "id": "kreisnetz",
+      "text": "Lichtschritt und Ansturm hinterlassen einen Kreis, der dich nach 5 s zurückholt."
+    }
+  },
+  "heroicOf": "schild-der-sternwacht"
+}

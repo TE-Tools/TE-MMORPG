@@ -1,0 +1,26 @@
+{
+  "id": "handschuhe-des-verrats-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 17482,
+  "name": "Handschuhe des Verrats (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Sie haben eine Krone gewollt. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 43,
+    "requiredLevel": 41,
+    "classes": [
+      "priester"
+    ],
+    "armor": 72,
+    "stats": {
+      "intellekt": 23,
+      "ausdauer": 16,
+      "eile": 13
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "handschuhe-des-verrats"
+}

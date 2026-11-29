@@ -1,0 +1,25 @@
+{
+  "id": "krone-des-ersten-koenigs",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 13448,
+  "name": "Krone des ersten Königs",
+  "kind": "ausruestung",
+  "description": "Eine schlichte Eisenkrone. Sie passt auf jeden Kopf, der sie verdient.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 41,
+    "requiredLevel": 39,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 442,
+    "stats": {
+      "staerke": 19,
+      "ausdauer": 25,
+      "standfestigkeit": 11
+    },
+    "armorType": "platte"
+  }
+}

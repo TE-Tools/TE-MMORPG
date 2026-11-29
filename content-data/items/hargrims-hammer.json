@@ -1,0 +1,30 @@
+{
+  "id": "hargrims-hammer",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 13448,
+  "name": "Hargrims Hammer",
+  "kind": "ausruestung",
+  "description": "Ein Schmiedehammer, zum Kämpfen gemacht.",
+  "equipment": {
+    "slot": "haupthand",
+    "itemLevel": 41,
+    "requiredLevel": 39,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 13,
+      "ausdauer": 17,
+      "standfestigkeit": 7
+    },
+    "weapon": {
+      "min": 58,
+      "max": 87,
+      "speed": 2.4,
+      "kind": "einhand"
+    }
+  }
+}

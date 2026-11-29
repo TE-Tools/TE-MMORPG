@@ -1,0 +1,11 @@
+{
+  "id": "hrimvar",
+  "contentVersion": 1,
+  "name": "Hrimvar",
+  "title": "Ein Ungebundener aus Frost",
+  "zone": "graue-tiefen",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Ein Frostgebundener aus dem Gletscher über den Hallen, der sich vom Flüstern gelöst hat. Eine schlanke, kantige Gestalt aus milchigem Eis mit einem dunklen Kern."
+}

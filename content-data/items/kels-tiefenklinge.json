@@ -1,0 +1,30 @@
+{
+  "id": "kels-tiefenklinge",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 5776,
+  "name": "Kels Tiefenklinge",
+  "kind": "ausruestung",
+  "description": "Mit Magmastein gehärtet. Die Klinge glüht, wenn sie trifft.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 38,
+    "requiredLevel": 36,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 24,
+      "ausdauer": 14,
+      "wucht": 10
+    },
+    "weapon": {
+      "min": 109,
+      "max": 163,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}

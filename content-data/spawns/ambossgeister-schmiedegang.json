@@ -1,0 +1,14 @@
+{
+  "id": "ambossgeister-schmiedegang",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "graue-tiefen",
+  "creature": "ambossgeist",
+  "position": {
+    "x": 1800,
+    "y": -1200,
+    "z": -200
+  },
+  "count": 8,
+  "wanderRadius": 100
+}

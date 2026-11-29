@@ -1,0 +1,26 @@
+{
+  "id": "handschuhe-der-kreise-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 36056,
+  "name": "Handschuhe der Kreise (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "An den Fingern drehen sich winzige Kreise. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 45,
+    "requiredLevel": 43,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 374,
+    "stats": {
+      "staerke": 32,
+      "ausdauer": 19,
+      "wucht": 13
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "handschuhe-der-kreise"
+}

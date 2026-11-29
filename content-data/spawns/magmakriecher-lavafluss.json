@@ -1,0 +1,14 @@
+{
+  "id": "magmakriecher-lavafluss",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "graue-tiefen",
+  "creature": "magmakriecher",
+  "position": {
+    "x": 600,
+    "y": -200,
+    "z": -200
+  },
+  "count": 10,
+  "wanderRadius": 120
+}

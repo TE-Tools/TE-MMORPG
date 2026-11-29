@@ -1,0 +1,17 @@
+{
+  "id": "ambossgeist",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "haemmern",
+    "flackern"
+  ],
+  "loot": [],
+  "name": "Ambossgeist",
+  "levelRange": [
+    39,
+    40
+  ],
+  "behavior": "aggressiv",
+  "description": "Geister alter Schmiede, die der Riss in der Königsschmiede geweckt hat."
+}

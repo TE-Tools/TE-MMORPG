@@ -1,0 +1,39 @@
+{
+  "id": "halle-des-stillen-rats-normal",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Die Halle des Stillen Rats",
+  "category": "raids",
+  "points": 25,
+  "description": "Besiege den Stillen Rat.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "halle-des-stillen-rats",
+      "boss": "rat-severin"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "halle-des-stillen-rats",
+      "boss": "rat-maerith"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "halle-des-stillen-rats",
+      "boss": "rat-qorin"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "halle-des-stillen-rats",
+      "boss": "rat-gorvald"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "halle-des-stillen-rats",
+      "boss": "der-stille-rat"
+    }
+  ],
+  "reward": {
+    "title": "Ratsbrecher"
+  }
+}

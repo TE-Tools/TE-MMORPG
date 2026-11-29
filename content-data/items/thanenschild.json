@@ -1,0 +1,31 @@
+{
+  "id": "thanenschild",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 13448,
+  "name": "Thanenschild",
+  "kind": "ausruestung",
+  "description": "Der Schild eines Thane, der König werden wollte.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 41,
+    "requiredLevel": 39,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 540,
+    "stats": {
+      "staerke": 12,
+      "ausdauer": 15,
+      "standfestigkeit": 7
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    }
+  }
+}

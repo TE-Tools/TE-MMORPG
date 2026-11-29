@@ -1,0 +1,25 @@
+{
+  "id": "handschuhe-der-kreise",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 27735,
+  "name": "Handschuhe der Kreise",
+  "kind": "ausruestung",
+  "description": "An den Fingern drehen sich winzige Kreise.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 43,
+    "requiredLevel": 41,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 359,
+    "stats": {
+      "staerke": 27,
+      "ausdauer": 16,
+      "wucht": 11
+    },
+    "armorType": "platte"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "soeldner-in-den-hallen",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-graue-tiefen",
+  "prerequisites": [
+    "zwei-thane"
+  ],
+  "name": "Söldner in den Hallen",
+  "level": 38,
+  "giver": "brynja-erzklang",
+  "turnIn": "brynja-erzklang",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "eisenhand-soeldner",
+      "count": 8
+    },
+    {
+      "type": "sammeln",
+      "item": "thronbrief",
+      "count": 1
+    }
+  ],
+  "text": {
+    "intro": "Gorvalds Söldner tragen Briefe bei sich. Hol mir einen. Dann wissen wir, wofür er sie bezahlt.",
+    "done": "„Wenn der Amboss bricht.“ Er will den Ahnenamboss zerschlagen. Den Amboss, auf dem jeder König seine Krone schmiedet. Das ist nicht nur Verrat. Das ist das Ende von allem, was wir sind."
+  },
+  "rewards": {
+    "xp": 27450,
+    "copper": 4332,
+    "items": []
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "robe-der-esse",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 13448,
+  "name": "Robe der Esse",
+  "kind": "ausruestung",
+  "description": "Feuerfest, mit Ruß verziert.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 41,
+    "requiredLevel": 39,
+    "classes": [
+      "priester"
+    ],
+    "armor": 98,
+    "stats": {
+      "intellekt": 28,
+      "ausdauer": 18,
+      "eile": 15
+    },
+    "armorType": "stoff"
+  }
+}

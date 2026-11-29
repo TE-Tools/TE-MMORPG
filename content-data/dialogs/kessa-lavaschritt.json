@@ -1,0 +1,26 @@
+{
+  "id": "kessa-lavaschritt",
+  "contentVersion": 1,
+  "npc": "kessa-lavaschritt",
+  "greetings": [
+    {
+      "text": "Willkommen in den Tiefen. Atme flach, schau nicht in die Lava, und sag nie ‚Zwerg‘. Das ist bei uns ein Schimpfwort."
+    },
+    {
+      "text": "Der König hat dich empfangen. Hulda wird platzen vor Stolz.",
+      "when": {
+        "after": [
+          "der-sterbende-koenig"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Hulda Breitstein ist meine Cousine. In jeder Familie gibt es eine, die zum Bund geht. Bei uns sind es zwei. Unsere Mutter spricht nicht mehr mit uns."
+    },
+    {
+      "text": "Der Gletscher über den Hallen knackt seit Monaten. Die Alten sagen, er bewegt sich. Gletscher bewegen sich nicht schnell. Dieser schon."
+    }
+  ]
+}

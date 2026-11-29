@@ -1,0 +1,10 @@
+{
+  "id": "echsenspiess",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 150,
+  "name": "Echsenspieß",
+  "kind": "nahrung",
+  "description": "In Glutasche gegart. Hält bei jeder Schmiedeschicht wach."
+}

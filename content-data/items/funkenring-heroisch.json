@@ -1,0 +1,27 @@
+{
+  "id": "funkenring-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 17482,
+  "name": "Funkenring (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Er wärmt den Finger. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 43,
+    "requiredLevel": 41,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 20,
+      "wucht": 10,
+      "eile": 10
+    },
+    "effect": {
+      "id": "funkenschlag",
+      "text": "Kritische Treffer und Heilungen sprühen Funken, die einen Gegner in der Nähe treffen."
+    }
+  },
+  "heroicOf": "funkenring"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "beinschienen-der-koenige",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 13448,
+  "name": "Beinschienen der Könige",
+  "kind": "ausruestung",
+  "description": "Darin eingraviert: jeder König, der sie trug.",
+  "equipment": {
+    "slot": "beine",
+    "itemLevel": 41,
+    "requiredLevel": 39,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 491,
+    "stats": {
+      "staerke": 31,
+      "ausdauer": 18,
+      "wucht": 12
+    },
+    "armorType": "platte"
+  }
+}

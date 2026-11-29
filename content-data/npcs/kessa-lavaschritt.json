@@ -1,0 +1,12 @@
+{
+  "id": "kessa-lavaschritt",
+  "contentVersion": 1,
+  "name": "Kessa Lavaschritt",
+  "title": "Bund der Brücke, Tiefenposten",
+  "zone": "graue-tiefen",
+  "roles": [
+    "questgeber",
+    "teleporter"
+  ],
+  "description": "Eine Durgin, die den Bund in den Grauen Tiefen vertritt. Sie läuft über Lavabrücken, als wären es Wiesen."
+}

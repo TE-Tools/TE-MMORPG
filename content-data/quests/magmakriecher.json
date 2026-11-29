@@ -1,0 +1,27 @@
+{
+  "id": "magmakriecher",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-graue-tiefen",
+  "prerequisites": [],
+  "name": "Magmakriecher",
+  "level": 36,
+  "giver": "kessa-lavaschritt",
+  "turnIn": "kessa-lavaschritt",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "magmakriecher",
+      "count": 10
+    }
+  ],
+  "text": {
+    "intro": "Die Magmakriecher fressen sich durch die Lavabrücken. Wenn eine bricht, ist eine ganze Halle abgeschnitten.",
+    "done": "Die Brücken halten. Für die nächsten hundert Jahre, sagen die Baumeister. Das sagen sie immer."
+  },
+  "rewards": {
+    "xp": 17350,
+    "copper": 2592,
+    "items": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "severins-sternenstab",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 27735,
+  "name": "Severins Sternenstab",
+  "kind": "ausruestung",
+  "description": "Der Stab des Hochmagisters. Er war gütig. Er war überzeugend. Er war im Unrecht.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 43,
+    "requiredLevel": 41,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 35,
+      "ausdauer": 23,
+      "eile": 19
+    },
+    "weapon": {
+      "min": 66,
+      "max": 98,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

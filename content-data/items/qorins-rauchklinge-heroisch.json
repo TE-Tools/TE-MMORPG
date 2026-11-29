@@ -1,0 +1,35 @@
+{
+  "id": "qorins-rauchklinge-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 36056,
+  "name": "Qorins Rauchklinge (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Eine Klinge aus kaltem Rauch, die doch schneidet. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "haupthand",
+    "itemLevel": 45,
+    "requiredLevel": 43,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 19,
+      "ausdauer": 25,
+      "standfestigkeit": 11
+    },
+    "weapon": {
+      "min": 63,
+      "max": 95,
+      "speed": 2.4,
+      "kind": "einhand"
+    },
+    "effect": {
+      "id": "luegenwort",
+      "text": "Deine Unterbrechungen verwirren das Ziel 2 s lang."
+    }
+  },
+  "heroicOf": "qorins-rauchklinge"
+}

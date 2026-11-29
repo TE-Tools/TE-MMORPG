@@ -1,0 +1,28 @@
+{
+  "id": "orlas-rueckkehr",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-graue-tiefen",
+  "prerequisites": [
+    "soeldner-in-den-hallen"
+  ],
+  "name": "Orlas Rückkehr",
+  "level": 38,
+  "giver": "kessa-lavaschritt",
+  "turnIn": "orla-kaldrun",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "orla-kaldrun"
+    }
+  ],
+  "text": {
+    "intro": "Orla Kaldrun hat Brynja gewarnt. Brynja will ihr danken, aber sie darf die Hallen nicht verlassen. Geh du. Sag Orla, dass ihre Warnung gehört wurde.",
+    "done": "Gehört. Das ist mehr, als ich erwartet habe. Was auch immer meine Sippe von mir denkt: Diesmal habe ich das Richtige getan."
+  },
+  "rewards": {
+    "xp": 18300,
+    "copper": 2888,
+    "items": []
+  }
+}

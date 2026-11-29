@@ -1,0 +1,25 @@
+{
+  "id": "reifgewand",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 6084,
+  "name": "Reifgewand",
+  "kind": "ausruestung",
+  "description": "Ein Gewand, auf dem Raureif blüht.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 39,
+    "requiredLevel": 37,
+    "classes": [
+      "priester"
+    ],
+    "armor": 94,
+    "stats": {
+      "intellekt": 22,
+      "ausdauer": 15,
+      "willenskraft": 12
+    },
+    "armorType": "stoff"
+  }
+}

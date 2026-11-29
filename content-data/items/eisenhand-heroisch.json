@@ -1,0 +1,35 @@
+{
+  "id": "eisenhand-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 17482,
+  "name": "Die Eisenhand (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Gorvalds Kriegshammer. Er war immer zu schwer für ihn. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 43,
+    "requiredLevel": 41,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 37,
+      "ausdauer": 22,
+      "wucht": 14
+    },
+    "weapon": {
+      "min": 122,
+      "max": 184,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "eisenhand",
+      "text": "Alle 30 s ist dein nächster Schlag oder Zauber garantiert kritisch."
+    }
+  },
+  "heroicOf": "eisenhand"
+}

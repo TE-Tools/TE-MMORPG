@@ -1,0 +1,14 @@
+{
+  "id": "gletscherwacht-gletscherdecke",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "graue-tiefen",
+  "creature": "gletscherwacht",
+  "position": {
+    "x": 0,
+    "y": 2000,
+    "z": -200
+  },
+  "count": 7,
+  "wanderRadius": 120
+}

@@ -1,0 +1,38 @@
+{
+  "id": "das-eis-ueber-den-hallen",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-graue-tiefen",
+  "prerequisites": [
+    "soeldner-in-den-hallen"
+  ],
+  "name": "Das Eis über den Hallen",
+  "level": 39,
+  "giver": "brynja-erzklang",
+  "turnIn": "hrimvar",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "graue-tiefen",
+      "place": "Gletscherdecke"
+    },
+    {
+      "type": "toeten",
+      "creature": "gletscherwacht",
+      "count": 6
+    },
+    {
+      "type": "sprechen",
+      "npc": "hrimvar"
+    }
+  ],
+  "text": {
+    "intro": "Die Alten sagen, der Gletscher über den Hallen hütet den Amboss. Seit Wochen bewegt er sich, und seine Wächter greifen jeden an. Steig hinauf. Vielleicht weiß das Eis, was Gorvald vorhat.",
+    "done": "Du kommst in den Gletscher und kämpfst nicht nur. Du hörst zu. Ich bin Hrimvar. Wir kühlen den Amboss, seit die Pfortenbauer uns hierher brachten. Gorvald hat meine Geschwister aufgeschreckt, damit wir das Eis verlassen. Ohne uns glüht der Amboss, bis er bricht."
+  },
+  "rewards": {
+    "xp": 28150,
+    "copper": 4563,
+    "items": []
+  }
+}

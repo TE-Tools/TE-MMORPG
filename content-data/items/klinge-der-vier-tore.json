@@ -1,0 +1,30 @@
+{
+  "id": "klinge-der-vier-tore",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 27735,
+  "name": "Klinge der vier Tore",
+  "kind": "ausruestung",
+  "description": "Vier Tore auf der Klinge, alle geschlossen.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 43,
+    "requiredLevel": 41,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 39,
+      "ausdauer": 23,
+      "wucht": 15
+    },
+    "weapon": {
+      "min": 122,
+      "max": 184,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}

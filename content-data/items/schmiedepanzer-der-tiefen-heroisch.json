@@ -1,0 +1,26 @@
+{
+  "id": "schmiedepanzer-der-tiefen-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 17482,
+  "name": "Schmiedepanzer der Tiefen (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Rußgeschwärzt und unzerstörbar. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 43,
+    "requiredLevel": 41,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 512,
+    "stats": {
+      "staerke": 37,
+      "ausdauer": 22,
+      "wucht": 14
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "schmiedepanzer-der-tiefen"
+}

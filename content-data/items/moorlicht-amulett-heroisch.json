@@ -1,0 +1,27 @@
+{
+  "id": "moorlicht-amulett-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 36056,
+  "name": "Moorlicht-Amulett (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Ein gefangenes Irrlicht. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 45,
+    "requiredLevel": 43,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 25,
+      "wucht": 13,
+      "eile": 13
+    },
+    "effect": {
+      "id": "dornenwall",
+      "text": "Unter 40 % Leben umgibt dich 6 s lang ein Dornenwall (einmal je Minute)."
+    }
+  },
+  "heroicOf": "moorlicht-amulett"
+}

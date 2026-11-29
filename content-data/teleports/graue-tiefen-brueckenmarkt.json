@@ -1,0 +1,9 @@
+{
+  "id": "graue-tiefen-brueckenmarkt",
+  "contentVersion": 1,
+  "name": "Teleport zum Brückenmarkt",
+  "npc": "kessa-lavaschritt",
+  "from": "graue-tiefen",
+  "to": "hohe-mark",
+  "costCopper": 1100
+}

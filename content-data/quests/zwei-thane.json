@@ -1,0 +1,32 @@
+{
+  "id": "zwei-thane",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-graue-tiefen",
+  "prerequisites": [
+    "der-sterbende-koenig"
+  ],
+  "name": "Zwei Thane",
+  "level": 37,
+  "giver": "aldrun-felsherz",
+  "turnIn": "brynja-erzklang",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "gorvald-eisenhand"
+    },
+    {
+      "type": "sprechen",
+      "npc": "brynja-erzklang"
+    }
+  ],
+  "text": {
+    "intro": "Sprich mit beiden. Gorvald in der Halle der Thane, Brynja in den Oberen Hallen. Hör zu, was sie sagen. Und was sie nicht sagen.",
+    "done": "Gorvald hat dir Gold angeboten? Natürlich. Er hat Söldner in den Hallen, aus allen Völkern. Ein Thane braucht keine fremden Söldner, wenn er nur eine Krone will."
+  },
+  "rewards": {
+    "xp": 26700,
+    "copper": 4107,
+    "items": []
+  }
+}

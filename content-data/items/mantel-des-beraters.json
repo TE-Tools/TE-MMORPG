@@ -1,0 +1,25 @@
+{
+  "id": "mantel-des-beraters",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 27735,
+  "name": "Mantel des Beraters",
+  "kind": "ausruestung",
+  "description": "Er flüstert. Man hört nicht hin.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 43,
+    "requiredLevel": 41,
+    "classes": [
+      "priester"
+    ],
+    "armor": 82,
+    "stats": {
+      "intellekt": 28,
+      "ausdauer": 19,
+      "eile": 15
+    },
+    "armorType": "stoff"
+  }
+}

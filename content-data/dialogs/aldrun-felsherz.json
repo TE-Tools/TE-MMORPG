@@ -1,0 +1,26 @@
+{
+  "id": "aldrun-felsherz",
+  "contentVersion": 1,
+  "npc": "aldrun-felsherz",
+  "greetings": [
+    {
+      "text": "Ein Mensch an meinem Lager. Zu meiner Zeit hätte ich dich in den Kerker werfen lassen. Jetzt bin ich froh über jeden, der ehrlich ist."
+    },
+    {
+      "text": "Brynja wird gut herrschen. Besser als ich. Sag es ihr nicht.",
+      "when": {
+        "after": [
+          "die-koenigsschmiede"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Der Ahnenamboss ist älter als unser Volk. Wir haben ihn im Berg gefunden, nicht gemacht. Jeder König schmiedet darauf seine Krone. Keiner wusste, warum er nicht schmilzt."
+    },
+    {
+      "text": "Gorvald war der Sohn meines besten Freundes. Er wollte immer König werden. Ich wollte es nie. Vielleicht hätte er es eher verdient als ich. Nein. Nicht so."
+    }
+  ]
+}

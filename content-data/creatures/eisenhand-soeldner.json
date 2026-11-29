@@ -1,0 +1,31 @@
+{
+  "id": "eisenhand-soeldner",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "wache-halten",
+    "wuerfeln"
+  ],
+  "loot": [
+    {
+      "item": "thronbrief",
+      "chance": 0.3,
+      "quest": "soeldner-in-den-hallen"
+    },
+    {
+      "item": "pfortengold-muenze",
+      "chance": 0.2
+    }
+  ],
+  "name": "Söldner der Eisenhand",
+  "levelRange": [
+    38,
+    40
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 2,
+    "max": 3
+  },
+  "description": "Söldner aus allen Völkern, die Gorvald angeheuert hat. Unter der Rüstung tragen sie graue Mäntel."
+}

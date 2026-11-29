@@ -1,0 +1,25 @@
+{
+  "id": "gletscherpanzer",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 6084,
+  "name": "Gletscherpanzer",
+  "kind": "ausruestung",
+  "description": "Kalt, aber nicht unangenehm. Hrimvar hat ihn für dich gefroren.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 39,
+    "requiredLevel": 37,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 469,
+    "stats": {
+      "staerke": 24,
+      "ausdauer": 15,
+      "wucht": 10
+    },
+    "armorType": "platte"
+  }
+}

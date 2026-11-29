@@ -1,0 +1,35 @@
+{
+  "id": "klinge-der-vier-tore-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 36056,
+  "name": "Klinge der vier Tore (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Vier Tore auf der Klinge, alle geschlossen. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 45,
+    "requiredLevel": 43,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 47,
+      "ausdauer": 28,
+      "wucht": 18
+    },
+    "weapon": {
+      "min": 128,
+      "max": 192,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "vier-tore",
+      "text": "Alle 60 s öffnet sich hinter dir ein kleines Tor, aus dem für 6 s ein Lichtstrahl Gegner trifft."
+    }
+  },
+  "heroicOf": "klinge-der-vier-tore"
+}

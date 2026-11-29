@@ -1,0 +1,27 @@
+{
+  "id": "tiefenechse",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "sonnen",
+    "zuengeln",
+    "lauern"
+  ],
+  "loot": [
+    {
+      "item": "echsenhaut",
+      "chance": 0.6
+    },
+    {
+      "item": "echsenfleisch",
+      "chance": 0.6
+    }
+  ],
+  "name": "Tiefenechse",
+  "levelRange": [
+    37,
+    39
+  ],
+  "behavior": "revierhaft",
+  "description": "Lange, feuerfeste Echsen, die an den Lavaflüssen leben."
+}

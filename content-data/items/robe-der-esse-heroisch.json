@@ -1,0 +1,26 @@
+{
+  "id": "robe-der-esse-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 17482,
+  "name": "Robe der Esse (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Feuerfest, mit Ruß verziert. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 43,
+    "requiredLevel": 41,
+    "classes": [
+      "priester"
+    ],
+    "armor": 102,
+    "stats": {
+      "intellekt": 34,
+      "ausdauer": 22,
+      "eile": 18
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "robe-der-esse"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "ahnenstab-der-durgen",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 13448,
+  "name": "Ahnenstab der Durgen",
+  "kind": "ausruestung",
+  "description": "Mit Namen beschrieben, Tausenden.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 41,
+    "requiredLevel": 39,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 28,
+      "ausdauer": 18,
+      "willenskraft": 15
+    },
+    "weapon": {
+      "min": 63,
+      "max": 94,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ahnenkette",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 13448,
+  "name": "Ahnenkette",
+  "kind": "ausruestung",
+  "description": "Jedes Glied ein Name.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 41,
+    "requiredLevel": 39,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 17,
+      "wucht": 8,
+      "eile": 8
+    }
+  }
+}
