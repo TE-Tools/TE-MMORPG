@@ -46,6 +46,10 @@ game/Content/Movies/
 game/Content/Widgets/
 game/Content/ElderboomVillage/
 game/Content/FreeMeleeWeaps/
+game/Content/Free_Magic/
+game/Content/Knife_light/
+game/Content/Demonslayer_Akaza/
+game/Content/DynamicFalling/
 
 # Rundgang-Karte ist eine Kopie der Fab-Karte; tools/editor-scripts/rundgang_bauen.py erzeugt sie neu
 game/Content/Portalis/Maps/Rundgang_Falkenrast.umap

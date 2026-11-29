@@ -19,7 +19,19 @@ $packs = @(
      Folders = @('ElderboomVillage') },
   @{ Name = 'Free Melee Weapon Pack (Fab, Tesseract Assets)'
      Source = 'D:\MMORPG\UnrealEngine\VaultCache\FreeMelef0be547e6d81V1\data\Content'
-     Folders = @('FreeMeleeWeaps') }
+     Folders = @('FreeMeleeWeaps') },
+  @{ Name = 'Free Magic Niagara (Fab)'
+     Source = 'D:\MMORPG\UnrealEngine\VaultCache\Untitled2892f7e2bf55V1\data\Content'
+     Folders = @('Free_Magic') },
+  @{ Name = 'Niagara Slash (Fab)'
+     Source = 'D:\MMORPG\UnrealEngine\VaultCache\Niagaraae0db8fd09ac9V1\data\Content'
+     Folders = @('Knife_light') },
+  @{ Name = 'MagicCircle VFX (Fab)'
+     Source = 'D:\MMORPG\UnrealEngine\VaultCache\Demonsla6f0b86b971dbV1\data\Content'
+     Folders = @('Demonslayer_Akaza') },
+  @{ Name = 'Dynamic Falling & Rolling Animation Pack (Fab)'
+     Source = 'D:\MMORPG\UnrealEngine\VaultCache\DynamicFd83acc14d01cV1\data\Content'
+     Folders = @('DynamicFalling') }
 )
 
 foreach ($p in $packs) {

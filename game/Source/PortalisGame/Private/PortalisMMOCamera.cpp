@@ -8,6 +8,11 @@
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "InputCoreTypes.h"
+#include "EnhancedInputSubsystems.h"
+#include "InputAction.h"
+#include "InputMappingContext.h"
+#include "Engine/LocalPlayer.h"
+#include "UObject/UnrealType.h"
 
 bool APortalisMMOCamera::bSuspended = false;
 
@@ -19,6 +24,9 @@ namespace
 	constexpr float ZoomStep = 90.f;
 	constexpr float PivotHeight = 70.f;   // über der Hüfte, etwa Schulterhöhe
 	constexpr float MouseSpeed = 0.25f;   // Grad pro Pixel beim Ziehen mit links
+	constexpr float TurnRate = 180.f;     // Grad pro Sekunde beim Drehen mit A/D (wie WoW)
+	constexpr float BackwardScale = 0.6f; // rückwärts langsamer
+	TAutoConsoleVariable<bool> CVarAutoRun(TEXT("portalis.Dauerlauf"), false, TEXT("Dauerlauf an/aus (zum Testen; im Spiel Num oder R)"));
 }
 
 APortalisMMOCamera::APortalisMMOCamera()
@@ -67,6 +75,7 @@ void APortalisMMOCamera::Tick(float DeltaSeconds)
 
 	const bool bRight = P->IsInputKeyDown(EKeys::RightMouseButton);
 	const bool bLeft = P->IsInputKeyDown(EKeys::LeftMouseButton);
+	SetupInput(P);
 
 	if (!bOrbitInitialized)
 	{
@@ -95,13 +104,9 @@ void APortalisMMOCamera::Tick(float DeltaSeconds)
 		HeldControlRotation = FRotator(OrbitRotation.Pitch, OrbitRotation.Yaw, 0.f);
 	}
 	// Linke Taste oder keine: Blickrichtung der Figur bleibt, wie sie ist
+	UpdateMovement(P, Pawn, bLeft, bRight, DeltaSeconds);
 	P->SetControlRotation(HeldControlRotation);
 	bWasRightDown = bRight;
-	if (false)
-	{
-		const FRotator CR = P->GetControlRotation();
-		OrbitRotation = FRotator(FMath::Clamp(FRotator::NormalizeAxis(CR.Pitch), -80.f, 50.f), CR.Yaw, 0.f);
-	}
 	bWasLeftDown = bLeft;
 
 	Distance = FMath::FInterpTo(Distance, TargetDistance, DeltaSeconds, 8.f);
@@ -120,6 +125,132 @@ void APortalisMMOCamera::Tick(float DeltaSeconds)
 	if (P->GetViewTarget() != this)
 	{
 		P->SetViewTarget(this);
+	}
+}
+
+void APortalisMMOCamera::SetupInput(APlayerController* P)
+{
+	UEnhancedInputLocalPlayerSubsystem* Sub = P->GetLocalPlayer() ? P->GetLocalPlayer()->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>() : nullptr;
+	if (!Sub)
+	{
+		return;
+	}
+	if (!bInputReady)
+	{
+		SandboxContext = LoadObject<UInputMappingContext>(nullptr, TEXT("/Game/Input/IMC_Sandbox.IMC_Sandbox"));
+		MoveAction = LoadObject<UInputAction>(nullptr, TEXT("/Game/Input/IA_Move.IA_Move"));
+		UInputAction* Jump = LoadObject<UInputAction>(nullptr, TEXT("/Game/Input/IA_Jump.IA_Jump"));
+		UInputAction* Traverse = LoadObject<UInputAction>(nullptr, TEXT("/Game/Input/IA_Traverse.IA_Traverse"));
+		UInputAction* Sprint = LoadObject<UInputAction>(nullptr, TEXT("/Game/Input/IA_Sprint.IA_Sprint"));
+		UInputAction* Crouch = LoadObject<UInputAction>(nullptr, TEXT("/Game/Input/IA_Crouch.IA_Crouch"));
+		PortalisContext = NewObject<UInputMappingContext>(this, TEXT("IMC_Portalis"));
+		// Bewegung muss einer Taste zugeordnet sein, damit eingespeiste Werte ankommen (Gamepad-Stick bleibt nutzbar)
+		if (MoveAction) { PortalisContext->MapKey(MoveAction, EKeys::Gamepad_Left2D); }
+		if (Jump) { PortalisContext->MapKey(Jump, EKeys::SpaceBar); }
+		if (Traverse) { PortalisContext->MapKey(Traverse, EKeys::SpaceBar); }
+		if (Sprint) { PortalisContext->MapKey(Sprint, EKeys::LeftShift); }
+		if (Crouch) { PortalisContext->MapKey(Crouch, EKeys::X); }
+		bInputReady = true;
+
+		// Einmalig ins Protokoll: Schalter der Vorlagen-Figur (für Seitwärtsgang/Zielen)
+		if (APawn* Pawn = P->GetPawn())
+		{
+			for (TFieldIterator<FProperty> It(Pawn->GetClass()); It; ++It)
+			{
+				if (It->GetOwnerClass() && It->GetOwnerClass()->ClassGeneratedBy)
+				{
+					UE_LOG(LogPortalis, Display, TEXT("Figur-Variable: %s (%s)"), *It->GetName(), *It->GetCPPType());
+				}
+			}
+		}
+		UE_LOG(LogPortalis, Display, TEXT("WoW-Steuerung aktiv (Bewegung: %s)"), MoveAction ? TEXT("ok") : TEXT("IA_Move fehlt"));
+	}
+	// Die Vorlage legt ihre Belegung beim Besitzen der Figur neu an – jedes Mal wieder ersetzen
+	if (SandboxContext && Sub->HasMappingContext(SandboxContext))
+	{
+		Sub->RemoveMappingContext(SandboxContext);
+	}
+	if (PortalisContext && !Sub->HasMappingContext(PortalisContext))
+	{
+		Sub->AddMappingContext(PortalisContext, 10);
+	}
+}
+
+void APortalisMMOCamera::UpdateMovement(APlayerController* P, APawn* Pawn, bool bLeft, bool bRight, float DeltaSeconds)
+{
+	if (UPortalisSettingsMenuSubsystem* Menu = GetWorld()->GetSubsystem<UPortalisSettingsMenuSubsystem>())
+	{
+		if (Menu->IsOpen())
+		{
+			return;
+		}
+	}
+	auto Down = [P](const FKey& K) { return P->IsInputKeyDown(K); };
+	auto Pressed = [P](const FKey& K) { return P->WasInputKeyJustPressed(K); };
+
+	float Fwd = 0.f, Side = 0.f, Turn = 0.f;
+	if (Down(EKeys::W) || Down(EKeys::Up)) { Fwd += 1.f; }
+	if (Down(EKeys::S) || Down(EKeys::Down)) { Fwd -= 1.f; }
+	if (Down(EKeys::Q)) { Side -= 1.f; }
+	if (Down(EKeys::E)) { Side += 1.f; }
+	const bool bTurnLeft = Down(EKeys::A) || Down(EKeys::Left);
+	const bool bTurnRight = Down(EKeys::D) || Down(EKeys::Right);
+	if (bRight)
+	{
+		// Mit rechter Maustaste werden A/D zu Seitwärtsschritten
+		Side += (bTurnRight ? 1.f : 0.f) - (bTurnLeft ? 1.f : 0.f);
+	}
+	else
+	{
+		Turn = (bTurnRight ? 1.f : 0.f) - (bTurnLeft ? 1.f : 0.f);
+	}
+	const bool bBoth = bLeft && bRight;
+	if (bBoth)
+	{
+		Fwd = 1.f;
+	}
+
+	// Dauerlauf: Num oder R schaltet um; vorwärts, rückwärts oder beide Maustasten beenden ihn
+	if (Pressed(EKeys::NumLock) || Pressed(EKeys::R))
+	{
+		bAutoRun = !bAutoRun;
+	}
+	else if (bAutoRun && (Pressed(EKeys::W) || Pressed(EKeys::S) || Pressed(EKeys::Up) || Pressed(EKeys::Down) || (bBoth && !(bWasLeftDown && bWasRightDown))))
+	{
+		bAutoRun = false;
+	}
+	if ((bAutoRun || CVarAutoRun.GetValueOnGameThread()) && Fwd == 0.f)
+	{
+		Fwd = 1.f;
+	}
+
+	if (Turn != 0.f)
+	{
+		const float Delta = Turn * TurnRate * DeltaSeconds;
+		HeldControlRotation.Yaw += Delta;
+		if (!bLeft)
+		{
+			OrbitRotation.Yaw += Delta; // Kamera bleibt hinter der Figur
+		}
+	}
+
+	FVector2D Move(Side, Fwd < 0.f ? Fwd * BackwardScale : Fwd);
+	if (Move.SizeSquared() > 1.f)
+	{
+		Move.Normalize();
+	}
+	if (!Move.IsNearlyZero() && MoveAction)
+	{
+		if (UEnhancedInputLocalPlayerSubsystem* Sub = P->GetLocalPlayer()->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>())
+		{
+			Sub->InjectInputForAction(MoveAction, FInputActionValue(Move), {}, {});
+			static bool bLogged = false;
+			if (!bLogged)
+			{
+				bLogged = true;
+				UE_LOG(LogPortalis, Display, TEXT("WoW-Steuerung: Bewegung eingespeist %s"), *Move.ToString());
+			}
+		}
 	}
 }
 

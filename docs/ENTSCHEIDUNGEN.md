@@ -51,6 +51,8 @@
 | 29.11.2026 | E43 | **Elemente:** Spielerfeuer schadet anderen Spielern außerhalb von PvP nie; **Lagerfeuer +10 % EP, ohne Pause** – man kann es jederzeit erneuern; **Wasser** wird später ein fünftes Element für eine Klasse | Thomas |
 | 29.11.2026 | E44 | **Verbesserung:** **Schutzrune** gegen den Fall auf +0, hergestellt von einem Beruf; Edelsteinnamen (Amethyst, Rissquarz, Sternsaphir, Glasherz, Pfortenkristall) bestätigt; +10 = +45 % Grundwerte | Thomas |
 | 29.11.2026 | E45 | **Velthari-Laub** wechselt mit den Jahreszeiten; Ezhari sind im Regen **nicht** schwächer | Thomas |
+| 29.11.2026 | E46 | **Häuser betretbar:** Türen öffnen und schließen; die Figurgröße wird an die Häuser angepasst, falls nötig (realistischer) | Thomas |
+| 29.11.2026 | E47 | **Alle Rollen in jedem Volk:** jedes Volk hat in seinem Element immer Tank, Heiler, Fernkampf und Nahkampf (z. B. Feuertank, Feuerheiler, Feuerfernkampf, Feuernahkampf) | Thomas |
 | 28.11.2026 | E10 | **Alles auf `D:`**: Engine in `D:\MMORPG\UnrealEngine`, Projekt in `D:\MMORPG\TE-MMORPG` | Thomas schafft Platz auf D: (224 GB frei am 28.11.2026) |
 
 ## Was Thomas trotzdem einmalig selbst tun muss
@@ -70,4 +72,5 @@ Konto gefragt ist. Das darf und kann die KI nicht für ihn erledigen:
 | Nr. | Frage | Stand |
 |---|---|---|
 | – | Name des Spiels | später; Codename reicht vorerst |
+| – | **Idee für eine spätere Erweiterung (Thomas, 29.11.2026):** Feen als Volk – kleiner, können fliegen, spielen **nur Unterstützerklassen** | nur als Idee aufgenommen |
 | – | Weltgeschichte im Detail (Kapitel, Namen) | Grundlage bestätigt (E14), Ausarbeitung laufend in [design/STORY.md](design/STORY.md) |

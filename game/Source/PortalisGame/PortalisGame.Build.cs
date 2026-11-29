@@ -14,6 +14,7 @@ public class PortalisGame : ModuleRules
 			"Engine",
 			"PortalisCore",
 			"InputCore",
+			"EnhancedInput",
 			"RenderCore",
 			"RHI",
 			"Slate",

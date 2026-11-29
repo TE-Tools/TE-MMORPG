@@ -6,6 +6,8 @@
 #include "PortalisMMOCamera.generated.h"
 
 class UCameraComponent;
+class UInputAction;
+class UInputMappingContext;
 
 /**
  * Kamera wie in klassischen MMORPGs:
@@ -14,6 +16,10 @@ class UCameraComponent;
  *  - Linke Maustaste halten + ziehen: nur die Kamera um die Figur drehen.
  *  - Mausrad: heran- und herauszoomen.
  *  - Wände zwischen Kamera und Figur schieben die Kamera näher heran.
+ *
+ * Steuerung wie in WoW (E38) – ersetzt die Tastenbelegung des Game Animation Sample:
+ *  - W/S vorwärts/rückwärts, A/D drehen (mit rechter Maustaste: seitwärts), Q/E seitwärts
+ *  - beide Maustasten = vorwärts, Num/R = Dauerlauf, Leertaste springen, Umschalt rennen, X ducken
  * Tickt nach dem PlayerController, damit Eingaben der Figur schon verarbeitet sind.
  */
 UCLASS()
@@ -42,6 +48,18 @@ private:
 	bool bWasRightDown = false;
 	FRotator HeldControlRotation = FRotator::ZeroRotator;
 	FRotator ControlRotationAtLeftDown;
+	bool bAutoRun = false;
+	bool bInputReady = false;
+
+	void SetupInput(APlayerController* P);
+	void UpdateMovement(APlayerController* P, APawn* Pawn, bool bLeft, bool bRight, float DeltaSeconds);
+
+	UPROPERTY(Transient)
+	TObjectPtr<UInputMappingContext> PortalisContext;
+	UPROPERTY(Transient)
+	TObjectPtr<UInputMappingContext> SandboxContext;
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> MoveAction;
 };
 
 /** Legt die MMO-Kamera für den lokalen Spieler an. */

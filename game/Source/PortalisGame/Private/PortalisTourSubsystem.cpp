@@ -59,7 +59,14 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		{TEXT("15_blick_zum_see"), FVector(0, 0, 2500), FRotator(-10, 221, 0), false, 10.0f},
 		{TEXT("16_am_fluss"), FVector(23000, 950, 600), FRotator(-8, 90, 0), false, 10.0f},
 		{TEXT("17_menue"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
+		{TEXT("18_dauerlauf"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 	};
+	// -PortalisTourNur=18 macht nur die Bilder, deren Name so beginnt (schneller Test)
+	FString Only;
+	if (FParse::Value(FCommandLine::Get(), TEXT("PortalisTourNur="), Only))
+	{
+		Shots.RemoveAll([&Only](const FShot& S) { return !S.Name.StartsWith(Only); });
+	}
 	// Zeit anhalten, damit Bilder vergleichbar sind
 	if (IConsoleVariable* DayLen = IConsoleManager::Get().FindConsoleVariable(TEXT("portalis.Tageslaenge")))
 	{
@@ -210,6 +217,14 @@ bool UPortalisTourSubsystem::Tick(float DeltaSeconds)
 			const FString File = FPaths::ProjectSavedDir() / TEXT("Rundgang/Screenshots") / (Shots[ShotIndex].Name + TEXT(".png"));
 			FScreenshotRequest::RequestScreenshot(File, Shots[ShotIndex].Name.StartsWith(TEXT("17_")), false);
 			Report(FString::Printf(TEXT("Screenshot %s"), *File));
+			if (Shots[ShotIndex].Name.StartsWith(TEXT("18_")))
+			{
+				APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
+				if (APawn* Pawn = PC ? PC->GetPawn() : nullptr)
+				{
+					Report(FString::Printf(TEXT("Dauerlauf: Figur %.1f m vom Start entfernt"), FVector::Dist2D(Pawn->GetActorLocation(), Anchor) / 100.0));
+				}
+			}
 			Phase = EPhase::Capture;
 			PhaseTime = 0.0;
 		}
