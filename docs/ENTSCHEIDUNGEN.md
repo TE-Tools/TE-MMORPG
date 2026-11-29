@@ -53,6 +53,9 @@
 | 29.11.2026 | E45 | **Velthari-Laub** wechselt mit den Jahreszeiten; Ezhari sind im Regen **nicht** schwächer | Thomas |
 | 29.11.2026 | E46 | **Häuser betretbar:** Türen öffnen und schließen; die Figurgröße wird an die Häuser angepasst, falls nötig (realistischer) | Thomas |
 | 29.11.2026 | E47 | **Alle Rollen in jedem Volk:** jedes Volk hat in seinem Element immer Tank, Heiler, Fernkampf und Nahkampf (z. B. Feuertank, Feuerheiler, Feuerfernkampf, Feuernahkampf) | Thomas |
+| 29.11.2026 | E48 | **Feen** (spätere Erweiterung) sind eine bewusste Ausnahme von E47: nur Unterstützer-Sonderklassen, kein Tank/Nahkampf; sie schweben nur knapp über dem Boden | Thomas |
+| 29.11.2026 | E49 | **Oberfläche frei anpassbar** wie WoW/FF14: Aktionsleisten (Tasten 1–0), Spieler-/Zielfenster frei verschieben, Größe und Form einstellen, gespeichert je Spieler; jeder baut sich seine eigene Oberfläche | Thomas |
+| 29.11.2026 | E50 | **Menschen = Erde:** Effekte der Menschen-Fähigkeiten nur im Erd-Stil (Staub, Steinsplitter, Erdrisse) – keine Feuer- oder Frost-Optik bei Bodeneffekten | Thomas |
 | 28.11.2026 | E10 | **Alles auf `D:`**: Engine in `D:\MMORPG\UnrealEngine`, Projekt in `D:\MMORPG\TE-MMORPG` | Thomas schafft Platz auf D: (224 GB frei am 28.11.2026) |
 
 ## Was Thomas trotzdem einmalig selbst tun muss

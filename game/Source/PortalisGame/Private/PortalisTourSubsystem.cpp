@@ -60,12 +60,16 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		{TEXT("16_am_fluss"), FVector(23000, 950, 600), FRotator(-8, 90, 0), false, 10.0f},
 		{TEXT("17_menue"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 		{TEXT("18_dauerlauf"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
+		{TEXT("19_kampf"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
+		{TEXT("20_oberflaeche_anpassen"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 	};
-	// -PortalisTourNur=18 macht nur die Bilder, deren Name so beginnt (schneller Test)
+	// -PortalisTourNur=18+19 macht nur die Bilder, deren Name so beginnt (schneller Test)
 	FString Only;
 	if (FParse::Value(FCommandLine::Get(), TEXT("PortalisTourNur="), Only))
 	{
-		Shots.RemoveAll([&Only](const FShot& S) { return !S.Name.StartsWith(Only); });
+		TArray<FString> Prefixes;
+		Only.ParseIntoArray(Prefixes, TEXT("+"));
+		Shots.RemoveAll([&Prefixes](const FShot& S) { return !Prefixes.ContainsByPredicate([&S](const FString& P) { return S.Name.StartsWith(P); }); });
 	}
 	// Zeit anhalten, damit Bilder vergleichbar sind
 	if (IConsoleVariable* DayLen = IConsoleManager::Get().FindConsoleVariable(TEXT("portalis.Tageslaenge")))
@@ -112,6 +116,35 @@ void UPortalisTourSubsystem::BeginShot()
 		// Einstellungsmenü öffnen und mit Oberfläche fotografieren
 		APortalisMMOCamera::bSuspended = false;
 		GEngine->Exec(World, TEXT("portalis.Menue 1"));
+		return;
+	}
+	if (Shot.Name.StartsWith(TEXT("18_")))
+	{
+		// WoW-Steuerung: Dauerlauf einschalten, Figur läuft mit der MMO-Kamera los
+		GEngine->Exec(World, TEXT("portalis.Menue 0"));
+		APortalisMMOCamera::bSuspended = false;
+		if (IConsoleVariable* AutoRun = IConsoleManager::Get().FindConsoleVariable(TEXT("portalis.Dauerlauf")))
+		{
+			AutoRun->Set(true, ECVF_SetByCode);
+		}
+		return;
+	}
+	if (Shot.Name.StartsWith(TEXT("19_")))
+	{
+		// Kampf: nächsten Gegner anvisieren, Felsenhieb, mit Oberfläche fotografieren
+		if (IConsoleVariable* AutoRun = IConsoleManager::Get().FindConsoleVariable(TEXT("portalis.Dauerlauf")))
+		{
+			AutoRun->Set(false, ECVF_SetByCode);
+		}
+		APortalisMMOCamera::bSuspended = false;
+		GEngine->Exec(World, TEXT("portalis.NaechsterGegner"));
+		GEngine->Exec(World, TEXT("portalis.Taste 1"));
+		return;
+	}
+	if (Shot.Name.StartsWith(TEXT("20_")))
+	{
+		APortalisMMOCamera::bSuspended = false;
+		GEngine->Exec(World, TEXT("portalis.Oberflaeche 1"));
 		return;
 	}
 	if (Shot.Name.StartsWith(TEXT("12_")))
@@ -215,7 +248,7 @@ bool UPortalisTourSubsystem::Tick(float DeltaSeconds)
 		if (PhaseTime > PositionSeconds)
 		{
 			const FString File = FPaths::ProjectSavedDir() / TEXT("Rundgang/Screenshots") / (Shots[ShotIndex].Name + TEXT(".png"));
-			FScreenshotRequest::RequestScreenshot(File, Shots[ShotIndex].Name.StartsWith(TEXT("17_")), false);
+			FScreenshotRequest::RequestScreenshot(File, Shots[ShotIndex].Name.StartsWith(TEXT("17_")) || Shots[ShotIndex].Name.StartsWith(TEXT("19_")) || Shots[ShotIndex].Name.StartsWith(TEXT("20_")), false);
 			Report(FString::Printf(TEXT("Screenshot %s"), *File));
 			if (Shots[ShotIndex].Name.StartsWith(TEXT("18_")))
 			{

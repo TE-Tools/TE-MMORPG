@@ -1,0 +1,741 @@
+#include "PortalisHUD.h"
+#include "PortalisCombat.h"
+#include "PortalisLog.h"
+#include "PortalisUnit.h"
+
+#include "Brushes/SlateRoundedBoxBrush.h"
+#include "Engine/Engine.h"
+#include "Engine/GameViewportClient.h"
+#include "Engine/World.h"
+#include "Fonts/FontMeasure.h"
+#include "Framework/Application/SlateApplication.h"
+#include "GameFramework/PlayerController.h"
+#include "HAL/IConsoleManager.h"
+#include "Misc/ConfigCacheIni.h"
+#include "Rendering/DrawElements.h"
+#include "Styling/CoreStyle.h"
+#include "Widgets/Input/SButton.h"
+#include "Widgets/Layout/SBorder.h"
+#include "Widgets/Layout/SBox.h"
+#include "Widgets/Layout/SDPIScaler.h"
+#include "Widgets/Layout/SUniformGridPanel.h"
+#include "Widgets/SBoxPanel.h"
+#include "Widgets/SCanvas.h"
+#include "Widgets/SCompoundWidget.h"
+#include "Widgets/SLeafWidget.h"
+#include "Widgets/SOverlay.h"
+#include "Widgets/Text/STextBlock.h"
+
+#define LOCTEXT_NAMESPACE "PortalisHUD"
+
+bool UPortalisHUDSubsystem::bEditing = false;
+
+namespace
+{
+	const TCHAR* LayoutSection = TEXT("Portalis.Oberflaeche");
+	const FName IdActionBar(TEXT("Aktionsleiste"));
+	const FName IdPlayer(TEXT("Spieler"));
+	const FName IdTarget(TEXT("Ziel"));
+	const int32 BarColumns[] = {10, 5, 2, 1};
+	constexpr float ButtonSize = 54.f;
+
+	// Farben der Oberfläche: dunkles Holz/Leder, goldene Kanten
+	const FLinearColor PanelFill(0.018f, 0.014f, 0.011f, 0.82f);
+	const FLinearColor PanelEdge(0.55f, 0.42f, 0.2f, 0.9f);
+	const FLinearColor TextGold(1.f, 0.84f, 0.5f);
+	const FLinearColor TextLight(0.93f, 0.9f, 0.82f);
+	const FLinearColor HealthGreen(0.16f, 0.62f, 0.2f);
+	const FLinearColor HostileRed(0.85f, 0.18f, 0.12f);
+
+	FAutoConsoleCommandWithWorldAndArgs CmdEdit(
+		TEXT("portalis.Oberflaeche"), TEXT("Oberfläche bearbeiten (1) oder fertig (0)"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			if (UPortalisHUDSubsystem* S = World ? World->GetSubsystem<UPortalisHUDSubsystem>() : nullptr)
+			{
+				S->SetEditing(Args.Num() == 0 ? !UPortalisHUDSubsystem::IsEditing() : Args[0] != TEXT("0"));
+			}
+		}));
+
+	const FSlateBrush* Round(const FLinearColor& Fill, float Radius, const FLinearColor& Outline = FLinearColor::Transparent, float OutlineWidth = 0.f)
+	{
+		static TMap<FString, TUniquePtr<FSlateRoundedBoxBrush>> Cache;
+		const FString Key = FString::Printf(TEXT("%s|%.1f|%s|%.1f"), *Fill.ToString(), Radius, *Outline.ToString(), OutlineWidth);
+		if (TUniquePtr<FSlateRoundedBoxBrush>* Found = Cache.Find(Key))
+		{
+			return Found->Get();
+		}
+		return Cache.Add(Key, MakeUnique<FSlateRoundedBoxBrush>(Fill, Radius, Outline, OutlineWidth)).Get();
+	}
+
+	FSlateFontInfo Font(int32 Size, bool bBold = true, bool bOutline = true)
+	{
+		FSlateFontInfo F = FCoreStyle::GetDefaultFontStyle(bBold ? "Bold" : "Regular", Size);
+		if (bOutline)
+		{
+			F.OutlineSettings.OutlineSize = 1;
+			F.OutlineSettings.OutlineColor = FLinearColor(0, 0, 0, 0.9f);
+		}
+		return F;
+	}
+
+	FVector2D Measure(const FString& Text, const FSlateFontInfo& F)
+	{
+		return FSlateApplication::Get().GetRenderer()->GetFontMeasureService()->Measure(Text, F);
+	}
+
+	UPortalisCombatSubsystem* Combat(const TWeakObjectPtr<UPortalisHUDSubsystem>& Hud)
+	{
+		return Hud.IsValid() && Hud->GetWorld() ? Hud->GetWorld()->GetSubsystem<UPortalisCombatSubsystem>() : nullptr;
+	}
+
+	FString Number(float V) { return FString::FromInt(FMath::RoundToInt(V)); }
+
+	// -----------------------------------------------------------------------------------------
+	/** Balken mit abgerundeten Ecken, Glanzkante und Text in der Mitte (Leben, Wut). */
+	class SPortalisBar : public SLeafWidget
+	{
+	public:
+		SLATE_BEGIN_ARGS(SPortalisBar) : _Height(16.f), _Width(220.f), _FontSize(9) {}
+			SLATE_ATTRIBUTE(float, Fraction)
+			SLATE_ATTRIBUTE(FLinearColor, Color)
+			SLATE_ATTRIBUTE(FString, Text)
+			SLATE_ARGUMENT(float, Height)
+			SLATE_ARGUMENT(float, Width)
+			SLATE_ARGUMENT(int32, FontSize)
+		SLATE_END_ARGS()
+
+		void Construct(const FArguments& A)
+		{
+			Fraction = A._Fraction;
+			Color = A._Color;
+			Text = A._Text;
+			Height = A._Height;
+			Width = A._Width;
+			FontSize = A._FontSize;
+		}
+
+		virtual FVector2D ComputeDesiredSize(float) const override { return FVector2D(Width, Height); }
+
+		virtual int32 OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateRect&, FSlateWindowElementList& Out,
+			int32 Layer, const FWidgetStyle&, bool) const override
+		{
+			const FVector2f Size = FVector2f(G.GetLocalSize());
+			FSlateDrawElement::MakeBox(Out, Layer, G.ToPaintGeometry(), Round(FLinearColor(0.f, 0.f, 0.f, 0.75f), 3.f, FLinearColor(0.f, 0.f, 0.f, 1.f), 1.f));
+			const float F = FMath::Clamp(Fraction.Get(0.f), 0.f, 1.f);
+			if (F > 0.f)
+			{
+				const FVector2f FillSize(FMath::Max(2.f, (Size.X - 2.f) * F), Size.Y - 2.f);
+				const FLinearColor C = Color.Get(HealthGreen);
+				FSlateDrawElement::MakeBox(Out, Layer + 1, G.ToPaintGeometry(FillSize, FSlateLayoutTransform(FVector2f(1.f, 1.f))), Round(FLinearColor::White, 2.f), ESlateDrawEffect::None, C);
+				FSlateDrawElement::MakeBox(Out, Layer + 2, G.ToPaintGeometry(FVector2f(FillSize.X, FillSize.Y * 0.45f), FSlateLayoutTransform(FVector2f(1.f, 1.f))),
+					Round(FLinearColor::White, 2.f), ESlateDrawEffect::None, FLinearColor(1.f, 1.f, 1.f, 0.14f));
+			}
+			const FString S = Text.Get(FString());
+			if (!S.IsEmpty())
+			{
+				const FSlateFontInfo Fnt = Font(FontSize);
+				const FVector2D M = Measure(S, Fnt);
+				FSlateDrawElement::MakeText(Out, Layer + 3, G.ToPaintGeometry(FVector2f(M), FSlateLayoutTransform(FVector2f((Size.X - M.X) * 0.5f, (Size.Y - M.Y) * 0.5f))), S, Fnt, ESlateDrawEffect::None, TextLight);
+			}
+			return Layer + 3;
+		}
+
+	private:
+		TAttribute<float> Fraction;
+		TAttribute<FLinearColor> Color;
+		TAttribute<FString> Text;
+		float Height = 16.f;
+		float Width = 220.f;
+		int32 FontSize = 9;
+	};
+
+	// -----------------------------------------------------------------------------------------
+	/** Verschiebbares Fenster; im Bearbeitungsmodus ziehen, Mausrad = Größe, Rechtsklick = Form. */
+	class SPortalisFrame : public SCompoundWidget
+	{
+	public:
+		SLATE_BEGIN_ARGS(SPortalisFrame) : _Interactive(false) {}
+			SLATE_ARGUMENT(FName, Id)
+			SLATE_ARGUMENT(FText, Title)
+			SLATE_ARGUMENT(bool, Interactive)
+			SLATE_ATTRIBUTE(bool, ShowInGame)
+			SLATE_DEFAULT_SLOT(FArguments, Content)
+		SLATE_END_ARGS()
+
+		void Construct(const FArguments& A, UPortalisHUDSubsystem* InHud)
+		{
+			Hud = InHud;
+			Id = A._Id;
+			bInteractive = A._Interactive;
+			ShowInGame = A._ShowInGame;
+			SetVisibility(TAttribute<EVisibility>::CreateSP(this, &SPortalisFrame::FrameVisibility));
+			ChildSlot
+			[
+				SNew(SOverlay)
+				+ SOverlay::Slot()
+				[
+					SNew(SDPIScaler).DPIScale_Lambda([this]() { return Hud.IsValid() ? Hud->Layout(Id).Scale : 1.f; })
+					[ A._Content.Widget ]
+				]
+				+ SOverlay::Slot()
+				[
+					SNew(SBorder)
+					.Visibility_Lambda([]() { return UPortalisHUDSubsystem::IsEditing() ? EVisibility::Visible : EVisibility::Collapsed; })
+					.BorderImage(Round(FLinearColor(1.f, 0.8f, 0.3f, 0.12f), 4.f, FLinearColor(1.f, 0.8f, 0.3f, 0.95f), 2.f))
+					.HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(FMargin(4, -18, 4, 0))
+					[
+						SNew(STextBlock).Text(A._Title).Font(Font(10)).ColorAndOpacity(TextGold)
+					]
+				]
+			];
+		}
+
+		virtual FReply OnMouseButtonDown(const FGeometry& G, const FPointerEvent& E) override
+		{
+			if (!UPortalisHUDSubsystem::IsEditing() || !Hud.IsValid())
+			{
+				return FReply::Unhandled();
+			}
+			if (E.GetEffectingButton() == EKeys::LeftMouseButton)
+			{
+				bDragging = true;
+				LastPos = E.GetScreenSpacePosition();
+				return FReply::Handled().CaptureMouse(SharedThis(this));
+			}
+			if (E.GetEffectingButton() == EKeys::RightMouseButton && Id == IdActionBar)
+			{
+				FPortalisFrameLayout& L = Hud->Layout(Id);
+				L.Variant = (L.Variant + 1) % UE_ARRAY_COUNT(BarColumns);
+				Hud->RebuildActionBar();
+				Hud->SaveLayout(Id);
+				return FReply::Handled();
+			}
+			return FReply::Unhandled();
+		}
+
+		virtual FReply OnMouseMove(const FGeometry& G, const FPointerEvent& E) override
+		{
+			if (!bDragging || !HasMouseCapture() || !Hud.IsValid())
+			{
+				return FReply::Unhandled();
+			}
+			const FVector2D Delta = (E.GetScreenSpacePosition() - LastPos) / FMath::Max(G.Scale, 0.01f);
+			LastPos = E.GetScreenSpacePosition();
+			FPortalisFrameLayout& L = Hud->Layout(Id);
+			const FVector2D CS = Hud->CanvasSize();
+			L.Center.X = FMath::Clamp(L.Center.X + Delta.X / CS.X, 0.0, 1.0);
+			L.Center.Y = FMath::Clamp(L.Center.Y + Delta.Y / CS.Y, 0.0, 1.0);
+			return FReply::Handled();
+		}
+
+		virtual FReply OnMouseButtonUp(const FGeometry& G, const FPointerEvent& E) override
+		{
+			if (bDragging)
+			{
+				bDragging = false;
+				if (Hud.IsValid())
+				{
+					Hud->SaveLayout(Id);
+				}
+				return FReply::Handled().ReleaseMouseCapture();
+			}
+			return FReply::Unhandled();
+		}
+
+		virtual FReply OnMouseWheel(const FGeometry& G, const FPointerEvent& E) override
+		{
+			if (!UPortalisHUDSubsystem::IsEditing() || !Hud.IsValid())
+			{
+				return FReply::Unhandled();
+			}
+			FPortalisFrameLayout& L = Hud->Layout(Id);
+			L.Scale = FMath::Clamp(L.Scale + 0.1f * E.GetWheelDelta(), 0.5f, 2.5f);
+			Hud->SaveLayout(Id);
+			return FReply::Handled();
+		}
+
+	private:
+		EVisibility FrameVisibility() const
+		{
+			if (UPortalisHUDSubsystem::IsEditing())
+			{
+				return EVisibility::Visible;
+			}
+			if (!ShowInGame.Get(true))
+			{
+				return EVisibility::Collapsed;
+			}
+			return bInteractive ? EVisibility::SelfHitTestInvisible : EVisibility::HitTestInvisible;
+		}
+
+		TWeakObjectPtr<UPortalisHUDSubsystem> Hud;
+		FName Id;
+		bool bInteractive = false;
+		TAttribute<bool> ShowInGame;
+		bool bDragging = false;
+		FVector2D LastPos;
+	};
+
+	// -----------------------------------------------------------------------------------------
+	/** Namensschilder, Zielmarkierung und Kampfzahlen über den Figuren (direkt gezeichnet). */
+	class SPortalisWorldLayer : public SLeafWidget
+	{
+	public:
+		SLATE_BEGIN_ARGS(SPortalisWorldLayer) {}
+		SLATE_END_ARGS()
+
+		void Construct(const FArguments&, UPortalisHUDSubsystem* InHud) { Hud = InHud; }
+		virtual FVector2D ComputeDesiredSize(float) const override { return FVector2D::ZeroVector; }
+
+		virtual int32 OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateRect&, FSlateWindowElementList& Out,
+			int32 Layer, const FWidgetStyle&, bool) const override
+		{
+			UPortalisCombatSubsystem* C = Combat(Hud);
+			UWorld* World = Hud.IsValid() ? Hud->GetWorld() : nullptr;
+			APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+			if (!C || !PC || !PC->GetPawn())
+			{
+				return Layer;
+			}
+			const float Scale = FMath::Max(G.Scale, 0.01f);
+			const FVector Eye = PC->PlayerCameraManager ? PC->PlayerCameraManager->GetCameraLocation() : PC->GetPawn()->GetActorLocation();
+			const UPortalisUnitComponent* Target = C->GetTarget();
+
+			// Namensschilder (Gegner bis 40 m, Ziel immer)
+			for (TObjectIterator<UPortalisUnitComponent> It; It; ++It)
+			{
+				const UPortalisUnitComponent* U = *It;
+				if (U->GetWorld() != World || U == C->GetPlayerUnit() || !U->GetOwner() || !U->IsAlive())
+				{
+					continue;
+				}
+				const bool bIsTarget = U == Target;
+				const float Dist = FVector::Dist(Eye, U->GetOwner()->GetActorLocation());
+				if (!bIsTarget && Dist > 4000.f)
+				{
+					continue;
+				}
+				FVector2D Px;
+				if (!PC->ProjectWorldLocationToScreen(U->GetHeadLocation(), Px))
+				{
+					continue;
+				}
+				const FVector2D P = Px / Scale;
+				const FSlateFontInfo NameFont = Font(bIsTarget ? 12 : 10);
+				const FString Name = U->DisplayName.ToString();
+				const FVector2D M = Measure(Name, NameFont);
+				const FLinearColor NameColor = U->bHostile ? FLinearColor(1.f, 0.35f, 0.28f) : TextGold;
+				FSlateDrawElement::MakeText(Out, Layer + 2, G.ToPaintGeometry(FVector2f(M), FSlateLayoutTransform(FVector2f(P.X - M.X * 0.5f, P.Y - M.Y - 10.f))),
+					Name, NameFont, ESlateDrawEffect::None, NameColor);
+				if (U->bHostile)
+				{
+					const float W = bIsTarget ? 96.f : 72.f;
+					const FVector2f BarPos(P.X - W * 0.5f, P.Y - 6.f);
+					FSlateDrawElement::MakeBox(Out, Layer + 1, G.ToPaintGeometry(FVector2f(W, 7.f), FSlateLayoutTransform(BarPos)), Round(FLinearColor(0, 0, 0, 0.8f), 2.f));
+					FSlateDrawElement::MakeBox(Out, Layer + 2, G.ToPaintGeometry(FVector2f((W - 2.f) * U->Health / FMath::Max(U->MaxHealth, 1.f), 5.f), FSlateLayoutTransform(BarPos + FVector2f(1.f, 1.f))),
+						Round(FLinearColor::White, 1.5f), ESlateDrawEffect::None, HostileRed);
+				}
+				if (bIsTarget)
+				{
+					// Goldener Pfeil über dem Ziel
+					const FSlateFontInfo Arrow = Font(18);
+					const FString A = TEXT("▼");
+					const FVector2D AM = Measure(A, Arrow);
+					const float Bob = 3.f * FMath::Sin(World->GetTimeSeconds() * 4.f);
+					FSlateDrawElement::MakeText(Out, Layer + 3, G.ToPaintGeometry(FVector2f(AM), FSlateLayoutTransform(FVector2f(P.X - AM.X * 0.5f, P.Y - M.Y - AM.Y - 12.f + Bob))),
+						A, Arrow, ESlateDrawEffect::None, TextGold);
+				}
+			}
+
+			// Kampfzahlen: steigen auf und verblassen
+			const double Now = World->GetTimeSeconds();
+			for (const UPortalisHUDSubsystem::FCombatNumber& N : Hud->GetCombatNumbers())
+			{
+				const float Age = float(Now - N.Time);
+				FVector2D Px;
+				if (Age > 1.3f || !PC->ProjectWorldLocationToScreen(N.WorldLocation, Px))
+				{
+					continue;
+				}
+				const bool bPlayerHit = N.Unit.Get() == C->GetPlayerUnit();
+				const FString S = N.Amount > 0.f ? Number(N.Amount) : TEXT("Betäubt!");
+				const FSlateFontInfo F = Font(N.bCritical ? 22 : 16);
+				const FVector2D M = Measure(S, F);
+				const FVector2D P = Px / Scale + FVector2D(N.Drift, -70.f * Age);
+				FLinearColor Col = bPlayerHit ? FLinearColor(1.f, 0.25f, 0.2f) : (N.bCritical ? FLinearColor(1.f, 0.6f, 0.15f) : FLinearColor(1.f, 0.95f, 0.4f));
+				Col.A = FMath::Clamp(1.f - (Age - 0.8f) / 0.5f, 0.f, 1.f);
+				FSlateDrawElement::MakeText(Out, Layer + 4, G.ToPaintGeometry(FVector2f(M), FSlateLayoutTransform(FVector2f(P - M * 0.5))), S, F, ESlateDrawEffect::None, Col);
+			}
+			return Layer + 4;
+		}
+
+	private:
+		TWeakObjectPtr<UPortalisHUDSubsystem> Hud;
+	};
+
+	// -----------------------------------------------------------------------------------------
+	TSharedRef<SWidget> MakeUnitFrame(TWeakObjectPtr<UPortalisHUDSubsystem> Hud, bool bTarget)
+	{
+		auto Unit = [Hud, bTarget]() -> UPortalisUnitComponent*
+		{
+			UPortalisCombatSubsystem* C = Combat(Hud);
+			return C ? (bTarget ? C->GetTarget() : C->GetPlayerUnit()) : nullptr;
+		};
+		return SNew(SBorder)
+			.BorderImage(Round(PanelFill, 6.f, PanelEdge, 1.5f))
+			.Padding(FMargin(10, 7, 10, 8))
+			[
+				SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 4)
+				[
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot().FillWidth(1.f)
+					[
+						SNew(STextBlock).Font(Font(12))
+						.Text_Lambda([Unit, bTarget]() { const UPortalisUnitComponent* U = Unit(); return U ? U->DisplayName : (bTarget ? LOCTEXT("Ziel", "Ziel") : FText::GetEmpty()); })
+						.ColorAndOpacity_Lambda([Unit]() { const UPortalisUnitComponent* U = Unit(); return FSlateColor(U && U->bHostile ? FLinearColor(1.f, 0.4f, 0.32f) : TextGold); })
+					]
+					+ SHorizontalBox::Slot().AutoWidth()
+					[
+						SNew(STextBlock).Font(Font(10, false)).ColorAndOpacity(TextLight)
+						.Text_Lambda([Unit]() { const UPortalisUnitComponent* U = Unit(); return U ? FText::Format(LOCTEXT("Stufe", "Stufe {0}"), U->Level) : FText::GetEmpty(); })
+					]
+				]
+				+ SVerticalBox::Slot().AutoHeight()
+				[
+					SNew(SPortalisBar).Width(230.f).Height(18.f)
+					.Fraction_Lambda([Unit]() { const UPortalisUnitComponent* U = Unit(); return U ? U->Health / FMath::Max(U->MaxHealth, 1.f) : 0.f; })
+					.Color_Lambda([Unit]() { const UPortalisUnitComponent* U = Unit(); return U && U->bHostile ? HostileRed : HealthGreen; })
+					.Text_Lambda([Unit]() { const UPortalisUnitComponent* U = Unit(); return U ? FString::Printf(TEXT("%s / %s"), *Number(U->Health), *Number(U->MaxHealth)) : FString(); })
+				]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0, 3, 0, 0)
+				[
+					SNew(SPortalisBar).Width(230.f).Height(11.f).FontSize(7)
+					.Visibility_Lambda([Unit]() { const UPortalisUnitComponent* U = Unit(); return U && U->MaxResource > 0.f ? EVisibility::Visible : EVisibility::Collapsed; })
+					.Fraction_Lambda([Unit]() { const UPortalisUnitComponent* U = Unit(); return U && U->MaxResource > 0.f ? U->Resource / U->MaxResource : 0.f; })
+					.Color_Lambda([Unit]() { const UPortalisUnitComponent* U = Unit(); return U ? U->ResourceColor : FLinearColor::Black; })
+					.Text_Lambda([Unit]() { const UPortalisUnitComponent* U = Unit(); return U && U->MaxResource > 0.f ? FString::Printf(TEXT("%s %s"), *U->ResourceName.ToString(), *Number(U->Resource)) : FString(); })
+				]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0, 3, 0, 0)
+				[
+					SNew(STextBlock).Font(Font(9, false)).ColorAndOpacity(FLinearColor(0.75f, 0.85f, 1.f))
+					.Visibility_Lambda([Unit]() { const UPortalisUnitComponent* U = Unit(); return U && (U->IsStunned() || U->IsSlowed()) ? EVisibility::Visible : EVisibility::Collapsed; })
+					.Text_Lambda([Unit]()
+					{
+						const UPortalisUnitComponent* U = Unit();
+						if (!U) { return FText::GetEmpty(); }
+						return U->IsStunned() ? LOCTEXT("Betaeubt", "Betäubt") : LOCTEXT("Verlangsamt", "Verlangsamt (−30 % Tempo)");
+					})
+				]
+			];
+	}
+
+	TSharedRef<SWidget> MakeActionButton(TWeakObjectPtr<UPortalisHUDSubsystem> Hud, int32 Slot)
+	{
+		auto Ability = [Hud, Slot]() -> const FPortalisAbility*
+		{
+			UPortalisCombatSubsystem* C = Combat(Hud);
+			return C ? C->GetSlotAbility(Slot) : nullptr;
+		};
+		return SNew(SBox).WidthOverride(ButtonSize).HeightOverride(ButtonSize)
+			[
+				SNew(SBorder)
+				.BorderImage(Round(FLinearColor(0.f, 0.f, 0.f, 0.7f), 6.f, PanelEdge, 1.5f))
+				.Padding(3.f)
+				.OnMouseButtonDown_Lambda([Hud, Slot](const FGeometry&, const FPointerEvent& E)
+				{
+					if (UPortalisHUDSubsystem::IsEditing())
+					{
+						return FReply::Unhandled();
+					}
+					if (UPortalisCombatSubsystem* C = Combat(Hud))
+					{
+						C->UseSlot(Slot);
+					}
+					return FReply::Handled();
+				})
+				.ToolTipText_Lambda([Ability, Slot]()
+				{
+					const FPortalisAbility* A = Ability();
+					if (!A)
+					{
+						return FText::Format(LOCTEXT("Leer", "Leerer Platz (Taste {0})"), UPortalisCombatSubsystem::GetSlotKeyLabel(Slot));
+					}
+					const FText Cost = A->Cost > 0.f ? FText::Format(LOCTEXT("Kosten", "{0} Wut"), FText::AsNumber(FMath::RoundToInt(A->Cost))) : LOCTEXT("Frei", "Keine Kosten");
+					const FText Cd = A->Cooldown > 0.f ? FText::Format(LOCTEXT("CD", "Abklingzeit {0} s"), FText::AsNumber(FMath::RoundToInt(A->Cooldown))) : LOCTEXT("Sofort", "Sofort");
+					return FText::Format(LOCTEXT("Tip", "{0}   (Taste {1})\n{2} · {3}\n\n{4}\n\n{5}"), A->Name, UPortalisCombatSubsystem::GetSlotKeyLabel(Slot), Cost, Cd, A->Effects, A->Description);
+				})
+				[
+					SNew(SOverlay)
+					// Symbolfläche in Elementfarbe
+					+ SOverlay::Slot()
+					[
+						SNew(SBorder)
+						.BorderImage(Round(FLinearColor::White, 4.f))
+						.BorderBackgroundColor_Lambda([Ability, Hud, Slot]()
+						{
+							const FPortalisAbility* A = Ability();
+							if (!A) { return FSlateColor(FLinearColor(0.06f, 0.05f, 0.045f)); }
+							UPortalisCombatSubsystem* C = Combat(Hud);
+							const bool bUsable = C && C->IsSlotUsable(Slot);
+							return FSlateColor(bUsable ? A->Color : A->Color * FLinearColor(0.3f, 0.3f, 0.45f, 1.f));
+						})
+						.HAlign(HAlign_Center).VAlign(VAlign_Center)
+						[
+							SNew(STextBlock).Font(Font(22)).ColorAndOpacity(FLinearColor(1.f, 0.96f, 0.85f))
+							.Text_Lambda([Ability]() { const FPortalisAbility* A = Ability(); return A ? FText::FromString(A->Glyph) : FText::GetEmpty(); })
+						]
+					]
+					// Glanz oben
+					+ SOverlay::Slot().VAlign(VAlign_Top)
+					[
+						SNew(SBox).HeightOverride(ButtonSize * 0.4f)
+						[ SNew(SBorder).BorderImage(Round(FLinearColor(1.f, 1.f, 1.f, 0.1f), 4.f)) ]
+					]
+					// Abklingzeit: dunkle Fläche schrumpft von oben nach unten, Sekunden in der Mitte
+					+ SOverlay::Slot().VAlign(VAlign_Bottom)
+					[
+						SNew(SBox)
+						.HeightOverride_Lambda([Hud, Slot]() { UPortalisCombatSubsystem* C = Combat(Hud); return (ButtonSize - 6.f) * (C ? C->GetCooldownFraction(Slot) : 0.f); })
+						[ SNew(SBorder).BorderImage(Round(FLinearColor(0.f, 0.f, 0.f, 0.72f), 3.f)) ]
+					]
+					+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
+					[
+						SNew(STextBlock).Font(Font(16)).ColorAndOpacity(FLinearColor(1.f, 1.f, 1.f))
+						.Text_Lambda([Hud, Slot]()
+						{
+							UPortalisCombatSubsystem* C = Combat(Hud);
+							const float R = C ? C->GetCooldownRemaining(Slot) : 0.f;
+							return R > 1.2f ? FText::AsNumber(FMath::CeilToInt(R)) : FText::GetEmpty();
+						})
+					]
+					// Tastenbeschriftung
+					+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Top).Padding(0, 0, 2, 0)
+					[
+						SNew(STextBlock).Font(Font(10)).ColorAndOpacity(FLinearColor(0.95f, 0.95f, 0.95f))
+						.Text(UPortalisCombatSubsystem::GetSlotKeyLabel(Slot))
+					]
+				]
+			];
+	}
+}
+
+// ---------------------------------------------------------------------------------------------
+
+bool UPortalisHUDSubsystem::ShouldCreateSubsystem(UObject* Outer) const
+{
+	const UWorld* World = Cast<UWorld>(Outer);
+	return World && World->IsGameWorld() && Super::ShouldCreateSubsystem(Outer);
+}
+
+TStatId UPortalisHUDSubsystem::GetStatId() const
+{
+	RETURN_QUICK_DECLARE_CYCLE_STAT(UPortalisHUDSubsystem, STATGROUP_Tickables);
+}
+
+void UPortalisHUDSubsystem::Initialize(FSubsystemCollectionBase& Collection)
+{
+	Super::Initialize(Collection);
+	bEditing = false;
+	DamageHandle = UPortalisUnitComponent::OnDamage.AddUObject(this, &UPortalisHUDSubsystem::OnDamage);
+}
+
+void UPortalisHUDSubsystem::Deinitialize()
+{
+	UPortalisUnitComponent::OnDamage.Remove(DamageHandle);
+	if (Root.IsValid() && GetWorld() && GetWorld()->GetGameViewport())
+	{
+		GetWorld()->GetGameViewport()->RemoveViewportWidgetContent(Root.ToSharedRef());
+	}
+	Root.Reset();
+	bEditing = false;
+	Super::Deinitialize();
+}
+
+FPortalisFrameLayout& UPortalisHUDSubsystem::Layout(FName Id)
+{
+	if (FPortalisFrameLayout* L = Layouts.Find(Id))
+	{
+		return *L;
+	}
+	FPortalisFrameLayout L;
+	if (Id == IdActionBar) { L.Center = FVector2D(0.5, 0.93); }
+	else if (Id == IdPlayer) { L.Center = FVector2D(0.13, 0.08); }
+	else if (Id == IdTarget) { L.Center = FVector2D(0.3, 0.08); }
+	FString Saved;
+	if (GConfig->GetString(LayoutSection, *Id.ToString(), Saved, GGameUserSettingsIni))
+	{
+		TArray<FString> P;
+		Saved.ParseIntoArray(P, TEXT(","));
+		if (P.Num() >= 4)
+		{
+			L.Center = FVector2D(FCString::Atod(*P[0]), FCString::Atod(*P[1]));
+			L.Scale = FCString::Atof(*P[2]);
+			L.Variant = FCString::Atoi(*P[3]);
+		}
+	}
+	return Layouts.Add(Id, L);
+}
+
+void UPortalisHUDSubsystem::SaveLayout(FName Id)
+{
+	const FPortalisFrameLayout& L = Layout(Id);
+	GConfig->SetString(LayoutSection, *Id.ToString(),
+		*FString::Printf(TEXT("%.4f,%.4f,%.2f,%d"), L.Center.X, L.Center.Y, L.Scale, L.Variant), GGameUserSettingsIni);
+	GConfig->Flush(false, GGameUserSettingsIni);
+}
+
+void UPortalisHUDSubsystem::ResetLayout()
+{
+	Layouts.Empty();
+	GConfig->EmptySection(LayoutSection, GGameUserSettingsIni);
+	GConfig->Flush(false, GGameUserSettingsIni);
+	RebuildActionBar();
+}
+
+FVector2D UPortalisHUDSubsystem::CanvasSize() const
+{
+	const FVector2D S = Canvas.IsValid() ? FVector2D(Canvas->GetCachedGeometry().GetLocalSize()) : FVector2D::ZeroVector;
+	return S.X > 10.0 && S.Y > 10.0 ? S : FVector2D(1920.0, 1080.0);
+}
+
+void UPortalisHUDSubsystem::SetEditing(bool bOn)
+{
+	bEditing = bOn;
+	UE_LOG(LogPortalis, Display, TEXT("Oberfläche bearbeiten: %s"), bOn ? TEXT("an") : TEXT("aus"));
+}
+
+void UPortalisHUDSubsystem::OnDamage(UPortalisUnitComponent* Unit, float Amount, bool bCritical)
+{
+	if (!Unit || Unit->GetWorld() != GetWorld())
+	{
+		return;
+	}
+	FCombatNumber N;
+	N.Unit = Unit;
+	N.WorldLocation = Unit->GetHeadLocation() + FVector(0, 0, 20);
+	N.Amount = Amount;
+	N.bCritical = bCritical;
+	N.Time = GetWorld()->GetTimeSeconds();
+	N.Drift = FMath::FRandRange(-25.f, 25.f);
+	if (Amount <= 0.f && !Unit->IsStunned())
+	{
+		return; // nur Betäubung ohne Schaden zeigen
+	}
+	CombatNumbers.Add(N);
+}
+
+void UPortalisHUDSubsystem::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+	UWorld* World = GetWorld();
+	if (!World || World->GetNetMode() == NM_DedicatedServer || !World->HasBegunPlay())
+	{
+		return;
+	}
+	const double Now = World->GetTimeSeconds();
+	CombatNumbers.RemoveAll([Now](const FCombatNumber& N) { return Now - N.Time > 1.4; });
+	if (!Root.IsValid() && World->GetGameViewport() && World->GetFirstPlayerController())
+	{
+		Build();
+	}
+}
+
+void UPortalisHUDSubsystem::RebuildActionBar()
+{
+	if (!ActionBarHolder.IsValid())
+	{
+		return;
+	}
+	const int32 Columns = BarColumns[FMath::Clamp(Layout(IdActionBar).Variant, 0, int32(UE_ARRAY_COUNT(BarColumns)) - 1)];
+	TSharedRef<SUniformGridPanel> Grid = SNew(SUniformGridPanel).SlotPadding(FMargin(3.f));
+	for (int32 i = 0; i < UPortalisCombatSubsystem::NumSlots; ++i)
+	{
+		Grid->AddSlot(i % Columns, i / Columns)[MakeActionButton(this, i)];
+	}
+	ActionBarHolder->SetContent(
+		SNew(SBorder)
+		.BorderImage(Round(PanelFill, 8.f, PanelEdge, 1.5f))
+		.Padding(5.f)
+		[ Grid ]);
+}
+
+void UPortalisHUDSubsystem::Build()
+{
+	TWeakObjectPtr<UPortalisHUDSubsystem> Weak(this);
+	SAssignNew(Canvas, SCanvas);
+	SAssignNew(ActionBarHolder, SBox);
+	RebuildActionBar();
+
+	auto AddFrame = [this, Weak](FName Id, const FText& Title, bool bInteractive, TAttribute<bool> ShowInGame, TSharedRef<SWidget> Content)
+	{
+		TSharedRef<SPortalisFrame> Frame = SNew(SPortalisFrame, this).Id(Id).Title(Title).Interactive(bInteractive).ShowInGame(ShowInGame)[Content];
+		TWeakPtr<SPortalisFrame> WF = Frame;
+		Canvas->AddSlot()
+			.Position(TAttribute<FVector2D>::CreateLambda([Weak, Id, WF]()
+			{
+				if (!Weak.IsValid() || !WF.IsValid())
+				{
+					return FVector2D::ZeroVector;
+				}
+				const FVector2D Size = WF.Pin()->GetDesiredSize();
+				return Weak->Layout(Id).Center * Weak->CanvasSize() - Size * 0.5;
+			}))
+			.Size(TAttribute<FVector2D>::CreateLambda([WF]() { return WF.IsValid() ? WF.Pin()->GetDesiredSize() : FVector2D::ZeroVector; }))
+			[ Frame ];
+	};
+	AddFrame(IdActionBar, LOCTEXT("TitelLeiste", "Aktionsleiste – Rechtsklick: Form"), true, true, ActionBarHolder.ToSharedRef());
+	AddFrame(IdPlayer, LOCTEXT("TitelSpieler", "Spieler"), false, true, MakeUnitFrame(Weak, false));
+	AddFrame(IdTarget, LOCTEXT("TitelZiel", "Ziel"), false,
+		TAttribute<bool>::CreateLambda([Weak]() { UPortalisCombatSubsystem* C = Combat(Weak); return C && C->GetTarget() != nullptr; }),
+		MakeUnitFrame(Weak, true));
+
+	Root = SNew(SOverlay)
+		.Visibility(EVisibility::SelfHitTestInvisible)
+		+ SOverlay::Slot()
+		[ SNew(SPortalisWorldLayer, this).Visibility(EVisibility::HitTestInvisible) ]
+		+ SOverlay::Slot()
+		[ Canvas.ToSharedRef() ]
+		// Fehlermeldungen oben in der Mitte
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(0, 140, 0, 0)
+		[
+			SNew(STextBlock).Font(Font(18)).Visibility(EVisibility::HitTestInvisible)
+			.Text_Lambda([Weak]() { UPortalisCombatSubsystem* C = Combat(Weak); return C ? C->GetErrorText() : FText::GetEmpty(); })
+			.ColorAndOpacity_Lambda([Weak]()
+			{
+				UPortalisCombatSubsystem* C = Combat(Weak);
+				return FSlateColor(FLinearColor(1.f, 0.22f, 0.15f, C ? C->GetErrorAlpha() : 0.f));
+			})
+		]
+		// Leiste für den Bearbeitungsmodus
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(0, 24, 0, 0)
+		[
+			SNew(SBorder)
+			.Visibility_Lambda([]() { return UPortalisHUDSubsystem::IsEditing() ? EVisibility::Visible : EVisibility::Collapsed; })
+			.BorderImage(Round(PanelFill, 8.f, PanelEdge, 2.f))
+			.Padding(FMargin(16, 10))
+			[
+				SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 16, 0)
+				[
+					SNew(STextBlock).Font(Font(12, false)).ColorAndOpacity(TextLight)
+					.Text(LOCTEXT("Hilfe", "Oberfläche anpassen:  Fenster ziehen = verschieben  ·  Mausrad = Größe  ·  Rechtsklick auf die Leiste = Form (1×10, 2×5, 5×2, 10×1)"))
+				]
+				+ SHorizontalBox::Slot().AutoWidth().Padding(4, 0)
+				[
+					SNew(SButton).OnClicked_Lambda([Weak]() { if (Weak.IsValid()) { Weak->ResetLayout(); } return FReply::Handled(); })
+					[ SNew(STextBlock).Text(LOCTEXT("Zuruecksetzen", "Zurücksetzen")) ]
+				]
+				+ SHorizontalBox::Slot().AutoWidth().Padding(4, 0)
+				[
+					SNew(SButton).OnClicked_Lambda([Weak]() { if (Weak.IsValid()) { Weak->SetEditing(false); } return FReply::Handled(); })
+					[ SNew(STextBlock).Text(LOCTEXT("Fertig", "Fertig")) ]
+				]
+			]
+		];
+	GetWorld()->GetGameViewport()->AddViewportWidgetContent(Root.ToSharedRef(), 10);
+	UE_LOG(LogPortalis, Display, TEXT("Spieloberfläche aufgebaut"));
+}
+
+#undef LOCTEXT_NAMESPACE

@@ -1,5 +1,7 @@
 #include "PortalisSettingsMenu.h"
 #include "PortalisLog.h"
+#include "PortalisCombat.h"
+#include "PortalisHUD.h"
 
 #include "AudioDevice.h"
 #include "Engine/Engine.h"
@@ -209,6 +211,18 @@ static TSharedRef<SWidget> BuildMenu(UPortalisSettingsMenuSubsystem* Owner)
 		]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 18, 0, 0)
 		[
+			SNew(SButton).HAlign(HAlign_Center)
+			.OnClicked_Lambda([Weak]() {
+				if (Weak.IsValid())
+				{
+					Weak->SetOpen(false);
+					GEngine->Exec(Weak->GetWorld(), TEXT("portalis.Oberflaeche 1"));
+				}
+				return FReply::Handled(); })
+			[ SNew(STextBlock).Text(LOCTEXT("Oberflaeche", "Oberfläche anpassen (Fenster verschieben, Größe, Leisten)")) ]
+		]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)
+		[
 			SNew(SHorizontalBox)
 			+ SHorizontalBox::Slot().FillWidth(1.f).Padding(0, 0, 6, 0)
 			[
@@ -271,7 +285,21 @@ void UPortalisSettingsMenuSubsystem::Tick(float DeltaTime)
 	APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
 	if (PC && PC->IsLocalController() && PC->WasInputKeyJustPressed(EKeys::Escape))
 	{
-		SetOpen(!IsOpen());
+		// Wie WoW: Esc beendet erst die Bearbeitung, wählt dann das Ziel ab, öffnet erst danach das Menü
+		UPortalisHUDSubsystem* Hud = World->GetSubsystem<UPortalisHUDSubsystem>();
+		UPortalisCombatSubsystem* Combat = World->GetSubsystem<UPortalisCombatSubsystem>();
+		if (!IsOpen() && UPortalisHUDSubsystem::IsEditing() && Hud)
+		{
+			Hud->SetEditing(false);
+		}
+		else if (!IsOpen() && Combat && Combat->GetTarget())
+		{
+			Combat->SetTarget(nullptr);
+		}
+		else
+		{
+			SetOpen(!IsOpen());
+		}
 	}
 }
 

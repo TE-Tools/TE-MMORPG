@@ -1,0 +1,101 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Subsystems/WorldSubsystem.h"
+#include "PortalisCombat.generated.h"
+
+class APawn;
+class APlayerController;
+class UPortalisUnitComponent;
+
+/** Eine Fähigkeit, wie sie die Leiste braucht (Grunddaten aus content-data/abilities/<id>.json). */
+struct FPortalisAbility
+{
+	FName Id;
+	FText Name;
+	FText Description;
+	FText Effects;
+	float Cooldown = 0.f;
+	float Cost = 0.f;
+	FLinearColor Color = FLinearColor(0.55f, 0.4f, 0.22f);
+	FString Glyph;   // Zeichen auf dem Knopf, bis es echte Symbole gibt
+};
+
+/**
+ * Kampf im Einzelspieler-Prototyp (E38):
+ *  - Anvisieren: Linksklick auf ein Ziel, Tab = nächster Gegner, Esc = Ziel abwählen
+ *  - Rechtsklick auf Gegner: anvisieren (später Angriff), auf NPC: ansprechen
+ *  - Aktionsleiste 1–0 (Belegung gespeichert), globale Abklingzeit 1 s
+ *  - Krieger-Fähigkeiten Felsenhieb, Ansturm, Erdstoß (KLASSEN.md „Bauvorlage“)
+ *  - Übungspuppen vor dem Spieler (portalis.Uebungspuppen 0 schaltet sie ab)
+ * Später entscheidet der Server; die Regeln hier sind dann nur noch Vorhersage.
+ */
+UCLASS()
+class PORTALISGAME_API UPortalisCombatSubsystem : public UTickableWorldSubsystem
+{
+	GENERATED_BODY()
+
+public:
+	static constexpr int32 NumSlots = 10;
+
+	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
+	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+	virtual void Tick(float DeltaTime) override;
+	virtual TStatId GetStatId() const override;
+
+	UPortalisUnitComponent* GetPlayerUnit() const { return PlayerUnit.Get(); }
+	UPortalisUnitComponent* GetTarget() const { return Target.Get(); }
+	void SetTarget(UPortalisUnitComponent* NewTarget);
+	bool TargetNearestEnemy();
+
+	const FPortalisAbility* GetSlotAbility(int32 Slot) const;
+	float GetCooldownRemaining(int32 Slot) const;
+	float GetCooldownFraction(int32 Slot) const;
+	bool IsSlotUsable(int32 Slot) const;
+	void UseSlot(int32 Slot);
+	static FText GetSlotKeyLabel(int32 Slot);
+
+	/** Rote Meldung oben in der Mitte (z. B. „Zu weit entfernt“). */
+	FText GetErrorText() const { return ErrorText; }
+	float GetErrorAlpha() const;
+
+private:
+	void EnsurePlayerUnit(APawn* Pawn);
+	void SpawnDummies(APawn* Pawn);
+	void LoadAbilities();
+	void LoadBar();
+	void HandleMouse(APlayerController* PC);
+	void UpdateCursor(APlayerController* PC);
+	void UpdateCharge(float DeltaTime);
+	void Error(const FText& Text);
+	bool CheckTarget(float MinRange, float MaxRange);
+	void SpawnEffect(const TCHAR* Path, const FVector& Location, const FRotator& Rotation, float Scale = 1.f);
+	float WeaponDamage() const;
+
+	void DoFelsenhieb();
+	void DoAnsturm();
+	void DoErdstoss();
+
+	TMap<FName, FPortalisAbility> Abilities;
+	FName Bar[NumSlots];
+	TMap<FName, double> ReadyAt;
+	double GlobalReadyAt = 0.0;
+
+	TWeakObjectPtr<UPortalisUnitComponent> PlayerUnit;
+	TWeakObjectPtr<UPortalisUnitComponent> Target;
+	bool bDummiesSpawned = false;
+
+	// Linksklick-Erkennung: kurzer Klick ohne Ziehen = anvisieren
+	bool bLeftWasDown = false;
+	bool bRightWasDown = false;
+	double MouseDownTime = 0.0;
+	float MouseTravel = 0.f;
+
+	// Ansturm
+	bool bCharging = false;
+	TWeakObjectPtr<UPortalisUnitComponent> ChargeTarget;
+	double ChargeEnd = 0.0;
+
+	FText ErrorText;
+	double ErrorTime = -100.0;
+};

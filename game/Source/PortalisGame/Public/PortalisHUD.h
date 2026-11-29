@@ -1,0 +1,72 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Subsystems/WorldSubsystem.h"
+#include "PortalisHUD.generated.h"
+
+class SWidget;
+class SCanvas;
+class SBox;
+class UPortalisUnitComponent;
+
+/** Lage eines verschiebbaren Fensters: Mitte in Bildschirmanteilen (0–1), Größe, Form (z. B. Leiste 1×10 / 2×5). */
+struct FPortalisFrameLayout
+{
+	FVector2D Center = FVector2D(0.5, 0.5);
+	float Scale = 1.f;
+	int32 Variant = 0;
+};
+
+/**
+ * Spieloberfläche (Slate):
+ *  - Aktionsleiste mit Tasten 1–0 (Abklingzeit, Kosten, Tooltip)
+ *  - Spielerfenster und Zielfenster (Name, Stufe, Leben, Wut)
+ *  - Namensschilder, Zielmarkierung und schwebende Kampfzahlen
+ *  - Bearbeitungsmodus (Esc-Menü „Oberfläche anpassen“ oder portalis.Oberflaeche):
+ *      Fenster ziehen = verschieben, Mausrad = Größe, Rechtsklick = Form der Leiste,
+ *      alles wird gespeichert (GameUserSettings.ini, Abschnitt [Portalis.Oberflaeche]).
+ */
+UCLASS()
+class PORTALISGAME_API UPortalisHUDSubsystem : public UTickableWorldSubsystem
+{
+	GENERATED_BODY()
+
+public:
+	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
+	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+	virtual void Deinitialize() override;
+	virtual void Tick(float DeltaTime) override;
+	virtual TStatId GetStatId() const override;
+
+	static bool IsEditing() { return bEditing; }
+	void SetEditing(bool bOn);
+	void ResetLayout();
+
+	FPortalisFrameLayout& Layout(FName Id);
+	void SaveLayout(FName Id);
+	FVector2D CanvasSize() const;
+	void RebuildActionBar();
+
+	struct FCombatNumber
+	{
+		TWeakObjectPtr<UPortalisUnitComponent> Unit;
+		FVector WorldLocation;
+		float Amount = 0.f;
+		bool bCritical = false;
+		double Time = 0.0;
+		float Drift = 0.f;
+	};
+	const TArray<FCombatNumber>& GetCombatNumbers() const { return CombatNumbers; }
+
+private:
+	void Build();
+	void OnDamage(UPortalisUnitComponent* Unit, float Amount, bool bCritical);
+
+	static bool bEditing;
+	TSharedPtr<SWidget> Root;
+	TSharedPtr<SCanvas> Canvas;
+	TSharedPtr<SBox> ActionBarHolder;
+	TMap<FName, FPortalisFrameLayout> Layouts;
+	TArray<FCombatNumber> CombatNumbers;
+	FDelegateHandle DamageHandle;
+};
