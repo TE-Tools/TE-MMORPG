@@ -45,8 +45,14 @@ game/Content/Misc/
 game/Content/Movies/
 game/Content/Widgets/
 game/Content/ElderboomVillage/
+game/Content/FreeMeleeWeaps/
 
 # Rundgang-Karte ist eine Kopie der Fab-Karte; tools/editor-scripts/rundgang_bauen.py erzeugt sie neu
 game/Content/Portalis/Maps/Rundgang_Falkenrast.umap
 game/Content/Portalis/Maps/Falkenrast.umap
 game/Content/Portalis/Maps/Falkenrast_BuiltData.uasset
+
+# Bodentexturen und -material erzeugt tools/editor-scripts/material_boden_bauen.py aus den Poly-Haven-Downloads (spart LFS-Speicher)
+game/Content/Portalis/Texturen/Boden/
+game/Content/Portalis/Materialien/M_Portalis_Boden.uasset
+game/Content/Portalis/Materialien/LGT_Wiese.uasset

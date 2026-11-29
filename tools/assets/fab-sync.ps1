@@ -16,7 +16,10 @@ $packs = @(
      Folders = @('Audio','Blueprints','Characters','Input','IsolatedExamples','Levels','MetaHumans','Misc','Movies','Widgets') },
   @{ Name = 'ElderBoom Hollow (Fab, 5.7)'
      Source = 'D:\MMORPG\FabStaging\ElderBoomHollowMassiveMed\Content'
-     Folders = @('ElderboomVillage') }
+     Folders = @('ElderboomVillage') },
+  @{ Name = 'Free Melee Weapon Pack (Fab, Tesseract Assets)'
+     Source = 'D:\MMORPG\UnrealEngine\VaultCache\FreeMelef0be547e6d81V1\data\Content'
+     Folders = @('FreeMeleeWeaps') }
 )
 
 foreach ($p in $packs) {
@@ -32,4 +35,4 @@ foreach ($p in $packs) {
     Write-Host "  $f übernommen"
   }
 }
-Write-Host "Fertig."
+Write-Host "Fertig. Achtung: Gespiegelte Ordner sind wieder im Originalzustand – danach tools/editor-scripts/nach_fab_sync.ps1 ausführen (Nanite-Einstellungen)."
