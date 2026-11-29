@@ -3,13 +3,13 @@
   "contentVersion": 1,
   "hidden": false,
   "name": "Ein Name und ein Wappen",
-  "description": "Gründe eine Gilde und erreiche Gildenstufe 2.",
+  "description": "Gründe eine Gilde beim Bund der Brücke.",
   "category": "gilde",
   "points": 5,
   "criteria": [
     {
-      "type": "gildenstufe-erreichen",
-      "level": 2
+      "type": "quest-abschliessen",
+      "quest": "gildenurkunde"
     }
   ]
 }

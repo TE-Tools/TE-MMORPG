@@ -5,6 +5,14 @@
   "greetings": [
     {
       "text": "Eine Gilde! Ich liebe Gilden. Viele Leute, ein Name, und Formulare. Wunderbare Formulare."
+    },
+    {
+      "text": "Eure Gilde wächst. Ich habe ein neues Formular für euch.",
+      "when": {
+        "after": [
+          "gildenurkunde"
+        ]
+      }
     }
   ],
   "rumors": [
