@@ -450,8 +450,8 @@ FString UPortalisWorldBuilder::BuildFalkenrastForest(const FPortalisTerrainSetti
 		H->SetStaticMesh(M);
 		H->SetMobility(EComponentMobility::Static);
 		H->SetupAttachment(Root);
-		H->InstanceEndCullDistance = 90000;   // 900 m
-		H->InstanceStartCullDistance = 75000;
+		H->InstanceEndCullDistance = 220000;  // 2,2 km: Wald an fernen Hängen bleibt sichtbar
+		H->InstanceStartCullDistance = 200000;
 		H->SetCollisionProfileName(TEXT("BlockAll"));
 		Forest->AddInstanceComponent(H);
 		H->RegisterComponent();
@@ -463,9 +463,10 @@ FString UPortalisWorldBuilder::BuildFalkenrastForest(const FPortalisTerrainSetti
 	FRandomStream Rng(S.Seed + 99);
 	int32 Placed = 0, Tries = 0;
 	const float Spacing = 7.f;   // Rastermaß in m, mit Zufallsversatz
-	for (float Py = -HalfM + 20.f; Py < HalfM - 20.f && Placed < MaxTrees; Py += Spacing)
+	TArray<TPair<int32, FTransform>> Candidates;  // erst alle Kandidaten sammeln, dann gleichmäßig auswählen
+	for (float Py = -HalfM + 20.f; Py < HalfM - 20.f; Py += Spacing)
 	{
-		for (float Px = -HalfM + 20.f; Px < HalfM - 20.f && Placed < MaxTrees; Px += Spacing)
+		for (float Px = -HalfM + 20.f; Px < HalfM - 20.f; Px += Spacing)
 		{
 			++Tries;
 			const float X = Px + Rng.FRandRange(-3.f, 3.f);
@@ -500,11 +501,17 @@ FString UPortalisWorldBuilder::BuildFalkenrastForest(const FPortalisTerrainSetti
 			const float Scale = Rng.FRandRange(0.8f, 1.35f);
 			const FTransform T(FRotator(Rng.FRandRange(-3.f, 3.f), Rng.FRandRange(0.f, 360.f), Rng.FRandRange(-3.f, 3.f)),
 				FVector(Probe.X, Probe.Y, Z - 30.f), FVector(Scale));
-			Comps[Kind]->AddInstance(T, /*bWorldSpace*/ true);
-			++Placed;
+			Candidates.Emplace(Kind, T);
 		}
 	}
+	// Gleichmäßig über das ganze Gebiet auswählen (zufällige Reihenfolge, dann die ersten MaxTrees)
+	for (int32 i = Candidates.Num() - 1; i > 0; --i) { Candidates.Swap(i, Rng.RandRange(0, i)); }
+	for (int32 i = 0; i < FMath::Min(MaxTrees, Candidates.Num()); ++i)
+	{
+		Comps[Candidates[i].Key]->AddInstance(Candidates[i].Value, /*bWorldSpace*/ true);
+		++Placed;
+	}
 	Forest->MarkPackageDirty();
-	Note(FString::Printf(TEXT("Bäume gepflanzt: %d (aus %d Rasterpunkten, %d Arten)"), Placed, Tries, Comps.Num()));
+	Note(FString::Printf(TEXT("Bäume gepflanzt: %d von %d möglichen Plätzen (%d Rasterpunkte, %d Arten)"), Placed, Candidates.Num(), Tries, Comps.Num()));
 	return FString::Join(Log, TEXT("\n"));
 }

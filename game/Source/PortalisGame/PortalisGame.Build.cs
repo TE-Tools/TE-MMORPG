@@ -15,7 +15,9 @@ public class PortalisGame : ModuleRules
 			"PortalisCore",
 			"InputCore",
 			"RenderCore",
-			"RHI"
+			"RHI",
+			"Slate",
+			"SlateCore"
 		});
 	}
 }

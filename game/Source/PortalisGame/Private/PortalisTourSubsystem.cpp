@@ -57,6 +57,8 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		{TEXT("13_luftbild_weit"), FVector(-75000, -75000, 55000), FRotator::ZeroRotator, true, 10.0f},
 		{TEXT("14_blick_zum_fluss"), FVector(0, 0, 2500), FRotator(-10, 0, 0), false, 10.0f},
 		{TEXT("15_blick_zum_see"), FVector(0, 0, 2500), FRotator(-10, 221, 0), false, 10.0f},
+		{TEXT("16_am_fluss"), FVector(23000, 950, 600), FRotator(-8, 90, 0), false, 10.0f},
+		{TEXT("17_menue"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 	};
 	// Zeit anhalten, damit Bilder vergleichbar sind
 	if (IConsoleVariable* DayLen = IConsoleManager::Get().FindConsoleVariable(TEXT("portalis.Tageslaenge")))
@@ -97,6 +99,13 @@ void UPortalisTourSubsystem::BeginShot()
 		{
 			DN->SetTimeOfDay(Shot.Hours);
 		}
+	}
+	if (Shot.Name.StartsWith(TEXT("17_")))
+	{
+		// Einstellungsmenü öffnen und mit Oberfläche fotografieren
+		APortalisMMOCamera::bSuspended = false;
+		GEngine->Exec(World, TEXT("portalis.Menue 1"));
+		return;
 	}
 	if (Shot.Name.StartsWith(TEXT("12_")))
 	{
@@ -199,7 +208,7 @@ bool UPortalisTourSubsystem::Tick(float DeltaSeconds)
 		if (PhaseTime > PositionSeconds)
 		{
 			const FString File = FPaths::ProjectSavedDir() / TEXT("Rundgang/Screenshots") / (Shots[ShotIndex].Name + TEXT(".png"));
-			FScreenshotRequest::RequestScreenshot(File, false, false);
+			FScreenshotRequest::RequestScreenshot(File, Shots[ShotIndex].Name.StartsWith(TEXT("17_")), false);
 			Report(FString::Printf(TEXT("Screenshot %s"), *File));
 			Phase = EPhase::Capture;
 			PhaseTime = 0.0;

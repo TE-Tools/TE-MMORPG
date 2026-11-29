@@ -39,6 +39,8 @@ private:
 	FRotator OrbitRotation = FRotator(-20.f, 0.f, 0.f);
 	bool bOrbitInitialized = false;
 	bool bWasLeftDown = false;
+	bool bWasRightDown = false;
+	FRotator HeldControlRotation = FRotator::ZeroRotator;
 	FRotator ControlRotationAtLeftDown;
 };
 

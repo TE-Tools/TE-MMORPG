@@ -1,5 +1,6 @@
 #include "PortalisMMOCamera.h"
 #include "PortalisLog.h"
+#include "PortalisSettingsMenu.h"
 
 #include "Camera/CameraComponent.h"
 #include "Engine/World.h"
@@ -74,26 +75,34 @@ void APortalisMMOCamera::Tick(float DeltaSeconds)
 		bOrbitInitialized = true;
 	}
 
-	if (bLeft && !bRight)
+	// Drehen übernimmt die MMO-Kamera selbst (mit Mausempfindlichkeit aus dem Menü);
+	// eigene Eingaben des Game Animation Sample werden dabei überschrieben.
+	float DX = 0.f, DY = 0.f;
+	P->GetInputMouseDelta(DX, DY);
+	const float Step = MouseSpeed * 10.f * FPortalisUserPrefs::MouseSensitivity();
+	if (!bWasLeftDown && !bWasRightDown)
 	{
-		// Nur Kamera drehen: Blickrichtung der Figur festhalten
-		if (!bWasLeftDown)
-		{
-			ControlRotationAtLeftDown = P->GetControlRotation();
-		}
-		float DX = 0.f, DY = 0.f;
-		P->GetInputMouseDelta(DX, DY);
-		OrbitRotation.Yaw += DX * MouseSpeed * 10.f;
-		OrbitRotation.Pitch = FMath::Clamp(OrbitRotation.Pitch + DY * MouseSpeed * 10.f, -80.f, 50.f);
-		P->SetControlRotation(ControlRotationAtLeftDown);
+		HeldControlRotation = P->GetControlRotation();
 	}
-	else
+	if (bLeft || bRight)
 	{
-		// Rechte Taste (oder keine): Kamera folgt der Blickrichtung des Spielers
+		OrbitRotation.Yaw += DX * Step;
+		OrbitRotation.Pitch = FMath::Clamp(OrbitRotation.Pitch + DY * Step, -80.f, 50.f);
+	}
+	if (bRight)
+	{
+		// Rechte Taste: Kamera UND Laufrichtung der Figur drehen (wie in WoW)
+		HeldControlRotation = FRotator(OrbitRotation.Pitch, OrbitRotation.Yaw, 0.f);
+	}
+	// Linke Taste oder keine: Blickrichtung der Figur bleibt, wie sie ist
+	P->SetControlRotation(HeldControlRotation);
+	bWasRightDown = bRight;
+	if (false)
+	{
 		const FRotator CR = P->GetControlRotation();
 		OrbitRotation = FRotator(FMath::Clamp(FRotator::NormalizeAxis(CR.Pitch), -80.f, 50.f), CR.Yaw, 0.f);
 	}
-	bWasLeftDown = bLeft && !bRight;
+	bWasLeftDown = bLeft;
 
 	Distance = FMath::FInterpTo(Distance, TargetDistance, DeltaSeconds, 8.f);
 	const FVector Pivot = Pawn->GetActorLocation() + FVector(0, 0, PivotHeight);
