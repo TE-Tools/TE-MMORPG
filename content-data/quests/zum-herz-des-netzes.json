@@ -1,0 +1,32 @@
+{
+  "id": "zum-herz-des-netzes",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt4-herz-des-netzes",
+  "prerequisites": [
+    "das-tor-von-vel-karoth"
+  ],
+  "name": "Zum Herz des Netzes",
+  "level": 55,
+  "giver": "rhea-morgenwind",
+  "turnIn": "liesel-esch",
+  "objectives": [
+    {
+      "type": "teleportieren",
+      "teleport": "brueckenkopf-herz"
+    },
+    {
+      "type": "sprechen",
+      "npc": "liesel-esch"
+    }
+  ],
+  "text": {
+    "intro": "Der Weg ist auf meiner Karte, und er bewegt sich nicht. Marten öffnet dir den Kreis in Brückenkopf. Am Ende wartet Halvards Tochter. Sie war schneller als wir alle.",
+    "done": "Du bist es. Mein Vater hat mir dich beschrieben, und er hat untertrieben. Komm, der Wächter wartet. Er sagt, er wartet seit 799 Jahren. Ich glaube ihm."
+  },
+  "rewards": {
+    "xp": 52700,
+    "copper": 9075,
+    "items": []
+  }
+}

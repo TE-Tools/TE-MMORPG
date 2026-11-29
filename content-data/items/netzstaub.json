@@ -1,0 +1,10 @@
+{
+  "id": "netzstaub",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 110,
+  "name": "Netzstaub",
+  "kind": "material",
+  "description": "Feiner Staub aus den Ringen, der in alle Richtungen zugleich glitzert."
+}

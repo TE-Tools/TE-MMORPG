@@ -1,0 +1,25 @@
+{
+  "id": "beinschienen-des-inneren-rings",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 27848,
+  "name": "Beinschienen des Inneren Rings",
+  "kind": "ausruestung",
+  "description": "Leicht, fest, ohne Zögern.",
+  "equipment": {
+    "slot": "beine",
+    "itemLevel": 59,
+    "requiredLevel": 57,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 685,
+    "stats": {
+      "staerke": 44,
+      "ausdauer": 27,
+      "wucht": 18
+    },
+    "armorType": "platte"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "siegelschmied-thorn",
+  "contentVersion": 1,
+  "npc": "siegelschmied-thorn",
+  "greetings": [
+    {
+      "text": "Ich soll das Siegel schmieden. Ich! Kel sagt, ich habe die ruhigste Hand in den Tiefen. Meine Hand zittert gerade."
+    },
+    {
+      "text": "Die Schmiede ist bereit. Meine Hand zittert nicht mehr. Fast nicht mehr.",
+      "when": {
+        "after": [
+          "die-siegelschmiede"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Runa Hammerschlag hat mir ihre Klinge aus drei Völkern geschickt. Sie sagt, wenn ich das Siegel schmiede, soll ich daran denken, dass es schon einmal gelungen ist. Im Kleinen."
+    },
+    {
+      "text": "Die Werkzeuge der Pfortenbauer sind leicht wie Federn und schwer wie Berge, je nachdem, wer sie hält."
+    }
+  ]
+}

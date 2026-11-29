@@ -1,0 +1,27 @@
+{
+  "id": "kompass-des-netzes-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 36202,
+  "name": "Kompass des Netzes (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Er zeigt nach Hause. Für jeden woanders hin. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 61,
+    "requiredLevel": 59,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 29,
+      "wucht": 14,
+      "eile": 14
+    },
+    "effect": {
+      "id": "umleiten",
+      "text": "Alle 45 s wird der nächste Zauber gegen dich auf den Angreifer umgeleitet."
+    }
+  },
+  "heroicOf": "kompass-des-netzes"
+}

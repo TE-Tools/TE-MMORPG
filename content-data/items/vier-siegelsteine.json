@@ -1,0 +1,10 @@
+{
+  "id": "vier-siegelsteine",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 0,
+  "name": "Vier Siegelsteine",
+  "kind": "quest",
+  "description": "Ein Splitter vom Sternenstein, ein Samen des Mutterbaums, eine Glut des Ewigen Feuers und ein Span vom Ahnenamboss. Gegeben von allen vier Völkern."
+}

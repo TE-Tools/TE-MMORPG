@@ -1,0 +1,50 @@
+{
+  "id": "akt4-herz-des-netzes",
+  "contentVersion": 1,
+  "name": "Akt IV, Kapitel 12: Das Herz des Netzes",
+  "act": "akt-4",
+  "race": "mensch-aldren",
+  "levelRange": [
+    55,
+    58
+  ],
+  "zones": [
+    "herz-des-netzes",
+    "ringe-des-netzes"
+  ],
+  "mainQuests": [
+    "zum-herz-des-netzes",
+    "der-netzwaechter",
+    "ein-stein-aus-jedem-volk",
+    "die-siegelschmiede",
+    "die-ringe-ausrichten",
+    "die-ringe-des-netzes"
+  ],
+  "climaxDungeon": "ringe-des-netzes",
+  "chronicleHint": "Ein Volk allein kann das Siegel nicht halten. Mit einem Stein aus jedem Volk, freiwillig gegeben, und mit den Geretteten von drüben wird das Siegel neu geschmiedet.",
+  "summary": "Am Herz des Netzes sammelt der Spieler freiwillig gegebene Siegelsteine aus allen vier Völkern. Ein junger Durgen-Schmied schmiedet das neue Siegel, und in den Ringen des Netzes wird der Finger des Hungers aus dem Netz gezogen.",
+  "cutscenes": [
+    {
+      "id": "szene-das-herz",
+      "name": "Das Herz des Netzes",
+      "trigger": {
+        "type": "ort-erreicht",
+        "zone": "herz-des-netzes",
+        "place": "Erster Ring"
+      },
+      "group": false,
+      "summary": "Ringe aus Stein und Licht drehen sich umeinander, so groß wie Städte. In jedem Ring leuchten Pforten auf. Eine davon zeigt Falkenrast."
+    },
+    {
+      "id": "szene-das-siegel-wird-geschmiedet",
+      "name": "Das Siegel wird geschmiedet",
+      "trigger": {
+        "type": "boss-besiegt",
+        "dungeon": "ringe-des-netzes",
+        "boss": "der-finger-des-hungers"
+      },
+      "group": true,
+      "summary": "Thorn hebt den Hammer. Seine Hand zittert. Ashvar legt seine Glut darunter, Hrimvar seinen Reif darüber. Der Hammer fällt einmal. Das Siegel leuchtet in vier Farben."
+    }
+  ]
+}

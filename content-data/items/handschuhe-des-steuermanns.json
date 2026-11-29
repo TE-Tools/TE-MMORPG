@@ -1,0 +1,25 @@
+{
+  "id": "handschuhe-des-steuermanns",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 27848,
+  "name": "Handschuhe des Steuermanns",
+  "kind": "ausruestung",
+  "description": "Sie haben das Netz gehalten.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 59,
+    "requiredLevel": 57,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 480,
+    "stats": {
+      "staerke": 22,
+      "ausdauer": 28,
+      "standfestigkeit": 12
+    },
+    "armorType": "platte"
+  }
+}

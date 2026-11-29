@@ -1,0 +1,28 @@
+{
+  "id": "die-ringe-des-netzes",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt4-herz-des-netzes",
+  "prerequisites": [
+    "die-ringe-ausrichten"
+  ],
+  "name": "Die Ringe des Netzes",
+  "level": 58,
+  "giver": "netzwaechter-oruun",
+  "turnIn": "liesel-esch",
+  "objectives": [
+    {
+      "type": "dungeon-betreten",
+      "dungeon": "ringe-des-netzes"
+    }
+  ],
+  "text": {
+    "intro": "Der Innere Ring. Darin steuerten wir das Netz. Jetzt steuert der Hunger. Geht hinein. Richtet den Ring aus. Dann kann das Siegel geschmiedet werden.",
+    "done": "Die Ringe drehen sich richtig. Thorn hat geschmiedet. Das Siegel ist fertig. Aber Oruun sagt, man muss es dort anbringen, wo der Hunger ist. Auf der Anderen Seite. In der Schweigenden Weite."
+  },
+  "rewards": {
+    "xp": 55600,
+    "copper": 10092,
+    "items": []
+  }
+}

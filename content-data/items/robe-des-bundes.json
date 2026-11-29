@@ -1,0 +1,25 @@
+{
+  "id": "robe-des-bundes",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 13456,
+  "name": "Robe des Bundes",
+  "kind": "ausruestung",
+  "description": "In den Farben aller vier Völker.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 58,
+    "requiredLevel": 56,
+    "classes": [
+      "priester"
+    ],
+    "armor": 135,
+    "stats": {
+      "intellekt": 33,
+      "ausdauer": 22,
+      "willenskraft": 18
+    },
+    "armorType": "stoff"
+  }
+}

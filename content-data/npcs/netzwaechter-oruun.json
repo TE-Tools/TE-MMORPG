@@ -1,0 +1,11 @@
+{
+  "id": "netzwaechter-oruun",
+  "contentVersion": 1,
+  "name": "Oruun",
+  "title": "Netzwächter",
+  "zone": "herz-des-netzes",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Ein Konstrukt der Pfortenbauer, das das Herz des Netzes seit 800 Jahren bewacht. Es spricht in mehreren Stimmen zugleich, weil es das Netz mitdenkt."
+}

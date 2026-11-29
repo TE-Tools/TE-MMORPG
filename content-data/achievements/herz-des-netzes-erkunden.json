@@ -1,0 +1,46 @@
+{
+  "id": "herz-des-netzes-erkunden",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Entdecker: Das Herz des Netzes",
+  "category": "erkundung",
+  "points": 10,
+  "description": "Entdecke alle Orte im Kapitel „Akt IV, Kapitel 12: Das Herz des Netzes“.",
+  "criteria": [
+    {
+      "type": "gebiet-entdecken",
+      "zone": "herz-des-netzes",
+      "place": "Herzposten"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "herz-des-netzes",
+      "place": "Erster Ring"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "herz-des-netzes",
+      "place": "Zweiter Ring"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "herz-des-netzes",
+      "place": "Dritter Ring"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "herz-des-netzes",
+      "place": "Zwischen den Ringen"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "herz-des-netzes",
+      "place": "Siegelschmiede"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "herz-des-netzes",
+      "place": "Innerer Ring"
+    }
+  ]
+}

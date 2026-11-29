@@ -1,0 +1,35 @@
+{
+  "id": "klinge-gegen-den-hunger-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 36202,
+  "name": "Klinge gegen den Hunger (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Thorn hat sie mit Netzstaub gehärtet. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "haupthand",
+    "itemLevel": 61,
+    "requiredLevel": 59,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 23,
+      "ausdauer": 29,
+      "standfestigkeit": 13
+    },
+    "weapon": {
+      "min": 85,
+      "max": 127,
+      "speed": 2.4,
+      "kind": "einhand"
+    },
+    "effect": {
+      "id": "zugriff",
+      "text": "Gegner, die dich festhalten, erleiden 20 % mehr Schaden von dir."
+    }
+  },
+  "heroicOf": "klinge-gegen-den-hunger"
+}

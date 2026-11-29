@@ -1,0 +1,14 @@
+{
+  "id": "splitter-zwischen-den-ringen",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "herz-des-netzes",
+  "creature": "splitterwesen",
+  "position": {
+    "x": -800,
+    "y": 700,
+    "z": 500
+  },
+  "count": 10,
+  "wanderRadius": 130
+}

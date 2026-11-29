@@ -1,0 +1,26 @@
+{
+  "id": "netzwaechter-oruun",
+  "contentVersion": 1,
+  "npc": "netzwaechter-oruun",
+  "greetings": [
+    {
+      "text": "Besucher. Lebende. Erwartet. Seit siebenhundertneunundneunzig Jahren erwartet."
+    },
+    {
+      "text": "Die Ringe sind ausgerichtet. Das Siegel kann geschmiedet werden. Wir sind bereit. Seid ihr es?",
+      "when": {
+        "after": [
+          "die-ringe-des-netzes"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Jede Pforte, die ihr in Vaelmar seht, endet hier. Jeder Teleport eurer Magier zieht ein wenig an diesen Ringen. Ihr wusstet es nicht. Jetzt wisst ihr es."
+    },
+    {
+      "text": "Der Beschluss sah vor, dass jemand kommt. Aus allen Völkern. Ein Volk allein kann das Siegel nicht halten. Das war unser Fehler."
+    }
+  ]
+}

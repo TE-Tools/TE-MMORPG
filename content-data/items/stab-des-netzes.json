@@ -1,0 +1,30 @@
+{
+  "id": "stab-des-netzes",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 27848,
+  "name": "Stab des Netzes",
+  "kind": "ausruestung",
+  "description": "Er verbindet, was getrennt ist.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 59,
+    "requiredLevel": 57,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 40,
+      "ausdauer": 27,
+      "willenskraft": 22
+    },
+    "weapon": {
+      "min": 89,
+      "max": 133,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

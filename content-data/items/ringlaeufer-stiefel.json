@@ -1,0 +1,25 @@
+{
+  "id": "ringlaeufer-stiefel",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 12544,
+  "name": "Ringläufer-Stiefel",
+  "kind": "ausruestung",
+  "description": "Sie gehen auf jedem Ring geradeaus, egal wie er sich dreht.",
+  "equipment": {
+    "slot": "fuesse",
+    "itemLevel": 56,
+    "requiredLevel": 54,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 457,
+    "stats": {
+      "staerke": 24,
+      "ausdauer": 15,
+      "wucht": 10
+    },
+    "armorType": "platte"
+  }
+}

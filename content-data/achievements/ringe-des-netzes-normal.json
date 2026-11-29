@@ -1,0 +1,26 @@
+{
+  "id": "ringe-des-netzes-normal",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Die Ringe des Netzes",
+  "category": "dungeons",
+  "points": 10,
+  "description": "Besiege alle Bosse: Die Ringe des Netzes.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "ringe-des-netzes",
+      "boss": "der-falsche-ring"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "ringe-des-netzes",
+      "boss": "der-steuermann"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "ringe-des-netzes",
+      "boss": "der-finger-des-hungers"
+    }
+  ]
+}

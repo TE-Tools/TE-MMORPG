@@ -1,0 +1,26 @@
+{
+  "id": "liesel-esch",
+  "contentVersion": 1,
+  "npc": "liesel-esch",
+  "greetings": [
+    {
+      "text": "Mein Vater sagt, du warst bei allem dabei. Er sagt das über niemanden sonst. Nicht einmal über mich."
+    },
+    {
+      "text": "Die Ringe drehen sich wieder richtig. Ich habe es meinem Vater geschrieben. Er hat geantwortet: Natürlich.",
+      "when": {
+        "after": [
+          "die-ringe-des-netzes"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Fenn Hallmann und Brakka vom Ostufer haben geheiratet. Ein Mensch und eine Durgin. Am Brückenmarkt. Grete hat einen Eintopf gekocht, den man drei Täler weit roch."
+    },
+    {
+      "text": "Das Siegel neu schmieden, mit einem Stein aus jedem Volk. Mein Vater hat sein ganzes Leben darauf gewartet. Er wusste es nur nicht."
+    }
+  ]
+}

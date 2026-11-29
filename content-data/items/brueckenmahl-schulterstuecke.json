@@ -1,0 +1,25 @@
+{
+  "id": "brueckenmahl-schulterstuecke",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 13456,
+  "name": "Schulterstücke der Brücke",
+  "kind": "ausruestung",
+  "description": "Mit dem Zeichen des Bundes: zwei Hände über einer Brücke.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 58,
+    "requiredLevel": 56,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 540,
+    "stats": {
+      "staerke": 29,
+      "ausdauer": 17,
+      "wucht": 12
+    },
+    "armorType": "platte"
+  }
+}

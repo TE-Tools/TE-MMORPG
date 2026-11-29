@@ -1,0 +1,9 @@
+{
+  "id": "brueckenkopf-herz",
+  "contentVersion": 1,
+  "name": "Teleport zum Herz des Netzes",
+  "npc": "marten-holm",
+  "from": "saelen",
+  "to": "herz-des-netzes",
+  "costCopper": 2500
+}

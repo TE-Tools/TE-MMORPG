@@ -1,0 +1,33 @@
+{
+  "id": "der-netzwaechter",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt4-herz-des-netzes",
+  "prerequisites": [
+    "zum-herz-des-netzes"
+  ],
+  "name": "Der Netzwächter",
+  "level": 56,
+  "giver": "liesel-esch",
+  "turnIn": "netzwaechter-oruun",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "herz-des-netzes",
+      "place": "Erster Ring"
+    },
+    {
+      "type": "sprechen",
+      "npc": "netzwaechter-oruun"
+    }
+  ],
+  "text": {
+    "intro": "Auf dem Ersten Ring steht Oruun, der Wächter. Er spricht mit vielen Stimmen. Hör allen zu, auch denen, die sich widersprechen.",
+    "done": "Ein Stein aus jedem Volk. Ein Wille aus jedem Volk. Dann kann das Siegel neu geschmiedet werden. Diesmal nicht von einem Volk, das sich opfert. Von allen, die es halten. Geh. Hol die Steine."
+  },
+  "rewards": {
+    "xp": 53700,
+    "copper": 9408,
+    "items": []
+  }
+}

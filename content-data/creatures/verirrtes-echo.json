@@ -1,0 +1,17 @@
+{
+  "id": "verirrtes-echo",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "wandern",
+    "suchen"
+  ],
+  "loot": [],
+  "name": "Verirrtes Echo",
+  "levelRange": [
+    56,
+    58
+  ],
+  "behavior": "neutral",
+  "description": "Lichtechos von Reisenden, die im Moment des Pfortenfalls mitten in einem Sprung waren."
+}

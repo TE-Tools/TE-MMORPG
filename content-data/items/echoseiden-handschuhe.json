@@ -1,0 +1,25 @@
+{
+  "id": "echoseiden-handschuhe",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 12544,
+  "name": "Echoseiden-Handschuhe",
+  "kind": "ausruestung",
+  "description": "Gewebt aus dem Licht verirrter Reisender.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 56,
+    "requiredLevel": 54,
+    "classes": [
+      "priester"
+    ],
+    "armor": 91,
+    "stats": {
+      "intellekt": 22,
+      "ausdauer": 15,
+      "willenskraft": 12
+    },
+    "armorType": "stoff"
+  }
+}

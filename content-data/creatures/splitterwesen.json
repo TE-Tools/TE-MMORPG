@@ -1,0 +1,28 @@
+{
+  "id": "splitterwesen",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "flackern",
+    "springen"
+  ],
+  "loot": [
+    {
+      "item": "netzstaub",
+      "chance": 0.7,
+      "min": 1,
+      "max": 2
+    }
+  ],
+  "name": "Splitterwesen",
+  "levelRange": [
+    55,
+    57
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 2,
+    "max": 4
+  },
+  "description": "Wesen aus zersplitterten Teleporten, die zwischen den Ringen hängen geblieben sind."
+}

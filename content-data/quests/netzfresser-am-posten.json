@@ -1,0 +1,27 @@
+{
+  "id": "netzfresser-am-posten",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt4-herz-des-netzes",
+  "prerequisites": [],
+  "name": "Netzfresser am Posten",
+  "level": 55,
+  "giver": "liesel-esch",
+  "turnIn": "liesel-esch",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "netzfresser",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Die Netzfresser kommen bis an den Herzposten. Sie fressen das Licht der Kreise. Wenn sie den Kreis nach Brückenkopf fressen, sitzen wir hier fest.",
+    "done": "Der Kreis leuchtet. Wir sitzen nicht fest. Noch nicht."
+  },
+  "rewards": {
+    "xp": 35150,
+    "copper": 6050,
+    "items": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ring-der-ringe-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 36202,
+  "name": "Ring der Ringe (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Darin drehen sich drei kleinere Ringe. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 61,
+    "requiredLevel": 59,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 29,
+      "wucht": 14,
+      "eile": 14
+    },
+    "effect": {
+      "id": "ringlauf",
+      "text": "Alle 20 s ist deine nächste Bewegungsfähigkeit sofort bereit."
+    }
+  },
+  "heroicOf": "ring-der-ringe"
+}

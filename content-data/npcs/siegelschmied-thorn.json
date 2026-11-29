@@ -1,0 +1,12 @@
+{
+  "id": "siegelschmied-thorn",
+  "contentVersion": 1,
+  "name": "Thorn Ambosskind",
+  "title": "Siegelschmied der Durgen",
+  "zone": "herz-des-netzes",
+  "roles": [
+    "questgeber",
+    "haendler"
+  ],
+  "description": "Kels Lehrling aus der Königsschmiede, von Königin Brynja geschickt, um das Siegel mit den Pfortenbauer-Werkzeugen zu schmieden. Jung, nervös und begabt."
+}

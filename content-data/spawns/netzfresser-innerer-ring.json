@@ -1,0 +1,14 @@
+{
+  "id": "netzfresser-innerer-ring",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "herz-des-netzes",
+  "creature": "netzfresser",
+  "position": {
+    "x": 1200,
+    "y": 1200,
+    "z": 500
+  },
+  "count": 8,
+  "wanderRadius": 120
+}

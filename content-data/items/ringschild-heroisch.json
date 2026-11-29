@@ -1,0 +1,36 @@
+{
+  "id": "ringschild-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 36202,
+  "name": "Ringschild (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Er dreht sich, wenn man ihn hebt. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 61,
+    "requiredLevel": 59,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 777,
+    "stats": {
+      "staerke": 20,
+      "ausdauer": 26,
+      "standfestigkeit": 12
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    },
+    "effect": {
+      "id": "ringlauf",
+      "text": "Alle 20 s ist deine nächste Bewegungsfähigkeit sofort bereit."
+    }
+  },
+  "heroicOf": "ringschild"
+}

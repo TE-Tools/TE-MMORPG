@@ -1,0 +1,42 @@
+{
+  "id": "verirrte-echos",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt4-herz-des-netzes",
+  "prerequisites": [],
+  "name": "Verirrte Echos",
+  "level": 56,
+  "giver": "netzwaechter-oruun",
+  "turnIn": "netzwaechter-oruun",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "herz-des-netzes",
+      "place": "Zweiter Ring"
+    },
+    {
+      "type": "erreichen",
+      "zone": "herz-des-netzes",
+      "place": "Zwischen den Ringen"
+    }
+  ],
+  "text": {
+    "intro": "Reisende, die im Sprung waren, als die Pforten erloschen. Sie suchen seit 800 Jahren ihr Ziel. Geh zu ihnen. Sag ihnen, dass sie angekommen sind. Es ist eine Lüge. Aber eine freundliche.",
+    "done": "Sie sind still geworden. Sie glauben, sie sind angekommen. Vielleicht sind sie das."
+  },
+  "rewards": {
+    "xp": 35800,
+    "copper": 6272,
+    "items": [],
+    "choice": [
+      {
+        "item": "ringlaeufer-stiefel",
+        "count": 1
+      },
+      {
+        "item": "echoseiden-handschuhe",
+        "count": 1
+      }
+    ]
+  }
+}

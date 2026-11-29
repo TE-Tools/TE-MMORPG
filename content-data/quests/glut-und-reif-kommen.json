@@ -1,0 +1,32 @@
+{
+  "id": "glut-und-reif-kommen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt4-herz-des-netzes",
+  "prerequisites": [
+    "ein-stein-aus-jedem-volk"
+  ],
+  "name": "Glut und Reif kommen",
+  "level": 57,
+  "giver": "liesel-esch",
+  "turnIn": "netzwaechter-oruun",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "ashvar-der-ungebundene"
+    },
+    {
+      "type": "sprechen",
+      "npc": "hrimvar"
+    }
+  ],
+  "text": {
+    "intro": "Oruun sagt, das Siegel braucht nicht nur vier Völker. Es braucht auch die, die von drüben kamen. Hol Ashvar und Hrimvar. Sie sollen beim Schmieden dabei sein.",
+    "done": "Glut und Reif. Die Geretteten. Auch sie halten das Siegel jetzt, freiwillig, nicht gebunden. So war es nie gedacht. So ist es besser."
+  },
+  "rewards": {
+    "xp": 36450,
+    "copper": 6498,
+    "items": []
+  }
+}

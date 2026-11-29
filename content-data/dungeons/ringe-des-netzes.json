@@ -1,0 +1,146 @@
+{
+  "id": "ringe-des-netzes",
+  "contentVersion": 1,
+  "name": "Die Ringe des Netzes",
+  "zone": "ringe-des-netzes",
+  "chapter": "akt4-herz-des-netzes",
+  "groupSize": {
+    "min": 5,
+    "max": 5
+  },
+  "difficulties": [
+    "normal",
+    "heroisch"
+  ],
+  "bosses": [
+    {
+      "id": "der-falsche-ring",
+      "name": "Der Falsche Ring",
+      "story": "Ein Ringwächter, den der Hunger übernommen hat und der den Ring in die falsche Richtung dreht.",
+      "mechanics": [
+        {
+          "id": "gegenlauf",
+          "name": "Gegenlauf",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Der Boden dreht sich; wer stehen bleibt, wird an den Rand getragen."
+        },
+        {
+          "id": "ringschlag",
+          "name": "Ringschlag",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Ein Lichtring läuft von innen nach außen; man muss darüber springen."
+        },
+        {
+          "id": "doppelter-lauf",
+          "name": "Doppelter Lauf",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Zwei Ringe drehen sich gegeneinander; nur wo sie sich kreuzen, ist man sicher."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "ringbrecher",
+          "ringschild",
+          "stab-des-gegenlaufs",
+          "ring-der-ringe"
+        ],
+        "heroisch": [
+          "ringbrecher-heroisch",
+          "ringschild-heroisch",
+          "stab-des-gegenlaufs-heroisch",
+          "ring-der-ringe-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "der-steuermann",
+      "name": "Der Steuermann",
+      "story": "Das Echo des Pfortenbauers, der das Netz steuerte. Er versucht seit 800 Jahren, den Pfortenfall rückgängig zu machen.",
+      "mechanics": [
+        {
+          "id": "pforten-oeffnen",
+          "name": "Pforten öffnen",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Er öffnet kleine Pforten, aus denen Splitterwesen springen."
+        },
+        {
+          "id": "umleiten",
+          "name": "Umleiten",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Zauber, die auf ihn gewirkt werden, leitet er zeitweise auf einen Verbündeten um."
+        },
+        {
+          "id": "alle-pforten",
+          "name": "Alle Pforten",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Bei 30 % öffnet er alle Pforten des Raums; jeder Spieler muss eine schließen."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "handschuhe-des-steuermanns",
+          "helm-des-netzes",
+          "robe-des-steuermanns",
+          "kompass-des-netzes"
+        ],
+        "heroisch": [
+          "handschuhe-des-steuermanns-heroisch",
+          "helm-des-netzes-heroisch",
+          "robe-des-steuermanns-heroisch",
+          "kompass-des-netzes-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "der-finger-des-hungers",
+      "name": "Der Finger des Hungers",
+      "story": "Ein Teil des Hungers, der ins Netz gegriffen hat und den Inneren Ring festhält.",
+      "mechanics": [
+        {
+          "id": "festhalten",
+          "name": "Festhalten",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Ein Spieler wird festgehalten und verliert Leben; die anderen müssen ihn freischlagen."
+        },
+        {
+          "id": "leere-welle",
+          "name": "Leere Welle",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Eine Welle aus Leere läuft über den Ring."
+        },
+        {
+          "id": "zugriff",
+          "name": "Zugriff",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Er greift nach den Siegelsteinen der Gruppe; wird er nicht unterbrochen, schwächt er alle um 10 %."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "klinge-gegen-den-hunger",
+          "beinschienen-des-inneren-rings",
+          "stab-des-netzes",
+          "mantel-des-innersten"
+        ],
+        "heroisch": [
+          "klinge-gegen-den-hunger-heroisch",
+          "beinschienen-des-inneren-rings-heroisch",
+          "stab-des-netzes-heroisch",
+          "mantel-des-innersten-heroisch"
+        ],
+        "mythisch": []
+      }
+    }
+  ]
+}

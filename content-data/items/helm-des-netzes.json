@@ -1,0 +1,25 @@
+{
+  "id": "helm-des-netzes",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 27848,
+  "name": "Helm des Netzes",
+  "kind": "ausruestung",
+  "description": "Wer ihn trägt, hört alle Pforten zugleich.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 59,
+    "requiredLevel": 57,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 617,
+    "stats": {
+      "staerke": 40,
+      "ausdauer": 24,
+      "wucht": 16
+    },
+    "armorType": "platte"
+  }
+}

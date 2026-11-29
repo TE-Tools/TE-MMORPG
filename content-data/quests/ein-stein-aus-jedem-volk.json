@@ -1,0 +1,45 @@
+{
+  "id": "ein-stein-aus-jedem-volk",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt4-herz-des-netzes",
+  "prerequisites": [
+    "der-netzwaechter"
+  ],
+  "name": "Ein Stein aus jedem Volk",
+  "level": 56,
+  "giver": "netzwaechter-oruun",
+  "turnIn": "siegelschmied-thorn",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "elwine-sternhold"
+    },
+    {
+      "type": "sprechen",
+      "npc": "orinth-grauborke"
+    },
+    {
+      "type": "sprechen",
+      "npc": "grossseherin-abai"
+    },
+    {
+      "type": "sprechen",
+      "npc": "brynja-erzklang"
+    }
+  ],
+  "text": {
+    "intro": "Elwine in Falkenrast für Aldren. Orinth im Tiefwald für die Velthari. Abai im Tal für die Kharun. Brynja in den Tiefen für die Durgen. Jeder muss einen Stein geben. Freiwillig. Sonst hält das Siegel nicht.",
+    "done": "Elwine hat einen Splitter vom Sternenstein gegeben, Orinth einen Samen, Abai eine Glut, Königin Brynja einen Span vom Amboss. Freiwillig, alle vier. Ich … ich werde jetzt schmieden. Wenn meine Hand mitspielt."
+  },
+  "rewards": {
+    "xp": 53700,
+    "copper": 9408,
+    "items": [
+      {
+        "item": "vier-siegelsteine",
+        "count": 1
+      }
+    ]
+  }
+}

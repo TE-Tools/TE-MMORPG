@@ -1,0 +1,39 @@
+{
+  "id": "die-ringe-ausrichten",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt4-herz-des-netzes",
+  "prerequisites": [
+    "die-siegelschmiede"
+  ],
+  "name": "Die Ringe ausrichten",
+  "level": 57,
+  "giver": "siegelschmied-thorn",
+  "turnIn": "netzwaechter-oruun",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "herz-des-netzes",
+      "place": "Zweiter Ring"
+    },
+    {
+      "type": "erreichen",
+      "zone": "herz-des-netzes",
+      "place": "Dritter Ring"
+    },
+    {
+      "type": "toeten",
+      "creature": "ringwaechter",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Oruun sagt, die Ringe müssen ausgerichtet werden. Auf jedem Ring gibt es einen Hebel. Die Ringwächter lassen dich nicht ran. Sei freundlich zu ihnen. Oder schnell.",
+    "done": "Zwei Ringe ausgerichtet. Der Innerste dreht sich noch falsch. Darin sitzt etwas, das nicht dorthin gehört. Der Hunger hat einen Finger ins Netz gesteckt. Zieh ihn heraus."
+  },
+  "rewards": {
+    "xp": 54650,
+    "copper": 9747,
+    "items": []
+  }
+}

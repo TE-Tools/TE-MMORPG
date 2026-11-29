@@ -1,0 +1,30 @@
+{
+  "id": "brueckenmahl",
+  "contentVersion": 1,
+  "name": "Das Brückenmahl",
+  "profession": "kochen",
+  "skill": 300,
+  "ingredients": [
+    {
+      "item": "zangenfleisch",
+      "count": 1
+    },
+    {
+      "item": "krebsfleisch",
+      "count": 1
+    },
+    {
+      "item": "echsenfleisch",
+      "count": 1
+    },
+    {
+      "item": "nebelpilz",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "brueckenmahl",
+    "count": 1
+  },
+  "station": "Feuer am Herzposten"
+}

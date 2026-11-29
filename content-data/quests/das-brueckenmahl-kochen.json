@@ -1,0 +1,39 @@
+{
+  "id": "das-brueckenmahl-kochen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt4-herz-des-netzes",
+  "prerequisites": [
+    "die-siegelschmiede"
+  ],
+  "name": "Das Brückenmahl",
+  "level": 58,
+  "giver": "liesel-esch",
+  "turnIn": "liesel-esch",
+  "objectives": [
+    {
+      "type": "herstellen",
+      "recipe": "brueckenmahl",
+      "count": 4
+    }
+  ],
+  "text": {
+    "intro": "Bevor wir gehen, essen wir zusammen. Ein Gericht aus allen Völkern: Zangen von der Varn, Krebs aus dem Tal, Echse aus den Tiefen, Pilze aus dem Nebel. Grete Hallmann hat das Rezept geschickt.",
+    "done": "Alle haben gegessen. Durgen, Velthari, Kharun, Menschen, und Ashvar hat die Hitze gelobt. Mein Vater hätte geweint."
+  },
+  "rewards": {
+    "xp": 37050,
+    "copper": 6728,
+    "items": [],
+    "choice": [
+      {
+        "item": "brueckenmahl-schulterstuecke",
+        "count": 1
+      },
+      {
+        "item": "robe-des-bundes",
+        "count": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "herz-des-netzes-nebenquests",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Siegelträger",
+  "category": "quests",
+  "points": 10,
+  "description": "Schließe alle Nebenquests im Kapitel „Akt IV, Kapitel 12: Das Herz des Netzes“ ab.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "netzfresser-am-posten"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "verirrte-echos"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "splitter-der-teleporte"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "glut-und-reif-kommen"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "fennas-letztes-lied"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "das-brueckenmahl-kochen"
+    }
+  ],
+  "reward": {
+    "title": "Siegelträger"
+  }
+}

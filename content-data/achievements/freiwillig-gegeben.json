@@ -1,0 +1,15 @@
+{
+  "id": "freiwillig-gegeben",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Freiwillig gegeben",
+  "category": "story",
+  "points": 10,
+  "description": "Erhalte einen Siegelstein aus jedem der vier Völker.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "ein-stein-aus-jedem-volk"
+    }
+  ]
+}

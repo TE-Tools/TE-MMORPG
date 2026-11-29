@@ -1,0 +1,27 @@
+{
+  "id": "splitter-der-teleporte",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt4-herz-des-netzes",
+  "prerequisites": [],
+  "name": "Splitter der Teleporte",
+  "level": 56,
+  "giver": "siegelschmied-thorn",
+  "turnIn": "siegelschmied-thorn",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "netzstaub",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Für das Siegel brauche ich Netzstaub, um die Steine zu verbinden. Die Splitterwesen bestehen fast nur daraus.",
+    "done": "Genug Staub. Er glitzert in alle Richtungen. Das Siegel wird in alle Richtungen halten."
+  },
+  "rewards": {
+    "xp": 35800,
+    "copper": 6272,
+    "items": []
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "herz-des-netzes",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Das Herz des Netzes",
+  "kind": "offen",
+  "levelRange": [
+    55,
+    58
+  ],
+  "description": "Der Knotenpunkt, an dem alle Pforten zusammenlaufen: schwebende Ringe aus Stein und Licht, die sich langsam umeinander drehen. In der Mitte die Siegelschmiede der Pfortenbauer."
+}

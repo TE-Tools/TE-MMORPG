@@ -1,0 +1,17 @@
+{
+  "id": "netzfresser",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "fressen",
+    "lauern"
+  ],
+  "loot": [],
+  "name": "Netzfresser",
+  "levelRange": [
+    56,
+    58
+  ],
+  "behavior": "aggressiv",
+  "description": "Abkömmlinge des Hungers, die sich durch das geschwächte Siegel ins Herz des Netzes fressen."
+}

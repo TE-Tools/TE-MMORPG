@@ -1,0 +1,26 @@
+{
+  "id": "mantel-des-innersten-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 36202,
+  "name": "Mantel des Innersten (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Er hält still, wenn sich alles dreht. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 61,
+    "requiredLevel": 59,
+    "classes": [
+      "priester"
+    ],
+    "armor": 113,
+    "stats": {
+      "intellekt": 38,
+      "ausdauer": 25,
+      "eile": 22
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "mantel-des-innersten"
+}

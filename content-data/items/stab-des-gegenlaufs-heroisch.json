@@ -1,0 +1,35 @@
+{
+  "id": "stab-des-gegenlaufs-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 36202,
+  "name": "Stab des Gegenlaufs (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Er zeigt immer gegen den Strom. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 61,
+    "requiredLevel": 59,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 48,
+      "ausdauer": 32,
+      "eile": 26
+    },
+    "weapon": {
+      "min": 91,
+      "max": 137,
+      "speed": 3,
+      "kind": "stab"
+    },
+    "effect": {
+      "id": "ringlauf",
+      "text": "Alle 20 s ist deine nächste Bewegungsfähigkeit sofort bereit."
+    }
+  },
+  "heroicOf": "stab-des-gegenlaufs"
+}

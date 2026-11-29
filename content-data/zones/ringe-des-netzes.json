@@ -1,0 +1,12 @@
+{
+  "id": "ringe-des-netzes",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Die Ringe des Netzes",
+  "kind": "dungeon",
+  "levelRange": [
+    57,
+    59
+  ],
+  "description": "Das Innere der Ringe, in denen die Pfortenbauer das Netz steuerten. Seit der Hunger am Siegel zerrt, drehen sie sich falsch."
+}

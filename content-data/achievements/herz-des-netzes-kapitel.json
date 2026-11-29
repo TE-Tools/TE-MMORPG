@@ -1,0 +1,15 @@
+{
+  "id": "herz-des-netzes-kapitel",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Akt IV, Kapitel 12: Das Herz des Netzes",
+  "category": "story",
+  "points": 10,
+  "description": "Schließe das Kapitel „Akt IV, Kapitel 12: Das Herz des Netzes“ ab.",
+  "criteria": [
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "akt4-herz-des-netzes"
+    }
+  ]
+}

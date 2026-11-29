@@ -1,0 +1,30 @@
+{
+  "id": "ringbrecher",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 27848,
+  "name": "Ringbrecher",
+  "kind": "ausruestung",
+  "description": "Er bricht, was sich falsch dreht.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 59,
+    "requiredLevel": 57,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 44,
+      "ausdauer": 27,
+      "wucht": 18
+    },
+    "weapon": {
+      "min": 166,
+      "max": 249,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}

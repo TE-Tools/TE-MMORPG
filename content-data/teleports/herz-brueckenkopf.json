@@ -1,0 +1,9 @@
+{
+  "id": "herz-brueckenkopf",
+  "contentVersion": 1,
+  "name": "Teleport nach Brückenkopf",
+  "npc": "liesel-esch",
+  "from": "herz-des-netzes",
+  "to": "saelen",
+  "costCopper": 2500
+}

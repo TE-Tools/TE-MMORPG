@@ -1,0 +1,12 @@
+{
+  "id": "liesel-esch",
+  "contentVersion": 1,
+  "name": "Liesel Esch",
+  "title": "Bund der Brücke, Herzposten",
+  "zone": "herz-des-netzes",
+  "roles": [
+    "questgeber",
+    "teleporter"
+  ],
+  "description": "Halvards Tochter. Sie hat den Brückenmarkt als Kind zwischen Durgen-, Kharun- und Velthari-Kindern erlebt und kennt keine Völkergrenzen."
+}

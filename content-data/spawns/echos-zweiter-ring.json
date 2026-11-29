@@ -1,0 +1,14 @@
+{
+  "id": "echos-zweiter-ring",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "herz-des-netzes",
+  "creature": "verirrtes-echo",
+  "position": {
+    "x": -300,
+    "y": -900,
+    "z": 500
+  },
+  "count": 8,
+  "wanderRadius": 140
+}

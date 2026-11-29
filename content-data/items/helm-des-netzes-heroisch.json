@@ -1,0 +1,26 @@
+{
+  "id": "helm-des-netzes-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 36202,
+  "name": "Helm des Netzes (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Wer ihn trägt, hört alle Pforten zugleich. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 61,
+    "requiredLevel": 59,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 636,
+    "stats": {
+      "staerke": 48,
+      "ausdauer": 29,
+      "wucht": 19
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "helm-des-netzes"
+}

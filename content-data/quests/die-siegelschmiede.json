@@ -1,0 +1,40 @@
+{
+  "id": "die-siegelschmiede",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt4-herz-des-netzes",
+  "prerequisites": [
+    "ein-stein-aus-jedem-volk"
+  ],
+  "name": "Die Siegelschmiede",
+  "level": 57,
+  "giver": "siegelschmied-thorn",
+  "turnIn": "siegelschmied-thorn",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "herz-des-netzes",
+      "place": "Siegelschmiede"
+    },
+    {
+      "type": "toeten",
+      "creature": "netzfresser",
+      "count": 8
+    },
+    {
+      "type": "abgeben",
+      "item": "vier-siegelsteine",
+      "count": 1,
+      "npc": "siegelschmied-thorn"
+    }
+  ],
+  "text": {
+    "intro": "Die Netzfresser riechen die Steine. Sie kommen zur Schmiede. Halt sie fern, während ich die Steine in die Form lege.",
+    "done": "Sie liegen in der Form. Alle vier. Sie passen, als wären sie füreinander gemacht. Vielleicht waren sie das. Aber die Ringe drehen sich falsch. Solange sie das tun, kann ich nicht schmieden."
+  },
+  "rewards": {
+    "xp": 54650,
+    "copper": 9747,
+    "items": []
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ringwaechter",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "kreisen",
+    "stillstehen"
+  ],
+  "loot": [
+    {
+      "item": "netzstaub",
+      "chance": 0.5
+    }
+  ],
+  "name": "Ringwächter",
+  "levelRange": [
+    55,
+    57
+  ],
+  "behavior": "revierhaft",
+  "description": "Kleine Konstrukte, die auf den Ringen patrouillieren. Seit die Ringe sich falsch drehen, greifen sie alles an."
+}

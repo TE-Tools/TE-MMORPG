@@ -1,0 +1,19 @@
+{
+  "id": "ein-mahl-fuer-alle",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Ein Mahl für alle",
+  "category": "berufe",
+  "points": 10,
+  "description": "Koche das Brückenmahl.",
+  "criteria": [
+    {
+      "type": "herstellen",
+      "recipe": "brueckenmahl",
+      "count": 1
+    }
+  ],
+  "reward": {
+    "title": "Koch der vier Küchen"
+  }
+}

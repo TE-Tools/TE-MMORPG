@@ -1,0 +1,14 @@
+{
+  "id": "ringwaechter-erster-ring",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "herz-des-netzes",
+  "creature": "ringwaechter",
+  "position": {
+    "x": 300,
+    "y": 0,
+    "z": 500
+  },
+  "count": 9,
+  "wanderRadius": 120
+}

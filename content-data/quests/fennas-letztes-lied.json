@@ -1,0 +1,28 @@
+{
+  "id": "fennas-letztes-lied",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt4-herz-des-netzes",
+  "prerequisites": [
+    "ein-stein-aus-jedem-volk"
+  ],
+  "name": "Fennas letztes Lied",
+  "level": 57,
+  "giver": "liesel-esch",
+  "turnIn": "fenna-lautwind",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "fenna-lautwind"
+    }
+  ],
+  "text": {
+    "intro": "In Falkenrast lebt eine Spielfrau, Fenna Lautwind. Sie schreibt seit Jahren ein Lied über dich. Sie will das Ende wissen, bevor es passiert. Erzähl es ihr.",
+    "done": "Ein Stein aus jedem Volk. Glut und Reif. Ein Durgenjunge mit zitternder Hand. … Das ist kein Lied mehr. Das ist eine Geschichte, die man Kindern erzählt, damit sie keine Angst vor Fremden haben."
+  },
+  "rewards": {
+    "xp": 36450,
+    "copper": 6498,
+    "items": []
+  }
+}

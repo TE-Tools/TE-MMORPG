@@ -1,0 +1,29 @@
+{
+  "id": "ringe-des-netzes-heroisch",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Heroisch: Die Ringe des Netzes",
+  "category": "dungeons",
+  "points": 15,
+  "description": "Besiege alle Bosse auf Heroisch: Die Ringe des Netzes.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "ringe-des-netzes",
+      "boss": "der-falsche-ring",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "ringe-des-netzes",
+      "boss": "der-steuermann",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "ringe-des-netzes",
+      "boss": "der-finger-des-hungers",
+      "difficulty": "heroisch"
+    }
+  ]
+}

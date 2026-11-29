@@ -1,0 +1,26 @@
+{
+  "id": "beinschienen-des-inneren-rings-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 36202,
+  "name": "Beinschienen des Inneren Rings (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Leicht, fest, ohne Zögern. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "beine",
+    "itemLevel": 61,
+    "requiredLevel": 59,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 707,
+    "stats": {
+      "staerke": 53,
+      "ausdauer": 32,
+      "wucht": 22
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "beinschienen-des-inneren-rings"
+}

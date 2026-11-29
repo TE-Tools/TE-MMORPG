@@ -1,0 +1,30 @@
+{
+  "id": "klinge-gegen-den-hunger",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 27848,
+  "name": "Klinge gegen den Hunger",
+  "kind": "ausruestung",
+  "description": "Thorn hat sie mit Netzstaub gehärtet.",
+  "equipment": {
+    "slot": "haupthand",
+    "itemLevel": 59,
+    "requiredLevel": 57,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 19,
+      "ausdauer": 24,
+      "standfestigkeit": 11
+    },
+    "weapon": {
+      "min": 82,
+      "max": 123,
+      "speed": 2.4,
+      "kind": "einhand"
+    }
+  }
+}

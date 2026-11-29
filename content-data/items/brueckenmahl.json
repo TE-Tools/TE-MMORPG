@@ -1,0 +1,10 @@
+{
+  "id": "brueckenmahl",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 300,
+  "name": "Das Brückenmahl",
+  "kind": "nahrung",
+  "description": "Ein Gericht aus allen vier Völkern. Wer es isst, erhält für eine Stunde die Stärke aller Küchen Vaelmars."
+}
