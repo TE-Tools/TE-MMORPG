@@ -1,0 +1,13 @@
+{
+  "id": "bakhar-kesselglut",
+  "contentVersion": 1,
+  "name": "Bakhar Kesselglut",
+  "title": "Herdkoch",
+  "zone": "asharra",
+  "roles": [
+    "questgeber",
+    "wirt",
+    "lehrer"
+  ],
+  "description": "Kocht am großen Herd für alle, die vorbeikommen. Behauptet, Ezhari bräuchten kein Essen, und kocht trotzdem jeden Tag für hundert."
+}

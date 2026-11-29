@@ -1,0 +1,10 @@
+{
+  "id": "obsidianbrocken",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 4,
+  "name": "Obsidianbrocken",
+  "kind": "material",
+  "description": "Schwarzes Vulkanglas. Bricht scharf wie eine Klinge."
+}

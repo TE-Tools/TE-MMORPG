@@ -1,0 +1,142 @@
+{
+  "id": "aschenherz",
+  "contentVersion": 1,
+  "name": "Das Aschenherz",
+  "zone": "aschenherz",
+  "chapter": "prolog-ezhari",
+  "groupSize": {
+    "min": 5,
+    "max": 5
+  },
+  "difficulties": [
+    "normal",
+    "heroisch"
+  ],
+  "bosses": [
+    {
+      "id": "schlackenkoloss",
+      "name": "Der Schlackenkoloss",
+      "story": "Ein Wächter aus erkalteter Schlacke, den die Pfortenbauer an den Eingang gestellt haben. Er erwacht, wenn jemand ohne Bannzeichen kommt.",
+      "mechanics": [
+        {
+          "id": "schlackenschlag",
+          "name": "Schlackenschlag",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Schwerer Schlag auf den Tank; Schildblock oder Lichtschild abfangen."
+        },
+        {
+          "id": "glutpfuetzen",
+          "name": "Glutpfützen",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Brocken fallen von ihm ab und hinterlassen brennenden Boden (E32). Erde-Fähigkeiten (Erdstoß, Kristallsäule) ersticken die Flächen."
+        },
+        {
+          "id": "kruste",
+          "name": "Harte Kruste",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Ab 50 % nimmt er weniger Schaden, bis ein Frost- oder Erde-Effekt die Kruste bricht."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "aschenherz-schild",
+          "koloss-stiefel",
+          "aschenseidene-kapuze"
+        ],
+        "heroisch": [
+          "aschenherz-schild-heroisch",
+          "koloss-stiefel-heroisch",
+          "aschenseidene-kapuze-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "herdhueter-varesh",
+      "name": "Herdhüter Varesh",
+      "story": "Der verschwundene Herdhüter von Asharra. Die Stimme hat ihn überzeugt, dass die Ezhari heimkehren müssen. Er hat sein Feuer blau gefärbt, um sie zu hören.",
+      "mechanics": [
+        {
+          "id": "blaue-flamme",
+          "name": "Blaue Flamme",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Kegel aus kaltem Feuer; wer getroffen wird, ist 4 s unterkühlt."
+        },
+        {
+          "id": "ruf-der-heimat",
+          "name": "Ruf der Heimat",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Varesh wirkt einen langen Zauber, der einen Spieler zu ihm zieht. Unterbrechen (Kehlschlag, Gebot des Schweigens)."
+        },
+        {
+          "id": "zwei-stimmen",
+          "name": "Zwei Stimmen",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Bei 30 % spricht Varesh mit der fremden Stimme; zwei Abbilder erscheinen, nur eines ist echt."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "vareshs-stab",
+          "herdhueter-schulterstuecke",
+          "ring-der-zwei-stimmen"
+        ],
+        "heroisch": [
+          "vareshs-stab-heroisch",
+          "herdhueter-schulterstuecke-heroisch",
+          "ring-der-zwei-stimmen-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "die-asche-die-spricht",
+      "name": "Die Asche, die spricht",
+      "story": "Ein riesiger Gebundener, älter als Asharra. 800 Jahre lang hütete er das Feuer unter der Pforte. Jetzt hört er die Stimme der Anderen Seite und will alle Ezhari durch die Pforte führen, in eine Heimat, die es nicht mehr gibt.",
+      "mechanics": [
+        {
+          "id": "aschesturm",
+          "name": "Aschesturm",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Kreise aus brennender Asche wandern durch den Raum; ausweichen."
+        },
+        {
+          "id": "bannringe",
+          "name": "Bannringe",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Drei steinerne Bannringe leuchten am Boden. Stehen Spieler darin, wird der Boss geschwächt, die Spieler nehmen aber Schaden."
+        },
+        {
+          "id": "das-verlorene-feuer",
+          "name": "Das verlorene Feuer",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Bei 20 % erlischt alles Licht bis auf ein Feuer in der Mitte. Wer sich zu weit entfernt, wird unterkühlt; Lagerfeuer-Äste am Rand verlängern das Licht."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "klinge-der-gebundenen-glut",
+          "obsidiankrone",
+          "robe-des-verlorenen-feuers",
+          "glutherz-anhaenger"
+        ],
+        "heroisch": [
+          "klinge-der-gebundenen-glut-heroisch",
+          "obsidiankrone-heroisch",
+          "robe-des-verlorenen-feuers-heroisch",
+          "glutherz-anhaenger-heroisch"
+        ],
+        "mythisch": []
+      }
+    }
+  ]
+}

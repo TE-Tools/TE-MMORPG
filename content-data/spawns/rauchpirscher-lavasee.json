@@ -1,0 +1,14 @@
+{
+  "id": "rauchpirscher-lavasee",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "glutkessel",
+  "creature": "rauchpirscher",
+  "position": {
+    "x": 500,
+    "y": 450,
+    "z": -5
+  },
+  "count": 8,
+  "wanderRadius": 120
+}

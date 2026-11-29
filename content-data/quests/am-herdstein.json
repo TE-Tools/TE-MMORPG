@@ -1,0 +1,31 @@
+{
+  "id": "am-herdstein",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-ezhari",
+  "prerequisites": [],
+  "name": "Am Herdstein",
+  "level": 1,
+  "giver": "herdmutter-sarekh",
+  "turnIn": "bakhar-kesselglut",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "asharra",
+      "place": "Herdstein"
+    },
+    {
+      "type": "sprechen",
+      "npc": "bakhar-kesselglut"
+    }
+  ],
+  "text": {
+    "intro": "Du bist wach, gut. Etwas stimmt nicht mit dem Kessel. Die Asche ist unruhig, die Glutlinge auch. Geh zuerst zu Bakhar an den großen Herd. Wer etwas wissen will, fragt in Asharra den Koch.",
+    "done": "Sarekh schickt dich? Dann ist es ernst. Sie schickt nie jemanden zu mir, außer zum Essen. Setz dich. Ich erzähle dir, was die Leute am Herd erzählen."
+  },
+  "rewards": {
+    "xp": 500,
+    "copper": 3,
+    "items": []
+  }
+}

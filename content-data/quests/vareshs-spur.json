@@ -1,0 +1,39 @@
+{
+  "id": "vareshs-spur",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-ezhari",
+  "prerequisites": [
+    "was-die-fremden-wissen"
+  ],
+  "name": "Vareshs Spur",
+  "level": 8,
+  "giver": "herdmutter-sarekh",
+  "turnIn": "herdmutter-sarekh",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "glutkessel",
+      "place": "Erloschene Pforte"
+    },
+    {
+      "type": "toeten",
+      "creature": "erwachter-glutwaechter",
+      "count": 5
+    },
+    {
+      "type": "sammeln",
+      "item": "vareshs-herdzeichen",
+      "count": 1
+    }
+  ],
+  "text": {
+    "intro": "„Aus dem Feuer, das verging.“ … Herdhüter Varesh hat so etwas gesagt, bevor er verschwand. Er wollte zur Erloschenen Pforte auf dem Schlackenkegel. Dort stehen alte Glutwesen, die nie ein Ezhari geweckt hat. Jetzt sind sie wach.",
+    "done": "Sein Glutstein. Er flackert noch, also lebt Varesh. Aber er ist ins Innere gegangen, ins Aschenherz. Allein holst du ihn dort nicht heraus."
+  },
+  "rewards": {
+    "xp": 4050,
+    "copper": 192,
+    "items": []
+  }
+}

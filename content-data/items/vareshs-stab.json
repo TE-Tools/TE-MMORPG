@@ -1,0 +1,30 @@
+{
+  "id": "vareshs-stab",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "name": "Vareshs Herdstab",
+  "kind": "ausruestung",
+  "description": "Das Holz eines Baums, den es im Glutkessel nie gab.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 10,
+    "requiredLevel": 8,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 7,
+      "ausdauer": 5,
+      "eile": 4
+    },
+    "weapon": {
+      "min": 18,
+      "max": 27,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

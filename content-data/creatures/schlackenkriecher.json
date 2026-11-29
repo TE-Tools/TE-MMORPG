@@ -1,0 +1,44 @@
+{
+  "id": "schlackenkriecher",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "kriechen",
+    "glimmen",
+    "graben"
+  ],
+  "loot": [
+    {
+      "item": "obsidianbrocken",
+      "chance": 0.5
+    },
+    {
+      "item": "inschriftplatte",
+      "chance": 0.4,
+      "quest": "die-inschrift"
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "item": "amethyst-splitter-3",
+      "chance": 0.3
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "amethyst-splitter-2",
+      "chance": 0.03
+    }
+  ],
+  "name": "Schlackenkriecher",
+  "levelRange": [
+    4,
+    6
+  ],
+  "behavior": "revierhaft",
+  "pack": {
+    "min": 1,
+    "max": 2
+  },
+  "description": "Schwerfällige Wesen aus Schlacke, die sich durch den Obsidianbruch fressen. Neuerdings graben sie dort, wo die alten Steine liegen."
+}

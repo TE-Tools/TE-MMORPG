@@ -1,0 +1,23 @@
+{
+  "id": "tavor-obsidianbrecher",
+  "contentVersion": 1,
+  "npc": "tavor-obsidianbrecher",
+  "greetings": [
+    {
+      "text": "Pass auf, wo du hintrittst. Obsidian schneidet besser als jeder Stahl, auch durch Ascheleder."
+    },
+    {
+      "text": "Die Platte steht jetzt im Herdhaus. Seitdem schläft keiner von uns gut.",
+      "when": {
+        "after": [
+          "die-inschrift"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Wir graben seit hundert Jahren hier. Letzte Woche stieß eine Hacke auf Stein, der nicht vom Vulkan ist. Glatt. Mit Zeichen."
+    }
+  ]
+}

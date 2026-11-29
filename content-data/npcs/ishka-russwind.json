@@ -1,0 +1,11 @@
+{
+  "id": "ishka-russwind",
+  "contentVersion": 1,
+  "name": "Ishka Rußwind",
+  "title": "Glutlingshüterin",
+  "zone": "glutkessel",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Junge Ezhari, die auf den Schlackenfeldern die Glutlinge hütet, kleine Feuerwesen, die die Ezhari seit jeher für Tiere halten."
+}

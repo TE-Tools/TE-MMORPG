@@ -1,0 +1,50 @@
+{
+  "id": "glutkessel-nebenquests",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Kind des Herdsteins",
+  "category": "quests",
+  "points": 10,
+  "description": "Schließe alle Nebenquests im Kapitel „Prolog: Das blaue Feuer von Asharra“ ab.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "kaefer-fuer-den-kessel"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "kaeferbrot"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "ein-glutling-namens-funke"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "diebische-haeher"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "klingen-aus-glas"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "die-namen-der-ahnen"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "schutz-fuer-das-lager"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "ein-bad-im-dampf"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "die-zeichen-am-herdstein"
+    }
+  ],
+  "reward": {
+    "title": "Kind des Herdsteins"
+  }
+}

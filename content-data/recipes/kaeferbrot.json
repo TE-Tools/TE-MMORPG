@@ -1,0 +1,32 @@
+{
+  "id": "kaeferbrot",
+  "contentVersion": 1,
+  "name": "Käferbrot",
+  "profession": "kochen",
+  "skill": 1,
+  "skillColors": {
+    "orange": 1,
+    "gelb": 15,
+    "gruen": 30,
+    "grau": 45
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "bakhar-kesselglut"
+  },
+  "ingredients": [
+    {
+      "item": "aschekaeferpanzer",
+      "count": 2
+    },
+    {
+      "item": "glutblumenmehl",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "kaeferbrot",
+    "count": 1
+  },
+  "station": "Herdstein in Asharra oder ein Lagerfeuer"
+}

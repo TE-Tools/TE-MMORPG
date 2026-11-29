@@ -1,0 +1,39 @@
+{
+  "id": "die-namen-der-ahnen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-ezhari",
+  "prerequisites": [
+    "blaues-ahnenfeuer"
+  ],
+  "name": "Die Namen der Ahnen",
+  "level": 5,
+  "giver": "mirun-aschenstimme",
+  "turnIn": "mirun-aschenstimme",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "glutkessel",
+      "place": "Altes Ahnenfeuer"
+    },
+    {
+      "type": "erreichen",
+      "zone": "glutkessel",
+      "place": "Ahnenfeuer am Kraterrand"
+    },
+    {
+      "type": "erreichen",
+      "zone": "glutkessel",
+      "place": "Ahnenfeuer der Ersten"
+    }
+  ],
+  "text": {
+    "intro": "Drei Feuer sind älter als alle anderen. Lies mir die Namen vor, die in ihre Steine gebrannt sind. Meine Augen sind zu alt für die feinen Zeichen.",
+    "done": "Die Namen des ältesten Feuers … Das sind keine Ezhari-Zeichen. Es sind dieselben Zeichen wie auf Tavors Platte. Unsere ältesten Ahnen schrieben in der Schrift der Pfortenbauer?"
+  },
+  "rewards": {
+    "xp": 1700,
+    "copper": 50,
+    "items": []
+  }
+}

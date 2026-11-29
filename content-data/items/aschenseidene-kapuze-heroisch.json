@@ -1,0 +1,26 @@
+{
+  "id": "aschenseidene-kapuze-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 1040,
+  "name": "Aschenseidene Kapuze (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Fein wie Rauch, fest wie Leder. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 12,
+    "requiredLevel": 10,
+    "classes": [
+      "priester"
+    ],
+    "armor": 32,
+    "stats": {
+      "intellekt": 7,
+      "ausdauer": 5,
+      "willenskraft": 4
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "aschenseidene-kapuze"
+}

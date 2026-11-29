@@ -1,0 +1,14 @@
+{
+  "id": "glutlinge-schlackenfelder",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "glutkessel",
+  "creature": "junger-glutling",
+  "position": {
+    "x": 600,
+    "y": -100,
+    "z": 10
+  },
+  "count": 10,
+  "wanderRadius": 120
+}

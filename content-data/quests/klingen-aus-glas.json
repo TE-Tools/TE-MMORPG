@@ -1,0 +1,27 @@
+{
+  "id": "klingen-aus-glas",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-ezhari",
+  "prerequisites": [],
+  "name": "Klingen aus Glas",
+  "level": 5,
+  "giver": "kesh-funkenschlag",
+  "turnIn": "kesh-funkenschlag",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "obsidianbrocken",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Eisen ist teuer, seit keine Händler mehr über den Pass kommen. Obsidian nicht. Bring mir Brocken aus dem Bruch. Die Kriecher dort fressen sie sonst.",
+    "done": "Gutes Glas. Daraus werden Klingen, die einen Rhimen erblassen lassen. Noch blasser, meine ich."
+  },
+  "rewards": {
+    "xp": 1700,
+    "copper": 50,
+    "items": []
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "robe-des-verlorenen-feuers-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 1040,
+  "name": "Robe des verlorenen Feuers (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Warm, obwohl sie aus Asche ist. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 12,
+    "requiredLevel": 10,
+    "classes": [
+      "priester"
+    ],
+    "armor": 36,
+    "stats": {
+      "intellekt": 8,
+      "ausdauer": 6,
+      "willenskraft": 5
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "robe-des-verlorenen-feuers"
+}

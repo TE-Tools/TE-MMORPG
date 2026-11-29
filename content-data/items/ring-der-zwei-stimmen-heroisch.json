@@ -1,0 +1,27 @@
+{
+  "id": "ring-der-zwei-stimmen-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 1040,
+  "name": "Ring der zwei Stimmen (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Wer ihn trägt, hört manchmal ein Echo der eigenen Worte. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 12,
+    "requiredLevel": 10,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 5,
+      "wucht": 2,
+      "eile": 2
+    },
+    "effect": {
+      "id": "blaues-herz",
+      "text": "Zauber haben eine Chance, 4 s lang 10 % Mana zurückzugeben."
+    }
+  },
+  "heroicOf": "ring-der-zwei-stimmen"
+}

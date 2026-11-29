@@ -1,0 +1,11 @@
+{
+  "id": "zahra-glutkreis",
+  "contentVersion": 1,
+  "name": "Zahra Glutkreis",
+  "title": "Kreismagierin am Lavablick",
+  "zone": "asharra",
+  "roles": [
+    "teleporter"
+  ],
+  "description": "Hat bei den Menschen gelernt, kleine Teleportkreise zu ziehen. Ihre Kreise brennen, solange sie offen sind."
+}

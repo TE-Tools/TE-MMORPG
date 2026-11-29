@@ -1,0 +1,36 @@
+{
+  "id": "aschenherz-schild-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 1040,
+  "name": "Schild des Aschenherzens (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Schwer, rau und warm wie ein Ofen. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 12,
+    "requiredLevel": 10,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 195,
+    "stats": {
+      "staerke": 4,
+      "ausdauer": 5,
+      "standfestigkeit": 2
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    },
+    "effect": {
+      "id": "schlackenhaut",
+      "text": "Erlittene Treffer haben eine Chance, den Angreifer 3 s zu verlangsamen."
+    }
+  },
+  "heroicOf": "aschenherz-schild"
+}

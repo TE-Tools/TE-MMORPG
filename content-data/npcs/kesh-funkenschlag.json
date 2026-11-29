@@ -1,0 +1,13 @@
+{
+  "id": "kesh-funkenschlag",
+  "contentVersion": 1,
+  "name": "Kesh Funkenschlag",
+  "title": "Schmied von Asharra",
+  "zone": "asharra",
+  "roles": [
+    "questgeber",
+    "haendler",
+    "lehrer"
+  ],
+  "description": "Schmiedet ohne Esse: Er hält das Eisen in den Händen, bis es weich wird. Darauf ist er sehr stolz."
+}

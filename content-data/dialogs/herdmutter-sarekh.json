@@ -1,0 +1,34 @@
+{
+  "id": "herdmutter-sarekh",
+  "contentVersion": 1,
+  "npc": "herdmutter-sarekh",
+  "greetings": [
+    {
+      "text": "Komm ans Feuer, Kind. Hier friert niemand, und hier lügt niemand."
+    },
+    {
+      "text": "Du hast den Glutlingen geholfen, statt sie zu hassen. Das Feuer merkt sich so etwas.",
+      "when": {
+        "after": [
+          "wilde-glutlinge"
+        ]
+      }
+    },
+    {
+      "text": "Varesh ist fort, und das Ahnenfeuer brennt blau. Ich bin alt genug, um Angst zu haben.",
+      "when": {
+        "after": [
+          "blaues-ahnenfeuer"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Man sagt, der Herdstein sei aus dem ersten Funken gemacht, den Vaelmar je geschlagen hat. Ich habe nie gefragt, wer ihn geschlagen hat."
+    },
+    {
+      "text": "Ein Feuer, das man teilt, brennt nicht kleiner. Das ist das Erste, was jedes Kind hier lernt."
+    }
+  ]
+}

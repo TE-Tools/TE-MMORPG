@@ -1,0 +1,25 @@
+{
+  "id": "mantel-der-aschenstimme",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 400,
+  "name": "Mantel der Aschenstimme",
+  "kind": "ausruestung",
+  "description": "Aus Ascheseide, die Mirun den Ahnen geweiht hat.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 10,
+    "requiredLevel": 8,
+    "classes": [
+      "priester"
+    ],
+    "armor": 31,
+    "stats": {
+      "intellekt": 6,
+      "ausdauer": 4,
+      "willenskraft": 3
+    },
+    "armorType": "stoff"
+  }
+}

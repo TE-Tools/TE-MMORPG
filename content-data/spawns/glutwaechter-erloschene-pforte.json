@@ -1,0 +1,14 @@
+{
+  "id": "glutwaechter-erloschene-pforte",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "glutkessel",
+  "creature": "erwachter-glutwaechter",
+  "position": {
+    "x": -500,
+    "y": 650,
+    "z": 80
+  },
+  "count": 5,
+  "wanderRadius": 100
+}

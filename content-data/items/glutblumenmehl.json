@@ -1,0 +1,13 @@
+{
+  "id": "glutblumenmehl",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 2,
+  "name": "Glutblumenmehl",
+  "kind": "material",
+  "description": "Gemahlene Blütenblätter der Glutblume. Bakhar verkauft es.",
+  "soldBy": [
+    "bakhar-kesselglut"
+  ]
+}

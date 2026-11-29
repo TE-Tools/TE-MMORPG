@@ -1,0 +1,26 @@
+{
+  "id": "obsidiankrone-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 1040,
+  "name": "Obsidiankrone (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Schwarzes Glas, aus dem Raum der Asche geborgen. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 12,
+    "requiredLevel": 10,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 160,
+    "stats": {
+      "staerke": 6,
+      "ausdauer": 7,
+      "standfestigkeit": 4
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "obsidiankrone"
+}

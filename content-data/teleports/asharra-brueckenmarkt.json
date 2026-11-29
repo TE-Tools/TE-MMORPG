@@ -1,0 +1,9 @@
+{
+  "id": "asharra-brueckenmarkt",
+  "contentVersion": 1,
+  "name": "Teleport zum Brückenmarkt",
+  "npc": "zahra-glutkreis",
+  "from": "asharra",
+  "to": "hohe-mark",
+  "costCopper": 50
+}

@@ -1,0 +1,10 @@
+{
+  "id": "blaue-asche",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 0,
+  "name": "Blaue Asche",
+  "kind": "quest",
+  "description": "Asche, die kalt ist. Das gibt es nicht. Und doch liegt sie in deiner Hand."
+}

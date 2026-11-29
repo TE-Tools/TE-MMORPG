@@ -1,0 +1,11 @@
+{
+  "id": "zahra-glutkreis",
+  "contentVersion": 1,
+  "npc": "zahra-glutkreis",
+  "greetings": [
+    {
+      "text": "Ein Kreis aus Feuer, ein Schritt hinein, und du stehst woanders. Keine Sorge, das Brennen ist nur Gewohnheit."
+    }
+  ],
+  "rumors": []
+}

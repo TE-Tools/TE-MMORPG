@@ -1,0 +1,33 @@
+{
+  "id": "die-zeichen-am-herdstein",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-ezhari",
+  "prerequisites": [
+    "vareshs-spur"
+  ],
+  "name": "Die Zeichen am Herdstein",
+  "level": 9,
+  "giver": "kesh-funkenschlag",
+  "turnIn": "herdmutter-sarekh",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "asharra",
+      "place": "Herdstein"
+    },
+    {
+      "type": "sprechen",
+      "npc": "herdmutter-sarekh"
+    }
+  ],
+  "text": {
+    "intro": "Ich habe den Herdstein gereinigt, für das Fest. Unter dem Ruß sind Zeichen. Dieselben wie auf der Platte aus dem Bruch. Ich habe Angst, es Sarekh zu sagen. Sag du es ihr.",
+    "done": "Ich weiß, Kind. Ich weiß es seit vierzig Jahren. Ich wollte nur nicht, dass es wahr ist. Der Herdstein ist kein Stein aus Vaelmar."
+  },
+  "rewards": {
+    "xp": 3050,
+    "copper": 162,
+    "items": []
+  }
+}

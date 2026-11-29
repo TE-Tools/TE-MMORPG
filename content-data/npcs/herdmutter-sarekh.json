@@ -1,0 +1,11 @@
+{
+  "id": "herdmutter-sarekh",
+  "contentVersion": 1,
+  "name": "Herdmutter Sarekh",
+  "title": "Hüterin des Herdsteins",
+  "zone": "asharra",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Die älteste Ezhari von Asharra. Ihre Glut ist fast weiß geworden. Sie hat jedes Kind der Stadt am Herdstein entzündet."
+}

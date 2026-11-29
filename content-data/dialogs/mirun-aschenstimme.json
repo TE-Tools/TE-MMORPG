@@ -1,0 +1,26 @@
+{
+  "id": "mirun-aschenstimme",
+  "contentVersion": 1,
+  "npc": "mirun-aschenstimme",
+  "greetings": [
+    {
+      "text": "Sprich leise. Die Ahnen sind nah, und heute sind sie unruhig."
+    },
+    {
+      "text": "Das Feuer meiner Mutter brennt wieder rot. Danke.",
+      "when": {
+        "after": [
+          "blaues-ahnenfeuer"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Jedes Ahnenfeuer trägt einen Namen. Manche Namen sind so alt, dass niemand sie mehr aussprechen kann. Sie klingen nicht wie unsere Sprache."
+    },
+    {
+      "text": "Varesh kam oft her, um mit den ältesten Feuern zu reden. Zuletzt sagte er, sie hätten ihm geantwortet."
+    }
+  ]
+}

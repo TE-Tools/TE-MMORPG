@@ -1,0 +1,11 @@
+{
+  "id": "mirun-aschenstimme",
+  "contentVersion": 1,
+  "name": "Mirun Aschenstimme",
+  "title": "Hüter der Ahnenfeuer",
+  "zone": "glutkessel",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Wacht am Ufer der Ahnen über die Feuer der Verstorbenen. Spricht leise, weil er glaubt, dass die Ahnen zuhören."
+}

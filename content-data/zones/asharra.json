@@ -1,0 +1,12 @@
+{
+  "id": "asharra",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Asharra",
+  "kind": "stadt",
+  "levelRange": [
+    1,
+    10
+  ],
+  "description": "Stadt der Ezhari auf drei Basaltterrassen in der Mitte des Glutkessels. Oben brennt der Herdstein, der nie ausgeht; unten liegen Markt, Schmiede und der Lavablick."
+}

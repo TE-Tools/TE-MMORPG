@@ -1,0 +1,62 @@
+{
+  "id": "prolog-ezhari",
+  "contentVersion": 1,
+  "name": "Prolog: Das blaue Feuer von Asharra",
+  "act": "prolog",
+  "race": "ezhari",
+  "levelRange": [
+    1,
+    10
+  ],
+  "zones": [
+    "asharra",
+    "glutkessel",
+    "aschenherz"
+  ],
+  "mainQuests": [
+    "am-herdstein",
+    "wilde-glutlinge",
+    "blaues-ahnenfeuer",
+    "die-inschrift",
+    "was-die-fremden-wissen",
+    "vareshs-spur",
+    "ins-aschenherz",
+    "eine-einladung-ueber-den-pass"
+  ],
+  "climaxDungeon": "aschenherz",
+  "chronicleHint": "Eine Inschrift der Pfortenbauer sagt: „Wir brachten euch aus dem Feuer, das verging.“ Die Pforte im Schlackenkegel zeigt ein Ziel, das auf keiner Karte steht.",
+  "summary": "Im Glutkessel werden die Glutlinge wild, die Ahnenfeuer brennen blau, und der Herdhüter Varesh ist verschwunden. Der Spieler folgt seiner Spur über den Obsidianbruch und die Dampfquellen bis in das Aschenherz unter der Erloschenen Pforte und erfährt, dass der Herdstein von Asharra nicht aus Vaelmar stammt.",
+  "cutscenes": [
+    {
+      "id": "szene-erwachen-am-herdstein",
+      "name": "Erwachen am Herdstein",
+      "trigger": {
+        "type": "quest-angenommen",
+        "quest": "am-herdstein"
+      },
+      "group": false,
+      "summary": "Rötlicher Dunst über dem Krater. Der Charakter erhebt sich am Herdstein, die Glut seiner Haut leuchtet auf. Sarekh legt ihm die Hand auf die Schulter, über dem Schlackenkegel flackert ein blaues Licht."
+    },
+    {
+      "id": "szene-die-inschrift",
+      "name": "Aus dem Feuer, das verging",
+      "trigger": {
+        "type": "quest-abgeschlossen",
+        "quest": "was-die-fremden-wissen"
+      },
+      "group": false,
+      "summary": "Haldis liest die Zeichen langsam vor. Hinter ihr steigt Dampf aus den Quellen. Der Charakter sieht auf seine eigenen glühenden Hände."
+    },
+    {
+      "id": "szene-die-asche-spricht",
+      "name": "Die Asche spricht",
+      "trigger": {
+        "type": "boss-besiegt",
+        "dungeon": "aschenherz",
+        "boss": "die-asche-die-spricht"
+      },
+      "group": true,
+      "summary": "Der Gebundene zerfällt. Seine letzte Glut formt ein Bild: eine Stadt aus Feuer unter einem fremden Himmel, die langsam verlischt. Dann flackert die Pforte auf und zeigt ein Ziel, das auf keiner Karte steht."
+    }
+  ]
+}

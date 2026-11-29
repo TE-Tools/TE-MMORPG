@@ -1,0 +1,12 @@
+{
+  "id": "haldis-wegemann",
+  "contentVersion": 1,
+  "name": "Haldis Wegemann",
+  "title": "Händlerin des Bundes der Brücke",
+  "zone": "glutkessel",
+  "roles": [
+    "questgeber",
+    "haendler"
+  ],
+  "description": "Eine Händlerin aus Aldren, die an den Dampfquellen ein Lager des Bundes führt. Die Ezhari lassen Fremde nicht nach Asharra, also kommt sie bis hierher."
+}

@@ -1,0 +1,38 @@
+{
+  "id": "ins-aschenherz",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-ezhari",
+  "prerequisites": [
+    "vareshs-spur"
+  ],
+  "name": "Ins Aschenherz",
+  "level": 10,
+  "giver": "herdmutter-sarekh",
+  "turnIn": "herdmutter-sarekh",
+  "objectives": [
+    {
+      "type": "dungeon-betreten",
+      "dungeon": "aschenherz"
+    }
+  ],
+  "text": {
+    "intro": "Nimm Gefährten mit. Nicht nur Ezhari, wenn es sein muss. Bring Varesh zurück. Und wenn das nicht geht, bring mir die Wahrheit.",
+    "done": "Varesh lebt, aber seine Glut ist blau geworden, und er spricht im Schlaf in einer Sprache, die niemand kennt. Die Asche hat gesagt, wir sollen heimkommen? … Wir sind daheim. Oder nicht?"
+  },
+  "rewards": {
+    "xp": 5050,
+    "copper": 300,
+    "items": [],
+    "choice": [
+      {
+        "item": "herdglut-handschuhe",
+        "count": 1
+      },
+      {
+        "item": "mantel-der-aschenstimme",
+        "count": 1
+      }
+    ]
+  }
+}

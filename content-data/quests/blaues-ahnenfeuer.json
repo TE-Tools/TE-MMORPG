@@ -1,0 +1,39 @@
+{
+  "id": "blaues-ahnenfeuer",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-ezhari",
+  "prerequisites": [
+    "wilde-glutlinge"
+  ],
+  "name": "Das blaue Ahnenfeuer",
+  "level": 4,
+  "giver": "ishka-russwind",
+  "turnIn": "mirun-aschenstimme",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "glutkessel",
+      "place": "Ufer der Ahnen"
+    },
+    {
+      "type": "toeten",
+      "creature": "rauchpirscher",
+      "count": 6
+    },
+    {
+      "type": "sammeln",
+      "item": "blaue-asche",
+      "count": 4
+    }
+  ],
+  "text": {
+    "intro": "Mirun am Lavasee hat nach Hilfe gerufen. Er sagt, die Ahnenfeuer brennen blau. Nachts kriechen Schatten aus dem Wasser. Aus der Lava, meine ich. Geh hin, bevor die Feuer ganz ausgehen.",
+    "done": "Kalte Asche. Wo diese Schatten vorbeiziehen, wird das Feuer blau und kalt. Das Feuer meiner Mutter war schon fast erloschen. Wer so etwas tut, hasst das Feuer selbst."
+  },
+  "rewards": {
+    "xp": 2000,
+    "copper": 48,
+    "items": []
+  }
+}

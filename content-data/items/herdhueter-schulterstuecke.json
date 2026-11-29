@@ -1,0 +1,25 @@
+{
+  "id": "herdhueter-schulterstuecke",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "name": "Schulterstücke des Herdhüters",
+  "kind": "ausruestung",
+  "description": "Mit Bannringen aus Stein besetzt.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 10,
+    "requiredLevel": 8,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 125,
+    "stats": {
+      "staerke": 4,
+      "ausdauer": 5,
+      "standfestigkeit": 2
+    },
+    "armorType": "platte"
+  }
+}

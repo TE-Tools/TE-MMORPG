@@ -1,0 +1,12 @@
+{
+  "id": "aschenherz",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Das Aschenherz",
+  "kind": "dungeon",
+  "levelRange": [
+    8,
+    10
+  ],
+  "description": "Gänge unter der Erloschenen Pforte, in den Schlackenkegel gegraben. Die Pfortenbauer haben hier Glutwesen an ein Feuer gebunden, das 800 Jahre gebrannt hat."
+}

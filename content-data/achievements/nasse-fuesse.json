@@ -1,0 +1,15 @@
+{
+  "id": "nasse-fuesse",
+  "contentVersion": 1,
+  "hidden": true,
+  "name": "Nasse Füße",
+  "category": "quests",
+  "points": 5,
+  "description": "Steige als Ezhari freiwillig in die Dampfquellen.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "ein-bad-im-dampf"
+    }
+  ]
+}

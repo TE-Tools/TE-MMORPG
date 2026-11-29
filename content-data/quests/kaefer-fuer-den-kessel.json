@@ -1,0 +1,27 @@
+{
+  "id": "kaefer-fuer-den-kessel",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-ezhari",
+  "prerequisites": [],
+  "name": "Käfer für den Kessel",
+  "level": 1,
+  "giver": "bakhar-kesselglut",
+  "turnIn": "bakhar-kesselglut",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "aschekaeferpanzer",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Die Käfer in der Ascheebene sind fett geworden, weil keiner mehr zum Essen kommt. Bring mir ein paar Panzer. Dann zeige ich dir das wichtigste Rezept der Welt.",
+    "done": "Schöne, knusprige Panzer. Komm an den Herd."
+  },
+  "rewards": {
+    "xp": 350,
+    "copper": 2,
+    "items": []
+  }
+}

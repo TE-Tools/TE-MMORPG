@@ -1,0 +1,12 @@
+{
+  "id": "glutkessel",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Der Glutkessel",
+  "kind": "offen",
+  "levelRange": [
+    1,
+    10
+  ],
+  "description": "Ein großer, alter Vulkankrater mit Ascheebenen, Lavarinnen, einem Lavasee und Schlackenkegeln. Über allem liegt rötlicher Dunst."
+}

@@ -1,0 +1,34 @@
+{
+  "id": "wilde-glutlinge",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-ezhari",
+  "prerequisites": [
+    "am-herdstein"
+  ],
+  "name": "Wilde Glutlinge",
+  "level": 2,
+  "giver": "bakhar-kesselglut",
+  "turnIn": "ishka-russwind",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "glutkessel",
+      "place": "Schlackenfelder"
+    },
+    {
+      "type": "toeten",
+      "creature": "junger-glutling",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Ishka auf den Schlackenfeldern sagt, die Glutlinge beißen. Glutlinge beißen nie! Geh hin und hilf ihr. Keine Sorge, du tust ihnen nicht wirklich weh. Sie sinken in die Glut und kommen wieder.",
+    "done": "Danke. Sie haben sich beruhigt, als sie in die Glut sanken. Aber hast du ihre Augen gesehen? Blau. Glutlinge haben keine blauen Augen."
+  },
+  "rewards": {
+    "xp": 1000,
+    "copper": 12,
+    "items": []
+  }
+}

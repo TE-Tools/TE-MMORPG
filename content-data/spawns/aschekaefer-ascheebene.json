@@ -1,0 +1,14 @@
+{
+  "id": "aschekaefer-ascheebene",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "glutkessel",
+  "creature": "aschekaefer",
+  "position": {
+    "x": 150,
+    "y": -250,
+    "z": 5
+  },
+  "count": 10,
+  "wanderRadius": 110
+}

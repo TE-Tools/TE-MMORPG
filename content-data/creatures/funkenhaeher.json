@@ -1,0 +1,35 @@
+{
+  "id": "funkenhaeher",
+  "contentVersion": 1,
+  "activity": "tag",
+  "idleActions": [
+    "kreischen",
+    "picken",
+    "kreisen"
+  ],
+  "loot": [
+    {
+      "item": "funkenhaeherfeder",
+      "chance": 0.6
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "item": "amethyst-splitter-3",
+      "chance": 0.3
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "amethyst-splitter-2",
+      "chance": 0.03
+    }
+  ],
+  "name": "Funkenhäher",
+  "levelRange": [
+    3,
+    5
+  ],
+  "behavior": "revierhaft",
+  "description": "Krähengroße Vögel mit glühenden Federspitzen. Sie stehlen alles, was glänzt."
+}

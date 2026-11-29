@@ -1,0 +1,32 @@
+{
+  "id": "diebische-haeher",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-ezhari",
+  "prerequisites": [],
+  "name": "Diebische Häher",
+  "level": 4,
+  "giver": "kesh-funkenschlag",
+  "turnIn": "kesh-funkenschlag",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "funkenhaeher",
+      "count": 6
+    },
+    {
+      "type": "sammeln",
+      "item": "funkenhaeherfeder",
+      "count": 4
+    }
+  ],
+  "text": {
+    "intro": "Die Funkenhäher haben meine Nieten gestohlen. Alle. Sie sitzen im Obsidianhain und lachen mich aus. Bring mir ihre Federn, dann lache ich zurück.",
+    "done": "Federn mit Glut in der Spitze. Daraus mache ich Zierrat für die Klingen. Die Häher sind selbst schuld."
+  },
+  "rewards": {
+    "xp": 1350,
+    "copper": 32,
+    "items": []
+  }
+}

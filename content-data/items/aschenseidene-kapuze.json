@@ -1,0 +1,25 @@
+{
+  "id": "aschenseidene-kapuze",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "name": "Aschenseidene Kapuze",
+  "kind": "ausruestung",
+  "description": "Fein wie Rauch, fest wie Leder.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 10,
+    "requiredLevel": 8,
+    "classes": [
+      "priester"
+    ],
+    "armor": 28,
+    "stats": {
+      "intellekt": 6,
+      "ausdauer": 4,
+      "willenskraft": 3
+    },
+    "armorType": "stoff"
+  }
+}

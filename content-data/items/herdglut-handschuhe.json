@@ -1,0 +1,25 @@
+{
+  "id": "herdglut-handschuhe",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 400,
+  "name": "Herdglut-Handschuhe",
+  "kind": "ausruestung",
+  "description": "Am Herdstein gehärtet. Sie werden warm, wenn Gefahr naht.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 10,
+    "requiredLevel": 8,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 109,
+    "stats": {
+      "staerke": 4,
+      "ausdauer": 3,
+      "wucht": 2
+    },
+    "armorType": "platte"
+  }
+}

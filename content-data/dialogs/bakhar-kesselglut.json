@@ -1,0 +1,26 @@
+{
+  "id": "bakhar-kesselglut",
+  "contentVersion": 1,
+  "npc": "bakhar-kesselglut",
+  "greetings": [
+    {
+      "text": "Hunger? Natürlich nicht. Iss trotzdem. Glut braucht Holz, und ein Ezhari braucht Gesellschaft."
+    },
+    {
+      "text": "Mein Käferbrot! Du hast es gelernt. Bald kochst du besser als ich. Nein. Aber fast.",
+      "when": {
+        "after": [
+          "kaeferbrot"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die Händler an den Dampfquellen essen Brot aus Wasser und Mehl. Wasser! Im Brot! Ich habe es probiert. Ich habe gezischt."
+    },
+    {
+      "text": "Seit die Glutlinge wild sind, kommt niemand mehr zum Essen von den Schlackenfeldern. Mir fehlen die Geschichten mehr als die Gäste."
+    }
+  ]
+}

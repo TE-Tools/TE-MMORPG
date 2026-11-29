@@ -1,0 +1,12 @@
+{
+  "id": "tavor-obsidianbrecher",
+  "contentVersion": 1,
+  "name": "Tavor Obsidianbrecher",
+  "title": "Vorarbeiter im Obsidianbruch",
+  "zone": "glutkessel",
+  "roles": [
+    "questgeber",
+    "lehrer"
+  ],
+  "description": "Bricht mit seinen Leuten Obsidian für Werkzeuge und Klingen. Holz gibt es im Glutkessel nicht, Obsidian schon."
+}

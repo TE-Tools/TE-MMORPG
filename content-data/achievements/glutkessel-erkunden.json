@@ -1,0 +1,46 @@
+{
+  "id": "glutkessel-erkunden",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Entdecker: Das blaue Feuer von Asharra",
+  "category": "erkundung",
+  "points": 10,
+  "description": "Entdecke alle Orte im Kapitel „Prolog: Das blaue Feuer von Asharra“.",
+  "criteria": [
+    {
+      "type": "gebiet-entdecken",
+      "zone": "glutkessel",
+      "place": "Ascheebene"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "glutkessel",
+      "place": "Schlackenfelder"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "glutkessel",
+      "place": "Obsidianhain"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "glutkessel",
+      "place": "Ufer der Ahnen"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "glutkessel",
+      "place": "Obsidianbruch"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "glutkessel",
+      "place": "Dampfquellen"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "glutkessel",
+      "place": "Erloschene Pforte"
+    }
+  ]
+}

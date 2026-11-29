@@ -1,0 +1,25 @@
+{
+  "id": "robe-des-verlorenen-feuers",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "name": "Robe des verlorenen Feuers",
+  "kind": "ausruestung",
+  "description": "Warm, obwohl sie aus Asche ist.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 10,
+    "requiredLevel": 8,
+    "classes": [
+      "priester"
+    ],
+    "armor": 31,
+    "stats": {
+      "intellekt": 7,
+      "ausdauer": 5,
+      "willenskraft": 4
+    },
+    "armorType": "stoff"
+  }
+}

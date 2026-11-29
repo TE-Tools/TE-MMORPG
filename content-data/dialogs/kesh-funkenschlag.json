@@ -1,0 +1,26 @@
+{
+  "id": "kesh-funkenschlag",
+  "contentVersion": 1,
+  "npc": "kesh-funkenschlag",
+  "greetings": [
+    {
+      "text": "Eine Esse? Wozu? Ich bin die Esse."
+    },
+    {
+      "text": "Die Obsidianklingen verkaufen sich bis zum Pass. Du hast ein gutes Auge für Stein.",
+      "when": {
+        "after": [
+          "klingen-aus-glas"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die Menschen aus dem Norden schmieden mit Kohle und Blasebalg. Ich habe es gesehen. Es dauert ewig, und es stinkt."
+    },
+    {
+      "text": "Herdzeichen kann man nicht schmieden. Man bekommt sie, wenn man am Herdstein entzündet wird. Meines ist schief. Sarekh sagt, ich habe gezappelt."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "ezhari",
+  "contentVersion": 1,
+  "name": "Ezhari",
+  "faction": "ezhari",
+  "startZone": "asharra",
+  "classes": [
+    "krieger",
+    "priester"
+  ],
+  "description": "Das Feuervolk aus dem Glutkessel: Glut unter einer Haut aus Asche. Zuerst als Krieger (Element Feuer) und Priester; später Magier und Assassine."
+}

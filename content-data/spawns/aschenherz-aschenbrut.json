@@ -1,0 +1,14 @@
+{
+  "id": "aschenherz-aschenbrut",
+  "contentVersion": 1,
+  "respawnSeconds": 7200,
+  "zone": "aschenherz",
+  "creature": "aschenbrut",
+  "position": {
+    "x": 0,
+    "y": 40,
+    "z": -10
+  },
+  "count": 10,
+  "wanderRadius": 15
+}

@@ -1,0 +1,33 @@
+{
+  "id": "ein-bad-im-dampf",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-ezhari",
+  "prerequisites": [
+    "schutz-fuer-das-lager"
+  ],
+  "name": "Ein Bad im Dampf",
+  "level": 7,
+  "giver": "haldis-wegemann",
+  "turnIn": "bakhar-kesselglut",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "glutkessel",
+      "place": "Dampfquellen"
+    },
+    {
+      "type": "sprechen",
+      "npc": "bakhar-kesselglut"
+    }
+  ],
+  "text": {
+    "intro": "Bakhar behauptet, Wasser sei das Schlimmste der Welt. Steig einmal in die warmen Quellen, nur bis zu den Knöcheln, und erzähl ihm, wie es war. Ich will sein Gesicht sehen. Na ja, du wirst es sehen.",
+    "done": "Du warst im Wasser?! Freiwillig? … Und? Es zischt nur? Hm. Erzähl das keinem. Und komm ans Feuer, du dampfst."
+  },
+  "rewards": {
+    "xp": 2350,
+    "copper": 98,
+    "items": []
+  }
+}

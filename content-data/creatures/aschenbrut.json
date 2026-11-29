@@ -1,0 +1,41 @@
+{
+  "id": "aschenbrut",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "flackern",
+    "zischen",
+    "kreisen"
+  ],
+  "loot": [
+    {
+      "min": 1,
+      "max": 2,
+      "item": "amethyst-splitter-3",
+      "chance": 0.45
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "amethyst-splitter-2",
+      "chance": 0.06
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "amethyst-splitter-1",
+      "chance": 0.005
+    }
+  ],
+  "name": "Aschenbrut",
+  "levelRange": [
+    8,
+    10
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 2,
+    "max": 4
+  },
+  "description": "Junge Glutwesen, die tief im Aschenherz aus dem gebundenen Feuer schlüpfen. Sie hören nur noch die Stimme."
+}

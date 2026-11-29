@@ -1,0 +1,27 @@
+{
+  "id": "schutz-fuer-das-lager",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-ezhari",
+  "prerequisites": [],
+  "name": "Schutz für das Lager",
+  "level": 6,
+  "giver": "haldis-wegemann",
+  "turnIn": "haldis-wegemann",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "rauchpirscher",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Nachts kommen diese Rauchschatten bis an die Quellen. Meine Leute sind Händler, keine Kämpfer. Und im Dampf sieht man sie erst, wenn sie da sind.",
+    "done": "Danke. Weißt du was? Dass ein Ezhari ein Menschenlager schützt, erzähle ich in der Hohen Mark. Die werden es nicht glauben."
+  },
+  "rewards": {
+    "xp": 2000,
+    "copper": 72,
+    "items": []
+  }
+}

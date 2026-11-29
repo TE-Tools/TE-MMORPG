@@ -1,0 +1,26 @@
+{
+  "id": "ishka-russwind",
+  "contentVersion": 1,
+  "npc": "ishka-russwind",
+  "greetings": [
+    {
+      "text": "Leise! Sie sind unruhig. Seit drei Nächten schon. Sie hören etwas, das ich nicht höre."
+    },
+    {
+      "text": "Funke frisst mir aus der Hand. Er hat dich gern. Das tut er sonst bei niemandem.",
+      "when": {
+        "after": [
+          "ein-glutling-namens-funke"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Meine Großmutter sagte, Glutlinge sind Funken, die nicht wissen, wohin. Ich glaube, sie wissen es sehr genau. Sie wollen zur Pforte."
+    },
+    {
+      "text": "Wenn ein Glutling stirbt, geht er nicht aus. Er sinkt in die Lava und kommt irgendwann wieder. Fast immer."
+    }
+  ]
+}

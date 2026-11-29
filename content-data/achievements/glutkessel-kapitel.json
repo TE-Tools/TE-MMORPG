@@ -1,0 +1,15 @@
+{
+  "id": "glutkessel-kapitel",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Prolog: Das blaue Feuer von Asharra",
+  "category": "story",
+  "points": 10,
+  "description": "Schließe das Kapitel „Prolog: Das blaue Feuer von Asharra“ ab.",
+  "criteria": [
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "prolog-ezhari"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "koloss-stiefel",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "name": "Stiefel des Kolosses",
+  "kind": "ausruestung",
+  "description": "Sie hinterlassen kleine Brandspuren auf Stein.",
+  "equipment": {
+    "slot": "fuesse",
+    "itemLevel": 10,
+    "requiredLevel": 8,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 109,
+    "stats": {
+      "staerke": 5,
+      "ausdauer": 3,
+      "wucht": 2
+    },
+    "armorType": "platte"
+  }
+}

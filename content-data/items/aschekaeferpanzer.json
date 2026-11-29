@@ -1,0 +1,10 @@
+{
+  "id": "aschekaeferpanzer",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 2,
+  "name": "Aschekäferpanzer",
+  "kind": "material",
+  "description": "Leicht, hart und knusprig, wenn man ihn röstet."
+}

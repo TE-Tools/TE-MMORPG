@@ -1,0 +1,35 @@
+{
+  "id": "klinge-der-gebundenen-glut-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 1040,
+  "name": "Klinge der gebundenen Glut (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "In der Schneide glüht ein Funke, der nicht von hier ist. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 12,
+    "requiredLevel": 10,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 10,
+      "ausdauer": 6,
+      "wucht": 4
+    },
+    "weapon": {
+      "min": 38,
+      "max": 57,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "aschenstimme",
+      "text": "Kritische Treffer entzünden das Ziel 4 s lang."
+    }
+  },
+  "heroicOf": "klinge-der-gebundenen-glut"
+}

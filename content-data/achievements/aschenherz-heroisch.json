@@ -1,0 +1,29 @@
+{
+  "id": "aschenherz-heroisch",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Heroisch: Das Aschenherz",
+  "category": "dungeons",
+  "points": 15,
+  "description": "Besiege alle Bosse auf Heroisch: Das Aschenherz.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "aschenherz",
+      "boss": "schlackenkoloss",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "aschenherz",
+      "boss": "herdhueter-varesh",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "aschenherz",
+      "boss": "die-asche-die-spricht",
+      "difficulty": "heroisch"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "eine-einladung-ueber-den-pass",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-ezhari",
+  "prerequisites": [
+    "ins-aschenherz"
+  ],
+  "name": "Eine Einladung über den Pass",
+  "level": 10,
+  "giver": "haldis-wegemann",
+  "turnIn": "halvard-esch",
+  "objectives": [
+    {
+      "type": "teleportieren",
+      "teleport": "asharra-brueckenmarkt"
+    },
+    {
+      "type": "sprechen",
+      "npc": "halvard-esch"
+    }
+  ],
+  "text": {
+    "intro": "Die Pforte im Schlackenkegel zeigt ein Ziel, das auf keiner Karte steht. Lioren hat geantwortet: Dasselbe passiert in Falkenrast, im Frostkamm und im Grünschleier. Der Bund lädt alle, die das gesehen haben, an den Brückenmarkt ein. Zahra öffnet dir einen Kreis.",
+    "done": "Eine Ezhari! Willkommen auf der einzigen Brücke, die noch steht. Haldis hat mir von dir geschrieben. Hier zählt nicht, woher du kommst. Aber erzähl mir trotzdem alles."
+  },
+  "rewards": {
+    "xp": 5050,
+    "copper": 300,
+    "items": []
+  }
+}

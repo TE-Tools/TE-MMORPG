@@ -1,0 +1,14 @@
+{
+  "id": "aschenherz-glutwaechter",
+  "contentVersion": 1,
+  "respawnSeconds": 7200,
+  "zone": "aschenherz",
+  "creature": "erwachter-glutwaechter",
+  "position": {
+    "x": 30,
+    "y": 90,
+    "z": -20
+  },
+  "count": 4,
+  "wanderRadius": 10
+}

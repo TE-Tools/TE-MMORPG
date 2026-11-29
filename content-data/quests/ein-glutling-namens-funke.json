@@ -1,0 +1,33 @@
+{
+  "id": "ein-glutling-namens-funke",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-ezhari",
+  "prerequisites": [
+    "wilde-glutlinge"
+  ],
+  "name": "Ein Glutling namens Funke",
+  "level": 3,
+  "giver": "ishka-russwind",
+  "turnIn": "ishka-russwind",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "glutkessel",
+      "place": "Ascheebene"
+    },
+    {
+      "type": "sprechen",
+      "npc": "ishka-russwind"
+    }
+  ],
+  "text": {
+    "intro": "Ein ganz kleiner Glutling ist in die Ascheebene gelaufen und kommt nicht zurück. Ich nenne ihn Funke. Such ihn, aber tu ihm nichts. Er ist nicht wild, nur verloren.",
+    "done": "Funke! Er folgt dir. Er hat dich ausgesucht. Glutlinge tun das nur bei Leuten, die gut brennen."
+  },
+  "rewards": {
+    "xp": 1000,
+    "copper": 18,
+    "items": []
+  }
+}

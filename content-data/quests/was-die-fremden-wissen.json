@@ -1,0 +1,35 @@
+{
+  "id": "was-die-fremden-wissen",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-ezhari",
+  "prerequisites": [
+    "die-inschrift"
+  ],
+  "name": "Was die Fremden wissen",
+  "level": 6,
+  "giver": "tavor-obsidianbrecher",
+  "turnIn": "haldis-wegemann",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "glutkessel",
+      "place": "Lager der Fremden"
+    },
+    {
+      "type": "abgeben",
+      "item": "abschrift-der-inschrift",
+      "count": 1,
+      "npc": "haldis-wegemann"
+    }
+  ],
+  "text": {
+    "intro": "Bring die Abschrift zu Haldis an den Dampfquellen. Sie ist ein Mensch, aber sie ist in Ordnung. Sie schreit nicht, wenn man sie anfasst, und das Wasser stört sie nicht.",
+    "done": "Schrift der Pfortenbauer. Ich kann nur ein paar Zeichen lesen. Hier steht … „Wir brachten euch aus dem Feuer, das verging.“ Euch? Wen? Ich schreibe einer Gelehrten im Nebelhain. Und du solltest das deiner Herdmutter sagen."
+  },
+  "rewards": {
+    "xp": 3050,
+    "copper": 108,
+    "items": []
+  }
+}

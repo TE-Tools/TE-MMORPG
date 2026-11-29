@@ -1,0 +1,29 @@
+{
+  "id": "kaeferbrot",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-ezhari",
+  "prerequisites": [
+    "kaefer-fuer-den-kessel"
+  ],
+  "name": "Käferbrot",
+  "level": 2,
+  "giver": "bakhar-kesselglut",
+  "turnIn": "bakhar-kesselglut",
+  "objectives": [
+    {
+      "type": "herstellen",
+      "recipe": "kaeferbrot",
+      "count": 3
+    }
+  ],
+  "text": {
+    "intro": "Zwei Panzer, eine Handvoll Glutblumenmehl, kurz in die Glut. Nicht zu lange, sonst ist es Asche. Kochen geht an jedem Feuer, auch an einem Lagerfeuer draußen. Mach drei.",
+    "done": "Knusprig! Du hast es. Jetzt weißt du alles, was ein Ezhari wissen muss. Fast alles."
+  },
+  "rewards": {
+    "xp": 650,
+    "copper": 8,
+    "items": []
+  }
+}

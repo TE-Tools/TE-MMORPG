@@ -1,0 +1,44 @@
+{
+  "id": "die-inschrift",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-ezhari",
+  "prerequisites": [
+    "blaues-ahnenfeuer"
+  ],
+  "name": "Die Inschrift",
+  "level": 5,
+  "giver": "mirun-aschenstimme",
+  "turnIn": "tavor-obsidianbrecher",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "glutkessel",
+      "place": "Obsidianbruch"
+    },
+    {
+      "type": "toeten",
+      "creature": "schlackenkriecher",
+      "count": 6
+    },
+    {
+      "type": "sammeln",
+      "item": "inschriftplatte",
+      "count": 1
+    }
+  ],
+  "text": {
+    "intro": "Die Schatten kommen aus der Richtung des Obsidianbruchs. Tavor gräbt dort, und er hat etwas gefunden. Er will es niemandem zeigen. Dir vielleicht doch.",
+    "done": "Die Kriecher wollten sie fressen. Steine fressen sie sonst nicht, nur Schlacke. Hier. Ich habe die Zeichen abgeschrieben. Lesen kann sie niemand in Asharra. Aber an den Dampfquellen sitzt eine Fremde, die kommt herum."
+  },
+  "rewards": {
+    "xp": 2550,
+    "copper": 75,
+    "items": [
+      {
+        "item": "abschrift-der-inschrift",
+        "count": 1
+      }
+    ]
+  }
+}

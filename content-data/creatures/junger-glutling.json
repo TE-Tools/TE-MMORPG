@@ -1,0 +1,35 @@
+{
+  "id": "junger-glutling",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "flackern",
+    "huepfen",
+    "in-die-lava-starren"
+  ],
+  "loot": [
+    {
+      "min": 1,
+      "max": 2,
+      "item": "amethyst-splitter-3",
+      "chance": 0.3
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "amethyst-splitter-2",
+      "chance": 0.03
+    }
+  ],
+  "name": "Junger Glutling",
+  "levelRange": [
+    2,
+    4
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 1,
+    "max": 2
+  },
+  "description": "Kleine Feuerwesen der Schlackenfelder. Sonst zutraulich, jetzt verwirrt und gereizt. Besiegt sinken sie in die Glut und sammeln sich neu."
+}

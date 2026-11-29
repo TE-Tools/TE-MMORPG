@@ -1,0 +1,26 @@
+{
+  "id": "aschenherz-normal",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Das Aschenherz",
+  "category": "dungeons",
+  "points": 10,
+  "description": "Besiege alle Bosse: Das Aschenherz.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "aschenherz",
+      "boss": "schlackenkoloss"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "aschenherz",
+      "boss": "herdhueter-varesh"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "aschenherz",
+      "boss": "die-asche-die-spricht"
+    }
+  ]
+}

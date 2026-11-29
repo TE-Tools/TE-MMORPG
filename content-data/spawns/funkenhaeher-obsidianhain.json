@@ -1,0 +1,14 @@
+{
+  "id": "funkenhaeher-obsidianhain",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "glutkessel",
+  "creature": "funkenhaeher",
+  "position": {
+    "x": -550,
+    "y": 200,
+    "z": 30
+  },
+  "count": 7,
+  "wanderRadius": 100
+}

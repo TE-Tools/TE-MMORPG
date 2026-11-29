@@ -1,0 +1,10 @@
+{
+  "id": "kaeferbrot",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 6,
+  "name": "Käferbrot",
+  "kind": "nahrung",
+  "description": "Gerösteter Aschekäfer auf Fladen aus Glutblumenmehl. Knusprig. Sehr knusprig."
+}

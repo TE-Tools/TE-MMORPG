@@ -1,0 +1,26 @@
+{
+  "id": "haldis-wegemann",
+  "contentVersion": 1,
+  "npc": "haldis-wegemann",
+  "greetings": [
+    {
+      "text": "Ah, jemand aus der Stadt, der mich nicht anfaucht. Setz dich. Vorsicht, die Bank ist nass."
+    },
+    {
+      "text": "Ich habe Lioren geschrieben, der Gelehrten aus dem Nebelhain. Sie kann diese Schrift lesen. Hoffentlich.",
+      "when": {
+        "after": [
+          "was-die-fremden-wissen"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Ich bin seit zwölf Jahren am Pass. In dieser Zeit hat mich genau ein Ezhari zum Essen eingeladen. Bakhar. Ich kam nass an, und er hat mir das sehr übel genommen."
+    },
+    {
+      "text": "Der Bund hat eine Brücke in der Hohen Mark. Dort sitzen Menschen, Velthari, Rhimen und manchmal sogar Ezhari am selben Tisch. Du würdest es mögen."
+    }
+  ]
+}

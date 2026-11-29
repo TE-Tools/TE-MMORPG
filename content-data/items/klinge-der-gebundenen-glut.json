@@ -1,0 +1,30 @@
+{
+  "id": "klinge-der-gebundenen-glut",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "name": "Klinge der gebundenen Glut",
+  "kind": "ausruestung",
+  "description": "In der Schneide glüht ein Funke, der nicht von hier ist.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 10,
+    "requiredLevel": 8,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 8,
+      "ausdauer": 5,
+      "wucht": 3
+    },
+    "weapon": {
+      "min": 33,
+      "max": 49,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}

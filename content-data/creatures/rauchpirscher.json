@@ -1,0 +1,40 @@
+{
+  "id": "rauchpirscher",
+  "contentVersion": 1,
+  "activity": "nacht",
+  "idleActions": [
+    "lauern",
+    "verwehen",
+    "zucken"
+  ],
+  "loot": [
+    {
+      "item": "blaue-asche",
+      "chance": 0.5,
+      "quest": "blaues-ahnenfeuer"
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "item": "amethyst-splitter-3",
+      "chance": 0.3
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "amethyst-splitter-2",
+      "chance": 0.03
+    }
+  ],
+  "name": "Rauchpirscher",
+  "levelRange": [
+    5,
+    7
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 2,
+    "max": 3
+  },
+  "description": "Schatten aus kaltem Rauch, die aus einem Riss am Lavasee kriechen. Wo sie vorbeiziehen, brennt das Feuer blau."
+}
