@@ -48,3 +48,5 @@ game/Content/ElderboomVillage/
 
 # Rundgang-Karte ist eine Kopie der Fab-Karte; tools/editor-scripts/rundgang_bauen.py erzeugt sie neu
 game/Content/Portalis/Maps/Rundgang_Falkenrast.umap
+game/Content/Portalis/Maps/Falkenrast.umap
+game/Content/Portalis/Maps/Falkenrast_BuiltData.uasset
