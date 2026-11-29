@@ -4,7 +4,7 @@
   "name": "Ansturm",
   "class": "krieger",
   "spec": "beide",
-  "level": 2,
+  "level": 1,
   "cost": {
     "resource": "wut",
     "amount": 0
@@ -12,6 +12,7 @@
   "castTime": 0,
   "cooldown": 15,
   "movable": true,
-  "effects": "Stürmt auf ein Ziel in 8–25 m, betäubt es 1 s, +15 Wut.",
-  "role": "Kampf eröffnen"
+  "effects": "Stürmt mit 25 m/s auf ein Ziel in 8–25 m, betäubt es 1 s, +15 Wut. Am Ziel erstickt Feuer im Umkreis von 2 m.",
+  "role": "Kampf eröffnen",
+  "description": "Element Erde: Staubspur und Bodenriss am Ziel."
 }

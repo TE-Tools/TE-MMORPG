@@ -1,0 +1,18 @@
+{
+  "id": "felsenhieb",
+  "contentVersion": 1,
+  "name": "Felsenhieb",
+  "class": "krieger",
+  "spec": "beide",
+  "level": 1,
+  "cost": {
+    "resource": "wut",
+    "amount": 0
+  },
+  "castTime": 0,
+  "cooldown": 0,
+  "movable": true,
+  "effects": "Nahkampf 3 m: 100 % Waffenschaden + 3, +10 Wut. Bricht Eis an vereisten Gegnern (+20 % Schaden).",
+  "role": "Grundschlag, Wut aufbauen",
+  "description": "Ein harter Schlag von oben, der Steinsplitter aufwirbelt. Element Erde."
+}

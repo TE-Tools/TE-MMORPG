@@ -1,0 +1,19 @@
+{
+  "id": "erdstoss",
+  "contentVersion": 1,
+  "name": "Erdstoß",
+  "class": "krieger",
+  "spec": "beide",
+  "level": 1,
+  "cost": {
+    "resource": "wut",
+    "amount": 20
+  },
+  "castTime": 0,
+  "cooldown": 8,
+  "movable": false,
+  "telegraph": true,
+  "effects": "Kreis 6 m um den Krieger: 60 % Waffenschaden an bis zu 8 Gegnern, verlangsamt 4 s um 30 %, Bedrohung ×1,5. Umgebung: Feuer erstickt, Eis zerbricht, nasser Boden wird Schlamm.",
+  "role": "Mehrere Gegner bremsen",
+  "description": "Der Krieger rammt sein Schwert in den Boden, ein Ring aus Erde hebt sich. Element Erde."
+}

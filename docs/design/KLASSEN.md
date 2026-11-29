@@ -93,6 +93,56 @@ Dungeon hat ein Schutzkrieger auf Stufe 10 etwa 900 Leben, ein Priester etwa 700
   ×3 also rund 1,8-mal so viel Bedrohung. Auch ein gut ausgerüsteter Schadensspieler zieht die
   Gegner nicht ab, solange der Tank seine Fähigkeiten nutzt.
 
+## Bauvorlage: die ersten drei Fähigkeiten (Krieger, Element Erde, 29.11.2026)
+
+> Für mmorpg-01 zum Programmieren. Der Krieger ist die erste Klasse der Menschen (Erde, E31).
+> Alle drei gibt es ab **Stufe 1**, in beiden Spezialisierungen. Element-Regeln: [ELEMENTE.md](ELEMENTE.md).
+
+**Grundlagen für die Zahlen (Stufe 1):**
+- **Waffenschaden** = Wurf der Waffe (min–max) + Angriffskraft × 0,1. Angriffskraft = 2 × Stärke.
+  Krieger Stufe 1: Stärke 20 → Angriffskraft 40 → +4. Mit dem Startschwert (5–9) sind das **9–13**.
+- **Wut** 0–100, startet bei 0, sinkt außerhalb des Kampfes nach 5 s um 2 je Sekunde.
+- **Globale Abklingzeit** 1,5 s nach jeder der drei Fähigkeiten.
+- **Gegner zum Testen:** ein Wolf der Stufe 1 hat etwa 60 Leben (5–6 Treffer).
+- Der Server prüft Reichweite, Sichtlinie (außer bei *Erdstoß*), Kosten und Abklingzeit.
+
+| | **1 · Felsenhieb** | **2 · Ansturm** | **3 · Erdstoß** |
+|---|---|---|---|
+| ID | `felsenhieb` | `ansturm` | `erdstoss` |
+| Taste | 1 | 2 | 3 |
+| Art | Nahkampfangriff | Spurt auf ein Ziel | Fläche um den Krieger |
+| Ziel | Gegner (vorn, ausgewählt) | Gegner (ausgewählt) | alle Gegner im Kreis um sich selbst |
+| Kosten | keine, **erzeugt +10 Wut** | keine, **erzeugt +15 Wut** | **20 Wut** |
+| Abklingzeit | keine (nur 1,5 s global) | 15 s | 8 s |
+| Reichweite | 3 m (Server erlaubt 4 m wegen Verzögerung) | 8–25 m, Ziel muss auf dem Boden erreichbar sein | Kreis 6 m um den Krieger |
+| Zauberzeit | sofort, im Laufen möglich | sofort | sofort, Krieger bleibt 0,6 s stehen |
+| Wirkung | **100 % Waffenschaden + 3** (Stufe 1: 12–16) | Krieger rennt mit 25 m/s zum Ziel (höchstens 1 s), am Ziel **betäubt 1 s** | **60 % Waffenschaden** an allen Gegnern im Kreis (höchstens 8), **verlangsamt um 30 % für 4 s** |
+| Bedrohung | normal | normal | ×1,5 (hilft beim Halten mehrerer Gegner) |
+| Element | Erde | Erde | Erde |
+| Umgebung (E32) | Trifft er einen **vereisten** Gegner, bricht das Eis (Zusatzschaden +20 %) | Am Ankunftsort Staubwolke: Feuer im Umkreis 2 m **erstickt** | Im Kreis 6 m: Feuer **erstickt**, Eis **zerbricht**, nasser Boden wird **Schlamm** (20 s, −30 % Laufen) |
+| Sichtbarer Effekt | Schlag von oben, kleine Steinsplitter und Staub beim Treffer | Staubspur hinter dem Krieger, Bodenriss am Ziel | Schwert wird in den Boden gerammt: Ring aus Erde und Steinen hebt sich kurz (0,5 s), Staubwelle, **Gefahrenzone** am Boden für Gegner sichtbar |
+| Ton | dumpfer Aufschlag, Steinknirschen | Laufgeräusch, Aufprall | tiefes Grollen, Steine rieseln |
+| Fehlermeldungen | „Zu weit entfernt“, „Kein Ziel“ | „Zu nah“, „Zu weit entfernt“, „Weg versperrt“ | „Nicht genug Wut“ |
+
+**Wie sie zusammenspielen:** *Ansturm* eröffnet den Kampf und gibt 15 Wut, dazu einmal *Felsenhieb*
+(+10) → genug Wut für *Erdstoß*. Danach *Felsenhieb*, bis *Erdstoß* wieder bereit ist. Bei mehreren
+Gegnern bremst *Erdstoß* alle, damit der Krieger nicht umzingelt wird.
+
+### Benötigte Animationen
+
+Die Bewegungs-Animationen des Game Animation Sample reichen für das Laufen. Dazu kommen:
+
+| Fähigkeit | Animation | Länge | Hinweis |
+|---|---|---|---|
+| Felsenhieb | **Einhändiger Schlag** von schräg oben (rechts nach links unten) | 0,6–0,8 s, Treffer bei ca. 0,35 s | Nur Oberkörper (Montage mit Slot „UpperBody“), damit man dabei laufen kann; besser 2 Varianten im Wechsel |
+| Ansturm | **Sprint** (schneller abgespielter Lauf reicht vorerst) + **Aufprall/Abbremsen** mit Schulterstoß | Aufprall 0,4 s | Ganzkörper; Root Motion nicht nötig, der Server bewegt die Figur |
+| Erdstoß | **Schwert mit beiden Händen in den Boden rammen** (ausholen, Stoß, aufrichten) | 1,0 s, Einschlag bei ca. 0,5 s | Ganzkörper, Figur steht 0,6 s still |
+| alle | **Treffer-Reaktion** und **Betäubt** (für Gegner, mindestens für den Wolf) | 0,3 s / Schleife | Ohne sie wirkt der Kampf leblos |
+
+Bis echte Animationen da sind, reichen Platzhalter: eine kurze Drehung des Oberkörpers für den
+Schlag, eine schnellere Laufschleife für *Ansturm* und ein Ducken für *Erdstoß*. Kostenlose Quellen
+mit Spiel-Lizenz (z. B. CC0-Pakete) bitte vorher auf die Lizenz prüfen (Budget 0 €).
+
 ## Krieger
 
 Rüstung: Platte. Beide Spezialisierungen teilen sich einige Grundfähigkeiten (in den Tabellen
