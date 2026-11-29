@@ -11,6 +11,24 @@
       "item": "severins-anweisung",
       "chance": 0.4,
       "quest": "haescher-in-der-nacht"
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "item": "rissquarz-splitter-3",
+      "chance": 0.375
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "rissquarz-splitter-2",
+      "chance": 0.06
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "rissquarz-splitter-1",
+      "chance": 0.005
     }
   ],
   "name": "Häscher des Hochmagisters",

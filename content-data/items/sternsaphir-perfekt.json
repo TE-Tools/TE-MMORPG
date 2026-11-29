@@ -1,0 +1,10 @@
+{
+  "id": "sternsaphir-perfekt",
+  "contentVersion": 1,
+  "name": "Perfekter Sternsaphir",
+  "kind": "material",
+  "quality": "episch",
+  "stack": 10,
+  "vendorPrice": 600,
+  "description": "Tiefblauer Stein mit einem Stern im Inneren; die Sternwacht schleift ihn seit Jahrhunderten. Wird in eine Waffe oder ein Rüstungsteil der Stufe 31–45 eingesetzt und verbessert sie um +1 (siehe Verbesserung)."
+}

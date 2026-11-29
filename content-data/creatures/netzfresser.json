@@ -6,7 +6,26 @@
     "fressen",
     "lauern"
   ],
-  "loot": [],
+  "loot": [
+    {
+      "min": 1,
+      "max": 1,
+      "item": "glasherz-splitter-3",
+      "chance": 0.225
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "glasherz-splitter-2",
+      "chance": 0.06
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "glasherz-splitter-1",
+      "chance": 0.005
+    }
+  ],
   "name": "Netzfresser",
   "levelRange": [
     56,

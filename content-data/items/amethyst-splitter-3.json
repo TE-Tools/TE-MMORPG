@@ -1,0 +1,10 @@
+{
+  "id": "amethyst-splitter-3",
+  "contentVersion": 1,
+  "name": "Amethystsplitter (Stufe 3)",
+  "kind": "material",
+  "quality": "normal",
+  "stack": 100,
+  "vendorPrice": 2,
+  "description": "Violetter Stein aus den Hügeln von Aldren, überall in der Welt zu finden. Fünf Splitter dieser Stufe ergeben einen Splitter der Stufe 2. Für Gegenstände der Stufe 1–15."
+}

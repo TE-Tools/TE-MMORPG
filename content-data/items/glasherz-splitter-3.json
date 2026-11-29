@@ -1,0 +1,10 @@
+{
+  "id": "glasherz-splitter-3",
+  "contentVersion": 1,
+  "name": "Glasherzsplitter (Stufe 3)",
+  "kind": "material",
+  "quality": "normal",
+  "stack": 100,
+  "vendorPrice": 2,
+  "description": "Ein Stück lebendes Glas aus Saelen, das leise in der Hand pulsiert. Fünf Splitter dieser Stufe ergeben einen Splitter der Stufe 2. Für Gegenstände der Stufe 46–60."
+}

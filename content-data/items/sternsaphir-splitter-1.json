@@ -1,0 +1,10 @@
+{
+  "id": "sternsaphir-splitter-1",
+  "contentVersion": 1,
+  "name": "Sternsaphirsplitter (Stufe 1)",
+  "kind": "material",
+  "quality": "selten",
+  "stack": 20,
+  "vendorPrice": 100,
+  "description": "Tiefblauer Stein mit einem Stern im Inneren; die Sternwacht schleift ihn seit Jahrhunderten. Fünf Splitter dieser Stufe ergeben einen perfekten Sternsaphir. Für Gegenstände der Stufe 31–45."
+}

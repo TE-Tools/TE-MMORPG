@@ -1,0 +1,10 @@
+{
+  "id": "amethyst-perfekt",
+  "contentVersion": 1,
+  "name": "Perfekter Amethyst",
+  "kind": "material",
+  "quality": "episch",
+  "stack": 10,
+  "vendorPrice": 600,
+  "description": "Violetter Stein aus den Hügeln von Aldren, überall in der Welt zu finden. Wird in eine Waffe oder ein Rüstungsteil der Stufe 1–15 eingesetzt und verbessert sie um +1 (siehe Verbesserung)."
+}

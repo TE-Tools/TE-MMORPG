@@ -18,6 +18,18 @@
       "item": "bleiche-bluete",
       "chance": 0.7,
       "quest": "was-die-rehe-meiden"
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "item": "amethyst-splitter-3",
+      "chance": 0.3
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "amethyst-splitter-2",
+      "chance": 0.03
     }
   ],
   "description": "Ranken, die aus haarfeinen Rissen im Waldboden wachsen. Sie ziehen den Pflanzen ringsum die Farbe aus und peitschen nach allem, was ihnen zu nahe kommt."

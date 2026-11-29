@@ -1,0 +1,10 @@
+{
+  "id": "pfortenkristall-perfekt",
+  "contentVersion": 1,
+  "name": "Perfekter Pfortenkristall",
+  "kind": "material",
+  "quality": "episch",
+  "stack": 10,
+  "vendorPrice": 600,
+  "description": "Ein Splitter aus dem Herz des Netzes, in dem noch die Kraft der Pfortenbauer liegt. Wird in eine Waffe oder ein Rüstungsteil der Stufe 61–75 eingesetzt und verbessert sie um +1 (siehe Verbesserung)."
+}

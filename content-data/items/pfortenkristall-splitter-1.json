@@ -1,0 +1,10 @@
+{
+  "id": "pfortenkristall-splitter-1",
+  "contentVersion": 1,
+  "name": "Pfortenkristallsplitter (Stufe 1)",
+  "kind": "material",
+  "quality": "selten",
+  "stack": 20,
+  "vendorPrice": 100,
+  "description": "Ein Splitter aus dem Herz des Netzes, in dem noch die Kraft der Pfortenbauer liegt. Fünf Splitter dieser Stufe ergeben einen perfekten Pfortenkristall. Für Gegenstände der Stufe 61–75."
+}

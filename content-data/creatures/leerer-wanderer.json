@@ -7,7 +7,26 @@
     "starren",
     "wanken"
   ],
-  "loot": [],
+  "loot": [
+    {
+      "min": 1,
+      "max": 2,
+      "item": "rissquarz-splitter-3",
+      "chance": 0.375
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "rissquarz-splitter-2",
+      "chance": 0.06
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "rissquarz-splitter-1",
+      "chance": 0.005
+    }
+  ],
   "name": "Leerer Wanderer",
   "levelRange": [
     19,

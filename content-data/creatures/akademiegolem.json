@@ -12,6 +12,18 @@
       "item": "golemkern",
       "chance": 0.6,
       "quest": "golemkerne"
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "item": "rissquarz-splitter-3",
+      "chance": 0.25
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "rissquarz-splitter-2",
+      "chance": 0.025
     }
   ],
   "name": "Entlaufener Übungsgolem",

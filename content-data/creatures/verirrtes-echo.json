@@ -6,7 +6,20 @@
     "wandern",
     "suchen"
   ],
-  "loot": [],
+  "loot": [
+    {
+      "min": 1,
+      "max": 1,
+      "item": "glasherz-splitter-3",
+      "chance": 0.15
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "glasherz-splitter-2",
+      "chance": 0.015
+    }
+  ],
   "name": "Verirrtes Echo",
   "levelRange": [
     56,

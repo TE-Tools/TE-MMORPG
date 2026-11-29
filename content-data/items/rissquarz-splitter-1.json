@@ -1,0 +1,10 @@
+{
+  "id": "rissquarz-splitter-1",
+  "contentVersion": 1,
+  "name": "Rissquarzsplitter (Stufe 1)",
+  "kind": "material",
+  "quality": "selten",
+  "stack": 20,
+  "vendorPrice": 100,
+  "description": "Blau schimmernder Quarz, der an den Rändern der Dimensionsrisse wächst. Fünf Splitter dieser Stufe ergeben einen perfekten Rissquarz. Für Gegenstände der Stufe 16–30."
+}

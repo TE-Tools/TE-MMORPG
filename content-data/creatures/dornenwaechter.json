@@ -11,6 +11,24 @@
       "item": "ratssiegel",
       "chance": 0.3,
       "quest": "maeriths-garde"
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "item": "sternsaphir-splitter-3",
+      "chance": 0.3
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "sternsaphir-splitter-2",
+      "chance": 0.06
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "sternsaphir-splitter-1",
+      "chance": 0.005
     }
   ],
   "name": "Dornenwächter",
