@@ -1,0 +1,15 @@
+{
+  "id": "ein-platz-ohne-bann",
+  "contentVersion": 1,
+  "hidden": true,
+  "name": "Ein Platz ohne Bann",
+  "category": "story",
+  "points": 10,
+  "description": "Erhalte vom Bund der Brücke ein Versprechen für Glut und Reif.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "ein-versprechen-des-bundes"
+    }
+  ]
+}

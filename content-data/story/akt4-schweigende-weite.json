@@ -1,0 +1,70 @@
+{
+  "id": "akt4-schweigende-weite",
+  "contentVersion": 1,
+  "name": "Akt IV, Kapitel 13: Die Schweigende Weite",
+  "act": "akt-4",
+  "race": "mensch-aldren",
+  "levelRange": [
+    58,
+    60
+  ],
+  "zones": [
+    "schweigende-weite",
+    "das-siegel"
+  ],
+  "mainQuests": [
+    "in-die-schweigende-weite",
+    "eine-leere-welt",
+    "glut-und-reif",
+    "der-weg-zum-hunger",
+    "das-siegel-anbringen"
+  ],
+  "climaxDungeon": "das-siegel",
+  "chronicleHint": "Der Hunger wird nicht vernichtet, sondern erneut eingeschlossen. Diesmal halten alle Völker das Siegel gemeinsam, und mit ihnen die Geretteten von Glut und Reif.",
+  "summary": "Auf der Anderen Seite trifft der Spieler die Letzte Glut und den Letzten Reif, die Überlebenden einer verzehrten Welt. Mit zwanzig Gefährten aus allen Völkern bringt er das neue Siegel ans Herz der Weite und schließt den Hunger ein.",
+  "cutscenes": [
+    {
+      "id": "szene-die-andere-seite",
+      "name": "Die Andere Seite",
+      "trigger": {
+        "type": "ort-erreicht",
+        "zone": "schweigende-weite",
+        "place": "Aschenebene"
+      },
+      "group": false,
+      "summary": "Der Kreis erlischt hinter dem Charakter. Vor ihm graue Asche bis zum Horizont, ein Himmel ohne Sterne, und keine Geräusche. Nicht einmal seine eigenen Schritte."
+    },
+    {
+      "id": "szene-der-hunger",
+      "name": "Der Hunger",
+      "trigger": {
+        "type": "ort-erreicht",
+        "zone": "das-siegel",
+        "place": "Herz der Weite"
+      },
+      "group": true,
+      "summary": "Am Herz der Weite öffnet sich etwas, das kein Auge ist und doch sieht. Die Zwanzig stehen nebeneinander, Ashvar und Hrimvar in der Mitte. Niemand weicht zurück."
+    },
+    {
+      "id": "szene-das-siegel-haelt",
+      "name": "Das Siegel hält",
+      "trigger": {
+        "type": "boss-besiegt",
+        "dungeon": "das-siegel",
+        "boss": "der-hunger"
+      },
+      "group": true,
+      "summary": "Das Siegel leuchtet in vier Farben, dann in sechs, als Glut und Reif ihre Farben dazugeben. Der Hunger schließt sich. In der Stille hört man zum ersten Mal seit Jahrtausenden einen Wind."
+    },
+    {
+      "id": "szene-epilog-brueckenmarkt",
+      "name": "Epilog: Der Brückenmarkt",
+      "trigger": {
+        "type": "quest-abgeschlossen",
+        "quest": "das-siegel-anbringen"
+      },
+      "group": false,
+      "summary": "Abend am Brückenmarkt. Fenna singt, Grete kocht, Menschen, Velthari, Kharun und Durgen sitzen an einem Tisch. Am Rand stehen zwei Gestalten aus Glut und Reif und hören zu. Halvard hebt seinen Becher: „Auf die Brücke.“"
+    }
+  ]
+}

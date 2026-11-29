@@ -1,0 +1,30 @@
+{
+  "id": "siegelklinge",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 61440,
+  "name": "Siegelklinge",
+  "kind": "ausruestung",
+  "description": "Thorn hat sie aus dem Rest des Siegels geschmiedet.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 64,
+    "requiredLevel": 60,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 58,
+      "ausdauer": 35,
+      "wucht": 23
+    },
+    "weapon": {
+      "min": 180,
+      "max": 269,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}

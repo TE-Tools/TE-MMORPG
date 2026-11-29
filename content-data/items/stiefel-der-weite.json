@@ -1,0 +1,25 @@
+{
+  "id": "stiefel-der-weite",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 13456,
+  "name": "Stiefel der Weite",
+  "kind": "ausruestung",
+  "description": "Sie hinterlassen Spuren, wo nichts mehr Spuren trägt.",
+  "equipment": {
+    "slot": "fuesse",
+    "itemLevel": 58,
+    "requiredLevel": 56,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 472,
+    "stats": {
+      "staerke": 25,
+      "ausdauer": 15,
+      "wucht": 10
+    },
+    "armorType": "platte"
+  }
+}

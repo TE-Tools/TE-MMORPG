@@ -1,0 +1,30 @@
+{
+  "id": "stab-des-flammentanzes",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 57660,
+  "name": "Stab des Flammentanzes",
+  "kind": "ausruestung",
+  "description": "Er bewegt sich im Takt eines Tanzes, den niemand mehr tanzt.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 62,
+    "requiredLevel": 60,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 50,
+      "ausdauer": 33,
+      "willenskraft": 28
+    },
+    "weapon": {
+      "min": 93,
+      "max": 139,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

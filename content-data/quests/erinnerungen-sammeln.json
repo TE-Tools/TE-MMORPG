@@ -1,0 +1,47 @@
+{
+  "id": "erinnerungen-sammeln",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt4-schweigende-weite",
+  "prerequisites": [],
+  "name": "Erinnerungen der Welt",
+  "level": 58,
+  "giver": "arn-ahle",
+  "turnIn": "arn-ahle",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "schweigende-weite",
+      "place": "Wolkenruinen"
+    },
+    {
+      "type": "erreichen",
+      "zone": "schweigende-weite",
+      "place": "Aschenebene"
+    },
+    {
+      "type": "erreichen",
+      "zone": "schweigende-weite",
+      "place": "Eiswüste"
+    }
+  ],
+  "text": {
+    "intro": "Hier tauchen manchmal Lichtbilder auf. Erinnerungen an die alte Welt. Ich will sie aufzeichnen, bevor der Hunger sie ganz frisst. Geh zu den Orten, an denen sie erscheinen. Erzähl mir, was du siehst.",
+    "done": "Eine Stadt aus Wolken. Ein Tanz in den Flammen. Ein Lied aus Eis. Ich schreibe alles auf. Wenigstens das bleibt."
+  },
+  "rewards": {
+    "xp": 33150,
+    "copper": 6728,
+    "items": [],
+    "choice": [
+      {
+        "item": "stiefel-der-weite",
+        "count": 1
+      },
+      {
+        "item": "handschuhe-der-erinnerung",
+        "count": 1
+      }
+    ]
+  }
+}

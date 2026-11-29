@@ -1,0 +1,15 @@
+{
+  "id": "schweigende-weite-kapitel",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Akt IV, Kapitel 13: Die Schweigende Weite",
+  "category": "story",
+  "points": 10,
+  "description": "Schließe das Kapitel „Akt IV, Kapitel 13: Die Schweigende Weite“ ab.",
+  "criteria": [
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "akt4-schweigende-weite"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "zahn-des-hungers-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 74958,
+  "name": "Zahn des Hungers (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Er war Teil von etwas, das eine Welt gefressen hat. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 64,
+    "requiredLevel": 60,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 67,
+      "ausdauer": 40,
+      "wucht": 26
+    },
+    "weapon": {
+      "min": 180,
+      "max": 269,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "zahn",
+      "text": "Deine Angriffe und Zauber hinterlassen 4 s lang eine Wunde, die 5 % mehr Schaden erleidet."
+    }
+  },
+  "heroicOf": "zahn-des-hungers"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "der-weg-zum-hunger",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt4-schweigende-weite",
+  "prerequisites": [
+    "glut-und-reif"
+  ],
+  "name": "Der Weg zum Hunger",
+  "level": 59,
+  "giver": "der-letzte-reif",
+  "turnIn": "arn-ahle",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "schweigende-weite",
+      "place": "Wolkenruinen"
+    },
+    {
+      "type": "erreichen",
+      "zone": "schweigende-weite",
+      "place": "Herz der Weite"
+    },
+    {
+      "type": "toeten",
+      "creature": "hungerbrut",
+      "count": 10
+    }
+  ],
+  "text": {
+    "intro": "Durch die Wolkenruinen bis zum Herz der Weite. Dort wohnt er. Die Brut bewacht ihn, nicht weil er es befiehlt, sondern weil sie ihn liebt. Wie Kinder.",
+    "done": "Du warst dort. Du hast ihn gesehen. Ich sehe es an deinem Gesicht. Halvard ruft die Zwanzig. Das letzte Mal."
+  },
+  "rewards": {
+    "xp": 50600,
+    "copper": 10443,
+    "items": []
+  }
+}

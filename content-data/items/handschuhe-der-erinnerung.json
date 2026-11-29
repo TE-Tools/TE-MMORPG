@@ -1,0 +1,25 @@
+{
+  "id": "handschuhe-der-erinnerung",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 13456,
+  "name": "Handschuhe der Erinnerung",
+  "kind": "ausruestung",
+  "description": "Wer sie trägt, kann Erinnerungen berühren, ohne dass sie vergehen.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 58,
+    "requiredLevel": 56,
+    "classes": [
+      "priester"
+    ],
+    "armor": 94,
+    "stats": {
+      "intellekt": 23,
+      "ausdauer": 15,
+      "willenskraft": 13
+    },
+    "armorType": "stoff"
+  }
+}

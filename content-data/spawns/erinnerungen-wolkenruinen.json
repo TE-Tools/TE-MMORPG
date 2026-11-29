@@ -1,0 +1,14 @@
+{
+  "id": "erinnerungen-wolkenruinen",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "schweigende-weite",
+  "creature": "erinnerung-der-welt",
+  "position": {
+    "x": -500,
+    "y": -1200,
+    "z": 0
+  },
+  "count": 8,
+  "wanderRadius": 140
+}

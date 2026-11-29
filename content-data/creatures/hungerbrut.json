@@ -1,0 +1,21 @@
+{
+  "id": "hungerbrut",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "fressen",
+    "kriechen"
+  ],
+  "loot": [],
+  "name": "Hungerbrut",
+  "levelRange": [
+    59,
+    60
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 3,
+    "max": 5
+  },
+  "description": "Junge Wesen des Hungers, die das Letzte fressen, was es hier gibt."
+}

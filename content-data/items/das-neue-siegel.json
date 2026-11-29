@@ -1,0 +1,10 @@
+{
+  "id": "das-neue-siegel",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 0,
+  "name": "Das neue Siegel",
+  "kind": "quest",
+  "description": "Thorns Siegel, aus vier Steinen geschmiedet, mit Glut und Reif gehärtet. Es leuchtet in vier Farben und wiegt so viel wie ein Versprechen."
+}

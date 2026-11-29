@@ -1,0 +1,39 @@
+{
+  "id": "asche-der-alten-welt",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt4-schweigende-weite",
+  "prerequisites": [
+    "eine-leere-welt"
+  ],
+  "name": "Asche der alten Welt",
+  "level": 59,
+  "giver": "die-letzte-glut",
+  "turnIn": "die-letzte-glut",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "aschestaub-der-alten-welt",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Die Asche hier ist alles, was von meinem Volk geblieben ist. Sammle sie. Ich will sie mitnehmen, wenn wir gehen. Ja, wir gehen. Zu unseren Kindern. Wenn das Siegel hält.",
+    "done": "Es reicht. Es ist nicht viel, aber es ist genug, um sich zu erinnern. Danke, Kleines aus Fleisch."
+  },
+  "rewards": {
+    "xp": 33750,
+    "copper": 6962,
+    "items": [],
+    "choice": [
+      {
+        "item": "aschenkrone",
+        "count": 1
+      },
+      {
+        "item": "gewand-der-alten-welt",
+        "count": 1
+      }
+    ]
+  }
+}

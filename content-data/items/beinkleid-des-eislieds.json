@@ -1,0 +1,25 @@
+{
+  "id": "beinkleid-des-eislieds",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 57660,
+  "name": "Beinkleid des Eislieds",
+  "kind": "ausruestung",
+  "description": "Es klingt, wenn man geht.",
+  "equipment": {
+    "slot": "beine",
+    "itemLevel": 62,
+    "requiredLevel": 60,
+    "classes": [
+      "priester"
+    ],
+    "armor": 144,
+    "stats": {
+      "intellekt": 50,
+      "ausdauer": 33,
+      "eile": 28
+    },
+    "armorType": "stoff"
+  }
+}

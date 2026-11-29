@@ -1,0 +1,28 @@
+{
+  "id": "das-siegel-anbringen",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt4-schweigende-weite",
+  "prerequisites": [
+    "der-weg-zum-hunger"
+  ],
+  "name": "Das Siegel",
+  "level": 60,
+  "giver": "arn-ahle",
+  "turnIn": "halvard-esch",
+  "objectives": [
+    {
+      "type": "dungeon-betreten",
+      "dungeon": "das-siegel"
+    }
+  ],
+  "text": {
+    "intro": "Zwanzig aus allen Völkern, und Ashvar und Hrimvar, und die Letzte Glut und der Letzte Reif. Bringt das Siegel ans Herz der Weite. Schließt den Hunger ein. Nicht für immer. Aber für lange. Und diesmal halten alle.",
+    "done": "Du bist zurück. Und das Siegel hält. Ich spüre es nicht, ich bin nur ein Händler. Aber Ysolde sagt, die Kreise brennen ruhiger als je zuvor. Und Fenna singt am Brückenmarkt. Alle hören zu. Menschen, Velthari, Kharun, Durgen. Und zwei, die aus Glut und Reif sind."
+  },
+  "rewards": {
+    "xp": 51450,
+    "copper": 10800,
+    "items": []
+  }
+}

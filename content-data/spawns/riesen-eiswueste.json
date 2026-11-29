@@ -1,0 +1,14 @@
+{
+  "id": "riesen-eiswueste",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "schweigende-weite",
+  "creature": "verzehrter-riese",
+  "position": {
+    "x": -1400,
+    "y": 900,
+    "z": 0
+  },
+  "count": 5,
+  "wanderRadius": 150
+}

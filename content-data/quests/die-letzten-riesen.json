@@ -1,0 +1,29 @@
+{
+  "id": "die-letzten-riesen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt4-schweigende-weite",
+  "prerequisites": [
+    "glut-und-reif"
+  ],
+  "name": "Die letzten Riesen",
+  "level": 59,
+  "giver": "der-letzte-reif",
+  "turnIn": "der-letzte-reif",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "verzehrter-riese",
+      "count": 4
+    }
+  ],
+  "text": {
+    "intro": "Noch vier Riesen ziehen durch die Eiswüste. Sie wissen nicht, dass sie halb gefressen sind. Lass sie ruhen.",
+    "done": "Sie ruhen. Die Eiswüste ist still. Stiller als still. Aber es ist eine gute Stille."
+  },
+  "rewards": {
+    "xp": 33750,
+    "copper": 6962,
+    "items": []
+  }
+}

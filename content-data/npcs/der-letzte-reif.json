@@ -1,0 +1,11 @@
+{
+  "id": "der-letzte-reif",
+  "contentVersion": 1,
+  "name": "Der Letzte Reif",
+  "title": "Ein Reif der alten Welt",
+  "zone": "schweigende-weite",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Ein uraltes Frostwesen, Gefährte der Letzten Glut. Beide haben sich 800 Jahre lang gegenseitig vor dem Verlöschen bewahrt."
+}

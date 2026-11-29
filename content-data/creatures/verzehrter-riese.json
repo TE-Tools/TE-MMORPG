@@ -1,0 +1,24 @@
+{
+  "id": "verzehrter-riese",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "stillstehen",
+    "wanken"
+  ],
+  "loot": [
+    {
+      "item": "aschestaub-der-alten-welt",
+      "chance": 0.8,
+      "min": 1,
+      "max": 2
+    }
+  ],
+  "name": "Verzehrter Riese",
+  "levelRange": [
+    59,
+    60
+  ],
+  "behavior": "revierhaft",
+  "description": "Gewaltige Wesen der alten Welt, halb gefressen, die noch immer über die Ebenen ziehen."
+}

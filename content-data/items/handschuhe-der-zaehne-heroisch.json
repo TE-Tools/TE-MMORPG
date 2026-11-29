@@ -1,0 +1,26 @@
+{
+  "id": "handschuhe-der-zaehne-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 74958,
+  "name": "Handschuhe der Zähne (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Damit hält man fest, was gehalten werden muss. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 64,
+    "requiredLevel": 60,
+    "classes": [
+      "priester"
+    ],
+    "armor": 103,
+    "stats": {
+      "intellekt": 42,
+      "ausdauer": 28,
+      "willenskraft": 24
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "handschuhe-der-zaehne"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "herz-weite",
+  "contentVersion": 1,
+  "name": "Teleport in die Schweigende Weite",
+  "npc": "liesel-esch",
+  "from": "herz-des-netzes",
+  "to": "schweigende-weite",
+  "costCopper": 3000
+}

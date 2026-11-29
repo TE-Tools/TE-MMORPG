@@ -1,0 +1,36 @@
+{
+  "id": "schweigende-weite-erkunden",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Entdecker: Die Schweigende Weite",
+  "category": "erkundung",
+  "points": 10,
+  "description": "Entdecke alle Orte im Kapitel „Akt IV, Kapitel 13: Die Schweigende Weite“.",
+  "criteria": [
+    {
+      "type": "gebiet-entdecken",
+      "zone": "schweigende-weite",
+      "place": "Posten in der Weite"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "schweigende-weite",
+      "place": "Aschenebene"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "schweigende-weite",
+      "place": "Eiswüste"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "schweigende-weite",
+      "place": "Wolkenruinen"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "schweigende-weite",
+      "place": "Herz der Weite"
+    }
+  ]
+}

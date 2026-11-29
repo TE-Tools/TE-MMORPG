@@ -1,0 +1,25 @@
+{
+  "id": "robe-der-wolkenstadt",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 57660,
+  "name": "Robe der Wolkenstadt",
+  "kind": "ausruestung",
+  "description": "Sie schwebt ein wenig über dem Boden.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 62,
+    "requiredLevel": 60,
+    "classes": [
+      "priester"
+    ],
+    "armor": 144,
+    "stats": {
+      "intellekt": 50,
+      "ausdauer": 33,
+      "willenskraft": 28
+    },
+    "armorType": "stoff"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "das-siegel",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Das Siegel",
+  "kind": "raid",
+  "levelRange": [
+    60,
+    60
+  ],
+  "description": "Das Herz der Schweigenden Weite, wo der Hunger wohnt und wo das neue Siegel angebracht werden muss."
+}

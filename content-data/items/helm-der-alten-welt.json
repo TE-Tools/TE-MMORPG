@@ -1,0 +1,25 @@
+{
+  "id": "helm-der-alten-welt",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 57660,
+  "name": "Helm der alten Welt",
+  "kind": "ausruestung",
+  "description": "Die Form ist fremd. Er sitzt trotzdem.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 62,
+    "requiredLevel": 60,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 646,
+    "stats": {
+      "staerke": 50,
+      "ausdauer": 30,
+      "wucht": 20
+    },
+    "armorType": "platte"
+  }
+}

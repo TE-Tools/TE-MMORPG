@@ -1,0 +1,26 @@
+{
+  "id": "der-letzte-reif",
+  "contentVersion": 1,
+  "npc": "der-letzte-reif",
+  "greetings": [
+    {
+      "text": "Leise. Hier ist es immer leise. Wer laut ist, wird gehört."
+    },
+    {
+      "text": "Hrimvar kühlt einen Amboss in eurer Welt. Ein Amboss! Das ist so … sinnvoll.",
+      "when": {
+        "after": [
+          "glut-und-reif"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Glut und Reif waren Feinde in der alten Welt. Dann kam der Hunger, und es gab niemanden mehr, mit dem man Feind sein konnte. Seitdem halten wir zusammen."
+    },
+    {
+      "text": "Der Hunger schläft nicht. Er wartet. Er hat Zeit. Er ist der Einzige hier, der noch Zeit hat."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "robe-der-wolkenstadt-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 74958,
+  "name": "Robe der Wolkenstadt (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Sie schwebt ein wenig über dem Boden. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 64,
+    "requiredLevel": 60,
+    "classes": [
+      "priester"
+    ],
+    "armor": 148,
+    "stats": {
+      "intellekt": 60,
+      "ausdauer": 40,
+      "willenskraft": 34
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "robe-der-wolkenstadt"
+}

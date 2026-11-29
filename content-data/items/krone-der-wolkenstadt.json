@@ -1,0 +1,22 @@
+{
+  "id": "krone-der-wolkenstadt",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 69360,
+  "name": "Krone der Wolkenstadt",
+  "kind": "ausruestung",
+  "description": "Nur wer den Wächter mythisch besiegt, trägt sie. Darin schweben kleine Wolken.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 55,
+      "wucht": 28,
+      "eile": 28
+    }
+  }
+}

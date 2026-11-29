@@ -1,0 +1,30 @@
+{
+  "id": "stab-der-drei",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 57660,
+  "name": "Stab der Drei",
+  "kind": "ausruestung",
+  "description": "Drei Spitzen, ein Wille.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 62,
+    "requiredLevel": 60,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 50,
+      "ausdauer": 33,
+      "eile": 28
+    },
+    "weapon": {
+      "min": 93,
+      "max": 139,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

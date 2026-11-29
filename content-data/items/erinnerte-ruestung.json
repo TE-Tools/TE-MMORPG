@@ -1,0 +1,25 @@
+{
+  "id": "erinnerte-ruestung",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 57660,
+  "name": "Erinnerte Rüstung",
+  "kind": "ausruestung",
+  "description": "Sie war einmal die Rüstung eines Wesens aus Wolken.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 62,
+    "requiredLevel": 60,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 718,
+    "stats": {
+      "staerke": 39,
+      "ausdauer": 50,
+      "standfestigkeit": 22
+    },
+    "armorType": "platte"
+  }
+}

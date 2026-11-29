@@ -1,0 +1,26 @@
+{
+  "id": "riesenschulter-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 74958,
+  "name": "Schulter eines Riesen (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Zu groß, und doch passt sie. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 64,
+    "requiredLevel": 60,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 591,
+    "stats": {
+      "staerke": 37,
+      "ausdauer": 48,
+      "standfestigkeit": 22
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "riesenschulter"
+}

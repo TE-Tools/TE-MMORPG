@@ -1,0 +1,35 @@
+{
+  "id": "stab-des-siegels-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 79872,
+  "name": "Stab des Siegels (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Er hält. Wie das Siegel. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 66,
+    "requiredLevel": 60,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 62,
+      "ausdauer": 42,
+      "willenskraft": 35
+    },
+    "weapon": {
+      "min": 99,
+      "max": 148,
+      "speed": 3,
+      "kind": "stab"
+    },
+    "effect": {
+      "id": "das-siegel",
+      "text": "Solange du lebst, erleiden Verbündete in 10 m 3 % weniger Schaden."
+    }
+  },
+  "heroicOf": "stab-des-siegels"
+}

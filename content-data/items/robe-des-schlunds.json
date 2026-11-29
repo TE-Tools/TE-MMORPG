@@ -1,0 +1,25 @@
+{
+  "id": "robe-des-schlunds",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 57660,
+  "name": "Robe des Schlunds",
+  "kind": "ausruestung",
+  "description": "Dunkel, und sie zieht ein wenig.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 62,
+    "requiredLevel": 60,
+    "classes": [
+      "priester"
+    ],
+    "armor": 144,
+    "stats": {
+      "intellekt": 50,
+      "ausdauer": 33,
+      "eile": 28
+    },
+    "armorType": "stoff"
+  }
+}

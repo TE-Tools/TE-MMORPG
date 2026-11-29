@@ -1,0 +1,22 @@
+{
+  "id": "zahnkrone-des-hungers",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 69360,
+  "name": "Zahnkrone des Hungers",
+  "kind": "ausruestung",
+  "description": "Nur wer mythisch siegt, trägt sie. Man sieht, was man besiegt hat.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 55,
+      "wucht": 28,
+      "eile": 28
+    }
+  }
+}

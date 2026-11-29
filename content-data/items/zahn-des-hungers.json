@@ -1,0 +1,30 @@
+{
+  "id": "zahn-des-hungers",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 57660,
+  "name": "Zahn des Hungers",
+  "kind": "ausruestung",
+  "description": "Er war Teil von etwas, das eine Welt gefressen hat.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 62,
+    "requiredLevel": 60,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 56,
+      "ausdauer": 33,
+      "wucht": 22
+    },
+    "weapon": {
+      "min": 174,
+      "max": 261,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}

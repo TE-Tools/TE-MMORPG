@@ -1,0 +1,26 @@
+{
+  "id": "robe-des-schlunds-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 74958,
+  "name": "Robe des Schlunds (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Dunkel, und sie zieht ein wenig. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 64,
+    "requiredLevel": 60,
+    "classes": [
+      "priester"
+    ],
+    "armor": 148,
+    "stats": {
+      "intellekt": 60,
+      "ausdauer": 40,
+      "eile": 34
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "robe-des-schlunds"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "siegelring-der-vier-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 79872,
+  "name": "Siegelring der Vier (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Darin vier Steine, aus jedem Volk einer. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 66,
+    "requiredLevel": 60,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 38,
+      "wucht": 19,
+      "eile": 19
+    },
+    "effect": {
+      "id": "das-siegel",
+      "text": "Solange du lebst, erleiden Verbündete in 10 m 3 % weniger Schaden."
+    }
+  },
+  "heroicOf": "siegelring-der-vier"
+}

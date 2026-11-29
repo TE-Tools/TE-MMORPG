@@ -1,0 +1,24 @@
+{
+  "id": "von-falkenrast-bis-zur-weite",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Von Falkenrast bis zur Weite",
+  "category": "story",
+  "points": 100,
+  "description": "Schließe alle Akte der Hauptgeschichte ab.",
+  "criteria": [
+    {
+      "type": "erfolge",
+      "achievements": [
+        "das-blaue-licht-von-falkenrast",
+        "akt-1-funken",
+        "akt-2-zersplitterung",
+        "akt-3-jenseits-der-pforten",
+        "akt-4-das-siegel"
+      ]
+    }
+  ],
+  "reward": {
+    "title": "Legende von Vaelmar"
+  }
+}

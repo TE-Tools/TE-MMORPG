@@ -1,0 +1,302 @@
+{
+  "id": "das-siegel",
+  "contentVersion": 1,
+  "name": "Das Siegel",
+  "zone": "das-siegel",
+  "chapter": "akt4-schweigende-weite",
+  "groupSize": {
+    "min": 20,
+    "max": 20
+  },
+  "difficulties": [
+    "normal",
+    "heroisch",
+    "mythisch"
+  ],
+  "bosses": [
+    {
+      "id": "waechter-der-weite",
+      "name": "Der Wächter der Weite",
+      "story": "Ein Wesen aus der alten Welt, das der Hunger zu seinem Wächter gemacht hat. Es war einmal ein Hüter der Wolkenstadt.",
+      "mechanics": [
+        {
+          "id": "wolkensturz",
+          "name": "Wolkensturz",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Stücke der alten Wolkenstadt stürzen auf markierte Flächen."
+        },
+        {
+          "id": "hueterschwur",
+          "name": "Hüterschwur",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Stapelnde Schwächung auf dem Tank; zwei Tanks wechseln sich ab."
+        },
+        {
+          "id": "verlorene-stadt",
+          "name": "Die verlorene Stadt",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Bei 50 % hebt sich die Plattform; wer nicht auf den Wolkenresten steht, fällt."
+        },
+        {
+          "id": "letzter-hueter",
+          "name": "Der letzte Hüter",
+          "from": "mythisch",
+          "telegraph": false,
+          "description": "Er erinnert sich kurz an das, was er war; in diesen Momenten heilt er alle Gegner, wenn ihn niemand mit Läuterung aus der Erinnerung reißt."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "schild-der-wolkenstadt",
+          "klinge-des-hueters",
+          "robe-der-wolkenstadt",
+          "handschuhe-des-wolkensturzes"
+        ],
+        "heroisch": [
+          "schild-der-wolkenstadt-heroisch",
+          "klinge-des-hueters-heroisch",
+          "robe-der-wolkenstadt-heroisch",
+          "handschuhe-des-wolkensturzes-heroisch"
+        ],
+        "mythisch": [
+          "schild-der-wolkenstadt-heroisch",
+          "klinge-des-hueters-heroisch",
+          "robe-der-wolkenstadt-heroisch",
+          "handschuhe-des-wolkensturzes-heroisch",
+          "krone-der-wolkenstadt"
+        ]
+      }
+    },
+    {
+      "id": "die-verzehrten",
+      "name": "Die Verzehrten",
+      "story": "Drei Riesen der alten Welt, die der Hunger zu einem einzigen Wesen verschmolzen hat.",
+      "mechanics": [
+        {
+          "id": "drei-koepfe",
+          "name": "Drei Köpfe",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Drei Köpfe greifen getrennt an; jeder braucht einen eigenen Tank oder eine eigene Gruppe."
+        },
+        {
+          "id": "beben-der-riesen",
+          "name": "Beben der Riesen",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Wellen laufen von den Füßen aus über die Plattform."
+        },
+        {
+          "id": "trennung",
+          "name": "Trennung",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Bei 50 % trennen sie sich; alle drei müssen innerhalb von 15 Sekunden fallen."
+        },
+        {
+          "id": "verschmelzung",
+          "name": "Verschmelzung",
+          "from": "mythisch",
+          "telegraph": true,
+          "description": "Spieler, die zu nah beieinander stehen, verschmelzen und teilen sich ihr Leben."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "riesenschulter",
+          "riesenzahn-klinge",
+          "stab-der-drei",
+          "ring-der-verzehrten"
+        ],
+        "heroisch": [
+          "riesenschulter-heroisch",
+          "riesenzahn-klinge-heroisch",
+          "stab-der-drei-heroisch",
+          "ring-der-verzehrten-heroisch"
+        ],
+        "mythisch": [
+          "riesenschulter-heroisch",
+          "riesenzahn-klinge-heroisch",
+          "stab-der-drei-heroisch",
+          "ring-der-verzehrten-heroisch",
+          "herz-der-riesen"
+        ]
+      }
+    },
+    {
+      "id": "erinnerung-der-alten-welt",
+      "name": "Die Erinnerung der alten Welt",
+      "story": "Alles, was von der Anderen Seite übrig ist, in einem einzigen Bild. Sie will nicht vergehen und kämpft gegen jeden, der sie stört.",
+      "mechanics": [
+        {
+          "id": "flammentanz",
+          "name": "Flammentanz",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Erinnerte Flammen tanzen über den Boden; man muss dem Tanz folgen."
+        },
+        {
+          "id": "lied-aus-eis",
+          "name": "Lied aus Eis",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Ein Lied verlangsamt alle; Heiler müssen es mit Gruppenheilung überbrücken."
+        },
+        {
+          "id": "wolkenstadt-faellt",
+          "name": "Die Wolkenstadt fällt",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Die Gruppe erlebt den Fall der Wolkenstadt; sichere Stellen wandern mit dem Licht."
+        },
+        {
+          "id": "vergessen",
+          "name": "Vergessen",
+          "from": "mythisch",
+          "telegraph": false,
+          "description": "Spieler vergessen nacheinander ihre Fähigkeiten; nur wer in der Nähe einer Glut oder eines Reifs steht, erinnert sich."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "erinnerte-ruestung",
+          "helm-der-alten-welt",
+          "stab-des-flammentanzes",
+          "beinkleid-des-eislieds"
+        ],
+        "heroisch": [
+          "erinnerte-ruestung-heroisch",
+          "helm-der-alten-welt-heroisch",
+          "stab-des-flammentanzes-heroisch",
+          "beinkleid-des-eislieds-heroisch"
+        ],
+        "mythisch": [
+          "erinnerte-ruestung-heroisch",
+          "helm-der-alten-welt-heroisch",
+          "stab-des-flammentanzes-heroisch",
+          "beinkleid-des-eislieds-heroisch",
+          "lied-der-alten-welt"
+        ]
+      }
+    },
+    {
+      "id": "zaehne-des-hungers",
+      "name": "Die Zähne des Hungers",
+      "story": "Der Mund des Hungers, durch den er alles verzehrt hat. Ein Kreis aus Zähnen, so groß wie ein Tal.",
+      "mechanics": [
+        {
+          "id": "biss",
+          "name": "Biss",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Zähne schließen sich über markierten Flächen."
+        },
+        {
+          "id": "schlund",
+          "name": "Schlund",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Der Schlund zieht alle zur Mitte; Bewegung und Sprünge halten einen draußen."
+        },
+        {
+          "id": "ausgespien",
+          "name": "Ausgespien",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Er spuckt verzehrte Wesen aus, die die Gruppe angreifen."
+        },
+        {
+          "id": "hunger-ohne-ende",
+          "name": "Hunger ohne Ende",
+          "from": "mythisch",
+          "telegraph": true,
+          "description": "Jeder Biss macht den nächsten größer; die Gruppe muss die Zähne zerstören, bevor der Kreis sich schließt."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "zahnschild",
+          "zahn-des-hungers",
+          "robe-des-schlunds",
+          "handschuhe-der-zaehne"
+        ],
+        "heroisch": [
+          "zahnschild-heroisch",
+          "zahn-des-hungers-heroisch",
+          "robe-des-schlunds-heroisch",
+          "handschuhe-der-zaehne-heroisch"
+        ],
+        "mythisch": [
+          "zahnschild-heroisch",
+          "zahn-des-hungers-heroisch",
+          "robe-des-schlunds-heroisch",
+          "handschuhe-der-zaehne-heroisch",
+          "zahnkrone-des-hungers"
+        ]
+      }
+    },
+    {
+      "id": "der-hunger",
+      "name": "Der Hunger",
+      "story": "Das Wesen, das die Andere Seite verzehrt hat. Er wird nicht vernichtet, sondern erneut eingeschlossen, diesmal von allen gemeinsam.",
+      "mechanics": [
+        {
+          "id": "das-nichts",
+          "name": "Das Nichts",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Flächen aus Nichts breiten sich aus; was darin steht, hört auf, gesehen zu werden, und verliert Leben."
+        },
+        {
+          "id": "vier-farben",
+          "name": "Vier Farben",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Das Siegel muss abwechselnd in vier Farben aufgeladen werden; je fünf Spieler halten eine Farbe."
+        },
+        {
+          "id": "glut-und-reif-halten",
+          "name": "Glut und Reif halten",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Ashvar und Hrimvar halten das Siegel; die Gruppe muss sie schützen, während der Hunger nach ihnen greift."
+        },
+        {
+          "id": "alle-halten",
+          "name": "Alle halten",
+          "from": "mythisch",
+          "telegraph": true,
+          "description": "Bei 10 % muss jeder Spieler eine Stelle des Siegels halten; fällt einer, fällt seine Stelle, und die anderen müssen sie zusätzlich halten."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "siegelklinge",
+          "schild-des-siegels",
+          "stab-des-siegels",
+          "robe-des-siegels",
+          "siegelring-der-vier"
+        ],
+        "heroisch": [
+          "siegelklinge-heroisch",
+          "schild-des-siegels-heroisch",
+          "stab-des-siegels-heroisch",
+          "robe-des-siegels-heroisch",
+          "siegelring-der-vier-heroisch"
+        ],
+        "mythisch": [
+          "siegelklinge-heroisch",
+          "schild-des-siegels-heroisch",
+          "stab-des-siegels-heroisch",
+          "robe-des-siegels-heroisch",
+          "siegelring-der-vier-heroisch",
+          "krone-der-siegelwahrer"
+        ]
+      },
+      "lootCount": 3
+    }
+  ]
+}

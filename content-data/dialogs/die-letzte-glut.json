@@ -1,0 +1,26 @@
+{
+  "id": "die-letzte-glut",
+  "contentVersion": 1,
+  "npc": "die-letzte-glut",
+  "greetings": [
+    {
+      "text": "Ein Kleines aus Fleisch. Hier. Und Ashvars Glut an deiner Hand. Du kennst meine Kinder."
+    },
+    {
+      "text": "Ashvar lebt. Ich wusste es nicht. 800 Jahre lang wusste ich es nicht.",
+      "when": {
+        "after": [
+          "glut-und-reif"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Hier brannten tausend Feuer, heller als eure Sonne. Wir tanzten darin. Dann kam der Hunger. Er fraß das Licht zuerst."
+    },
+    {
+      "text": "Die Kleinen aus Licht, die ihr Pfortenbauer nennt, kamen damals durch die Tür, um zu lernen. Sie haben den Hunger gesehen. Und er hat sie gesehen. Der Rest ist eure Geschichte."
+    }
+  ]
+}

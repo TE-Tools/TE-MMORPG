@@ -1,0 +1,30 @@
+{
+  "id": "stab-des-siegels",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 61440,
+  "name": "Stab des Siegels",
+  "kind": "ausruestung",
+  "description": "Er hält. Wie das Siegel.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 64,
+    "requiredLevel": 60,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 52,
+      "ausdauer": 35,
+      "willenskraft": 29
+    },
+    "weapon": {
+      "min": 96,
+      "max": 144,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

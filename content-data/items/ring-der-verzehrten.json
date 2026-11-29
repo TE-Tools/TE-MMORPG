@@ -1,0 +1,22 @@
+{
+  "id": "ring-der-verzehrten",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 57660,
+  "name": "Ring der Verzehrten",
+  "kind": "ausruestung",
+  "description": "Er ist schwer. Er trägt drei Namen.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 62,
+    "requiredLevel": 60,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 31,
+      "wucht": 15,
+      "eile": 15
+    }
+  }
+}

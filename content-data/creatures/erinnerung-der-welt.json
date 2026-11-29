@@ -1,0 +1,18 @@
+{
+  "id": "erinnerung-der-welt",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "leuchten",
+    "tanzen",
+    "vergehen"
+  ],
+  "loot": [],
+  "name": "Erinnerung der Welt",
+  "levelRange": [
+    58,
+    60
+  ],
+  "behavior": "neutral",
+  "description": "Kurze Lichtbilder von dem, was hier einmal war: eine Wolkenstadt, ein Tanz in den Flammen, ein Lied aus Eis."
+}

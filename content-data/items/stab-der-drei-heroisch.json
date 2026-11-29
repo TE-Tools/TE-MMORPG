@@ -1,0 +1,35 @@
+{
+  "id": "stab-der-drei-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 74958,
+  "name": "Stab der Drei (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Drei Spitzen, ein Wille. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 64,
+    "requiredLevel": 60,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 60,
+      "ausdauer": 40,
+      "eile": 34
+    },
+    "weapon": {
+      "min": 96,
+      "max": 144,
+      "speed": 3,
+      "kind": "stab"
+    },
+    "effect": {
+      "id": "drei-in-einem",
+      "text": "Jeder dritte Treffer trifft drei Ziele."
+    }
+  },
+  "heroicOf": "stab-der-drei"
+}

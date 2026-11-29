@@ -1,0 +1,22 @@
+{
+  "id": "akt-4-das-siegel",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Das Siegel",
+  "category": "story",
+  "points": 50,
+  "description": "Schließe die Hauptgeschichte ab.",
+  "criteria": [
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "akt4-herz-des-netzes"
+    },
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "akt4-schweigende-weite"
+    }
+  ],
+  "reward": {
+    "title": "von der Brücke, die hält"
+  }
+}

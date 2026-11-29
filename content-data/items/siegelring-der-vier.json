@@ -1,0 +1,22 @@
+{
+  "id": "siegelring-der-vier",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 61440,
+  "name": "Siegelring der Vier",
+  "kind": "ausruestung",
+  "description": "Darin vier Steine, aus jedem Volk einer.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 64,
+    "requiredLevel": 60,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 32,
+      "wucht": 16,
+      "eile": 16
+    }
+  }
+}

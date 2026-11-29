@@ -1,0 +1,26 @@
+{
+  "id": "leerer-schatten",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "schweben",
+    "verblassen"
+  ],
+  "loot": [
+    {
+      "item": "aschestaub-der-alten-welt",
+      "chance": 0.6
+    }
+  ],
+  "name": "Leerer Schatten",
+  "levelRange": [
+    58,
+    59
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 2,
+    "max": 4
+  },
+  "description": "Schatten von Wesen, die der Hunger gefressen hat. Nur ihre Form ist übrig."
+}

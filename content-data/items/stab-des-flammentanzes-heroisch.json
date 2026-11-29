@@ -1,0 +1,35 @@
+{
+  "id": "stab-des-flammentanzes-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 74958,
+  "name": "Stab des Flammentanzes (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Er bewegt sich im Takt eines Tanzes, den niemand mehr tanzt. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 64,
+    "requiredLevel": 60,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 60,
+      "ausdauer": 40,
+      "willenskraft": 34
+    },
+    "weapon": {
+      "min": 96,
+      "max": 144,
+      "speed": 3,
+      "kind": "stab"
+    },
+    "effect": {
+      "id": "erinnerung",
+      "text": "Einmal je Kampf wiederholt sich deine letzte Fähigkeit von selbst."
+    }
+  },
+  "heroicOf": "stab-des-flammentanzes"
+}

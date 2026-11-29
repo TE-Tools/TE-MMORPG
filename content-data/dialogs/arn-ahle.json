@@ -1,0 +1,26 @@
+{
+  "id": "arn-ahle",
+  "contentVersion": 1,
+  "npc": "arn-ahle",
+  "greetings": [
+    {
+      "text": "Willkommen auf der Anderen Seite. Ja, man gewöhnt sich an die Stille. Nein, das ist gelogen."
+    },
+    {
+      "text": "Das Siegel ist angebracht. Ich höre zum ersten Mal etwas hier. Einen Wind. Ganz leise.",
+      "when": {
+        "after": [
+          "das-siegel-anbringen"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Mein Großvater hat zwanzig Jahre gebraucht, bis die Velthari ihn grüßten. Ich habe hier zwanzig Tage gebraucht, bis ich aufhörte, mit mir selbst zu reden. Ich rede jetzt mit dem Kreis."
+    },
+    {
+      "text": "Die Glut und der Reif hier sind alt, älter als Ashvar und Hrimvar. Sie sind die Letzten, die nicht gerettet wurden."
+    }
+  ]
+}

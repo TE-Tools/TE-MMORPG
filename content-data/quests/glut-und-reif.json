@@ -1,0 +1,38 @@
+{
+  "id": "glut-und-reif",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt4-schweigende-weite",
+  "prerequisites": [
+    "eine-leere-welt"
+  ],
+  "name": "Glut und Reif",
+  "level": 59,
+  "giver": "die-letzte-glut",
+  "turnIn": "der-letzte-reif",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "schweigende-weite",
+      "place": "Eiswüste"
+    },
+    {
+      "type": "toeten",
+      "creature": "verzehrter-riese",
+      "count": 4
+    },
+    {
+      "type": "sprechen",
+      "npc": "der-letzte-reif"
+    }
+  ],
+  "text": {
+    "intro": "In der Eiswüste wartet mein Gefährte, der Letzte Reif. Die Riesen dort sind halb gefressen und wissen es nicht. Erlöse sie. Und sag dem Reif, dass unsere Kinder leben.",
+    "done": "Unsere Kinder leben. Glut und Reif, in einer fremden Welt, und sie halten zusammen. Dann halten wir auch noch ein bisschen. Der Weg zum Hunger führt durch die Wolkenruinen. Wir zeigen ihn dir."
+  },
+  "rewards": {
+    "xp": 50600,
+    "copper": 10443,
+    "items": []
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "aschenkrone",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 13924,
+  "name": "Krone aus Asche",
+  "kind": "ausruestung",
+  "description": "Die Letzte Glut hat sie aus der Asche ihrer Welt geformt.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 59,
+    "requiredLevel": 57,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 617,
+    "stats": {
+      "staerke": 33,
+      "ausdauer": 20,
+      "wucht": 13
+    },
+    "armorType": "platte"
+  }
+}

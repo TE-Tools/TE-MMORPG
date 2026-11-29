@@ -1,0 +1,12 @@
+{
+  "id": "arn-ahle",
+  "contentVersion": 1,
+  "name": "Arn Ahle",
+  "title": "Bund der Brücke, Posten in der Weite",
+  "zone": "schweigende-weite",
+  "roles": [
+    "questgeber",
+    "teleporter"
+  ],
+  "description": "Corwin Ahles Enkel. Er hat den ersten Posten des Bundes auf der Anderen Seite errichtet: drei Zelte und ein Teleportkreis, der flackert."
+}

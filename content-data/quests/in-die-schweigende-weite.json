@@ -1,0 +1,37 @@
+{
+  "id": "in-die-schweigende-weite",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt4-schweigende-weite",
+  "prerequisites": [
+    "die-ringe-des-netzes"
+  ],
+  "name": "In die Schweigende Weite",
+  "level": 58,
+  "giver": "liesel-esch",
+  "turnIn": "arn-ahle",
+  "objectives": [
+    {
+      "type": "teleportieren",
+      "teleport": "herz-weite"
+    },
+    {
+      "type": "sprechen",
+      "npc": "arn-ahle"
+    }
+  ],
+  "text": {
+    "intro": "Hier ist das Siegel. Thorn hat es mir gegeben, ich gebe es dir. Ich öffne dir den Kreis auf die Andere Seite. Corwins Enkel wartet dort. Komm zurück. Mein Vater würde es mir nie verzeihen, wenn nicht.",
+    "done": "Willkommen in der Stille. Hast du das Siegel? Gut. Halt es fest. Hier verliert man Dinge, wenn man nicht an sie denkt."
+  },
+  "rewards": {
+    "xp": 49750,
+    "copper": 10092,
+    "items": [
+      {
+        "item": "das-neue-siegel",
+        "count": 1
+      }
+    ]
+  }
+}

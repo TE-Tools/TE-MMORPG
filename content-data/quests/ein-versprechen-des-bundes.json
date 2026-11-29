@@ -1,0 +1,36 @@
+{
+  "id": "ein-versprechen-des-bundes",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt4-schweigende-weite",
+  "prerequisites": [
+    "glut-und-reif"
+  ],
+  "name": "Ein Versprechen des Bundes",
+  "level": 60,
+  "giver": "arn-ahle",
+  "turnIn": "halvard-esch",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "ashvar-der-ungebundene"
+    },
+    {
+      "type": "sprechen",
+      "npc": "hrimvar"
+    },
+    {
+      "type": "sprechen",
+      "npc": "halvard-esch"
+    }
+  ],
+  "text": {
+    "intro": "Die Letzte Glut und der Letzte Reif wollen nach Vaelmar, zu ihren Kindern. Und Ashvar und Hrimvar wollen nicht mehr an Feuer und Eis gebunden sein. Sprich mit beiden, und dann mit Halvard. Der Bund muss ihnen etwas versprechen.",
+    "done": "Einen eigenen Platz in Vaelmar. Ohne Bann, ohne Fesseln. Das verspreche ich im Namen des Bundes. Ob die Völker zustimmen, weiß ich nicht. Aber ein Versprechen ist ein Anfang."
+  },
+  "rewards": {
+    "xp": 34300,
+    "copper": 7200,
+    "items": []
+  }
+}

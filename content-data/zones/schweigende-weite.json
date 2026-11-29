@@ -1,0 +1,12 @@
+{
+  "id": "schweigende-weite",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Die Schweigende Weite",
+  "kind": "offen",
+  "levelRange": [
+    58,
+    60
+  ],
+  "description": "Die Andere Seite selbst: eine leere, stille Welt, die einmal voller Leben war. Ebenen aus grauer Asche, Wüsten aus Eis ohne Kälte, Ruinen von Städten aus Wolken. Über allem ein Himmel ohne Sterne."
+}

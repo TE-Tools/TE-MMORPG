@@ -1,0 +1,39 @@
+{
+  "id": "das-siegel-normal",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Das Siegel",
+  "category": "raids",
+  "points": 50,
+  "description": "Schließe den Hunger ein.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "das-siegel",
+      "boss": "waechter-der-weite"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "das-siegel",
+      "boss": "die-verzehrten"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "das-siegel",
+      "boss": "erinnerung-der-alten-welt"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "das-siegel",
+      "boss": "zaehne-des-hungers"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "das-siegel",
+      "boss": "der-hunger"
+    }
+  ],
+  "reward": {
+    "title": "Siegelschmied"
+  }
+}

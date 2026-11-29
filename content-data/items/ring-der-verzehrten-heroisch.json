@@ -1,0 +1,27 @@
+{
+  "id": "ring-der-verzehrten-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 74958,
+  "name": "Ring der Verzehrten (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Er ist schwer. Er trägt drei Namen. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 64,
+    "requiredLevel": 60,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 37,
+      "wucht": 18,
+      "eile": 18
+    },
+    "effect": {
+      "id": "drei-in-einem",
+      "text": "Jeder dritte Treffer trifft drei Ziele."
+    }
+  },
+  "heroicOf": "ring-der-verzehrten"
+}

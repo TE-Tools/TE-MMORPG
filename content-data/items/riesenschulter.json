@@ -1,0 +1,25 @@
+{
+  "id": "riesenschulter",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 57660,
+  "name": "Schulter eines Riesen",
+  "kind": "ausruestung",
+  "description": "Zu groß, und doch passt sie.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 62,
+    "requiredLevel": 60,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 574,
+    "stats": {
+      "staerke": 31,
+      "ausdauer": 40,
+      "standfestigkeit": 18
+    },
+    "armorType": "platte"
+  }
+}

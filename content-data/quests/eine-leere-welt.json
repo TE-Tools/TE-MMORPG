@@ -1,0 +1,38 @@
+{
+  "id": "eine-leere-welt",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt4-schweigende-weite",
+  "prerequisites": [
+    "in-die-schweigende-weite"
+  ],
+  "name": "Eine leere Welt",
+  "level": 58,
+  "giver": "arn-ahle",
+  "turnIn": "die-letzte-glut",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "schweigende-weite",
+      "place": "Aschenebene"
+    },
+    {
+      "type": "toeten",
+      "creature": "leerer-schatten",
+      "count": 8
+    },
+    {
+      "type": "sprechen",
+      "npc": "die-letzte-glut"
+    }
+  ],
+  "text": {
+    "intro": "Auf der Aschenebene glimmt etwas, kaum heller als die Asche. Die Schatten umkreisen es. Ich glaube, es lebt. Ich glaube, es wartet auf jemanden.",
+    "done": "Du trägst Ashvars Glut an der Hand. Du kennst meine Kinder. Dann bist du gekommen, um zu beenden, was die Kleinen aus Licht angefangen haben. Gut. Ich bin müde. Aber für das hier bin ich nicht zu müde."
+  },
+  "rewards": {
+    "xp": 49750,
+    "copper": 10092,
+    "items": []
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "robe-des-siegels-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 79872,
+  "name": "Robe des Siegels (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "In vier Farben gewebt. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 66,
+    "requiredLevel": 60,
+    "classes": [
+      "priester"
+    ],
+    "armor": 152,
+    "stats": {
+      "intellekt": 62,
+      "ausdauer": 42,
+      "eile": 35
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "robe-des-siegels"
+}

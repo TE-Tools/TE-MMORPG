@@ -1,0 +1,22 @@
+{
+  "id": "krone-der-siegelwahrer",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 73500,
+  "name": "Krone der Siegelwahrer",
+  "kind": "ausruestung",
+  "description": "Nur die, die den Hunger mythisch einschließen, tragen sie. Sie leuchtet in vier Farben, und am Rand glimmen Glut und Reif.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 70,
+    "requiredLevel": 60,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 57,
+      "wucht": 28,
+      "eile": 28
+    }
+  }
+}

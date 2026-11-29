@@ -1,0 +1,44 @@
+{
+  "id": "das-siegel-heroisch",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Heroisch: Das Siegel",
+  "category": "raids",
+  "points": 75,
+  "description": "Schließe den Hunger auf Heroisch ein.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "das-siegel",
+      "boss": "waechter-der-weite",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "das-siegel",
+      "boss": "die-verzehrten",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "das-siegel",
+      "boss": "erinnerung-der-alten-welt",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "das-siegel",
+      "boss": "zaehne-des-hungers",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "das-siegel",
+      "boss": "der-hunger",
+      "difficulty": "heroisch"
+    }
+  ],
+  "reward": {
+    "title": "Hüter der Weite"
+  }
+}

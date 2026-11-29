@@ -1,0 +1,10 @@
+{
+  "id": "aschestaub-der-alten-welt",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 150,
+  "name": "Asche der alten Welt",
+  "kind": "material",
+  "description": "Asche einer Welt, die einmal brannte. Sie ist nicht kalt. Sie ist nichts."
+}

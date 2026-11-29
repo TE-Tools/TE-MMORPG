@@ -1,0 +1,22 @@
+{
+  "id": "lied-der-alten-welt",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 69360,
+  "name": "Lied der alten Welt",
+  "kind": "ausruestung",
+  "description": "Ein Ring, in dem ein Lied gefangen ist. Man hört es nur in Stille.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 34,
+      "wucht": 17,
+      "eile": 17
+    }
+  }
+}

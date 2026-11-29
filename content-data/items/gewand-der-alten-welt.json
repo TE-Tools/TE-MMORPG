@@ -1,0 +1,25 @@
+{
+  "id": "gewand-der-alten-welt",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 13924,
+  "name": "Gewand der alten Welt",
+  "kind": "ausruestung",
+  "description": "Darin glimmt ein Muster, das niemand in Vaelmar kennt.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 59,
+    "requiredLevel": 57,
+    "classes": [
+      "priester"
+    ],
+    "armor": 137,
+    "stats": {
+      "intellekt": 33,
+      "ausdauer": 22,
+      "willenskraft": 18
+    },
+    "armorType": "stoff"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "riesenzahn-klinge-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 74958,
+  "name": "Riesenzahn-Klinge (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Aus dem Zahn eines Riesen geschliffen. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 64,
+    "requiredLevel": 60,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 67,
+      "ausdauer": 40,
+      "wucht": 26
+    },
+    "weapon": {
+      "min": 180,
+      "max": 269,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "drei-in-einem",
+      "text": "Jeder dritte Treffer trifft drei Ziele."
+    }
+  },
+  "heroicOf": "riesenzahn-klinge"
+}

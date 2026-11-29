@@ -1,0 +1,26 @@
+{
+  "id": "handschuhe-des-wolkensturzes-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 74958,
+  "name": "Handschuhe des Wolkensturzes (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Ihr Griff ist sanft und unerbittlich. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 64,
+    "requiredLevel": 60,
+    "classes": [
+      "priester"
+    ],
+    "armor": 103,
+    "stats": {
+      "intellekt": 42,
+      "ausdauer": 28,
+      "eile": 24
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "handschuhe-des-wolkensturzes"
+}

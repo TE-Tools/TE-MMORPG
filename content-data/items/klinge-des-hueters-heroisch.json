@@ -1,0 +1,35 @@
+{
+  "id": "klinge-des-hueters-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 74958,
+  "name": "Klinge des Hüters (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Sie hat eine Stadt beschützt, die es nicht mehr gibt. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 64,
+    "requiredLevel": 60,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 67,
+      "ausdauer": 40,
+      "wucht": 26
+    },
+    "weapon": {
+      "min": 180,
+      "max": 269,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "wolkenhueter",
+      "text": "Alle 60 s erhältst du 6 s lang einen Wolkenschild, der 20 % Schaden abfängt."
+    }
+  },
+  "heroicOf": "klinge-des-hueters"
+}

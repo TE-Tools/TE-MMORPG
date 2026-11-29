@@ -1,0 +1,14 @@
+{
+  "id": "schatten-aschenebene",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "schweigende-weite",
+  "creature": "leerer-schatten",
+  "position": {
+    "x": 500,
+    "y": 200,
+    "z": 0
+  },
+  "count": 10,
+  "wanderRadius": 150
+}

@@ -1,0 +1,14 @@
+{
+  "id": "siegel-hungerbrut",
+  "contentVersion": 1,
+  "respawnSeconds": 604800,
+  "zone": "das-siegel",
+  "creature": "hungerbrut",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "count": 20,
+  "wanderRadius": 40
+}

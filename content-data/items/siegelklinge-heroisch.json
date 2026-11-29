@@ -1,0 +1,35 @@
+{
+  "id": "siegelklinge-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 79872,
+  "name": "Siegelklinge (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Thorn hat sie aus dem Rest des Siegels geschmiedet. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 66,
+    "requiredLevel": 60,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 70,
+      "ausdauer": 42,
+      "wucht": 28
+    },
+    "weapon": {
+      "min": 185,
+      "max": 277,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "das-siegel",
+      "text": "Solange du lebst, erleiden Verbündete in 10 m 3 % weniger Schaden."
+    }
+  },
+  "heroicOf": "siegelklinge"
+}

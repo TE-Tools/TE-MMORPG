@@ -1,0 +1,25 @@
+{
+  "id": "handschuhe-der-zaehne",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 57660,
+  "name": "Handschuhe der Zähne",
+  "kind": "ausruestung",
+  "description": "Damit hält man fest, was gehalten werden muss.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 62,
+    "requiredLevel": 60,
+    "classes": [
+      "priester"
+    ],
+    "armor": 100,
+    "stats": {
+      "intellekt": 35,
+      "ausdauer": 23,
+      "willenskraft": 20
+    },
+    "armorType": "stoff"
+  }
+}

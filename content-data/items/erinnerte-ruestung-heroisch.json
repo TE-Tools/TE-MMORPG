@@ -1,0 +1,26 @@
+{
+  "id": "erinnerte-ruestung-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 74958,
+  "name": "Erinnerte Rüstung (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Sie war einmal die Rüstung eines Wesens aus Wolken. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 64,
+    "requiredLevel": 60,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 739,
+    "stats": {
+      "staerke": 47,
+      "ausdauer": 60,
+      "standfestigkeit": 26
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "erinnerte-ruestung"
+}

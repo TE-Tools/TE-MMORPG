@@ -1,0 +1,11 @@
+{
+  "id": "die-letzte-glut",
+  "contentVersion": 1,
+  "name": "Die Letzte Glut",
+  "title": "Eine Glut der alten Welt",
+  "zone": "schweigende-weite",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Ein uraltes Glutwesen, das auf der Anderen Seite blieb, als die Pfortenbauer die anderen retteten. Kaum noch heller als Asche."
+}

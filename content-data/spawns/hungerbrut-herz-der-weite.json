@@ -1,0 +1,14 @@
+{
+  "id": "hungerbrut-herz-der-weite",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "schweigende-weite",
+  "creature": "hungerbrut",
+  "position": {
+    "x": 2200,
+    "y": 1800,
+    "z": 0
+  },
+  "count": 12,
+  "wanderRadius": 130
+}

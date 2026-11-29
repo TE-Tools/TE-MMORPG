@@ -1,0 +1,30 @@
+{
+  "id": "schweigende-weite-nebenquests",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Wanderer der Weite",
+  "category": "quests",
+  "points": 10,
+  "description": "Schließe alle Nebenquests im Kapitel „Akt IV, Kapitel 13: Die Schweigende Weite“ ab.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "erinnerungen-sammeln"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "asche-der-alten-welt"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "die-letzten-riesen"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "ein-versprechen-des-bundes"
+    }
+  ],
+  "reward": {
+    "title": "Wanderer der Weite"
+  }
+}

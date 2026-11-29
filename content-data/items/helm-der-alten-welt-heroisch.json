@@ -1,0 +1,26 @@
+{
+  "id": "helm-der-alten-welt-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 74958,
+  "name": "Helm der alten Welt (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Die Form ist fremd. Er sitzt trotzdem. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 64,
+    "requiredLevel": 60,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 665,
+    "stats": {
+      "staerke": 60,
+      "ausdauer": 36,
+      "wucht": 24
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "helm-der-alten-welt"
+}

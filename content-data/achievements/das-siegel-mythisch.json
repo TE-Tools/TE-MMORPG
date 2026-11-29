@@ -1,0 +1,44 @@
+{
+  "id": "das-siegel-mythisch",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Mythisch: Das Siegel",
+  "category": "raids",
+  "points": 100,
+  "description": "Schließe den Hunger auf Mythisch ein.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "das-siegel",
+      "boss": "waechter-der-weite",
+      "difficulty": "mythisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "das-siegel",
+      "boss": "die-verzehrten",
+      "difficulty": "mythisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "das-siegel",
+      "boss": "erinnerung-der-alten-welt",
+      "difficulty": "mythisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "das-siegel",
+      "boss": "zaehne-des-hungers",
+      "difficulty": "mythisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "das-siegel",
+      "boss": "der-hunger",
+      "difficulty": "mythisch"
+    }
+  ],
+  "reward": {
+    "title": "der den Hunger einschloss"
+  }
+}

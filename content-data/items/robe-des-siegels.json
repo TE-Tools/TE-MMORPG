@@ -1,0 +1,25 @@
+{
+  "id": "robe-des-siegels",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 61440,
+  "name": "Robe des Siegels",
+  "kind": "ausruestung",
+  "description": "In vier Farben gewebt.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 64,
+    "requiredLevel": 60,
+    "classes": [
+      "priester"
+    ],
+    "armor": 148,
+    "stats": {
+      "intellekt": 52,
+      "ausdauer": 35,
+      "eile": 29
+    },
+    "armorType": "stoff"
+  }
+}

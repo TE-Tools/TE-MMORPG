@@ -1,0 +1,31 @@
+{
+  "id": "schild-des-siegels",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 61440,
+  "name": "Schild des Siegels",
+  "kind": "ausruestung",
+  "description": "Vier Farben, ein Schild.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 64,
+    "requiredLevel": 60,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 813,
+    "stats": {
+      "staerke": 22,
+      "ausdauer": 29,
+      "standfestigkeit": 13
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    }
+  }
+}

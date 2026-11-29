@@ -1,0 +1,26 @@
+{
+  "id": "beinkleid-des-eislieds-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 74958,
+  "name": "Beinkleid des Eislieds (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Es klingt, wenn man geht. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "beine",
+    "itemLevel": 64,
+    "requiredLevel": 60,
+    "classes": [
+      "priester"
+    ],
+    "armor": 148,
+    "stats": {
+      "intellekt": 60,
+      "ausdauer": 40,
+      "eile": 34
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "beinkleid-des-eislieds"
+}
