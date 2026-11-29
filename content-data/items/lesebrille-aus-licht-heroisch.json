@@ -1,0 +1,27 @@
+{
+  "id": "lesebrille-aus-licht-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 22006,
+  "name": "Kreis des Lesers (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Wer ihn trägt, liest schneller. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 48,
+    "requiredLevel": 46,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 23,
+      "wucht": 11,
+      "eile": 11
+    },
+    "effect": {
+      "id": "stilleregel",
+      "text": "Deine Unterbrechungen haben 20 % kürzere Abklingzeit."
+    }
+  },
+  "heroicOf": "lesebrille-aus-licht"
+}

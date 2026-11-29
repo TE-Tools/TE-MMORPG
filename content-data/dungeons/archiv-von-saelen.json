@@ -1,0 +1,146 @@
+{
+  "id": "archiv-von-saelen",
+  "contentVersion": 1,
+  "name": "Das Archiv von Saelen",
+  "zone": "archiv-von-saelen",
+  "chapter": "akt3-saelen",
+  "groupSize": {
+    "min": 5,
+    "max": 5
+  },
+  "difficulties": [
+    "normal",
+    "heroisch"
+  ],
+  "bosses": [
+    {
+      "id": "der-bibliothekar-aus-licht",
+      "name": "Der Bibliothekar aus Licht",
+      "story": "Der Hüter des Archivs. Er erstarrte, als er ein Buch zurückstellte, und hat es nie losgelassen.",
+      "mechanics": [
+        {
+          "id": "stilleregel",
+          "name": "Stilleregel",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Wer einen Zauber wirkt, während der Bibliothekar ‚Ruhe‘ ruft, wird kurz zum Schweigen gebracht."
+        },
+        {
+          "id": "fallende-regale",
+          "name": "Fallende Regale",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Regale aus Glas stürzen auf markierten Linien."
+        },
+        {
+          "id": "verlorene-seiten",
+          "name": "Verlorene Seiten",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Seiten aus Licht fliegen umher; jede, die nicht eingefangen wird, heilt den Bibliothekar."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "siegel-des-bibliothekars",
+          "glasregal-schild",
+          "handschuhe-des-lesers",
+          "lesebrille-aus-licht"
+        ],
+        "heroisch": [
+          "siegel-des-bibliothekars-heroisch",
+          "glasregal-schild-heroisch",
+          "handschuhe-des-lesers-heroisch",
+          "lesebrille-aus-licht-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "das-verbotene-kapitel",
+      "name": "Das Verbotene Kapitel",
+      "story": "Ein Buch über die Andere Seite, das so lange gelesen wurde, bis es selbst zu lesen begann.",
+      "mechanics": [
+        {
+          "id": "lesende-augen",
+          "name": "Lesende Augen",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Augen erscheinen am Boden; wer darin steht, wird gelesen und erleidet Schaden über Zeit."
+        },
+        {
+          "id": "wortstrudel",
+          "name": "Wortstrudel",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Ein Wirbel aus Worten zieht Spieler zur Mitte."
+        },
+        {
+          "id": "das-buch-liest-dich",
+          "name": "Das Buch liest dich",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Ein Spieler wird gelesen; seine Fähigkeiten erscheinen als Zauber des Buches gegen die Gruppe."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "blatt-des-verbotenen-kapitels",
+          "einband-panzer",
+          "robe-der-gelesenen",
+          "lesezeichen-aus-licht"
+        ],
+        "heroisch": [
+          "blatt-des-verbotenen-kapitels-heroisch",
+          "einband-panzer-heroisch",
+          "robe-der-gelesenen-heroisch",
+          "lesezeichen-aus-licht-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "der-archivwaechter",
+      "name": "Der Archivwächter",
+      "story": "Der Wächter der innersten Kammer, in der die Pfortenbauer ihre Schuld niederschrieben.",
+      "mechanics": [
+        {
+          "id": "wahrheitsstrahl",
+          "name": "Wahrheitsstrahl",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Ein Strahl dreht sich langsam durch den Raum."
+        },
+        {
+          "id": "schuldspruch",
+          "name": "Schuldspruch",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Stapelnde Schwächung auf dem Tank; Tankwechsel nötig."
+        },
+        {
+          "id": "die-ganze-wahrheit",
+          "name": "Die ganze Wahrheit",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Bei 25 % füllt sich der Raum mit Licht; nur hinter Säulen ist man sicher, und die Säulen brechen nacheinander."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "klinge-der-wahrheit",
+          "helm-des-archivwaechters",
+          "stab-der-schuld",
+          "beinkleid-des-archivs"
+        ],
+        "heroisch": [
+          "klinge-der-wahrheit-heroisch",
+          "helm-des-archivwaechters-heroisch",
+          "stab-der-schuld-heroisch",
+          "beinkleid-des-archivs-heroisch"
+        ],
+        "mythisch": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "handschuhe-des-lesers-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 22006,
+  "name": "Handschuhe des Lesers (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Damit hinterlässt man keine Spuren auf Licht. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 48,
+    "requiredLevel": 46,
+    "classes": [
+      "priester"
+    ],
+    "armor": 79,
+    "stats": {
+      "intellekt": 26,
+      "ausdauer": 17,
+      "willenskraft": 14
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "handschuhe-des-lesers"
+}

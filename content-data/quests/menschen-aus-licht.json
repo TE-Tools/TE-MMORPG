@@ -1,0 +1,33 @@
+{
+  "id": "menschen-aus-licht",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt3-saelen",
+  "prerequisites": [
+    "die-glaeserne-stadt"
+  ],
+  "name": "Menschen aus Licht",
+  "level": 42,
+  "giver": "tessa-gruen",
+  "turnIn": "ilyra-lichtecho",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "saelen",
+      "place": "Platz der Erstarrten"
+    },
+    {
+      "type": "sprechen",
+      "npc": "ilyra-lichtecho"
+    }
+  ],
+  "text": {
+    "intro": "Auf dem Platz der Erstarrten steht eine Frau aus Licht, die Hand ausgestreckt, als rufe sie jemanden. Neben ihr ein Chronikstein. Berühre ihn. Und erzähl mir alles.",
+    "done": "… Wer bist du? Wo sind die anderen? Meine Erinnerungen sind zerbrochen. Sie fliegen durch die Stadt wie Glas im Wind. Bring sie mir zurück, und ich erzähle dir, was geschehen ist."
+  },
+  "rewards": {
+    "xp": 52900,
+    "copper": 5292,
+    "items": []
+  }
+}

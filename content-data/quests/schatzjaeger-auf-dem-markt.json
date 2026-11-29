@@ -1,0 +1,27 @@
+{
+  "id": "schatzjaeger-auf-dem-markt",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt3-saelen",
+  "prerequisites": [],
+  "name": "Schatzjäger auf dem Markt",
+  "level": 42,
+  "giver": "marten-holm",
+  "turnIn": "marten-holm",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "schatzjaeger",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Schatzjäger plündern den Gläsernen Markt. Sie brechen den Echos die Lichter aus den Händen. Das muss aufhören. Egal, aus welchem Volk sie kommen.",
+    "done": "Ruhe auf dem Markt. Ich habe den Expeditionen geschrieben: Wer plündert, fliegt aus Brückenkopf. Alle vier haben zugestimmt. Zum ersten Mal."
+  },
+  "rewards": {
+    "xp": 35300,
+    "copper": 3528,
+    "items": []
+  }
+}

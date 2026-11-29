@@ -1,0 +1,14 @@
+{
+  "id": "lichtsplitter-platz",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "saelen",
+  "creature": "lichtsplitter",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 100
+  },
+  "count": 10,
+  "wanderRadius": 130
+}

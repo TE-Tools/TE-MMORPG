@@ -1,0 +1,10 @@
+{
+  "id": "chronikscherbe",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 0,
+  "name": "Chronikscherbe",
+  "kind": "quest",
+  "description": "Eine Scherbe eines Chroniksteins. Wer sie hält, sieht kurz eine fremde Erinnerung."
+}

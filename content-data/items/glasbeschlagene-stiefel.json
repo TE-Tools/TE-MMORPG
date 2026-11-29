@@ -1,0 +1,25 @@
+{
+  "id": "glasbeschlagene-stiefel",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 6724,
+  "name": "Glasbeschlagene Stiefel",
+  "kind": "ausruestung",
+  "description": "Mit Sohlen aus lebendem Glas. Sie wachsen mit.",
+  "equipment": {
+    "slot": "fuesse",
+    "itemLevel": 41,
+    "requiredLevel": 39,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 344,
+    "stats": {
+      "staerke": 18,
+      "ausdauer": 11,
+      "wucht": 7
+    },
+    "armorType": "platte"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "saelen",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Saelen, die Gläserne Stadt",
+  "kind": "offen",
+  "levelRange": [
+    40,
+    45
+  ],
+  "description": "Eine Stadt der Pfortenbauer, im Moment des Pfortenfalls erstarrt. Türme aus Glas, Kanäle aus Licht, und auf den Plätzen Menschen aus Licht, mitten in der Bewegung eingefroren. Am Rand liegt Brückenkopf, die neutrale Siedlung des Bundes."
+}

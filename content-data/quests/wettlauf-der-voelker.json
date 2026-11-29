@@ -1,0 +1,44 @@
+{
+  "id": "wettlauf-der-voelker",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt3-saelen",
+  "prerequisites": [
+    "die-glaeserne-stadt"
+  ],
+  "name": "Wettlauf der Völker",
+  "level": 42,
+  "giver": "tessa-gruen",
+  "turnIn": "tessa-gruen",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "saelen",
+      "place": "Lager der Sternwacht"
+    },
+    {
+      "type": "erreichen",
+      "zone": "saelen",
+      "place": "Lager der Velthari"
+    },
+    {
+      "type": "erreichen",
+      "zone": "saelen",
+      "place": "Lager der Kharun"
+    },
+    {
+      "type": "erreichen",
+      "zone": "saelen",
+      "place": "Grabung der Durgen"
+    }
+  ],
+  "text": {
+    "intro": "Jede Expedition sammelt Wissen und versteckt es vor den anderen. Gehen Sie zu allen vier Lagern und fragen Sie, was sie gefunden haben. Sagen Sie, der Bund will es wissen. Sie werden Ihnen mehr erzählen als mir.",
+    "done": "Die Velthari haben Pflanzen aus Glas gefunden, die Kharun singende Steine, die Durgen eine zweite Stadt unter dieser. Und wir eine Bibliothek. Zusammen ergibt das ein Bild. Getrennt nichts."
+  },
+  "rewards": {
+    "xp": 35300,
+    "copper": 3528,
+    "items": []
+  }
+}

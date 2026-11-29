@@ -1,0 +1,25 @@
+{
+  "id": "echohueter-robe",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 7744,
+  "name": "Robe des Echohüters",
+  "kind": "ausruestung",
+  "description": "Für die, die die Lichtechos beschützen.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 44,
+    "requiredLevel": 42,
+    "classes": [
+      "priester"
+    ],
+    "armor": 105,
+    "stats": {
+      "intellekt": 25,
+      "ausdauer": 17,
+      "willenskraft": 14
+    },
+    "armorType": "stoff"
+  }
+}

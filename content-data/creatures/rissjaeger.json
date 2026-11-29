@@ -1,0 +1,22 @@
+{
+  "id": "rissjaeger",
+  "contentVersion": 1,
+  "activity": "nacht",
+  "idleActions": [
+    "schnueffeln",
+    "lauern",
+    "verschwinden"
+  ],
+  "loot": [],
+  "name": "Rissjäger",
+  "levelRange": [
+    43,
+    45
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 1,
+    "max": 2
+  },
+  "description": "Hagere Wesen der Anderen Seite, die durch die Risse am Stadtrand kommen und Lichtechos fressen."
+}

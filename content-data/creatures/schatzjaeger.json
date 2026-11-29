@@ -1,0 +1,27 @@
+{
+  "id": "schatzjaeger",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "graben",
+    "wache-halten",
+    "streiten"
+  ],
+  "loot": [
+    {
+      "item": "pfortengold-muenze",
+      "chance": 0.3
+    }
+  ],
+  "name": "Schatzjäger",
+  "levelRange": [
+    41,
+    43
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 2,
+    "max": 3
+  },
+  "description": "Plünderer aus allen Völkern, die Saelen ausrauben, bevor die Expeditionen es verstehen."
+}

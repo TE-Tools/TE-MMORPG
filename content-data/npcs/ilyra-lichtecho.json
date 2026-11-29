@@ -1,0 +1,11 @@
+{
+  "id": "ilyra-lichtecho",
+  "contentVersion": 1,
+  "name": "Ilyra",
+  "title": "Ein Lichtecho",
+  "zone": "saelen",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Eine Pfortenbauerin aus Licht, auf dem Platz der Erstarrten eingefroren. Für wenige Augenblicke kann sie sprechen, wenn man einen Chronikstein berührt."
+}

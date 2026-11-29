@@ -1,0 +1,34 @@
+{
+  "id": "unter-der-stadt",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt3-saelen",
+  "prerequisites": [
+    "brueckenkopf-bauen"
+  ],
+  "name": "Unter der Stadt",
+  "level": 44,
+  "giver": "grimma-schachtgrund",
+  "turnIn": "grimma-schachtgrund",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "saelen",
+      "place": "Grabung der Durgen"
+    },
+    {
+      "type": "erreichen",
+      "zone": "saelen",
+      "place": "Untere Stadt"
+    }
+  ],
+  "text": {
+    "intro": "Unter Saelen liegt eine ältere Stadt. Und dort ist alles kaputt, als hätte etwas sie gefressen. Komm mit hinunter. Allein ist mir das unheimlich. Ich bin eine Durgin. Mir ist nichts unheimlich. Aber dort schon.",
+    "done": "Siehst du die Spuren an den Wänden? Wie Zähne. Saelen wurde auf den Resten einer Stadt gebaut, die der Hunger schon einmal geholt hat. Die Pfortenbauer wussten das. Und haben trotzdem weitergeforscht."
+  },
+  "rewards": {
+    "xp": 36950,
+    "copper": 3872,
+    "items": []
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "einband-panzer",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 16928,
+  "name": "Einbandpanzer",
+  "kind": "ausruestung",
+  "description": "Gebunden wie ein Buch. Die Schließen halten.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 46,
+    "requiredLevel": 44,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 545,
+    "stats": {
+      "staerke": 24,
+      "ausdauer": 31,
+      "standfestigkeit": 14
+    },
+    "armorType": "platte"
+  }
+}

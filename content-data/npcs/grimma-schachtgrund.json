@@ -1,0 +1,12 @@
+{
+  "id": "grimma-schachtgrund",
+  "contentVersion": 1,
+  "name": "Grimma Schachtgrund",
+  "title": "Expedition der Durgen",
+  "zone": "saelen",
+  "roles": [
+    "questgeber",
+    "haendler"
+  ],
+  "description": "Eine Durgen-Grabmeisterin, die unter Saelen nach den Fundamenten sucht. Handelt nebenbei mit allem, was sie ausgräbt."
+}

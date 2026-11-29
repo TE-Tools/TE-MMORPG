@@ -1,0 +1,29 @@
+{
+  "id": "siegel-des-bibliothekars-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 22006,
+  "name": "Siegel des Bibliothekars (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Ein Buch, das nie aufhört, sich selbst zu schreiben. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 48,
+    "requiredLevel": 46,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 20,
+      "ausdauer": 13,
+      "eile": 11
+    },
+    "effect": {
+      "id": "stilleregel",
+      "text": "Deine Unterbrechungen haben 20 % kürzere Abklingzeit."
+    }
+  },
+  "heroicOf": "siegel-des-bibliothekars"
+}

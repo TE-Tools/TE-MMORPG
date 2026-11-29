@@ -1,0 +1,11 @@
+{
+  "id": "faelan-nebeltau",
+  "contentVersion": 1,
+  "name": "Faelan Nebeltau",
+  "title": "Expedition der Velthari",
+  "zone": "saelen",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Ein Velthari-Kundschafter, der die Glastürme vermisst. Ilvaens Neffe, stolz darauf, dass er einmal einen Menschen nicht für einen Holzfäller hielt."
+}

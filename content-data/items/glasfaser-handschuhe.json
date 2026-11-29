@@ -1,0 +1,25 @@
+{
+  "id": "glasfaser-handschuhe",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 6724,
+  "name": "Glasfaser-Handschuhe",
+  "kind": "ausruestung",
+  "description": "Durchsichtig, aber wärmer als Wolle.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 41,
+    "requiredLevel": 39,
+    "classes": [
+      "priester"
+    ],
+    "armor": 69,
+    "stats": {
+      "intellekt": 16,
+      "ausdauer": 11,
+      "willenskraft": 9
+    },
+    "armorType": "stoff"
+  }
+}

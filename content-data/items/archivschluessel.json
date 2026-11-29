@@ -1,0 +1,10 @@
+{
+  "id": "archivschluessel",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 0,
+  "name": "Schlüssel des Archivs",
+  "kind": "quest",
+  "description": "Ein Schlüssel aus Licht, der nur in der Hand eines Lebenden fest bleibt."
+}

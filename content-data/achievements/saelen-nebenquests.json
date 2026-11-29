@@ -1,0 +1,42 @@
+{
+  "id": "saelen-nebenquests",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Freund der Echos",
+  "category": "quests",
+  "points": 10,
+  "description": "Schließe alle Nebenquests im Kapitel „Akt III, Kapitel 9: Saelen“ ab.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "glasspinnen"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "brueckenkopf-bauen"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "schatzjaeger-auf-dem-markt"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "jaeger-der-echos"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "ilyras-letzte-sekunde"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "wettlauf-der-voelker"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "unter-der-stadt"
+    }
+  ],
+  "reward": {
+    "title": "Freund der Echos"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "robe-der-gelesenen-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 22006,
+  "name": "Robe der Gelesenen (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Darauf erscheinen Sätze, die du gerade gedacht hast. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 48,
+    "requiredLevel": 46,
+    "classes": [
+      "priester"
+    ],
+    "armor": 113,
+    "stats": {
+      "intellekt": 37,
+      "ausdauer": 25,
+      "eile": 20
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "robe-der-gelesenen"
+}

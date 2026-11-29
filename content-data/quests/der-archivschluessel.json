@@ -1,0 +1,39 @@
+{
+  "id": "der-archivschluessel",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt3-saelen",
+  "prerequisites": [
+    "scherben-der-erinnerung"
+  ],
+  "name": "Der Archivschlüssel",
+  "level": 44,
+  "giver": "ilyra-lichtecho",
+  "turnIn": "tessa-gruen",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "saelen",
+      "place": "Archivstraße"
+    },
+    {
+      "type": "toeten",
+      "creature": "erstarrter-waechter",
+      "count": 6
+    },
+    {
+      "type": "sammeln",
+      "item": "archivschluessel",
+      "count": 1
+    }
+  ],
+  "text": {
+    "intro": "Die Wächter in der Archivstraße sind mitten im Schritt erstarrt. Einer trägt den Schlüssel. Wenn sie erwachen, denken sie, es ist noch der Tag des Pfortenfalls. Sei ihnen nicht böse.",
+    "done": "Der Schlüssel. Er bleibt nur in Ihrer Hand fest, nicht in meiner. Seltsam. … Oder nicht seltsam. Vielleicht weiß das Archiv, wem es sich öffnen soll."
+  },
+  "rewards": {
+    "xp": 55450,
+    "copper": 5808,
+    "items": []
+  }
+}

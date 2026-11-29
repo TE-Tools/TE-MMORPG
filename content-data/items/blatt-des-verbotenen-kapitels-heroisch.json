@@ -1,0 +1,35 @@
+{
+  "id": "blatt-des-verbotenen-kapitels-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 22006,
+  "name": "Klinge des Verbotenen Kapitels (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Auf der Klinge stehen Worte, die man nicht lesen sollte. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 48,
+    "requiredLevel": 46,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 42,
+      "ausdauer": 25,
+      "wucht": 17
+    },
+    "weapon": {
+      "min": 136,
+      "max": 204,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "verbotenes-wissen",
+      "text": "Alle 30 s ist dein nächster Zauber oder Angriff um 25 % stärker."
+    }
+  },
+  "heroicOf": "blatt-des-verbotenen-kapitels"
+}

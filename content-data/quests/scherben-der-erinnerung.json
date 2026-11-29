@@ -1,0 +1,34 @@
+{
+  "id": "scherben-der-erinnerung",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt3-saelen",
+  "prerequisites": [
+    "menschen-aus-licht"
+  ],
+  "name": "Scherben der Erinnerung",
+  "level": 43,
+  "giver": "ilyra-lichtecho",
+  "turnIn": "ilyra-lichtecho",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "lichtsplitter",
+      "count": 8
+    },
+    {
+      "type": "sammeln",
+      "item": "chronikscherbe",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Die wilden Lichter in den Straßen sind meine Erinnerungen, und die von allen hier. Fang sie ein. Vorsichtig. Manche tun weh.",
+    "done": "Ich erinnere mich. Wir haben auf der Anderen Seite geforscht, lange vor dem Pfortenfall. Es war eine Welt wie unsere. Voller Leben. Und dann haben wir gesehen, was sie leer gefressen hatte. Und es hat uns gesehen. Im Archiv steht alles. Der Schlüssel liegt bei den Wächtern."
+  },
+  "rewards": {
+    "xp": 54200,
+    "copper": 5547,
+    "items": []
+  }
+}

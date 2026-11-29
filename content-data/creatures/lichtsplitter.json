@@ -1,0 +1,23 @@
+{
+  "id": "lichtsplitter",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "flackern",
+    "zittern"
+  ],
+  "loot": [
+    {
+      "item": "chronikscherbe",
+      "chance": 0.6,
+      "quest": "scherben-der-erinnerung"
+    }
+  ],
+  "name": "Lichtsplitter",
+  "levelRange": [
+    41,
+    43
+  ],
+  "behavior": "aggressiv",
+  "description": "Zerbrochene Erinnerungen, die als wildes Licht durch die Straßen irren."
+}

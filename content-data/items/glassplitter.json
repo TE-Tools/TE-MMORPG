@@ -1,0 +1,10 @@
+{
+  "id": "glassplitter",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 60,
+  "name": "Lebendes Glas",
+  "kind": "material",
+  "description": "Ein Splitter aus Saelens Glas. Wenn man ihn einpflanzt, wächst er langsam."
+}

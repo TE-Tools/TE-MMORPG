@@ -1,0 +1,23 @@
+{
+  "id": "erstarrter-waechter",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "stillstehen",
+    "aufwachen"
+  ],
+  "loot": [
+    {
+      "item": "archivschluessel",
+      "chance": 0.4,
+      "quest": "der-archivschluessel"
+    }
+  ],
+  "name": "Erstarrter Wächter",
+  "levelRange": [
+    42,
+    44
+  ],
+  "behavior": "revierhaft",
+  "description": "Wächter aus Licht, die mitten im Schritt erstarrt sind und erwachen, wenn man ihnen zu nahe kommt."
+}

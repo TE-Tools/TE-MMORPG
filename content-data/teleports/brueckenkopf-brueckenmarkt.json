@@ -1,0 +1,9 @@
+{
+  "id": "brueckenkopf-brueckenmarkt",
+  "contentVersion": 1,
+  "name": "Teleport zum Brückenmarkt",
+  "npc": "marten-holm",
+  "from": "saelen",
+  "to": "hohe-mark",
+  "costCopper": 1500
+}

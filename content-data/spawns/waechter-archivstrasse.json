@@ -1,0 +1,14 @@
+{
+  "id": "waechter-archivstrasse",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "saelen",
+  "creature": "erstarrter-waechter",
+  "position": {
+    "x": 1500,
+    "y": -500,
+    "z": 100
+  },
+  "count": 7,
+  "wanderRadius": 100
+}

@@ -1,0 +1,35 @@
+{
+  "id": "stab-der-schuld-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 22006,
+  "name": "Stab der Schuld (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Die Pfortenbauer haben ihre Schuld hineingeschrieben. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 48,
+    "requiredLevel": 46,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 37,
+      "ausdauer": 25,
+      "willenskraft": 20
+    },
+    "weapon": {
+      "min": 73,
+      "max": 109,
+      "speed": 3,
+      "kind": "stab"
+    },
+    "effect": {
+      "id": "wahrheit",
+      "text": "Gegner, die du triffst, können 4 s lang nicht unsichtbar werden oder fliehen."
+    }
+  },
+  "heroicOf": "stab-der-schuld"
+}

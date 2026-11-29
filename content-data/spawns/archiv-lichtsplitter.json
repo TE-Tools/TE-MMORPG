@@ -1,0 +1,14 @@
+{
+  "id": "archiv-lichtsplitter",
+  "contentVersion": 1,
+  "respawnSeconds": 7200,
+  "zone": "archiv-von-saelen",
+  "creature": "lichtsplitter",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "count": 10,
+  "wanderRadius": 25
+}

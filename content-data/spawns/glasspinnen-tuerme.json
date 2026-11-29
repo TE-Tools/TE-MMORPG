@@ -1,0 +1,14 @@
+{
+  "id": "glasspinnen-tuerme",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "saelen",
+  "creature": "glasspinne",
+  "position": {
+    "x": 800,
+    "y": 600,
+    "z": 100
+  },
+  "count": 10,
+  "wanderRadius": 120
+}

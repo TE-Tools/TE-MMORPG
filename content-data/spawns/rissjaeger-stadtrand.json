@@ -1,0 +1,14 @@
+{
+  "id": "rissjaeger-stadtrand",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "saelen",
+  "creature": "rissjaeger",
+  "position": {
+    "x": 2500,
+    "y": 1500,
+    "z": 100
+  },
+  "count": 6,
+  "wanderRadius": 150
+}

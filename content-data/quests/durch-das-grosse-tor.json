@@ -1,0 +1,32 @@
+{
+  "id": "durch-das-grosse-tor",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt3-saelen",
+  "prerequisites": [
+    "die-halle-des-stillen-rats"
+  ],
+  "name": "Durch das große Tor",
+  "level": 40,
+  "giver": "halvard-esch",
+  "turnIn": "marten-holm",
+  "objectives": [
+    {
+      "type": "teleportieren",
+      "teleport": "brueckenmarkt-brueckenkopf"
+    },
+    {
+      "type": "sprechen",
+      "npc": "marten-holm"
+    }
+  ],
+  "text": {
+    "intro": "Hinter dem Tor liegt das Land der Pfortenbauer. Jedes Volk schickt Expeditionen, und jedes will zuerst dort sein. Der Bund hat eine Siedlung gegründet: Brückenkopf. Marten Holm führt sie. Ysolde öffnet dir den Kreis.",
+    "done": "Willkommen am Ende der Welt. Oder am Anfang, je nachdem, wen du fragst. Komm, ich zeige dir die Stadt. Sie heißt Saelen, und sie ist aus Glas."
+  },
+  "rewards": {
+    "xp": 50400,
+    "copper": 4800,
+    "items": []
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "akt3-saelen",
+  "contentVersion": 1,
+  "name": "Akt III, Kapitel 9: Saelen, die Gläserne Stadt",
+  "act": "akt-3",
+  "race": "mensch-aldren",
+  "levelRange": [
+    40,
+    45
+  ],
+  "zones": [
+    "saelen",
+    "archiv-von-saelen"
+  ],
+  "mainQuests": [
+    "durch-das-grosse-tor",
+    "die-glaeserne-stadt",
+    "menschen-aus-licht",
+    "scherben-der-erinnerung",
+    "der-archivschluessel",
+    "das-archiv-von-saelen"
+  ],
+  "climaxDungeon": "archiv-von-saelen",
+  "chronicleHint": "Die Pfortenbauer kannten die Andere Seite lange vor dem Pfortenfall. Sie haben dort geforscht, und sie selbst haben die Tür geöffnet, durch die der Hunger kam.",
+  "summary": "Hinter dem großen Tor liegt Saelen, eine Stadt aus Glas, erstarrt im Moment des Pfortenfalls. Das Lichtecho Ilyra und das Archiv der Stadt enthüllen, dass die Pfortenbauer die Andere Seite selbst geöffnet haben.",
+  "cutscenes": [
+    {
+      "id": "szene-saelen",
+      "name": "Die Gläserne Stadt",
+      "trigger": {
+        "type": "ort-erreicht",
+        "zone": "saelen",
+        "place": "Gläserner Markt"
+      },
+      "group": false,
+      "summary": "Der Charakter betritt den Markt. Hunderte Menschen aus Licht, erstarrt mitten im Handeln, im Lachen, im Laufen. Ein Kind aus Licht hält einen Ball, der nie fallen wird."
+    },
+    {
+      "id": "szene-die-schuld",
+      "name": "Die Schuld der Pfortenbauer",
+      "trigger": {
+        "type": "boss-besiegt",
+        "dungeon": "archiv-von-saelen",
+        "boss": "der-archivwaechter"
+      },
+      "group": true,
+      "summary": "In der innersten Kammer leuchtet eine Wand voller Schrift auf. Tessa liest vor, mit zitternder Stimme: „Wir haben die Tür geöffnet. Wir allein. Möge man uns vergeben, wenn man uns findet.“"
+    }
+  ]
+}

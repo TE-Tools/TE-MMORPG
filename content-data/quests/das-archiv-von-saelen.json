@@ -1,0 +1,28 @@
+{
+  "id": "das-archiv-von-saelen",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt3-saelen",
+  "prerequisites": [
+    "der-archivschluessel"
+  ],
+  "name": "Das Archiv von Saelen",
+  "level": 45,
+  "giver": "tessa-gruen",
+  "turnIn": "marten-holm",
+  "objectives": [
+    {
+      "type": "dungeon-betreten",
+      "dungeon": "archiv-von-saelen"
+    }
+  ],
+  "text": {
+    "intro": "Das Archiv von Saelen. Jede Erinnerung der Stadt ist dort gespeichert. Und Ilyra sagt, auch das, was die Pfortenbauer über die Andere Seite wussten. Gehen Sie hinein. Ich komme mit, wenn Sie mich lassen.",
+    "done": "Tessa sitzt seit Stunden auf den Stufen und sagt nichts. Sie hat gelesen, was die Pfortenbauer taten: Sie haben die Tür zur Anderen Seite selbst geöffnet. Aus Neugier. Und der Hunger kam hindurch. Es gibt noch einen Ort, an dem man mehr erfährt: die Gärten von Ondar."
+  },
+  "rewards": {
+    "xp": 56700,
+    "copper": 6075,
+    "items": []
+  }
+}

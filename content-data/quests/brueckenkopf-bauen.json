@@ -1,0 +1,37 @@
+{
+  "id": "brueckenkopf-bauen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt3-saelen",
+  "prerequisites": [],
+  "name": "Brückenkopf bauen",
+  "level": 41,
+  "giver": "grimma-schachtgrund",
+  "turnIn": "marten-holm",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "glassplitter",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Marten will eine Mauer um Brückenkopf. Aus Glas! Wer baut eine Mauer aus Glas? Die Pfortenbauer, offenbar. Bring mir lebendes Glas von den Spinnen, ich pflanze es ein.",
+    "done": "Sie wächst! Langsam, aber sie wächst. In zehn Jahren haben wir eine Mauer. In hundert eine Stadt."
+  },
+  "rewards": {
+    "xp": 34450,
+    "copper": 3362,
+    "items": [],
+    "choice": [
+      {
+        "item": "glasbeschlagene-stiefel",
+        "count": 1
+      },
+      {
+        "item": "glasfaser-handschuhe",
+        "count": 1
+      }
+    ]
+  }
+}

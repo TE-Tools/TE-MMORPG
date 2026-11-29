@@ -1,0 +1,26 @@
+{
+  "id": "ilyra-lichtecho",
+  "contentVersion": 1,
+  "npc": "ilyra-lichtecho",
+  "greetings": [
+    {
+      "text": "… Wer bist du? Wo sind die anderen? Warum ist es so still?"
+    },
+    {
+      "text": "Ich erinnere mich jetzt. An alles. Das ist nicht leicht, für eine, die nur aus Erinnerung besteht.",
+      "when": {
+        "after": [
+          "scherben-der-erinnerung"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Wir haben Türen gebaut, überallhin. Und dann eine, hinter der etwas wartete. Wir dachten, es sei Wissen."
+    },
+    {
+      "text": "In der letzten Sekunde, bevor alles erstarrte, habe ich meine Tochter gerufen. Sie hat nicht geantwortet. Ich weiß nicht, ob sie auf dieser Seite war."
+    }
+  ]
+}

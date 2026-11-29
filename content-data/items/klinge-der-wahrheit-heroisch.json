@@ -1,0 +1,35 @@
+{
+  "id": "klinge-der-wahrheit-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 22006,
+  "name": "Klinge der Wahrheit (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Sie lügt nie. Klingen lügen ohnehin nicht. Aber diese betont es. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "haupthand",
+    "itemLevel": 48,
+    "requiredLevel": 46,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 17,
+      "ausdauer": 23,
+      "standfestigkeit": 10
+    },
+    "weapon": {
+      "min": 67,
+      "max": 101,
+      "speed": 2.4,
+      "kind": "einhand"
+    },
+    "effect": {
+      "id": "wahrheit",
+      "text": "Gegner, die du triffst, können 4 s lang nicht unsichtbar werden oder fliehen."
+    }
+  },
+  "heroicOf": "klinge-der-wahrheit"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "glasspinnen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt3-saelen",
+  "prerequisites": [],
+  "name": "Netze zwischen den Türmen",
+  "level": 40,
+  "giver": "faelan-nebeltau",
+  "turnIn": "faelan-nebeltau",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "glasspinne",
+      "count": 10
+    }
+  ],
+  "text": {
+    "intro": "Die Glasspinnen haben meinen Messfaden durchgebissen. Dreimal. Ich hasse Spinnen. Velthari dürfen das nicht sagen. Ich sage es trotzdem.",
+    "done": "Danke. Jetzt kann ich messen. Der Nordturm ist übrigens zwei Hand breit gewachsen, seit wir hier sind."
+  },
+  "rewards": {
+    "xp": 33600,
+    "copper": 3200,
+    "items": []
+  }
+}

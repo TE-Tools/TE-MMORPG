@@ -1,0 +1,15 @@
+{
+  "id": "ilyras-tochter",
+  "contentVersion": 1,
+  "hidden": true,
+  "name": "Sie blieb dahinter",
+  "category": "quests",
+  "points": 5,
+  "description": "Finde heraus, was aus Ilyras Tochter wurde.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "ilyras-letzte-sekunde"
+    }
+  ]
+}

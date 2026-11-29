@@ -1,0 +1,26 @@
+{
+  "id": "einband-panzer-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 22006,
+  "name": "Einbandpanzer (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Gebunden wie ein Buch. Die Schließen halten. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 48,
+    "requiredLevel": 46,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 566,
+    "stats": {
+      "staerke": 29,
+      "ausdauer": 37,
+      "standfestigkeit": 17
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "einband-panzer"
+}

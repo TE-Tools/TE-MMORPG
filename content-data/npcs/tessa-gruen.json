@@ -1,0 +1,11 @@
+{
+  "id": "tessa-gruen",
+  "contentVersion": 1,
+  "name": "Archivarin Tessa Grün",
+  "title": "Sternwacht, Expedition Aldren",
+  "zone": "saelen",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Elwines beste Schülerin, die das Archiv von Saelen erforschen will. Verehrt die Pfortenbauer und ist von dem, was sie findet, zunehmend erschüttert."
+}

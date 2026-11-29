@@ -1,0 +1,33 @@
+{
+  "id": "die-glaeserne-stadt",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt3-saelen",
+  "prerequisites": [
+    "durch-das-grosse-tor"
+  ],
+  "name": "Die Gläserne Stadt",
+  "level": 41,
+  "giver": "marten-holm",
+  "turnIn": "tessa-gruen",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "saelen",
+      "place": "Gläserner Markt"
+    },
+    {
+      "type": "sprechen",
+      "npc": "tessa-gruen"
+    }
+  ],
+  "text": {
+    "intro": "Geh über den Gläsernen Markt. Sieh dir die Menschen aus Licht an. Dann such Tessa Grün, die Archivarin der Sternwacht. Sie redet schon seit drei Tagen davon, dass sie dich braucht.",
+    "done": "Endlich! Die Echos auf dem Platz der Erstarrten, manche von ihnen können sprechen, wenn man einen Chronikstein berührt. Nur ganz kurz. Ich traue mich nicht. Sie schon?"
+  },
+  "rewards": {
+    "xp": 51650,
+    "copper": 5043,
+    "items": []
+  }
+}

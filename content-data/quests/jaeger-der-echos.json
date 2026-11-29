@@ -1,0 +1,44 @@
+{
+  "id": "jaeger-der-echos",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt3-saelen",
+  "prerequisites": [
+    "menschen-aus-licht"
+  ],
+  "name": "Jäger der Echos",
+  "level": 44,
+  "giver": "faelan-nebeltau",
+  "turnIn": "faelan-nebeltau",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "saelen",
+      "place": "Stadtrand"
+    },
+    {
+      "type": "toeten",
+      "creature": "rissjaeger",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Nachts kommen Rissjäger an den Stadtrand und fressen die Lichtechos. Ilyra hat Angst. Ein Echo, das Angst hat. Ich wusste nicht, dass das geht.",
+    "done": "Die Echos am Rand leuchten heller, seit die Jäger fort sind. Vielleicht ist das Dank. Vielleicht Erleichterung."
+  },
+  "rewards": {
+    "xp": 36950,
+    "copper": 3872,
+    "items": [],
+    "choice": [
+      {
+        "item": "rissjaeger-schulterplatten",
+        "count": 1
+      },
+      {
+        "item": "echohueter-robe",
+        "count": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "beinkleid-des-archivs",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 16928,
+  "name": "Beinkleid des Archivs",
+  "kind": "ausruestung",
+  "description": "Leicht wie eine Seite.",
+  "equipment": {
+    "slot": "beine",
+    "itemLevel": 46,
+    "requiredLevel": 44,
+    "classes": [
+      "priester"
+    ],
+    "armor": 109,
+    "stats": {
+      "intellekt": 31,
+      "ausdauer": 21,
+      "eile": 17
+    },
+    "armorType": "stoff"
+  }
+}

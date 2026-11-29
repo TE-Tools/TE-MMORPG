@@ -1,0 +1,36 @@
+{
+  "id": "glasregal-schild-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 22006,
+  "name": "Glasregal-Schild (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Ein Regalbrett aus Glas. Als Schild erstaunlich gut. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 48,
+    "requiredLevel": 46,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 623,
+    "stats": {
+      "staerke": 16,
+      "ausdauer": 20,
+      "standfestigkeit": 10
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    },
+    "effect": {
+      "id": "stilleregel",
+      "text": "Deine Unterbrechungen haben 20 % kürzere Abklingzeit."
+    }
+  },
+  "heroicOf": "glasregal-schild"
+}

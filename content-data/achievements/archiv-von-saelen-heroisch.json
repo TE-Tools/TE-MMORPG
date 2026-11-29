@@ -1,0 +1,29 @@
+{
+  "id": "archiv-von-saelen-heroisch",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Heroisch: Das Archiv von Saelen",
+  "category": "dungeons",
+  "points": 15,
+  "description": "Besiege alle Bosse auf Heroisch: Das Archiv von Saelen.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "archiv-von-saelen",
+      "boss": "der-bibliothekar-aus-licht",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "archiv-von-saelen",
+      "boss": "das-verbotene-kapitel",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "archiv-von-saelen",
+      "boss": "der-archivwaechter",
+      "difficulty": "heroisch"
+    }
+  ]
+}

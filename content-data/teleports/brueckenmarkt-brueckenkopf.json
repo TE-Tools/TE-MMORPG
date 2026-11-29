@@ -1,0 +1,9 @@
+{
+  "id": "brueckenmarkt-brueckenkopf",
+  "contentVersion": 1,
+  "name": "Teleport nach Brückenkopf",
+  "npc": "ysolde-farn",
+  "from": "hohe-mark",
+  "to": "saelen",
+  "costCopper": 1500
+}

@@ -1,0 +1,26 @@
+{
+  "id": "grimma-schachtgrund",
+  "contentVersion": 1,
+  "npc": "grimma-schachtgrund",
+  "greetings": [
+    {
+      "text": "Unter dieser Stadt ist noch eine Stadt. Und darunter noch eine. Ich liebe diesen Ort."
+    },
+    {
+      "text": "Brynja ist Königin geworden. Sie hat mir geschrieben. Sie schreibt, ich soll dich grüßen. Also: Gruß.",
+      "when": {
+        "after": [
+          "brueckenkopf-bauen"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die Kharun-Expedition will die Lichtechos befreien. Die Sternwacht will sie studieren. Wir Durgen wollen wissen, wie sie gebaut haben. Ich glaube, die Echos wollen nur Ruhe."
+    },
+    {
+      "text": "Schatzjäger aus allen Völkern plündern die Stadt. Ohne Erlaubnis, ohne Ehrfurcht. Und meistens ohne Erfolg. Das tröstet mich."
+    }
+  ]
+}

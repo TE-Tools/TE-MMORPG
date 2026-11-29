@@ -1,0 +1,26 @@
+{
+  "id": "faelan-nebeltau",
+  "contentVersion": 1,
+  "npc": "faelan-nebeltau",
+  "greetings": [
+    {
+      "text": "Ilvaen hat mir von dir erzählt. Sie sagt, du bist für einen Menschen ganz leise."
+    },
+    {
+      "text": "Die Türme summen leiser seit dem Archiv. Als hätte jemand ihnen zugehört.",
+      "when": {
+        "after": [
+          "das-archiv-von-saelen"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Glas wächst hier wie bei uns Holz. Die Pfortenbauer haben es nicht gegossen. Sie haben es gepflanzt."
+    },
+    {
+      "text": "Nachts kommen Jäger aus den Rissen am Stadtrand. Sie jagen nicht uns. Sie jagen die Lichtechos."
+    }
+  ]
+}

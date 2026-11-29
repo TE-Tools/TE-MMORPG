@@ -1,0 +1,26 @@
+{
+  "id": "marten-holm",
+  "contentVersion": 1,
+  "npc": "marten-holm",
+  "greetings": [
+    {
+      "text": "Willkommen in Brückenkopf! Hier wohnen Menschen, Velthari, Kharun und Durgen. Zwei Straßen weit. Es ist ein Anfang."
+    },
+    {
+      "text": "Das Archiv hat seine Türen geöffnet. Alle vier Expeditionen wollen hinein. Ich habe ihnen gesagt: Zuerst der Bund.",
+      "when": {
+        "after": [
+          "der-archivschluessel"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Jedes Volk hat hier ein Lager. Jedes behauptet, es war zuerst da. Ich habe angefangen, die Tage aufzuschreiben. Die Velthari waren zuerst da. Sag es keinem."
+    },
+    {
+      "text": "Ottmar Rehbein hat mir einen Wagen geschickt. Mit Salz, Nägeln und einer Rechnung. Der Bund lebt."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "blatt-des-verbotenen-kapitels",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 16928,
+  "name": "Klinge des Verbotenen Kapitels",
+  "kind": "ausruestung",
+  "description": "Auf der Klinge stehen Worte, die man nicht lesen sollte.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 46,
+    "requiredLevel": 44,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 35,
+      "ausdauer": 21,
+      "wucht": 14
+    },
+    "weapon": {
+      "min": 131,
+      "max": 196,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}

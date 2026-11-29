@@ -1,0 +1,34 @@
+{
+  "id": "ilyras-letzte-sekunde",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt3-saelen",
+  "prerequisites": [
+    "scherben-der-erinnerung"
+  ],
+  "name": "Ilyras letzte Sekunde",
+  "level": 43,
+  "giver": "ilyra-lichtecho",
+  "turnIn": "ilyra-lichtecho",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "saelen",
+      "place": "Turm des Lichts"
+    },
+    {
+      "type": "erreichen",
+      "zone": "saelen",
+      "place": "Kanal der Stille"
+    }
+  ],
+  "text": {
+    "intro": "In meiner letzten Sekunde habe ich meine Tochter gerufen. Sie war am Turm des Lichts, am Kanal der Stille. Geh hin. Sag mir, ob dort ein Echo steht, das mir ähnlich sieht.",
+    "done": "Sie ist nicht dort. … Dann war sie auf der anderen Seite der Tür, als wir sie schlossen. Sie ist eine von denen, die geblieben sind. Eine Wächterin. Danke, dass du nachgesehen hast. Jetzt weiß ich es."
+  },
+  "rewards": {
+    "xp": 36100,
+    "copper": 3698,
+    "items": []
+  }
+}

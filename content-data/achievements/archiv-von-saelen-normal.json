@@ -1,0 +1,26 @@
+{
+  "id": "archiv-von-saelen-normal",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Das Archiv von Saelen",
+  "category": "dungeons",
+  "points": 10,
+  "description": "Besiege alle Bosse: Das Archiv von Saelen.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "archiv-von-saelen",
+      "boss": "der-bibliothekar-aus-licht"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "archiv-von-saelen",
+      "boss": "das-verbotene-kapitel"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "archiv-von-saelen",
+      "boss": "der-archivwaechter"
+    }
+  ]
+}

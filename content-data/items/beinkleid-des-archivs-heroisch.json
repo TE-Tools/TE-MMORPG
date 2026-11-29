@@ -1,0 +1,26 @@
+{
+  "id": "beinkleid-des-archivs-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 22006,
+  "name": "Beinkleid des Archivs (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Leicht wie eine Seite. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "beine",
+    "itemLevel": 48,
+    "requiredLevel": 46,
+    "classes": [
+      "priester"
+    ],
+    "armor": 113,
+    "stats": {
+      "intellekt": 37,
+      "ausdauer": 25,
+      "eile": 20
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "beinkleid-des-archivs"
+}

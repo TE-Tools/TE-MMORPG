@@ -1,0 +1,22 @@
+{
+  "id": "lesezeichen-aus-licht",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 16928,
+  "name": "Lesezeichen aus Licht",
+  "kind": "ausruestung",
+  "description": "Es markiert immer die richtige Stelle.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 46,
+    "requiredLevel": 44,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 19,
+      "wucht": 9,
+      "eile": 9
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "robe-der-gelesenen",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 16928,
+  "name": "Robe der Gelesenen",
+  "kind": "ausruestung",
+  "description": "Darauf erscheinen Sätze, die du gerade gedacht hast.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 46,
+    "requiredLevel": 44,
+    "classes": [
+      "priester"
+    ],
+    "armor": 109,
+    "stats": {
+      "intellekt": 31,
+      "ausdauer": 21,
+      "eile": 17
+    },
+    "armorType": "stoff"
+  }
+}

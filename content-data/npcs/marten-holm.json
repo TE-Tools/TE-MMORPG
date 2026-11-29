@@ -1,0 +1,12 @@
+{
+  "id": "marten-holm",
+  "contentVersion": 1,
+  "name": "Marten Holm",
+  "title": "Vorsteher von Brückenkopf",
+  "zone": "saelen",
+  "roles": [
+    "questgeber",
+    "teleporter"
+  ],
+  "description": "Ein ehemaliger Fuhrmann aus Aldren, den Halvard zum Vorsteher der ersten Siedlung jenseits der Pforten gemacht hat. Er weiß selbst nicht genau, warum."
+}

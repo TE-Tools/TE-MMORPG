@@ -1,0 +1,25 @@
+{
+  "id": "handschuhe-des-lesers",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 16928,
+  "name": "Handschuhe des Lesers",
+  "kind": "ausruestung",
+  "description": "Damit hinterlässt man keine Spuren auf Licht.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 46,
+    "requiredLevel": 44,
+    "classes": [
+      "priester"
+    ],
+    "armor": 76,
+    "stats": {
+      "intellekt": 22,
+      "ausdauer": 14,
+      "willenskraft": 12
+    },
+    "armorType": "stoff"
+  }
+}

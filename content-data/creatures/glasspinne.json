@@ -1,0 +1,27 @@
+{
+  "id": "glasspinne",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "weben",
+    "lauern",
+    "klirren"
+  ],
+  "loot": [
+    {
+      "item": "glassplitter",
+      "chance": 0.6
+    }
+  ],
+  "name": "Glasspinne",
+  "levelRange": [
+    40,
+    42
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 2,
+    "max": 4
+  },
+  "description": "Spinnen aus lebendem Glas, die ihre Netze zwischen die Türme spannen."
+}

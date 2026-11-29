@@ -1,0 +1,24 @@
+{
+  "id": "siegel-des-bibliothekars",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 16928,
+  "name": "Siegel des Bibliothekars",
+  "kind": "ausruestung",
+  "description": "Ein Buch, das nie aufhört, sich selbst zu schreiben.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 46,
+    "requiredLevel": 44,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 17,
+      "ausdauer": 11,
+      "eile": 9
+    }
+  }
+}

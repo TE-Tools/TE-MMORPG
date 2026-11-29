@@ -1,0 +1,15 @@
+{
+  "id": "saelen-kapitel",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Akt III, Kapitel 9: Saelen",
+  "category": "story",
+  "points": 10,
+  "description": "Schließe das Kapitel „Akt III, Kapitel 9: Saelen“ ab.",
+  "criteria": [
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "akt3-saelen"
+    }
+  ]
+}

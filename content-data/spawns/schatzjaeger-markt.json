@@ -1,0 +1,14 @@
+{
+  "id": "schatzjaeger-markt",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "saelen",
+  "creature": "schatzjaeger",
+  "position": {
+    "x": -900,
+    "y": 300,
+    "z": 100
+  },
+  "count": 8,
+  "wanderRadius": 120
+}

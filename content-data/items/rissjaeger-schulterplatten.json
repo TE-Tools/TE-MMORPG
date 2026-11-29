@@ -1,0 +1,25 @@
+{
+  "id": "rissjaeger-schulterplatten",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 7744,
+  "name": "Schulterplatten des Rissjägers",
+  "kind": "ausruestung",
+  "description": "Aus der Haut eines Rissjägers, gegerbt mit Licht.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 44,
+    "requiredLevel": 42,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 419,
+    "stats": {
+      "staerke": 22,
+      "ausdauer": 13,
+      "wucht": 9
+    },
+    "armorType": "platte"
+  }
+}

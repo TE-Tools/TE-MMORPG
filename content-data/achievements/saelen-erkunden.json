@@ -1,0 +1,51 @@
+{
+  "id": "saelen-erkunden",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Entdecker: Saelen",
+  "category": "erkundung",
+  "points": 10,
+  "description": "Entdecke alle Orte im Kapitel „Akt III, Kapitel 9: Saelen“.",
+  "criteria": [
+    {
+      "type": "gebiet-entdecken",
+      "zone": "saelen",
+      "place": "Brückenkopf"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "saelen",
+      "place": "Gläserner Markt"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "saelen",
+      "place": "Platz der Erstarrten"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "saelen",
+      "place": "Archivstraße"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "saelen",
+      "place": "Turm des Lichts"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "saelen",
+      "place": "Kanal der Stille"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "saelen",
+      "place": "Stadtrand"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "saelen",
+      "place": "Untere Stadt"
+    }
+  ]
+}

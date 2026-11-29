@@ -1,0 +1,12 @@
+{
+  "id": "archiv-von-saelen",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Das Archiv von Saelen",
+  "kind": "dungeon",
+  "levelRange": [
+    44,
+    46
+  ],
+  "description": "Das große Archiv der Pfortenbauer, in dem jede Erinnerung der Stadt als Licht in Glas gespeichert ist."
+}
