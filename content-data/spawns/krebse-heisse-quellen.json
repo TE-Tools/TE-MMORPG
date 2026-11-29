@@ -1,0 +1,14 @@
+{
+  "id": "krebse-heisse-quellen",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "tal-der-tausend-feuer",
+  "creature": "sprudelkrebs",
+  "position": {
+    "x": 500,
+    "y": -300,
+    "z": 30
+  },
+  "count": 9,
+  "wanderRadius": 120
+}

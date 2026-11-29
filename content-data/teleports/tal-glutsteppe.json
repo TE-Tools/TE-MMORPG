@@ -1,0 +1,9 @@
+{
+  "id": "tal-glutsteppe",
+  "contentVersion": 1,
+  "name": "Teleport zum Steppenposten",
+  "npc": "sela-aschenhand",
+  "from": "tal-der-tausend-feuer",
+  "to": "glutsteppe",
+  "costCopper": 1000
+}

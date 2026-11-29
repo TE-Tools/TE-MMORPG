@@ -1,0 +1,30 @@
+{
+  "id": "stab-der-letzten-glut",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 10952,
+  "name": "Stab der letzten Glut",
+  "kind": "ausruestung",
+  "description": "Ashvar hat ihn dir gegeben. Er sagt, sein Lehrer hätte es gewollt.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 37,
+    "requiredLevel": 35,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 25,
+      "ausdauer": 17,
+      "eile": 14
+    },
+    "weapon": {
+      "min": 57,
+      "max": 85,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

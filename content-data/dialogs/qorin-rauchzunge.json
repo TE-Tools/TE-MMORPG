@@ -1,0 +1,26 @@
+{
+  "id": "qorin-rauchzunge",
+  "contentVersion": 1,
+  "npc": "qorin-rauchzunge",
+  "greetings": [
+    {
+      "text": "Der Gesandte des Bundes. Wie schön. Der Khan liebt Gäste, die ihm zuhören."
+    },
+    {
+      "text": "Sie haben ihm den Brief gezeigt. Wie schade. Er war so kurz davor, groß zu werden.",
+      "when": {
+        "after": [
+          "vor-dem-khan"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Das Feuer brennt seit 800 Jahren. Ist es nicht Zeit, dass jemand fragt, wofür?"
+    },
+    {
+      "text": "Die Menschen haben uns die Risse gebracht. Wer sonst? Ihre Kreise reißen die Welt auf."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "die-grossseherin",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-tal-der-tausend-feuer",
+  "prerequisites": [
+    "das-wort-des-beraters"
+  ],
+  "name": "Die Großseherin",
+  "level": 34,
+  "giver": "sela-aschenhand",
+  "turnIn": "grossseherin-abai",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "tal-der-tausend-feuer",
+      "place": "Rauchsäulen"
+    },
+    {
+      "type": "toeten",
+      "creature": "kriegstreiber",
+      "count": 8
+    },
+    {
+      "type": "sammeln",
+      "item": "kriegsbrief",
+      "count": 1
+    }
+  ],
+  "text": {
+    "intro": "Großseherin Abai sagt, Qorins Worte riechen nach kaltem Rauch. Seine Rauchzungen tragen Briefe an die Sippen. Hol dir einen und bring ihn Abai.",
+    "done": "Lies mir vor, was unter dem Siegel steht. … Ein Kreis aus vier Toren. Kalter Rauch. Qorin dient nicht dem Khan. Er dient denen, die die Tür lieben."
+  },
+  "rewards": {
+    "xp": 23050,
+    "copper": 3468,
+    "items": []
+  }
+}

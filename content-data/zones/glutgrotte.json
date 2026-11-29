@@ -1,0 +1,12 @@
+{
+  "id": "glutgrotte",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Die Glutgrotte",
+  "kind": "dungeon",
+  "levelRange": [
+    35,
+    37
+  ],
+  "description": "Höhlen unter dem Ewigen Feuer, voller heißer Quellen. Hier schlafen die Glutgebundenen, die das Feuer seit 800 Jahren nähren."
+}

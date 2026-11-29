@@ -1,0 +1,34 @@
+{
+  "id": "die-ungebundenen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-tal-der-tausend-feuer",
+  "prerequisites": [
+    "ashvar-spricht"
+  ],
+  "name": "Die Ungebundenen",
+  "level": 36,
+  "giver": "ashvar-der-ungebundene",
+  "turnIn": "ashvar-der-ungebundene",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "tal-der-tausend-feuer",
+      "place": "Ewiges Feuer"
+    },
+    {
+      "type": "sammeln",
+      "item": "glutasche",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Wenn meine Geschwister erlöschen, bleibt Asche. Bring sie ins Feuer zurück. Ich bin der Erste von uns, der wieder klar denkt. Ich will nicht der Letzte sein.",
+    "done": "Zwei sind erwacht. Sie sprechen. Wir nennen uns jetzt die Ungebundenen. Wir wollen nicht mehr an Feuer gefesselt sein, die ihr vergessen habt. Aber wir hüten es, bis das Siegel sicher ist. Das versprechen wir."
+  },
+  "rewards": {
+    "xp": 16250,
+    "copper": 2592,
+    "items": []
+  }
+}

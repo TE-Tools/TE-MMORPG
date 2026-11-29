@@ -1,0 +1,25 @@
+{
+  "id": "aschenpanzer",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 10952,
+  "name": "Aschenpanzer",
+  "kind": "ausruestung",
+  "description": "Leicht wie Asche, hart wie Stein.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 37,
+    "requiredLevel": 35,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 448,
+    "stats": {
+      "staerke": 19,
+      "ausdauer": 25,
+      "standfestigkeit": 11
+    },
+    "armorType": "platte"
+  }
+}

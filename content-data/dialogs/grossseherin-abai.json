@@ -1,0 +1,26 @@
+{
+  "id": "grossseherin-abai",
+  "contentVersion": 1,
+  "npc": "grossseherin-abai",
+  "greetings": [
+    {
+      "text": "Ich sehe dich nicht. Aber ich rieche das Gras von Falkenrast und das Moos des Tiefwalds an dir. Du bist weit gereist."
+    },
+    {
+      "text": "Die Ahnen schweigen weniger seit du da bist. Ich weiß nicht, ob es an dir liegt. Ich glaube es aber.",
+      "when": {
+        "after": [
+          "die-glutgrotte"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Yasna war meine beste Schülerin. Sie hat gelernt, den Ahnen zuzuhören. Ich habe ihr nie beigebracht, was man tut, wenn sie schweigen."
+    },
+    {
+      "text": "Qorins Worte riechen nach kaltem Rauch. Kalter Rauch kommt nicht aus einem Feuer. Er kommt von woanders."
+    }
+  ]
+}

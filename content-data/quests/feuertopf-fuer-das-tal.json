@@ -1,0 +1,29 @@
+{
+  "id": "feuertopf-fuer-das-tal",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-tal-der-tausend-feuer",
+  "prerequisites": [
+    "sprudelkrebse"
+  ],
+  "name": "Feuertopf für das Tal",
+  "level": 33,
+  "giver": "sela-aschenhand",
+  "turnIn": "sela-aschenhand",
+  "objectives": [
+    {
+      "type": "herstellen",
+      "recipe": "feuertopf",
+      "count": 4
+    }
+  ],
+  "text": {
+    "intro": "Vier Feuertöpfe für die Wachen am Talposten. Wer hier Wache hält, friert nachts, so heiß das Tal am Tag auch ist.",
+    "done": "Die Wachen danken dir. Und einer fragt, ob Menschen immer so gut kochen. Ich habe gesagt: Nur dieser eine."
+  },
+  "rewards": {
+    "xp": 14900,
+    "copper": 2178,
+    "items": []
+  }
+}

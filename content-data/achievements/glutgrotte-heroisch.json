@@ -1,0 +1,29 @@
+{
+  "id": "glutgrotte-heroisch",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Heroisch: Die Glutgrotte",
+  "category": "dungeons",
+  "points": 15,
+  "description": "Besiege alle Bosse auf Heroisch: Die Glutgrotte.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "glutgrotte",
+      "boss": "die-sprudelkoenigin",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "glutgrotte",
+      "boss": "der-verloeschende",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "glutgrotte",
+      "boss": "qorin-boss",
+      "difficulty": "heroisch"
+    }
+  ]
+}

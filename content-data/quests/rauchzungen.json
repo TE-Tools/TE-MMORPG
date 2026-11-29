@@ -1,0 +1,39 @@
+{
+  "id": "rauchzungen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-tal-der-tausend-feuer",
+  "prerequisites": [
+    "die-grossseherin"
+  ],
+  "name": "Rauchzungen",
+  "level": 35,
+  "giver": "grossseherin-abai",
+  "turnIn": "grossseherin-abai",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "kriegstreiber",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Qorins Rauchzungen predigen noch an den Feuern. Bring sie zum Schweigen. Wer zum Krieg ruft, soll ihn auch spüren.",
+    "done": "Still. Endlich. Jetzt höre ich wieder das Feuer."
+  },
+  "rewards": {
+    "xp": 15800,
+    "copper": 2450,
+    "items": [],
+    "choice": [
+      {
+        "item": "reiterhelm-des-tals",
+        "count": 1
+      },
+      {
+        "item": "seherinnenstab",
+        "count": 1
+      }
+    ]
+  }
+}

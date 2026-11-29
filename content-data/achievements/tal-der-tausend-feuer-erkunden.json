@@ -1,0 +1,61 @@
+{
+  "id": "tal-der-tausend-feuer-erkunden",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Entdecker: Das Tal der tausend Feuer",
+  "category": "erkundung",
+  "points": 10,
+  "description": "Entdecke alle Orte im Kapitel „Akt II, Kapitel 7: Das Tal der tausend Feuer“.",
+  "criteria": [
+    {
+      "type": "gebiet-entdecken",
+      "zone": "tal-der-tausend-feuer",
+      "place": "Talposten"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "tal-der-tausend-feuer",
+      "place": "Khanszelt"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "tal-der-tausend-feuer",
+      "place": "Ewiges Feuer"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "tal-der-tausend-feuer",
+      "place": "Heiße Quellen"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "tal-der-tausend-feuer",
+      "place": "Rauchsäulen"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "tal-der-tausend-feuer",
+      "place": "Lager der Roten Sippe"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "tal-der-tausend-feuer",
+      "place": "Lager der Weißen Sippe"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "tal-der-tausend-feuer",
+      "place": "Lager der Grauen Sippe"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "tal-der-tausend-feuer",
+      "place": "Talausgang"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "tal-der-tausend-feuer",
+      "place": "Rotwacht"
+    }
+  ]
+}

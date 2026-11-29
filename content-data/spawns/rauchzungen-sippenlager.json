@@ -1,0 +1,14 @@
+{
+  "id": "rauchzungen-sippenlager",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "tal-der-tausend-feuer",
+  "creature": "kriegstreiber",
+  "position": {
+    "x": 1400,
+    "y": 900,
+    "z": 30
+  },
+  "count": 8,
+  "wanderRadius": 110
+}

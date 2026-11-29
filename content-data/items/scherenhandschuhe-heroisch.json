@@ -1,0 +1,26 @@
+{
+  "id": "scherenhandschuhe-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 14238,
+  "name": "Scherenhandschuhe (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Mit eingesetzten Krebsscheren an den Knöcheln. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 39,
+    "requiredLevel": 37,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 328,
+    "stats": {
+      "staerke": 23,
+      "ausdauer": 14,
+      "wucht": 10
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "scherenhandschuhe"
+}

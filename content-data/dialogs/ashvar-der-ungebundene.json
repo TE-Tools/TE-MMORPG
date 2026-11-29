@@ -1,0 +1,26 @@
+{
+  "id": "ashvar-der-ungebundene",
+  "contentVersion": 1,
+  "npc": "ashvar-der-ungebundene",
+  "greetings": [
+    {
+      "text": "Du siehst mich und rennst nicht. Das ist neu. Meist rennen die Kleinen aus Fleisch."
+    },
+    {
+      "text": "Das Feuer hält. Meine Geschwister schlafen wieder. Ich nicht. Ich habe vergessen, wie das geht.",
+      "when": {
+        "after": [
+          "die-ungebundenen"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Wir waren nicht immer an dieses Feuer gebunden. Wir hatten eine Welt. Sie brannte heller als eure Sonne. Dann kam der Hunger."
+    },
+    {
+      "text": "Die mit den Toren auf der Brust haben uns gerufen. Sie haben gesagt: Kommt, wir lösen euren Bann. Sie haben gelogen. Sie wollten nur das Feuer."
+    }
+  ]
+}

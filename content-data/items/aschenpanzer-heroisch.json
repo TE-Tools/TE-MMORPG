@@ -1,0 +1,26 @@
+{
+  "id": "aschenpanzer-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 14238,
+  "name": "Aschenpanzer (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Leicht wie Asche, hart wie Stein. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 39,
+    "requiredLevel": 37,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 469,
+    "stats": {
+      "staerke": 23,
+      "ausdauer": 30,
+      "standfestigkeit": 13
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "aschenpanzer"
+}

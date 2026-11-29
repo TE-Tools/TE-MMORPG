@@ -1,0 +1,32 @@
+{
+  "id": "ins-tal-der-tausend-feuer",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-tal-der-tausend-feuer",
+  "prerequisites": [
+    "die-wurzelkrone"
+  ],
+  "name": "Ins Tal der tausend Feuer",
+  "level": 32,
+  "giver": "altan-sturmmaehne",
+  "turnIn": "sela-aschenhand",
+  "objectives": [
+    {
+      "type": "teleportieren",
+      "teleport": "glutsteppe-tal"
+    },
+    {
+      "type": "sprechen",
+      "npc": "sela-aschenhand"
+    }
+  ],
+  "text": {
+    "intro": "Ein junger Khan hat alle Sippen geeint. Das hat es seit hundert Jahren nicht gegeben. Er ruft zum Krieg gegen Aldren. Du sitzt rechts von mir, Mensch. Reite ins Tal und sieh, was dort brennt.",
+    "done": "Altan schickt dich. Gut. Der Khan schlägt in drei Tagen los. Vielleicht hört er auf einen, der in Ithmar war. Vielleicht lässt er ihn auch aufhängen."
+  },
+  "rewards": {
+    "xp": 21700,
+    "copper": 3072,
+    "items": []
+  }
+}

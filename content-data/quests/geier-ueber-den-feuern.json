@@ -1,0 +1,37 @@
+{
+  "id": "geier-ueber-den-feuern",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-tal-der-tausend-feuer",
+  "prerequisites": [],
+  "name": "Geier über den Feuern",
+  "level": 33,
+  "giver": "feuerhueterin-tsegen",
+  "turnIn": "feuerhueterin-tsegen",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "aschegeier",
+      "count": 10
+    }
+  ],
+  "text": {
+    "intro": "Die Aschegeier fallen über alles her, was am Feuer schläft. Gestern über einen alten Mann. Halte sie fern.",
+    "done": "Der Himmel ist frei. Die Geier ziehen weiter. Sie kommen wieder, aber nicht heute."
+  },
+  "rewards": {
+    "xp": 14900,
+    "copper": 2178,
+    "items": [],
+    "choice": [
+      {
+        "item": "geierfeder-schulterstuecke",
+        "count": 1
+      },
+      {
+        "item": "rauchgewand",
+        "count": 1
+      }
+    ]
+  }
+}

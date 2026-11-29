@@ -1,0 +1,39 @@
+{
+  "id": "funken-fuer-die-sippen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-tal-der-tausend-feuer",
+  "prerequisites": [
+    "die-grossseherin"
+  ],
+  "name": "Funken für die Sippen",
+  "level": 34,
+  "giver": "grossseherin-abai",
+  "turnIn": "grossseherin-abai",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "tal-der-tausend-feuer",
+      "place": "Lager der Roten Sippe"
+    },
+    {
+      "type": "erreichen",
+      "zone": "tal-der-tausend-feuer",
+      "place": "Lager der Weißen Sippe"
+    },
+    {
+      "type": "erreichen",
+      "zone": "tal-der-tausend-feuer",
+      "place": "Lager der Grauen Sippe"
+    }
+  ],
+  "text": {
+    "intro": "Bring jeder Sippe einen Funken vom Ewigen Feuer, von mir, nicht vom Khan. Sie sollen wissen: Die Seherinnen rufen nicht zum Krieg.",
+    "done": "Drei Sippen, drei Funken. Die Trommeln sind leiser geworden. Nicht still. Aber leiser."
+  },
+  "rewards": {
+    "xp": 15350,
+    "copper": 2312,
+    "items": []
+  }
+}

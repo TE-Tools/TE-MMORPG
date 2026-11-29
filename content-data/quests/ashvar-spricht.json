@@ -1,0 +1,33 @@
+{
+  "id": "ashvar-spricht",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-tal-der-tausend-feuer",
+  "prerequisites": [
+    "das-ewige-feuer-flackert"
+  ],
+  "name": "Ashvar spricht",
+  "level": 35,
+  "giver": "feuerhueterin-tsegen",
+  "turnIn": "ashvar-der-ungebundene",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "ashvar-der-ungebundene"
+    },
+    {
+      "type": "sammeln",
+      "item": "erloeschende-glut",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Der Große dort hat gesprochen. In unserer Sprache. Ich habe Angst. Geh du zu ihm.",
+    "done": "Bring die Glut meiner Geschwister zurück ins Feuer, bevor sie verlischt. … Danke. Ich bin Ashvar. Die Alten von euch nannten uns Glutgebundene. Wir hüten dieses Feuer, weil darin ein Schloss liegt. Und der Berater eures Khans saugt es aus, in der Grotte darunter."
+  },
+  "rewards": {
+    "xp": 23750,
+    "copper": 3675,
+    "items": []
+  }
+}

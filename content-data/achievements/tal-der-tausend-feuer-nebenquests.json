@@ -1,0 +1,46 @@
+{
+  "id": "tal-der-tausend-feuer-nebenquests",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Freund der tausend Feuer",
+  "category": "quests",
+  "points": 10,
+  "description": "Schließe alle Nebenquests im Kapitel „Akt II, Kapitel 7: Das Tal der tausend Feuer“ ab.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "sprudelkrebse"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "feuertopf-fuer-das-tal"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "geier-ueber-den-feuern"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "bennos-botschaft"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "die-burg-rotwacht"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "funken-fuer-die-sippen"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "rauchzungen"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "die-ungebundenen"
+    }
+  ],
+  "reward": {
+    "title": "Freund der tausend Feuer"
+  }
+}

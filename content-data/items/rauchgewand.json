@@ -1,0 +1,25 @@
+{
+  "id": "rauchgewand",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 4356,
+  "name": "Rauchgewand der Seher",
+  "kind": "ausruestung",
+  "description": "Riecht nach Wacholder und Asche.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 33,
+    "requiredLevel": 31,
+    "classes": [
+      "priester"
+    ],
+    "armor": 81,
+    "stats": {
+      "intellekt": 19,
+      "ausdauer": 12,
+      "willenskraft": 10
+    },
+    "armorType": "stoff"
+  }
+}

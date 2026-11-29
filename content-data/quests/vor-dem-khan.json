@@ -1,0 +1,30 @@
+{
+  "id": "vor-dem-khan",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-tal-der-tausend-feuer",
+  "prerequisites": [
+    "ashvar-spricht"
+  ],
+  "name": "Vor dem Khan",
+  "level": 36,
+  "giver": "ashvar-der-ungebundene",
+  "turnIn": "temujar-rotmaehne",
+  "objectives": [
+    {
+      "type": "abgeben",
+      "item": "kriegsbrief",
+      "count": 1,
+      "npc": "temujar-rotmaehne"
+    }
+  ],
+  "text": {
+    "intro": "Geh zu eurem Khan. Zeig ihm, was unter seinem Siegel steht. Wenn er dir nicht glaubt, sag ihm: Ein Glutgebundener schickt dich. Das hat seit 800 Jahren niemand gesagt.",
+    "done": "Vier Tore. Unter meinem Siegel. … Qorin ist fort. Er ist in die Grotte unter dem Feuer gegangen. Ich reite nicht gegen Aldren. Ich reite in die Grotte. Komm mit, Mensch."
+  },
+  "rewards": {
+    "xp": 24400,
+    "copper": 3888,
+    "items": []
+  }
+}

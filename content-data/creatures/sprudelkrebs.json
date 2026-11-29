@@ -1,0 +1,25 @@
+{
+  "id": "sprudelkrebs",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "sonnen",
+    "graben",
+    "zwicken"
+  ],
+  "loot": [
+    {
+      "item": "krebsfleisch",
+      "chance": 0.6,
+      "min": 1,
+      "max": 2
+    }
+  ],
+  "name": "Sprudelkrebs",
+  "levelRange": [
+    32,
+    34
+  ],
+  "behavior": "neutral",
+  "description": "Große Krebse aus den heißen Quellen. Ihr Panzer ist so heiß, dass man nicht hineinbeißen sollte."
+}

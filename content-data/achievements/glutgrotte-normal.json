@@ -1,0 +1,26 @@
+{
+  "id": "glutgrotte-normal",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Die Glutgrotte",
+  "category": "dungeons",
+  "points": 10,
+  "description": "Besiege alle Bosse: Die Glutgrotte.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "glutgrotte",
+      "boss": "die-sprudelkoenigin"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "glutgrotte",
+      "boss": "der-verloeschende"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "glutgrotte",
+      "boss": "qorin-boss"
+    }
+  ]
+}

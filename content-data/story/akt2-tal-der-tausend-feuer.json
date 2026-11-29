@@ -1,0 +1,51 @@
+{
+  "id": "akt2-tal-der-tausend-feuer",
+  "contentVersion": 1,
+  "name": "Akt II, Kapitel 7: Das Tal der tausend Feuer",
+  "act": "akt-2",
+  "race": "mensch-aldren",
+  "levelRange": [
+    32,
+    36
+  ],
+  "zones": [
+    "tal-der-tausend-feuer",
+    "glutgrotte"
+  ],
+  "mainQuests": [
+    "ins-tal-der-tausend-feuer",
+    "der-junge-khan",
+    "das-wort-des-beraters",
+    "die-grossseherin",
+    "das-ewige-feuer-flackert",
+    "ashvar-spricht",
+    "vor-dem-khan",
+    "die-glutgrotte"
+  ],
+  "climaxDungeon": "glutgrotte",
+  "chronicleHint": "Das Ewige Feuer ist das dritte Hauptsiegel und die Heimat der Glutgebundenen. Der Berater des Khans dient dem Stillen Rat, der alle vier Siegel zugleich brechen will.",
+  "summary": "Ein junger Khan will gegen Aldren ziehen, angestachelt von seinem Berater Qorin. Mit Hilfe der Großseherin und des Glutgebundenen Ashvar deckt der Spieler auf, dass Qorin dem Stillen Rat dient und das Ewige Feuer aussaugt.",
+  "cutscenes": [
+    {
+      "id": "szene-tausend-feuer",
+      "name": "Tausend Feuer",
+      "trigger": {
+        "type": "ort-erreicht",
+        "zone": "tal-der-tausend-feuer",
+        "place": "Khanszelt"
+      },
+      "group": false,
+      "summary": "Nacht im Tal. Tausende Feuer bis zum Horizont, an jedem Trommeln. In der Mitte das Ewige Feuer, und davor ein junger Khan, der sich nicht umdreht."
+    },
+    {
+      "id": "szene-ashvar",
+      "name": "Ein Feuer, das spricht",
+      "trigger": {
+        "type": "quest-angenommen",
+        "quest": "ashvar-spricht"
+      },
+      "group": false,
+      "summary": "Ein Glutwesen tritt aus dem Ewigen Feuer, groß wie zwei Männer. Der Charakter hebt die Waffe. Das Wesen hebt eine Hand aus Glut und spricht: „Nicht. Hör zu.“"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "geier-rauchsaeulen",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "tal-der-tausend-feuer",
+  "creature": "aschegeier",
+  "position": {
+    "x": -800,
+    "y": 700,
+    "z": 30
+  },
+  "count": 9,
+  "wanderRadius": 150
+}

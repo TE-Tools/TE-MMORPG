@@ -1,0 +1,22 @@
+{
+  "id": "aschegeier",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "kreisen",
+    "landen",
+    "zanken"
+  ],
+  "loot": [],
+  "name": "Aschegeier",
+  "levelRange": [
+    33,
+    35
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 2,
+    "max": 4
+  },
+  "description": "Graue Geier, die über den Rauchsäulen kreisen und alles anfallen, was schwach aussieht."
+}

@@ -1,0 +1,35 @@
+{
+  "id": "stab-der-letzten-glut-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 14238,
+  "name": "Stab der letzten Glut (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Ashvar hat ihn dir gegeben. Er sagt, sein Lehrer hätte es gewollt. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 39,
+    "requiredLevel": 37,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 30,
+      "ausdauer": 20,
+      "eile": 17
+    },
+    "weapon": {
+      "min": 60,
+      "max": 90,
+      "speed": 3,
+      "kind": "stab"
+    },
+    "effect": {
+      "id": "letzte-glut",
+      "text": "Einmal je Minute: Fällt dein Leben unter 30 %, entzündest du dich 5 s lang und heilst dich um 10 %."
+    }
+  },
+  "heroicOf": "stab-der-letzten-glut"
+}

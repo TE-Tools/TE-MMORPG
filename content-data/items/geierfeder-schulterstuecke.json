@@ -1,0 +1,25 @@
+{
+  "id": "geierfeder-schulterstuecke",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 4356,
+  "name": "Geierfeder-Schulterstücke",
+  "kind": "ausruestung",
+  "description": "Mit grauen Federn besetzt, wie die Reiter des Khans sie tragen.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 33,
+    "requiredLevel": 31,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 324,
+    "stats": {
+      "staerke": 17,
+      "ausdauer": 10,
+      "wucht": 7
+    },
+    "armorType": "platte"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "glutgebundenes-amulett",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 10952,
+  "name": "Glutgebundenes Amulett",
+  "kind": "ausruestung",
+  "description": "Warm, und es pocht.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 37,
+    "requiredLevel": 35,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 15,
+      "wucht": 8,
+      "eile": 8
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "scherenhandschuhe",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 10952,
+  "name": "Scherenhandschuhe",
+  "kind": "ausruestung",
+  "description": "Mit eingesetzten Krebsscheren an den Knöcheln.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 37,
+    "requiredLevel": 35,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 313,
+    "stats": {
+      "staerke": 19,
+      "ausdauer": 12,
+      "wucht": 8
+    },
+    "armorType": "platte"
+  }
+}

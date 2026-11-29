@@ -1,0 +1,26 @@
+{
+  "id": "beinschienen-des-khans-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 14238,
+  "name": "Beinschienen des Khans (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Ein Geschenk Temujars an den, der ihm die Wahrheit gesagt hat. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "beine",
+    "itemLevel": 39,
+    "requiredLevel": 37,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 469,
+    "stats": {
+      "staerke": 34,
+      "ausdauer": 20,
+      "wucht": 13
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "beinschienen-des-khans"
+}

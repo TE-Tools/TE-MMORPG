@@ -1,0 +1,10 @@
+{
+  "id": "krebsfleisch",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 40,
+  "name": "Sprudelkrebsfleisch",
+  "kind": "material",
+  "description": "Rosiges Fleisch aus den heißen Quellen, schon halb gegart."
+}

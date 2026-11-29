@@ -1,0 +1,15 @@
+{
+  "id": "ein-feuer-das-spricht",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Ein Feuer, das spricht",
+  "category": "story",
+  "points": 10,
+  "description": "Sprich mit Ashvar, dem ersten Ungebundenen.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "ashvar-spricht"
+    }
+  ]
+}

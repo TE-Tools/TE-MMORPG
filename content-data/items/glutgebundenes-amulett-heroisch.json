@@ -1,0 +1,27 @@
+{
+  "id": "glutgebundenes-amulett-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 14238,
+  "name": "Glutgebundenes Amulett (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Warm, und es pocht. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 39,
+    "requiredLevel": 37,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 18,
+      "wucht": 10,
+      "eile": 10
+    },
+    "effect": {
+      "id": "letzte-glut",
+      "text": "Einmal je Minute: Fällt dein Leben unter 30 %, entzündest du dich 5 s lang und heilst dich um 10 %."
+    }
+  },
+  "heroicOf": "glutgebundenes-amulett"
+}

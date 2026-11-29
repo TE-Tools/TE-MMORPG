@@ -1,0 +1,35 @@
+{
+  "id": "qorins-zunge-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 14238,
+  "name": "Qorins Zunge (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Ein dünner, gebogener Dolch. Er hat ihn nie benutzt. Er hatte Worte. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "haupthand",
+    "itemLevel": 39,
+    "requiredLevel": 37,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 14,
+      "ausdauer": 18,
+      "standfestigkeit": 8
+    },
+    "weapon": {
+      "min": 55,
+      "max": 83,
+      "speed": 2.4,
+      "kind": "einhand"
+    },
+    "effect": {
+      "id": "rauchzunge",
+      "text": "Deine Unterbrechungen schweigen das Ziel 1 s länger."
+    }
+  },
+  "heroicOf": "qorins-zunge"
+}

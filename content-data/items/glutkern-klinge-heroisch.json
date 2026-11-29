@@ -1,0 +1,35 @@
+{
+  "id": "glutkern-klinge-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 14238,
+  "name": "Klinge mit Glutkern (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "In der Klinge glüht ein Kern, der nie erlischt. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 39,
+    "requiredLevel": 37,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 34,
+      "ausdauer": 20,
+      "wucht": 13
+    },
+    "weapon": {
+      "min": 112,
+      "max": 167,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "letzte-glut",
+      "text": "Einmal je Minute: Fällt dein Leben unter 30 %, entzündest du dich 5 s lang und heilst dich um 10 %."
+    }
+  },
+  "heroicOf": "glutkern-klinge"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "temujar-rotmaehne",
+  "contentVersion": 1,
+  "name": "Khan Temujar Rotmähne",
+  "title": "Khan der vereinten Sippen",
+  "zone": "tal-der-tausend-feuer",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Ein junger, stolzer Khan, der zum ersten Mal seit hundert Jahren alle Sippen geeint hat. Er will gegen Aldren ziehen, um die Risse zu rächen."
+}

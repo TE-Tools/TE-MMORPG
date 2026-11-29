@@ -1,0 +1,15 @@
+{
+  "id": "tal-der-tausend-feuer-kapitel",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Akt II, Kapitel 7: Das Tal der tausend Feuer",
+  "category": "story",
+  "points": 10,
+  "description": "Schließe das Kapitel „Akt II, Kapitel 7: Das Tal der tausend Feuer“ ab.",
+  "criteria": [
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "akt2-tal-der-tausend-feuer"
+    }
+  ]
+}

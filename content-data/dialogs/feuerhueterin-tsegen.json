@@ -1,0 +1,26 @@
+{
+  "id": "feuerhueterin-tsegen",
+  "contentVersion": 1,
+  "npc": "feuerhueterin-tsegen",
+  "greetings": [
+    {
+      "text": "Nicht zu nah. Das Feuer mag keine Fremden. Mich mag es auch nicht, aber an mich hat es sich gewöhnt."
+    },
+    {
+      "text": "Es brennt wieder hoch. Höher als in meiner Kindheit.",
+      "when": {
+        "after": [
+          "ashvar-spricht"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Meine Großmutter sagte, im Feuer leben Wesen. Ich habe sie für alt gehalten. Jetzt sehe ich die Wesen auch."
+    },
+    {
+      "text": "Wenn das Feuer erlischt, so heißt es, erlischt das Tal. Ich weiß nicht, ob man das wörtlich nehmen muss. Ich will es nicht herausfinden."
+    }
+  ]
+}

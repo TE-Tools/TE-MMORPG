@@ -1,0 +1,26 @@
+{
+  "id": "sela-aschenhand",
+  "contentVersion": 1,
+  "npc": "sela-aschenhand",
+  "greetings": [
+    {
+      "text": "Willkommen im Tal. Tausend Feuer, und an jedem sitzt jemand, der Krieg will. Fast jedem."
+    },
+    {
+      "text": "Der Khan hat zugehört. Ich habe zwanzig Jahre gebraucht, um zu sehen, wie ein Khan zuhört.",
+      "when": {
+        "after": [
+          "vor-dem-khan"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Meine Hand? Ein Kind aus Aldren war in einem brennenden Zelt. Ich habe nicht gefragt, woher es kam. Feuer fragt auch nicht."
+    },
+    {
+      "text": "Dorja und Ilkin am Steppenposten schicken Grüße. Ilkin hat geheiratet. Eine Velthari. Seine Sippe redet von nichts anderem."
+    }
+  ]
+}

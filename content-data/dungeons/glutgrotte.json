@@ -1,0 +1,146 @@
+{
+  "id": "glutgrotte",
+  "contentVersion": 1,
+  "name": "Die Glutgrotte",
+  "zone": "glutgrotte",
+  "chapter": "akt2-tal-der-tausend-feuer",
+  "groupSize": {
+    "min": 5,
+    "max": 5
+  },
+  "difficulties": [
+    "normal",
+    "heroisch"
+  ],
+  "bosses": [
+    {
+      "id": "die-sprudelkoenigin",
+      "name": "Die Sprudelkönigin",
+      "story": "Ein riesiger Krebs in der heißesten Quelle der Grotte.",
+      "mechanics": [
+        {
+          "id": "dampfstoss",
+          "name": "Dampfstoß",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Dampf schießt aus markierten Spalten im Boden."
+        },
+        {
+          "id": "panzerdrehung",
+          "name": "Panzerdrehung",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Sie dreht ihren Panzer zur Gruppe; nur von hinten ist sie verwundbar."
+        },
+        {
+          "id": "siedendes-wasser",
+          "name": "Siedendes Wasser",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Das Wasser steigt ringförmig; nur erhöhte Steine bleiben sicher."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "krebspanzerschild",
+          "scherenhandschuhe",
+          "dampfgewand",
+          "quellenperle"
+        ],
+        "heroisch": [
+          "krebspanzerschild-heroisch",
+          "scherenhandschuhe-heroisch",
+          "dampfgewand-heroisch",
+          "quellenperle-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "der-verloeschende",
+      "name": "Der Verlöschende",
+      "story": "Der älteste Glutgebundene der Grotte, Ashvars Lehrer. Qorin hat ihm die Glut entzogen, und sein Verstand ist mit ihr gegangen.",
+      "mechanics": [
+        {
+          "id": "erloeschen",
+          "name": "Erlöschen",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Eisige Kälte breitet sich aus; nur neben den Glutschalen bleibt man warm."
+        },
+        {
+          "id": "aschenregen",
+          "name": "Aschenregen",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Brennende Asche fällt auf markierte Flächen."
+        },
+        {
+          "id": "letzte-glut",
+          "name": "Letzte Glut",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Bei 30 % zerfällt er in drei Gluten, die zu den Schalen getragen werden müssen, bevor sie verlöschen."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "glutkern-klinge",
+          "aschenpanzer",
+          "stab-der-letzten-glut",
+          "glutgebundenes-amulett"
+        ],
+        "heroisch": [
+          "glutkern-klinge-heroisch",
+          "aschenpanzer-heroisch",
+          "stab-der-letzten-glut-heroisch",
+          "glutgebundenes-amulett-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "qorin-boss",
+      "name": "Qorin Rauchzunge",
+      "story": "Der Berater des Khans, ein Erwachter im Dienst des Stillen Rats. Er saugt das Ewige Feuer aus und flieht bei 10 % durch einen Riss.",
+      "mechanics": [
+        {
+          "id": "rauchwort",
+          "name": "Rauchwort",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Ein Spieler flieht in Furcht; Läuterung befreit ihn."
+        },
+        {
+          "id": "kriegsschrei",
+          "name": "Kriegsschrei",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Rauchzungen stürmen herein und trommeln; ihre Trommeln stärken Qorin, bis sie besiegt sind."
+        },
+        {
+          "id": "rauchschlangen",
+          "name": "Rauchschlangen",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Schlangen aus kaltem Rauch ziehen auf markierten Linien durch die Grotte und hinterlassen Kälte."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "qorins-zunge",
+          "mantel-des-kalten-rauchs",
+          "beinschienen-des-khans",
+          "ahnenstab-von-abai"
+        ],
+        "heroisch": [
+          "qorins-zunge-heroisch",
+          "mantel-des-kalten-rauchs-heroisch",
+          "beinschienen-des-khans-heroisch",
+          "ahnenstab-von-abai-heroisch"
+        ],
+        "mythisch": []
+      }
+    }
+  ]
+}

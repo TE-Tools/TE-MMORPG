@@ -1,0 +1,9 @@
+{
+  "id": "glutsteppe-tal",
+  "contentVersion": 1,
+  "name": "Teleport ins Tal der tausend Feuer",
+  "npc": "dorja-salzfeuer",
+  "from": "glutsteppe",
+  "to": "tal-der-tausend-feuer",
+  "costCopper": 1000
+}

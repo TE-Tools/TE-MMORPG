@@ -1,0 +1,11 @@
+{
+  "id": "ashvar-der-ungebundene",
+  "contentVersion": 1,
+  "name": "Ashvar",
+  "title": "Ein Ungebundener",
+  "zone": "tal-der-tausend-feuer",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Ein Glutgebundener, der sich vom Flüstern der Anderen Seite gelöst hat und wieder klar spricht. Eine hohe Gestalt aus Glut unter rissiger Asche."
+}

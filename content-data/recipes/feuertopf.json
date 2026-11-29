@@ -1,0 +1,22 @@
+{
+  "id": "feuertopf",
+  "contentVersion": 1,
+  "name": "Feuertopf des Tals",
+  "profession": "kochen",
+  "skill": 230,
+  "ingredients": [
+    {
+      "item": "krebsfleisch",
+      "count": 2
+    },
+    {
+      "item": "glutasche",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "feuertopf",
+    "count": 1
+  },
+  "station": "Feuer am Talposten"
+}

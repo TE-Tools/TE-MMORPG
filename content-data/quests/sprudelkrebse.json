@@ -1,0 +1,27 @@
+{
+  "id": "sprudelkrebse",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-tal-der-tausend-feuer",
+  "prerequisites": [],
+  "name": "Sprudelkrebse",
+  "level": 32,
+  "giver": "sela-aschenhand",
+  "turnIn": "sela-aschenhand",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "krebsfleisch",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Die Krebse in den heißen Quellen sind schon halb gekocht, wenn man sie fängt. Bring mir welche. Ich zeige dir dann, was die Kharun daraus machen.",
+    "done": "Gut. Jetzt fehlt nur noch Glutasche. Davon hast du, wie ich höre, genug gesammelt in der Steppe."
+  },
+  "rewards": {
+    "xp": 14450,
+    "copper": 2048,
+    "items": []
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "feuertopf",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 130,
+  "name": "Feuertopf des Tals",
+  "kind": "nahrung",
+  "description": "Krebsfleisch in Glutasche gegart. Wärmt bis in die Fingerspitzen."
+}

@@ -1,0 +1,25 @@
+{
+  "id": "reiterhelm-des-tals",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 4900,
+  "name": "Reiterhelm des Tals",
+  "kind": "ausruestung",
+  "description": "Mit einem Rossschweif aus rotem Haar.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 35,
+    "requiredLevel": 33,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 383,
+    "stats": {
+      "staerke": 20,
+      "ausdauer": 12,
+      "wucht": 8
+    },
+    "armorType": "platte"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "der-junge-khan",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-tal-der-tausend-feuer",
+  "prerequisites": [
+    "ins-tal-der-tausend-feuer"
+  ],
+  "name": "Der junge Khan",
+  "level": 33,
+  "giver": "sela-aschenhand",
+  "turnIn": "temujar-rotmaehne",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "tal-der-tausend-feuer",
+      "place": "Khanszelt"
+    },
+    {
+      "type": "sprechen",
+      "npc": "temujar-rotmaehne"
+    }
+  ],
+  "text": {
+    "intro": "Das Khanszelt steht am Ewigen Feuer. Geh unbewaffnet, das ist Brauch. Sprich zuerst, wenn er dich ansieht, nicht vorher.",
+    "done": "Aldren hat uns die Risse gebracht. Die Ahnen schweigen wegen eurer Kreise. Mein Berater weiß es, meine Seherinnen wissen es. Und du kommst und willst reden? Rede mit Qorin. Er wird dir zeigen, warum wir reiten."
+  },
+  "rewards": {
+    "xp": 22350,
+    "copper": 3267,
+    "items": []
+  }
+}

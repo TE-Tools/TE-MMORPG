@@ -1,0 +1,32 @@
+{
+  "id": "die-burg-rotwacht",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-tal-der-tausend-feuer",
+  "prerequisites": [],
+  "name": "Die Burg Rotwacht",
+  "level": 35,
+  "giver": "sela-aschenhand",
+  "turnIn": "sela-aschenhand",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "tal-der-tausend-feuer",
+      "place": "Talausgang"
+    },
+    {
+      "type": "erreichen",
+      "zone": "tal-der-tausend-feuer",
+      "place": "Rotwacht"
+    }
+  ],
+  "text": {
+    "intro": "Am Talausgang steht Rotwacht, eine Burg der Pfortenbauer. Kharun und Aldren haben schon dreimal darum gekämpft. Sieh sie dir an. Irgendwann wird wieder jemand darum kämpfen.",
+    "done": "Leer, aber ganz. Wie die Kronfeste. Die Pfortenbauer haben gebaut, als wollten sie, dass man um ihre Burgen streitet. Oder als wüssten sie, dass man es tun würde."
+  },
+  "rewards": {
+    "xp": 15800,
+    "copper": 2450,
+    "items": []
+  }
+}

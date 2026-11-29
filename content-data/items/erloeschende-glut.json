@@ -1,0 +1,10 @@
+{
+  "id": "erloeschende-glut",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 0,
+  "name": "Erlöschende Glut",
+  "kind": "quest",
+  "description": "Ein Stück Glut, das schwächer wird, wenn man es vom Feuer wegträgt. Es pocht wie ein Herz."
+}

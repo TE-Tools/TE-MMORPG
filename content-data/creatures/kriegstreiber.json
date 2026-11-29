@@ -1,0 +1,28 @@
+{
+  "id": "kriegstreiber",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "predigen",
+    "trommeln",
+    "wache-halten"
+  ],
+  "loot": [
+    {
+      "item": "kriegsbrief",
+      "chance": 0.3,
+      "quest": "die-grossseherin"
+    }
+  ],
+  "name": "Rauchzunge",
+  "levelRange": [
+    34,
+    36
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 2,
+    "max": 3
+  },
+  "description": "Qorins Anhänger, Kharun in grauen Mänteln, die in den Sippenlagern zum Krieg trommeln."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "glutgrotte-hueter",
+  "contentVersion": 1,
+  "respawnSeconds": 7200,
+  "zone": "glutgrotte",
+  "creature": "erloeschender-hueter",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": -60
+  },
+  "count": 7,
+  "wanderRadius": 20
+}

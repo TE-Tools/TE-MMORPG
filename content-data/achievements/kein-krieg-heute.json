@@ -1,0 +1,15 @@
+{
+  "id": "kein-krieg-heute",
+  "contentVersion": 1,
+  "hidden": true,
+  "name": "Kein Krieg heute",
+  "category": "quests",
+  "points": 5,
+  "description": "Lass Benno Grieß dem Khan sagen, was Aldren wirklich will.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "bennos-botschaft"
+    }
+  ]
+}

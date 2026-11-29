@@ -1,0 +1,30 @@
+{
+  "id": "seherinnenstab",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 4900,
+  "name": "Stab der Seherinnen",
+  "kind": "ausruestung",
+  "description": "Behängt mit Ahnenperlen, die leise klappern.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 35,
+    "requiredLevel": 33,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 20,
+      "ausdauer": 13,
+      "willenskraft": 11
+    },
+    "weapon": {
+      "min": 54,
+      "max": 81,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

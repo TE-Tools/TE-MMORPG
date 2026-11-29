@@ -1,0 +1,11 @@
+{
+  "id": "qorin-rauchzunge",
+  "contentVersion": 1,
+  "name": "Qorin Rauchzunge",
+  "title": "Berater des Khans",
+  "zone": "tal-der-tausend-feuer",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Ein Kharun mit sanfter Stimme und grauem Mantel. Er flüstert dem Khan Krieg ins Ohr. Ein Erwachter, der dem Stillen Rat dient."
+}

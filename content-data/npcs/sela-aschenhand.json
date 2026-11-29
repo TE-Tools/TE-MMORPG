@@ -1,0 +1,12 @@
+{
+  "id": "sela-aschenhand",
+  "contentVersion": 1,
+  "name": "Sela Aschenhand",
+  "title": "Bund der Brücke, Talposten",
+  "zone": "tal-der-tausend-feuer",
+  "roles": [
+    "questgeber",
+    "teleporter"
+  ],
+  "description": "Vertritt den Bund im Tal. Eine ehemalige Reiterkriegerin mit verbrannter Hand, die sie sich holte, als sie ein Kind aus einem Aldren-Lager rettete."
+}

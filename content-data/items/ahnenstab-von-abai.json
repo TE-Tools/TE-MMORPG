@@ -1,0 +1,30 @@
+{
+  "id": "ahnenstab-von-abai",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 10952,
+  "name": "Ahnenstab von Abai",
+  "kind": "ausruestung",
+  "description": "Die Großseherin hat ihn dir geschenkt. Sie braucht ihn nicht, sagt sie. Sie sieht ohnehin nichts.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 37,
+    "requiredLevel": 35,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 25,
+      "ausdauer": 17,
+      "willenskraft": 14
+    },
+    "weapon": {
+      "min": 57,
+      "max": 85,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "erloeschender-hueter",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "flackern",
+    "taumeln",
+    "glimmen"
+  ],
+  "loot": [
+    {
+      "item": "erloeschende-glut",
+      "chance": 0.6,
+      "quest": "ashvar-spricht"
+    },
+    {
+      "item": "glutasche",
+      "chance": 0.6
+    }
+  ],
+  "name": "Erlöschender Hüter",
+  "levelRange": [
+    35,
+    36
+  ],
+  "behavior": "aggressiv",
+  "description": "Glutgebundene, deren Licht verlischt, seit jemand dem Ewigen Feuer die Kraft entzieht. Sterbend greifen sie alles an."
+}

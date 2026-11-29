@@ -1,0 +1,10 @@
+{
+  "id": "kriegsbrief",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 0,
+  "name": "Kriegsbrief",
+  "kind": "quest",
+  "description": "Ein Brief an die Sippen, unterschrieben mit dem Siegel des Khans. Auf der Rückseite, unter dem Siegel: ein Kreis aus vier Toren."
+}

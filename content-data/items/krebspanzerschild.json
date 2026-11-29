@@ -1,0 +1,31 @@
+{
+  "id": "krebspanzerschild",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 10952,
+  "name": "Krebspanzerschild",
+  "kind": "ausruestung",
+  "description": "Rot wie gekocht, und genauso heiß.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 37,
+    "requiredLevel": 35,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 492,
+    "stats": {
+      "staerke": 11,
+      "ausdauer": 14,
+      "standfestigkeit": 6
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    }
+  }
+}

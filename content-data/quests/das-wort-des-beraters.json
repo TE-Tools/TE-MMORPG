@@ -1,0 +1,38 @@
+{
+  "id": "das-wort-des-beraters",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-tal-der-tausend-feuer",
+  "prerequisites": [
+    "der-junge-khan"
+  ],
+  "name": "Das Wort des Beraters",
+  "level": 33,
+  "giver": "temujar-rotmaehne",
+  "turnIn": "qorin-rauchzunge",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "qorin-rauchzunge"
+    },
+    {
+      "type": "erreichen",
+      "zone": "tal-der-tausend-feuer",
+      "place": "Lager der Roten Sippe"
+    },
+    {
+      "type": "erreichen",
+      "zone": "tal-der-tausend-feuer",
+      "place": "Lager der Weißen Sippe"
+    }
+  ],
+  "text": {
+    "intro": "Geh zu Qorin. Und dann sieh dir die Lager der Sippen an. Sieh, wie viele bereit sind.",
+    "done": "Sie trommeln an jedem Feuer. Sehen Sie? Das ganze Tal will, dass das Unrecht endet. Ich gebe ihnen nur eine Richtung. So einfach ist Geschichte."
+  },
+  "rewards": {
+    "xp": 22350,
+    "copper": 3267,
+    "items": []
+  }
+}

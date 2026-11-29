@@ -1,0 +1,34 @@
+{
+  "id": "das-ewige-feuer-flackert",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-tal-der-tausend-feuer",
+  "prerequisites": [
+    "die-grossseherin"
+  ],
+  "name": "Das Ewige Feuer flackert",
+  "level": 35,
+  "giver": "grossseherin-abai",
+  "turnIn": "feuerhueterin-tsegen",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "tal-der-tausend-feuer",
+      "place": "Ewiges Feuer"
+    },
+    {
+      "type": "toeten",
+      "creature": "erloeschender-hueter",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Die Hüterin des Ewigen Feuers schickt Boten. Das Feuer wird kleiner, und aus ihm steigen Wesen, die sterben. Geh zu Tsegen. Hilf ihr.",
+    "done": "Sie kommen aus dem Feuer und erlöschen. Als würde jemand das Feuer von unten aussaugen. Einer von ihnen hat nicht angegriffen. Er steht da drüben und sieht uns an."
+  },
+  "rewards": {
+    "xp": 23750,
+    "copper": 3675,
+    "items": []
+  }
+}

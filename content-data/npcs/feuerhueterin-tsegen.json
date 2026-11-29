@@ -1,0 +1,11 @@
+{
+  "id": "feuerhueterin-tsegen",
+  "contentVersion": 1,
+  "name": "Tsegen",
+  "title": "Hüterin des Ewigen Feuers",
+  "zone": "tal-der-tausend-feuer",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Bewacht das Ewige Feuer, wie ihre Mutter und deren Mutter vor ihr. Sie hat gesehen, dass das Feuer kleiner wird."
+}

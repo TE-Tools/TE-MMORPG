@@ -1,0 +1,14 @@
+{
+  "id": "hueter-ewiges-feuer",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "tal-der-tausend-feuer",
+  "creature": "erloeschender-hueter",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 30
+  },
+  "count": 7,
+  "wanderRadius": 100
+}

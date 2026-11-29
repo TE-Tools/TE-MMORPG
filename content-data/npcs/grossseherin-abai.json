@@ -1,0 +1,12 @@
+{
+  "id": "grossseherin-abai",
+  "contentVersion": 1,
+  "name": "Großseherin Abai",
+  "title": "Älteste der Geisterseher",
+  "zone": "tal-der-tausend-feuer",
+  "roles": [
+    "questgeber",
+    "lehrer"
+  ],
+  "description": "Die älteste Seherin der Kharun, Yasnas Lehrerin. Blind, aber sie sieht im Rauch mehr als andere bei Tageslicht."
+}

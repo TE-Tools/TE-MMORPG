@@ -1,0 +1,35 @@
+{
+  "id": "ahnenstab-von-abai-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 14238,
+  "name": "Ahnenstab von Abai (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Die Großseherin hat ihn dir geschenkt. Sie braucht ihn nicht, sagt sie. Sie sieht ohnehin nichts. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 39,
+    "requiredLevel": 37,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 30,
+      "ausdauer": 20,
+      "willenskraft": 17
+    },
+    "weapon": {
+      "min": 60,
+      "max": 90,
+      "speed": 3,
+      "kind": "stab"
+    },
+    "effect": {
+      "id": "rauchzunge",
+      "text": "Deine Unterbrechungen schweigen das Ziel 1 s länger."
+    }
+  },
+  "heroicOf": "ahnenstab-von-abai"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "bennos-botschaft",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-tal-der-tausend-feuer",
+  "prerequisites": [
+    "benno-kommt-heim",
+    "der-junge-khan"
+  ],
+  "name": "Bennos Botschaft",
+  "level": 34,
+  "giver": "sela-aschenhand",
+  "turnIn": "temujar-rotmaehne",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "benno-griess"
+    },
+    {
+      "type": "sprechen",
+      "npc": "temujar-rotmaehne"
+    }
+  ],
+  "text": {
+    "intro": "Ich habe gehört, ein Wachmann aus Falkenrast, Benno Grieß, ist wieder im Dienst. Rudger Falk schickt ihn als Boten. Hol ihn, er soll dem Khan sagen, was Aldren wirklich will. Ein Mann, der weggelaufen und zurückgekommen ist, wird ihm glauben.",
+    "done": "Ein Wachmann, der zugibt, dass er davonlief. Und der sagt, sein Hauptmann will keinen Krieg. … Das ist ehrlicher als alles, was mir mein Berater je gesagt hat."
+  },
+  "rewards": {
+    "xp": 15350,
+    "copper": 2312,
+    "items": []
+  }
+}

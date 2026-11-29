@@ -1,0 +1,12 @@
+{
+  "id": "tal-der-tausend-feuer",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Das Tal der tausend Feuer",
+  "kind": "offen",
+  "levelRange": [
+    32,
+    36
+  ],
+  "description": "Das Herzland der Kharun: ein weites Tal voller Lagerfeuer aller Sippen, heißer Quellen und Rauchsäulen. In seiner Mitte brennt das Ewige Feuer, das nie erlöschen darf. Am Talausgang steht die Burg Rotwacht."
+}

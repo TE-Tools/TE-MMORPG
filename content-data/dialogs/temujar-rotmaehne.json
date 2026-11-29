@@ -1,0 +1,26 @@
+{
+  "id": "temujar-rotmaehne",
+  "contentVersion": 1,
+  "npc": "temujar-rotmaehne",
+  "greetings": [
+    {
+      "text": "Ein Mensch vor meinem Zelt. Kommst du, um dich zu ergeben, oder um zu lügen?"
+    },
+    {
+      "text": "Ich habe mich getäuscht. Ein Khan, der das zugibt, ist selten. Erzähl es nicht weiter.",
+      "when": {
+        "after": [
+          "vor-dem-khan"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Mein Großvater ritt bis Falkenrast. Ich reite weiter. Bis Hohenkron, wenn es sein muss."
+    },
+    {
+      "text": "Qorin sagt, das Ewige Feuer gibt dem, der es hütet, die Kraft aller Ahnen. Ich will nicht die Kraft der Ahnen. Ich will ihre Stimmen zurück."
+    }
+  ]
+}
