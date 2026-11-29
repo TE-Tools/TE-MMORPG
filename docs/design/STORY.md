@@ -97,9 +97,10 @@ etwa halb so groß wie die anderen, das **fliegen** kann und **nur Unterstützer
 (Heilen, Stärken, Schützen). Erzählerisch könnten sie zum fünften Element gehören: Entweder zum
 **Wasser**, das ohnehin als fünftes Element vorgesehen ist (E43), oder zur **Luft**. Vorschlag für
 die Herkunft: Sie lebten verborgen in den Schwebenden Gärten von Ondar (Akt III) und kommen erst
-nach dem Siegel nach Vaelmar. **Offen:** Mit „nur Unterstützer“ hätten sie keinen eigenen Tank und
-Nahkampf; das widerspricht E47 (jedes Volk alle vier Rollen) und muss Thomas entscheiden, ebenso,
-wie Fliegen in Dungeons und PvP begrenzt wird.
+nach dem Siegel nach Vaelmar. **Entschieden (Thomas, 29.11.2026):** Die Feen sind bewusst eine **Ausnahme** von E47: Sie
+spielen nur Unterstützer-Sonderklassen, ohne eigenen Tank und Nahkampf („Sonderklassen muss es
+geben“). Sie **schweben nur leicht über dem Boden** und fliegen nicht hoch. Damit entfallen
+Grenzen für Dungeons und PvP weitgehend: Sie laufen dieselben Wege wie alle anderen.
 
 **Klassen:** Jedes Volk muss alle Rollen abdecken (Tank, Heiler, Nahkampf, Fernkampf). Vorschlag:
 Die Klassen sind für alle Völker **dieselben Grundklassen**, das **Element kommt vom Volk**. Ein
