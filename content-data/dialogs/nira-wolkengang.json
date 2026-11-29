@@ -10,7 +10,7 @@
       "text": "Der Gärtner hat dich gelobt. Er lobt sonst nur Pflanzen.",
       "when": {
         "after": [
-          "der-letzte-gaertner"
+          "der-letzte-gaertner-quest"
         ]
       }
     }
