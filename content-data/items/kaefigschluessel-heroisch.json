@@ -1,0 +1,27 @@
+{
+  "id": "kaefigschluessel-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 27050,
+  "name": "Käfigschlüssel (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Er öffnet nichts mehr. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 53,
+    "requiredLevel": 51,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 25,
+      "wucht": 13,
+      "eile": 13
+    },
+    "effect": {
+      "id": "zuchtmeister",
+      "text": "Getötete Gegner hinterlassen 5 s lang eine Kraft, die dein Tempo erhöht."
+    }
+  },
+  "heroicOf": "kaefigschluessel"
+}

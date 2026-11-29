@@ -1,0 +1,29 @@
+{
+  "id": "brutstaette-heroisch",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Heroisch: Die Brutstätte",
+  "category": "dungeons",
+  "points": 15,
+  "description": "Besiege alle Bosse auf Heroisch: Die Brutstätte.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "brutstaette",
+      "boss": "die-mischmutter",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "brutstaette",
+      "boss": "der-zuchtmeister",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "brutstaette",
+      "boss": "der-gezuechtete-hunger",
+      "difficulty": "heroisch"
+    }
+  ]
+}

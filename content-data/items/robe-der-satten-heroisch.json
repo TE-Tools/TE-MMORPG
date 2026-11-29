@@ -1,0 +1,26 @@
+{
+  "id": "robe-der-satten-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 27050,
+  "name": "Robe der Satten (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Wer sie trägt, hat keinen Hunger. Nie. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 53,
+    "requiredLevel": 51,
+    "classes": [
+      "priester"
+    ],
+    "armor": 124,
+    "stats": {
+      "intellekt": 41,
+      "ausdauer": 28,
+      "eile": 23
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "robe-der-satten"
+}

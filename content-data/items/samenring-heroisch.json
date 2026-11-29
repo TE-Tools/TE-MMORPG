@@ -1,0 +1,27 @@
+{
+  "id": "samenring-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 27050,
+  "name": "Samenring (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Darin ein Samen, der nie keimen darf. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 53,
+    "requiredLevel": 51,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 25,
+      "wucht": 13,
+      "eile": 13
+    },
+    "effect": {
+      "id": "wucherung",
+      "text": "Unter 50 % Leben wachsen dir Ranken, die 10 % des Schadens abfangen."
+    }
+  },
+  "heroicOf": "samenring"
+}

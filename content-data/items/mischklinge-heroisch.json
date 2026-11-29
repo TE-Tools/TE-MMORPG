@@ -1,0 +1,35 @@
+{
+  "id": "mischklinge-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 27050,
+  "name": "Mischklinge (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Halb Stahl, halb Dorn. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 53,
+    "requiredLevel": 51,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 46,
+      "ausdauer": 28,
+      "wucht": 18
+    },
+    "weapon": {
+      "min": 150,
+      "max": 224,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "wucherung",
+      "text": "Unter 50 % Leben wachsen dir Ranken, die 10 % des Schadens abfangen."
+    }
+  },
+  "heroicOf": "mischklinge"
+}

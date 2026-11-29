@@ -1,0 +1,10 @@
+{
+  "id": "wolkenfeder",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 70,
+  "name": "Wolkenfeder",
+  "kind": "material",
+  "description": "Eine Feder, die leichter ist als Luft. Lässt man sie los, steigt sie."
+}

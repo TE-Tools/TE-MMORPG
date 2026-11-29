@@ -1,0 +1,14 @@
+{
+  "id": "brutstaette-mischbrut",
+  "contentVersion": 1,
+  "respawnSeconds": 7200,
+  "zone": "brutstaette",
+  "creature": "mischbrut",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "count": 10,
+  "wanderRadius": 25
+}

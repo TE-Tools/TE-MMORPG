@@ -1,0 +1,49 @@
+{
+  "id": "fliegen-lernen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt3-ondar",
+  "prerequisites": [
+    "eine-wolkenschwinge-zaehmen"
+  ],
+  "name": "Fliegen lernen",
+  "level": 49,
+  "giver": "batu-wolkenreiter",
+  "turnIn": "batu-wolkenreiter",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "ondar",
+      "place": "Oberer Garten"
+    },
+    {
+      "type": "erreichen",
+      "zone": "ondar",
+      "place": "Garten der Heimat"
+    },
+    {
+      "type": "erreichen",
+      "zone": "ondar",
+      "place": "Unterer Garten"
+    }
+  ],
+  "text": {
+    "intro": "Sie lässt dich aufsitzen! Mich noch nicht, aber dich. Flieg mit ihr vom oberen Garten über den Garten der Heimat bis ganz nach unten. Halt dich fest. Mit allen zehn Fingern. Du hast noch zehn.",
+    "done": "Du lebst! Und sie mag dich. Morgen versuche ich es. Mit sieben Fingern und viel Mut."
+  },
+  "rewards": {
+    "xp": 44150,
+    "copper": 4802,
+    "items": [],
+    "choice": [
+      {
+        "item": "wolkenreiter-schulterstuecke",
+        "count": 1
+      },
+      {
+        "item": "wolkenseiden-beinkleid",
+        "count": 1
+      }
+    ]
+  }
+}

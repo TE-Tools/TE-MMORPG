@@ -1,0 +1,26 @@
+{
+  "id": "rankenpanzer-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 27050,
+  "name": "Rankenpanzer (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Er wächst nach, wo er bricht. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 53,
+    "requiredLevel": 51,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 620,
+    "stats": {
+      "staerke": 32,
+      "ausdauer": 41,
+      "standfestigkeit": 18
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "rankenpanzer"
+}

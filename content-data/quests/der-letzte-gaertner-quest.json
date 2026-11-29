@@ -1,0 +1,33 @@
+{
+  "id": "der-letzte-gaertner-quest",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt3-ondar",
+  "prerequisites": [
+    "die-schwebenden-gaerten"
+  ],
+  "name": "Der Letzte Gärtner",
+  "level": 46,
+  "giver": "nira-wolkengang",
+  "turnIn": "der-letzte-gaertner",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "ondar",
+      "place": "Rosengarten"
+    },
+    {
+      "type": "sprechen",
+      "npc": "der-letzte-gaertner"
+    }
+  ],
+  "text": {
+    "intro": "Im Rosengarten steht ein Konstrukt und schneidet Rosen. Seit 800 Jahren. Sprich mit ihm. Langsam. Es braucht Zeit, um zu merken, dass jemand da ist.",
+    "done": "Ein Besucher. Die Gärten sind … geschlossen. Nein. Die Gärten sind verlassen. Ich erinnere mich. Willst du sehen, was wir hier gepflegt haben? Dann hilf mir. Der wilde Garten frisst den Rest."
+  },
+  "rewards": {
+    "xp": 62150,
+    "copper": 6348,
+    "items": []
+  }
+}

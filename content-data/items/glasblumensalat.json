@@ -1,0 +1,10 @@
+{
+  "id": "glasblumensalat",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 180,
+  "name": "Glasblumen-Salat",
+  "kind": "nahrung",
+  "description": "Knirscht. Schmeckt nach Licht. Narus Pferd liebt ihn."
+}

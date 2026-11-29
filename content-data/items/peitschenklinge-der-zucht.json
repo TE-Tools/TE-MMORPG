@@ -1,0 +1,30 @@
+{
+  "id": "peitschenklinge-der-zucht",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 20808,
+  "name": "Peitschenklinge der Zucht",
+  "kind": "ausruestung",
+  "description": "Sie trifft, wo man sie nicht erwartet.",
+  "equipment": {
+    "slot": "haupthand",
+    "itemLevel": 51,
+    "requiredLevel": 49,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 16,
+      "ausdauer": 21,
+      "standfestigkeit": 9
+    },
+    "weapon": {
+      "min": 71,
+      "max": 107,
+      "speed": 2.4,
+      "kind": "einhand"
+    }
+  }
+}

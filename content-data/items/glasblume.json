@@ -1,0 +1,10 @@
+{
+  "id": "glasblume",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 55,
+  "name": "Glasblume",
+  "kind": "material",
+  "description": "Eine Blume aus lebendem Glas, die in den Gärten wild wächst."
+}

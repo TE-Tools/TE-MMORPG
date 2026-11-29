@@ -1,0 +1,26 @@
+{
+  "id": "brutstaette-normal",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Die Brutstätte",
+  "category": "dungeons",
+  "points": 10,
+  "description": "Besiege alle Bosse: Die Brutstätte.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "brutstaette",
+      "boss": "die-mischmutter"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "brutstaette",
+      "boss": "der-zuchtmeister"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "brutstaette",
+      "boss": "der-gezuechtete-hunger"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "stab-des-selbstversuchs",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 20808,
+  "name": "Stab des Selbstversuchs",
+  "kind": "ausruestung",
+  "description": "Am Griff kleine Phiolen, alle leer.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 51,
+    "requiredLevel": 49,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 34,
+      "ausdauer": 23,
+      "eile": 19
+    },
+    "weapon": {
+      "min": 77,
+      "max": 116,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

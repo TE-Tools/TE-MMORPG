@@ -1,0 +1,26 @@
+{
+  "id": "ulrich-fenn",
+  "contentVersion": 1,
+  "npc": "ulrich-fenn",
+  "greetings": [
+    {
+      "text": "Faszinierend! Haben Sie diese Ranke gesehen? Sie hat mich gebissen. Faszinierend."
+    },
+    {
+      "text": "Ich habe meine Proben verbrannt. Alle. Es gibt Dinge, die man nicht wissen sollte. Severin hätte das nie verstanden.",
+      "when": {
+        "after": [
+          "der-hunger-hat-einen-namen"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Severin war mein Lehrer. Ich habe nichts gewusst. Das sage ich jedem, und jeder sieht mich an, als hätte ich etwas gewusst."
+    },
+    {
+      "text": "Wenn man die Brut der Pfortenbauer versteht, kann man vielleicht den Hunger verstehen. Das ist meine Hoffnung. Oder meine Ausrede."
+    }
+  ]
+}

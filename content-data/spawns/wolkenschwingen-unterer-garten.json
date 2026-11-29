@@ -1,0 +1,14 @@
+{
+  "id": "wolkenschwingen-unterer-garten",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "ondar",
+  "creature": "wolkenschwinge",
+  "position": {
+    "x": 200,
+    "y": 200,
+    "z": 600
+  },
+  "count": 10,
+  "wanderRadius": 150
+}

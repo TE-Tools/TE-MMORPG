@@ -1,0 +1,25 @@
+{
+  "id": "zuchtmeister-handschuhe",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 20808,
+  "name": "Handschuhe des Zuchtmeisters",
+  "kind": "ausruestung",
+  "description": "Dick, geflickt, mit Bissspuren.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 51,
+    "requiredLevel": 49,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 419,
+    "stats": {
+      "staerke": 27,
+      "ausdauer": 16,
+      "wucht": 11
+    },
+    "armorType": "platte"
+  }
+}

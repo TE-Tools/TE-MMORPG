@@ -1,0 +1,11 @@
+{
+  "id": "der-letzte-gaertner",
+  "contentVersion": 1,
+  "name": "Der Letzte Gärtner",
+  "title": "Ein Konstrukt der Pfortenbauer",
+  "zone": "ondar",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Ein Konstrukt aus Stein und Ranken, das die Gärten seit 800 Jahren pflegt, ganz allein. Es spricht langsam und vergisst manchmal, mitten im Satz, dass es spricht."
+}

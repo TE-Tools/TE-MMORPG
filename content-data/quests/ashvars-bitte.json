@@ -1,0 +1,32 @@
+{
+  "id": "ashvars-bitte",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt3-ondar",
+  "prerequisites": [
+    "die-bilder-der-heimat"
+  ],
+  "name": "Ashvars Bitte",
+  "level": 48,
+  "giver": "nira-wolkengang",
+  "turnIn": "ashvar-der-ungebundene",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "ashvar-der-ungebundene"
+    },
+    {
+      "type": "sprechen",
+      "npc": "hrimvar"
+    }
+  ],
+  "text": {
+    "intro": "Ashvar aus dem Tal und Hrimvar aus den Tiefen haben dem Bund geschrieben. Sie wollen wissen, was du im Garten der Heimat gesehen hast. Erzähl es ihnen. Beiden.",
+    "done": "Eine Welt aus Licht, und darin wir. Ich habe es geahnt. Hrimvar auch. Jetzt wissen wir es. Wir sind nicht Gebundene. Wir sind Überlebende. Das ist ein anderes Wort. Ein besseres."
+  },
+  "rewards": {
+    "xp": 43250,
+    "copper": 4608,
+    "items": []
+  }
+}

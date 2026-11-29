@@ -1,0 +1,39 @@
+{
+  "id": "was-hier-wuchs",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt3-ondar",
+  "prerequisites": [
+    "der-letzte-gaertner-quest"
+  ],
+  "name": "Was hier wuchs",
+  "level": 47,
+  "giver": "der-letzte-gaertner",
+  "turnIn": "aenwe-blattlicht",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "ondar",
+      "place": "Wilder Garten"
+    },
+    {
+      "type": "toeten",
+      "creature": "mischbrut",
+      "count": 8
+    },
+    {
+      "type": "sammeln",
+      "item": "mischbrutprobe",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Im wilden Garten wächst die Mischbrut. Wir haben sie gemacht. Aus Gästen von drüben und Leben von hier. Bring Proben der Gärtnerin aus dem Waldvolk. Sie soll sehen, was wir getan haben.",
+    "done": "Pflanze, Tier und … etwas Drittes. Etwas, das nicht von hier und nicht von drüben ist. Die Pfortenbauer haben versucht, Leben zu machen, das dem Hunger widersteht. Es hat nicht funktioniert."
+  },
+  "rewards": {
+    "xp": 63500,
+    "copper": 6627,
+    "items": []
+  }
+}

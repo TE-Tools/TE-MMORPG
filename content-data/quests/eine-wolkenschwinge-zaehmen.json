@@ -1,0 +1,27 @@
+{
+  "id": "eine-wolkenschwinge-zaehmen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt3-ondar",
+  "prerequisites": [],
+  "name": "Eine Wolkenschwinge zähmen",
+  "level": 45,
+  "giver": "batu-wolkenreiter",
+  "turnIn": "batu-wolkenreiter",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "wolkenfeder",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Wolkenschwingen lieben Federn. Ihre eigenen. Bring mir ihre Mauserfedern, ich baue ein Nest daraus, und vielleicht kommt eine und bleibt.",
+    "done": "Sie ist gekommen! Sie hat mich angeschaut, als wäre ich ein Küken. Das ist bei Wolkenschwingen der erste Schritt zur Freundschaft."
+  },
+  "rewards": {
+    "xp": 40550,
+    "copper": 4050,
+    "items": []
+  }
+}

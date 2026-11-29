@@ -1,0 +1,22 @@
+{
+  "id": "kaefigschluessel",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 20808,
+  "name": "Käfigschlüssel",
+  "kind": "ausruestung",
+  "description": "Er öffnet nichts mehr.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 51,
+    "requiredLevel": 49,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 21,
+      "wucht": 11,
+      "eile": 11
+    }
+  }
+}

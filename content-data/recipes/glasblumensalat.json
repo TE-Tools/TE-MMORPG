@@ -1,0 +1,22 @@
+{
+  "id": "glasblumensalat",
+  "contentVersion": 1,
+  "name": "Glasblumen-Salat",
+  "profession": "kochen",
+  "skill": 300,
+  "ingredients": [
+    {
+      "item": "glasblume",
+      "count": 3
+    },
+    {
+      "item": "waldkraeuter",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "glasblumensalat",
+    "count": 1
+  },
+  "station": "Feuer am Gartenposten"
+}

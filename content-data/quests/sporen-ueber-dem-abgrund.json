@@ -1,0 +1,44 @@
+{
+  "id": "sporen-ueber-dem-abgrund",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt3-ondar",
+  "prerequisites": [
+    "was-hier-wuchs"
+  ],
+  "name": "Sporen über dem Abgrund",
+  "level": 48,
+  "giver": "aenwe-blattlicht",
+  "turnIn": "aenwe-blattlicht",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "ondar",
+      "place": "Pilzfelsen"
+    },
+    {
+      "type": "toeten",
+      "creature": "sporentraeger",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Die Sporenträger verwandeln alles, was ihre Sporen berührt. Den Pilzfelsen haben sie schon. Wenn der Wind dreht, kommen sie zum Rosengarten.",
+    "done": "Der Wind hat gedreht, und keine Sporen kamen. Der Rosengarten bleibt. Der Gärtner hat mir eine Rose geschenkt. Ich glaube, das ist bei ihm ein Liebesbrief."
+  },
+  "rewards": {
+    "xp": 43250,
+    "copper": 4608,
+    "items": [],
+    "choice": [
+      {
+        "item": "sporenfester-helm",
+        "count": 1
+      },
+      {
+        "item": "blattlicht-stab",
+        "count": 1
+      }
+    ]
+  }
+}

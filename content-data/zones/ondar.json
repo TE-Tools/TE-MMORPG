@@ -1,0 +1,12 @@
+{
+  "id": "ondar",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Die Schwebenden Gärten von Ondar",
+  "kind": "offen",
+  "levelRange": [
+    45,
+    50
+  ],
+  "description": "Riesige Gärten auf Felsen, die über einem Abgrund schweben, verbunden durch Brücken aus Licht und Ranken. Hier züchteten die Pfortenbauer Leben aus der Anderen Seite. Alles ist verwildert."
+}

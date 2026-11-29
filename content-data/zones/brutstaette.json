@@ -1,0 +1,12 @@
+{
+  "id": "brutstaette",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Die Brutstätte",
+  "kind": "dungeon",
+  "levelRange": [
+    49,
+    51
+  ],
+  "description": "Das Zuchthaus der Pfortenbauer im größten schwebenden Felsen, in dem Wesen beider Welten vermischt wurden."
+}

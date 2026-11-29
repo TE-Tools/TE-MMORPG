@@ -1,0 +1,14 @@
+{
+  "id": "gefraessige-abgrund",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "ondar",
+  "creature": "gefraessiger",
+  "position": {
+    "x": 2400,
+    "y": 1600,
+    "z": 600
+  },
+  "count": 7,
+  "wanderRadius": 140
+}

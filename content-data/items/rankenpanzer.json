@@ -1,0 +1,25 @@
+{
+  "id": "rankenpanzer",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 20808,
+  "name": "Rankenpanzer",
+  "kind": "ausruestung",
+  "description": "Er wächst nach, wo er bricht.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 51,
+    "requiredLevel": 49,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 599,
+    "stats": {
+      "staerke": 27,
+      "ausdauer": 34,
+      "standfestigkeit": 15
+    },
+    "armorType": "platte"
+  }
+}

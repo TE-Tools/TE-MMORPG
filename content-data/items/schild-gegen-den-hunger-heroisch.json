@@ -1,0 +1,36 @@
+{
+  "id": "schild-gegen-den-hunger-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 27050,
+  "name": "Schild gegen den Hunger (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Mit Ondar-Rosen beschlagen. Der Gärtner hat darauf bestanden. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 53,
+    "requiredLevel": 51,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 682,
+    "stats": {
+      "staerke": 18,
+      "ausdauer": 23,
+      "standfestigkeit": 10
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    },
+    "effect": {
+      "id": "hungersplitter",
+      "text": "Deine Angriffe und Zauber entziehen dem Ziel 4 s lang eine Stärkung."
+    }
+  },
+  "heroicOf": "schild-gegen-den-hunger"
+}

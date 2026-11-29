@@ -1,0 +1,12 @@
+{
+  "id": "nira-wolkengang",
+  "contentVersion": 1,
+  "name": "Nira Wolkengang",
+  "title": "Bund der Brücke, Gartenposten",
+  "zone": "ondar",
+  "roles": [
+    "questgeber",
+    "teleporter"
+  ],
+  "description": "Eine Kharun, die als Einzige ohne Angst über die Lichtbrücken läuft. Sie hält den Posten des Bundes auf dem untersten Garten."
+}

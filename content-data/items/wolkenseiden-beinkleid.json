@@ -1,0 +1,25 @@
+{
+  "id": "wolkenseiden-beinkleid",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 9604,
+  "name": "Wolkenseiden-Beinkleid",
+  "kind": "ausruestung",
+  "description": "Leicht wie ein Wind.",
+  "equipment": {
+    "slot": "beine",
+    "itemLevel": 49,
+    "requiredLevel": 47,
+    "classes": [
+      "priester"
+    ],
+    "armor": 115,
+    "stats": {
+      "intellekt": 28,
+      "ausdauer": 18,
+      "willenskraft": 15
+    },
+    "armorType": "stoff"
+  }
+}

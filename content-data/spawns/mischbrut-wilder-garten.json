@@ -1,0 +1,14 @@
+{
+  "id": "mischbrut-wilder-garten",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "ondar",
+  "creature": "mischbrut",
+  "position": {
+    "x": 1100,
+    "y": 900,
+    "z": 600
+  },
+  "count": 10,
+  "wanderRadius": 130
+}

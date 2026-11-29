@@ -1,0 +1,9 @@
+{
+  "id": "ondar-brueckenkopf",
+  "contentVersion": 1,
+  "name": "Teleport nach Brückenkopf",
+  "npc": "nira-wolkengang",
+  "from": "ondar",
+  "to": "saelen",
+  "costCopper": 1700
+}

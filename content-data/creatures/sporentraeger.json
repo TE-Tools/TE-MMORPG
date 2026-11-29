@@ -1,0 +1,22 @@
+{
+  "id": "sporentraeger",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "pulsieren",
+    "streuen"
+  ],
+  "loot": [
+    {
+      "item": "glasblume",
+      "chance": 0.4
+    }
+  ],
+  "name": "Sporenträger",
+  "levelRange": [
+    47,
+    49
+  ],
+  "behavior": "revierhaft",
+  "description": "Aufgeblähte Pilzwesen, deren Sporen alles verwandeln, was sie berühren."
+}

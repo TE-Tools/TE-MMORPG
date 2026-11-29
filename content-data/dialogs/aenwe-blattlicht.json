@@ -1,0 +1,26 @@
+{
+  "id": "aenwe-blattlicht",
+  "contentVersion": 1,
+  "npc": "aenwe-blattlicht",
+  "greetings": [
+    {
+      "text": "Fass nichts an, was sich bewegt. Und nichts, was sich nicht bewegt, aber so aussieht, als würde es gleich."
+    },
+    {
+      "text": "Die Mischbrut zieht sich zurück. Ich wusste nicht, dass sie denken kann. Jetzt wünschte ich, ich wüsste es nicht.",
+      "when": {
+        "after": [
+          "was-hier-wuchs"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Nerith hat mir beigebracht, dass jede Pflanze leben will. Hier will manches leben und anderes fressen. Ich weiß nicht mehr, auf welcher Seite ich stehe."
+    },
+    {
+      "text": "Die Pfortenbauer haben Leben aus zwei Welten gemischt. Bei uns heißt das ein Garten. Hier heißt es eine Wunde."
+    }
+  ]
+}

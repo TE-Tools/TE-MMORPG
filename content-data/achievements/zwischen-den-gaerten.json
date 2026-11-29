@@ -1,0 +1,18 @@
+{
+  "id": "zwischen-den-gaerten",
+  "contentVersion": 1,
+  "hidden": true,
+  "name": "Zwischen den Gärten",
+  "category": "erkundung",
+  "points": 10,
+  "description": "Flieg auf einer Wolkenschwinge durch die Gärten von Ondar.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "fliegen-lernen"
+    }
+  ],
+  "reward": {
+    "title": "Wolkenreiter"
+  }
+}

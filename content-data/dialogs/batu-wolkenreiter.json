@@ -1,0 +1,26 @@
+{
+  "id": "batu-wolkenreiter",
+  "contentVersion": 1,
+  "npc": "batu-wolkenreiter",
+  "greetings": [
+    {
+      "text": "Sieben Finger, und alle sieben sind bereit für den nächsten Versuch!"
+    },
+    {
+      "text": "Sie frisst aus meiner Hand! Mit allen sieben Fingern noch dran!",
+      "when": {
+        "after": [
+          "eine-wolkenschwinge-zaehmen"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "In der Steppe zähmen wir Pferde. Hier zähme ich Wolken mit Flügeln. Mein Vater würde sagen, ich bin verrückt. Mein Vater ist nie geflogen."
+    },
+    {
+      "text": "Die Wolkenschwingen haben Angst vor etwas unter den Gärten. Etwas, das sie gefressen hat, bevor die Pfortenbauer sie retteten."
+    }
+  ]
+}

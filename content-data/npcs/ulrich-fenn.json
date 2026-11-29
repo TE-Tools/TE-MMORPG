@@ -1,0 +1,11 @@
+{
+  "id": "ulrich-fenn",
+  "contentVersion": 1,
+  "name": "Magister Ulrich Fenn",
+  "title": "Alchemist der Sternwacht",
+  "zone": "ondar",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Ein Alchemist aus Hohenkron, der die Mischwesen untersuchen will. Ehrgeizig, unvorsichtig, und Severins ehemaliger Schüler."
+}

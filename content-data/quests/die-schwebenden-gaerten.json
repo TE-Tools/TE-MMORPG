@@ -1,0 +1,32 @@
+{
+  "id": "die-schwebenden-gaerten",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt3-ondar",
+  "prerequisites": [
+    "das-archiv-von-saelen"
+  ],
+  "name": "Die Schwebenden Gärten",
+  "level": 45,
+  "giver": "tessa-gruen",
+  "turnIn": "nira-wolkengang",
+  "objectives": [
+    {
+      "type": "teleportieren",
+      "teleport": "brueckenkopf-ondar"
+    },
+    {
+      "type": "sprechen",
+      "npc": "nira-wolkengang"
+    }
+  ],
+  "text": {
+    "intro": "Das Archiv nennt einen Ort: Ondar, die Gärten, in denen die Pfortenbauer Leben von drüben aufbewahrten. Marten öffnet Ihnen einen Kreis. Ich … ich bleibe noch hier. Ich muss weiterlesen.",
+    "done": "Willkommen in den Gärten. Hier oben gibt es mehr Leben als in ganz Saelen, und das meiste davon will dich fressen. Der Gärtner weiß mehr. Wenn er sich erinnert."
+  },
+  "rewards": {
+    "xp": 60800,
+    "copper": 6075,
+    "items": []
+  }
+}

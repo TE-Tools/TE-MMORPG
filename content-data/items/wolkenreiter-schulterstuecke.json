@@ -1,0 +1,25 @@
+{
+  "id": "wolkenreiter-schulterstuecke",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 9604,
+  "name": "Schulterstücke des Wolkenreiters",
+  "kind": "ausruestung",
+  "description": "Mit Wolkenfedern, die nach oben ziehen.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 49,
+    "requiredLevel": 47,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 462,
+    "stats": {
+      "staerke": 25,
+      "ausdauer": 15,
+      "wucht": 10
+    },
+    "armorType": "platte"
+  }
+}

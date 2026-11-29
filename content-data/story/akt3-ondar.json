@@ -1,0 +1,50 @@
+{
+  "id": "akt3-ondar",
+  "contentVersion": 1,
+  "name": "Akt III, Kapitel 10: Die Schwebenden Gärten von Ondar",
+  "act": "akt-3",
+  "race": "mensch-aldren",
+  "levelRange": [
+    45,
+    50
+  ],
+  "zones": [
+    "ondar",
+    "brutstaette"
+  ],
+  "mainQuests": [
+    "die-schwebenden-gaerten",
+    "der-letzte-gaertner-quest",
+    "was-hier-wuchs",
+    "die-bilder-der-heimat",
+    "der-hunger-hat-einen-namen",
+    "die-brutstaette"
+  ],
+  "climaxDungeon": "brutstaette",
+  "chronicleHint": "Die Andere Seite war einmal eine Welt voller Leben. Der Hunger hat sie verzehrt. Die Pfortenbauer retteten einige Wesen, darunter Glut- und Frostwesen, und versuchten, den Hunger zu züchten, um ihn zu verstehen.",
+  "summary": "In den Schwebenden Gärten pflegt der Letzte Gärtner seit 800 Jahren, was die Pfortenbauer von drüben gerettet haben. Der Spieler sieht die Bilder der verzehrten Welt und vernichtet in der Brutstätte den Gezüchteten Hunger.",
+  "cutscenes": [
+    {
+      "id": "szene-garten-der-heimat",
+      "name": "Der Garten der Heimat",
+      "trigger": {
+        "type": "ort-erreicht",
+        "zone": "ondar",
+        "place": "Garten der Heimat"
+      },
+      "group": false,
+      "summary": "Bilder aus Licht wachsen aus dem Boden: eine Welt voller Farben, Wesen aus Glut und Reif, Städte aus Wolken. Dann kriecht Dunkel über den Horizont, und alles wird still."
+    },
+    {
+      "id": "szene-die-rosen-bluehen",
+      "name": "Die Rosen blühen noch",
+      "trigger": {
+        "type": "boss-besiegt",
+        "dungeon": "brutstaette",
+        "boss": "der-gezuechtete-hunger"
+      },
+      "group": true,
+      "summary": "Der Gezüchtete Hunger zerfällt. Draußen steht der Letzte Gärtner und hält der Gruppe eine Rose hin. Zum ersten Mal seit 800 Jahren lächelt er, ungelenk."
+    }
+  ]
+}

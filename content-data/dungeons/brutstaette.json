@@ -1,0 +1,146 @@
+{
+  "id": "brutstaette",
+  "contentVersion": 1,
+  "name": "Die Brutstätte",
+  "zone": "brutstaette",
+  "chapter": "akt3-ondar",
+  "groupSize": {
+    "min": 5,
+    "max": 5
+  },
+  "difficulties": [
+    "normal",
+    "heroisch"
+  ],
+  "bosses": [
+    {
+      "id": "die-mischmutter",
+      "name": "Die Mischmutter",
+      "story": "Das erste Mischwesen der Pfortenbauer, aus dem alle anderen gezüchtet wurden.",
+      "mechanics": [
+        {
+          "id": "wucherung",
+          "name": "Wucherung",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Ranken wachsen auf markierten Flächen und halten fest."
+        },
+        {
+          "id": "vermischung",
+          "name": "Vermischung",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Zwei Spieler werden verbunden; entfernen sie sich, erleiden beide Schaden, kommen sie sich zu nah, auch."
+        },
+        {
+          "id": "neue-brut",
+          "name": "Neue Brut",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Sie bringt Brut zur Welt, die Fähigkeiten der Gruppe nachahmt."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "rankenpanzer",
+          "mischklinge",
+          "robe-der-zucht",
+          "samenring"
+        ],
+        "heroisch": [
+          "rankenpanzer-heroisch",
+          "mischklinge-heroisch",
+          "robe-der-zucht-heroisch",
+          "samenring-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "der-zuchtmeister",
+      "name": "Der Zuchtmeister",
+      "story": "Ein Pfortenbauer, der in der Brutstätte blieb und selbst zum Mischwesen wurde.",
+      "mechanics": [
+        {
+          "id": "peitsche-der-zucht",
+          "name": "Peitsche der Zucht",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Peitschenhiebe in Kegeln vor ihm."
+        },
+        {
+          "id": "kaefige-oeffnen",
+          "name": "Käfige öffnen",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Er öffnet Käfige; die Wesen darin greifen den nächsten Spieler an."
+        },
+        {
+          "id": "selbstversuch",
+          "name": "Selbstversuch",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Bei 50 % trinkt er ein Serum und erhält die Fähigkeiten des zuletzt besiegten Wesens."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "peitschenklinge-der-zucht",
+          "zuchtmeister-handschuhe",
+          "stab-des-selbstversuchs",
+          "kaefigschluessel"
+        ],
+        "heroisch": [
+          "peitschenklinge-der-zucht-heroisch",
+          "zuchtmeister-handschuhe-heroisch",
+          "stab-des-selbstversuchs-heroisch",
+          "kaefigschluessel-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "der-gezuechtete-hunger",
+      "name": "Der Gezüchtete Hunger",
+      "story": "Das Wesen, das die Pfortenbauer aus einem Splitter des Hungers zogen, um ihn zu verstehen. Es ist klein. Es wächst.",
+      "mechanics": [
+        {
+          "id": "verzehren",
+          "name": "Verzehren",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Eine Fläche wird leer; was darin steht, verliert Leben, Mana und Stärkungen."
+        },
+        {
+          "id": "wachsen",
+          "name": "Wachsen",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Jedes Mal, wenn er etwas verzehrt, wird er größer und stärker; man muss ihn hungern lassen."
+        },
+        {
+          "id": "unstillbar",
+          "name": "Unstillbar",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Bei 30 % frisst er den Boden; die Gruppe muss auf schwebende Felsstücke springen."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "klinge-des-hungers",
+          "schild-gegen-den-hunger",
+          "robe-der-satten",
+          "herz-von-ondar"
+        ],
+        "heroisch": [
+          "klinge-des-hungers-heroisch",
+          "schild-gegen-den-hunger-heroisch",
+          "robe-der-satten-heroisch",
+          "herz-von-ondar-heroisch"
+        ],
+        "mythisch": []
+      }
+    }
+  ]
+}

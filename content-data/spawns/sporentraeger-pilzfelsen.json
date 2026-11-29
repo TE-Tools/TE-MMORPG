@@ -1,0 +1,14 @@
+{
+  "id": "sporentraeger-pilzfelsen",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "ondar",
+  "creature": "sporentraeger",
+  "position": {
+    "x": 1800,
+    "y": -300,
+    "z": 600
+  },
+  "count": 8,
+  "wanderRadius": 120
+}

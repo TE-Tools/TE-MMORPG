@@ -1,0 +1,25 @@
+{
+  "id": "gartenwaechter",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "schneiden",
+    "stillstehen",
+    "giessen"
+  ],
+  "loot": [
+    {
+      "item": "glasblume",
+      "chance": 0.6,
+      "min": 1,
+      "max": 2
+    }
+  ],
+  "name": "Gartenwächter",
+  "levelRange": [
+    46,
+    48
+  ],
+  "behavior": "revierhaft",
+  "description": "Konstrukte des Letzten Gärtners. Sie halten jeden für Unkraut, der nicht in ihr Beet gehört."
+}

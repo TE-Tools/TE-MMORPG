@@ -1,0 +1,24 @@
+{
+  "id": "gefraessiger",
+  "contentVersion": 1,
+  "activity": "nacht",
+  "idleActions": [
+    "fressen",
+    "lauern",
+    "verschwinden"
+  ],
+  "loot": [
+    {
+      "item": "hungerzahn",
+      "chance": 0.6,
+      "quest": "der-hunger-hat-einen-namen"
+    }
+  ],
+  "name": "Gefräßiger",
+  "levelRange": [
+    48,
+    50
+  ],
+  "behavior": "aggressiv",
+  "description": "Abkömmlinge des Hungers selbst. Sie fressen nicht Fleisch, sondern alles, was lebt: Farbe, Licht, Erinnerung."
+}

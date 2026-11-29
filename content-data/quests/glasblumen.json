@@ -1,0 +1,27 @@
+{
+  "id": "glasblumen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt3-ondar",
+  "prerequisites": [],
+  "name": "Glasblumen",
+  "level": 47,
+  "giver": "nira-wolkengang",
+  "turnIn": "nira-wolkengang",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "glasblume",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Narus Pferd frisst Glasblumen, und wir haben herausgefunden, dass sie auch für Menschen essbar sind. Knirschend. Sammle welche, ich zeige dir, was ich daraus mache.",
+    "done": "Und jetzt mach Salat daraus. Ja, Salat. Aus Glas. Vertrau mir."
+  },
+  "rewards": {
+    "xp": 42350,
+    "copper": 4418,
+    "items": []
+  }
+}

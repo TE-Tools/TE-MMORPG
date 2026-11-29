@@ -1,0 +1,11 @@
+{
+  "id": "aenwe-blattlicht",
+  "contentVersion": 1,
+  "name": "Aenwe Blattlicht",
+  "title": "Gärtnerin der Velthari",
+  "zone": "ondar",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Eine junge Velthari aus Neriths Schule, die die Gärten studiert. Sie hat Angst vor dem, was hier wächst, und Ehrfurcht zugleich."
+}

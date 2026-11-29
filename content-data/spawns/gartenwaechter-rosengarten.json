@@ -1,0 +1,14 @@
+{
+  "id": "gartenwaechter-rosengarten",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "ondar",
+  "creature": "gartenwaechter",
+  "position": {
+    "x": -700,
+    "y": 600,
+    "z": 600
+  },
+  "count": 8,
+  "wanderRadius": 110
+}

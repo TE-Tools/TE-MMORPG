@@ -1,0 +1,27 @@
+{
+  "id": "wolkenschwinge",
+  "contentVersion": 1,
+  "activity": "tag",
+  "idleActions": [
+    "gleiten",
+    "nisten",
+    "rufen"
+  ],
+  "loot": [
+    {
+      "item": "wolkenfeder",
+      "chance": 0.6
+    }
+  ],
+  "name": "Wolkenschwinge",
+  "levelRange": [
+    45,
+    47
+  ],
+  "behavior": "scheu",
+  "pack": {
+    "min": 2,
+    "max": 5
+  },
+  "description": "Große, sanfte Flugwesen aus der Anderen Seite, von den Pfortenbauer gerettet. Sie gleiten zwischen den Gärten."
+}

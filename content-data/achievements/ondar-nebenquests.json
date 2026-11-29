@@ -1,0 +1,42 @@
+{
+  "id": "ondar-nebenquests",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Gärtner von Ondar",
+  "category": "quests",
+  "points": 10,
+  "description": "Schließe alle Nebenquests im Kapitel „Akt III, Kapitel 10: Ondar“ ab.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "eine-wolkenschwinge-zaehmen"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "rosen-schneiden"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "glasblumen"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "salat-aus-glas"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "sporen-ueber-dem-abgrund"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "ashvars-bitte"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "fliegen-lernen"
+    }
+  ],
+  "reward": {
+    "title": "Gärtner von Ondar"
+  }
+}

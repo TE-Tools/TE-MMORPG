@@ -1,0 +1,39 @@
+{
+  "id": "der-hunger-hat-einen-namen",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt3-ondar",
+  "prerequisites": [
+    "die-bilder-der-heimat"
+  ],
+  "name": "Der Hunger hat einen Namen",
+  "level": 49,
+  "giver": "der-letzte-gaertner",
+  "turnIn": "ulrich-fenn",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "ondar",
+      "place": "Abgrund"
+    },
+    {
+      "type": "toeten",
+      "creature": "gefraessiger",
+      "count": 8
+    },
+    {
+      "type": "sammeln",
+      "item": "hungerzahn",
+      "count": 4
+    }
+  ],
+  "text": {
+    "intro": "Am Abgrund kommen Gefräßige herauf. Sie sind Teile des Hungers selbst. Der Alchemist will sie untersuchen. Lass ihn. Und dann lass ihn verstehen, warum er es nicht hätte tun sollen.",
+    "done": "Die Zähne sind leer. Nicht hohl: leer. Als wäre dort nie etwas gewesen. Ich … ich verbrenne meine Proben. Alle. Die Brutstätte im großen Felsen, dort haben die Pfortenbauer versucht, den Hunger zu züchten, um ihn zu verstehen. Etwas davon lebt noch."
+  },
+  "rewards": {
+    "xp": 66200,
+    "copper": 7203,
+    "items": []
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "hungerzahn",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 0,
+  "name": "Zahn eines Gefräßigen",
+  "kind": "quest",
+  "description": "Ein Zahn, der nicht aus Knochen ist, sondern aus Leere."
+}

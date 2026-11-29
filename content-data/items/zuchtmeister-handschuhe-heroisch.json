@@ -1,0 +1,26 @@
+{
+  "id": "zuchtmeister-handschuhe-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 27050,
+  "name": "Handschuhe des Zuchtmeisters (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Dick, geflickt, mit Bissspuren. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 53,
+    "requiredLevel": 51,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 434,
+    "stats": {
+      "staerke": 32,
+      "ausdauer": 19,
+      "wucht": 13
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "zuchtmeister-handschuhe"
+}

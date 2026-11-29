@@ -1,0 +1,25 @@
+{
+  "id": "sporenfester-helm",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 9216,
+  "name": "Sporenfester Helm",
+  "kind": "ausruestung",
+  "description": "Mit Velthari-Moos gefüttert, das Sporen fängt.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 48,
+    "requiredLevel": 46,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 510,
+    "stats": {
+      "staerke": 27,
+      "ausdauer": 16,
+      "wucht": 11
+    },
+    "armorType": "platte"
+  }
+}

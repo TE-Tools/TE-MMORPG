@@ -1,0 +1,29 @@
+{
+  "id": "die-bilder-der-heimat",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt3-ondar",
+  "prerequisites": [
+    "was-hier-wuchs"
+  ],
+  "name": "Die Bilder der Heimat",
+  "level": 48,
+  "giver": "aenwe-blattlicht",
+  "turnIn": "der-letzte-gaertner",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "ondar",
+      "place": "Garten der Heimat"
+    }
+  ],
+  "text": {
+    "intro": "Der Gärtner spricht von einem Garten der Heimat, ganz oben. Er sagt, dort stehen Bilder. Geh hin. Ich traue mich nicht. Ich habe Angst, dass ich danach nicht mehr gärtnern kann.",
+    "done": "Du hast es gesehen. Eine Welt voller Licht. Wesen aus Glut, aus Reif, aus Wolken. Und dann das Dunkel, das alles fraß. Das war die Andere Seite, bevor sie leer war. Wir haben die gerettet, die wir konnten. Die meisten nicht."
+  },
+  "rewards": {
+    "xp": 64850,
+    "copper": 6912,
+    "items": []
+  }
+}

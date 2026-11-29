@@ -1,0 +1,10 @@
+{
+  "id": "mischbrutprobe",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 0,
+  "name": "Probe der Mischbrut",
+  "kind": "quest",
+  "description": "Ein Stück Gewebe, halb Pflanze, halb Tier, halb etwas anderes. Es zuckt."
+}

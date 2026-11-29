@@ -1,0 +1,30 @@
+{
+  "id": "blattlicht-stab",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 9216,
+  "name": "Blattlicht-Stab",
+  "kind": "ausruestung",
+  "description": "Aenwe hat ihn aus einem Ast geschnitten, der nicht vermischt war.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 48,
+    "requiredLevel": 46,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 27,
+      "ausdauer": 18,
+      "willenskraft": 15
+    },
+    "weapon": {
+      "min": 73,
+      "max": 109,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

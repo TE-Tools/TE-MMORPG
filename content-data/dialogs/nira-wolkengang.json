@@ -1,0 +1,26 @@
+{
+  "id": "nira-wolkengang",
+  "contentVersion": 1,
+  "npc": "nira-wolkengang",
+  "greetings": [
+    {
+      "text": "Nicht nach unten schauen. Da unten ist nichts. Wirklich nichts. Kein Boden, kein Ende."
+    },
+    {
+      "text": "Der Gärtner hat dich gelobt. Er lobt sonst nur Pflanzen.",
+      "when": {
+        "after": [
+          "der-letzte-gaertner"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Naru Hufschlag aus dem Weißen Zelt hat mir ein Pferd geschickt. Hierher! Es steht im Garten und frisst Glasblumen. Es scheint ihm zu schmecken."
+    },
+    {
+      "text": "Die Wolkenschwingen nisten unter den Felsen. Wer eine zähmt, kann zwischen den Gärten fliegen. Sagt man. Ich habe es noch nicht gesehen."
+    }
+  ]
+}

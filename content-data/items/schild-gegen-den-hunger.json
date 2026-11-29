@@ -1,0 +1,31 @@
+{
+  "id": "schild-gegen-den-hunger",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 20808,
+  "name": "Schild gegen den Hunger",
+  "kind": "ausruestung",
+  "description": "Mit Ondar-Rosen beschlagen. Der Gärtner hat darauf bestanden.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 51,
+    "requiredLevel": 49,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 659,
+    "stats": {
+      "staerke": 15,
+      "ausdauer": 19,
+      "standfestigkeit": 8
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    }
+  }
+}

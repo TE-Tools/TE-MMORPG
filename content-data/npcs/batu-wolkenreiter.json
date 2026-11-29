@@ -1,0 +1,12 @@
+{
+  "id": "batu-wolkenreiter",
+  "contentVersion": 1,
+  "name": "Batu Wolkenreiter",
+  "title": "Tierzähmer der Kharun",
+  "zone": "ondar",
+  "roles": [
+    "questgeber",
+    "haendler"
+  ],
+  "description": "Ein Kharun, der die Wolkenschwingen zähmen will. Er hat schon drei Finger verloren und noch nicht aufgegeben."
+}

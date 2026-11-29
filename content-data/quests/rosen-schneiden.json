@@ -1,0 +1,29 @@
+{
+  "id": "rosen-schneiden",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt3-ondar",
+  "prerequisites": [
+    "der-letzte-gaertner-quest"
+  ],
+  "name": "Rosen schneiden",
+  "level": 46,
+  "giver": "der-letzte-gaertner",
+  "turnIn": "der-letzte-gaertner",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "gartenwaechter",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Meine Gartenwächter sind … durcheinander. Sie schneiden alles, was wächst. Auch, was nicht wachsen soll. Auch Besucher. Halte sie an. Ich repariere sie später.",
+    "done": "Still. Ich repariere sie. Langsam. Ich habe Zeit. Ich habe immer Zeit."
+  },
+  "rewards": {
+    "xp": 41450,
+    "copper": 4232,
+    "items": []
+  }
+}

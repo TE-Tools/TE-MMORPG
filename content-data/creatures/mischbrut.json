@@ -1,0 +1,28 @@
+{
+  "id": "mischbrut",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "winden",
+    "lauern",
+    "wachsen"
+  ],
+  "loot": [
+    {
+      "item": "mischbrutprobe",
+      "chance": 0.6,
+      "quest": "was-hier-wuchs"
+    }
+  ],
+  "name": "Mischbrut",
+  "levelRange": [
+    46,
+    48
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 2,
+    "max": 4
+  },
+  "description": "Wesen, in denen die Pfortenbauer Leben beider Welten vermischt haben. Halb Ranke, halb Tier."
+}

@@ -1,0 +1,30 @@
+{
+  "id": "klinge-des-hungers",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 20808,
+  "name": "Klinge des Hungers",
+  "kind": "ausruestung",
+  "description": "Sie ist nicht schwer. Sie ist leer.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 51,
+    "requiredLevel": 49,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 38,
+      "ausdauer": 23,
+      "wucht": 15
+    },
+    "weapon": {
+      "min": 144,
+      "max": 216,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}

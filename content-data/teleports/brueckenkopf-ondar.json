@@ -1,0 +1,9 @@
+{
+  "id": "brueckenkopf-ondar",
+  "contentVersion": 1,
+  "name": "Teleport zu den Gärten",
+  "npc": "marten-holm",
+  "from": "saelen",
+  "to": "ondar",
+  "costCopper": 1700
+}

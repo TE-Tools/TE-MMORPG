@@ -1,0 +1,15 @@
+{
+  "id": "wir-sind-ueberlebende",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Überlebende",
+  "category": "story",
+  "points": 10,
+  "description": "Erzähle Ashvar und Hrimvar, woher sie kommen.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "ashvars-bitte"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "peitschenklinge-der-zucht-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 27050,
+  "name": "Peitschenklinge der Zucht (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Sie trifft, wo man sie nicht erwartet. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "haupthand",
+    "itemLevel": 53,
+    "requiredLevel": 51,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 19,
+      "ausdauer": 25,
+      "standfestigkeit": 11
+    },
+    "weapon": {
+      "min": 74,
+      "max": 111,
+      "speed": 2.4,
+      "kind": "einhand"
+    },
+    "effect": {
+      "id": "zuchtmeister",
+      "text": "Getötete Gegner hinterlassen 5 s lang eine Kraft, die dein Tempo erhöht."
+    }
+  },
+  "heroicOf": "peitschenklinge-der-zucht"
+}

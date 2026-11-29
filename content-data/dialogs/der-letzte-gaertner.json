@@ -1,0 +1,26 @@
+{
+  "id": "der-letzte-gaertner",
+  "contentVersion": 1,
+  "npc": "der-letzte-gaertner",
+  "greetings": [
+    {
+      "text": "Ein … Besucher. Es gibt keine Besucher. Die Gärten sind geschlossen. Die Gärten sind … seit wann sind die Gärten geschlossen?"
+    },
+    {
+      "text": "Du hast den Garten der Heimat gesehen. Dann weißt du, was ich pflege. Ein Grab.",
+      "when": {
+        "after": [
+          "die-bilder-der-heimat"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die Wesen hier waren Gäste. Gerettet von drüben. Wir sollten sie bewahren. Dann sollten wir sie verändern. Dann … ich erinnere mich nicht, wann wir aufhörten, sie Gäste zu nennen."
+    },
+    {
+      "text": "Ich habe sieben Jahrhunderte lang dieselbe Rose geschnitten. Sie blüht immer noch. Ich weiß nicht, ob das gut ist."
+    }
+  ]
+}

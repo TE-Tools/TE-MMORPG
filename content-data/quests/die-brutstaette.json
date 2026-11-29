@@ -1,0 +1,28 @@
+{
+  "id": "die-brutstaette",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt3-ondar",
+  "prerequisites": [
+    "der-hunger-hat-einen-namen"
+  ],
+  "name": "Die Brutstätte",
+  "level": 50,
+  "giver": "ulrich-fenn",
+  "turnIn": "der-letzte-gaertner",
+  "objectives": [
+    {
+      "type": "dungeon-betreten",
+      "dungeon": "brutstaette"
+    }
+  ],
+  "text": {
+    "intro": "Die Brutstätte. Der Gärtner sagt, er ist seit 800 Jahren nicht hineingegangen. Er sagt, er hat Angst. Ich wusste nicht, dass Konstrukte Angst haben können. Gehen Sie. Und verbrennen Sie alles, was Sie finden.",
+    "done": "Es ist still in der Brutstätte. Zum ersten Mal seit … seit ich denken kann. Danke. Vel Karoth, die letzte Stadt. Dort haben sie den Pfortenfall beschlossen. Geh dorthin. Und wenn du jemanden aus meiner Zeit triffst: Sag ihnen, die Rosen blühen noch."
+  },
+  "rewards": {
+    "xp": 67550,
+    "copper": 7500,
+    "items": []
+  }
+}

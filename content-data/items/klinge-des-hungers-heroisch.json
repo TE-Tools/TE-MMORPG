@@ -1,0 +1,35 @@
+{
+  "id": "klinge-des-hungers-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 27050,
+  "name": "Klinge des Hungers (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Sie ist nicht schwer. Sie ist leer. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 53,
+    "requiredLevel": 51,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 46,
+      "ausdauer": 28,
+      "wucht": 18
+    },
+    "weapon": {
+      "min": 150,
+      "max": 224,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "hungersplitter",
+      "text": "Deine Angriffe und Zauber entziehen dem Ziel 4 s lang eine Stärkung."
+    }
+  },
+  "heroicOf": "klinge-des-hungers"
+}

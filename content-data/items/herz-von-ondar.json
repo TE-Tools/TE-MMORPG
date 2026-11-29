@@ -1,0 +1,22 @@
+{
+  "id": "herz-von-ondar",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 20808,
+  "name": "Herz von Ondar",
+  "kind": "ausruestung",
+  "description": "Eine Rose aus Glas. Sie blüht.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 51,
+    "requiredLevel": 49,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 21,
+      "wucht": 11,
+      "eile": 11
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "ondar-erkunden",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Entdecker: Ondar",
+  "category": "erkundung",
+  "points": 10,
+  "description": "Entdecke alle Orte im Kapitel „Akt III, Kapitel 10: Ondar“.",
+  "criteria": [
+    {
+      "type": "gebiet-entdecken",
+      "zone": "ondar",
+      "place": "Gartenposten"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "ondar",
+      "place": "Unterer Garten"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "ondar",
+      "place": "Rosengarten"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "ondar",
+      "place": "Wilder Garten"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "ondar",
+      "place": "Pilzfelsen"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "ondar",
+      "place": "Oberer Garten"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "ondar",
+      "place": "Garten der Heimat"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "ondar",
+      "place": "Abgrund"
+    }
+  ]
+}
