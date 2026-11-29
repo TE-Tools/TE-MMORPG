@@ -145,7 +145,7 @@ Fähigkeiten der MVP-Klassen und die Elementzuordnung stehen in [KLASSEN.md](KLA
 | *Donnerstampfer* (Krieger, Erde) | Erde | 8 m um den Krieger: Feuer erstickt, Eis zerbricht, nass wird Schlamm |
 | *Kristallsäule* (Priester) | Erde | Kreis 8 m: Feuer erstickt, Eis zerbricht |
 | *Erdstoß* (Krieger) | Erde | Kreis 6 m: Feuer erstickt, Eis zerbricht, nass wird Schlamm |
-| *Funkenschlag* (Krieger, Beruf) | Feuer (Funke) | Haufen Äste in 3 m wird Lagerfeuer |
+| *Funkenschlag* (Krieger, Beruf) | Erde (Stahl auf Stein, E50: nur Funken und Steinstaub, keine Feuer-Optik der Fähigkeit selbst) | Haufen Äste in 3 m wird Lagerfeuer |
 | *Glutwurf* (Ezhari, später) | Feuer | Ziel und 2 Felder darum: brennt |
 | *Raureifwelle* (Rhimen, später) | Frost | Kegel 10 m: vereist, löscht Feuer |
 | *Rankengriff* (Velthari, später) | Natur | 4 m um das Ziel: bewachsen, Ziel umrankt |
