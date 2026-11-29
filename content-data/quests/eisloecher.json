@@ -1,0 +1,34 @@
+{
+  "id": "eisloecher",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-rhimen",
+  "prerequisites": [
+    "in-der-halle-des-stillen-frosts"
+  ],
+  "name": "Eislöcher",
+  "level": 2,
+  "giver": "joren-eisbruch",
+  "turnIn": "joren-eisbruch",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "frostkamm",
+      "place": "Gefrorener See"
+    },
+    {
+      "type": "toeten",
+      "creature": "seeschatten",
+      "count": 4
+    }
+  ],
+  "text": {
+    "intro": "Auf dem See brechen Löcher auf, von unten. Nachts steigen Schatten heraus. Geh hin, aber bleib auf dem weißen Eis. Das schwarze trägt nicht.",
+    "done": "Du bist nicht eingebrochen. Gut. Und die Schatten zerfallen, wenn man sie trifft. Aber woher kommen sie? Unser See ist bis zum Grund gefroren. Dachte ich."
+  },
+  "rewards": {
+    "xp": 850,
+    "copper": 12,
+    "items": []
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "frostkamm",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Der Frostkamm",
+  "kind": "offen",
+  "levelRange": [
+    1,
+    10
+  ],
+  "description": "Ein hohes Gletschertal zwischen vereisten Gipfeln, mit Gletscherzunge, gefrorenem See, Eisfall, Zwergkiefernwald und dampfenden heißen Quellen."
+}

@@ -1,0 +1,27 @@
+{
+  "id": "warm-ist-relativ",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-rhimen",
+  "prerequisites": [],
+  "name": "Warm ist relativ",
+  "level": 6,
+  "giver": "oswin-haller",
+  "turnIn": "oswin-haller",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "kiefernholz",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Mein Feuer geht ständig aus, und die Rhimen verkaufen mir kein Holz, weil sie finden, dass es mir gut tut zu frieren. Bring mir Kiefernholz. Ich bezahle gut, und ich erzähle niemandem davon.",
+    "done": "Ein Feuer! Ein richtiges! Setz dich dazu. Ach, du willst nicht? Natürlich nicht. Dann halt Abstand und schau mir beim Auftauen zu."
+  },
+  "rewards": {
+    "xp": 1700,
+    "copper": 72,
+    "items": []
+  }
+}

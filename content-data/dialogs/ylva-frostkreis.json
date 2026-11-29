@@ -1,0 +1,11 @@
+{
+  "id": "ylva-frostkreis",
+  "contentVersion": 1,
+  "npc": "ylva-frostkreis",
+  "greetings": [
+    {
+      "text": "Ein Kreis aus Raureif. Tritt hinein und halt still. Wer zappelt, kommt mit kalten Füßen an."
+    }
+  ],
+  "rumors": []
+}

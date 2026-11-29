@@ -1,0 +1,10 @@
+{
+  "id": "seil-der-expedition",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 0,
+  "name": "Seil der Expedition",
+  "kind": "quest",
+  "description": "Torviks Seil, mit Raureif verstärkt. Reißt nicht, friert aber gern an Händen fest."
+}

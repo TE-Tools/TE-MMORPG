@@ -1,0 +1,38 @@
+{
+  "id": "in-der-spalte",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-rhimen",
+  "prerequisites": [
+    "was-unter-dem-see-liegt"
+  ],
+  "name": "In der Spalte",
+  "level": 7,
+  "giver": "joren-eisbruch",
+  "turnIn": "torvik-spaltengaenger",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "frostkamm",
+      "place": "Spaltenfeld"
+    },
+    {
+      "type": "toeten",
+      "creature": "spaltenwurm",
+      "count": 5
+    },
+    {
+      "type": "sprechen",
+      "npc": "torvik-spaltengaenger"
+    }
+  ],
+  "text": {
+    "intro": "Torvik hat einen Boten geschickt: Zwei seiner Leute stecken in einer Gletscherspalte, und Spaltenwürmer schmelzen sich zu ihnen durch. Geh hoch. Und nimm ein Seil mit. Oder zwei.",
+    "done": "Beide heil. Und sieh: Durch das Eis der Spalte sieht man Mauern. Gerade, mit Fenstern. Das hat kein Rhimen gebaut."
+  },
+  "rewards": {
+    "xp": 3000,
+    "copper": 147,
+    "items": []
+  }
+}

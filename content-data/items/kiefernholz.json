@@ -1,0 +1,10 @@
+{
+  "id": "kiefernholz",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 2,
+  "name": "Zwergkiefernholz",
+  "kind": "material",
+  "description": "Hartes, harziges Holz aus dem Frostwald. Brennt lange."
+}

@@ -1,0 +1,27 @@
+{
+  "id": "kern-des-eingefrorenen-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 1040,
+  "name": "Kern des Eingefrorenen (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Ein dunkler Kern, der langsam pulsiert. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 12,
+    "requiredLevel": 10,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 5,
+      "wucht": 2,
+      "eile": 2
+    },
+    "effect": {
+      "id": "zwei-monde",
+      "text": "Zauber haben eine Chance, das Ziel 2 s lang einzufrieren."
+    }
+  },
+  "heroicOf": "kern-des-eingefrorenen"
+}

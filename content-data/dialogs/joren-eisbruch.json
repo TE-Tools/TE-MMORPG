@@ -1,0 +1,26 @@
+{
+  "id": "joren-eisbruch",
+  "contentVersion": 1,
+  "npc": "joren-eisbruch",
+  "greetings": [
+    {
+      "text": "Halt. Der See ist gesperrt. Nein, auch für dich. Na gut, für dich vielleicht."
+    },
+    {
+      "text": "Du bist nicht eingebrochen. Gut. Ich hatte schon Silber für deine Linie bereitgelegt.",
+      "when": {
+        "after": [
+          "eisloecher"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Siebzehn Linien. Siebzehnmal eingebrochen. Meine Frau sagt, ich soll einfach nicht mehr aufs Eis gehen. Aber dann wäre ich keine Wache mehr."
+    },
+    {
+      "text": "Unter dem See hört man manchmal ein Klopfen. Wie jemand, der höflich an eine Tür klopft. Seit einem Jahr wird es lauter."
+    }
+  ]
+}

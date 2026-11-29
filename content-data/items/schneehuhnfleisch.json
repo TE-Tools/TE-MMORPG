@@ -1,0 +1,10 @@
+{
+  "id": "schneehuhnfleisch",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 2,
+  "name": "Schneehuhnfleisch",
+  "kind": "material",
+  "description": "Mageres, festes Fleisch. Die Rhimen essen es gefroren in dünnen Scheiben."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "reiflinge-eisfall",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "frostkamm",
+  "creature": "erschrockener-reifling",
+  "position": {
+    "x": -600,
+    "y": 300,
+    "z": 40
+  },
+  "count": 8,
+  "wanderRadius": 100
+}

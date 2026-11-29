@@ -1,0 +1,11 @@
+{
+  "id": "ylva-frostkreis",
+  "contentVersion": 1,
+  "name": "Ylva Frostkreis",
+  "title": "Kreismagierin der Galerie",
+  "zone": "velmhir",
+  "roles": [
+    "teleporter"
+  ],
+  "description": "Hat bei der Sternwacht gelernt, Teleportkreise zu ziehen, und zieht sie jetzt aus Raureif auf der Galerie von Velmhir."
+}

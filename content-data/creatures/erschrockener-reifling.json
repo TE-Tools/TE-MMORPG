@@ -1,0 +1,36 @@
+{
+  "id": "erschrockener-reifling",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "klirren",
+    "zittern",
+    "funkeln"
+  ],
+  "loot": [
+    {
+      "item": "reiflingssplitter",
+      "chance": 0.6,
+      "quest": "splitter-fuer-neyla"
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "item": "amethyst-splitter-3",
+      "chance": 0.3
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "amethyst-splitter-2",
+      "chance": 0.03
+    }
+  ],
+  "name": "Erschrockener Reifling",
+  "levelRange": [
+    3,
+    5
+  ],
+  "behavior": "aggressiv",
+  "description": "Kleine Eiswesen vom Eisfall. Sonst scheu, jetzt verstört; sie greifen an und zerspringen, wenn man sie besiegt, und setzen sich im Eisfall wieder zusammen."
+}

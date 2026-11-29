@@ -1,0 +1,14 @@
+{
+  "id": "kalte-kammer-raureifwaechter",
+  "contentVersion": 1,
+  "respawnSeconds": 7200,
+  "zone": "kalte-kammer",
+  "creature": "erwachter-raureifwaechter",
+  "position": {
+    "x": 20,
+    "y": 80,
+    "z": -25
+  },
+  "count": 4,
+  "wanderRadius": 10
+}

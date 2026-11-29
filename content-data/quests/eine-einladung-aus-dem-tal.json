@@ -1,0 +1,32 @@
+{
+  "id": "eine-einladung-aus-dem-tal",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-rhimen",
+  "prerequisites": [
+    "in-die-kalte-kammer"
+  ],
+  "name": "Eine Einladung aus dem Tal",
+  "level": 10,
+  "giver": "oswin-haller",
+  "turnIn": "halvard-esch",
+  "objectives": [
+    {
+      "type": "teleportieren",
+      "teleport": "velmhir-brueckenmarkt"
+    },
+    {
+      "type": "sprechen",
+      "npc": "halvard-esch"
+    }
+  ],
+  "text": {
+    "intro": "Lioren hat geantwortet: Die Pforten flackern überall, in Falkenrast, im Glutkessel, im Grünschleier und hier. Und alle zeigen dasselbe Ziel, das es auf keiner Karte gibt. Der Bund lädt alle, die das gesehen haben, an den Brückenmarkt ein. Ylva zieht dir einen Kreis.",
+    "done": "Ein Rhimen! Komm herein, aber setz dich nicht neben die Ezhari, die zischen dann. Willkommen auf der einzigen Brücke, die noch steht. Oswin hat mir alles geschrieben. Fast alles. Den Rest erzählst du mir."
+  },
+  "rewards": {
+    "xp": 4300,
+    "copper": 300,
+    "items": []
+  }
+}

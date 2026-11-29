@@ -1,0 +1,12 @@
+{
+  "id": "rhimen",
+  "contentVersion": 1,
+  "name": "Rhimen",
+  "faction": "rhimen",
+  "startZone": "velmhir",
+  "classes": [
+    "krieger",
+    "priester"
+  ],
+  "description": "Das Frostvolk aus dem Frostkamm: Eis mit einem dunklen, lebendigen Kern. Zuerst als Krieger (Element Frost) und Priester; später Paladin und Waldläufer."
+}

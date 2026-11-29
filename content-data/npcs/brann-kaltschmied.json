@@ -1,0 +1,13 @@
+{
+  "id": "brann-kaltschmied",
+  "contentVersion": 1,
+  "name": "Brann Kaltschmied",
+  "title": "Schmied von Velmhir",
+  "zone": "velmhir",
+  "roles": [
+    "questgeber",
+    "haendler",
+    "lehrer"
+  ],
+  "description": "Schmiedet hinter dicken Steinmauern, damit die Hitze der Esse die Hallen nicht schmilzt. Trägt eine Schürze aus Eis, die er jeden Morgen neu gefrieren lässt."
+}

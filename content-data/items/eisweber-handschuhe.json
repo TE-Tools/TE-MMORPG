@@ -1,0 +1,25 @@
+{
+  "id": "eisweber-handschuhe",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "name": "Handschuhe der Eisweber",
+  "kind": "ausruestung",
+  "description": "Fein genug, um Raureif zu weben.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 10,
+    "requiredLevel": 8,
+    "classes": [
+      "priester"
+    ],
+    "armor": 22,
+    "stats": {
+      "intellekt": 5,
+      "ausdauer": 3,
+      "willenskraft": 3
+    },
+    "armorType": "stoff"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "id": "kalte-kammer",
+  "contentVersion": 1,
+  "name": "Die Kalte Kammer",
+  "zone": "kalte-kammer",
+  "chapter": "prolog-rhimen",
+  "groupSize": {
+    "min": 5,
+    "max": 5
+  },
+  "difficulties": [
+    "normal",
+    "heroisch"
+  ],
+  "bosses": [
+    {
+      "id": "der-spaltenvater",
+      "name": "Der Spaltenvater",
+      "story": "Der älteste und größte Spaltenwurm, der sich bis zur Kammer durchgeschmolzen hat. Er lebt von der Wärme der Wächter.",
+      "mechanics": [
+        {
+          "id": "schmelzbiss",
+          "name": "Schmelzbiss",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Biss auf den Tank, der den Boden unter ihm schmelzen lässt (nass, E32)."
+        },
+        {
+          "id": "eisdecke-bricht",
+          "name": "Die Eisdecke bricht",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Markierte Flächen des Bodens brechen ein; wer darauf steht, fällt in eiskaltes Wasser und ist durchnässt."
+        },
+        {
+          "id": "brut-aus-der-wand",
+          "name": "Brut aus der Wand",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Junge Würmer brechen aus den Wänden. Feuer oder Erde treiben sie zurück."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "spaltenvater-schild",
+          "spaltengaenger-beinschienen",
+          "eisweber-handschuhe"
+        ],
+        "heroisch": [
+          "spaltenvater-schild-heroisch",
+          "spaltengaenger-beinschienen-heroisch",
+          "eisweber-handschuhe-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "die-erste-wache",
+      "name": "Die Erste Wache",
+      "story": "Vier Raureifwächter, die als Einheit kämpfen. Sie bewachen die Kammer seit dem Pfortenfall und lassen nur durch, wer das alte Wort kennt.",
+      "mechanics": [
+        {
+          "id": "vierfacher-frost",
+          "name": "Vierfacher Frost",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Die Wächter stellen sich im Quadrat auf; in der Mitte entsteht ein Frostfeld, das Spieler einfriert."
+        },
+        {
+          "id": "schild-der-wache",
+          "name": "Schild der Wache",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Solange zwei Wächter nebeneinander stehen, nehmen beide weniger Schaden. Der Tank muss sie trennen."
+        },
+        {
+          "id": "das-alte-wort",
+          "name": "Das alte Wort",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Bei 50 % fragt die Wache nach dem Wort. Wer eine Reifscheibe oder einen Reifling bei sich hat, kann sie für 10 s still werden lassen."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "helm-der-ersten-wache",
+          "frostklinge-der-wache",
+          "kreisring-der-wache"
+        ],
+        "heroisch": [
+          "helm-der-ersten-wache-heroisch",
+          "frostklinge-der-wache-heroisch",
+          "kreisring-der-wache-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "der-eingefrorene",
+      "name": "Der Eingefrorene",
+      "story": "Ein riesiger Gebundener, seit 800 Jahren in der Wand der Kammer eingefroren. Er hat die Stimme der Anderen Seite gehört und will die Rhimen durch die Pforte führen, heim in eine Stadt mit zwei Monden, die es nicht mehr gibt.",
+      "mechanics": [
+        {
+          "id": "eiswand",
+          "name": "Eiswand",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Er lässt Eiswände wachsen, die den Raum teilen. Erde zerbricht sie, Feuer taut sie (Dampf als Sichtschutz)."
+        },
+        {
+          "id": "ruf-der-zwei-monde",
+          "name": "Ruf der zwei Monde",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Langer Zauber, der einen Spieler einfriert und zur Pforte zieht. Unterbrechen."
+        },
+        {
+          "id": "letzter-winter",
+          "name": "Der letzte Winter",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Bei 25 % fällt die Temperatur: Wer sich nicht bewegt, wird eingefroren. Ein Lagerfeuer am Rand hält den Frost auf."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "stab-der-zwei-monde",
+          "schultern-des-eingefrorenen",
+          "gewand-der-weitergingen",
+          "kern-des-eingefrorenen"
+        ],
+        "heroisch": [
+          "stab-der-zwei-monde-heroisch",
+          "schultern-des-eingefrorenen-heroisch",
+          "gewand-der-weitergingen-heroisch",
+          "kern-des-eingefrorenen-heroisch"
+        ],
+        "mythisch": []
+      }
+    }
+  ]
+}

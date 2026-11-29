@@ -1,0 +1,14 @@
+{
+  "id": "raureifwaechter-eingeschlossene-pforte",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "frostkamm",
+  "creature": "erwachter-raureifwaechter",
+  "position": {
+    "x": 250,
+    "y": 800,
+    "z": 140
+  },
+  "count": 5,
+  "wanderRadius": 100
+}

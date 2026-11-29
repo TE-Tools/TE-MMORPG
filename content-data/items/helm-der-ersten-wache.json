@@ -1,0 +1,25 @@
+{
+  "id": "helm-der-ersten-wache",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "name": "Helm der Ersten Wache",
+  "kind": "ausruestung",
+  "description": "Aus Eis, das in 800 Jahren nicht getaut ist.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 10,
+    "requiredLevel": 8,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 140,
+    "stats": {
+      "staerke": 5,
+      "ausdauer": 6,
+      "standfestigkeit": 3
+    },
+    "armorType": "platte"
+  }
+}

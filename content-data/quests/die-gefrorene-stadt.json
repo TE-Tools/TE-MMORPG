@@ -1,0 +1,34 @@
+{
+  "id": "die-gefrorene-stadt",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-rhimen",
+  "prerequisites": [
+    "in-der-spalte"
+  ],
+  "name": "Die gefrorene Stadt",
+  "level": 8,
+  "giver": "torvik-spaltengaenger",
+  "turnIn": "oswin-haller",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "eisbild-scherbe",
+      "count": 3
+    },
+    {
+      "type": "erreichen",
+      "zone": "frostkamm",
+      "place": "Lager der Fremden"
+    }
+  ],
+  "text": {
+    "intro": "Die Würmer schmelzen Scherben aus der Wand, und in den Scherben sind Bilder eingefroren. Sammle ein paar und bring sie dem Menschen an den Quellen. Er handelt mit allem. Vielleicht weiß er, was das ist.",
+    "done": "Türme. Ein Himmel mit zwei Monden. … Das ist keine Stadt in Vaelmar. Ich schreibe Lioren im Nebelhain. Und du gehst besser zu eurer Ältesten. Sieh mich nicht so an, ich friere ja schon."
+  },
+  "rewards": {
+    "xp": 3450,
+    "copper": 192,
+    "items": []
+  }
+}

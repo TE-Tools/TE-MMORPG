@@ -1,0 +1,29 @@
+{
+  "id": "kalte-kammer-heroisch",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Heroisch: Die Kalte Kammer",
+  "category": "dungeons",
+  "points": 15,
+  "description": "Besiege alle Bosse auf Heroisch: Die Kalte Kammer.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "kalte-kammer",
+      "boss": "der-spaltenvater",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "kalte-kammer",
+      "boss": "die-erste-wache",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "kalte-kammer",
+      "boss": "der-eingefrorene",
+      "difficulty": "heroisch"
+    }
+  ]
+}

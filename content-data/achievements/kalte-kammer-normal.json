@@ -1,0 +1,26 @@
+{
+  "id": "kalte-kammer-normal",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Die Kalte Kammer",
+  "category": "dungeons",
+  "points": 10,
+  "description": "Besiege alle Bosse: Die Kalte Kammer.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "kalte-kammer",
+      "boss": "der-spaltenvater"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "kalte-kammer",
+      "boss": "die-erste-wache"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "kalte-kammer",
+      "boss": "der-eingefrorene"
+    }
+  ]
+}

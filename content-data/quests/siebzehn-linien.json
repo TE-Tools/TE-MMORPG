@@ -1,0 +1,26 @@
+{
+  "id": "siebzehn-linien",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-rhimen",
+  "prerequisites": [],
+  "name": "Siebzehn Linien",
+  "level": 8,
+  "giver": "joren-eisbruch",
+  "turnIn": "brann-kaltschmied",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "brann-kaltschmied"
+    }
+  ],
+  "text": {
+    "intro": "Brann hat Silber für meine achtzehnte Linie bereitgelegt. Sag ihm, er soll es wegtun. Ich falle nicht mehr ins Eis. Diesmal nicht.",
+    "done": "Er sagt das jedes Mal. Ich lege das Silber trotzdem zur Seite. Nur damit es da ist."
+  },
+  "rewards": {
+    "xp": 2300,
+    "copper": 128,
+    "items": []
+  }
+}

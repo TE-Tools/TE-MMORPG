@@ -1,0 +1,12 @@
+{
+  "id": "velmhir",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Velmhir",
+  "kind": "stadt",
+  "levelRange": [
+    1,
+    10
+  ],
+  "description": "Stadt der Rhimen am Fuß und im Inneren einer blauen Eiswand. Hallen mit Eisdecken, Terrassen aus Stein, oben eine Galerie über dem Gletschertal."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "keine-achtzehnte-linie",
+  "contentVersion": 1,
+  "hidden": true,
+  "name": "Keine achtzehnte Linie",
+  "category": "quests",
+  "points": 5,
+  "description": "Überzeuge Brann, das Silber für Jorens achtzehnte Linie wegzulegen.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "siebzehn-linien"
+    }
+  ]
+}

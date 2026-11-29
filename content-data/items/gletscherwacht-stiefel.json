@@ -1,0 +1,25 @@
+{
+  "id": "gletscherwacht-stiefel",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 400,
+  "name": "Gletscherwacht-Stiefel",
+  "kind": "ausruestung",
+  "description": "Mit Eisdornen besohlt. Rutschen nie.",
+  "equipment": {
+    "slot": "fuesse",
+    "itemLevel": 10,
+    "requiredLevel": 8,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 109,
+    "stats": {
+      "staerke": 4,
+      "ausdauer": 3,
+      "wucht": 2
+    },
+    "armorType": "platte"
+  }
+}

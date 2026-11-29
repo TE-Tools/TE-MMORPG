@@ -1,0 +1,12 @@
+{
+  "id": "kalte-kammer",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Die Kalte Kammer",
+  "kind": "dungeon",
+  "levelRange": [
+    8,
+    10
+  ],
+  "description": "Eine Halle der Pfortenbauer tief im Gletscher, um die Eingeschlossene Pforte gebaut. Seit 800 Jahren hat niemand den Weg durch das Eis gefunden."
+}

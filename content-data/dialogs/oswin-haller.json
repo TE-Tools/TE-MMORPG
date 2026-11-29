@@ -1,0 +1,26 @@
+{
+  "id": "oswin-haller",
+  "contentVersion": 1,
+  "npc": "oswin-haller",
+  "greetings": [
+    {
+      "text": "Komm her, hier ist es warm. Also, für mich. Für dich ist es vermutlich ein Albtraum."
+    },
+    {
+      "text": "Ich habe Lioren geschrieben, der Gelehrten aus dem Nebelhain. Wenn jemand das Eis lesen kann, dann sie.",
+      "when": {
+        "after": [
+          "die-gefrorene-stadt"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Zwölf Winter am Pass. Jeder einzelne war schlimmer als der davor. Und das hier ist der Sommer."
+    },
+    {
+      "text": "Am Brückenmarkt in der Hohen Mark sitzen Menschen, Ezhari, Velthari und Rhimen an einem Tisch. Die Ezhari und Rhimen an entgegengesetzten Enden, aber immerhin."
+    }
+  ]
+}

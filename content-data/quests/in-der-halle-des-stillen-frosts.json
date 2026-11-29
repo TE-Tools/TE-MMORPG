@@ -1,0 +1,31 @@
+{
+  "id": "in-der-halle-des-stillen-frosts",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-rhimen",
+  "prerequisites": [],
+  "name": "In der Halle des Stillen Frosts",
+  "level": 1,
+  "giver": "eisweberin-neyla",
+  "turnIn": "joren-eisbruch",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "velmhir",
+      "place": "Halle des Stillen Frosts"
+    },
+    {
+      "type": "sprechen",
+      "npc": "joren-eisbruch"
+    }
+  ],
+  "text": {
+    "intro": "Du bist erwacht, und das Eis ist unruhig. Geh zu Joren am Seetor. Er hört den See besser als jeder von uns, obwohl er siebzehnmal hineingefallen ist.",
+    "done": "Neyla schickt dich? Dann glaubt sie mir endlich. Der See klopft. Jede Nacht lauter."
+  },
+  "rewards": {
+    "xp": 450,
+    "copper": 3,
+    "items": []
+  }
+}

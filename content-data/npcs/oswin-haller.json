@@ -1,0 +1,12 @@
+{
+  "id": "oswin-haller",
+  "contentVersion": 1,
+  "name": "Oswin Haller",
+  "title": "Händler des Bundes der Brücke",
+  "zone": "frostkamm",
+  "roles": [
+    "questgeber",
+    "haendler"
+  ],
+  "description": "Ein Händler aus Aldren, der an den heißen Quellen ein Lager des Bundes betreibt, weil die Rhimen keine Fremden in Velmhir dulden. Er friert ständig und beschwert sich darüber."
+}

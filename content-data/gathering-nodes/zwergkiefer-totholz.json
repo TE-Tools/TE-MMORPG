@@ -1,0 +1,19 @@
+{
+  "id": "zwergkiefer-totholz",
+  "contentVersion": 1,
+  "name": "Totholz der Zwergkiefer",
+  "profession": "kraeuterkunde",
+  "skill": 1,
+  "zone": "frostkamm",
+  "yields": [
+    {
+      "item": "kiefernholz",
+      "min": 1,
+      "max": 2,
+      "chance": 1
+    }
+  ],
+  "respawnSeconds": 120,
+  "count": 20,
+  "positions": []
+}

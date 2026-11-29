@@ -1,0 +1,26 @@
+{
+  "id": "helm-der-ersten-wache-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 1040,
+  "name": "Helm der Ersten Wache (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Aus Eis, das in 800 Jahren nicht getaut ist. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 12,
+    "requiredLevel": 10,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 160,
+    "stats": {
+      "staerke": 6,
+      "ausdauer": 7,
+      "standfestigkeit": 4
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "helm-der-ersten-wache"
+}

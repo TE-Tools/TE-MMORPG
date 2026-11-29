@@ -1,0 +1,39 @@
+{
+  "id": "schneewolf",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "heulen",
+    "schnueffeln",
+    "lauern"
+  ],
+  "loot": [
+    {
+      "item": "schneewolfsfell",
+      "chance": 0.6
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "item": "amethyst-splitter-3",
+      "chance": 0.3
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "amethyst-splitter-2",
+      "chance": 0.03
+    }
+  ],
+  "name": "Schneewolf",
+  "levelRange": [
+    2,
+    4
+  ],
+  "behavior": "revierhaft",
+  "pack": {
+    "min": 2,
+    "max": 3
+  },
+  "description": "Weiße Wölfe des Frostwalds. Seit einigen Wochen schimmert ihr Fell blau, und sie greifen die Holzfäller an."
+}

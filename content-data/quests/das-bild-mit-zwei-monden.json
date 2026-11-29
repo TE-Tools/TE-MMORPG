@@ -1,0 +1,34 @@
+{
+  "id": "das-bild-mit-zwei-monden",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-rhimen",
+  "prerequisites": [
+    "die-gefrorene-stadt"
+  ],
+  "name": "Das Bild mit zwei Monden",
+  "level": 9,
+  "giver": "eisweberin-neyla",
+  "turnIn": "eisweberin-neyla",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "velmhir",
+      "place": "Galerie"
+    },
+    {
+      "type": "erreichen",
+      "zone": "velmhir",
+      "place": "Halle des Stillen Frosts"
+    }
+  ],
+  "text": {
+    "intro": "Auf der Galerie hängt mein ältestes Raureifbild. Sieh es dir an und dann die Scherbe aus dem Gletscher. Sag mir, dass sie nicht dasselbe zeigen.",
+    "done": "Du sagst es nicht. Du kannst es nicht sagen, weil es dasselbe ist. Wir haben die Erinnerung an diese Stadt 800 Jahre lang gewebt, ohne zu wissen, dass es unsere ist."
+  },
+  "rewards": {
+    "xp": 2600,
+    "copper": 162,
+    "items": []
+  }
+}

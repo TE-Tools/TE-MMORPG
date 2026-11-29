@@ -1,0 +1,10 @@
+{
+  "id": "reifscheiben",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 6,
+  "name": "Reifscheiben",
+  "kind": "nahrung",
+  "description": "Hauchdünne Scheiben gefrorenes Schneehuhn mit Frostgras. Für Rhimen ein Fest, für alle anderen kalt."
+}

@@ -1,0 +1,34 @@
+{
+  "id": "eisweberin-neyla",
+  "contentVersion": 1,
+  "npc": "eisweberin-neyla",
+  "greetings": [
+    {
+      "text": "Eis vergisst nichts. Darum reden wir langsam. Setz dich und hör zu."
+    },
+    {
+      "text": "Der See ist wieder still. Aber er schweigt anders als früher.",
+      "when": {
+        "after": [
+          "was-unter-dem-see-liegt"
+        ]
+      }
+    },
+    {
+      "text": "Die Bilder im Gletscher. Ich habe sie gewebt, ohne zu wissen, was sie zeigen. Jetzt weiß ich es.",
+      "when": {
+        "after": [
+          "die-gefrorene-stadt"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Ein Versprechen eines Rhimen hält länger als der Stein, auf den er schwört. Darum versprechen wir selten etwas."
+    },
+    {
+      "text": "Mein ältestes Raureifbild zeigt einen Himmel mit zwei Monden. Ich habe es als Kind von meiner Lehrerin übernommen. Sie wusste auch nicht, warum."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "stab-der-zwei-monde-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 1040,
+  "name": "Stab der zwei Monde (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Zwei Kristalle an der Spitze, die einander umkreisen. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 12,
+    "requiredLevel": 10,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 8,
+      "ausdauer": 6,
+      "eile": 5
+    },
+    "weapon": {
+      "min": 21,
+      "max": 31,
+      "speed": 3,
+      "kind": "stab"
+    },
+    "effect": {
+      "id": "zwei-monde",
+      "text": "Zauber haben eine Chance, das Ziel 2 s lang einzufrieren."
+    }
+  },
+  "heroicOf": "stab-der-zwei-monde"
+}

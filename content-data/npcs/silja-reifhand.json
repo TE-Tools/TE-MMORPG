@@ -1,0 +1,11 @@
+{
+  "id": "silja-reifhand",
+  "contentVersion": 1,
+  "name": "Silja Reifhand",
+  "title": "Jägerin im Frostwald",
+  "zone": "frostkamm",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Jagt im Zwergkiefernwald Schneewölfe und Schneehühner. Bewegt sich so leise, dass selbst der Schnee unter ihr nicht knirscht."
+}

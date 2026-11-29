@@ -1,0 +1,63 @@
+{
+  "id": "prolog-rhimen",
+  "contentVersion": 1,
+  "name": "Prolog: Das Klopfen im Eis",
+  "act": "prolog",
+  "race": "rhimen",
+  "levelRange": [
+    1,
+    10
+  ],
+  "zones": [
+    "velmhir",
+    "frostkamm",
+    "kalte-kammer"
+  ],
+  "mainQuests": [
+    "in-der-halle-des-stillen-frosts",
+    "eisloecher",
+    "splitter-fuer-neyla",
+    "was-unter-dem-see-liegt",
+    "in-der-spalte",
+    "die-gefrorene-stadt",
+    "die-eingeschlossene-pforte",
+    "in-die-kalte-kammer",
+    "eine-einladung-aus-dem-tal"
+  ],
+  "climaxDungeon": "kalte-kammer",
+  "chronicleHint": "Im Gletscher sind Bilder einer Stadt unter zwei Monden eingefroren, und die Rhimen haben genau diese Stadt 800 Jahre lang in Raureif gewebt. Die Pforte im Eis zeigt ein Ziel, das auf keiner Karte steht.",
+  "summary": "Im Frostkamm klopft etwas unter dem gefrorenen See, die Reiflinge sind verstört, und auf der Gletscherzunge sieht man durch das Eis fremde Mauern. Der Spieler folgt dem Licht bis zur Eingeschlossenen Pforte und in die Kalte Kammer, wo ein uralter Wächter die Rhimen ‚die, die weitergingen‘ nennt.",
+  "cutscenes": [
+    {
+      "id": "szene-erwachen-in-velmhir",
+      "name": "Erwachen in Velmhir",
+      "trigger": {
+        "type": "quest-angenommen",
+        "quest": "in-der-halle-des-stillen-frosts"
+      },
+      "group": false,
+      "summary": "Blaues Licht fällt durch die Eisdecke der Halle. Der Charakter richtet sich auf, Raureif rieselt von seinen Schultern. Neyla webt ein Bild aus Frost: zwei Monde über Türmen."
+    },
+    {
+      "id": "szene-mauern-im-eis",
+      "name": "Mauern im Eis",
+      "trigger": {
+        "type": "quest-abgeschlossen",
+        "quest": "in-der-spalte"
+      },
+      "group": false,
+      "summary": "Torvik hält eine Laterne an die Spaltenwand. Hinter dem Eis erscheinen gerade Mauern mit Fenstern, dahinter ein fremder Himmel."
+    },
+    {
+      "id": "szene-der-eingefrorene-spricht",
+      "name": "Die, die weitergingen",
+      "trigger": {
+        "type": "boss-besiegt",
+        "dungeon": "kalte-kammer",
+        "boss": "der-eingefrorene"
+      },
+      "group": true,
+      "summary": "Das Eis um den Gebundenen bricht. Mit letzter Kraft sieht er die Rhimen an und sagt: Ihr seid die, die weitergingen. Dann flackert die Pforte auf und zeigt ein Ziel, das auf keiner Karte steht."
+    }
+  ]
+}

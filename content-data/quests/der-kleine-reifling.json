@@ -1,0 +1,33 @@
+{
+  "id": "der-kleine-reifling",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-rhimen",
+  "prerequisites": [
+    "splitter-fuer-neyla"
+  ],
+  "name": "Der kleine Reifling",
+  "level": 5,
+  "giver": "silja-reifhand",
+  "turnIn": "eisweberin-neyla",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "frostkamm",
+      "place": "Eisfall"
+    },
+    {
+      "type": "sprechen",
+      "npc": "eisweberin-neyla"
+    }
+  ],
+  "text": {
+    "intro": "Am Eisfall sitzt ein ganz kleiner Reifling, der nicht zerspringt, wenn man sich ihm nähert. Er folgt mir, aber ich kann ihn nicht mit in den Wald nehmen. Bring ihn zu Neyla. Sie weiß, was man mit ihm macht.",
+    "done": "Er hat keine Angst vor dir. Dann soll er bei dir bleiben. Reiflinge suchen sich ihre Leute selbst aus. So war es immer."
+  },
+  "rewards": {
+    "xp": 1450,
+    "copper": 50,
+    "items": []
+  }
+}

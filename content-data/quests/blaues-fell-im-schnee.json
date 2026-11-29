@@ -1,0 +1,32 @@
+{
+  "id": "blaues-fell-im-schnee",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-rhimen",
+  "prerequisites": [],
+  "name": "Blaues Fell im Schnee",
+  "level": 3,
+  "giver": "silja-reifhand",
+  "turnIn": "silja-reifhand",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "frostkamm",
+      "place": "Frostwald"
+    },
+    {
+      "type": "toeten",
+      "creature": "schneewolf",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Die Schneewölfe im Frostwald greifen die Holzfäller an. Ihr Fell schimmert blau. Ich will wissen, warum, aber zuerst sollen sie aufhören.",
+    "done": "Das Blau geht ab, wenn man es reibt. Wie Staub. Wie etwas, das von woanders hergeweht ist."
+  },
+  "rewards": {
+    "xp": 850,
+    "copper": 18,
+    "items": []
+  }
+}

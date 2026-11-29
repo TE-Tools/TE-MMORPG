@@ -1,0 +1,11 @@
+{
+  "id": "torvik-spaltengaenger",
+  "contentVersion": 1,
+  "name": "Torvik Spaltengänger",
+  "title": "Führer der Gletscher-Expedition",
+  "zone": "frostkamm",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Führt eine kleine Gruppe Rhimen auf die Gletscherzunge, um nach dem blauen Licht zu sehen, das nachts aus dem Eis scheint. Zwei seiner Leute stecken in einer Spalte fest."
+}

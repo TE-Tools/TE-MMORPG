@@ -1,0 +1,13 @@
+{
+  "id": "frostgras",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 1,
+  "name": "Frostgras",
+  "kind": "material",
+  "description": "Bläuliche Halme von den heißen Quellen, scharf im Geschmack.",
+  "soldBy": [
+    "oswin-haller"
+  ]
+}

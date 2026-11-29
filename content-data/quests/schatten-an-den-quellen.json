@@ -1,0 +1,29 @@
+{
+  "id": "schatten-an-den-quellen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-rhimen",
+  "prerequisites": [
+    "warm-ist-relativ"
+  ],
+  "name": "Schatten an den Quellen",
+  "level": 7,
+  "giver": "oswin-haller",
+  "turnIn": "oswin-haller",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "seeschatten",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Die Schatten aus dem See kommen bis an die Quellen. Im Dampf sieht man sie erst, wenn sie neben einem stehen. Bitte, meine Leute sind Händler.",
+    "done": "Danke. Ein Rhimen, der ein Menschenlager schützt. Das erzähle ich am Brückenmarkt. Sie werden es nicht glauben, aber sie werden es weitererzählen."
+  },
+  "rewards": {
+    "xp": 2000,
+    "copper": 98,
+    "items": []
+  }
+}

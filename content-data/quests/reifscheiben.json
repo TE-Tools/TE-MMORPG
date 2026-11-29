@@ -1,0 +1,29 @@
+{
+  "id": "reifscheiben",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-rhimen",
+  "prerequisites": [
+    "huehner-fuer-die-halle"
+  ],
+  "name": "Reifscheiben",
+  "level": 2,
+  "giver": "brann-kaltschmied",
+  "turnIn": "brann-kaltschmied",
+  "objectives": [
+    {
+      "type": "herstellen",
+      "recipe": "reifscheiben",
+      "count": 3
+    }
+  ],
+  "text": {
+    "intro": "Dünn schneiden, Frostgras darüber, kurz in die Kälte. Wer ein Lagerfeuer braucht, um sich die Hände zu wärmen, darf das. Die Menschen tun es. Mach drei.",
+    "done": "Hauchdünn. Gut. Du hast ruhige Hände, das braucht man auch beim Schmieden."
+  },
+  "rewards": {
+    "xp": 550,
+    "copper": 8,
+    "items": []
+  }
+}

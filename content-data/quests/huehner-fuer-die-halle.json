@@ -1,0 +1,27 @@
+{
+  "id": "huehner-fuer-die-halle",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-rhimen",
+  "prerequisites": [],
+  "name": "Hühner für die Halle",
+  "level": 1,
+  "giver": "silja-reifhand",
+  "turnIn": "silja-reifhand",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "schneehuhnfleisch",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Die Holzfäller trauen sich nicht mehr in den Wald, also jage ich für die ganze Halle. Hilf mir mit den Schneehühnern an der Moräne. Die sind dumm, aber schnell.",
+    "done": "Genug für heute Abend. Brann macht daraus Reifscheiben. Frag ihn danach."
+  },
+  "rewards": {
+    "xp": 300,
+    "copper": 2,
+    "items": []
+  }
+}

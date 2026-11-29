@@ -1,0 +1,34 @@
+{
+  "id": "was-unter-dem-see-liegt",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-rhimen",
+  "prerequisites": [
+    "splitter-fuer-neyla"
+  ],
+  "name": "Was unter dem See liegt",
+  "level": 6,
+  "giver": "eisweberin-neyla",
+  "turnIn": "joren-eisbruch",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "seeschatten",
+      "count": 6
+    },
+    {
+      "type": "sammeln",
+      "item": "seeherz",
+      "count": 1
+    }
+  ],
+  "text": {
+    "intro": "Unter dem See liegt etwas, das klopft. Die Schatten tragen kleine Stücke davon. Bring mir eines. Joren wird es hassen. Joren hasst alles, was aus dem See kommt.",
+    "done": "Das klopft. Es klopft wirklich. … Leg es weg. Leg es weit weg. Torvik ist auf der Gletscherzunge. Er hat nach so einem Licht gesucht. Sag ihm, wir haben es gefunden."
+  },
+  "rewards": {
+    "xp": 2600,
+    "copper": 108,
+    "items": []
+  }
+}

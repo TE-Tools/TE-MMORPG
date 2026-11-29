@@ -1,0 +1,23 @@
+{
+  "id": "torvik-spaltengaenger",
+  "contentVersion": 1,
+  "npc": "torvik-spaltengaenger",
+  "greetings": [
+    {
+      "text": "Gut, dass du da bist. Ich habe zwei in der Spalte, und das Eis bewegt sich."
+    },
+    {
+      "text": "Beide heil. Das Eis hat sie losgelassen, als hätte es sich entschieden.",
+      "when": {
+        "after": [
+          "in-der-spalte"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "In der Spalte sieht man durch das Eis Mauern. Gerade Mauern, mit Fenstern. Und hinter den Fenstern ein Himmel, der nicht unserer ist."
+    }
+  ]
+}

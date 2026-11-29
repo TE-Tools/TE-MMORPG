@@ -1,0 +1,15 @@
+{
+  "id": "frostkamm-kapitel",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Prolog: Das Klopfen im Eis",
+  "category": "story",
+  "points": 10,
+  "description": "Schließe das Kapitel „Prolog: Das Klopfen im Eis“ ab.",
+  "criteria": [
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "prolog-rhimen"
+    }
+  ]
+}

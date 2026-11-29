@@ -1,0 +1,14 @@
+{
+  "id": "spaltenwuermer-gletscherzunge",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "frostkamm",
+  "creature": "spaltenwurm",
+  "position": {
+    "x": 0,
+    "y": 600,
+    "z": 120
+  },
+  "count": 7,
+  "wanderRadius": 110
+}

@@ -1,0 +1,40 @@
+{
+  "id": "seeschatten",
+  "contentVersion": 1,
+  "activity": "nacht",
+  "idleActions": [
+    "gleiten",
+    "klopfen",
+    "verschwimmen"
+  ],
+  "loot": [
+    {
+      "item": "seeherz",
+      "chance": 0.4,
+      "quest": "was-unter-dem-see-liegt"
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "item": "amethyst-splitter-3",
+      "chance": 0.3
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "amethyst-splitter-2",
+      "chance": 0.03
+    }
+  ],
+  "name": "Seeschatten",
+  "levelRange": [
+    5,
+    7
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 1,
+    "max": 3
+  },
+  "description": "Dunkle Gestalten, die aus den Eislöchern des Sees steigen. Wo sie hinfassen, wird das Eis schwarz."
+}

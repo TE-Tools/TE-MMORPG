@@ -1,0 +1,26 @@
+{
+  "id": "silja-reifhand",
+  "contentVersion": 1,
+  "npc": "silja-reifhand",
+  "greetings": [
+    {
+      "text": "Leise. Die Wölfe sind nervös. Ihr Fell schimmert blau. Das hat es noch nie gegeben."
+    },
+    {
+      "text": "Du jagst besser als die meisten aus der Stadt. Nicht so gut wie ich. Aber besser.",
+      "when": {
+        "after": [
+          "blaues-fell-im-schnee"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die Reiflinge am Eisfall sind wie Kinder, die man nie anfassen darf. Sie zerspringen, wenn sie erschrecken. Jetzt erschrecken sie ständig."
+    },
+    {
+      "text": "Die Menschen an den Quellen essen gekochtes Fleisch. Warm! Ich habe es versucht. Es hat nach nichts geschmeckt und mir die Zunge verbrannt."
+    }
+  ]
+}

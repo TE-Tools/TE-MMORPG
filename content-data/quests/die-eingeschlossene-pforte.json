@@ -1,0 +1,34 @@
+{
+  "id": "die-eingeschlossene-pforte",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-rhimen",
+  "prerequisites": [
+    "die-gefrorene-stadt"
+  ],
+  "name": "Die Eingeschlossene Pforte",
+  "level": 9,
+  "giver": "eisweberin-neyla",
+  "turnIn": "eisweberin-neyla",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "frostkamm",
+      "place": "Eingeschlossene Pforte"
+    },
+    {
+      "type": "toeten",
+      "creature": "erwachter-raureifwaechter",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Zwei Monde. Ich habe sie gewebt, mein Leben lang, ohne zu wissen, was sie bedeuten. Oben auf dem Gletscher steht eine Pforte im Eis, bewacht von alten Wächtern. Sie sind erwacht. Geh und sieh, ob der Weg offen ist.",
+    "done": "Die Wächter knien vor der Pforte, als warteten sie auf jemanden. Und das Licht dahinter ruft. Hinter der Pforte liegt eine Kammer. Sammle Gefährten, bevor das Licht dich allein findet."
+  },
+  "rewards": {
+    "xp": 3850,
+    "copper": 243,
+    "items": []
+  }
+}

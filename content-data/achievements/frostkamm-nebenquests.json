@@ -1,0 +1,50 @@
+{
+  "id": "frostkamm-nebenquests",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Kind des Stillen Frosts",
+  "category": "quests",
+  "points": 10,
+  "description": "Schließe alle Nebenquests im Kapitel „Prolog: Das Klopfen im Eis“ ab.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "huehner-fuer-die-halle"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "reifscheiben"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "blaues-fell-im-schnee"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "holz-fuer-die-esse"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "der-kleine-reifling"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "warm-ist-relativ"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "schatten-an-den-quellen"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "siebzehn-linien"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "das-bild-mit-zwei-monden"
+    }
+  ],
+  "reward": {
+    "title": "Kind des Stillen Frosts"
+  }
+}

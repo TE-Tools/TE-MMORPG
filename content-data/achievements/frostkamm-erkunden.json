@@ -1,0 +1,46 @@
+{
+  "id": "frostkamm-erkunden",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Entdecker: Das Klopfen im Eis",
+  "category": "erkundung",
+  "points": 10,
+  "description": "Entdecke alle Orte im Kapitel „Prolog: Das Klopfen im Eis“.",
+  "criteria": [
+    {
+      "type": "gebiet-entdecken",
+      "zone": "frostkamm",
+      "place": "Gefrorener See"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "frostkamm",
+      "place": "Eisfall"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "frostkamm",
+      "place": "Frostwald"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "frostkamm",
+      "place": "Moränenhügel"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "frostkamm",
+      "place": "Heiße Quellen"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "frostkamm",
+      "place": "Spaltenfeld"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "frostkamm",
+      "place": "Eingeschlossene Pforte"
+    }
+  ]
+}

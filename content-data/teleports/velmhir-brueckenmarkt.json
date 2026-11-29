@@ -1,0 +1,9 @@
+{
+  "id": "velmhir-brueckenmarkt",
+  "contentVersion": 1,
+  "name": "Teleport zum Brückenmarkt",
+  "npc": "ylva-frostkreis",
+  "from": "velmhir",
+  "to": "hohe-mark",
+  "costCopper": 50
+}

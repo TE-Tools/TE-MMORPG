@@ -1,0 +1,11 @@
+{
+  "id": "eisweberin-neyla",
+  "contentVersion": 1,
+  "name": "Eisweberin Neyla",
+  "title": "Älteste der Halle des Stillen Frosts",
+  "zone": "velmhir",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Webt aus Raureif Bilder, in denen die Rhimen ihre Geschichte aufbewahren. Sie ist so alt, dass ihr Kern kaum noch leuchtet, und so klar, dass man durch sie hindurchsieht."
+}

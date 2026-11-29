@@ -1,0 +1,38 @@
+{
+  "id": "in-die-kalte-kammer",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-rhimen",
+  "prerequisites": [
+    "die-eingeschlossene-pforte"
+  ],
+  "name": "In die Kalte Kammer",
+  "level": 10,
+  "giver": "eisweberin-neyla",
+  "turnIn": "eisweberin-neyla",
+  "objectives": [
+    {
+      "type": "dungeon-betreten",
+      "dungeon": "kalte-kammer"
+    }
+  ],
+  "text": {
+    "intro": "Nimm Gefährten mit, auch Fremde, wenn sie kommen. In der Kammer wartet etwas, das sehr lange gewartet hat. Wer so lange wartet, hat viel zu sagen.",
+    "done": "Der Eingefrorene sprach. Er nannte uns ‚die, die weitergingen‘. Er sagte, er habe auf uns gewartet, damit wir ihn heimbringen. … Ich weiß nicht, wo das ist. Aber ich glaube, er hat es auch nicht mehr gewusst."
+  },
+  "rewards": {
+    "xp": 4300,
+    "copper": 300,
+    "items": [],
+    "choice": [
+      {
+        "item": "gletscherwacht-stiefel",
+        "count": 1
+      },
+      {
+        "item": "raureifgewand",
+        "count": 1
+      }
+    ]
+  }
+}

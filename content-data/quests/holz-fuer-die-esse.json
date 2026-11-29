@@ -1,0 +1,32 @@
+{
+  "id": "holz-fuer-die-esse",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-rhimen",
+  "prerequisites": [],
+  "name": "Holz für die Esse",
+  "level": 4,
+  "giver": "brann-kaltschmied",
+  "turnIn": "brann-kaltschmied",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "kiefernholz",
+      "count": 6
+    },
+    {
+      "type": "sammeln",
+      "item": "schneewolfsfell",
+      "count": 3
+    }
+  ],
+  "text": {
+    "intro": "Meine Esse braucht Holz, und meine Griffe brauchen Fell, sonst friert jedem die Hand an der Klinge fest. Bring mir beides aus dem Frostwald.",
+    "done": "Gut. Jetzt kann ich wieder schmieden. Und du hast gelernt, dass im Frostkamm alles warm sein muss, was man anfasst, außer uns."
+  },
+  "rewards": {
+    "xp": 1150,
+    "copper": 32,
+    "items": []
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "reiflingssplitter",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 0,
+  "name": "Reiflingssplitter",
+  "kind": "quest",
+  "description": "Ein Splitter von einem erschrockenen Reifling. Er summt leise, als suche er den Rest."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "schneehuehner-moraene",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "frostkamm",
+  "creature": "schneehuhn",
+  "position": {
+    "x": 0,
+    "y": -600,
+    "z": 25
+  },
+  "count": 10,
+  "wanderRadius": 110
+}

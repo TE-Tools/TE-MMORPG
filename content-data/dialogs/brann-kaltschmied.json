@@ -1,0 +1,26 @@
+{
+  "id": "brann-kaltschmied",
+  "contentVersion": 1,
+  "npc": "brann-kaltschmied",
+  "greetings": [
+    {
+      "text": "Nicht zu nah an die Esse. Ich will nicht, dass du tropfst."
+    },
+    {
+      "text": "Kiefernholz und Wolfsfell. Jetzt habe ich Griffe, die nicht anfrieren. Fast.",
+      "when": {
+        "after": [
+          "holz-fuer-die-esse"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Unser Metall kommt aus den Eisenzinnen, wo die Lava fließt. Dort zu schmieden ist für einen Rhimen wie für dich, im Feuer zu baden. Ich habe es einmal getan. Seitdem habe ich diese Linie hier."
+    },
+    {
+      "text": "Die Menschen nennen uns kalt. Sie haben recht. Aber sie meinen es anders, als es ist."
+    }
+  ]
+}

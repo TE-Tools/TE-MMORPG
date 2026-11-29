@@ -1,0 +1,34 @@
+{
+  "id": "splitter-fuer-neyla",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-rhimen",
+  "prerequisites": [
+    "eisloecher"
+  ],
+  "name": "Splitter für Neyla",
+  "level": 4,
+  "giver": "eisweberin-neyla",
+  "turnIn": "eisweberin-neyla",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "frostkamm",
+      "place": "Eisfall"
+    },
+    {
+      "type": "sammeln",
+      "item": "reiflingssplitter",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Die Reiflinge vom Eisfall sind verstört. Bring mir Splitter von ihnen. Keine Sorge, sie setzen sich im Eisfall wieder zusammen. In ihren Splittern liegt, was sie gesehen haben.",
+    "done": "Sie haben dasselbe gesehen wie die Schatten im See: ein Licht im Gletscher und eine Tür. Und sie haben Angst, weil das Licht sie ruft. Mit einer Stimme, die sie kennen."
+  },
+  "rewards": {
+    "xp": 1700,
+    "copper": 48,
+    "items": []
+  }
+}

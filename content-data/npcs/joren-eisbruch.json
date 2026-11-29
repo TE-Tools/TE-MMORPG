@@ -1,0 +1,12 @@
+{
+  "id": "joren-eisbruch",
+  "contentVersion": 1,
+  "name": "Joren Eisbruch",
+  "title": "Wache am Seetor",
+  "zone": "velmhir",
+  "roles": [
+    "questgeber",
+    "wache"
+  ],
+  "description": "Bewacht das Tor zum gefrorenen See. Seine Silberlinien reichen über die ganze Brust; jede steht für einen Sturz durch das Eis, den er überlebt hat."
+}
