@@ -280,6 +280,49 @@ Rückfrage an Thomas in STORY.md): Der Krieger der Ezhari hat statt *Erdstoß* e
 Gras entzündet; der Krieger der Rhimen einen *Froststoß*, der den Boden vereist; der Borkenhüter
 der Velthari einen *Wurzelstoß*, der Gegner festhält. Zahlen und Rolle bleiben gleich.
 
+## Vier Rollen in jedem Element (E47, 29.11.2026)
+
+> **E47 (Thomas):** Jedes Volk muss in seinem Element **immer alle vier Rollen** haben: Tank, Heiler,
+> Fernkampf, Nahkampf. Zusammen mit **E40** (jedes Volk kann jede Klasse spielen, das Element kommt
+> vom Volk) ist das mit den beiden MVP-Klassen schon erfüllt: Der Krieger deckt Tank und Nahkampf
+> ab, der Priester Heiler und Fernkampf. Jede neue Klasse muss ebenfalls in allen vier Elementen
+> spielbar sein.
+
+| Rolle | Klasse / Spezialisierung | Erde (Menschen) | Feuer (Ezhari) | Frost (Rhimen) | Natur (Velthari) |
+|---|---|---|---|---|---|
+| **Tank** | Krieger – Schutz | Steinwall | Glutwall | Eiswall | Borkenwall |
+| **Nahkampf** | Krieger – Waffen | Felsklinge | Flammenklinge | Frostklinge | Dornenklinge |
+| **Heiler** | Priester – Heilung | Kristallheiler | Herdheiler | Eisweber | Wurzelheiler |
+| **Fernkampf** | Priester – Zorn des Lichts | Kristallrufer | Glutrufer | Reifrufer | Rankenrufer |
+
+Die Namen sind **Beinamen** (für Anzeige, Titel und Gruppensuche), keine eigenen Klassen. Mechanik,
+Zahlen und Rolle bleiben in allen vier Elementen gleich, damit kein Volk stärker ist. Was sich
+ändert: Name, Aussehen, Ton und die **Umgebungswirkung** nach [ELEMENTE.md](ELEMENTE.md).
+
+### Fähigkeiten mit Element-Fassung
+
+Nur Fähigkeiten, die sichtbar ein Element tragen, bekommen vier Fassungen. Alle anderen (z. B.
+*Spott*, *Kehlschlag*, *Hinrichten*, *Linderndes Licht*) heißen überall gleich und sehen nur etwas
+anders aus.
+
+| Grundfähigkeit | Erde | Feuer | Frost | Natur |
+|---|---|---|---|---|
+| Felsenhieb | Felsenhieb: bricht Eis | **Glutschlag**: entzündet Gras am Ziel (10 %) | **Frosthieb**: Ziel 3 s unterkühlt | **Dornenhieb**: 3 s Blutung durch Dornen |
+| Ansturm | Staubspur, erstickt Feuer am Ziel | Feuerspur (Gras brennt kurz) | Eisspur (vereist 5 s) | Laubspur, Ziel kurz umrankt (0,5 s) |
+| Erdstoß | Erdstoß: erstickt Feuer, bricht Eis, Schlamm | **Glutstoß**: Boden brennt 6 s | **Froststoß**: Boden vereist, löscht Feuer | **Wurzelstoß**: bewachsen, Gegner 1 s umrankt |
+| Steinwurf | Stein | **Glutbrocken** | **Eisbrocken** | **Dornenzapfen** |
+| Kristallsäule | Kristalle, ersticken Feuer | **Flammensäule**: entzündet Gras | **Eissäule**: vereist, löscht | **Dornensäule**: bewachsen |
+| Splitterwort | Kristallsplitter | **Glutwort** (brennend) | **Reifwort** (unterkühlt) | **Sporenwort** (Gift) |
+| Lichtschild | Kristallschild | **Glutschild** | **Eisschild** | **Rindenschild** |
+| Steinschwere | Verlangsamt, Schlamm auf Nässe | **Aschewolke**: verlangsamt, Sicht −20 % | **Kälte**: verlangsamt, auf Nässe eingefroren | **Ranken**: verlangsamt, Gegner 1 s umrankt |
+| Funkenschlag (Beruf) | Stahl auf Stein | eigene Glut, ohne Werkzeug | Feuerstein nötig (Händler) | Reibholz aus Ästen |
+
+**Ausgleich:** Die Zusatzwirkungen sind klein und gleich viel wert (etwa 5 % Schaden oder eine
+kurze Behinderung). Sie sollen den Unterschied zeigen, nicht entscheiden, wer gewinnt.
+
+**Schema-Wunsch (an die Technik):** `abilities.variants`: { erde | feuer | frost | natur: { name,
+description, environment } }. Welche Fassung gilt, ergibt sich aus `races.element`.
+
 ## Wie sich die Klassen unterscheiden (Kurzprüfung)
 
 - **Ressource:** Schutz bekommt Wut, wenn er geschlagen wird, Waffen, wenn er selbst schlägt.
