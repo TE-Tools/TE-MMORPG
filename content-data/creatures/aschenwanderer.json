@@ -1,0 +1,25 @@
+{
+  "id": "aschenwanderer",
+  "contentVersion": 1,
+  "activity": "nacht",
+  "idleActions": [
+    "wandern",
+    "stillstehen",
+    "lodern"
+  ],
+  "loot": [
+    {
+      "item": "glutasche",
+      "chance": 0.8,
+      "min": 1,
+      "max": 2
+    }
+  ],
+  "name": "Aschenwanderer",
+  "levelRange": [
+    19,
+    21
+  ],
+  "behavior": "revierhaft",
+  "description": "Hohe Gestalten aus Flamme und Asche. Uralte Glutgebundene, die die Pfortenbauer einst an die Feuer der Steppe banden. Der Riss hat ihren Bann gelöst und ihren Verstand verbrannt."
+}

@@ -458,6 +458,47 @@ Völker, und die Frage lautet: Wer bewacht die Wächter?
 3. Soll das Ende („alle vier Völker halten das Siegel gemeinsam“) so bleiben, obwohl sich in
    Erweiterungen je zwei Völker verbünden?
 
+## Feuer- und Frostwesen (E29) – Entwurf 1, 29.11.2026
+
+> **Status:** Entwurf von mmorpg-2a nach Wunsch von Thomas (E29). Namen sind Arbeitstitel.
+
+### Woher sie kommen
+Beide Vorschläge stimmen zugleich: Die Feuer- und Frostwesen stammen **von der Anderen Seite**,
+und die Pfortenbauer haben sie **an Orte in Vaelmar gebunden**.
+
+- Bevor die Andere Seite verzehrt wurde (Akt III, Kapitel 10), war sie eine lebendige Welt. Zwei
+  ihrer Völker bestanden nicht aus Fleisch, sondern aus **Glut** und aus **Reif**.
+- Als der Hunger ihre Welt fraß, retteten die Pfortenbauer einen Teil von ihnen durch die Pforten
+  nach Vaelmar. Damit sie in einer fremden Welt nicht vergingen, **banden** die Pfortenbauer sie an
+  Orte, die ihnen glichen: die **Glutgebundenen** an die Feuer der Steppe (allen voran das Ewige
+  Feuer der Kharun), die **Frostgebundenen** an die Gletscher der Eisenzinnen.
+- Als Dank wurden sie **Wächter**: Sie bewachen Siegelsteine und Pfortenbauer-Orte. Darum stehen
+  Raureifhüter auf dem Weg zur Kronfeste und Glutwesen unter dem Glasfeld.
+- 800 Jahre lang schliefen sie. **Jetzt weckt sie das Erwachen der Pforten**, und die Risse
+  flüstern ihnen mit der Stimme der Anderen Seite zu. Viele verlieren dabei den Verstand und greifen
+  alles an. Sie sind keine bösen Wesen, sondern gebrochene Wächter.
+
+### Wo sie auftauchen (Daten)
+| Akt | Wo | Wesen | Was der Spieler erfährt |
+|---|---|---|---|
+| I | Glutsteppe, Glasfeld | **Glutlinge** (17–19), **Aschenwanderer** (19–21) | Quest „Feuer, das wandert“ (Yasna): Sie suchen ihr Feuer und wissen nicht mehr, wo es ist. |
+| I | Eisenzinnen, Hoher Grat und Gipfelpfad | **Reiflinge** (20–22), **Raureifhüter** (23–25) | Quest „Die Raureifhüter“ (Torm): Im Eis ist eine Stadt unter einem fremden Himmel eingefroren. |
+| I | Dungeon „Die Tiefe Esse“ | Mechanik **Gebundene Glut** der Essenwächterin | Die Pfortenbauer haben Glutwesen sogar an ihre Schmiedefeuer gebunden. |
+| II | Tal der tausend Feuer (Kapitel 7) | Hüter des Ewigen Feuers | Das Ewige Feuer ist Hauptsiegel **und** Heimat der Glutgebundenen. Wer es löscht, tötet sie. |
+| II | Graue Tiefen (Kapitel 8) | Frostgebundene im Gletscher über den Hallen | Ein Frostgebundener spricht zum ersten Mal, er nennt sich Hrimvar. |
+| III | Schwebende Gärten von Ondar (Kapitel 10) | Bilder ihrer verlorenen Heimat | Der Spieler sieht, wie ihre Welt verzehrt wurde. |
+| IV | Das Herz des Netzes | Glut- und Frostgebundene helfen, das Siegel neu zu schmieden | Erstmals kämpfen sie **mit** den Völkern. |
+
+### Faden zu spielbaren Völkern (nur Ausblick, Erweiterung)
+- Ab Akt II spricht eine kleine Gruppe von ihnen wieder klar: die **Ungebundenen**. Sie haben sich
+  vom Flüstern der Anderen Seite gelöst und wollen nicht mehr an Orte gefesselt sein.
+- In Akt IV erhalten sie für ihre Hilfe ein Versprechen des Bundes der Brücke: einen eigenen Platz
+  in Vaelmar, ohne Bann.
+- In einer Erweiterung werden daraus zwei spielbare Völker (Arbeitstitel): das Glutvolk der
+  **Ezhari** und das Frostvolk der **Rhimen**. Sie wären die ersten nichtmenschlichen Völker
+  (Ausnahme von E21, von Thomas gewollt). Aussehen: [VOELKER-AUSSEHEN.md](VOELKER-AUSSEHEN.md),
+  Abschnitt „Ausblick“.
+
 ## Zwischensequenzen (E18) – Entwurf 1, 28.11.2026
 
 Szenen laufen in Echtzeit in der Engine. Der **eigene Charakter** ist zu sehen, in Dungeons und

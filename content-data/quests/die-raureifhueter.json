@@ -1,0 +1,39 @@
+{
+  "id": "die-raureifhueter",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-eisenzinnen",
+  "prerequisites": [
+    "die-ahnenhalle"
+  ],
+  "name": "Die Raureifhüter",
+  "level": 24,
+  "giver": "ahnenhueter-torm",
+  "turnIn": "ahnenhueter-torm",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "eisenzinnen",
+      "place": "Gipfelpfad"
+    },
+    {
+      "type": "toeten",
+      "creature": "reifling",
+      "count": 8
+    },
+    {
+      "type": "sammeln",
+      "item": "reifkristall",
+      "count": 4
+    }
+  ],
+  "text": {
+    "intro": "Die ältesten Tafeln sprechen von Hütern aus Reif, die die Pfortenbauer an den Gletscher banden. Die Durgen haben sie nie gestört, und sie haben die Durgen nie gestört. Jetzt greifen sie an. Bring mir ihr Eis. Ich will lesen, was darin steht.",
+    "done": "Im Kristall ist ein Bild eingefroren: eine Stadt aus Eis unter einem fremden Himmel. Das ist nicht Vaelmar. Diese Hüter kommen von woanders. Und sie erinnern sich daran."
+  },
+  "rewards": {
+    "xp": 8200,
+    "copper": 1152,
+    "items": []
+  }
+}

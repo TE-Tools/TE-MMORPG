@@ -109,6 +109,22 @@ unter Tage. Kälte, Dunkelheit, Feuer der Essen.
 | Schmuck | Schwere Metallringe, Ringe in Brauen und Ohren, Bartspangen mit Sippenzeichen. |
 | Stimme | Tief, langsam, mit kurzen, festen Sätzen. |
 
+## Ausblick: Glut- und Frostvolk (E29, erst in einer Erweiterung)
+
+> Nur Ausblick. Diese Völker wären die erste Ausnahme von E21 (menschenähnlich); Thomas will das so.
+> Herkunft: [STORY.md](STORY.md), Abschnitt „Feuer- und Frostwesen“.
+
+| Merkmal | Ezhari (Glutvolk, Arbeitstitel) | Rhimen (Frostvolk, Arbeitstitel) |
+|---|---|---|
+| Körper | Menschliche Grundform, aber der Körper ist **Glut unter einer Haut aus dunkler, rissiger Asche**. Durch die Risse scheint Licht, heller bei Wut oder Freude. | Menschliche Grundform aus **klarem bis milchigem Eis** mit einem dunklen Kern; schlank, kantig. |
+| Gesicht | Keine Haare; statt dessen **Flammenkamm** oder glimmende Strähnen. Augen wie Kohlen. | Facettiertes Gesicht wie geschliffener Kristall; Augen tiefblau leuchtend. |
+| Haut | Farben von Ruß bis Ocker; Risse in Orange, Rot, selten Blau (sehr heiß). | Von Glasklar über Gletscherblau bis Schneeweiß; feine Raureifmuster. |
+| Zeichen | **Bannmale**: helle Linien, wo einst der Bann der Pfortenbauer lag. Wer sie trägt, zeigt, dass er sich befreit hat. | **Bannrisse**: Sprünge im Eis an den alten Bannstellen, mit Silber ausgegossen. |
+| Schmuck | Ringe aus geschmolzenem Glas, Ketten aus Obsidian. | Nichts Warmes: Silber, Bergkristall, Federn aus Eis. |
+| Stimme | Knisternd, warm, mit einem Fauchen bei harten Lauten. | Klar, hallend, langsam, wie Glas, das klingt. |
+
+**Technik (Ausblick):** Beide brauchen eigene Figuren und Materialien (leuchtende Risse, durchscheinendes Eis, Partikel). Das gemeinsame Skelett der anderen Völker lässt sich weiterverwenden, Körperformen und Materialien nicht. Aufwand deutlich höher als bei den vier Grundvölkern.
+
 ## Technik (Hinweis für mmorpg-01)
 
 - **Ein gemeinsames Grundgerüst** (Skelett) für alle vier Völker, mit Größen- und

@@ -1,0 +1,14 @@
+{
+  "id": "raureifhueter-gipfelpfad",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "eisenzinnen",
+  "creature": "raureifhueter",
+  "position": {
+    "x": -500,
+    "y": 2300,
+    "z": 1100
+  },
+  "count": 4,
+  "wanderRadius": 100
+}

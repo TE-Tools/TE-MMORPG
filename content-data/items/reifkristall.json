@@ -1,0 +1,10 @@
+{
+  "id": "reifkristall",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 38,
+  "name": "Reifkristall",
+  "kind": "material",
+  "description": "Ein Kristall aus Eis, der in der Hand nicht schmilzt."
+}

@@ -1,0 +1,27 @@
+{
+  "id": "glutling",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "flackern",
+    "kreisen",
+    "glimmen"
+  ],
+  "loot": [
+    {
+      "item": "glutasche",
+      "chance": 0.6
+    }
+  ],
+  "name": "Glutling",
+  "levelRange": [
+    17,
+    19
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 2,
+    "max": 4
+  },
+  "description": "Kleine Wesen aus Glut, die aus den Rissen im Glasfeld steigen. Die Kharun sagen, sie suchen ein Feuer, das sie nicht finden."
+}

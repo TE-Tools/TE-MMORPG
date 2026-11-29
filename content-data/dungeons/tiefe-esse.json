@@ -121,6 +121,13 @@
           "description": "Funken fallen auf markierte Stellen; man muss sich verteilen."
         },
         {
+          "id": "gebundene-glut",
+          "name": "Gebundene Glut",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Die Wächterin ruft Glutlinge aus der Esse, die an sie gebunden sind. Werden sie neben dem Kühlbecken besiegt, erlöschen sie ganz; sonst steigen sie nach kurzer Zeit wieder auf."
+        },
+        {
           "id": "ueberhitzung",
           "name": "Überhitzung",
           "from": "heroisch",

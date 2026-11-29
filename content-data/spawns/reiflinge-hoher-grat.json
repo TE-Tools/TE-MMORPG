@@ -1,0 +1,14 @@
+{
+  "id": "reiflinge-hoher-grat",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "eisenzinnen",
+  "creature": "reifling",
+  "position": {
+    "x": 600,
+    "y": 1700,
+    "z": 820
+  },
+  "count": 9,
+  "wanderRadius": 120
+}

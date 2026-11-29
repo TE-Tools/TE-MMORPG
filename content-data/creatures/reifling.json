@@ -1,0 +1,27 @@
+{
+  "id": "reifling",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "knistern",
+    "erstarren",
+    "kriechen"
+  ],
+  "loot": [
+    {
+      "item": "reifkristall",
+      "chance": 0.6
+    }
+  ],
+  "name": "Reifling",
+  "levelRange": [
+    20,
+    22
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 2,
+    "max": 4
+  },
+  "description": "Kleine Frostwesen, die sich auf dem Hohen Grat aus Raureif formen. Wo sie vorbeikommen, gefriert die Luft."
+}

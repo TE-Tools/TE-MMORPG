@@ -1,0 +1,14 @@
+{
+  "id": "glutlinge-glasfeld",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "glutsteppe",
+  "creature": "glutling",
+  "position": {
+    "x": 2700,
+    "y": 1000,
+    "z": 25
+  },
+  "count": 9,
+  "wanderRadius": 120
+}

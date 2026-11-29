@@ -1,0 +1,34 @@
+{
+  "id": "feuer-das-wandert",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt1-glutsteppe",
+  "prerequisites": [
+    "die-schweigenden-ahnen"
+  ],
+  "name": "Feuer, das wandert",
+  "level": 19,
+  "giver": "seherin-yasna",
+  "turnIn": "seherin-yasna",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "glutsteppe",
+      "place": "Glasfeld"
+    },
+    {
+      "type": "toeten",
+      "creature": "glutling",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Auf dem Glasfeld steigen Glutlinge aus der Erde. Meine Großmutter erzählte, dass unter dem Feld Feuerwesen schlafen, die die Alten an unsere Feuer gebunden haben, damit sie nie erlöschen. Wenn sie jetzt aufwachen, ist der Bann gebrochen. Sieh nach.",
+    "done": "Sie suchen etwas. Ich habe es in ihrem Flackern gesehen: Sie suchen ihr Feuer, das Ewige Feuer im Tal. Sie wollen nach Hause. Und sie wissen nicht mehr, wo das ist."
+  },
+  "rewards": {
+    "xp": 6550,
+    "copper": 722,
+    "items": []
+  }
+}

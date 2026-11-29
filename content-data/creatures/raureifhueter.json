@@ -1,0 +1,25 @@
+{
+  "id": "raureifhueter",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "wachen",
+    "stillstehen",
+    "atmen"
+  ],
+  "loot": [
+    {
+      "item": "reifkristall",
+      "chance": 0.8,
+      "min": 1,
+      "max": 2
+    }
+  ],
+  "name": "Raureifhüter",
+  "levelRange": [
+    23,
+    25
+  ],
+  "behavior": "revierhaft",
+  "description": "Frostgebundene Wächter der Pfortenbauer, die seit 800 Jahren den Weg zur Kronfeste bewachen. Seit die Pforte in der Esse erwacht ist, greifen sie jeden an."
+}
