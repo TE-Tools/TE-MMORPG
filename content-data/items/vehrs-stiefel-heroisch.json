@@ -1,0 +1,26 @@
+{
+  "id": "vehrs-stiefel-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 9360,
+  "name": "Stiefel der Magistra (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Sie hinterlassen keine Spuren. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "fuesse",
+    "itemLevel": 32,
+    "requiredLevel": 30,
+    "classes": [
+      "priester"
+    ],
+    "armor": 55,
+    "stats": {
+      "intellekt": 17,
+      "ausdauer": 11,
+      "eile": 10
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "vehrs-stiefel"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "benno-kommt-heim",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-silbermark",
+  "prerequisites": [],
+  "name": "Benno kommt heim",
+  "level": 27,
+  "giver": "pellam-gerber",
+  "turnIn": "rudger-falk",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "benno-griess"
+    },
+    {
+      "type": "sprechen",
+      "npc": "rudger-falk"
+    }
+  ],
+  "text": {
+    "intro": "Halvard schreibt mir: Ein gewisser Benno Grieß in der Hohen Mark will nach Falkenrast zurück, und der Hauptmann dort zögert. Du kennst beide. Bring sie zusammen. Der Bund lebt von solchen Dingen.",
+    "done": "Er steht vor dem Tor und wartet. Seit einer Stunde. … Gut. Mach auf. Ich rede mit ihm. Und wenn er wieder davonläuft, laufe ich hinterher. Diesmal."
+  },
+  "rewards": {
+    "xp": 10350,
+    "copper": 1458,
+    "items": []
+  }
+}

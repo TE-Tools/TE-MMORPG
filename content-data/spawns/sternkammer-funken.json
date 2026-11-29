@@ -1,0 +1,14 @@
+{
+  "id": "sternkammer-funken",
+  "contentVersion": 1,
+  "respawnSeconds": 7200,
+  "zone": "sternkammer",
+  "creature": "funkenelementar",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": -40
+  },
+  "count": 8,
+  "wanderRadius": 20
+}

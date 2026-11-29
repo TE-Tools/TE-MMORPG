@@ -1,0 +1,26 @@
+{
+  "id": "helm-der-grauen-sterne-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 9360,
+  "name": "Helm der Grauen Sterne (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Mit einem Stern auf der Stirn, grau emailliert. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 32,
+    "requiredLevel": 30,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 354,
+    "stats": {
+      "staerke": 17,
+      "ausdauer": 22,
+      "standfestigkeit": 10
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "helm-der-grauen-sterne"
+}

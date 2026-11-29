@@ -1,0 +1,30 @@
+{
+  "id": "klinge-des-sternenhueters",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 7200,
+  "name": "Klinge des Sternenhüters",
+  "kind": "ausruestung",
+  "description": "Ihr Licht erlischt nie ganz.",
+  "equipment": {
+    "slot": "haupthand",
+    "itemLevel": 30,
+    "requiredLevel": 28,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 9,
+      "ausdauer": 12,
+      "standfestigkeit": 5
+    },
+    "weapon": {
+      "min": 43,
+      "max": 65,
+      "speed": 2.4,
+      "kind": "einhand"
+    }
+  }
+}

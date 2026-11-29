@@ -1,0 +1,25 @@
+{
+  "id": "sternenpanzer",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 7200,
+  "name": "Sternenpanzer",
+  "kind": "ausruestung",
+  "description": "Auf der Brust ein Sternbild, das es nicht gibt.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 30,
+    "requiredLevel": 28,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 372,
+    "stats": {
+      "staerke": 23,
+      "ausdauer": 14,
+      "wucht": 9
+    },
+    "armorType": "platte"
+  }
+}

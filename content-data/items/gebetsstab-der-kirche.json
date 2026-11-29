@@ -1,0 +1,30 @@
+{
+  "id": "gebetsstab-der-kirche",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 2704,
+  "name": "Gebetsstab der Kirche",
+  "kind": "ausruestung",
+  "description": "Schlicht, aus Eiche, mit einer Sonne an der Spitze.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 26,
+    "requiredLevel": 24,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 15,
+      "ausdauer": 10,
+      "willenskraft": 8
+    },
+    "weapon": {
+      "min": 41,
+      "max": 62,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

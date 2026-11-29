@@ -1,0 +1,27 @@
+{
+  "id": "rebhuhn",
+  "contentVersion": 1,
+  "activity": "tag",
+  "idleActions": [
+    "picken",
+    "flattern",
+    "sichern"
+  ],
+  "loot": [
+    {
+      "item": "rebhuhnfleisch",
+      "chance": 0.7
+    }
+  ],
+  "name": "Rebhuhn",
+  "levelRange": [
+    25,
+    26
+  ],
+  "behavior": "scheu",
+  "pack": {
+    "min": 2,
+    "max": 6
+  },
+  "description": "Kleine Feldhühner zwischen den Rebstöcken."
+}

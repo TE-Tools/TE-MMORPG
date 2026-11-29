@@ -1,0 +1,14 @@
+{
+  "id": "haescher-kristallhof",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "silbermark",
+  "creature": "haescher",
+  "position": {
+    "x": 1800,
+    "y": 1800,
+    "z": 80
+  },
+  "count": 6,
+  "wanderRadius": 100
+}

@@ -1,0 +1,14 @@
+{
+  "id": "sternkammer-haescher",
+  "contentVersion": 1,
+  "respawnSeconds": 7200,
+  "zone": "sternkammer",
+  "creature": "haescher",
+  "position": {
+    "x": 60,
+    "y": 30,
+    "z": -40
+  },
+  "count": 6,
+  "wanderRadius": 20
+}

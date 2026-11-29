@@ -1,0 +1,12 @@
+{
+  "id": "sternkammer",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Die Sternkammer",
+  "kind": "dungeon",
+  "levelRange": [
+    28,
+    30
+  ],
+  "description": "Gewölbe unter der Akademie der Sternwacht, in denen der Hochmagister heimlich den Sternenstein anzapft."
+}

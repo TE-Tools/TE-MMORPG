@@ -1,0 +1,12 @@
+{
+  "id": "schwester-mechthild",
+  "contentVersion": 1,
+  "name": "Schwester Mechthild",
+  "title": "Kirche des Lichts",
+  "zone": "silbermark",
+  "roles": [
+    "questgeber",
+    "lehrer"
+  ],
+  "description": "Eine Priesterin, die Priester ausbildet und der Akademie zutiefst misstraut. Streng, warmherzig, unbestechlich."
+}

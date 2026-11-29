@@ -1,0 +1,11 @@
+{
+  "id": "severin-aurel",
+  "contentVersion": 1,
+  "name": "Hochmagister Severin Aurel",
+  "title": "Oberhaupt der Sternwacht",
+  "zone": "silbermark",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Leitet die Sternwacht von der Akademie in Hohenkron aus. Gütig, gelehrt, überzeugend. Und Mitglied des Stillen Rats."
+}

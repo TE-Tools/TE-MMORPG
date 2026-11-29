@@ -1,0 +1,16 @@
+{
+  "id": "silbermark-kochen",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Das Fest der Lese",
+  "category": "berufe",
+  "points": 5,
+  "description": "Koche Rebhuhn in Silbermärker.",
+  "criteria": [
+    {
+      "type": "herstellen",
+      "recipe": "rebhuhn-in-wein",
+      "count": 1
+    }
+  ]
+}

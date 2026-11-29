@@ -1,0 +1,24 @@
+{
+  "id": "funkenelementar",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "knistern",
+    "flackern",
+    "springen"
+  ],
+  "loot": [
+    {
+      "item": "kristallsplitter",
+      "chance": 0.6,
+      "quest": "sicher-verwahrt"
+    }
+  ],
+  "name": "Funkenelementar",
+  "levelRange": [
+    27,
+    29
+  ],
+  "behavior": "aggressiv",
+  "description": "Verbrauchte Teleportkristalle, die nicht erloschen sind, sondern ein eigenes, wildes Leben bekommen haben."
+}

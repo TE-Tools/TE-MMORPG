@@ -1,0 +1,30 @@
+{
+  "id": "ilses-kreisstab",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 7200,
+  "name": "Ilses Kreisstab",
+  "kind": "ausruestung",
+  "description": "An der Spitze dreht sich ein winziger Teleportkreis.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 30,
+    "requiredLevel": 28,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 20,
+      "ausdauer": 14,
+      "willenskraft": 11
+    },
+    "weapon": {
+      "min": 47,
+      "max": 70,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

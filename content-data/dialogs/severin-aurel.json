@@ -1,0 +1,26 @@
+{
+  "id": "severin-aurel",
+  "contentVersion": 1,
+  "npc": "severin-aurel",
+  "greetings": [
+    {
+      "text": "Ah, der Gesandte des Bundes. Elwine hat mir viel von Ihnen geschrieben. Nur Gutes, natürlich."
+    },
+    {
+      "text": "Sie waren in der Sternkammer. Dann wissen Sie es. Fragen Sie sich nur: Wer, wenn nicht Aldren?",
+      "when": {
+        "after": [
+          "die-sternkammer"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Stellen Sie sich vor: ein Netz aus Kreisen über ganz Aldren. Kein Hunger mehr, kein abgeschnittenes Dorf. Dafür lohnt sich jedes Opfer."
+    },
+    {
+      "text": "Die Pfortenbauer haben die Pforten verschlossen. Ich frage mich oft, ob sie zu ängstlich waren."
+    }
+  ]
+}

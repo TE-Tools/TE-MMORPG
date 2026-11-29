@@ -1,0 +1,28 @@
+{
+  "id": "ysoldes-alte-rechnung",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-silbermark",
+  "prerequisites": [
+    "haescher-in-der-nacht"
+  ],
+  "name": "Ysoldes alte Rechnung",
+  "level": 28,
+  "giver": "pellam-gerber",
+  "turnIn": "ysolde-farn",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "ysolde-farn"
+    }
+  ],
+  "text": {
+    "intro": "Ysolde Farn hat die Sternwacht vor Jahren verlassen. Sie hat nie gesagt, warum. Frag sie. Ich glaube, sie weiß mehr über den Hochmagister als wir alle.",
+    "done": "Er wollte, dass ich die Kreise nur für Aldren öffne und alle anderen draußen lasse. Ich habe nein gesagt. Er hat gelächelt und gesagt: Dann eben ohne dich. Ich hätte damals schon reden sollen."
+  },
+  "rewards": {
+    "xp": 10750,
+    "copper": 1568,
+    "items": []
+  }
+}

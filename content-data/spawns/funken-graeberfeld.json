@@ -1,0 +1,14 @@
+{
+  "id": "funken-graeberfeld",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "silbermark",
+  "creature": "funkenelementar",
+  "position": {
+    "x": -900,
+    "y": 1600,
+    "z": 80
+  },
+  "count": 9,
+  "wanderRadius": 120
+}

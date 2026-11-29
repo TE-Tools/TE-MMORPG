@@ -1,0 +1,30 @@
+{
+  "id": "vor-dem-kronvogt",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-silbermark",
+  "prerequisites": [
+    "haescher-in-der-nacht"
+  ],
+  "name": "Vor dem Kronvogt",
+  "level": 28,
+  "giver": "pellam-gerber",
+  "turnIn": "lienhard-von-asch",
+  "objectives": [
+    {
+      "type": "abgeben",
+      "item": "severins-anweisung",
+      "count": 1,
+      "npc": "lienhard-von-asch"
+    }
+  ],
+  "text": {
+    "intro": "Der Kronvogt ist kein Freund des Bundes. Aber er ist ein Freund des Gesetzes. Gib ihm die Anweisung. Und dann lass ihn reden.",
+    "done": "Ein Befehl, einen Novizen zu töten. Mit dem Siegel des Hochmagisters. … Ich kann ihn nicht anklagen, nicht für einen Brief, den er leugnen wird. Ich brauche den Beweis aus der Kammer. Gehen Sie hinunter. Mit meinem Siegel und meinem Segen."
+  },
+  "rewards": {
+    "xp": 16100,
+    "copper": 2352,
+    "items": []
+  }
+}

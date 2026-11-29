@@ -1,0 +1,26 @@
+{
+  "id": "schulterstuecke-des-fortschritts-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 9360,
+  "name": "Schulterstücke des Fortschritts (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Ilse hat sie entworfen. Sie sind sehr modern. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 32,
+    "requiredLevel": 30,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 315,
+    "stats": {
+      "staerke": 22,
+      "ausdauer": 13,
+      "wucht": 8
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "schulterstuecke-des-fortschritts"
+}

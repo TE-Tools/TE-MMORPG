@@ -1,0 +1,14 @@
+{
+  "id": "golems-gelehrtenweg",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "silbermark",
+  "creature": "akademiegolem",
+  "position": {
+    "x": 1500,
+    "y": 1200,
+    "z": 80
+  },
+  "count": 7,
+  "wanderRadius": 110
+}

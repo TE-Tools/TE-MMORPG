@@ -1,0 +1,14 @@
+{
+  "id": "schnecken-weinberg",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "silbermark",
+  "creature": "rebenschnecke",
+  "position": {
+    "x": 400,
+    "y": 300,
+    "z": 80
+  },
+  "count": 10,
+  "wanderRadius": 120
+}

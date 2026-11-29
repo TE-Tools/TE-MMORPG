@@ -1,0 +1,29 @@
+{
+  "id": "sternkammer-heroisch",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Heroisch: Die Sternkammer",
+  "category": "dungeons",
+  "points": 15,
+  "description": "Besiege alle Bosse auf Heroisch: Die Sternkammer.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "sternkammer",
+      "boss": "prismenwaechter",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "sternkammer",
+      "boss": "magistra-ilse-vehr",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "sternkammer",
+      "boss": "der-sternenhueter",
+      "difficulty": "heroisch"
+    }
+  ]
+}

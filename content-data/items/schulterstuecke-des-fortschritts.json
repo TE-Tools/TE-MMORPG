@@ -1,0 +1,25 @@
+{
+  "id": "schulterstuecke-des-fortschritts",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 7200,
+  "name": "Schulterstücke des Fortschritts",
+  "kind": "ausruestung",
+  "description": "Ilse hat sie entworfen. Sie sind sehr modern.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 30,
+    "requiredLevel": 28,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 298,
+    "stats": {
+      "staerke": 18,
+      "ausdauer": 11,
+      "wucht": 7
+    },
+    "armorType": "platte"
+  }
+}

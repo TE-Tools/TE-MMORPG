@@ -1,0 +1,26 @@
+{
+  "id": "pellam-gerber",
+  "contentVersion": 1,
+  "npc": "pellam-gerber",
+  "greetings": [
+    {
+      "text": "Willkommen in Hohenkron, wo jeder lächelt und keiner etwas meint."
+    },
+    {
+      "text": "Der Kronvogt hat nach dir gefragt. Das ist hier entweder sehr gut oder sehr schlecht.",
+      "when": {
+        "after": [
+          "vor-dem-kronvogt"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "In Hohenkron sagt man, der Bund der Brücke seien Händler ohne Vaterland. Ich sage: Mein Vaterland hat mich nie bezahlt."
+    },
+    {
+      "text": "Der Hochmagister kauft Kristalle, so viele, dass der Preis in ganz Aldren gestiegen ist. Für Teleporte, sagt er. Für wohin, sagt er nicht."
+    }
+  ]
+}

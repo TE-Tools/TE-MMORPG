@@ -1,0 +1,25 @@
+{
+  "id": "helm-der-grauen-sterne",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 7200,
+  "name": "Helm der Grauen Sterne",
+  "kind": "ausruestung",
+  "description": "Mit einem Stern auf der Stirn, grau emailliert.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 30,
+    "requiredLevel": 28,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 335,
+    "stats": {
+      "staerke": 14,
+      "ausdauer": 18,
+      "standfestigkeit": 8
+    },
+    "armorType": "platte"
+  }
+}

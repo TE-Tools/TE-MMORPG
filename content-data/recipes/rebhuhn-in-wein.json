@@ -1,0 +1,22 @@
+{
+  "id": "rebhuhn-in-wein",
+  "contentVersion": 1,
+  "name": "Rebhuhn in Silbermärker",
+  "profession": "kochen",
+  "skill": 170,
+  "ingredients": [
+    {
+      "item": "rebhuhnfleisch",
+      "count": 2
+    },
+    {
+      "item": "waldkraeuter",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "rebhuhn-in-wein",
+    "count": 1
+  },
+  "station": "Küche im Weingut Rebholz"
+}

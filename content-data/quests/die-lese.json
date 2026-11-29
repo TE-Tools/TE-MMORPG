@@ -1,0 +1,44 @@
+{
+  "id": "die-lese",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-silbermark",
+  "prerequisites": [
+    "rebhuhn-in-silbermaerker"
+  ],
+  "name": "Die Lese",
+  "level": 27,
+  "giver": "ada-rebholz",
+  "turnIn": "ada-rebholz",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "silbermark",
+      "place": "Oberer Weinberg"
+    },
+    {
+      "type": "erreichen",
+      "zone": "silbermark",
+      "place": "Kelterhaus"
+    }
+  ],
+  "text": {
+    "intro": "Hilf mir bei der Lese, oben am Hang und unten im Kelterhaus. Pass auf die Trauben am oberen Hang auf: die schmecken nach Eisen. Die kommen extra.",
+    "done": "Eingebracht! Die eisigen Trauben habe ich getrennt gekeltert. Ich nenne den Wein ‚Sternenstein‘. Der Hochmagister wird ihn hassen."
+  },
+  "rewards": {
+    "xp": 10350,
+    "copper": 1458,
+    "items": [],
+    "choice": [
+      {
+        "item": "winzerhandschuhe",
+        "count": 1
+      },
+      {
+        "item": "lesegewand",
+        "count": 1
+      }
+    ]
+  }
+}

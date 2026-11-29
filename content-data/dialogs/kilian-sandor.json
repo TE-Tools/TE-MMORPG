@@ -1,0 +1,26 @@
+{
+  "id": "kilian-sandor",
+  "contentVersion": 1,
+  "npc": "kilian-sandor",
+  "greetings": [
+    {
+      "text": "Ich darf eigentlich mit niemandem reden. Also rede ich leise."
+    },
+    {
+      "text": "Ich habe die Akademie verlassen. Schwester Mechthild sagt, Licht gibt es auch ohne Turm.",
+      "when": {
+        "after": [
+          "haescher-in-der-nacht"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die Kristalle werden nicht für Teleporte verbrannt. Sie werden in den Boden unter dem Sternenhof geleitet. Ich habe die Rohre gesehen."
+    },
+    {
+      "text": "Die Übungsgolems laufen weg. Golems laufen nie weg. Es sei denn, etwas zieht sie an."
+    }
+  ]
+}

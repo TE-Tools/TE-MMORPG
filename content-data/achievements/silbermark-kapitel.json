@@ -1,0 +1,15 @@
+{
+  "id": "silbermark-kapitel",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Akt II, Kapitel 5: Die Silbermark",
+  "category": "story",
+  "points": 10,
+  "description": "Schließe das Kapitel „Akt II, Kapitel 5: Die Silbermark“ ab.",
+  "criteria": [
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "akt2-silbermark"
+    }
+  ]
+}

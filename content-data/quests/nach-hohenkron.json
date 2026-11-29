@@ -1,0 +1,32 @@
+{
+  "id": "nach-hohenkron",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-silbermark",
+  "prerequisites": [
+    "die-kartenlose-warte"
+  ],
+  "name": "Nach Hohenkron",
+  "level": 25,
+  "giver": "elwine-sternhold",
+  "turnIn": "pellam-gerber",
+  "objectives": [
+    {
+      "type": "teleportieren",
+      "teleport": "falkenrast-hohenkron"
+    },
+    {
+      "type": "sprechen",
+      "npc": "pellam-gerber"
+    }
+  ],
+  "text": {
+    "intro": "Vier Hauptsiegel, hat der letzte Pfortenbauer gesagt. Eines davon liegt in Aldren, und ich fürchte, ich weiß wo: der Sternenstein der Akademie. Geh nach Hohenkron. Sprich zuerst mit dem Bund, dann mit dem Hochmagister. In dieser Reihenfolge.",
+    "done": "Der Gesandte aus Ithmar! Halb Hohenkron will dich sehen, die andere Hälfte will, dass du verschwindest. Lass uns herausfinden, wer zu welcher Hälfte gehört."
+  },
+  "rewards": {
+    "xp": 14400,
+    "copper": 1875,
+    "items": []
+  }
+}

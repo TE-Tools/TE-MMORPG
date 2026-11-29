@@ -1,0 +1,29 @@
+{
+  "id": "rebhuhn-in-silbermaerker",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-silbermark",
+  "prerequisites": [
+    "schnecken-im-weinberg"
+  ],
+  "name": "Rebhuhn in Silbermärker",
+  "level": 26,
+  "giver": "ada-rebholz",
+  "turnIn": "ada-rebholz",
+  "objectives": [
+    {
+      "type": "herstellen",
+      "recipe": "rebhuhn-in-wein",
+      "count": 4
+    }
+  ],
+  "text": {
+    "intro": "Für das Fest der Lese brauche ich vier Rebhühner in Silbermärker. Das Rezept ist ganz einfach. Das sagt man immer, und dann brennt alles an.",
+    "done": "Nichts angebrannt! Du bist ein Naturtalent. Oder du hast geübt. Beides ist gut."
+  },
+  "rewards": {
+    "xp": 9950,
+    "copper": 1352,
+    "items": []
+  }
+}

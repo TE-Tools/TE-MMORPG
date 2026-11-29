@@ -1,0 +1,12 @@
+{
+  "id": "ada-rebholz",
+  "contentVersion": 1,
+  "name": "Ada Rebholz",
+  "title": "Winzerin",
+  "zone": "silbermark",
+  "roles": [
+    "questgeber",
+    "haendler"
+  ],
+  "description": "Bewirtschaftet die Weinberge unterhalb der Akademie. Ihr Silbermärker ist der beste in Aldren, sagt sie. Alle anderen sagen das auch."
+}

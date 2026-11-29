@@ -1,0 +1,25 @@
+{
+  "id": "robe-der-brechung",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 7200,
+  "name": "Robe der Brechung",
+  "kind": "ausruestung",
+  "description": "Das Licht fällt bunt durch den Stoff.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 30,
+    "requiredLevel": 28,
+    "classes": [
+      "priester"
+    ],
+    "armor": 74,
+    "stats": {
+      "intellekt": 20,
+      "ausdauer": 14,
+      "eile": 11
+    },
+    "armorType": "stoff"
+  }
+}

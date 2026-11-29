@@ -1,0 +1,34 @@
+{
+  "id": "haescher-in-der-nacht",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-silbermark",
+  "prerequisites": [
+    "der-novize-sieht-etwas"
+  ],
+  "name": "Häscher in der Nacht",
+  "level": 28,
+  "giver": "kilian-sandor",
+  "turnIn": "pellam-gerber",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "haescher",
+      "count": 8
+    },
+    {
+      "type": "sammeln",
+      "item": "severins-anweisung",
+      "count": 1
+    }
+  ],
+  "text": {
+    "intro": "Sie kommen. Ich sehe ihre Mäntel im Hof. Graue Sterne, die persönlichen Leute des Hochmagisters. Bitte, halten Sie sie auf, und dann bringen Sie mich zum Bund.",
+    "done": "„Der Novize ist zum Schweigen zu bringen.“ Mit seinem eigenen Siegel. Der Junge bleibt bei mir. Und das hier geht zum Kronvogt, bevor jemand es verbrennt."
+  },
+  "rewards": {
+    "xp": 16100,
+    "copper": 2352,
+    "items": []
+  }
+}

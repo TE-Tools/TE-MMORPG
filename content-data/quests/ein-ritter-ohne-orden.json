@@ -1,0 +1,29 @@
+{
+  "id": "ein-ritter-ohne-orden",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-silbermark",
+  "prerequisites": [
+    "vor-dem-kronvogt"
+  ],
+  "name": "Ein Ritter ohne Orden",
+  "level": 28,
+  "giver": "lienhard-von-asch",
+  "turnIn": "lienhard-von-asch",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "haescher",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Die Grauen Sterne durchsuchen die Stadt nach dem Novizen. Ich kann keine Ritter gegen die Sternwacht schicken, ohne einen Bürgerkrieg zu riskieren. Sie aber sind kein Ritter.",
+    "done": "Die Grauen Sterne sind fort. Niemand wird je fragen, wer sie vertrieben hat. Danke, Gesandter."
+  },
+  "rewards": {
+    "xp": 10750,
+    "copper": 1568,
+    "items": []
+  }
+}

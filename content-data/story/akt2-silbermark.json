@@ -1,0 +1,51 @@
+{
+  "id": "akt2-silbermark",
+  "contentVersion": 1,
+  "name": "Akt II, Kapitel 5: Die Silbermark",
+  "act": "akt-2",
+  "race": "mensch-aldren",
+  "levelRange": [
+    25,
+    29
+  ],
+  "zones": [
+    "silbermark",
+    "sternkammer"
+  ],
+  "mainQuests": [
+    "nach-hohenkron",
+    "fuersprache-in-der-akademie",
+    "sicher-verwahrt",
+    "der-novize-sieht-etwas",
+    "haescher-in-der-nacht",
+    "vor-dem-kronvogt",
+    "die-sternkammer"
+  ],
+  "climaxDungeon": "sternkammer",
+  "chronicleHint": "Der Sternenstein der Akademie ist eines der vier Hauptsiegel. Hochmagister Severin Aurel zapft ihn an und gehört zu einem Bund namens Stiller Rat.",
+  "summary": "In Hohenkron empfängt Hochmagister Severin den Gesandten des Bundes freundlich. Ein Novize deckt auf, dass Severin den Sternenstein, das Hauptsiegel Aldrens, anzapft. In der Sternkammer findet der Spieler den Beweis.",
+  "cutscenes": [
+    {
+      "id": "szene-hohenkron",
+      "name": "Hohenkron",
+      "trigger": {
+        "type": "ort-erreicht",
+        "zone": "silbermark",
+        "place": "Sternenhof"
+      },
+      "group": false,
+      "summary": "Der Charakter tritt auf den Sternenhof. Hunderte Menschen, Glocken, und in der Mitte der Sternenstein, der im Takt eines Herzschlags leuchtet."
+    },
+    {
+      "id": "szene-severins-flucht",
+      "name": "Severins Flucht",
+      "trigger": {
+        "type": "boss-besiegt",
+        "dungeon": "sternkammer",
+        "boss": "der-sternenhueter"
+      },
+      "group": true,
+      "summary": "Der Sternenhüter fällt. Am Ende der Kammer steht Severin in einem Kreis, verneigt sich höflich vor der Gruppe und verschwindet. Auf dem Tisch bleibt ein Brief mit dem Zeichen aus vier Toren."
+    }
+  ]
+}

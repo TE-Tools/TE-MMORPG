@@ -1,0 +1,26 @@
+{
+  "id": "sternenpanzer-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 9360,
+  "name": "Sternenpanzer (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Auf der Brust ein Sternbild, das es nicht gibt. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 32,
+    "requiredLevel": 30,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 394,
+    "stats": {
+      "staerke": 28,
+      "ausdauer": 17,
+      "wucht": 11
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "sternenpanzer"
+}

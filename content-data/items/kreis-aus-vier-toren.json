@@ -1,0 +1,22 @@
+{
+  "id": "kreis-aus-vier-toren",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 7200,
+  "name": "Kreis aus vier Toren",
+  "kind": "ausruestung",
+  "description": "Das Zeichen des Stillen Rats. Severin hat es zurückgelassen.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 30,
+    "requiredLevel": 28,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 12,
+      "wucht": 6,
+      "eile": 6
+    }
+  }
+}

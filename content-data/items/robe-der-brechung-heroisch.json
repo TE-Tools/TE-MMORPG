@@ -1,0 +1,26 @@
+{
+  "id": "robe-der-brechung-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 9360,
+  "name": "Robe der Brechung (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Das Licht fällt bunt durch den Stoff. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 32,
+    "requiredLevel": 30,
+    "classes": [
+      "priester"
+    ],
+    "armor": 79,
+    "stats": {
+      "intellekt": 24,
+      "ausdauer": 17,
+      "eile": 13
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "robe-der-brechung"
+}

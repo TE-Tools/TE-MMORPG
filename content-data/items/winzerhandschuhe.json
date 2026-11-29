@@ -1,0 +1,25 @@
+{
+  "id": "winzerhandschuhe",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 2916,
+  "name": "Eisenbeschlagene Winzerhandschuhe",
+  "kind": "ausruestung",
+  "description": "Rebholz-Handschuhe, mit Eisen beschlagen gegen Schneckenzähne.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 238,
+    "stats": {
+      "staerke": 12,
+      "ausdauer": 7,
+      "wucht": 5
+    },
+    "armorType": "platte"
+  }
+}

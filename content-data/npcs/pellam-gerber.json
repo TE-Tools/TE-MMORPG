@@ -1,0 +1,12 @@
+{
+  "id": "pellam-gerber",
+  "contentVersion": 1,
+  "name": "Pellam Gerber",
+  "title": "Bund der Brücke, Kontor Hohenkron",
+  "zone": "silbermark",
+  "roles": [
+    "questgeber",
+    "teleporter"
+  ],
+  "description": "Führt das kleine Kontor des Bundes in der Hauptstadt. Ein Mann mit drei Ringen an jeder Hand und einem Ohr für jedes Gerücht."
+}

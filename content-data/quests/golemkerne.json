@@ -1,0 +1,29 @@
+{
+  "id": "golemkerne",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-silbermark",
+  "prerequisites": [
+    "entlaufene-golems"
+  ],
+  "name": "Golemkerne",
+  "level": 27,
+  "giver": "kilian-sandor",
+  "turnIn": "schwester-mechthild",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "golemkern",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Die Kerne zeigen zum Sternenstein. Bring sie Schwester Mechthild. Die Kirche hat eine Waage, die Licht wiegen kann, sagt man.",
+    "done": "Fünf Kerne, alle zum Stein gerichtet, und alle sind leichter als sie sein sollten. Etwas saugt ihnen das Licht aus. Dasselbe, was den Sternenstein aussaugt."
+  },
+  "rewards": {
+    "xp": 10350,
+    "copper": 1458,
+    "items": []
+  }
+}

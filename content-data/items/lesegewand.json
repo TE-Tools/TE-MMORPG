@@ -1,0 +1,25 @@
+{
+  "id": "lesegewand",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 2916,
+  "name": "Gewand der Lese",
+  "kind": "ausruestung",
+  "description": "Ein Festgewand mit Traubenstickerei.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "priester"
+    ],
+    "armor": 68,
+    "stats": {
+      "intellekt": 15,
+      "ausdauer": 10,
+      "willenskraft": 8
+    },
+    "armorType": "stoff"
+  }
+}

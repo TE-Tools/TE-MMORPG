@@ -1,0 +1,30 @@
+{
+  "id": "der-novize-sieht-etwas",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-silbermark",
+  "prerequisites": [
+    "sicher-verwahrt"
+  ],
+  "name": "Der Novize sieht etwas",
+  "level": 27,
+  "giver": "severin-aurel",
+  "turnIn": "kilian-sandor",
+  "objectives": [
+    {
+      "type": "abgeben",
+      "item": "versiegelte-kristallkiste",
+      "count": 1,
+      "npc": "kilian-sandor"
+    }
+  ],
+  "text": {
+    "intro": "Der Kristallhof liegt hinter dem Gelehrtenweg. Kilian wird Ihnen danken. Halten Sie sich nicht länger als nötig dort auf.",
+    "done": "Noch eine Kiste … Hören Sie mir zu. Diese Kristalle gehen nicht in die Teleportkreise. Sie gehen in die Rohre unter dem Sternenhof. In den Sternenstein. Der Hochmagister füttert ihn. Oder er saugt ihn aus. Ich weiß nicht, was schlimmer ist."
+  },
+  "rewards": {
+    "xp": 15550,
+    "copper": 2187,
+    "items": []
+  }
+}

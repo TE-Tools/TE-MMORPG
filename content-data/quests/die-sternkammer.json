@@ -1,0 +1,28 @@
+{
+  "id": "die-sternkammer",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-silbermark",
+  "prerequisites": [
+    "vor-dem-kronvogt"
+  ],
+  "name": "Die Sternkammer",
+  "level": 29,
+  "giver": "lienhard-von-asch",
+  "turnIn": "elwine-sternhold",
+  "objectives": [
+    {
+      "type": "dungeon-betreten",
+      "dungeon": "sternkammer"
+    }
+  ],
+  "text": {
+    "intro": "Unter der Akademie liegt die Sternkammer. Wenn dort ist, was der Novize sagt, dann ist der Hochmagister ein Verräter an Aldren. Bringen Sie mir die Wahrheit. Und kommen Sie lebend zurück, ich habe nicht viele, denen ich vertraue.",
+    "done": "Severin. Ich habe bei ihm studiert. … Er ist geflohen, sagt der Kronvogt. Und auf seinem Tisch lag ein Brief mit einem Zeichen, das ich nicht kenne: ein Kreis aus vier Toren. Der Stille Rat. Lioren muss das sehen."
+  },
+  "rewards": {
+    "xp": 16700,
+    "copper": 2523,
+    "items": []
+  }
+}

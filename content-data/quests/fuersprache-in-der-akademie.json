@@ -1,0 +1,32 @@
+{
+  "id": "fuersprache-in-der-akademie",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-silbermark",
+  "prerequisites": [
+    "nach-hohenkron"
+  ],
+  "name": "Fürsprache in der Akademie",
+  "level": 26,
+  "giver": "pellam-gerber",
+  "turnIn": "severin-aurel",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "lienhard-von-asch"
+    },
+    {
+      "type": "sprechen",
+      "npc": "severin-aurel"
+    }
+  ],
+  "text": {
+    "intro": "Der Kronvogt muss wissen, dass du hier bist, sonst gilt der Besuch nicht. Dann geh in die Akademie. Der Hochmagister erwartet dich schon. Das allein sollte dich nachdenklich machen.",
+    "done": "Willkommen. Elwine schreibt, Sie haben Siegelsteine gesehen, Pfortenbauer, Ithmar. Erstaunlich. Ich möchte Ihnen helfen. Und ich bitte Sie um einen kleinen Gefallen."
+  },
+  "rewards": {
+    "xp": 14950,
+    "copper": 2028,
+    "items": []
+  }
+}

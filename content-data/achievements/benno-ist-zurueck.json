@@ -1,0 +1,15 @@
+{
+  "id": "benno-ist-zurueck",
+  "contentVersion": 1,
+  "hidden": true,
+  "name": "Einer kommt zurück",
+  "category": "quests",
+  "points": 5,
+  "description": "Bring Benno Grieß und Rudger Falk wieder zusammen.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "benno-kommt-heim"
+    }
+  ]
+}

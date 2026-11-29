@@ -1,0 +1,27 @@
+{
+  "id": "haescher",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "patrouillieren",
+    "lauschen"
+  ],
+  "loot": [
+    {
+      "item": "severins-anweisung",
+      "chance": 0.4,
+      "quest": "haescher-in-der-nacht"
+    }
+  ],
+  "name": "Häscher des Hochmagisters",
+  "levelRange": [
+    28,
+    29
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 2,
+    "max": 3
+  },
+  "description": "Magier in grauen Sternenmänteln, die dem Hochmagister persönlich dienen."
+}

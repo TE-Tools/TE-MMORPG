@@ -1,0 +1,27 @@
+{
+  "id": "kreis-aus-vier-toren-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 9360,
+  "name": "Kreis aus vier Toren (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Das Zeichen des Stillen Rats. Severin hat es zurückgelassen. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 32,
+    "requiredLevel": 30,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 14,
+      "wucht": 7,
+      "eile": 7
+    },
+    "effect": {
+      "id": "sternenhueter",
+      "text": "Unter 35 % Leben erhältst du 8 s lang einen Schild aus Sternenlicht (einmal je Minute)."
+    }
+  },
+  "heroicOf": "kreis-aus-vier-toren"
+}

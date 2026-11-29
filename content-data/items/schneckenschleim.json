@@ -1,0 +1,10 @@
+{
+  "id": "schneckenschleim",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 30,
+  "name": "Rebenschneckenschleim",
+  "kind": "material",
+  "description": "Zäh und glänzend. Alchemisten zahlen gut dafür, niemand weiß, warum."
+}

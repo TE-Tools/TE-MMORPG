@@ -1,0 +1,39 @@
+{
+  "id": "sicher-verwahrt",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-silbermark",
+  "prerequisites": [
+    "fuersprache-in-der-akademie"
+  ],
+  "name": "Sicher verwahrt",
+  "level": 26,
+  "giver": "severin-aurel",
+  "turnIn": "severin-aurel",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "silbermark",
+      "place": "Gräberfeld von Alt-Hohenkron"
+    },
+    {
+      "type": "sammeln",
+      "item": "kristallsplitter",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Unsere verbrauchten Kristalle verhalten sich … ungezogen. Auf dem alten Gräberfeld sind sie zu Funkenelementaren geworden. Bringen Sie mir die Splitter, damit wir sie sicher verwahren können.",
+    "done": "Ausgezeichnet. Bitte bringen Sie diese Kiste zum Novizen Kilian im Kristallhof. Er weiß, was damit zu tun ist. Und, unter uns: Er redet zu viel. Achten Sie nicht darauf."
+  },
+  "rewards": {
+    "xp": 14950,
+    "copper": 2028,
+    "items": [
+      {
+        "item": "versiegelte-kristallkiste",
+        "count": 1
+      }
+    ]
+  }
+}

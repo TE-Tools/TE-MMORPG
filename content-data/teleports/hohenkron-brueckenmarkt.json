@@ -1,0 +1,9 @@
+{
+  "id": "hohenkron-brueckenmarkt",
+  "contentVersion": 1,
+  "name": "Teleport zum Brückenmarkt",
+  "npc": "pellam-gerber",
+  "from": "silbermark",
+  "to": "hohe-mark",
+  "costCopper": 800
+}

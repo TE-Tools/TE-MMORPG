@@ -1,0 +1,26 @@
+{
+  "id": "ada-rebholz",
+  "contentVersion": 1,
+  "npc": "ada-rebholz",
+  "greetings": [
+    {
+      "text": "Ein Glas Silbermärker? Der Erste ist umsonst. Der Zweite kostet, der Dritte macht ehrlich."
+    },
+    {
+      "text": "Die Lese ist eingebracht! Komm zum Fest, du bist mein Ehrengast.",
+      "when": {
+        "after": [
+          "die-lese"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Seit die Akademie so viele Kristalle verbrennt, schmecken die Trauben am oberen Hang nach Eisen. Das ist kein guter Jahrgang."
+    },
+    {
+      "text": "Die Riesenschnecken kommen jedes Jahr. Dieses Jahr sind sie so groß wie Hunde. Ich frage nicht, warum. Ich will es nicht wissen."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "die-toten-auf-dem-graeberfeld",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-silbermark",
+  "prerequisites": [],
+  "name": "Die Toten auf dem Gräberfeld",
+  "level": 26,
+  "giver": "schwester-mechthild",
+  "turnIn": "schwester-mechthild",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "silbermark",
+      "place": "Gräberfeld von Alt-Hohenkron"
+    },
+    {
+      "type": "toeten",
+      "creature": "funkenelementar",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Die Akademie wirft ihre verbrauchten Kristalle auf das alte Gräberfeld. Dort liegen Menschen aus der Zeit vor dem Pfortenfall. Bring den Toten Ruhe.",
+    "done": "Ruhe. Für heute. Ich werde dem Kronvogt schreiben. Er wird nicht antworten. Ich werde ihm trotzdem schreiben."
+  },
+  "rewards": {
+    "xp": 9950,
+    "copper": 1352,
+    "items": [],
+    "choice": [
+      {
+        "item": "lichtgeweihter-schild",
+        "count": 1
+      },
+      {
+        "item": "gebetsstab-der-kirche",
+        "count": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "silbermark-nebenquests",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Freund der Silbermark",
+  "category": "quests",
+  "points": 10,
+  "description": "Schließe alle Nebenquests im Kapitel „Akt II, Kapitel 5: Die Silbermark“ ab.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "schnecken-im-weinberg"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "rebhuhn-in-silbermaerker"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "die-lese"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "entlaufene-golems"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "golemkerne"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "die-toten-auf-dem-graeberfeld"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "benno-kommt-heim"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "ysoldes-alte-rechnung"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "ein-ritter-ohne-orden"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "der-sternenstein"
+    }
+  ],
+  "reward": {
+    "title": "Freund der Silbermark"
+  }
+}

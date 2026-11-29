@@ -1,0 +1,24 @@
+{
+  "id": "akademiegolem",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "stillstehen",
+    "drehen",
+    "klicken"
+  ],
+  "loot": [
+    {
+      "item": "golemkern",
+      "chance": 0.6,
+      "quest": "golemkerne"
+    }
+  ],
+  "name": "Entlaufener Übungsgolem",
+  "levelRange": [
+    26,
+    28
+  ],
+  "behavior": "revierhaft",
+  "description": "Übungsgolems der Akademie, die sich losgerissen haben und zum Sternenhof wandern."
+}

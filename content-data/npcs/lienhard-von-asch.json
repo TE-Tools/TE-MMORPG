@@ -1,0 +1,12 @@
+{
+  "id": "lienhard-von-asch",
+  "contentVersion": 1,
+  "name": "Kronvogt Lienhard von Asch",
+  "title": "Verwalter des Königs",
+  "zone": "silbermark",
+  "roles": [
+    "questgeber",
+    "wache"
+  ],
+  "description": "Spricht für den alten König, der sich kaum noch zeigt. Vorsichtig, pflichtbewusst, und ohne Beweise wird er niemanden anklagen."
+}

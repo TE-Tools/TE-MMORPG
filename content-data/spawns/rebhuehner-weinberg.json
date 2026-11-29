@@ -1,0 +1,14 @@
+{
+  "id": "rebhuehner-weinberg",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "silbermark",
+  "creature": "rebhuhn",
+  "position": {
+    "x": 700,
+    "y": 100,
+    "z": 80
+  },
+  "count": 10,
+  "wanderRadius": 150
+}

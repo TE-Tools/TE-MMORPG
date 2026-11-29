@@ -1,0 +1,51 @@
+{
+  "id": "silbermark-erkunden",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Entdecker: Die Silbermark",
+  "category": "erkundung",
+  "points": 10,
+  "description": "Entdecke alle Orte im Kapitel „Akt II, Kapitel 5: Die Silbermark“.",
+  "criteria": [
+    {
+      "type": "gebiet-entdecken",
+      "zone": "silbermark",
+      "place": "Hohenkron"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "silbermark",
+      "place": "Sternenhof"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "silbermark",
+      "place": "Kristallhof"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "silbermark",
+      "place": "Gelehrtenweg"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "silbermark",
+      "place": "Gräberfeld von Alt-Hohenkron"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "silbermark",
+      "place": "Oberer Weinberg"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "silbermark",
+      "place": "Kelterhaus"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "silbermark",
+      "place": "Lichtkapelle"
+    }
+  ]
+}

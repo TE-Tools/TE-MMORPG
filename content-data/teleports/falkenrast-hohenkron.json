@@ -1,0 +1,9 @@
+{
+  "id": "falkenrast-hohenkron",
+  "contentVersion": 1,
+  "name": "Teleport nach Hohenkron",
+  "npc": "elwine-sternhold",
+  "from": "falkenrast",
+  "to": "silbermark",
+  "costCopper": 800
+}

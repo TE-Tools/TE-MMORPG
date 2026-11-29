@@ -1,0 +1,27 @@
+{
+  "id": "schnecken-im-weinberg",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-silbermark",
+  "prerequisites": [],
+  "name": "Schnecken im Weinberg",
+  "level": 25,
+  "giver": "ada-rebholz",
+  "turnIn": "ada-rebholz",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "rebenschnecke",
+      "count": 10
+    }
+  ],
+  "text": {
+    "intro": "Sie fressen meine Reben. Ganze Reben! Mit Stock! Wenn sie so weitermachen, gibt es dieses Jahr keinen Silbermärker. Das wäre eine Schande für Aldren.",
+    "done": "Ruhe im Weinberg. Und der Schleim? Den nehme ich, die Alchemisten zahlen gut. Frag nicht, wofür."
+  },
+  "rewards": {
+    "xp": 9600,
+    "copper": 1250,
+    "items": []
+  }
+}

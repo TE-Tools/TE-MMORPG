@@ -1,0 +1,146 @@
+{
+  "id": "sternkammer",
+  "contentVersion": 1,
+  "name": "Die Sternkammer",
+  "zone": "sternkammer",
+  "chapter": "akt2-silbermark",
+  "groupSize": {
+    "min": 5,
+    "max": 5
+  },
+  "difficulties": [
+    "normal",
+    "heroisch"
+  ],
+  "bosses": [
+    {
+      "id": "prismenwaechter",
+      "name": "Der Prismenwächter",
+      "story": "Ein Kristallkonstrukt, das die Kammer bewacht und das Licht des Sternensteins bricht.",
+      "mechanics": [
+        {
+          "id": "lichtbrechung",
+          "name": "Lichtbrechung",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Strahlen springen zwischen Spiegeln hin und her; ihre Bahnen werden kurz vorher angezeigt."
+        },
+        {
+          "id": "kristallhaut",
+          "name": "Kristallhaut",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Zeitweise nimmt er nur Zauberschaden; die Krieger müssen Spiegel drehen statt zuschlagen."
+        },
+        {
+          "id": "splitterregen",
+          "name": "Splitterregen",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Splitter regnen auf markierte Kreise, die sich verschieben, wenn ein Spiegel gedreht wird."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "prismenschild",
+          "kristallklinge",
+          "robe-der-brechung",
+          "prismenring"
+        ],
+        "heroisch": [
+          "prismenschild-heroisch",
+          "kristallklinge-heroisch",
+          "robe-der-brechung-heroisch",
+          "prismenring-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "magistra-ilse-vehr",
+      "name": "Magistra Ilse Vehr",
+      "story": "Severins treueste Schülerin. Sie glaubt an ein Aldren mit Kreisen in jedem Dorf und hält die Gruppe für Feinde des Fortschritts.",
+      "mechanics": [
+        {
+          "id": "kreissprung",
+          "name": "Kreissprung",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Sie springt durch kleine Kreise; ihr Ziel wird einen Moment vorher markiert."
+        },
+        {
+          "id": "verbannung",
+          "name": "Verbannung",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Ein Spieler wird ans Ende der Halle geschickt und muss zurücklaufen."
+        },
+        {
+          "id": "spiegelbilder",
+          "name": "Spiegelbilder",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Bei 50 % teilt sie sich in drei; nur die echte wirkt Zauber, man muss sie am Zauber erkennen."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "ilses-kreisstab",
+          "vehrs-stiefel",
+          "helm-der-grauen-sterne",
+          "schulterstuecke-des-fortschritts"
+        ],
+        "heroisch": [
+          "ilses-kreisstab-heroisch",
+          "vehrs-stiefel-heroisch",
+          "helm-der-grauen-sterne-heroisch",
+          "schulterstuecke-des-fortschritts-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "der-sternenhueter",
+      "name": "Der Sternenhüter",
+      "story": "Ein Wächter der Pfortenbauer, der den Sternenstein schützte. Severin hat ihn mit gestohlenen Siegelsteinen umgebaut, damit er nun das Siegel anzapft statt es zu schützen.",
+      "mechanics": [
+        {
+          "id": "sternenfall",
+          "name": "Sternenfall",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Lichtkugeln fallen auf markierte Stellen und hinterlassen kurz brennenden Boden."
+        },
+        {
+          "id": "siegelentzug",
+          "name": "Siegelentzug",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Er zieht Kraft aus dem Siegel und heilt sich; Unterbrechen verhindert es."
+        },
+        {
+          "id": "sternbild",
+          "name": "Sternbild",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Am Boden erscheint ein Sternbild; fünf Spieler müssen gleichzeitig auf den Sternen stehen, sonst bricht ein Teil des Siegels."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "klinge-des-sternenhueters",
+          "sternenpanzer",
+          "stab-des-sternensteins",
+          "kreis-aus-vier-toren"
+        ],
+        "heroisch": [
+          "klinge-des-sternenhueters-heroisch",
+          "sternenpanzer-heroisch",
+          "stab-des-sternensteins-heroisch",
+          "kreis-aus-vier-toren-heroisch"
+        ],
+        "mythisch": []
+      }
+    }
+  ]
+}

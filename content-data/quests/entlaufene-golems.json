@@ -1,0 +1,29 @@
+{
+  "id": "entlaufene-golems",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-silbermark",
+  "prerequisites": [
+    "der-novize-sieht-etwas"
+  ],
+  "name": "Entlaufene Golems",
+  "level": 27,
+  "giver": "kilian-sandor",
+  "turnIn": "kilian-sandor",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "akademiegolem",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Die Übungsgolems laufen alle in dieselbe Richtung: zum Sternenhof. Halt sie auf, bevor einer die Kristallrohre findet.",
+    "done": "Sie sind stehen geblieben. Aber ihre Köpfe drehen sich immer noch zum Sternenhof. Wie Blumen zur Sonne."
+  },
+  "rewards": {
+    "xp": 10350,
+    "copper": 1458,
+    "items": []
+  }
+}

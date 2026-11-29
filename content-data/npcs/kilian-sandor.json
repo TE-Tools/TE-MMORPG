@@ -1,0 +1,11 @@
+{
+  "id": "kilian-sandor",
+  "contentVersion": 1,
+  "name": "Kilian Sandor",
+  "title": "Novize der Sternwacht",
+  "zone": "silbermark",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Ein junger Novize im Kristallhof der Akademie, der zu viel gesehen hat und zu wenig schweigen kann."
+}

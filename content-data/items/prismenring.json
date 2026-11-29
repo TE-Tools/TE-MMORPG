@@ -1,0 +1,22 @@
+{
+  "id": "prismenring",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 7200,
+  "name": "Prismenring",
+  "kind": "ausruestung",
+  "description": "Er wirft kleine Regenbögen.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 30,
+    "requiredLevel": 28,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 12,
+      "wucht": 6,
+      "eile": 6
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "sternkammer-normal",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Die Sternkammer",
+  "category": "dungeons",
+  "points": 10,
+  "description": "Besiege alle Bosse: Die Sternkammer.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "sternkammer",
+      "boss": "prismenwaechter"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "sternkammer",
+      "boss": "magistra-ilse-vehr"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "sternkammer",
+      "boss": "der-sternenhueter"
+    }
+  ]
+}

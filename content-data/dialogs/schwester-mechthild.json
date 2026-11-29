@@ -1,0 +1,26 @@
+{
+  "id": "schwester-mechthild",
+  "contentVersion": 1,
+  "npc": "schwester-mechthild",
+  "greetings": [
+    {
+      "text": "Das Licht mit dir. Und mit allen, die es brauchen, auch mit den Magiern."
+    },
+    {
+      "text": "Du hast den Mut gehabt, in die Kammer zu gehen. Das Licht sieht so etwas.",
+      "when": {
+        "after": [
+          "die-sternkammer"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die Akademie gräbt auf dem alten Gräberfeld. Sie sagt, es sind nur Steine. Die Toten sehen das anders."
+    },
+    {
+      "text": "Wir lehren: Das Licht gehört niemandem. Die Sternwacht lehrt: Das Licht gehört dem, der es bändigt. Das ist der ganze Unterschied."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "golemkern",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 0,
+  "name": "Golemkern",
+  "kind": "quest",
+  "description": "Ein Kern aus einem Übungsgolem der Akademie. Er zeigt wie eine Kompassnadel zum Sternenhof."
+}

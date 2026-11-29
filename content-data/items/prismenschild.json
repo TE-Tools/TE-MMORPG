@@ -1,0 +1,31 @@
+{
+  "id": "prismenschild",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 7200,
+  "name": "Prismenschild",
+  "kind": "ausruestung",
+  "description": "Klares Glas, härter als Stahl.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 30,
+    "requiredLevel": 28,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 409,
+    "stats": {
+      "staerke": 9,
+      "ausdauer": 11,
+      "standfestigkeit": 5
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    }
+  }
+}

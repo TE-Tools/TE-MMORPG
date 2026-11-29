@@ -1,0 +1,23 @@
+{
+  "id": "rebenschnecke",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "kriechen",
+    "fressen",
+    "einziehen"
+  ],
+  "loot": [
+    {
+      "item": "schneckenschleim",
+      "chance": 0.6
+    }
+  ],
+  "name": "Rebenschnecke",
+  "levelRange": [
+    25,
+    26
+  ],
+  "behavior": "neutral",
+  "description": "Weinbergschnecken, so groß wie Hunde. Das Kristallfeuer der Akademie hat sie wachsen lassen."
+}

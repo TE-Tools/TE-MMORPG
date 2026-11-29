@@ -1,0 +1,12 @@
+{
+  "id": "silbermark",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Die Silbermark",
+  "kind": "offen",
+  "levelRange": [
+    25,
+    29
+  ],
+  "description": "Das Kernland von Aldren um die Hauptstadt Hohenkron: Weinberge, Ritterburgen, die große Akademie der Sternwacht mit dem Sternenhof, auf dem der Sternenstein steht."
+}
