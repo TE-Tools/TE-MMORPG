@@ -53,7 +53,7 @@ export const GameClass = z.object({
 export const Zone = z.object({
   ...Versioned,
   name: z.string(),
-  kind: z.enum(["stadt", "offen", "dungeon", "raid", "schlachtfeld"]),
+  kind: z.enum(["stadt", "offen", "dungeon", "raid", "schlachtfeld", "housing"]),
   levelRange: LevelRange,
   pvp: z.boolean(),
   description: z.string(),

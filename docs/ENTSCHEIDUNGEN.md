@@ -30,6 +30,10 @@
 | 28.11.2026 | E22 | **Akt I bestätigt:** Hohe Mark → Nebelhain → Glutsteppe → Eisenzinnen (Stufe 10–25) | Thomas (über mmorpg-2a) |
 | 28.11.2026 | E23 | **Raid 1 „Die Kartenlose Warte“** für 10 Spieler als Abschluss von Akt I | Thomas (über mmorpg-2a) |
 | 28.11.2026 | E24 | **Die Erwachten** sind vorerst nur Gegenspieler; als spielbares Volk „erst viel später, vielleicht“ | Thomas (über mmorpg-2a) |
+| 29.11.2026 | E25 | **Häuser betretbar.** Gebäude in Städten und Dörfern haben Innenräume (Gasthaus, Läden, Magierturm, Wohnhäuser). Normale Häuser liegen ohne Ladezeit in der offenen Welt; nur große Anlagen (z. B. Keller, Burgen) dürfen eigene Instanzen sein. Folge: Gebäude brauchen Innenräume – Fassaden-Modelle reichen nicht | Thomas nach dem 1. Rundgang |
+| 29.11.2026 | E26 | **Housing (eigene Häuser für Spieler) in einer Erweiterung, Technik schon jetzt berücksichtigt:** Housing-Gebiete als eigene Instanzen (zones.kind `housing`), Hausrat als Gegenstände mit Besitzer „Haus“ (`item_instances` hat schon Besitzertypen), späteres Backend-Modul `housing` (Grundstücke, Möbel, Rechte für Freunde und Gilde) | Thomas nach dem 1. Rundgang |
+| 29.11.2026 | E27 | **Bewegung und Interaktion:** über Hindernisse springen und klettern (Motion Matching des Game Animation Sample kann das schon), sich auf Mauern und Bänke setzen, Türen öffnen, Gegenstände benutzen. Technik: Smart Objects / Gameplay Interactions von Unreal, serverseitig geprüft | Thomas nach dem 1. Rundgang |
+| 29.11.2026 | E28 | **Sonne und Schatten:** Tagesablauf mit wandernder Sonne und mitlaufenden Schatten (Tageszeit vom Server vorgegeben, für alle gleich), später mit Wetter | Thomas nach dem 1. Rundgang |
 | 28.11.2026 | E10 | **Alles auf `D:`**: Engine in `D:\MMORPG\UnrealEngine`, Projekt in `D:\MMORPG\TE-MMORPG` | Thomas schafft Platz auf D: (224 GB frei am 28.11.2026) |
 
 ## Was Thomas trotzdem einmalig selbst tun muss
