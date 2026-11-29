@@ -1,0 +1,76 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Kismet/BlueprintFunctionLibrary.h"
+#include "PortalisWorldBuilder.generated.h"
+
+/** Einstellungen für das große Gelände um Falkenrast. Längen in Metern, wenn nicht anders angegeben. */
+USTRUCT(BlueprintType)
+struct FPortalisTerrainSettings
+{
+	GENERATED_BODY()
+
+	/** Mitte des Dorfes in Weltkoordinaten (cm). Das Gelände wird darum zentriert. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) FVector2D VillageCenterCm = FVector2D(2330, 2830);
+	/** Bis zu diesem Abstand wird die alte Bodenhöhe des Dorfes übernommen. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float VillageCoreRadius = 62.f;
+	/** Übergangszone zwischen Dorfboden und neuem Gelände. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float VillageBlend = 45.f;
+	/** Anzahl Komponenten je Seite (je 254 m) → 8 ergibt rund 2 km. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) int32 ComponentsPerSide = 8;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) int32 Seed = 1207;
+	/** Höhe der Hügel weiter draußen. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float HillHeight = 75.f;
+	/** Höhe der Randberge (natürliche Grenze des Gebiets). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float MountainHeight = 170.f;
+	/** Fluss: Abstand östlich der Dorfmitte, Breite, Tiefe, Wasserhöhe. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float RiverOffsetX = 260.f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float RiverWidth = 26.f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float RiverDepth = 3.5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float RiverWaterLevel = -2.5f;
+	/** See: Mitte relativ zum Dorf, Radius, Tiefe, Wasserhöhe. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) FVector2D LakeOffset = FVector2D(-380, -330);
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float LakeRadius = 130.f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float LakeDepth = 7.f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float LakeWaterLevel = -1.5f;
+	/** Bodenmaterial mit den Schichten Gras, Erde, Weg, Fels. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) FString MaterialPath = TEXT("/Game/ElderboomVillage/Materials/M_LAndscapepaint.M_LAndscapepaint");
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) FString GrassLayer = TEXT("/Game/ElderboomVillage/Landscape/LI_Grass.LI_Grass");
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) FString DirtLayer = TEXT("/Game/ElderboomVillage/Landscape/LI_Dirt.LI_Dirt");
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) FString PathLayer = TEXT("/Game/ElderboomVillage/Landscape/LI_Path.LI_Path");
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) FString RockLayer = TEXT("/Game/ElderboomVillage/Landscape/LI_Rock.LI_Rock");
+};
+
+/**
+ * Baut die Welt per Skript (die KI kann im Editor nicht klicken).
+ * Aufruf aus Python: unreal.PortalisWorldBuilder.build_falkenrast_terrain(unreal.PortalisTerrainSettings())
+ */
+UCLASS()
+class PORTALISEDITOR_API UPortalisWorldBuilder : public UBlueprintFunctionLibrary
+{
+	GENERATED_BODY()
+
+public:
+	/**
+	 * Ersetzt das kleine Gelände der geöffneten Karte durch ein großes Gelände mit Hügeln, Randbergen,
+	 * Flusstal und Seebecken. Der Boden unter dem Dorf wird übernommen. Gibt ein Protokoll zurück.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static FString BuildFalkenrastTerrain(const FPortalisTerrainSettings& Settings);
+
+	/** Höhe des Geländes an einer Stelle (Weltkoordinaten in cm), sonst sehr kleiner Wert. */
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static float GetTerrainHeight(float XCm, float YCm);
+
+	/** Legt Fluss und See als echtes Wasser (Water-Plugin) passend zum Gelände an. */
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static FString BuildFalkenrastWater(const FPortalisTerrainSettings& Settings);
+
+	/** Pflanzt Wald (Graufichtenwald im Nordwesten, Waldstücke und Lichtungen) auf dem Gelände. */
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static FString BuildFalkenrastForest(const FPortalisTerrainSettings& Settings, const TArray<FString>& TreeMeshes, int32 MaxTrees = 20000);
+
+	/** X-Position (m relativ zur Dorfmitte) der Flussmitte bei Y (m relativ zur Dorfmitte). */
+	UFUNCTION(BlueprintPure, Category = "Portalis|Welt")
+	static float RiverCenterX(const FPortalisTerrainSettings& Settings, float YMeters);
+};

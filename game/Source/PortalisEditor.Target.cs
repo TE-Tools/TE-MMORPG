@@ -8,6 +8,6 @@ public class PortalisEditorTarget : TargetRules
 		Type = TargetType.Editor;
 		DefaultBuildSettings = BuildSettingsVersion.Latest;
 		IncludeOrderVersion = EngineIncludeOrderVersion.Latest;
-		ExtraModuleNames.AddRange(new string[] { "PortalisCore", "PortalisGame" });
+		ExtraModuleNames.AddRange(new string[] { "PortalisCore", "PortalisGame", "PortalisEditor" });
 	}
 }

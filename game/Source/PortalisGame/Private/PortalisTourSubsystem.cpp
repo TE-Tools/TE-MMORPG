@@ -54,6 +54,9 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		{TEXT("10_abend_1820"), FVector(-3500, -3500, 2500), FRotator::ZeroRotator, true, 18.33f},
 		{TEXT("11_nacht_2230"), FVector(-3500, -3500, 2500), FRotator::ZeroRotator, true, 22.5f},
 		{TEXT("12_mmo_kamera"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
+		{TEXT("13_luftbild_weit"), FVector(-75000, -75000, 55000), FRotator::ZeroRotator, true, 10.0f},
+		{TEXT("14_blick_zum_fluss"), FVector(0, 0, 2500), FRotator(-10, 0, 0), false, 10.0f},
+		{TEXT("15_blick_zum_see"), FVector(0, 0, 2500), FRotator(-10, 221, 0), false, 10.0f},
 	};
 	// Zeit anhalten, damit Bilder vergleichbar sind
 	if (IConsoleVariable* DayLen = IConsoleManager::Get().FindConsoleVariable(TEXT("portalis.Tageslaenge")))
