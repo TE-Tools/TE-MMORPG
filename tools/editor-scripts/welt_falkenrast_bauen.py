@@ -41,6 +41,9 @@ try:
     world.get_world_settings().set_editor_property("default_game_mode", unreal.load_class(None, GAME_MODE))
 
     settings = unreal.PortalisTerrainSettings()
+    if assets.does_asset_exist("/Game/Portalis/Materialien/M_Portalis_Boden"):
+        settings.material_path = "/Game/Portalis/Materialien/M_Portalis_Boden.M_Portalis_Boden"
+        log("Bodenmaterial: M_Portalis_Boden (Poly Haven, mit 3D-Gras)")
     for l in unreal.PortalisWorldBuilder.build_falkenrast_terrain(settings).splitlines():
         log(l)
     for l in unreal.PortalisWorldBuilder.build_falkenrast_water(settings).splitlines():
@@ -48,7 +51,7 @@ try:
     baeume = [f"/Game/ElderboomVillage/Meshes/{n}.{n}" for n in (
         "SM_BlackAlder_Forest_01", "SM_BlackAlder_Forest_05_PP", "SM_BlackAlder_Field_02",
         "SM_BlackAlder_Field_04", "SM_BlackAlder_Field_04_PP")]
-    for l in unreal.PortalisWorldBuilder.build_falkenrast_forest(settings, baeume, 20000).splitlines():
+    for l in unreal.PortalisWorldBuilder.build_falkenrast_forest(settings, baeume, 30000).splitlines():
         log(l)
 
     if not level_sub.save_current_level():
