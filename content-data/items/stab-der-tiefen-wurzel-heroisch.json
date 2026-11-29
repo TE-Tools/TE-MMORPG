@@ -1,0 +1,35 @@
+{
+  "id": "stab-der-tiefen-wurzel-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 12022,
+  "name": "Stab der Tiefen Wurzel (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Eine Wurzel, die der Wurm nicht fressen konnte. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 36,
+    "requiredLevel": 34,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 28,
+      "ausdauer": 18,
+      "willenskraft": 16
+    },
+    "weapon": {
+      "min": 55,
+      "max": 83,
+      "speed": 3,
+      "kind": "stab"
+    },
+    "effect": {
+      "id": "wurmsaeure",
+      "text": "Angriffe senken 6 s lang die Rüstung des Ziels."
+    }
+  },
+  "heroicOf": "stab-der-tiefen-wurzel"
+}

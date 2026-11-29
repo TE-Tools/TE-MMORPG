@@ -1,0 +1,26 @@
+{
+  "id": "wurmhautpanzer-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 12022,
+  "name": "Wurmhautpanzer (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Bleich und glatt. Man gewöhnt sich an den Geruch. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 36,
+    "requiredLevel": 34,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 437,
+    "stats": {
+      "staerke": 22,
+      "ausdauer": 28,
+      "standfestigkeit": 12
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "wurmhautpanzer"
+}

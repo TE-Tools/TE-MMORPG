@@ -1,0 +1,25 @@
+{
+  "id": "handschuhe-der-tiefe",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 9248,
+  "name": "Handschuhe der Tiefe",
+  "kind": "ausruestung",
+  "description": "Sie fühlen sich an wie feuchte Erde.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 34,
+    "requiredLevel": 32,
+    "classes": [
+      "priester"
+    ],
+    "armor": 58,
+    "stats": {
+      "intellekt": 16,
+      "ausdauer": 11,
+      "eile": 9
+    },
+    "armorType": "stoff"
+  }
+}

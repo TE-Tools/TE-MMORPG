@@ -1,0 +1,24 @@
+{
+  "id": "pfortenwurm",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "bohren",
+    "winden",
+    "lauern"
+  ],
+  "loot": [
+    {
+      "item": "wurmzahn",
+      "chance": 0.5,
+      "quest": "wuermer-in-den-wurzeln"
+    }
+  ],
+  "name": "Pfortenwurm",
+  "levelRange": [
+    31,
+    33
+  ],
+  "behavior": "aggressiv",
+  "description": "Blinde, bleiche Würmer aus der Anderen Seite, die sich durch die Wurzeln des Mutterbaums bohren."
+}

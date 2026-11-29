@@ -1,0 +1,14 @@
+{
+  "id": "dornenwaechter-ratsbaum",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "tiefwald",
+  "creature": "dornenwaechter",
+  "position": {
+    "x": 1300,
+    "y": 300,
+    "z": 40
+  },
+  "count": 8,
+  "wanderRadius": 100
+}

@@ -1,0 +1,37 @@
+{
+  "id": "vor-dem-aeltestenrat",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-tiefwald",
+  "prerequisites": [
+    "in-den-tiefwald"
+  ],
+  "name": "Vor dem Ältestenrat",
+  "level": 30,
+  "giver": "saevin-moorlicht",
+  "turnIn": "orinth-grauborke",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "tiefwald",
+      "place": "Ratsbaum"
+    },
+    {
+      "type": "sprechen",
+      "npc": "maerith-silberrinde"
+    },
+    {
+      "type": "sprechen",
+      "npc": "orinth-grauborke"
+    }
+  ],
+  "text": {
+    "intro": "Der Rat tagt im Ratsbaum. Hör zu, was Maerith sagt. Dann geh zu Orinth, dem Ältesten der Ältesten. Er sagt wenig. Aber er sagt nie etwas Falsches.",
+    "done": "Maerith will alle Pforten verbrennen. Mit einem Reinigungsfeuer aus Moorlicht. Der halbe Rat jubelt. Ich bin alt, und ich habe gelernt: Wenn alle jubeln, sollte einer nachdenken."
+  },
+  "rewards": {
+    "xp": 20400,
+    "copper": 2700,
+    "items": []
+  }
+}

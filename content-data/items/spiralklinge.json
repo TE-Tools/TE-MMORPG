@@ -1,0 +1,30 @@
+{
+  "id": "spiralklinge",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 9248,
+  "name": "Spiralklinge",
+  "kind": "ausruestung",
+  "description": "Aus einem Wurmzahn geschliffen.",
+  "equipment": {
+    "slot": "haupthand",
+    "itemLevel": 34,
+    "requiredLevel": 32,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 11,
+      "ausdauer": 14,
+      "standfestigkeit": 6
+    },
+    "weapon": {
+      "min": 49,
+      "max": 73,
+      "speed": 2.4,
+      "kind": "einhand"
+    }
+  }
+}

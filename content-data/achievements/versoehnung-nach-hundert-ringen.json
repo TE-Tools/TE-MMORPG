@@ -1,0 +1,15 @@
+{
+  "id": "versoehnung-nach-hundert-ringen",
+  "contentVersion": 1,
+  "hidden": true,
+  "name": "Hundert Ringe",
+  "category": "quests",
+  "points": 5,
+  "description": "Versöhne Orinth und Ysra nach hundert Ringen.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "ein-lied-fuer-ysra"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "in-den-tiefwald",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-tiefwald",
+  "prerequisites": [
+    "die-sternkammer"
+  ],
+  "name": "In den Tiefwald",
+  "level": 29,
+  "giver": "lioren-tauwind",
+  "turnIn": "saevin-moorlicht",
+  "objectives": [
+    {
+      "type": "teleportieren",
+      "teleport": "nebelhain-tiefwald"
+    },
+    {
+      "type": "sprechen",
+      "npc": "saevin-moorlicht"
+    }
+  ],
+  "text": {
+    "intro": "Ein Kreis aus vier Toren. Elwine hat ihn mir gezeichnet. Ich habe ihn schon einmal gesehen: auf einem Brief an den Ältestenrat im Tiefwald. Geh hin. Saevin vom Bund bringt dich vor den Rat. Und pass auf, wem du dort vertraust.",
+    "done": "Lioren schickt dich? Dann ist es ernst. Der Rat tagt morgen. Maerith Silberrinde will etwas verkünden, und alle flüstern davon."
+  },
+  "rewards": {
+    "xp": 19750,
+    "copper": 2523,
+    "items": []
+  }
+}

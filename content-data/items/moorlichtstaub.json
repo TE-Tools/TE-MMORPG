@@ -1,0 +1,10 @@
+{
+  "id": "moorlichtstaub",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 40,
+  "name": "Moorlichtstaub",
+  "kind": "material",
+  "description": "Leuchtender Staub, der zurückbleibt, wenn ein Moorlicht erlischt. Er brennt wie Zunder."
+}

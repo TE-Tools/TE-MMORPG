@@ -1,0 +1,26 @@
+{
+  "id": "saevin-moorlicht",
+  "contentVersion": 1,
+  "npc": "saevin-moorlicht",
+  "greetings": [
+    {
+      "text": "Willkommen im Tiefwald. Tritt leise auf. Hier hört jeder Baum zu."
+    },
+    {
+      "text": "Der Rat spricht über dich. Das ist bei uns selten. Meist spricht der Rat über Jahrhunderte.",
+      "when": {
+        "after": [
+          "vor-dem-aeltestenrat"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Sie nennen mich den Metallfreund. Ich trage den Namen mit Stolz. Er ist der einzige, den ich mir selbst verdient habe."
+    },
+    {
+      "text": "Ilvaen am Nebelrand schreibt, du hast ihr Kind zurückgebracht. Hier im Tiefwald öffnet so etwas mehr Türen als jeder Brief."
+    }
+  ]
+}

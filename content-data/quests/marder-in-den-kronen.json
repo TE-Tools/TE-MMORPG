@@ -1,0 +1,27 @@
+{
+  "id": "marder-in-den-kronen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-tiefwald",
+  "prerequisites": [],
+  "name": "Marder in den Kronen",
+  "level": 29,
+  "giver": "kronenlaeuferin-ysel",
+  "turnIn": "kronenlaeuferin-ysel",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "kronenmarder",
+      "count": 10
+    }
+  ],
+  "text": {
+    "intro": "Die Kronenmarder werden frech. Gestern hat einer ein Kind von einem Ast gezogen. Es ist nichts passiert, aber nur, weil ich schneller war. Ich bin nicht immer schneller.",
+    "done": "Ruhe in den Kronen. Die Kinder spielen wieder auf den Ästen. Mit Seilen, habe ich ihnen gesagt. Sie hören nicht zu."
+  },
+  "rewards": {
+    "xp": 13150,
+    "copper": 1682,
+    "items": []
+  }
+}

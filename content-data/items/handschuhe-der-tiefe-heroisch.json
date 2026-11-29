@@ -1,0 +1,26 @@
+{
+  "id": "handschuhe-der-tiefe-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 12022,
+  "name": "Handschuhe der Tiefe (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Sie fühlen sich an wie feuchte Erde. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 36,
+    "requiredLevel": 34,
+    "classes": [
+      "priester"
+    ],
+    "armor": 61,
+    "stats": {
+      "intellekt": 19,
+      "ausdauer": 13,
+      "eile": 11
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "handschuhe-der-tiefe"
+}

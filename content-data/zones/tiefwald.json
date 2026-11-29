@@ -1,0 +1,12 @@
+{
+  "id": "tiefwald",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Der Tiefwald",
+  "kind": "offen",
+  "levelRange": [
+    29,
+    33
+  ],
+  "description": "Das uralte Herz des Velthari-Waldes: Baumstädte in den Kronen, Nebelmoore und in der Mitte der Mutterbaum, so groß wie ein Berg."
+}

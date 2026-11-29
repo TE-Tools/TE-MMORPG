@@ -1,0 +1,14 @@
+{
+  "id": "wurzelkrone-garde",
+  "contentVersion": 1,
+  "respawnSeconds": 7200,
+  "zone": "wurzelkrone",
+  "creature": "dornenwaechter",
+  "position": {
+    "x": 50,
+    "y": 20,
+    "z": -40
+  },
+  "count": 8,
+  "wanderRadius": 20
+}

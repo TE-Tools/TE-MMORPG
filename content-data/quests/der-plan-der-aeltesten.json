@@ -1,0 +1,30 @@
+{
+  "id": "der-plan-der-aeltesten",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-tiefwald",
+  "prerequisites": [
+    "vor-dem-aeltestenrat"
+  ],
+  "name": "Der Plan der Ältesten",
+  "level": 30,
+  "giver": "maerith-silberrinde",
+  "turnIn": "orinth-grauborke",
+  "objectives": [
+    {
+      "type": "abgeben",
+      "item": "moorlichtstaub",
+      "count": 6,
+      "npc": "orinth-grauborke"
+    }
+  ],
+  "text": {
+    "intro": "Du willst helfen, Mensch? Dann bring Moorlichtstaub aus dem Nebelmoor. Daraus machen wir das Feuer, das die Pforten für immer schließt. Bring ihn Orinth. Er soll sehen, dass auch Menschen auf unserer Seite stehen.",
+    "done": "Das ist kein Reinigungsfeuer. Moorlicht brennt durch alles, auch durch das, was in den Wurzeln des Mutterbaums liegt. Und dort liegt etwas, das die Pfortenbauer hineingelegt haben. Das Siegel. Maerith weiß das. Ich bin mir sicher, dass sie es weiß."
+  },
+  "rewards": {
+    "xp": 20400,
+    "copper": 2700,
+    "items": []
+  }
+}

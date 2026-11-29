@@ -1,0 +1,25 @@
+{
+  "id": "dornenmaske",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 9248,
+  "name": "Maske aus Silberrinde",
+  "kind": "ausruestung",
+  "description": "Die Maske der Garde. Ohne Gesicht dahinter wirkt sie traurig.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 34,
+    "requiredLevel": 32,
+    "classes": [
+      "priester"
+    ],
+    "armor": 75,
+    "stats": {
+      "intellekt": 21,
+      "ausdauer": 14,
+      "willenskraft": 11
+    },
+    "armorType": "stoff"
+  }
+}

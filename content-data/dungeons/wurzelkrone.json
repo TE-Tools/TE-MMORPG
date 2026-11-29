@@ -1,0 +1,146 @@
+{
+  "id": "wurzelkrone",
+  "contentVersion": 1,
+  "name": "Die Wurzelkrone",
+  "zone": "wurzelkrone",
+  "chapter": "akt2-tiefwald",
+  "groupSize": {
+    "min": 5,
+    "max": 5
+  },
+  "difficulties": [
+    "normal",
+    "heroisch"
+  ],
+  "bosses": [
+    {
+      "id": "dornenmutter-saelith",
+      "name": "Dornenmutter Saelith",
+      "story": "Anführerin der Dornengarde, Maeriths treueste Dienerin. Sie glaubt, das Reinigungsfeuer rette ihr Volk.",
+      "mechanics": [
+        {
+          "id": "dornenhagel",
+          "name": "Dornenhagel",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Dornen regnen auf markierte Flächen."
+        },
+        {
+          "id": "rankenkaefig",
+          "name": "Rankenkäfig",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Ein Spieler wird in Ranken eingeschlossen; die Gruppe muss den Käfig zerschlagen."
+        },
+        {
+          "id": "blutdorn",
+          "name": "Blutdorn",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Stapelnde Blutung auf allen, die sich bewegen. Wer stillsteht, verliert Stapel."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "dornengardeschild",
+          "saeliths-dornenpeitsche",
+          "dornenmaske",
+          "dornenring"
+        ],
+        "heroisch": [
+          "dornengardeschild-heroisch",
+          "saeliths-dornenpeitsche-heroisch",
+          "dornenmaske-heroisch",
+          "dornenring-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "der-bohrer-in-der-tiefe",
+      "name": "Der Bohrer in der Tiefe",
+      "story": "Der größte der Pfortenwürmer, der Mutter aller anderen. Er frisst sich zum Siegel durch.",
+      "mechanics": [
+        {
+          "id": "untergraben",
+          "name": "Untergraben",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Er taucht unter und bricht an einer markierten Stelle wieder hervor."
+        },
+        {
+          "id": "verschlucken",
+          "name": "Verschlucken",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Ein Spieler wird verschluckt und muss sich von innen freikämpfen, die Gruppe hilft von außen."
+        },
+        {
+          "id": "brut-im-holz",
+          "name": "Brut im Holz",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Aus den Wänden brechen junge Würmer, die zum Siegel kriechen; erreichen sie es, stärkt das den Boss."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "wurmhautpanzer",
+          "spiralklinge",
+          "stab-der-tiefen-wurzel",
+          "handschuhe-der-tiefe"
+        ],
+        "heroisch": [
+          "wurmhautpanzer-heroisch",
+          "spiralklinge-heroisch",
+          "stab-der-tiefen-wurzel-heroisch",
+          "handschuhe-der-tiefe-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "maerith-silberrinde-boss",
+      "name": "Maerith Silberrinde",
+      "story": "Die Älteste selbst, entschlossen, das Feuer zu legen. Bei 10 % flieht sie durch einen Riss in den Wurzeln.",
+      "mechanics": [
+        {
+          "id": "ratsfeuer",
+          "name": "Ratsfeuer",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Linien aus Moorlichtfeuer ziehen über den Boden und bleiben brennen."
+        },
+        {
+          "id": "silberrinde",
+          "name": "Silberrinde",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Ein Schild, der Zauber zurückwirft; Priester müssen pausieren, Krieger müssen ihn brechen."
+        },
+        {
+          "id": "vier-tore",
+          "name": "Vier Tore",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Vier Torsymbole erscheinen am Boden, jedes mit einer anderen Wirkung; je ein Spieler muss eines schließen."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "maeriths-ratsstab",
+          "silberrinden-schulterstuecke",
+          "robe-der-aeltesten",
+          "samenkapsel-des-mutterbaums"
+        ],
+        "heroisch": [
+          "maeriths-ratsstab-heroisch",
+          "silberrinden-schulterstuecke-heroisch",
+          "robe-der-aeltesten-heroisch",
+          "samenkapsel-des-mutterbaums-heroisch"
+        ],
+        "mythisch": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "wurzelkrone-wuermer",
+  "contentVersion": 1,
+  "respawnSeconds": 7200,
+  "zone": "wurzelkrone",
+  "creature": "pfortenwurm",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": -80
+  },
+  "count": 6,
+  "wanderRadius": 20
+}

@@ -1,0 +1,27 @@
+{
+  "id": "dornenwaechter",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "wache-halten",
+    "stillstehen"
+  ],
+  "loot": [
+    {
+      "item": "ratssiegel",
+      "chance": 0.3,
+      "quest": "maeriths-garde"
+    }
+  ],
+  "name": "Dornenwächter",
+  "levelRange": [
+    31,
+    33
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 2,
+    "max": 3
+  },
+  "description": "Maeriths persönliche Garde mit Masken aus Silberrinde."
+}

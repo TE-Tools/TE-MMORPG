@@ -1,0 +1,12 @@
+{
+  "id": "saevin-moorlicht",
+  "contentVersion": 1,
+  "name": "Saevin Moorlicht",
+  "title": "Bund der Brücke, Moorposten",
+  "zone": "tiefwald",
+  "roles": [
+    "questgeber",
+    "teleporter"
+  ],
+  "description": "Ein Velthari, der für den Bund im Tiefwald spricht. Wird von seinem eigenen Volk ‚der Metallfreund‘ genannt, weil er einmal einem Durgen die Hand gab."
+}

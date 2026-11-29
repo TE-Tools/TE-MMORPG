@@ -1,0 +1,28 @@
+{
+  "id": "ein-lied-fuer-ysra",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-tiefwald",
+  "prerequisites": [
+    "vor-dem-aeltestenrat"
+  ],
+  "name": "Die zweite Strophe",
+  "level": 31,
+  "giver": "orinth-grauborke",
+  "turnIn": "ysra-steinsang",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "ysra-steinsang"
+    }
+  ],
+  "text": {
+    "intro": "Ysra im Nebelhain kennt die erste Strophe vom Lied der Steintüren. Ich kenne die zweite. Bring sie ihr. Wir haben seit hundert Ringen nicht miteinander gesprochen. Sie war wütend auf mich. Ich weiß nicht mehr, warum.",
+    "done": "„Vier Türen im Herzen, vier Völker zur Wacht, wer eine verbrennt, der verbrennt alle vier.“ … Er hat es also nicht vergessen. Sag Orinth, ich bin nicht mehr wütend. Ich weiß auch nicht mehr, warum."
+  },
+  "rewards": {
+    "xp": 14050,
+    "copper": 1922,
+    "items": []
+  }
+}

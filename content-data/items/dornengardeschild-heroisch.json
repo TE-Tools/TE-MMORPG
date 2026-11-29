@@ -1,0 +1,36 @@
+{
+  "id": "dornengardeschild-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 12022,
+  "name": "Schild der Dornengarde (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Silberrinde, hart wie Stahl. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 36,
+    "requiredLevel": 34,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 480,
+    "stats": {
+      "staerke": 12,
+      "ausdauer": 16,
+      "standfestigkeit": 7
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    },
+    "effect": {
+      "id": "blutdorn",
+      "text": "Treffer gegen dich haben eine Chance, den Angreifer 6 s bluten zu lassen."
+    }
+  },
+  "heroicOf": "dornengardeschild"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "dornenring",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 9248,
+  "name": "Ring aus Dorn",
+  "kind": "ausruestung",
+  "description": "Er sticht, wenn man lügt. Behauptet man.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 34,
+    "requiredLevel": 32,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 14,
+      "wucht": 7,
+      "eile": 7
+    }
+  }
+}

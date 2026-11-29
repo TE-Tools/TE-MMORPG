@@ -1,0 +1,12 @@
+{
+  "id": "wurzelkrone",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Die Wurzelkrone",
+  "kind": "dungeon",
+  "levelRange": [
+    32,
+    34
+  ],
+  "description": "Gänge und Hallen im Inneren des Mutterbaums, bis hinab zu der Stelle, an der das Hauptsiegel der Velthari in seinen Wurzeln liegt."
+}

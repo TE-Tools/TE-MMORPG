@@ -1,0 +1,42 @@
+{
+  "id": "die-baumstadt",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-tiefwald",
+  "prerequisites": [],
+  "name": "Die Baumstadt",
+  "level": 30,
+  "giver": "kronenlaeuferin-ysel",
+  "turnIn": "kronenlaeuferin-ysel",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "tiefwald",
+      "place": "Hängende Stadt"
+    },
+    {
+      "type": "erreichen",
+      "zone": "tiefwald",
+      "place": "Mutterbaum"
+    }
+  ],
+  "text": {
+    "intro": "Lauf mit mir durch die Hängende Stadt bis zum Mutterbaum. Wer den Tiefwald nicht von oben gesehen hat, hat ihn nicht gesehen.",
+    "done": "Du bist nicht gefallen! Du bist der erste Mensch, der nicht gefallen ist. Das hier ist für dich."
+  },
+  "rewards": {
+    "xp": 13600,
+    "copper": 1800,
+    "items": [],
+    "choice": [
+      {
+        "item": "kronenlaeufer-stiefel",
+        "count": 1
+      },
+      {
+        "item": "blaetterrobe",
+        "count": 1
+      }
+    ]
+  }
+}

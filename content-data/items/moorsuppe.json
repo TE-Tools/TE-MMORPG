@@ -1,0 +1,10 @@
+{
+  "id": "moorsuppe",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 110,
+  "name": "Tobias' Moorsuppe",
+  "kind": "nahrung",
+  "description": "Riecht nach Sumpf, schmeckt nach Heimat. Irgendeiner Heimat."
+}

@@ -1,0 +1,34 @@
+{
+  "id": "wurzeln-heilen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-tiefwald",
+  "prerequisites": [
+    "wuermer-in-den-wurzeln"
+  ],
+  "name": "Wurzeln heilen",
+  "level": 32,
+  "giver": "saevin-moorlicht",
+  "turnIn": "saevin-moorlicht",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "tiefwald",
+      "place": "Tiefe Wurzeln"
+    },
+    {
+      "type": "toeten",
+      "creature": "pfortenwurm",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Die Würmer haben sich tiefer gebohrt, als wir dachten. Bis in die Tiefen Wurzeln. Halt sie dort auf. Ich gehe mit den Heilern hinterher.",
+    "done": "Die Heiler arbeiten. Die Wurzeln schließen sich. Langsam, wie alles im Tiefwald. Aber sie schließen sich."
+  },
+  "rewards": {
+    "xp": 14500,
+    "copper": 2048,
+    "items": []
+  }
+}

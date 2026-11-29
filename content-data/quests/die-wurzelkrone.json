@@ -1,0 +1,28 @@
+{
+  "id": "die-wurzelkrone",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-tiefwald",
+  "prerequisites": [
+    "maeriths-garde"
+  ],
+  "name": "Die Wurzelkrone",
+  "level": 33,
+  "giver": "orinth-grauborke",
+  "turnIn": "saevin-moorlicht",
+  "objectives": [
+    {
+      "type": "dungeon-betreten",
+      "dungeon": "wurzelkrone"
+    }
+  ],
+  "text": {
+    "intro": "Maerith ist in den Mutterbaum hinabgestiegen. Folgt ihr, bis zur Wurzelkrone. Haltet sie auf, bevor sie das Feuer legt. Ich bin zu alt für die Wurzeln. Aber meine Gebete gehen mit euch.",
+    "done": "Sie ist entkommen, aber das Feuer ist erloschen, bevor es brannte. Der Mutterbaum lebt. Und in seinen Wurzeln liegt ein Stein, warm wie ein Herz. Das zweite Hauptsiegel. Saevin sagt: Die Kharun sind als Nächstes in Gefahr. Ihr Ewiges Feuer."
+  },
+  "rewards": {
+    "xp": 22450,
+    "copper": 3267,
+    "items": []
+  }
+}

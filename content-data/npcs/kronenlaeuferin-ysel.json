@@ -1,0 +1,12 @@
+{
+  "id": "kronenlaeuferin-ysel",
+  "contentVersion": 1,
+  "name": "Ysel",
+  "title": "Kronenläuferin",
+  "zone": "tiefwald",
+  "roles": [
+    "questgeber",
+    "wache"
+  ],
+  "description": "Kundschafterin, die über die Äste von Baumstadt zu Baumstadt läuft. Jung, schnell und von Maeriths Garde schon zweimal verwarnt."
+}

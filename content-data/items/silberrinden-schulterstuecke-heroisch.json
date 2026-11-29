@@ -1,0 +1,26 @@
+{
+  "id": "silberrinden-schulterstuecke-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 12022,
+  "name": "Silberrinden-Schulterstücke (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Silberrinde über Stahl, ein Geschenk, das Maerith nie wollte. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 36,
+    "requiredLevel": 34,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 349,
+    "stats": {
+      "staerke": 24,
+      "ausdauer": 14,
+      "wucht": 10
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "silberrinden-schulterstuecke"
+}

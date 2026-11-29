@@ -1,0 +1,10 @@
+{
+  "id": "reiherfeder",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 34,
+  "name": "Schreiterfeder",
+  "kind": "material",
+  "description": "Eine lange, graublaue Feder der Moorschreiter."
+}

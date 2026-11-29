@@ -1,0 +1,26 @@
+{
+  "id": "robe-der-aeltesten-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 12022,
+  "name": "Robe der Ältesten (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Bestickt mit den Ringen des Mutterbaums. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 36,
+    "requiredLevel": 34,
+    "classes": [
+      "priester"
+    ],
+    "armor": 87,
+    "stats": {
+      "intellekt": 28,
+      "ausdauer": 18,
+      "willenskraft": 16
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "robe-der-aeltesten"
+}

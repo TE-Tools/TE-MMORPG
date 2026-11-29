@@ -1,0 +1,30 @@
+{
+  "id": "stab-der-tiefen-wurzel",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 9248,
+  "name": "Stab der Tiefen Wurzel",
+  "kind": "ausruestung",
+  "description": "Eine Wurzel, die der Wurm nicht fressen konnte.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 34,
+    "requiredLevel": 32,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 23,
+      "ausdauer": 15,
+      "willenskraft": 13
+    },
+    "weapon": {
+      "min": 53,
+      "max": 79,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "tobias-mur",
+  "contentVersion": 1,
+  "name": "Tobias Mur",
+  "title": "Einsiedler im Moor",
+  "zone": "tiefwald",
+  "roles": [
+    "questgeber",
+    "haendler"
+  ],
+  "description": "Ein Mensch aus Aldren, der seit vierzig Jahren im Nebelmoor lebt. Die Velthari dulden ihn, weil er nie Metall benutzt. Er hat es vergessen, sagt er."
+}

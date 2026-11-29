@@ -1,0 +1,15 @@
+{
+  "id": "niemand-hat-uns-gesehen",
+  "contentVersion": 1,
+  "hidden": true,
+  "name": "Niemand hat uns gesehen",
+  "category": "quests",
+  "points": 5,
+  "description": "Halte Maerith auf, ohne dass der Rat davon erfährt.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "maerith-heimlich-aufhalten"
+    }
+  ]
+}

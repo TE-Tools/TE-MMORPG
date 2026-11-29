@@ -1,0 +1,25 @@
+{
+  "id": "blaetterrobe",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 3600,
+  "name": "Blätterrobe der Baumstadt",
+  "kind": "ausruestung",
+  "description": "Aus Blättern, die nicht welken, gewebt von Velthari-Händen.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 30,
+    "requiredLevel": 28,
+    "classes": [
+      "priester"
+    ],
+    "armor": 74,
+    "stats": {
+      "intellekt": 17,
+      "ausdauer": 11,
+      "willenskraft": 9
+    },
+    "armorType": "stoff"
+  }
+}

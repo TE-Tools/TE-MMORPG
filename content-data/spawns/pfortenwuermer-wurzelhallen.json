@@ -1,0 +1,14 @@
+{
+  "id": "pfortenwuermer-wurzelhallen",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "tiefwald",
+  "creature": "pfortenwurm",
+  "position": {
+    "x": 900,
+    "y": -900,
+    "z": 40
+  },
+  "count": 8,
+  "wanderRadius": 110
+}

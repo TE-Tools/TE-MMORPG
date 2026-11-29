@@ -1,0 +1,15 @@
+{
+  "id": "die-wahrheit-hat-wurzeln",
+  "contentVersion": 1,
+  "hidden": true,
+  "name": "Die Wahrheit hat Wurzeln",
+  "category": "quests",
+  "points": 5,
+  "description": "Lege dem Ältestenrat Maeriths Verrat offen.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "den-rat-warnen"
+    }
+  ]
+}

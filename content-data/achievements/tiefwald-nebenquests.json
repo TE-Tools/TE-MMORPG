@@ -1,0 +1,46 @@
+{
+  "id": "tiefwald-nebenquests",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Freund des Mutterbaums",
+  "category": "quests",
+  "points": 10,
+  "description": "Schließe alle Nebenquests im Kapitel „Akt II, Kapitel 6: Der Tiefwald“ ab.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "marder-in-den-kronen"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "die-baumstadt"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "reiherfedern"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "moorsuppe-fuer-den-einsiedler"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "moorlichter"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "der-einsiedler-im-moor"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "ein-lied-fuer-ysra"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "wurzeln-heilen"
+    }
+  ],
+  "reward": {
+    "title": "Freund des Mutterbaums"
+  }
+}

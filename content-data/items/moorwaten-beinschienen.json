@@ -1,0 +1,25 @@
+{
+  "id": "moorwaten-beinschienen",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 3844,
+  "name": "Moorwaten-Beinschienen",
+  "kind": "ausruestung",
+  "description": "Rostfrei. Tobias sagt, das ist ein Wunder.",
+  "equipment": {
+    "slot": "beine",
+    "itemLevel": 31,
+    "requiredLevel": 29,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 383,
+    "stats": {
+      "staerke": 19,
+      "ausdauer": 12,
+      "wucht": 8
+    },
+    "armorType": "platte"
+  }
+}

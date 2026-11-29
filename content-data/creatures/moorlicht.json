@@ -1,0 +1,27 @@
+{
+  "id": "moorlicht",
+  "contentVersion": 1,
+  "activity": "nacht",
+  "idleActions": [
+    "tanzen",
+    "kreisen",
+    "flackern"
+  ],
+  "loot": [
+    {
+      "item": "moorlichtstaub",
+      "chance": 0.7
+    }
+  ],
+  "name": "Moorlicht",
+  "levelRange": [
+    30,
+    32
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 2,
+    "max": 4
+  },
+  "description": "Irrlichter des Moors. Seit einem Jahr tanzen sie im Kreis um den Mutterbaum und locken Wanderer ins Wasser."
+}

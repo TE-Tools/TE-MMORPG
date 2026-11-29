@@ -1,0 +1,34 @@
+{
+  "id": "maeriths-garde",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-tiefwald",
+  "prerequisites": [
+    "wuermer-in-den-wurzeln"
+  ],
+  "name": "Maeriths Garde",
+  "level": 32,
+  "giver": "kronenlaeuferin-ysel",
+  "turnIn": "orinth-grauborke",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "dornenwaechter",
+      "count": 8
+    },
+    {
+      "type": "sammeln",
+      "item": "ratssiegel",
+      "count": 1
+    }
+  ],
+  "text": {
+    "intro": "Die Dornenwächter tragen Masken aus Silberrinde und reden mit niemandem. Einer muss ein Siegel bei sich haben, das zeigt, für wen sie wirklich arbeiten. Hol es dir.",
+    "done": "Ein Kreis aus vier Toren. Auf dem Siegel ihrer eigenen Garde. Maerith gehört zu ihnen, zum Stillen Rat. Sie will das Siegel brechen und es ein Reinigungsfeuer nennen. Morgen will sie in die Wurzelkrone hinab und das Feuer legen."
+  },
+  "rewards": {
+    "xp": 21800,
+    "copper": 3072,
+    "items": []
+  }
+}

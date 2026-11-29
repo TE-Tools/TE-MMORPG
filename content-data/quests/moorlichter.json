@@ -1,0 +1,42 @@
+{
+  "id": "moorlichter",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-tiefwald",
+  "prerequisites": [],
+  "name": "Moorlichter",
+  "level": 31,
+  "giver": "tobias-mur",
+  "turnIn": "tobias-mur",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "tiefwald",
+      "place": "Nebelmoor"
+    },
+    {
+      "type": "toeten",
+      "creature": "moorlicht",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Die Lichter tanzen im Kreis und locken Velthari ins Wasser. Drei sind diesen Monat ertrunken. Lösch die Lichter, nachts, wenn sie tanzen.",
+    "done": "Dunkel im Moor. Wie früher. Ich hätte nie gedacht, dass ich mich über Dunkelheit freue."
+  },
+  "rewards": {
+    "xp": 14050,
+    "copper": 1922,
+    "items": [],
+    "choice": [
+      {
+        "item": "moorwaten-beinschienen",
+        "count": 1
+      },
+      {
+        "item": "einsiedlerstab",
+        "count": 1
+      }
+    ]
+  }
+}

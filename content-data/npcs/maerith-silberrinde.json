@@ -1,0 +1,11 @@
+{
+  "id": "maerith-silberrinde",
+  "contentVersion": 1,
+  "name": "Maerith Silberrinde",
+  "title": "Älteste des Rates",
+  "zone": "tiefwald",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Die mächtigste Stimme im Ältestenrat. Sie will alle Pforten verbrennen und weiß, dass damit auch das Siegel bricht. Sie gehört zum Stillen Rat."
+}

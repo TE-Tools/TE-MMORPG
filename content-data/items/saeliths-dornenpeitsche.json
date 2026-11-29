@@ -1,0 +1,30 @@
+{
+  "id": "saeliths-dornenpeitsche",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 9248,
+  "name": "Saeliths Dornenklinge",
+  "kind": "ausruestung",
+  "description": "Eine Klinge aus Dorn, die nicht bricht.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 34,
+    "requiredLevel": 32,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 26,
+      "ausdauer": 15,
+      "wucht": 10
+    },
+    "weapon": {
+      "min": 98,
+      "max": 147,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}

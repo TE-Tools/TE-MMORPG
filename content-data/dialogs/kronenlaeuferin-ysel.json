@@ -1,0 +1,26 @@
+{
+  "id": "kronenlaeuferin-ysel",
+  "contentVersion": 1,
+  "npc": "kronenlaeuferin-ysel",
+  "greetings": [
+    {
+      "text": "Schau nicht nach unten. Schau nie nach unten. Das sage ich jedem Menschen, und jeder schaut nach unten."
+    },
+    {
+      "text": "Die Dornenwächter sind fort. Ich laufe wieder, wohin ich will.",
+      "when": {
+        "after": [
+          "maeriths-garde"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Maeriths Garde trägt neuerdings Silberrinde-Masken. Früher trugen Wächter ihr Gesicht offen."
+    },
+    {
+      "text": "In den Wurzelhallen bohren sich Würmer ins Holz. Würmer! Im Mutterbaum! Das gab es nie."
+    }
+  ]
+}

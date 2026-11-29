@@ -1,0 +1,26 @@
+{
+  "id": "maerith-silberrinde",
+  "contentVersion": 1,
+  "npc": "maerith-silberrinde",
+  "greetings": [
+    {
+      "text": "Ein Mensch, der Ithmar gesehen hat. Dann weißt du, wovor ich mein Volk schützen will."
+    },
+    {
+      "text": "Du bist schlauer, als ich dachte. Das ist bedauerlich.",
+      "when": {
+        "after": [
+          "maeriths-garde"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die Pforten haben uns nichts gebracht als Kriege und Risse. Ein Feuer, und alles ist vorbei."
+    },
+    {
+      "text": "Die Menschen haben ihren Hochmagister verloren, höre ich. Sie sollten besser auf ihre Gelehrten achten."
+    }
+  ]
+}

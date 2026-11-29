@@ -1,0 +1,30 @@
+{
+  "id": "maeriths-ratsstab",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 9248,
+  "name": "Maeriths Ratsstab",
+  "kind": "ausruestung",
+  "description": "Der Stab einer Ältesten. Er hat viele Lügen gehört.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 34,
+    "requiredLevel": 32,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 23,
+      "ausdauer": 15,
+      "eile": 13
+    },
+    "weapon": {
+      "min": 53,
+      "max": 79,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

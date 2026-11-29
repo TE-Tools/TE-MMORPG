@@ -1,0 +1,10 @@
+{
+  "id": "schreiterfleisch",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 32,
+  "name": "Schreiterfleisch",
+  "kind": "material",
+  "description": "Dunkles Vogelfleisch mit einem Hauch von Moor."
+}

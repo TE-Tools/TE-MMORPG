@@ -1,0 +1,26 @@
+{
+  "id": "der-einsiedler-im-moor",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-tiefwald",
+  "prerequisites": [],
+  "name": "Der Einsiedler im Moor",
+  "level": 30,
+  "giver": "tobias-mur",
+  "turnIn": "saevin-moorlicht",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "saevin-moorlicht"
+    }
+  ],
+  "text": {
+    "intro": "Sag dem Bund, dass ich noch lebe. Und dass ich, falls es Krieg gibt, nicht schon wieder davonlaufe. Ich bin zu alt dafür. Und ich mag mein Moor.",
+    "done": "Tobias Mur lebt noch? Dann hat der Bund im Tiefwald einen Freund mehr. Einen sehr alten, sehr seltsamen Freund. Das sind die besten."
+  },
+  "rewards": {
+    "xp": 13600,
+    "copper": 1800,
+    "items": []
+  }
+}

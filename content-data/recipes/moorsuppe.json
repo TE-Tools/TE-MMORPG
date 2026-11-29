@@ -1,0 +1,22 @@
+{
+  "id": "moorsuppe",
+  "contentVersion": 1,
+  "name": "Tobias' Moorsuppe",
+  "profession": "kochen",
+  "skill": 200,
+  "ingredients": [
+    {
+      "item": "schreiterfleisch",
+      "count": 2
+    },
+    {
+      "item": "nebelpilz",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "moorsuppe",
+    "count": 1
+  },
+  "station": "Feuer in Tobias' Hütte"
+}

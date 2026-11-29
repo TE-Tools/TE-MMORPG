@@ -1,0 +1,35 @@
+{
+  "id": "maeriths-ratsstab-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 12022,
+  "name": "Maeriths Ratsstab (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Der Stab einer Ältesten. Er hat viele Lügen gehört. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 36,
+    "requiredLevel": 34,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 28,
+      "ausdauer": 18,
+      "eile": 16
+    },
+    "weapon": {
+      "min": 55,
+      "max": 83,
+      "speed": 3,
+      "kind": "stab"
+    },
+    "effect": {
+      "id": "silberrinde",
+      "text": "Alle 30 s wirft ein Schild den nächsten feindlichen Zauber teilweise zurück."
+    }
+  },
+  "heroicOf": "maeriths-ratsstab"
+}

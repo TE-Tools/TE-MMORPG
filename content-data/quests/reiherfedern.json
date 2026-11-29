@@ -1,0 +1,27 @@
+{
+  "id": "reiherfedern",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-tiefwald",
+  "prerequisites": [],
+  "name": "Schreiterfedern",
+  "level": 30,
+  "giver": "tobias-mur",
+  "turnIn": "tobias-mur",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "reiherfeder",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Ich schreibe. Ein Buch über das Moor. Seit vierzig Jahren. Mir sind die Federn ausgegangen. Die Moorschreiter haben die besten. Frag sie höflich.",
+    "done": "Wunderbar. Damit schreibe ich das nächste Kapitel. Es heißt ‚Der Tag, an dem ein Mensch kam‘. Du bist darin."
+  },
+  "rewards": {
+    "xp": 13600,
+    "copper": 1800,
+    "items": []
+  }
+}

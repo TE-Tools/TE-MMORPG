@@ -1,0 +1,9 @@
+{
+  "id": "tiefwald-nebelhain",
+  "contentVersion": 1,
+  "name": "Teleport zum Nebelrand",
+  "npc": "saevin-moorlicht",
+  "from": "tiefwald",
+  "to": "nebelhain",
+  "costCopper": 900
+}

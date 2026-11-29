@@ -1,0 +1,36 @@
+{
+  "id": "den-rat-warnen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-tiefwald",
+  "prerequisites": [
+    "maeriths-garde"
+  ],
+  "name": "Den Rat warnen",
+  "level": 32,
+  "giver": "orinth-grauborke",
+  "turnIn": "orinth-grauborke",
+  "exclusiveWith": [
+    "maerith-heimlich-aufhalten"
+  ],
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "tiefwald",
+      "place": "Ratsbaum"
+    },
+    {
+      "type": "sprechen",
+      "npc": "saevin-moorlicht"
+    }
+  ],
+  "text": {
+    "intro": "[Entscheidung, schließt „Maerith heimlich aufhalten“ aus] Wir legen das Siegel dem ganzen Rat vor. Alle sollen wissen, wer Maerith ist. Das spaltet mein Volk, ich weiß. Aber Lügen spalten es tiefer.",
+    "done": "Der Rat ist zerbrochen. Die Hälfte glaubt mir, die andere glaubt Maerith. Aber jetzt weiß jeder, worum es geht. Das ist der Anfang der Wahrheit, und die Wahrheit hat bei uns immer lange Wurzeln."
+  },
+  "rewards": {
+    "xp": 14500,
+    "copper": 2048,
+    "items": []
+  }
+}

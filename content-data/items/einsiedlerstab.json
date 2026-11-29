@@ -1,0 +1,30 @@
+{
+  "id": "einsiedlerstab",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 3844,
+  "name": "Stab des Einsiedlers",
+  "kind": "ausruestung",
+  "description": "Ein knorriger Moorast, vierzig Jahre lang in Tobias' Hand.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 31,
+    "requiredLevel": 29,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 17,
+      "ausdauer": 12,
+      "willenskraft": 10
+    },
+    "weapon": {
+      "min": 48,
+      "max": 72,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

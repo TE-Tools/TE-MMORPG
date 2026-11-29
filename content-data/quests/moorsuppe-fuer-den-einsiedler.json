@@ -1,0 +1,29 @@
+{
+  "id": "moorsuppe-fuer-den-einsiedler",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-tiefwald",
+  "prerequisites": [
+    "reiherfedern"
+  ],
+  "name": "Moorsuppe für den Einsiedler",
+  "level": 31,
+  "giver": "tobias-mur",
+  "turnIn": "tobias-mur",
+  "objectives": [
+    {
+      "type": "herstellen",
+      "recipe": "moorsuppe",
+      "count": 4
+    }
+  ],
+  "text": {
+    "intro": "Ich habe vergessen, wie man Suppe kocht. Nein, das stimmt nicht. Ich habe vergessen, wie man Suppe kocht, die schmeckt. Hier ist mein Rezept. Mach es besser.",
+    "done": "Sie schmeckt! Nach Moor, aber sie schmeckt. Die Velthari werden es nie verstehen."
+  },
+  "rewards": {
+    "xp": 14050,
+    "copper": 1922,
+    "items": []
+  }
+}

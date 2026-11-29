@@ -1,0 +1,27 @@
+{
+  "id": "moorschreiter",
+  "contentVersion": 1,
+  "activity": "tag",
+  "idleActions": [
+    "waten",
+    "fischen",
+    "stillstehen"
+  ],
+  "loot": [
+    {
+      "item": "reiherfeder",
+      "chance": 0.6
+    },
+    {
+      "item": "schreiterfleisch",
+      "chance": 0.6
+    }
+  ],
+  "name": "Moorschreiter",
+  "levelRange": [
+    30,
+    32
+  ],
+  "behavior": "neutral",
+  "description": "Reiher, so groß wie ein Pferd, die durch das Nebelmoor waten."
+}

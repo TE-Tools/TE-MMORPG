@@ -1,0 +1,31 @@
+{
+  "id": "dornengardeschild",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 9248,
+  "name": "Schild der Dornengarde",
+  "kind": "ausruestung",
+  "description": "Silberrinde, hart wie Stahl.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 34,
+    "requiredLevel": 32,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 457,
+    "stats": {
+      "staerke": 10,
+      "ausdauer": 13,
+      "standfestigkeit": 6
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    }
+  }
+}

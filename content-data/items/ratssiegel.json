@@ -1,0 +1,10 @@
+{
+  "id": "ratssiegel",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 0,
+  "name": "Siegel der Dornengarde",
+  "kind": "quest",
+  "description": "Ein Siegel aus Silberrinde. Auf der Rückseite, eingeritzt: ein Kreis aus vier Toren."
+}

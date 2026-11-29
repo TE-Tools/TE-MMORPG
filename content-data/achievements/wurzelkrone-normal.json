@@ -1,0 +1,26 @@
+{
+  "id": "wurzelkrone-normal",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Die Wurzelkrone",
+  "category": "dungeons",
+  "points": 10,
+  "description": "Besiege alle Bosse: Die Wurzelkrone.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "wurzelkrone",
+      "boss": "dornenmutter-saelith"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "wurzelkrone",
+      "boss": "der-bohrer-in-der-tiefe"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "wurzelkrone",
+      "boss": "maerith-silberrinde-boss"
+    }
+  ]
+}

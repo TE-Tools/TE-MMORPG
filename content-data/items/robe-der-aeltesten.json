@@ -1,0 +1,25 @@
+{
+  "id": "robe-der-aeltesten",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 9248,
+  "name": "Robe der Ältesten",
+  "kind": "ausruestung",
+  "description": "Bestickt mit den Ringen des Mutterbaums.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 34,
+    "requiredLevel": 32,
+    "classes": [
+      "priester"
+    ],
+    "armor": 83,
+    "stats": {
+      "intellekt": 23,
+      "ausdauer": 15,
+      "willenskraft": 13
+    },
+    "armorType": "stoff"
+  }
+}

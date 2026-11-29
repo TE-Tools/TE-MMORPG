@@ -1,0 +1,46 @@
+{
+  "id": "tiefwald-erkunden",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Entdecker: Der Tiefwald",
+  "category": "erkundung",
+  "points": 10,
+  "description": "Entdecke alle Orte im Kapitel „Akt II, Kapitel 6: Der Tiefwald“.",
+  "criteria": [
+    {
+      "type": "gebiet-entdecken",
+      "zone": "tiefwald",
+      "place": "Moorposten"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "tiefwald",
+      "place": "Ratsbaum"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "tiefwald",
+      "place": "Hängende Stadt"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "tiefwald",
+      "place": "Mutterbaum"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "tiefwald",
+      "place": "Nebelmoor"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "tiefwald",
+      "place": "Wurzelhallen"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "tiefwald",
+      "place": "Tiefe Wurzeln"
+    }
+  ]
+}

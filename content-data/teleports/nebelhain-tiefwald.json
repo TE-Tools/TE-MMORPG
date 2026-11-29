@@ -1,0 +1,9 @@
+{
+  "id": "nebelhain-tiefwald",
+  "contentVersion": 1,
+  "name": "Teleport zum Moorposten",
+  "npc": "corwin-ahle",
+  "from": "nebelhain",
+  "to": "tiefwald",
+  "costCopper": 900
+}

@@ -1,0 +1,37 @@
+{
+  "id": "maerith-heimlich-aufhalten",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt2-tiefwald",
+  "prerequisites": [
+    "maeriths-garde"
+  ],
+  "name": "Maerith heimlich aufhalten",
+  "level": 32,
+  "giver": "orinth-grauborke",
+  "turnIn": "kronenlaeuferin-ysel",
+  "exclusiveWith": [
+    "den-rat-warnen"
+  ],
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "tiefwald",
+      "place": "Mutterbaum"
+    },
+    {
+      "type": "toeten",
+      "creature": "dornenwaechter",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "[Entscheidung, schließt „Den Rat warnen“ aus] Wenn der Rat es erfährt, zerbricht mein Volk. Halt Maerith auf, ohne dass es jemand merkt. Ysel zeigt dir die Wege durch die Kronen, an der Garde vorbei.",
+    "done": "Niemand hat uns gesehen. Der Rat glaubt, Maerith sei auf Reisen. Wir wissen es besser. Hoffentlich müssen wir es nie erzählen."
+  },
+  "rewards": {
+    "xp": 14500,
+    "copper": 2048,
+    "items": []
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "saeliths-dornenpeitsche-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 12022,
+  "name": "Saeliths Dornenklinge (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Eine Klinge aus Dorn, die nicht bricht. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 36,
+    "requiredLevel": 34,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 31,
+      "ausdauer": 18,
+      "wucht": 12
+    },
+    "weapon": {
+      "min": 103,
+      "max": 155,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "blutdorn",
+      "text": "Treffer gegen dich haben eine Chance, den Angreifer 6 s bluten zu lassen."
+    }
+  },
+  "heroicOf": "saeliths-dornenpeitsche"
+}

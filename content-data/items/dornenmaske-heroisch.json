@@ -1,0 +1,26 @@
+{
+  "id": "dornenmaske-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 12022,
+  "name": "Maske aus Silberrinde (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Die Maske der Garde. Ohne Gesicht dahinter wirkt sie traurig. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 36,
+    "requiredLevel": 34,
+    "classes": [
+      "priester"
+    ],
+    "armor": 79,
+    "stats": {
+      "intellekt": 25,
+      "ausdauer": 17,
+      "willenskraft": 13
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "dornenmaske"
+}

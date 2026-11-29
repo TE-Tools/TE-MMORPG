@@ -1,0 +1,39 @@
+{
+  "id": "wuermer-in-den-wurzeln",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt2-tiefwald",
+  "prerequisites": [
+    "der-plan-der-aeltesten"
+  ],
+  "name": "Würmer in den Wurzeln",
+  "level": 31,
+  "giver": "orinth-grauborke",
+  "turnIn": "kronenlaeuferin-ysel",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "tiefwald",
+      "place": "Wurzelhallen"
+    },
+    {
+      "type": "toeten",
+      "creature": "pfortenwurm",
+      "count": 8
+    },
+    {
+      "type": "sammeln",
+      "item": "wurmzahn",
+      "count": 4
+    }
+  ],
+  "text": {
+    "intro": "In den Wurzelhallen bohren sich Würmer ins Holz des Mutterbaums. Würmer aus der Anderen Seite. Jemand hat sie hineingebracht. Halt sie auf, und zeig Ysel, was du findest. Sie läuft schneller als jede Nachricht.",
+    "done": "Vier Tore, eingebrannt in die Zähne. Jemand hat diese Würmer gezüchtet und gezeichnet wie Vieh. Und Maeriths Garde bewacht den Eingang zu den Wurzelhallen. Zufall? Ich glaube nicht an Zufälle. Ich bin Kundschafterin."
+  },
+  "rewards": {
+    "xp": 21100,
+    "copper": 2883,
+    "items": []
+  }
+}

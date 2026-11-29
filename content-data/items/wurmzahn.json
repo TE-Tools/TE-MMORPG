@@ -1,0 +1,10 @@
+{
+  "id": "wurmzahn",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 0,
+  "name": "Zahn eines Pfortenwurms",
+  "kind": "quest",
+  "description": "Ein spiralförmiger Zahn, der Holz durchbohrt wie Butter. An der Wurzel ein Brandzeichen: vier Tore."
+}

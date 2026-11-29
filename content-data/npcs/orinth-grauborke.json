@@ -1,0 +1,11 @@
+{
+  "id": "orinth-grauborke",
+  "contentVersion": 1,
+  "name": "Orinth Grauborke",
+  "title": "Ältester des Rates",
+  "zone": "tiefwald",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Der älteste der Ältesten. Langsam, bedächtig, mit Rindenmustern so tief wie Furchen. Er traut Maerith nicht, hat aber keine Beweise."
+}

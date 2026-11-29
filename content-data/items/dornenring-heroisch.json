@@ -1,0 +1,27 @@
+{
+  "id": "dornenring-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 12022,
+  "name": "Ring aus Dorn (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Er sticht, wenn man lügt. Behauptet man. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 36,
+    "requiredLevel": 34,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 17,
+      "wucht": 8,
+      "eile": 8
+    },
+    "effect": {
+      "id": "blutdorn",
+      "text": "Treffer gegen dich haben eine Chance, den Angreifer 6 s bluten zu lassen."
+    }
+  },
+  "heroicOf": "dornenring"
+}

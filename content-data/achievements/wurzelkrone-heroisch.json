@@ -1,0 +1,29 @@
+{
+  "id": "wurzelkrone-heroisch",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Heroisch: Die Wurzelkrone",
+  "category": "dungeons",
+  "points": 15,
+  "description": "Besiege alle Bosse auf Heroisch: Die Wurzelkrone.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "wurzelkrone",
+      "boss": "dornenmutter-saelith",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "wurzelkrone",
+      "boss": "der-bohrer-in-der-tiefe",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "wurzelkrone",
+      "boss": "maerith-silberrinde-boss",
+      "difficulty": "heroisch"
+    }
+  ]
+}

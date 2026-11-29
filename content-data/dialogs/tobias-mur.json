@@ -1,0 +1,26 @@
+{
+  "id": "tobias-mur",
+  "contentVersion": 1,
+  "npc": "tobias-mur",
+  "greetings": [
+    {
+      "text": "Ein Mensch! Ich habe seit sieben Jahren keinen gesehen. Wie geht es dem König? Dem alten, meine ich. Lebt er noch?"
+    },
+    {
+      "text": "Meine Suppe hat dir geschmeckt. Das sagt hier keiner. Die Velthari essen Moos.",
+      "when": {
+        "after": [
+          "moorsuppe-fuer-den-einsiedler"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Ich kam hierher, um einem Krieg zu entgehen. Dann blieb ich, weil es hier keinen gab. Jetzt höre ich, es kommt einer."
+    },
+    {
+      "text": "Nachts tanzen die Moorlichter. Seit einem Jahr tanzen sie im Kreis um den Mutterbaum. Lichter tanzen nicht im Kreis."
+    }
+  ]
+}

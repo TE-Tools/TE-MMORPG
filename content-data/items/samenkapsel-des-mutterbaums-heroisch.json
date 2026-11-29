@@ -1,0 +1,27 @@
+{
+  "id": "samenkapsel-des-mutterbaums-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 12022,
+  "name": "Samenkapsel des Mutterbaums (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Darin schläft ein neuer Mutterbaum. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 36,
+    "requiredLevel": 34,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 17,
+      "wucht": 8,
+      "eile": 8
+    },
+    "effect": {
+      "id": "silberrinde",
+      "text": "Alle 30 s wirft ein Schild den nächsten feindlichen Zauber teilweise zurück."
+    }
+  },
+  "heroicOf": "samenkapsel-des-mutterbaums"
+}

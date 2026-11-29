@@ -1,0 +1,15 @@
+{
+  "id": "tiefwald-kapitel",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Akt II, Kapitel 6: Der Tiefwald",
+  "category": "story",
+  "points": 10,
+  "description": "Schließe das Kapitel „Akt II, Kapitel 6: Der Tiefwald“ ab.",
+  "criteria": [
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "akt2-tiefwald"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "akt2-tiefwald",
+  "contentVersion": 1,
+  "name": "Akt II, Kapitel 6: Der Tiefwald",
+  "act": "akt-2",
+  "race": "mensch-aldren",
+  "levelRange": [
+    29,
+    33
+  ],
+  "zones": [
+    "tiefwald",
+    "wurzelkrone"
+  ],
+  "mainQuests": [
+    "in-den-tiefwald",
+    "vor-dem-aeltestenrat",
+    "der-plan-der-aeltesten",
+    "wuermer-in-den-wurzeln",
+    "maeriths-garde",
+    "die-wurzelkrone"
+  ],
+  "climaxDungeon": "wurzelkrone",
+  "chronicleHint": "Der Stille Rat hat Mitglieder in jedem Volk. Im Mutterbaum der Velthari liegt das zweite Hauptsiegel. „Wer eine verbrennt, der verbrennt alle vier.“",
+  "summary": "Im Tiefwald will die Älteste Maerith Silberrinde alle Pforten verbrennen, obwohl sie weiß, dass damit das Siegel bricht. Der Spieler deckt auf, dass sie zum Stillen Rat gehört, und entscheidet, ob ihr Verrat öffentlich wird.",
+  "cutscenes": [
+    {
+      "id": "szene-der-mutterbaum",
+      "name": "Der Mutterbaum",
+      "trigger": {
+        "type": "ort-erreicht",
+        "zone": "tiefwald",
+        "place": "Mutterbaum"
+      },
+      "group": false,
+      "summary": "Der Charakter tritt aus den Kronen auf eine Plattform. Vor ihm der Mutterbaum, so groß wie ein Berg, in seinen Ästen Lichter von hundert Baumhäusern."
+    },
+    {
+      "id": "szene-maeriths-flucht",
+      "name": "Das Feuer erlischt",
+      "trigger": {
+        "type": "boss-besiegt",
+        "dungeon": "wurzelkrone",
+        "boss": "maerith-silberrinde-boss"
+      },
+      "group": true,
+      "summary": "Maerith wirft die Moorlicht-Fackel, die Gruppe erstickt die Flamme. Maerith tritt durch einen Riss in den Wurzeln. Darunter glüht ein Stein wie ein Herz."
+    }
+  ]
+}

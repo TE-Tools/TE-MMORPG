@@ -1,0 +1,22 @@
+{
+  "id": "kronenmarder",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "klettern",
+    "lauern",
+    "putzen"
+  ],
+  "loot": [],
+  "name": "Kronenmarder",
+  "levelRange": [
+    29,
+    30
+  ],
+  "behavior": "revierhaft",
+  "pack": {
+    "min": 1,
+    "max": 3
+  },
+  "description": "Flinke Marder, die in den Kronen jagen und neuerdings Velthari-Kinder anfallen."
+}

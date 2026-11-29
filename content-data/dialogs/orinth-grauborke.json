@@ -1,0 +1,26 @@
+{
+  "id": "orinth-grauborke",
+  "contentVersion": 1,
+  "npc": "orinth-grauborke",
+  "greetings": [
+    {
+      "text": "Setz dich. Ich brauche lange zum Reden. Du hast hoffentlich Zeit."
+    },
+    {
+      "text": "Der Mutterbaum atmet ruhiger. Ich spüre es in den Wurzeln.",
+      "when": {
+        "after": [
+          "die-wurzelkrone"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Der Mutterbaum ist älter als unser Volk. Wir haben ihn nicht gepflanzt. Wir haben uns nur um ihn herum angesiedelt."
+    },
+    {
+      "text": "Maerith war einmal meine Schülerin. Sie hat immer schneller gelernt, als ich lehren konnte. Das hat mir Angst gemacht."
+    }
+  ]
+}

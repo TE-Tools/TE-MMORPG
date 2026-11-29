@@ -1,0 +1,25 @@
+{
+  "id": "kronenlaeufer-stiefel",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 3600,
+  "name": "Kronenläufer-Stiefel",
+  "kind": "ausruestung",
+  "description": "Mit Rinde besohlt, rutschfest auf jedem Ast.",
+  "equipment": {
+    "slot": "fuesse",
+    "itemLevel": 30,
+    "requiredLevel": 28,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 260,
+    "stats": {
+      "staerke": 13,
+      "ausdauer": 8,
+      "wucht": 5
+    },
+    "armorType": "platte"
+  }
+}
