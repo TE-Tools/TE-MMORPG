@@ -1,0 +1,34 @@
+{
+  "id": "die-verwurzelte-pforte",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-velthari",
+  "prerequisites": [
+    "was-die-wurzeln-wissen"
+  ],
+  "name": "Die Verwurzelte Pforte",
+  "level": 9,
+  "giver": "brom-hollerbach",
+  "turnIn": "wurzelsprecher-tahren",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "gruenschleier",
+      "place": "Verwurzelte Pforte"
+    },
+    {
+      "type": "toeten",
+      "creature": "steinwurzel",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Im Nordwesten liegt ein Hügel, den die Velthari meiden. Darin steht eine Pforte, überwuchert und vergessen. Seit Wochen leuchtet sie. Sieh nach, was dort wächst.",
+    "done": "Die Pforte ist von Wurzeln umschlungen, als wollte der Wald sie festhalten. Und darunter … Etwas Großes hat dort Wurzeln geschlagen. Es ist krank, und es ist alt. Nimm Gefährten mit."
+  },
+  "rewards": {
+    "xp": 3950,
+    "copper": 243,
+    "items": []
+  }
+}

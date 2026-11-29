@@ -1,0 +1,39 @@
+{
+  "id": "moorgeister",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-velthari",
+  "prerequisites": [
+    "blaue-pilze"
+  ],
+  "name": "Moorgeister",
+  "level": 5,
+  "giver": "kerron-pilzhand",
+  "turnIn": "sirwen-rankengang",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "gruenschleier",
+      "place": "Moor"
+    },
+    {
+      "type": "toeten",
+      "creature": "erwachter-moorgeist",
+      "count": 5
+    },
+    {
+      "type": "sammeln",
+      "item": "moorlicht-kern",
+      "count": 3
+    }
+  ],
+  "text": {
+    "intro": "Sirwen am Moor sagt, die Moorgeister sind erwacht und greifen jeden an. Die Moorgeister hüten das Wasser, das in unseren Wald fließt. Wenn sie wild sind, ist das Wasser krank.",
+    "done": "Ihre Kerne zittern. Nicht vor Angst. Sie zittern zum Wasserfall hin, als zöge sie etwas dorthin. Faela am Wasserfall weiß mehr. Sie weiß immer mehr, als sie sagt."
+  },
+  "rewards": {
+    "xp": 2200,
+    "copper": 75,
+    "items": []
+  }
+}

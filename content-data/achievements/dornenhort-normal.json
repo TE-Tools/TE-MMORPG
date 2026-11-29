@@ -1,0 +1,26 @@
+{
+  "id": "dornenhort-normal",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Der Dornenhort",
+  "category": "dungeons",
+  "points": 10,
+  "description": "Besiege alle Bosse: Der Dornenhort.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "dornenhort",
+      "boss": "der-moorvater"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "dornenhort",
+      "boss": "die-wurzelwache"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "dornenhort",
+      "boss": "die-welkende"
+    }
+  ]
+}

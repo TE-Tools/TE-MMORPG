@@ -1,0 +1,29 @@
+{
+  "id": "schnecken-im-hain",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-velthari",
+  "prerequisites": [
+    "blaue-pilze"
+  ],
+  "name": "Schnecken im Hain",
+  "level": 5,
+  "giver": "kerron-pilzhand",
+  "turnIn": "kerron-pilzhand",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "leuchtschnecke",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Die Leuchtschnecken fressen die blauen Pilze und tragen das Blau weiter durch den Hain. Wenn sie in den Kronenwald kommen, leuchtet bald alles blau. Halte sie auf.",
+    "done": "Danke. Das Blau breitet sich langsamer aus. Aber es wächst noch. Etwas nährt es von unten."
+  },
+  "rewards": {
+    "xp": 1450,
+    "copper": 50,
+    "items": []
+  }
+}

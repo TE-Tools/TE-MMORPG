@@ -1,0 +1,33 @@
+{
+  "id": "was-die-wurzeln-wissen",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-velthari",
+  "prerequisites": [
+    "hinter-dem-wasserfall"
+  ],
+  "name": "Was die Wurzeln wissen",
+  "level": 8,
+  "giver": "faela-wasserlied",
+  "turnIn": "brom-hollerbach",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "wurzelsprecher-tahren"
+    },
+    {
+      "type": "erreichen",
+      "zone": "gruenschleier",
+      "place": "Händlerlichtung"
+    }
+  ],
+  "text": {
+    "intro": "Zeig den Splitter zuerst Tahren. Dann geh zu Brom an die Händlerlichtung. Tahren wird es nicht wollen. Geh trotzdem.",
+    "done": "Ein paar Zeichen kann ich lesen, der Bund hat es mir beigebracht. „Wir pflanzten euch, damit ihr hütet.“ … Euch? Die Kronenbäume? Oder euch, die Velthari? Ich schreibe Lioren. Und du gehst besser zur Pforte, bevor sie jemand anderes findet."
+  },
+  "rewards": {
+    "xp": 3500,
+    "copper": 192,
+    "items": []
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "borkenpanzer-des-hueters",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 400,
+  "name": "Borkenpanzer des Hüters",
+  "kind": "ausruestung",
+  "description": "Gewachsen, nicht geschmiedet.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 10,
+    "requiredLevel": 8,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 156,
+    "stats": {
+      "staerke": 6,
+      "ausdauer": 4,
+      "wucht": 3
+    },
+    "armorType": "platte"
+  }
+}

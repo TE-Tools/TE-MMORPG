@@ -479,6 +479,9 @@ Erfahrung über Quests ab.
 | Akt | Kapitel (`story/`) | Gebiete | Dungeon / Raid |
 |---|---|---|---|
 | Prolog | `prolog-aldren` | Falkenrast, Graufichtenwald | Die Versunkene Pforte |
+| Prolog | `prolog-ezhari` | Asharra, Glutkessel | Das Aschenherz |
+| Prolog | `prolog-rhimen` | Velmhir, Frostkamm | Die Kalte Kammer |
+| Prolog | `prolog-velthari` | Lethwyn, Grünschleier | Der Dornenhort |
 | I | `akt1-hohe-mark`, `akt1-nebelhain`, `akt1-glutsteppe`, `akt1-eisenzinnen`, `akt1-finale` | Hohe Mark, Nebelhain, Glutsteppe, Eisenzinnen | Zollfeste, Wurzelgrab, Schweigendes Lager, Tiefe Esse; Raid **Die Kartenlose Warte** (10) |
 | II | `akt2-silbermark`, `akt2-tiefwald`, `akt2-tal-der-tausend-feuer`, `akt2-graue-tiefen`, `akt2-finale` | Silbermark, Tiefwald, Tal der tausend Feuer, Graue Tiefen | Sternkammer, Wurzelkrone, Glutgrotte, Königsschmiede; Raid **Die Halle des Stillen Rats** (10) |
 | III | `akt3-saelen`, `akt3-ondar`, `akt3-vel-karoth`, `akt3-finale` | Saelen, Ondar, Vel Karoth | Archiv von Saelen, Brutstätte, Saal des Beschlusses; Raid **Das Tor von Vel Karoth** (20) |
@@ -591,7 +594,7 @@ Wahrheit. So bleibt die Spannung bis Akt III.
   glühender Mähne, die Hitze lieben); darum passen Pferde, Zelte und Sippen in der Glutsteppe
   weiter. Die Rhimen bauen ihre Schmieden über die Lava der Grauen Tiefen, weil nur dort Metall
   schmilzt; Hitze ist für sie Gefahr und Mutprobe zugleich (Kessa Lavaschritt).
-- Noch zu tun: Startgebiete und Prologe der drei Völker als Daten (Gebiete, Quests, NPCs, Dungeon).
+- **Erledigt (29.11.2026):** Prologe der drei Völker als Daten (`prolog-ezhari`, `prolog-rhimen`, `prolog-velthari`): je Hauptort, Gebiet und Dungeon, 17–18 Quests Stufe 1–10, 7–8 NPCs, Kochrezept, Volk in `races/`. Jede Kette endet mit einer Einladung zu Halvard Esch am Brückenmarkt (Akt I).
 
 ## Zwischensequenzen (E18) – Entwurf 1, 28.11.2026
 

@@ -1,0 +1,29 @@
+{
+  "id": "dornenhort-heroisch",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Heroisch: Der Dornenhort",
+  "category": "dungeons",
+  "points": 15,
+  "description": "Besiege alle Bosse auf Heroisch: Der Dornenhort.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "dornenhort",
+      "boss": "der-moorvater",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "dornenhort",
+      "boss": "die-wurzelwache",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "dornenhort",
+      "boss": "die-welkende",
+      "difficulty": "heroisch"
+    }
+  ]
+}

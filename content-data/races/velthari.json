@@ -1,0 +1,12 @@
+{
+  "id": "velthari",
+  "contentVersion": 1,
+  "name": "Velthari",
+  "faction": "velthari",
+  "startZone": "lethwyn",
+  "classes": [
+    "krieger",
+    "priester"
+  ],
+  "description": "Das Naturvolk aus dem Grünschleier: aus Samen der Kronenbäume gewachsen, mit Rinde, Laub und Wurzeln. Kann jede Klasse spielen (E40); das Element ist Natur."
+}

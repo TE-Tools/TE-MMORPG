@@ -1,0 +1,13 @@
+{
+  "id": "kerron-pilzhand",
+  "contentVersion": 1,
+  "name": "Kerron Pilzhand",
+  "title": "Heiler von Lethwyn",
+  "zone": "lethwyn",
+  "roles": [
+    "questgeber",
+    "lehrer",
+    "wirt"
+  ],
+  "description": "Heilt mit Pilzen, Moos und Geduld. Führt das Gasthaus auf der unteren Ebene, wo es Pilzsuppe für alle gibt."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "moospilz",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 2,
+  "name": "Moospilz",
+  "kind": "material",
+  "description": "Ein fester, grüner Pilz. In der Suppe weich, in der Hand glitschig."
+}

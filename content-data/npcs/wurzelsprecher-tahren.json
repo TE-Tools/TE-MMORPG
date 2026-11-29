@@ -1,0 +1,11 @@
+{
+  "id": "wurzelsprecher-tahren",
+  "contentVersion": 1,
+  "name": "Wurzelsprecher Tahren",
+  "title": "Ältester von Lethwyn",
+  "zone": "lethwyn",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Der älteste Velthari der Stadt. Sein Laub ist silbern geworden, seine Rinde tief gefurcht. Er hört, was die Wurzeln der Kronenbäume einander sagen."
+}

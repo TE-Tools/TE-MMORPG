@@ -1,0 +1,34 @@
+{
+  "id": "das-lied-des-flusses",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-velthari",
+  "prerequisites": [
+    "hinter-dem-wasserfall"
+  ],
+  "name": "Das Lied des Flusses",
+  "level": 8,
+  "giver": "faela-wasserlied",
+  "turnIn": "faela-wasserlied",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "gruenschleier",
+      "place": "Obere Furt"
+    },
+    {
+      "type": "erreichen",
+      "zone": "gruenschleier",
+      "place": "Untere Furt"
+    }
+  ],
+  "text": {
+    "intro": "Geh zu den beiden Furten und hör dem Fluss zu. Sag mir, ob er dort dasselbe singt wie hier. Ich glaube, er singt von einem anderen Wald, der vor langer Zeit verging.",
+    "done": "Dasselbe Lied. Überall. Es ist kein Lied über Wasser. Es ist ein Lied über einen Samen, den man in fremde Erde legt."
+  },
+  "rewards": {
+    "xp": 2350,
+    "copper": 128,
+    "items": []
+  }
+}

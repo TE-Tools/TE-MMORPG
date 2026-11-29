@@ -1,0 +1,63 @@
+{
+  "id": "prolog-velthari",
+  "contentVersion": 1,
+  "name": "Prolog: Das Welken im Grünschleier",
+  "act": "prolog",
+  "race": "velthari",
+  "levelRange": [
+    1,
+    10
+  ],
+  "zones": [
+    "lethwyn",
+    "gruenschleier",
+    "dornenhort"
+  ],
+  "mainQuests": [
+    "erstes-laub",
+    "welkende-blueten",
+    "blaue-pilze",
+    "moorgeister",
+    "hinter-dem-wasserfall",
+    "was-die-wurzeln-wissen",
+    "die-verwurzelte-pforte",
+    "in-den-dornenhort",
+    "eine-einladung-unter-den-baeumen"
+  ],
+  "climaxDungeon": "dornenhort",
+  "chronicleHint": "Eine Inschrift der Pfortenbauer sagt: „Wir pflanzten euch, damit ihr hütet.“ Die Verwurzelte Pforte zeigt ein Ziel, das auf keiner Karte steht.",
+  "summary": "Im Grünschleier welken die Blüten, die Pilze leuchten blau, und die Moorgeister sind erwacht. Der Spieler folgt dem kranken Wasser bis hinter den Wasserfall und zur Verwurzelten Pforte, wo der erste Kronenbaum, die Welkende, von einem Riss verdreht wurde. Die Velthari erfahren, dass die Pfortenbauer sie als Hüter gepflanzt haben.",
+  "cutscenes": [
+    {
+      "id": "szene-erwachen-in-lethwyn",
+      "name": "Erwachen in Lethwyn",
+      "trigger": {
+        "type": "quest-angenommen",
+        "quest": "erstes-laub"
+      },
+      "group": false,
+      "summary": "Lichtstrahlen fallen durch das Laub auf die Ratsplattform. Der Charakter öffnet die Augen, sein junges Laub entfaltet sich. Tief unten zwischen den Wurzeln leuchtet ein Pilz blau."
+    },
+    {
+      "id": "szene-der-same-im-stein",
+      "name": "Der Same im Stein",
+      "trigger": {
+        "type": "quest-abgeschlossen",
+        "quest": "hinter-dem-wasserfall"
+      },
+      "group": false,
+      "summary": "Hinter dem Wasserfall streicht Faela über den Stein. Unter Moos erscheinen Zeichen der Pfortenbauer und ein eingeritzter Same, derselbe wie auf der Brust des Charakters."
+    },
+    {
+      "id": "szene-die-welkende",
+      "name": "Die letzte Wurzel",
+      "trigger": {
+        "type": "boss-besiegt",
+        "dungeon": "dornenhort",
+        "boss": "die-welkende"
+      },
+      "group": true,
+      "summary": "Die Welkende sinkt zusammen. Ihre Wurzeln lösen sich von der Pforte, und aus ihrem Stamm fällt ein einzelner Same. Dann flackert die Pforte auf und zeigt ein Ziel, das auf keiner Karte steht."
+    }
+  ]
+}

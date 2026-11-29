@@ -1,0 +1,11 @@
+{
+  "id": "sirwen-rankengang",
+  "contentVersion": 1,
+  "name": "Sirwen Rankengang",
+  "title": "Kundschafterin am Moor",
+  "zone": "gruenschleier",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Läuft über Äste und Ranken schneller als andere auf dem Boden. Beobachtet das Moor, seit die Moorgeister erwacht sind."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "brom-hollerbach",
+  "contentVersion": 1,
+  "name": "Brom Hollerbach",
+  "title": "Händler des Bundes der Brücke",
+  "zone": "gruenschleier",
+  "roles": [
+    "questgeber",
+    "haendler"
+  ],
+  "description": "Ein Mensch aus Aldren, der an der Händlerlichtung am Pass ein Lager des Bundes führt. Die Velthari lassen niemanden mit Eisen in den Wald, also wartet er hier."
+}

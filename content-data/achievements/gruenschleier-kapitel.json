@@ -1,0 +1,15 @@
+{
+  "id": "gruenschleier-kapitel",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Prolog: Das Welken im Grünschleier",
+  "category": "story",
+  "points": 10,
+  "description": "Schließe das Kapitel „Prolog: Das Welken im Grünschleier“ ab.",
+  "criteria": [
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "prolog-velthari"
+    }
+  ]
+}

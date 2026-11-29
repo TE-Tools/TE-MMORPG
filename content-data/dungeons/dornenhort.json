@@ -1,0 +1,142 @@
+{
+  "id": "dornenhort",
+  "contentVersion": 1,
+  "name": "Der Dornenhort",
+  "zone": "dornenhort",
+  "chapter": "prolog-velthari",
+  "groupSize": {
+    "min": 5,
+    "max": 5
+  },
+  "difficulties": [
+    "normal",
+    "heroisch"
+  ],
+  "bosses": [
+    {
+      "id": "der-moorvater",
+      "name": "Der Moorvater",
+      "story": "Der älteste Moorgeist, der die Gänge unter der Pforte geflutet hat. Er will das Wasser zur Pforte tragen, weil es dort nach Heimat riecht.",
+      "mechanics": [
+        {
+          "id": "schlammflut",
+          "name": "Schlammflut",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Wellen aus Schlamm laufen über markierte Bahnen; wer getroffen wird, ist durchnässt und verlangsamt (E32)."
+        },
+        {
+          "id": "irrlichtschwarm",
+          "name": "Irrlichtschwarm",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Irrlichter umkreisen einen Spieler; er muss sie zu den anderen ziehen, damit sie zerplatzen."
+        },
+        {
+          "id": "moordecke",
+          "name": "Moordecke",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Teile des Bodens versinken. Ranken (Natur) oder Frost machen sie wieder begehbar."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "moorvater-schild",
+          "irrlicht-kapuze",
+          "moorwaten-stiefel"
+        ],
+        "heroisch": [
+          "moorvater-schild-heroisch",
+          "irrlicht-kapuze-heroisch",
+          "moorwaten-stiefel-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "die-wurzelwache",
+      "name": "Die Wurzelwache",
+      "story": "Ein Steinwächter der Pfortenbauer, vollständig von Wurzeln durchwachsen. Stein und Holz kämpfen in ihm gegeneinander.",
+      "mechanics": [
+        {
+          "id": "steinwurzelschlag",
+          "name": "Steinwurzelschlag",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Schwerer Schlag auf den Tank; Abwehrfähigkeit nötig."
+        },
+        {
+          "id": "wurzelfelder",
+          "name": "Wurzelfelder",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Wurzeln brechen an markierten Stellen auf und halten fest (umrankt). Feuer verbrennt sie sofort."
+        },
+        {
+          "id": "zwei-haelften",
+          "name": "Zwei Hälften",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Bei 50 % zerfällt die Wache in Stein und Holz. Beide müssen fast gleichzeitig fallen, sonst wächst die andere Hälfte nach."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "wurzelwache-helm",
+          "rankenklinge",
+          "ring-des-keimenden-samens"
+        ],
+        "heroisch": [
+          "wurzelwache-helm-heroisch",
+          "rankenklinge-heroisch",
+          "ring-des-keimenden-samens-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "die-welkende",
+      "name": "Die Welkende",
+      "story": "Der erste Kronenbaum, den die Pfortenbauer hier pflanzten, damit er die Pforte hütet. 800 Jahre hielt sie die Pforte mit ihren Wurzeln. Jetzt hat ein Riss sie verdreht: Sie will die Velthari zur Pforte führen, zu einem Wald, aus dem ihr Same einst kam und der nicht mehr ist.",
+      "mechanics": [
+        {
+          "id": "welke",
+          "name": "Welke",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Kreise, in denen das Laub verdorrt; wer darin steht, nimmt Schaden über Zeit."
+        },
+        {
+          "id": "ruf-des-alten-waldes",
+          "name": "Ruf des alten Waldes",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Langer Zauber, der einen Spieler umrankt und zur Pforte zieht. Unterbrechen."
+        },
+        {
+          "id": "letzte-bluete",
+          "name": "Die letzte Blüte",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Bei 25 % öffnet sie eine Blüte, die alle Spieler heilt, die darin stehen, aber auch sie selbst. Wer die Blüte mit Feuer oder Frost zerstört, beendet die Heilung."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "stab-der-welkenden",
+          "schultern-aus-kronenholz",
+          "gewand-des-ersten-laubs",
+          "herz-des-ersten-baums"
+        ],
+        "heroisch": [
+          "stab-der-welkenden-heroisch",
+          "schultern-aus-kronenholz-heroisch",
+          "gewand-des-ersten-laubs-heroisch",
+          "herz-des-ersten-baums-heroisch"
+        ],
+        "mythisch": []
+      }
+    }
+  ]
+}

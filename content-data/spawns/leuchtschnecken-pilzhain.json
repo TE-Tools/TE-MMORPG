@@ -1,0 +1,14 @@
+{
+  "id": "leuchtschnecken-pilzhain",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "gruenschleier",
+  "creature": "leuchtschnecke",
+  "position": {
+    "x": -400,
+    "y": -600,
+    "z": 15
+  },
+  "count": 10,
+  "wanderRadius": 110
+}

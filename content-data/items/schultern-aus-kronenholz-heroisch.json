@@ -1,0 +1,26 @@
+{
+  "id": "schultern-aus-kronenholz-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 1040,
+  "name": "Schulterstücke aus Kronenholz (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Rinde, so alt wie Lethwyn. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 12,
+    "requiredLevel": 10,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 142,
+    "stats": {
+      "staerke": 5,
+      "ausdauer": 6,
+      "standfestigkeit": 2
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "schultern-aus-kronenholz"
+}

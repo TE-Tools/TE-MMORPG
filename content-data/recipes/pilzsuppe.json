@@ -1,0 +1,32 @@
+{
+  "id": "pilzsuppe",
+  "contentVersion": 1,
+  "name": "Pilzsuppe",
+  "profession": "kochen",
+  "skill": 1,
+  "skillColors": {
+    "orange": 1,
+    "gelb": 15,
+    "gruen": 30,
+    "grau": 45
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "kerron-pilzhand"
+  },
+  "ingredients": [
+    {
+      "item": "moospilz",
+      "count": 2
+    },
+    {
+      "item": "quellwasser",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "pilzsuppe",
+    "count": 1
+  },
+  "station": "Kochstelle im Gasthaus von Lethwyn oder ein Lagerfeuer"
+}

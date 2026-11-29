@@ -1,0 +1,38 @@
+{
+  "id": "in-den-dornenhort",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-velthari",
+  "prerequisites": [
+    "die-verwurzelte-pforte"
+  ],
+  "name": "In den Dornenhort",
+  "level": 10,
+  "giver": "wurzelsprecher-tahren",
+  "turnIn": "wurzelsprecher-tahren",
+  "objectives": [
+    {
+      "type": "dungeon-betreten",
+      "dungeon": "dornenhort"
+    }
+  ],
+  "text": {
+    "intro": "Unter der Pforte wächst etwas, das unseren Wald krank macht. Nimm Gefährten mit, auch Fremde, wenn sie kommen. Und bring mir zurück, was du dort findest, auch wenn es eine Wahrheit ist.",
+    "done": "Die Welkende war einer von uns. Der erste Kronenbaum, den die Pfortenbauer hier pflanzten, damit er die Pforte hütet. Sie pflanzten uns, damit wir hüten. … Ich habe gewusst, dass die Lieder etwas verschweigen. Ich wollte nur nicht wissen, was."
+  },
+  "rewards": {
+    "xp": 4400,
+    "copper": 300,
+    "items": [],
+    "choice": [
+      {
+        "item": "borkenpanzer-des-hueters",
+        "count": 1
+      },
+      {
+        "item": "kapuze-aus-silberlaub",
+        "count": 1
+      }
+    ]
+  }
+}

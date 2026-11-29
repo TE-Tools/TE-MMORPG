@@ -1,0 +1,39 @@
+{
+  "id": "welkende-blueten",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-velthari",
+  "prerequisites": [
+    "erstes-laub"
+  ],
+  "name": "Welkende Blüten",
+  "level": 2,
+  "giver": "kerron-pilzhand",
+  "turnIn": "aelin-moosweg",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "gruenschleier",
+      "place": "Lichtung der Blüten"
+    },
+    {
+      "type": "toeten",
+      "creature": "welkling",
+      "count": 6
+    },
+    {
+      "type": "sammeln",
+      "item": "welkes-bluetenblatt",
+      "count": 4
+    }
+  ],
+  "text": {
+    "intro": "Aelin auf der Blütenlichtung sagt, ihre Blüten welken an einem einzigen Tag. Und aus dem welken Laub kriechen kleine Wesen. Hilf ihr. Ohne ihre Blüten kann ich niemanden heilen.",
+    "done": "Asche. Die Blätter riechen nach Asche, aber hier hat nichts gebrannt. Und nach etwas, das ich nicht kenne. Kalt, wie Stein unter Wasser."
+  },
+  "rewards": {
+    "xp": 900,
+    "copper": 12,
+    "items": []
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "kerron-pilzhand",
+  "contentVersion": 1,
+  "npc": "kerron-pilzhand",
+  "greetings": [
+    {
+      "text": "Setz dich, iss etwas. Pilzsuppe heilt fast alles, außer Ungeduld."
+    },
+    {
+      "text": "Du kochst schon besser als die meisten Schösslinge. Gut. Ein Heiler, der nicht kochen kann, ist nur halb.",
+      "when": {
+        "after": [
+          "pilzsuppe"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die Pilze im Hain leuchten blau statt grün. Ich habe einen gegessen. Ich habe danach von einem Himmel geträumt, der nicht unserer ist. Iss keinen."
+    },
+    {
+      "text": "Die Menschen am Pass bringen Brot aus Korn. Das Korn wächst auf Feldern, die sie mit Eisen pflügen. Ich verstehe nicht, wie sie damit leben."
+    }
+  ]
+}

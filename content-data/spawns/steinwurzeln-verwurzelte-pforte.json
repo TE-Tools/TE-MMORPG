@@ -1,0 +1,14 @@
+{
+  "id": "steinwurzeln-verwurzelte-pforte",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "gruenschleier",
+  "creature": "steinwurzel",
+  "position": {
+    "x": -600,
+    "y": 600,
+    "z": 40
+  },
+  "count": 5,
+  "wanderRadius": 100
+}

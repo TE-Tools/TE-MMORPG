@@ -1,0 +1,27 @@
+{
+  "id": "pilze-fuer-kerron",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-velthari",
+  "prerequisites": [],
+  "name": "Pilze für Kerron",
+  "level": 1,
+  "giver": "kerron-pilzhand",
+  "turnIn": "kerron-pilzhand",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "moospilz",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Die Moospilze wachsen am Fuß jedes Riesenbaums. Bring mir eine Handvoll. Dann zeige ich dir das einzige Rezept, das ein Velthari wirklich braucht.",
+    "done": "Schön fest. Komm an die Kochstelle."
+  },
+  "rewards": {
+    "xp": 300,
+    "copper": 2,
+    "items": []
+  }
+}

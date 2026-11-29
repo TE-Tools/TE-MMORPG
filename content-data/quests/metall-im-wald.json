@@ -1,0 +1,28 @@
+{
+  "id": "metall-im-wald",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-velthari",
+  "prerequisites": [
+    "was-die-wurzeln-wissen"
+  ],
+  "name": "Metall im Wald",
+  "level": 9,
+  "giver": "aelin-moosweg",
+  "turnIn": "brom-hollerbach",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "brom-hollerbach"
+    }
+  ],
+  "text": {
+    "intro": "Brom hat mir einen Brief geschickt, auf Blatt geschrieben statt auf Papier. Er fragt, ob ich auf die Händlerlichtung komme. Sag ihm … sag ihm ja. Aber ohne Eisen.",
+    "done": "Sie kommt? Ohne Eisen, natürlich. Ich habe sogar meine Gürtelschnalle ausgetauscht. Sag ihr, ich warte unter dem Blätterdach."
+  },
+  "rewards": {
+    "xp": 2650,
+    "copper": 162,
+    "items": []
+  }
+}

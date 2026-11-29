@@ -1,0 +1,11 @@
+{
+  "id": "faela-wasserlied",
+  "contentVersion": 1,
+  "name": "Faela Wasserlied",
+  "title": "Hüterin des Wasserfalls",
+  "zone": "gruenschleier",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Wacht am großen Wasserfall und singt dem Fluss. Sie glaubt, dass das Wasser alles weiß, was im Wald je geschehen ist."
+}

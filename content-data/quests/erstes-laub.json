@@ -1,0 +1,31 @@
+{
+  "id": "erstes-laub",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-velthari",
+  "prerequisites": [],
+  "name": "Erstes Laub",
+  "level": 1,
+  "giver": "wurzelsprecher-tahren",
+  "turnIn": "kerron-pilzhand",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "lethwyn",
+      "place": "Ratsplattform"
+    },
+    {
+      "type": "sprechen",
+      "npc": "kerron-pilzhand"
+    }
+  ],
+  "text": {
+    "intro": "Du bist aufgewacht, Schössling, und dein Laub ist noch weich. Etwas stimmt nicht im Wald. Geh hinunter zu Kerron. Wer in Lethwyn wissen will, was los ist, fragt den, der die Suppe kocht.",
+    "done": "Tahren schickt dich? Dann hören die Wurzeln wieder etwas. Iss zuerst. Dann erzähle ich dir, was die Leute an meinem Tisch flüstern."
+  },
+  "rewards": {
+    "xp": 450,
+    "copper": 3,
+    "items": []
+  }
+}

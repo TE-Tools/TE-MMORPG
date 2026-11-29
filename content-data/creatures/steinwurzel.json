@@ -1,0 +1,42 @@
+{
+  "id": "steinwurzel",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "knarren",
+    "wurzeln",
+    "stillstehen"
+  ],
+  "loot": [
+    {
+      "item": "steinsplitter-mit-zeichen",
+      "chance": 0.4,
+      "quest": "hinter-dem-wasserfall"
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "item": "amethyst-splitter-3",
+      "chance": 0.45
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "amethyst-splitter-2",
+      "chance": 0.06
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "amethyst-splitter-1",
+      "chance": 0.005
+    }
+  ],
+  "name": "Steinwurzel",
+  "levelRange": [
+    7,
+    9
+  ],
+  "behavior": "revierhaft",
+  "description": "Wurzelwesen, die sich um alte Steine der Pfortenbauer gewickelt haben und mit ihnen verwachsen sind."
+}

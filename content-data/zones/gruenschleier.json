@@ -1,0 +1,12 @@
+{
+  "id": "gruenschleier",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Der Grünschleier",
+  "kind": "offen",
+  "levelRange": [
+    1,
+    10
+  ],
+  "description": "Ein alter, feuchter Riesenwald auf sanften Hügeln, mit Fluss, Wasserfall, Moor, einer Blütenlichtung und einem Hain aus leuchtenden Pilzen."
+}

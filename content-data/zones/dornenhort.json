@@ -1,0 +1,12 @@
+{
+  "id": "dornenhort",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Der Dornenhort",
+  "kind": "dungeon",
+  "levelRange": [
+    8,
+    10
+  ],
+  "description": "Ein überwucherter Hügel der Pfortenbauer um die Verwurzelte Pforte. Wurzeln haben die Gänge gesprengt und neue gegraben."
+}

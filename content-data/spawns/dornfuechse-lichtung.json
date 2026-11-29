@@ -1,0 +1,14 @@
+{
+  "id": "dornfuechse-lichtung",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "gruenschleier",
+  "creature": "dornfuchs",
+  "position": {
+    "x": -450,
+    "y": 80,
+    "z": 20
+  },
+  "count": 7,
+  "wanderRadius": 120
+}

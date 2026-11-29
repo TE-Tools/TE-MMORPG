@@ -1,0 +1,9 @@
+{
+  "id": "lethwyn-brueckenmarkt",
+  "contentVersion": 1,
+  "name": "Teleport zum Brückenmarkt",
+  "npc": "lisan-blattkreis",
+  "from": "lethwyn",
+  "to": "hohe-mark",
+  "costCopper": 50
+}

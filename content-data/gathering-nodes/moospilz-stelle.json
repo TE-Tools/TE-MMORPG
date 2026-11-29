@@ -1,0 +1,19 @@
+{
+  "id": "moospilz-stelle",
+  "contentVersion": 1,
+  "name": "Moospilze",
+  "profession": "kraeuterkunde",
+  "skill": 1,
+  "zone": "gruenschleier",
+  "yields": [
+    {
+      "item": "moospilz",
+      "min": 1,
+      "max": 2,
+      "chance": 1
+    }
+  ],
+  "respawnSeconds": 120,
+  "count": 24,
+  "positions": []
+}

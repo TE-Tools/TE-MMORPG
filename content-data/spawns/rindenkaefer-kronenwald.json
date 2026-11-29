@@ -1,0 +1,14 @@
+{
+  "id": "rindenkaefer-kronenwald",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "gruenschleier",
+  "creature": "rindenkaefer",
+  "position": {
+    "x": 150,
+    "y": -200,
+    "z": 10
+  },
+  "count": 10,
+  "wanderRadius": 110
+}

@@ -1,0 +1,40 @@
+{
+  "id": "welkling",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "rascheln",
+    "welken",
+    "zucken"
+  ],
+  "loot": [
+    {
+      "item": "welkes-bluetenblatt",
+      "chance": 0.6,
+      "quest": "welkende-blueten"
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "item": "amethyst-splitter-3",
+      "chance": 0.3
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "amethyst-splitter-2",
+      "chance": 0.03
+    }
+  ],
+  "name": "Welkling",
+  "levelRange": [
+    3,
+    5
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 1,
+    "max": 2
+  },
+  "description": "Kleine Pflanzenwesen aus welkem Laub, die aus der Blütenlichtung kriechen. Wo sie gehen, verdorrt das Gras."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "lisan-blattkreis",
+  "contentVersion": 1,
+  "name": "Lisan Blattkreis",
+  "title": "Kreismagier der oberen Ebene",
+  "zone": "lethwyn",
+  "roles": [
+    "teleporter"
+  ],
+  "description": "Einer der wenigen Velthari, die Teleportkreise ziehen. Seine Kreise bestehen aus Blättern, die sich im Wind drehen. Der Rat sieht das nicht gern."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "herz-des-ersten-baums",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "name": "Herz des ersten Baums",
+  "kind": "ausruestung",
+  "description": "Ein harter Kern aus Holz, der warm ist.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 10,
+    "requiredLevel": 8,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 4,
+      "wucht": 2,
+      "eile": 2
+    }
+  }
+}

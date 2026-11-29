@@ -1,0 +1,25 @@
+{
+  "id": "irrlicht-kapuze",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "name": "Irrlichtkapuze",
+  "kind": "ausruestung",
+  "description": "Nachts leuchtet sie ein wenig.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 10,
+    "requiredLevel": 8,
+    "classes": [
+      "priester"
+    ],
+    "armor": 28,
+    "stats": {
+      "intellekt": 6,
+      "ausdauer": 4,
+      "eile": 3
+    },
+    "armorType": "stoff"
+  }
+}

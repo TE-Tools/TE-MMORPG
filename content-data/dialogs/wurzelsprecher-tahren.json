@@ -1,0 +1,34 @@
+{
+  "id": "wurzelsprecher-tahren",
+  "contentVersion": 1,
+  "npc": "wurzelsprecher-tahren",
+  "greetings": [
+    {
+      "text": "Wir sind nicht geboren worden. Wir sind gewachsen. Das dauert länger, hält aber auch. Was führt dich zu mir, Schössling?"
+    },
+    {
+      "text": "Die Blüten welken nicht mehr. Aber die Wurzeln flüstern weiter.",
+      "when": {
+        "after": [
+          "welkende-blueten"
+        ]
+      }
+    },
+    {
+      "text": "Der Gang hinter dem Wasserfall … Ich habe davon geträumt, als ich noch ein Same war.",
+      "when": {
+        "after": [
+          "hinter-dem-wasserfall"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die Kronenbäume sind älter als Lethwyn. Die Lieder sagen, jemand habe ihre Samen hierher getragen. Die Lieder sagen nicht, wer."
+    },
+    {
+      "text": "Metall auf der Haut stört die Wurzeln. Pforten stören die ganze Welt. Darum meiden wir beides."
+    }
+  ]
+}

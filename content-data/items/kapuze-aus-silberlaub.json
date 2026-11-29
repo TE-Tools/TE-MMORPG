@@ -1,0 +1,25 @@
+{
+  "id": "kapuze-aus-silberlaub",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 400,
+  "name": "Kapuze aus Silberlaub",
+  "kind": "ausruestung",
+  "description": "Aus Tahrens eigenem Laub geflochten.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 10,
+    "requiredLevel": 8,
+    "classes": [
+      "priester"
+    ],
+    "armor": 28,
+    "stats": {
+      "intellekt": 5,
+      "ausdauer": 3,
+      "willenskraft": 3
+    },
+    "armorType": "stoff"
+  }
+}

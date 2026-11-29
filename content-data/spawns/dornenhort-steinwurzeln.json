@@ -1,0 +1,14 @@
+{
+  "id": "dornenhort-steinwurzeln",
+  "contentVersion": 1,
+  "respawnSeconds": 7200,
+  "zone": "dornenhort",
+  "creature": "steinwurzel",
+  "position": {
+    "x": 25,
+    "y": 85,
+    "z": -15
+  },
+  "count": 4,
+  "wanderRadius": 10
+}

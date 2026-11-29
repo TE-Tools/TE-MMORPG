@@ -1,0 +1,23 @@
+{
+  "id": "faela-wasserlied",
+  "contentVersion": 1,
+  "npc": "faela-wasserlied",
+  "greetings": [
+    {
+      "text": "Hörst du es? Das Wasser singt anders seit dem Frühling. Tiefer. Als käme es von weiter her."
+    },
+    {
+      "text": "Der Gang ist offen. Ich wünschte, er wäre zu geblieben.",
+      "when": {
+        "after": [
+          "hinter-dem-wasserfall"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Hinter dem Wasserfall ist Stein, der nicht wächst. Glatter, kalter Stein. Ich habe ihn als Kind berührt und mich drei Tage nicht getraut, darüber zu reden."
+    }
+  ]
+}

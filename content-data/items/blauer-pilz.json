@@ -1,0 +1,10 @@
+{
+  "id": "blauer-pilz",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 0,
+  "name": "Blau leuchtender Pilz",
+  "kind": "quest",
+  "description": "Leuchtet blau statt grün. Kerron sagt: nicht essen."
+}

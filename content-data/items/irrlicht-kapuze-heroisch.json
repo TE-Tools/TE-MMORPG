@@ -1,0 +1,26 @@
+{
+  "id": "irrlicht-kapuze-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 1040,
+  "name": "Irrlichtkapuze (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Nachts leuchtet sie ein wenig. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 12,
+    "requiredLevel": 10,
+    "classes": [
+      "priester"
+    ],
+    "armor": 32,
+    "stats": {
+      "intellekt": 7,
+      "ausdauer": 5,
+      "eile": 4
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "irrlicht-kapuze"
+}

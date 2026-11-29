@@ -1,0 +1,32 @@
+{
+  "id": "eine-einladung-unter-den-baeumen",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-velthari",
+  "prerequisites": [
+    "in-den-dornenhort"
+  ],
+  "name": "Eine Einladung unter den Bäumen",
+  "level": 10,
+  "giver": "brom-hollerbach",
+  "turnIn": "halvard-esch",
+  "objectives": [
+    {
+      "type": "teleportieren",
+      "teleport": "lethwyn-brueckenmarkt"
+    },
+    {
+      "type": "sprechen",
+      "npc": "halvard-esch"
+    }
+  ],
+  "text": {
+    "intro": "Lioren hat geantwortet: Überall flackern Pforten, in Falkenrast, im Glutkessel, im Frostkamm und hier. Und alle zeigen dasselbe Ziel, das auf keiner Karte steht. Der Bund lädt alle, die das gesehen haben, an den Brückenmarkt ein. Lisan dreht dir einen Kreis aus Laub.",
+    "done": "Eine Velthari! Keine Sorge, die Nägel in der Wand sind aus Holz, ich habe sie extra austauschen lassen. Willkommen auf der einzigen Brücke, die noch steht. Brom hat mir alles geschrieben."
+  },
+  "rewards": {
+    "xp": 4400,
+    "copper": 300,
+    "items": []
+  }
+}

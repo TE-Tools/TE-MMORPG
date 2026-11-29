@@ -1,0 +1,46 @@
+{
+  "id": "gruenschleier-erkunden",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Entdecker: Das Welken im Grünschleier",
+  "category": "erkundung",
+  "points": 10,
+  "description": "Entdecke alle Orte im Kapitel „Prolog: Das Welken im Grünschleier“.",
+  "criteria": [
+    {
+      "type": "gebiet-entdecken",
+      "zone": "gruenschleier",
+      "place": "Lichtung der Blüten"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "gruenschleier",
+      "place": "Pilzhain"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "gruenschleier",
+      "place": "Moor"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "gruenschleier",
+      "place": "Wasserfall"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "gruenschleier",
+      "place": "Händlerlichtung"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "gruenschleier",
+      "place": "Obere Furt"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "gruenschleier",
+      "place": "Verwurzelte Pforte"
+    }
+  ]
+}

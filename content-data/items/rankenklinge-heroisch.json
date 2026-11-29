@@ -1,0 +1,35 @@
+{
+  "id": "rankenklinge-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 1040,
+  "name": "Rankenklinge (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Eine Klinge aus Holz, härter als Eisen. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 12,
+    "requiredLevel": 10,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 10,
+      "ausdauer": 6,
+      "wucht": 4
+    },
+    "weapon": {
+      "min": 38,
+      "max": 57,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "wurzelstein",
+      "text": "Blocken und Parieren erzeugen 2 s lang einen kleinen Rindenschild."
+    }
+  },
+  "heroicOf": "rankenklinge"
+}

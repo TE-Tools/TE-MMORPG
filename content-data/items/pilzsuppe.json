@@ -1,0 +1,10 @@
+{
+  "id": "pilzsuppe",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 6,
+  "name": "Pilzsuppe",
+  "kind": "nahrung",
+  "description": "Kerrons Rezept. Wärmt, sättigt und schmeckt nach Wald."
+}

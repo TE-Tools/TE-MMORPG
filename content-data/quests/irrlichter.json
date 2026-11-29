@@ -1,0 +1,34 @@
+{
+  "id": "irrlichter",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-velthari",
+  "prerequisites": [
+    "moorgeister"
+  ],
+  "name": "Irrlichter",
+  "level": 6,
+  "giver": "sirwen-rankengang",
+  "turnIn": "sirwen-rankengang",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "gruenschleier",
+      "place": "Irrlichtbulten"
+    },
+    {
+      "type": "erreichen",
+      "zone": "gruenschleier",
+      "place": "Tiefer Tümpel"
+    }
+  ],
+  "text": {
+    "intro": "Nachts zeigen die Irrlichter im Moor einen Weg. Früher führten sie zu den sicheren Stellen. Jetzt führen sie woandershin. Folge ihnen, aber nur bis zum Tümpel.",
+    "done": "Sie zeigen nach Norden. Zum Wasserfall, und dahinter. Das Moor will uns etwas sagen. Ich höre nur nicht, was."
+  },
+  "rewards": {
+    "xp": 1750,
+    "copper": 72,
+    "items": []
+  }
+}

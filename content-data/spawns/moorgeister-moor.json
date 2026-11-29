@@ -1,0 +1,14 @@
+{
+  "id": "moorgeister-moor",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "gruenschleier",
+  "creature": "erwachter-moorgeist",
+  "position": {
+    "x": 550,
+    "y": -500,
+    "z": -3
+  },
+  "count": 8,
+  "wanderRadius": 130
+}

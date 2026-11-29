@@ -1,0 +1,26 @@
+{
+  "id": "gewand-des-ersten-laubs-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 1040,
+  "name": "Gewand des ersten Laubs (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Blätter einer Form, die es im Grünschleier sonst nicht gibt. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 12,
+    "requiredLevel": 10,
+    "classes": [
+      "priester"
+    ],
+    "armor": 36,
+    "stats": {
+      "intellekt": 8,
+      "ausdauer": 6,
+      "eile": 5
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "gewand-des-ersten-laubs"
+}

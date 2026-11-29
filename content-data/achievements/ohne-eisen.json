@@ -1,0 +1,15 @@
+{
+  "id": "ohne-eisen",
+  "contentVersion": 1,
+  "hidden": true,
+  "name": "Ohne Eisen",
+  "category": "quests",
+  "points": 5,
+  "description": "Bring Aelin und Brom unter dem Blätterdach zusammen.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "metall-im-wald"
+    }
+  ]
+}

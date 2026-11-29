@@ -1,0 +1,26 @@
+{
+  "id": "brom-hollerbach",
+  "contentVersion": 1,
+  "npc": "brom-hollerbach",
+  "greetings": [
+    {
+      "text": "Ah, ein Velthari, der mich ansieht, statt durch mich hindurch. Setz dich. Mein Hocker ist aus Holz, versprochen."
+    },
+    {
+      "text": "Ich habe Lioren geschrieben, der Gelehrten aus dem Nebelhain. Sie ist auch eine Velthari, aber eine, die Fragen stellt.",
+      "when": {
+        "after": [
+          "was-die-wurzeln-wissen"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Im Nebelhain im Osten gibt es Velthari, die mit Menschen handeln. Vielleicht seid ihr Verwandte, die sich nicht mehr kennen."
+    },
+    {
+      "text": "Am Brückenmarkt in der Hohen Mark sitzen alle Völker an einem Tisch. Die Velthari sitzen dort meistens draußen, weil drinnen Nägel in den Wänden sind."
+    }
+  ]
+}

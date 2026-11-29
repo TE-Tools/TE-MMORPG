@@ -1,0 +1,50 @@
+{
+  "id": "gruenschleier-nebenquests",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Schössling des Grünschleiers",
+  "category": "quests",
+  "points": 10,
+  "description": "Schließe alle Nebenquests im Kapitel „Prolog: Das Welken im Grünschleier“ ab.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "pilze-fuer-kerron"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "pilzsuppe"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "blaetter-fuer-die-daecher"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "dornfuechse"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "schnecken-im-hain"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "irrlichter"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "nagel-aus-holz"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "das-lied-des-flusses"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "metall-im-wald"
+    }
+  ],
+  "reward": {
+    "title": "Schössling des Grünschleiers"
+  }
+}

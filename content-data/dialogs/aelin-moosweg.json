@@ -1,0 +1,23 @@
+{
+  "id": "aelin-moosweg",
+  "contentVersion": 1,
+  "npc": "aelin-moosweg",
+  "greetings": [
+    {
+      "text": "Sieh dir das an. Gestern blühten sie noch. Heute riechen sie nach Asche."
+    },
+    {
+      "text": "Sie blühen wieder. Nicht alle, aber genug.",
+      "when": {
+        "after": [
+          "welkende-blueten"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Ich habe einmal einen Ezhari gesehen, am Rand des Waldes. Er hat nichts angezündet. Ich habe ihn trotzdem nicht in den Wald gelassen. Das bereue ich manchmal."
+    }
+  ]
+}

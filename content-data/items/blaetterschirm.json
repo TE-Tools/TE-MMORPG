@@ -1,0 +1,10 @@
+{
+  "id": "blaetterschirm",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 3,
+  "name": "Blätterschirm",
+  "kind": "material",
+  "description": "Große Blätter von den Rücken der Rindenkäfer. Die Velthari machen daraus Dächer."
+}

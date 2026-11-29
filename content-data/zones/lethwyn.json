@@ -1,0 +1,12 @@
+{
+  "id": "lethwyn",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Lethwyn",
+  "kind": "stadt",
+  "levelRange": [
+    1,
+    10
+  ],
+  "description": "Stadt der Velthari in sieben Kronenbäumen: Plattformen auf 12, 25 und 40 m Höhe, Hängebrücken, Wendeltreppen um die Stämme, am Boden Kräutergärten zwischen den Wurzeln."
+}

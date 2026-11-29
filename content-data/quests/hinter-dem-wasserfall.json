@@ -1,0 +1,39 @@
+{
+  "id": "hinter-dem-wasserfall",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-velthari",
+  "prerequisites": [
+    "moorgeister"
+  ],
+  "name": "Hinter dem Wasserfall",
+  "level": 7,
+  "giver": "sirwen-rankengang",
+  "turnIn": "faela-wasserlied",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "gruenschleier",
+      "place": "Wasserfall"
+    },
+    {
+      "type": "toeten",
+      "creature": "steinwurzel",
+      "count": 5
+    },
+    {
+      "type": "sammeln",
+      "item": "steinsplitter-mit-zeichen",
+      "count": 1
+    }
+  ],
+  "text": {
+    "intro": "Hinter dem Wasserfall liegt ein Gang aus Stein, der nicht wächst. Wurzelwesen haben sich darum gewickelt. Geh hin, und sei leise. Faela mag keinen Lärm am Wasser.",
+    "done": "Ein Same. Jemand hat einen Samen in den Stein geritzt, neben die Zeichen der Pfortenbauer. Unseren Samen, den Samen der Kronenbäume. Bring das Tahren. Und dann dem Menschen am Pass, er kennt Leute, die so etwas lesen."
+  },
+  "rewards": {
+    "xp": 3050,
+    "copper": 147,
+    "items": []
+  }
+}

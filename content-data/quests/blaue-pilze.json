@@ -1,0 +1,34 @@
+{
+  "id": "blaue-pilze",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-velthari",
+  "prerequisites": [
+    "welkende-blueten"
+  ],
+  "name": "Blaue Pilze",
+  "level": 4,
+  "giver": "aelin-moosweg",
+  "turnIn": "kerron-pilzhand",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "gruenschleier",
+      "place": "Pilzhain"
+    },
+    {
+      "type": "sammeln",
+      "item": "blauer-pilz",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Der Geruch kommt von Süden, aus dem Pilzhain. Kerron sagt, dort leuchten die Pilze blau. Bring ihm welche. Aber iss keinen, egal wie hungrig du bist.",
+    "done": "Blau. Wie das Licht, das die Menschen in Falkenrast nachts über ihrer Ruine sehen, sagt Brom. Etwas ist durch den Boden gekommen. Und es wandert mit dem Wasser."
+  },
+  "rewards": {
+    "xp": 1750,
+    "copper": 48,
+    "items": []
+  }
+}

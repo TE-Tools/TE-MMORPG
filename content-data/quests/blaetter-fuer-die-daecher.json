@@ -1,0 +1,27 @@
+{
+  "id": "blaetter-fuer-die-daecher",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-velthari",
+  "prerequisites": [],
+  "name": "Blätter für die Dächer",
+  "level": 3,
+  "giver": "wurzelsprecher-tahren",
+  "turnIn": "wurzelsprecher-tahren",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "blaetterschirm",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Der Regen kommt, und die Dächer der unteren Ebene sind löchrig. Die Rindenkäfer tragen die besten Blätter auf dem Rücken. Sie werfen sie ab, wenn man sie ärgert. Ärgere sie, aber nur ein bisschen.",
+    "done": "Gute Blätter. Morgen sind die Dächer dicht. Du siehst, Schössling: Eine Stadt im Baum ist nie fertig."
+  },
+  "rewards": {
+    "xp": 900,
+    "copper": 18,
+    "items": []
+  }
+}

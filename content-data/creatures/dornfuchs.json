@@ -1,0 +1,36 @@
+{
+  "id": "dornfuchs",
+  "contentVersion": 1,
+  "activity": "nacht",
+  "idleActions": [
+    "schleichen",
+    "lauschen",
+    "graben"
+  ],
+  "loot": [
+    {
+      "item": "welkes-bluetenblatt",
+      "chance": 0.5,
+      "quest": "welkende-blueten"
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "item": "amethyst-splitter-3",
+      "chance": 0.3
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "amethyst-splitter-2",
+      "chance": 0.03
+    }
+  ],
+  "name": "Dornfuchs",
+  "levelRange": [
+    2,
+    4
+  ],
+  "behavior": "revierhaft",
+  "description": "Füchse mit dornigem Fell. Seit die Blüten welken, sind sie gereizt und beißen alles, was sich der Lichtung nähert."
+}

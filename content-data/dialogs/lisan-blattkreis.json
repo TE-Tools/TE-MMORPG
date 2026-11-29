@@ -1,0 +1,11 @@
+{
+  "id": "lisan-blattkreis",
+  "contentVersion": 1,
+  "npc": "lisan-blattkreis",
+  "greetings": [
+    {
+      "text": "Ein Kreis aus Laub. Tritt hinein. Wenn der Wind dreht, bist du woanders."
+    }
+  ],
+  "rumors": []
+}

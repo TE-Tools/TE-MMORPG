@@ -1,0 +1,26 @@
+{
+  "id": "moorwaten-stiefel-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 1040,
+  "name": "Moorwatstiefel (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Aus Rinde, wasserdicht. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "fuesse",
+    "itemLevel": 12,
+    "requiredLevel": 10,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 124,
+    "stats": {
+      "staerke": 6,
+      "ausdauer": 4,
+      "wucht": 2
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "moorwaten-stiefel"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "aelin-moosweg",
+  "contentVersion": 1,
+  "name": "Aelin Moosweg",
+  "title": "Gärtnerin der Blütenlichtung",
+  "zone": "gruenschleier",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Pflegt die Blütenlichtung im Westen, deren Blüten die Heiler von Lethwyn brauchen. Ihr Laub ist hellgrün und voller kleiner Blüten."
+}

@@ -1,0 +1,29 @@
+{
+  "id": "pilzsuppe",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-velthari",
+  "prerequisites": [
+    "pilze-fuer-kerron"
+  ],
+  "name": "Pilzsuppe",
+  "level": 2,
+  "giver": "kerron-pilzhand",
+  "turnIn": "kerron-pilzhand",
+  "objectives": [
+    {
+      "type": "herstellen",
+      "recipe": "pilzsuppe",
+      "count": 3
+    }
+  ],
+  "text": {
+    "intro": "Zwei Pilze, ein Becher Quellwasser, langsam warm werden lassen. Nicht kochen, nur warm. Feuer ist gefährlich im Wald, also nur an der Kochstelle oder einem gut bewachten Lagerfeuer. Mach drei.",
+    "done": "Riecht nach Wald. Gut. Jetzt kannst du jemanden heilen, der hungrig ist. Das ist die halbe Heilkunst."
+  },
+  "rewards": {
+    "xp": 600,
+    "copper": 8,
+    "items": []
+  }
+}

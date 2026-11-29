@@ -1,0 +1,27 @@
+{
+  "id": "dornfuechse",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-velthari",
+  "prerequisites": [],
+  "name": "Dornfüchse",
+  "level": 3,
+  "giver": "aelin-moosweg",
+  "turnIn": "aelin-moosweg",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "dornfuchs",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Die Dornfüchse beißen jeden, der in die Nähe der Lichtung kommt. Gestern haben sie einen Schössling gebissen, der Blüten pflücken wollte. Bring ihnen Respekt bei.",
+    "done": "Sie sind weggelaufen. Gut. Füchse vergessen nicht, wer stärker ist."
+  },
+  "rewards": {
+    "xp": 900,
+    "copper": 18,
+    "items": []
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "dornenhort-dornenbrut",
+  "contentVersion": 1,
+  "respawnSeconds": 7200,
+  "zone": "dornenhort",
+  "creature": "dornenbrut",
+  "position": {
+    "x": 0,
+    "y": 40,
+    "z": -8
+  },
+  "count": 10,
+  "wanderRadius": 15
+}

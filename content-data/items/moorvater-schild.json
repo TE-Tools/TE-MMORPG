@@ -1,0 +1,31 @@
+{
+  "id": "moorvater-schild",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 800,
+  "name": "Schild aus Moorholz",
+  "kind": "ausruestung",
+  "description": "Schwarzes Holz, das nie fault.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 10,
+    "requiredLevel": 8,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 172,
+    "stats": {
+      "staerke": 3,
+      "ausdauer": 4,
+      "standfestigkeit": 2
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    }
+  }
+}

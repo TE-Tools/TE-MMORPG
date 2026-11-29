@@ -1,0 +1,27 @@
+{
+  "id": "nagel-aus-holz",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-velthari",
+  "prerequisites": [],
+  "name": "Nägel aus Holz",
+  "level": 7,
+  "giver": "brom-hollerbach",
+  "turnIn": "brom-hollerbach",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "blaetterschirm",
+      "count": 4
+    }
+  ],
+  "text": {
+    "intro": "Ich will die Händlerlichtung schöner machen, damit die Velthari sich trauen, hierher zu kommen. Ohne Eisen. Bring mir Blätter für ein Dach, dann baue ich einen Stand, der ihnen gefällt.",
+    "done": "Ein Dach aus Blättern, gehalten von Ranken und Holznägeln. Gestern stand zum ersten Mal ein Velthari darunter. Er hat nichts gekauft, aber er hat gelächelt."
+  },
+  "rewards": {
+    "xp": 2050,
+    "copper": 98,
+    "items": []
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "rindenkaefer",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "krabbeln",
+    "fressen",
+    "sonnen"
+  ],
+  "loot": [
+    {
+      "item": "blaetterschirm",
+      "chance": 0.6
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "item": "amethyst-splitter-3",
+      "chance": 0.3
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "amethyst-splitter-2",
+      "chance": 0.03
+    }
+  ],
+  "name": "Rindenkäfer",
+  "levelRange": [
+    1,
+    2
+  ],
+  "behavior": "neutral",
+  "pack": {
+    "min": 1,
+    "max": 3
+  },
+  "description": "Große, gemächliche Käfer, auf deren Rücken Blätter wachsen."
+}
