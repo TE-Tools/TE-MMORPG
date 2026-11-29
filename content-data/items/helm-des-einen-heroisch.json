@@ -1,0 +1,26 @@
+{
+  "id": "helm-des-einen-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 32614,
+  "name": "Helm des Einen (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Er hat recht gehabt. Es war zu spät. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 58,
+    "requiredLevel": 56,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 607,
+    "stats": {
+      "staerke": 46,
+      "ausdauer": 28,
+      "wucht": 18
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "helm-des-einen"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "die-letzten-erwachten",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt3-vel-karoth",
+  "prerequisites": [
+    "den-saal-oeffnen"
+  ],
+  "name": "Die letzten Erwachten",
+  "level": 54,
+  "giver": "caldris-der-reuige",
+  "turnIn": "caldris-der-reuige",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "erwachter-fanatiker",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Einige meiner Leute haben sich in den Gassen versteckt. Sie wollen die Tür von außen öffnen, wenn der Saal fällt. Halten Sie sie auf. Bitte lassen Sie die am Leben, die die Waffe sinken lassen.",
+    "done": "Drei haben die Waffe sinken lassen. Drei von zwanzig. Es ist ein Anfang. Für sie und für mich."
+  },
+  "rewards": {
+    "xp": 42750,
+    "copper": 5832,
+    "items": []
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "ratsherr-velan",
+  "contentVersion": 1,
+  "name": "Ratsherr Velan",
+  "title": "Ein Echo des Beschlusses",
+  "zone": "vel-karoth",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Das Lichtecho des Ratsherrn, der den Pfortenfall vorschlug. Er hält die Abstimmung von damals in seiner Erinnerung fest, immer wieder."
+}

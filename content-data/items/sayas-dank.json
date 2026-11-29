@@ -1,0 +1,22 @@
+{
+  "id": "sayas-dank",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 50460,
+  "name": "Sayas Dank",
+  "kind": "ausruestung",
+  "description": "Ein Licht, das Saya aus sich selbst genommen hat.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 58,
+    "requiredLevel": 56,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 29,
+      "wucht": 14,
+      "eile": 14
+    }
+  }
+}

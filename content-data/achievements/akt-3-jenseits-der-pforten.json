@@ -1,0 +1,30 @@
+{
+  "id": "akt-3-jenseits-der-pforten",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Jenseits der Pforten",
+  "category": "story",
+  "points": 25,
+  "description": "Schließe Akt III ab.",
+  "criteria": [
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "akt3-saelen"
+    },
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "akt3-ondar"
+    },
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "akt3-vel-karoth"
+    },
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "akt3-finale"
+    }
+  ],
+  "reward": {
+    "title": "Pfortenwanderer"
+  }
+}

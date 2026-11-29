@@ -1,0 +1,25 @@
+{
+  "id": "robe-der-torwache",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 50460,
+  "name": "Robe der Torwache",
+  "kind": "ausruestung",
+  "description": "Weiß, mit Löchern aus Leere.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 58,
+    "requiredLevel": 56,
+    "classes": [
+      "priester"
+    ],
+    "armor": 135,
+    "stats": {
+      "intellekt": 47,
+      "ausdauer": 31,
+      "willenskraft": 26
+    },
+    "armorType": "stoff"
+  }
+}

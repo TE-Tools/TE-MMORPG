@@ -1,0 +1,26 @@
+{
+  "id": "robe-des-geschlossenen-tors-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 65598,
+  "name": "Robe des geschlossenen Tors (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Ruhig, wie ein Raum, in den nichts mehr kommt. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 60,
+    "requiredLevel": 58,
+    "classes": [
+      "priester"
+    ],
+    "armor": 139,
+    "stats": {
+      "intellekt": 56,
+      "ausdauer": 37,
+      "willenskraft": 31
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "robe-des-geschlossenen-tors"
+}

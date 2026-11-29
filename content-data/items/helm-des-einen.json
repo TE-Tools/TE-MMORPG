@@ -1,0 +1,25 @@
+{
+  "id": "helm-des-einen",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 25088,
+  "name": "Helm des Einen",
+  "kind": "ausruestung",
+  "description": "Er hat recht gehabt. Es war zu spät.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 56,
+    "requiredLevel": 54,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 588,
+    "stats": {
+      "staerke": 38,
+      "ausdauer": 23,
+      "wucht": 15
+    },
+    "armorType": "platte"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "klinge-der-gegenstimme",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 25088,
+  "name": "Klinge der Gegenstimme",
+  "kind": "ausruestung",
+  "description": "Sie widerspricht jedem Schlag, der sie trifft.",
+  "equipment": {
+    "slot": "haupthand",
+    "itemLevel": 56,
+    "requiredLevel": 54,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 18,
+      "ausdauer": 23,
+      "standfestigkeit": 10
+    },
+    "weapon": {
+      "min": 78,
+      "max": 117,
+      "speed": 2.4,
+      "kind": "einhand"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "finger-des-hungers-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 65598,
+  "name": "Finger des Hungers (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Er greift noch. Halt ihn gut fest. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 60,
+    "requiredLevel": 58,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 62,
+      "ausdauer": 37,
+      "wucht": 25
+    },
+    "weapon": {
+      "min": 169,
+      "max": 253,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "hand-des-hungers",
+      "text": "Einmal je Minute ziehst du einen Gegner zu dir heran und hältst ihn 2 s fest."
+    }
+  },
+  "heroicOf": "finger-des-hungers"
+}

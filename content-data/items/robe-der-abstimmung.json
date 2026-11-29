@@ -1,0 +1,25 @@
+{
+  "id": "robe-der-abstimmung",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 25088,
+  "name": "Robe der Abstimmung",
+  "kind": "ausruestung",
+  "description": "Siebenhundertfünfzig Stiche, einer in anderer Farbe.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 56,
+    "requiredLevel": 54,
+    "classes": [
+      "priester"
+    ],
+    "armor": 131,
+    "stats": {
+      "intellekt": 38,
+      "ausdauer": 25,
+      "willenskraft": 21
+    },
+    "armorType": "stoff"
+  }
+}

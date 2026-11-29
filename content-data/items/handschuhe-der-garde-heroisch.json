@@ -1,0 +1,26 @@
+{
+  "id": "handschuhe-der-garde-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 65598,
+  "name": "Handschuhe der Garde (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Leer, aber warm. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 60,
+    "requiredLevel": 58,
+    "classes": [
+      "priester"
+    ],
+    "armor": 97,
+    "stats": {
+      "intellekt": 40,
+      "ausdauer": 26,
+      "eile": 22
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "handschuhe-der-garde"
+}

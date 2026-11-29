@@ -1,0 +1,15 @@
+{
+  "id": "gerechtigkeit-caldris",
+  "contentVersion": 1,
+  "hidden": true,
+  "name": "Wer verantwortet",
+  "category": "quests",
+  "points": 5,
+  "description": "Liefere Caldris dem Bund aus.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "caldris-ausliefern"
+    }
+  ]
+}

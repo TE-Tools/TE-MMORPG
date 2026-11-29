@@ -1,0 +1,26 @@
+{
+  "id": "robe-der-torwache-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 65598,
+  "name": "Robe der Torwache (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Weiß, mit Löchern aus Leere. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 60,
+    "requiredLevel": 58,
+    "classes": [
+      "priester"
+    ],
+    "armor": 139,
+    "stats": {
+      "intellekt": 56,
+      "ausdauer": 37,
+      "willenskraft": 31
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "robe-der-torwache"
+}

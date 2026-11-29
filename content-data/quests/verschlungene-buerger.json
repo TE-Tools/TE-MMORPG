@@ -1,0 +1,44 @@
+{
+  "id": "verschlungene-buerger",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt3-vel-karoth",
+  "prerequisites": [
+    "die-stadt-am-rand"
+  ],
+  "name": "Verschlungene Bürger",
+  "level": 51,
+  "giver": "saya-waechterin",
+  "turnIn": "saya-waechterin",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "vel-karoth",
+      "place": "Alte Gassen"
+    },
+    {
+      "type": "erreichen",
+      "zone": "vel-karoth",
+      "place": "Brunnenplatz"
+    }
+  ],
+  "text": {
+    "intro": "In den Gassen und auf dem Brunnenplatz gehen meine Nachbarn noch ihren Wegen nach, halb gefressen. Geh zu ihnen. Sie greifen nicht an. Sprich ihre Namen. Ich nenne sie dir.",
+    "done": "Sie sind stehen geblieben, als du ihre Namen gesagt hast. Manche haben gelächelt. Danke."
+  },
+  "rewards": {
+    "xp": 40350,
+    "copper": 5202,
+    "items": [],
+    "choice": [
+      {
+        "item": "handschuhe-der-wache",
+        "count": 1
+      },
+      {
+        "item": "schleier-des-randes",
+        "count": 1
+      }
+    ]
+  }
+}

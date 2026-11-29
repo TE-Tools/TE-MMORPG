@@ -1,0 +1,14 @@
+{
+  "id": "saal-fanatiker",
+  "contentVersion": 1,
+  "respawnSeconds": 7200,
+  "zone": "saal-des-beschlusses",
+  "creature": "erwachter-fanatiker",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "count": 10,
+  "wanderRadius": 20
+}

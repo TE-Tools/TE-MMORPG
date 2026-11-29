@@ -1,0 +1,28 @@
+{
+  "id": "der-saal-des-beschlusses",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt3-vel-karoth",
+  "prerequisites": [
+    "was-beschlossen-wurde"
+  ],
+  "name": "Der Saal des Beschlusses",
+  "level": 55,
+  "giver": "ratsherr-velan",
+  "turnIn": "rhea-morgenwind",
+  "objectives": [
+    {
+      "type": "dungeon-betreten",
+      "dungeon": "saal-des-beschlusses"
+    }
+  ],
+  "text": {
+    "intro": "Der Saal ist offen. Darin warten die Letzten von Caldris' Leuten und das, was sie gerufen haben. Geht hinein. Findet den Weg zum Herz des Netzes.",
+    "done": "Der Weg ist da. Ich habe ihn auf die Karte gezeichnet, und die Linie hat sich nicht bewegt. Zum ersten Mal hier. Aber zuerst das Tor. Durch den Spalt kommt immer mehr. Marten ruft alle nach Brückenkopf."
+  },
+  "rewards": {
+    "xp": 65300,
+    "copper": 9075,
+    "items": []
+  }
+}

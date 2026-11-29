@@ -1,0 +1,22 @@
+{
+  "id": "amulett-von-vel-karoth",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 25088,
+  "name": "Amulett von Vel Karoth",
+  "kind": "ausruestung",
+  "description": "Eine Stadt, die noch steht. Ein bisschen.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 56,
+    "requiredLevel": 54,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 23,
+      "wucht": 12,
+      "eile": 12
+    }
+  }
+}

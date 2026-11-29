@@ -1,0 +1,9 @@
+{
+  "id": "vel-karoth-brueckenkopf",
+  "contentVersion": 1,
+  "name": "Teleport nach Brückenkopf",
+  "npc": "rhea-morgenwind",
+  "from": "vel-karoth",
+  "to": "saelen",
+  "costCopper": 2000
+}

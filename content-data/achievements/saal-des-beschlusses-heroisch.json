@@ -1,0 +1,29 @@
+{
+  "id": "saal-des-beschlusses-heroisch",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Heroisch: Der Saal des Beschlusses",
+  "category": "dungeons",
+  "points": 15,
+  "description": "Besiege alle Bosse auf Heroisch: Der Saal des Beschlusses.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "saal-des-beschlusses",
+      "boss": "der-eine-dagegen",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "saal-des-beschlusses",
+      "boss": "hohepriesterin-der-tuer",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "saal-des-beschlusses",
+      "boss": "das-echo-des-hungers",
+      "difficulty": "heroisch"
+    }
+  ]
+}

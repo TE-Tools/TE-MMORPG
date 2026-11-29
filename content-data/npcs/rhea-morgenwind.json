@@ -1,0 +1,12 @@
+{
+  "id": "rhea-morgenwind",
+  "contentVersion": 1,
+  "name": "Rhea Morgenwind",
+  "title": "Bund der Brücke, Expeditionsführerin",
+  "zone": "vel-karoth",
+  "roles": [
+    "questgeber",
+    "teleporter"
+  ],
+  "description": "Eine Kartenzeichnerin aus Aldren, Corwin Ahles Schülerin, die die Expedition des Bundes nach Vel Karoth führt. Sie zeichnet die Stadt, während sie verschwindet."
+}

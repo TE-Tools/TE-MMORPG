@@ -1,0 +1,12 @@
+{
+  "id": "saal-des-beschlusses",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Der Saal des Beschlusses",
+  "kind": "dungeon",
+  "levelRange": [
+    54,
+    56
+  ],
+  "description": "Der Ratssaal von Vel Karoth, in dem die Pfortenbauer beschlossen, alle Pforten zu schließen und selbst dahinter zu bleiben."
+}

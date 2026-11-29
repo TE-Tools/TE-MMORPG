@@ -1,0 +1,26 @@
+{
+  "id": "caldris-der-reuige",
+  "contentVersion": 1,
+  "npc": "caldris-der-reuige",
+  "greetings": [
+    {
+      "text": "Ich weiß, was Sie denken. Ich denke es auch. Hören Sie mich trotzdem an."
+    },
+    {
+      "text": "Sie haben mir eine Chance gegeben. Ich weiß nicht, ob ich sie verdiene. Ich weiß, dass ich sie nutzen werde.",
+      "when": {
+        "after": [
+          "caldris-vertrauen"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Der Stille Rat hat uns versprochen, hinter der Tür liege das Licht. Es liegt dort nichts. Und dieses Nichts hat Hunger."
+    },
+    {
+      "text": "Meine Erwachten glauben noch. Sie stehen am Saal des Beschlusses und warten auf mich. Ich habe nicht den Mut, ihnen zu sagen, dass ich mich geirrt habe."
+    }
+  ]
+}

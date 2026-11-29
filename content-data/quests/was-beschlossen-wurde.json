@@ -1,0 +1,30 @@
+{
+  "id": "was-beschlossen-wurde",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt3-vel-karoth",
+  "prerequisites": [
+    "den-saal-oeffnen"
+  ],
+  "name": "Was beschlossen wurde",
+  "level": 54,
+  "giver": "ratsherr-velan",
+  "turnIn": "ratsherr-velan",
+  "objectives": [
+    {
+      "type": "abgeben",
+      "item": "beschlusssiegel",
+      "count": 1,
+      "npc": "ratsherr-velan"
+    }
+  ],
+  "text": {
+    "intro": "Gebt mir das Siegel. Dann seht ihr die Abstimmung, wie sie war.",
+    "done": "Siebenhundertneunundvierzig dafür. Einer dagegen. Wir schlossen alle Pforten, banden die Geretteten an eure Feuer und Gletscher, und blieben selbst dahinter, um das Siegel zu halten. Und wir legten den Weg zum Herz des Netzes in den Saal, falls je jemand kommt, der das Siegel neu schmieden kann. Ihr seid gekommen."
+  },
+  "rewards": {
+    "xp": 64100,
+    "copper": 8748,
+    "items": []
+  }
+}

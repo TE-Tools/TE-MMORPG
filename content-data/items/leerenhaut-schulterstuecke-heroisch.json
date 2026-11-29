@@ -1,0 +1,26 @@
+{
+  "id": "leerenhaut-schulterstuecke-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 65598,
+  "name": "Leerenhaut-Schulterstücke (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Man sieht nicht, wo sie aufhören. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 60,
+    "requiredLevel": 58,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 557,
+    "stats": {
+      "staerke": 35,
+      "ausdauer": 46,
+      "standfestigkeit": 20
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "leerenhaut-schulterstuecke"
+}

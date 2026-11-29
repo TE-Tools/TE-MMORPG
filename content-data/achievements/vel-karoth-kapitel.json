@@ -1,0 +1,15 @@
+{
+  "id": "vel-karoth-kapitel",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Akt III, Kapitel 11: Vel Karoth",
+  "category": "story",
+  "points": 10,
+  "description": "Schließe das Kapitel „Akt III, Kapitel 11: Vel Karoth“ ab.",
+  "criteria": [
+    {
+      "type": "kapitel-abschliessen",
+      "chapter": "akt3-vel-karoth"
+    }
+  ]
+}

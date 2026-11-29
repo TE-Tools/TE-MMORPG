@@ -1,0 +1,26 @@
+{
+  "id": "leerenkriecher",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "kriechen",
+    "verblassen"
+  ],
+  "loot": [
+    {
+      "item": "leerenstaub",
+      "chance": 0.6
+    }
+  ],
+  "name": "Leerenkriecher",
+  "levelRange": [
+    50,
+    52
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 2,
+    "max": 4
+  },
+  "description": "Kleine Wesen aus Leere, die die Ränder der Stadt annagen."
+}

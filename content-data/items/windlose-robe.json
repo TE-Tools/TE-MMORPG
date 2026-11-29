@@ -1,0 +1,25 @@
+{
+  "id": "windlose-robe",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 11664,
+  "name": "Robe ohne Wind",
+  "kind": "ausruestung",
+  "description": "Tamir sagt, sie ist das Einzige hier, das nach Steppe riecht.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 54,
+    "requiredLevel": 52,
+    "classes": [
+      "priester"
+    ],
+    "armor": 126,
+    "stats": {
+      "intellekt": 30,
+      "ausdauer": 20,
+      "willenskraft": 17
+    },
+    "armorType": "stoff"
+  }
+}

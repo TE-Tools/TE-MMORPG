@@ -1,0 +1,49 @@
+{
+  "id": "akt3-vel-karoth",
+  "contentVersion": 1,
+  "name": "Akt III, Kapitel 11: Vel Karoth, die Stadt am Rand",
+  "act": "akt-3",
+  "race": "mensch-aldren",
+  "levelRange": [
+    50,
+    55
+  ],
+  "zones": [
+    "vel-karoth",
+    "saal-des-beschlusses"
+  ],
+  "mainQuests": [
+    "nach-vel-karoth",
+    "die-stadt-am-rand",
+    "caldris-kehrt-zurueck",
+    "den-saal-oeffnen",
+    "was-beschlossen-wurde",
+    "der-saal-des-beschlusses"
+  ],
+  "climaxDungeon": "saal-des-beschlusses",
+  "chronicleHint": "Im Saal des Beschlusses beschlossen 749 von 750 Pfortenbauern, die Pforten zu schließen und dahinter zu bleiben. Sie hinterließen den Weg zum Herz des Netzes, damit das Siegel eines Tages neu geschmiedet werden kann.",
+  "summary": "In Vel Karoth, halb vom Hunger verschlungen, trifft der Spieler Saya, Ilyras Tochter, und den reuigen Caldris. Im Saal des Beschlusses erfährt er, wie der Pfortenfall beschlossen wurde, und findet den Weg zum Herz des Netzes.",
+  "cutscenes": [
+    {
+      "id": "szene-rand-der-welt",
+      "name": "Der Rand der Welt",
+      "trigger": {
+        "type": "ort-erreicht",
+        "zone": "vel-karoth",
+        "place": "Rand der Welt"
+      },
+      "group": false,
+      "summary": "Die Straße endet. Dahinter ist nichts, keine Farbe, kein Licht. Am Rand steht eine Gestalt, halb Licht, halb Leere, und dreht sich um: „Lebende. Nach so langer Zeit.“"
+    },
+    {
+      "id": "szene-die-abstimmung",
+      "name": "Die Abstimmung",
+      "trigger": {
+        "type": "quest-abgeschlossen",
+        "quest": "was-beschlossen-wurde"
+      },
+      "group": false,
+      "summary": "Der Saal füllt sich mit 750 Lichtechos. Eine Hand nach der anderen hebt sich. Eine bleibt unten. Velan spricht: „Beschlossen.“ Alle Pforten im Saal erlöschen."
+    }
+  ]
+}

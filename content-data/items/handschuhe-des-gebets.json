@@ -1,0 +1,25 @@
+{
+  "id": "handschuhe-des-gebets",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 25088,
+  "name": "Handschuhe des Gebets",
+  "kind": "ausruestung",
+  "description": "Gefaltet, und doch bereit.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 56,
+    "requiredLevel": 54,
+    "classes": [
+      "priester"
+    ],
+    "armor": 91,
+    "stats": {
+      "intellekt": 26,
+      "ausdauer": 18,
+      "eile": 15
+    },
+    "armorType": "stoff"
+  }
+}

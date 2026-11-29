@@ -1,0 +1,25 @@
+{
+  "id": "leerenhaut-schulterstuecke",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 50460,
+  "name": "Leerenhaut-Schulterstücke",
+  "kind": "ausruestung",
+  "description": "Man sieht nicht, wo sie aufhören.",
+  "equipment": {
+    "slot": "schultern",
+    "itemLevel": 58,
+    "requiredLevel": 56,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 540,
+    "stats": {
+      "staerke": 29,
+      "ausdauer": 38,
+      "standfestigkeit": 17
+    },
+    "armorType": "platte"
+  }
+}

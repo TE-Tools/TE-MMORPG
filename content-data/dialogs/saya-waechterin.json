@@ -1,0 +1,26 @@
+{
+  "id": "saya-waechterin",
+  "contentVersion": 1,
+  "npc": "saya-waechterin",
+  "greetings": [
+    {
+      "text": "Lebende. Nach so langer Zeit. Seid ihr echt, oder träume ich wieder?"
+    },
+    {
+      "text": "Meine Mutter steht in Saelen. Sie hat mich gerufen. Ich habe es gehört, jeden Tag, 800 Jahre lang.",
+      "when": {
+        "after": [
+          "sayas-erinnerung"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Wir haben beschlossen, die Tür zu schließen und dahinter zu bleiben. Ich war jung. Ich habe als Letzte zugestimmt."
+    },
+    {
+      "text": "Der Hunger frisst nicht schnell. Er frisst gründlich. Ein Haus pro Jahr. Eine Straße pro Jahrhundert."
+    }
+  ]
+}

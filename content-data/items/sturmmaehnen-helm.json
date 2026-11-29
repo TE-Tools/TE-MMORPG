@@ -1,0 +1,25 @@
+{
+  "id": "sturmmaehnen-helm",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 11664,
+  "name": "Sturmmähnen-Helm",
+  "kind": "ausruestung",
+  "description": "Mit einem Rossschweif in den Farben des Weißen Zelts.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 54,
+    "requiredLevel": 52,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 568,
+    "stats": {
+      "staerke": 30,
+      "ausdauer": 18,
+      "wucht": 12
+    },
+    "armorType": "platte"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "torflugel-schild",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 50460,
+  "name": "Torflügel-Schild",
+  "kind": "ausruestung",
+  "description": "Ein Stück des Tors. Es ist geschlossen.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 58,
+    "requiredLevel": 56,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 742,
+    "stats": {
+      "staerke": 20,
+      "ausdauer": 26,
+      "standfestigkeit": 11
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    }
+  }
+}

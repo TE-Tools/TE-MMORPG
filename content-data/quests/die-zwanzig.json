@@ -1,0 +1,32 @@
+{
+  "id": "die-zwanzig",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt3-finale",
+  "prerequisites": [
+    "der-saal-des-beschlusses"
+  ],
+  "name": "Die Zwanzig",
+  "level": 55,
+  "giver": "rhea-morgenwind",
+  "turnIn": "marten-holm",
+  "objectives": [
+    {
+      "type": "teleportieren",
+      "teleport": "vel-karoth-brueckenkopf"
+    },
+    {
+      "type": "sprechen",
+      "npc": "marten-holm"
+    }
+  ],
+  "text": {
+    "intro": "Zum Tor gehen zwanzig, nicht zehn. Aus allen Völkern. Marten sammelt sie in Brückenkopf. Ich öffne dir den Kreis.",
+    "done": "Zwanzig. Aus allen Völkern, und zwei Ungebundene, Ashvar und Hrimvar. Ich hätte nie gedacht, dass ich so etwas erlebe. Ich bin Fuhrmann."
+  },
+  "rewards": {
+    "xp": 65300,
+    "copper": 9075,
+    "items": []
+  }
+}

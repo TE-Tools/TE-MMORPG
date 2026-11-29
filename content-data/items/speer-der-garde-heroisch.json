@@ -1,0 +1,35 @@
+{
+  "id": "speer-der-garde-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 65598,
+  "name": "Speer der Garde (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Er wurde nie geworfen. Er wurde gehalten. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 60,
+    "requiredLevel": 58,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 62,
+      "ausdauer": 37,
+      "wucht": 25
+    },
+    "weapon": {
+      "min": 169,
+      "max": 253,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "garde",
+      "text": "Jeder Verbündete in 10 m erhöht deine Rüstung um 2 % (bis 20 %)."
+    }
+  },
+  "heroicOf": "speer-der-garde"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "beinkleid-des-spalts-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 65598,
+  "name": "Beinkleid des Spalts (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Leicht, kalt, ohne Farbe. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "beine",
+    "itemLevel": 60,
+    "requiredLevel": 58,
+    "classes": [
+      "priester"
+    ],
+    "armor": 139,
+    "stats": {
+      "intellekt": 56,
+      "ausdauer": 37,
+      "eile": 31
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "beinkleid-des-spalts"
+}

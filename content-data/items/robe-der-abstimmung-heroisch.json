@@ -1,0 +1,26 @@
+{
+  "id": "robe-der-abstimmung-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 32614,
+  "name": "Robe der Abstimmung (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Siebenhundertfünfzig Stiche, einer in anderer Farbe. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 58,
+    "requiredLevel": 56,
+    "classes": [
+      "priester"
+    ],
+    "armor": 135,
+    "stats": {
+      "intellekt": 46,
+      "ausdauer": 30,
+      "willenskraft": 25
+    },
+    "armorType": "stoff"
+  },
+  "heroicOf": "robe-der-abstimmung"
+}

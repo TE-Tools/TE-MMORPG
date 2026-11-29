@@ -1,0 +1,27 @@
+{
+  "id": "ring-der-mehrheit-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 32614,
+  "name": "Ring der Mehrheit (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Schwer von siebenhundertneunundvierzig Stimmen. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 58,
+    "requiredLevel": 56,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 28,
+      "wucht": 14,
+      "eile": 14
+    },
+    "effect": {
+      "id": "gegenstimme",
+      "text": "Einmal je Minute hebt dein nächster Angriff eine Stärkung des Ziels auf."
+    }
+  },
+  "heroicOf": "ring-der-mehrheit"
+}

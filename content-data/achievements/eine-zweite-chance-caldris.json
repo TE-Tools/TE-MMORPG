@@ -1,0 +1,15 @@
+{
+  "id": "eine-zweite-chance-caldris",
+  "contentVersion": 1,
+  "hidden": true,
+  "name": "Wer sich irrt",
+  "category": "quests",
+  "points": 5,
+  "description": "Gib Caldris eine Chance.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "caldris-vertrauen"
+    }
+  ]
+}

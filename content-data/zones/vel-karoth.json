@@ -1,0 +1,12 @@
+{
+  "id": "vel-karoth",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Vel Karoth, die Stadt am Rand",
+  "kind": "offen",
+  "levelRange": [
+    50,
+    55
+  ],
+  "description": "Die letzte Stadt der Pfortenbauer, halb von der Anderen Seite verschlungen. Wo die Stadt endet, endet die Welt: dahinter nur Leere. Hier wurde der Pfortenfall beschlossen."
+}

@@ -1,0 +1,25 @@
+{
+  "id": "handschuhe-der-garde",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 50460,
+  "name": "Handschuhe der Garde",
+  "kind": "ausruestung",
+  "description": "Leer, aber warm.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 58,
+    "requiredLevel": 56,
+    "classes": [
+      "priester"
+    ],
+    "armor": 94,
+    "stats": {
+      "intellekt": 33,
+      "ausdauer": 22,
+      "eile": 18
+    },
+    "armorType": "stoff"
+  }
+}

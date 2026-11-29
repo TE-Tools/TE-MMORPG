@@ -1,0 +1,28 @@
+{
+  "id": "erwachter-fanatiker",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "beten",
+    "singen",
+    "wache-halten"
+  ],
+  "loot": [
+    {
+      "item": "beschlusssiegel",
+      "chance": 0.3,
+      "quest": "den-saal-oeffnen"
+    }
+  ],
+  "name": "Erwachter Fanatiker",
+  "levelRange": [
+    52,
+    54
+  ],
+  "behavior": "aggressiv",
+  "pack": {
+    "min": 2,
+    "max": 4
+  },
+  "description": "Caldris' letzte Anhänger. Sie glauben noch an das Licht hinter der Tür, auch wenn ihr Anführer es nicht mehr tut."
+}

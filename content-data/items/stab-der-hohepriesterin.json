@@ -1,0 +1,30 @@
+{
+  "id": "stab-der-hohepriesterin",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 25088,
+  "name": "Stab der Hohepriesterin",
+  "kind": "ausruestung",
+  "description": "Sie glaubte. Das macht ihn nicht weniger mächtig.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 56,
+    "requiredLevel": 54,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 38,
+      "ausdauer": 25,
+      "willenskraft": 21
+    },
+    "weapon": {
+      "min": 84,
+      "max": 126,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

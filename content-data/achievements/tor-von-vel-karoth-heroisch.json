@@ -1,0 +1,38 @@
+{
+  "id": "tor-von-vel-karoth-heroisch",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Heroisch: Das Tor von Vel Karoth",
+  "category": "raids",
+  "points": 50,
+  "description": "Schließe das Tor von Vel Karoth auf Heroisch.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "tor-von-vel-karoth",
+      "boss": "die-verschlungene-garde",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "tor-von-vel-karoth",
+      "boss": "der-torhueter",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "tor-von-vel-karoth",
+      "boss": "kind-des-hungers-boss",
+      "difficulty": "heroisch"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "tor-von-vel-karoth",
+      "boss": "die-hand-des-hungers",
+      "difficulty": "heroisch"
+    }
+  ],
+  "reward": {
+    "title": "der den Hunger zurückdrängte"
+  }
+}

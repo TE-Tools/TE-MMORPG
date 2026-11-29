@@ -1,0 +1,14 @@
+{
+  "id": "tor-kinder",
+  "contentVersion": 1,
+  "respawnSeconds": 604800,
+  "zone": "tor-von-vel-karoth",
+  "creature": "kind-des-hungers",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "count": 16,
+  "wanderRadius": 40
+}

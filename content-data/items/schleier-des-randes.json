@@ -1,0 +1,25 @@
+{
+  "id": "schleier-des-randes",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 10404,
+  "name": "Schleier des Randes",
+  "kind": "ausruestung",
+  "description": "Ein Schleier aus Licht, mit Löchern darin.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 51,
+    "requiredLevel": 49,
+    "classes": [
+      "priester"
+    ],
+    "armor": 108,
+    "stats": {
+      "intellekt": 26,
+      "ausdauer": 17,
+      "willenskraft": 14
+    },
+    "armorType": "stoff"
+  }
+}

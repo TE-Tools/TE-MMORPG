@@ -1,0 +1,17 @@
+{
+  "id": "kind-des-hungers",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "fressen",
+    "wachsen"
+  ],
+  "loot": [],
+  "name": "Kind des Hungers",
+  "levelRange": [
+    54,
+    55
+  ],
+  "behavior": "aggressiv",
+  "description": "Junge Wesen des Hungers, die durch den Spalt im Tor kommen."
+}

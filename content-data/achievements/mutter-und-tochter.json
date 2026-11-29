@@ -1,0 +1,15 @@
+{
+  "id": "mutter-und-tochter",
+  "contentVersion": 1,
+  "hidden": true,
+  "name": "Mutter und Tochter",
+  "category": "quests",
+  "points": 10,
+  "description": "Überbringe Ilyra die Botschaft ihrer Tochter Saya.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "sayas-erinnerung"
+    }
+  ]
+}

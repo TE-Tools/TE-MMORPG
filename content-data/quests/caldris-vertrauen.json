@@ -1,0 +1,37 @@
+{
+  "id": "caldris-vertrauen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt3-vel-karoth",
+  "prerequisites": [
+    "caldris-kehrt-zurueck"
+  ],
+  "name": "Caldris vertrauen",
+  "level": 52,
+  "giver": "caldris-der-reuige",
+  "turnIn": "caldris-der-reuige",
+  "exclusiveWith": [
+    "caldris-ausliefern"
+  ],
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "vel-karoth",
+      "place": "Caldris' Versteck"
+    },
+    {
+      "type": "toeten",
+      "creature": "leerenkriecher",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "[Entscheidung, schließt „Caldris ausliefern“ aus] Wenn Sie mir eine Chance geben, beweise ich es. Kommen Sie zu meinem Versteck. Die Leerenkriecher haben es gefunden. Ich kann es nicht allein halten.",
+    "done": "Danke. Ich werde Sie nicht enttäuschen. Ich habe schon genug Menschen enttäuscht."
+  },
+  "rewards": {
+    "xp": 41150,
+    "copper": 5408,
+    "items": []
+  }
+}

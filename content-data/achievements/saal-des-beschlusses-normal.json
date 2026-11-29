@@ -1,0 +1,26 @@
+{
+  "id": "saal-des-beschlusses-normal",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Der Saal des Beschlusses",
+  "category": "dungeons",
+  "points": 10,
+  "description": "Besiege alle Bosse: Der Saal des Beschlusses.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "saal-des-beschlusses",
+      "boss": "der-eine-dagegen"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "saal-des-beschlusses",
+      "boss": "hohepriesterin-der-tuer"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "saal-des-beschlusses",
+      "boss": "das-echo-des-hungers"
+    }
+  ]
+}

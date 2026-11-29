@@ -1,0 +1,28 @@
+{
+  "id": "das-tor-von-vel-karoth",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt3-finale",
+  "prerequisites": [
+    "die-zwanzig"
+  ],
+  "name": "Das Tor von Vel Karoth",
+  "level": 55,
+  "giver": "marten-holm",
+  "turnIn": "rhea-morgenwind",
+  "objectives": [
+    {
+      "type": "dungeon-betreten",
+      "dungeon": "tor-von-vel-karoth"
+    }
+  ],
+  "text": {
+    "intro": "Das Tor muss zu. Wenn es offen bleibt, frisst der Hunger erst das Pfortenland und dann Vaelmar. Geht. Und kommt zurück.",
+    "done": "Das Tor ist zu. Saya hat geweint, sagt man. Ein Echo, das weint. Und dahinter liegt der Weg zum Herz des Netzes. Das letzte Stück."
+  },
+  "rewards": {
+    "xp": 65300,
+    "copper": 9075,
+    "items": []
+  }
+}

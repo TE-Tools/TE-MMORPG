@@ -1,0 +1,11 @@
+{
+  "id": "saya-waechterin",
+  "contentVersion": 1,
+  "name": "Saya",
+  "title": "Die Wächterin, die blieb",
+  "zone": "vel-karoth",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Ilyras Tochter. Sie blieb auf dieser Seite der Tür, als die Pfortenbauer sie schlossen, und hält seit 800 Jahren Wache. Halb Licht, halb Leere."
+}

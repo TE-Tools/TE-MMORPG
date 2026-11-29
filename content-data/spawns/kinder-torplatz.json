@@ -1,0 +1,14 @@
+{
+  "id": "kinder-torplatz",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "vel-karoth",
+  "creature": "kind-des-hungers",
+  "position": {
+    "x": 2600,
+    "y": -400,
+    "z": 300
+  },
+  "count": 6,
+  "wanderRadius": 120
+}

@@ -1,0 +1,36 @@
+{
+  "id": "schild-des-beschlusses-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 32614,
+  "name": "Schild des Beschlusses (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Darauf das Zeichen eines geschlossenen Tors. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 58,
+    "requiredLevel": 56,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 742,
+    "stats": {
+      "staerke": 19,
+      "ausdauer": 25,
+      "standfestigkeit": 11
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    },
+    "effect": {
+      "id": "beschluss",
+      "text": "Unter 25 % Leben des Ziels richten deine Angriffe und Zauber 10 % mehr aus."
+    }
+  },
+  "heroicOf": "schild-des-beschlusses"
+}

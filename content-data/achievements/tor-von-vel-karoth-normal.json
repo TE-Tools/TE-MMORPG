@@ -1,0 +1,34 @@
+{
+  "id": "tor-von-vel-karoth-normal",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Das Tor von Vel Karoth",
+  "category": "raids",
+  "points": 25,
+  "description": "Schließe das Tor von Vel Karoth.",
+  "criteria": [
+    {
+      "type": "boss-besiegen",
+      "dungeon": "tor-von-vel-karoth",
+      "boss": "die-verschlungene-garde"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "tor-von-vel-karoth",
+      "boss": "der-torhueter"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "tor-von-vel-karoth",
+      "boss": "kind-des-hungers-boss"
+    },
+    {
+      "type": "boss-besiegen",
+      "dungeon": "tor-von-vel-karoth",
+      "boss": "die-hand-des-hungers"
+    }
+  ],
+  "reward": {
+    "title": "Torschließer"
+  }
+}

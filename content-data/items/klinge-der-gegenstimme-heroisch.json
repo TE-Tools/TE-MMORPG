@@ -1,0 +1,35 @@
+{
+  "id": "klinge-der-gegenstimme-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 32614,
+  "name": "Klinge der Gegenstimme (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Sie widerspricht jedem Schlag, der sie trifft. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "haupthand",
+    "itemLevel": 58,
+    "requiredLevel": 56,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 22,
+      "ausdauer": 28,
+      "standfestigkeit": 12
+    },
+    "weapon": {
+      "min": 81,
+      "max": 121,
+      "speed": 2.4,
+      "kind": "einhand"
+    },
+    "effect": {
+      "id": "gegenstimme",
+      "text": "Einmal je Minute hebt dein nächster Angriff eine Stärkung des Ziels auf."
+    }
+  },
+  "heroicOf": "klinge-der-gegenstimme"
+}

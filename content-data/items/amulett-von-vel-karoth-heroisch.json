@@ -1,0 +1,27 @@
+{
+  "id": "amulett-von-vel-karoth-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 32614,
+  "name": "Amulett von Vel Karoth (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Eine Stadt, die noch steht. Ein bisschen. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "hals",
+    "itemLevel": 58,
+    "requiredLevel": 56,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 28,
+      "wucht": 14,
+      "eile": 14
+    },
+    "effect": {
+      "id": "beschluss",
+      "text": "Unter 25 % Leben des Ziels richten deine Angriffe und Zauber 10 % mehr aus."
+    }
+  },
+  "heroicOf": "amulett-von-vel-karoth"
+}

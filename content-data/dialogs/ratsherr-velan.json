@@ -1,0 +1,26 @@
+{
+  "id": "ratsherr-velan",
+  "contentVersion": 1,
+  "npc": "ratsherr-velan",
+  "greetings": [
+    {
+      "text": "Die Abstimmung ist offen. Wer ist dafür, die Tür zu schließen? … Ihr seid keine Ratsmitglieder. Wer seid ihr?"
+    },
+    {
+      "text": "Der Beschluss gilt. Und ihr habt ihn gelesen. Dann wisst ihr, was er gekostet hat.",
+      "when": {
+        "after": [
+          "was-beschlossen-wurde"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Siebenhundertneunundvierzig dafür. Einer dagegen. Der eine hatte recht, dass es zu spät war. Wir anderen hatten recht, dass wir es trotzdem tun mussten."
+    },
+    {
+      "text": "Wir dachten, das Siegel hält ewig. Ewig ist ein Wort für Leute, die nicht nachrechnen."
+    }
+  ]
+}

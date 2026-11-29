@@ -1,0 +1,26 @@
+{
+  "id": "tamir-sturmmaehne",
+  "contentVersion": 1,
+  "npc": "tamir-sturmmaehne",
+  "greetings": [
+    {
+      "text": "Du sitzt auf meinem Platz am Feuer meines Vaters. Ich bin nicht böse. Ich bin nur hier, um zu zeigen, dass ich ihn auch verdiene."
+    },
+    {
+      "text": "Mein Vater schreibt: Es gibt am Feuer zwei rechte Seiten. Er hat einen zweiten Platz gemacht.",
+      "when": {
+        "after": [
+          "tamirs-ritt"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Hier gibt es keinen Wind. Ein Kharun ohne Wind ist wie ein Fisch ohne Wasser."
+    },
+    {
+      "text": "Die Hungerwächter folgen jedem, der zu nah an den Rand reitet. Nicht schnell. Aber sie hören nie auf."
+    }
+  ]
+}

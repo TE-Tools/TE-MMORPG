@@ -1,0 +1,22 @@
+{
+  "id": "siegelring-von-vel-karoth",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 50460,
+  "name": "Siegelring von Vel Karoth",
+  "kind": "ausruestung",
+  "description": "Der Torhüter hat ihn abgestreift und der Gruppe gegeben.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 58,
+    "requiredLevel": 56,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 29,
+      "wucht": 14,
+      "eile": 14
+    }
+  }
+}

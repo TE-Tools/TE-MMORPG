@@ -1,0 +1,26 @@
+{
+  "id": "beinschienen-des-spalts-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 32614,
+  "name": "Beinschienen des Spalts (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Sie fühlen sich an, als stünde man am Rand. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "beine",
+    "itemLevel": 58,
+    "requiredLevel": 56,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 674,
+    "stats": {
+      "staerke": 50,
+      "ausdauer": 30,
+      "wucht": 20
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "beinschienen-des-spalts"
+}

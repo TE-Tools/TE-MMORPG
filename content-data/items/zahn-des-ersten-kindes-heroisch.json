@@ -1,0 +1,35 @@
+{
+  "id": "zahn-des-ersten-kindes-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 65598,
+  "name": "Zahn des Ersten Kindes (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Er ist noch nicht ausgewachsen. Er ist trotzdem scharf. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 60,
+    "requiredLevel": 58,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 62,
+      "ausdauer": 37,
+      "wucht": 25
+    },
+    "weapon": {
+      "min": 169,
+      "max": 253,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "kinderhunger",
+      "text": "Besiegte Gegner stärken dich 6 s lang um 5 % Schaden (bis 3 Stapel)."
+    }
+  },
+  "heroicOf": "zahn-des-ersten-kindes"
+}

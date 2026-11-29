@@ -1,0 +1,25 @@
+{
+  "id": "hungerwaechter",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "wachen",
+    "folgen",
+    "stillstehen"
+  ],
+  "loot": [
+    {
+      "item": "leerenstaub",
+      "chance": 0.8,
+      "min": 1,
+      "max": 2
+    }
+  ],
+  "name": "Hungerwächter",
+  "levelRange": [
+    52,
+    54
+  ],
+  "behavior": "revierhaft",
+  "description": "Hohe, schmale Gestalten aus Leere, die den Rand bewachen. Wofür, weiß niemand."
+}

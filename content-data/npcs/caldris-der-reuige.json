@@ -1,0 +1,11 @@
+{
+  "id": "caldris-der-reuige",
+  "contentVersion": 1,
+  "name": "Caldris",
+  "title": "Einst Stimme der Tür",
+  "zone": "vel-karoth",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Der frühere Anführer der Erwachten. In Ithmar und Vel Karoth hat er gesehen, was hinter der Tür wartet. Er weiß jetzt, dass er belogen wurde, und bittet um Hilfe."
+}

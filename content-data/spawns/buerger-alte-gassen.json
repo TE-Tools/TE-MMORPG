@@ -1,0 +1,14 @@
+{
+  "id": "buerger-alte-gassen",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "vel-karoth",
+  "creature": "verschlungener-buerger",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 300
+  },
+  "count": 10,
+  "wanderRadius": 120
+}

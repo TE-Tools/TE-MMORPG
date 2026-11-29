@@ -1,0 +1,25 @@
+{
+  "id": "handschuhe-der-wache",
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 10404,
+  "name": "Handschuhe der Wache",
+  "kind": "ausruestung",
+  "description": "Saya hat sie getragen. 800 Jahre lang.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 51,
+    "requiredLevel": 49,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 419,
+    "stats": {
+      "staerke": 22,
+      "ausdauer": 13,
+      "wucht": 9
+    },
+    "armorType": "platte"
+  }
+}

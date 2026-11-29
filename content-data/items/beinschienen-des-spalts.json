@@ -1,0 +1,25 @@
+{
+  "id": "beinschienen-des-spalts",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 25088,
+  "name": "Beinschienen des Spalts",
+  "kind": "ausruestung",
+  "description": "Sie fühlen sich an, als stünde man am Rand.",
+  "equipment": {
+    "slot": "beine",
+    "itemLevel": 56,
+    "requiredLevel": 54,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 653,
+    "stats": {
+      "staerke": 42,
+      "ausdauer": 25,
+      "wucht": 17
+    },
+    "armorType": "platte"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "stab-des-letzten-riegels-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 65598,
+  "name": "Stab des letzten Riegels (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Man kann mit ihm eine Tür verschließen. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 60,
+    "requiredLevel": 58,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 56,
+      "ausdauer": 37,
+      "eile": 31
+    },
+    "weapon": {
+      "min": 90,
+      "max": 135,
+      "speed": 3,
+      "kind": "stab"
+    },
+    "effect": {
+      "id": "riegel",
+      "text": "Alle 45 s bildet sich vor dir 4 s lang ein Riegel aus Licht, der Geschosse abfängt."
+    }
+  },
+  "heroicOf": "stab-des-letzten-riegels"
+}

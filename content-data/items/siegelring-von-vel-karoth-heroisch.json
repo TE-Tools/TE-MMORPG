@@ -1,0 +1,27 @@
+{
+  "id": "siegelring-von-vel-karoth-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 65598,
+  "name": "Siegelring von Vel Karoth (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Der Torhüter hat ihn abgestreift und der Gruppe gegeben. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "ring",
+    "itemLevel": 60,
+    "requiredLevel": 58,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 35,
+      "wucht": 17,
+      "eile": 17
+    },
+    "effect": {
+      "id": "riegel",
+      "text": "Alle 45 s bildet sich vor dir 4 s lang ein Riegel aus Licht, der Geschosse abfängt."
+    }
+  },
+  "heroicOf": "siegelring-von-vel-karoth"
+}

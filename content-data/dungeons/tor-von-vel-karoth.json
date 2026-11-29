@@ -1,0 +1,189 @@
+{
+  "id": "tor-von-vel-karoth",
+  "contentVersion": 1,
+  "name": "Das Tor von Vel Karoth",
+  "zone": "tor-von-vel-karoth",
+  "chapter": "akt3-finale",
+  "groupSize": {
+    "min": 20,
+    "max": 20
+  },
+  "difficulties": [
+    "normal",
+    "heroisch"
+  ],
+  "bosses": [
+    {
+      "id": "die-verschlungene-garde",
+      "name": "Die Verschlungene Garde",
+      "story": "Die Wache des Tors, halb vom Hunger verzehrt. Zwölf Wächter, die einander ersetzen.",
+      "mechanics": [
+        {
+          "id": "garde-wechsel",
+          "name": "Gardewechsel",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Immer drei Wächter kämpfen; fällt einer, rückt der nächste nach. Zwei Tanks halten je eine Seite."
+        },
+        {
+          "id": "speerwall",
+          "name": "Speerwall",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Speere stoßen in Reihen vor; Lücken wandern."
+        },
+        {
+          "id": "verzehrte-ruestung",
+          "name": "Verzehrte Rüstung",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Jeder gefallene Wächter hinterlässt eine Leerenfläche, die wächst, bis ein Heiler sie bannt."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "schild-der-garde-von-vel-karoth",
+          "speer-der-garde",
+          "robe-der-torwache",
+          "handschuhe-der-garde"
+        ],
+        "heroisch": [
+          "schild-der-garde-von-vel-karoth-heroisch",
+          "speer-der-garde-heroisch",
+          "robe-der-torwache-heroisch",
+          "handschuhe-der-garde-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "der-torhueter",
+      "name": "Der Torhüter von Vel Karoth",
+      "story": "Ein Riese der Pfortenbauer, der das Tor von innen hält. Er hält die Gruppe für den Hunger.",
+      "mechanics": [
+        {
+          "id": "torschlag",
+          "name": "Torschlag",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Stapelnde Schwächung auf dem Tank; zwei Tanks wechseln sich ab."
+        },
+        {
+          "id": "riegel",
+          "name": "Riegel",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Lichtriegel fallen quer über die Plattform; man muss zwischen ihnen stehen."
+        },
+        {
+          "id": "erkennen",
+          "name": "Erkennen",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Bei 20 % erkennt er, dass die Gruppe kein Hunger ist; er hört auf zu kämpfen, aber die Leere hinter ihm greift an."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "riegel-des-torhueters",
+          "panzer-des-torhueters",
+          "stab-des-letzten-riegels",
+          "siegelring-von-vel-karoth"
+        ],
+        "heroisch": [
+          "riegel-des-torhueters-heroisch",
+          "panzer-des-torhueters-heroisch",
+          "stab-des-letzten-riegels-heroisch",
+          "siegelring-von-vel-karoth-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "kind-des-hungers-boss",
+      "name": "Das Erste Kind des Hungers",
+      "story": "Das größte Wesen, das durch den Spalt gekommen ist. Es ist jung. Es frisst trotzdem.",
+      "mechanics": [
+        {
+          "id": "kindlicher-hunger",
+          "name": "Kindlicher Hunger",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Es beißt in Flächen, die es vorher anstarrt."
+        },
+        {
+          "id": "geschwister",
+          "name": "Geschwister",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Kleinere Kinder kommen durch den Spalt; Fernkämpfer müssen sie abfangen."
+        },
+        {
+          "id": "wachstumsschub",
+          "name": "Wachstumsschub",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Jedes gefressene Geschwisterkind macht es größer; man muss es hungern lassen."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "zahn-des-ersten-kindes",
+          "leerenhaut-schulterstuecke",
+          "stab-der-geschwister",
+          "beinkleid-des-spalts"
+        ],
+        "heroisch": [
+          "zahn-des-ersten-kindes-heroisch",
+          "leerenhaut-schulterstuecke-heroisch",
+          "stab-der-geschwister-heroisch",
+          "beinkleid-des-spalts-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "die-hand-des-hungers",
+      "name": "Die Hand des Hungers",
+      "story": "Ein Teil des Hungers selbst, der durch den Spalt greift. Um das Tor zu schließen, muss man ihn zurückdrängen.",
+      "mechanics": [
+        {
+          "id": "greifen",
+          "name": "Greifen",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Finger aus Leere schlagen auf markierte Flächen und halten Spieler fest."
+        },
+        {
+          "id": "das-tor-schliessen",
+          "name": "Das Tor schließen",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Vier Gruppen müssen die Torflügel abwechselnd zudrücken, während der Rest die Hand bekämpft."
+        },
+        {
+          "id": "aus-dem-dunkel",
+          "name": "Aus dem Dunkel",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Bei 30 % greift eine zweite Hand durch; beide Hände müssen gleichzeitig zurückgedrängt werden."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "finger-des-hungers",
+          "torflugel-schild",
+          "robe-des-geschlossenen-tors",
+          "sayas-dank"
+        ],
+        "heroisch": [
+          "finger-des-hungers-heroisch",
+          "torflugel-schild-heroisch",
+          "robe-des-geschlossenen-tors-heroisch",
+          "sayas-dank-heroisch"
+        ],
+        "mythisch": []
+      }
+    }
+  ]
+}

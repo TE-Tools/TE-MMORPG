@@ -1,0 +1,30 @@
+{
+  "id": "stab-der-geschwister",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 50460,
+  "name": "Stab der Geschwister",
+  "kind": "ausruestung",
+  "description": "Mit zwölf kleinen Kerben.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 58,
+    "requiredLevel": 56,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 47,
+      "ausdauer": 31,
+      "willenskraft": 26
+    },
+    "weapon": {
+      "min": 87,
+      "max": 131,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

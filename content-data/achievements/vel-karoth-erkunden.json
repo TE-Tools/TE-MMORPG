@@ -1,0 +1,46 @@
+{
+  "id": "vel-karoth-erkunden",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Entdecker: Vel Karoth",
+  "category": "erkundung",
+  "points": 10,
+  "description": "Entdecke alle Orte im Kapitel „Akt III, Kapitel 11: Vel Karoth“.",
+  "criteria": [
+    {
+      "type": "gebiet-entdecken",
+      "zone": "vel-karoth",
+      "place": "Expeditionslager"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "vel-karoth",
+      "place": "Alte Gassen"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "vel-karoth",
+      "place": "Brunnenplatz"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "vel-karoth",
+      "place": "Ratsterrasse"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "vel-karoth",
+      "place": "Rand der Welt"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "vel-karoth",
+      "place": "Torplatz"
+    },
+    {
+      "type": "gebiet-entdecken",
+      "zone": "vel-karoth",
+      "place": "Caldris' Versteck"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "verschlungener-buerger",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "wanken",
+    "starren",
+    "verblassen"
+  ],
+  "loot": [],
+  "name": "Verschlungener Bürger",
+  "levelRange": [
+    51,
+    53
+  ],
+  "behavior": "neutral",
+  "description": "Lichtechos, die der Hunger halb verzehrt hat. Sie gehen ihren alten Wegen nach, mit Löchern in ihrem Licht."
+}

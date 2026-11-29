@@ -1,0 +1,29 @@
+{
+  "id": "sayas-erinnerung",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt3-vel-karoth",
+  "prerequisites": [
+    "die-stadt-am-rand",
+    "ilyras-letzte-sekunde"
+  ],
+  "name": "Sayas Erinnerung",
+  "level": 52,
+  "giver": "saya-waechterin",
+  "turnIn": "ilyra-lichtecho",
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "ilyra-lichtecho"
+    }
+  ],
+  "text": {
+    "intro": "Du warst in Saelen? Auf dem Platz der Erstarrten steht eine Frau mit ausgestreckter Hand. Meine Mutter. Sag ihr … sag ihr, ich habe es gehört. Jeden Tag.",
+    "done": "Sie lebt. Sie hält Wache. 800 Jahre … Sag ihr, ich bin stolz auf sie. Und dass ich nicht mehr rufen werde. Sie soll schlafen dürfen, wenn es vorbei ist."
+  },
+  "rewards": {
+    "xp": 41150,
+    "copper": 5408,
+    "items": []
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "hungerwaechter",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt3-vel-karoth",
+  "prerequisites": [
+    "tamirs-ritt"
+  ],
+  "name": "Die Hungerwächter",
+  "level": 54,
+  "giver": "tamir-sturmmaehne",
+  "turnIn": "tamir-sturmmaehne",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "hungerwaechter",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Die Hungerwächter folgen uns, seit wir am Rand waren. Sie hören nicht auf. Dann hören wir auch nicht auf.",
+    "done": "Sie sind fort. Und mit ihnen etwas von der Kälte, die man hier überall spürt."
+  },
+  "rewards": {
+    "xp": 42750,
+    "copper": 5832,
+    "items": [],
+    "choice": [
+      {
+        "item": "sturmmaehnen-helm",
+        "count": 1
+      },
+      {
+        "item": "windlose-robe",
+        "count": 1
+      }
+    ]
+  }
+}

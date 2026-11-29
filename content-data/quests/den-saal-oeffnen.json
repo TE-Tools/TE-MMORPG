@@ -1,0 +1,39 @@
+{
+  "id": "den-saal-oeffnen",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt3-vel-karoth",
+  "prerequisites": [
+    "caldris-kehrt-zurueck"
+  ],
+  "name": "Den Saal öffnen",
+  "level": 53,
+  "giver": "caldris-der-reuige",
+  "turnIn": "ratsherr-velan",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "vel-karoth",
+      "place": "Ratsterrasse"
+    },
+    {
+      "type": "toeten",
+      "creature": "erwachter-fanatiker",
+      "count": 8
+    },
+    {
+      "type": "sammeln",
+      "item": "beschlusssiegel",
+      "count": 1
+    }
+  ],
+  "text": {
+    "intro": "Meine Erwachten halten die Ratsterrasse. Sie haben das Siegel des Saals. Sie wollen darin die Tür ganz öffnen. Halten Sie sie auf. Ich … ich kann nicht gegen sie kämpfen. Ich habe sie hergebracht.",
+    "done": "Das Siegel des Beschlusses. Ihr habt es. Die Abstimmung ist … nein. Die Abstimmung ist lange vorbei. Ich erinnere mich. Bringt es mir. Ich zeige euch, was wir beschlossen haben."
+  },
+  "rewards": {
+    "xp": 62900,
+    "copper": 8427,
+    "items": []
+  }
+}

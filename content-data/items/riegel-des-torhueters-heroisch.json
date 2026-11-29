@@ -1,0 +1,35 @@
+{
+  "id": "riegel-des-torhueters-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 65598,
+  "name": "Riegel des Torhüters (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Ein Riegel aus Licht, als Klinge. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "haupthand",
+    "itemLevel": 60,
+    "requiredLevel": 58,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 26,
+      "ausdauer": 34,
+      "standfestigkeit": 16
+    },
+    "weapon": {
+      "min": 84,
+      "max": 125,
+      "speed": 2.4,
+      "kind": "einhand"
+    },
+    "effect": {
+      "id": "riegel",
+      "text": "Alle 45 s bildet sich vor dir 4 s lang ein Riegel aus Licht, der Geschosse abfängt."
+    }
+  },
+  "heroicOf": "riegel-des-torhueters"
+}

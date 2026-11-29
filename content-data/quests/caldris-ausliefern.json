@@ -1,0 +1,31 @@
+{
+  "id": "caldris-ausliefern",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt3-vel-karoth",
+  "prerequisites": [
+    "caldris-kehrt-zurueck"
+  ],
+  "name": "Caldris ausliefern",
+  "level": 52,
+  "giver": "rhea-morgenwind",
+  "turnIn": "marten-holm",
+  "exclusiveWith": [
+    "caldris-vertrauen"
+  ],
+  "objectives": [
+    {
+      "type": "sprechen",
+      "npc": "marten-holm"
+    }
+  ],
+  "text": {
+    "intro": "[Entscheidung, schließt „Caldris vertrauen“ aus] Er hat Ithmar geöffnet. Er hat den Rat bezahlt. Er soll sich vor dem Bund verantworten. Sag Marten, er soll ihn holen lassen.",
+    "done": "Wir holen ihn. Er wehrt sich nicht, sagen die Wachen. Er sagt nur: Ich verstehe. Ich weiß nicht, ob mich das besser oder schlechter schlafen lässt."
+  },
+  "rewards": {
+    "xp": 41150,
+    "copper": 5408,
+    "items": []
+  }
+}

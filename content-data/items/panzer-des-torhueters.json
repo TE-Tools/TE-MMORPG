@@ -1,0 +1,25 @@
+{
+  "id": "panzer-des-torhueters",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 50460,
+  "name": "Panzer des Torhüters",
+  "kind": "ausruestung",
+  "description": "Viel zu groß. Er passt trotzdem.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 58,
+    "requiredLevel": 56,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 674,
+    "stats": {
+      "staerke": 52,
+      "ausdauer": 31,
+      "wucht": 21
+    },
+    "armorType": "platte"
+  }
+}

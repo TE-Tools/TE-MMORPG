@@ -1,0 +1,146 @@
+{
+  "id": "saal-des-beschlusses",
+  "contentVersion": 1,
+  "name": "Der Saal des Beschlusses",
+  "zone": "saal-des-beschlusses",
+  "chapter": "akt3-vel-karoth",
+  "groupSize": {
+    "min": 5,
+    "max": 5
+  },
+  "difficulties": [
+    "normal",
+    "heroisch"
+  ],
+  "bosses": [
+    {
+      "id": "der-eine-dagegen",
+      "name": "Der Eine dagegen",
+      "story": "Das Echo des einzigen Ratsmitglieds, das gegen den Pfortenfall stimmte. Er hält jeden auf, der den Beschluss vollenden will.",
+      "mechanics": [
+        {
+          "id": "gegenstimme",
+          "name": "Gegenstimme",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Er hebt Stärkungen der Gruppe auf; Heiler müssen sie neu wirken."
+        },
+        {
+          "id": "abstimmung",
+          "name": "Abstimmung",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Zwei Felder leuchten auf; die Mehrheit der Gruppe muss im selben Feld stehen."
+        },
+        {
+          "id": "veto",
+          "name": "Veto",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Bei 50 % sperrt er die stärkste Fähigkeit jedes Spielers für 15 Sekunden."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "klinge-der-gegenstimme",
+          "helm-des-einen",
+          "robe-der-abstimmung",
+          "ring-der-mehrheit"
+        ],
+        "heroisch": [
+          "klinge-der-gegenstimme-heroisch",
+          "helm-des-einen-heroisch",
+          "robe-der-abstimmung-heroisch",
+          "ring-der-mehrheit-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "hohepriesterin-der-tuer",
+      "name": "Die Hohepriesterin der Tür",
+      "story": "Caldris' Stellvertreterin, die glaubt, sie könne vollenden, woran er gescheitert ist.",
+      "mechanics": [
+        {
+          "id": "gebet-an-die-leere",
+          "name": "Gebet an die Leere",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Ein langer Zauber; wird er nicht unterbrochen, öffnet sich ein kleiner Spalt."
+        },
+        {
+          "id": "spalt",
+          "name": "Spalt",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Spalten aus Leere öffnen sich am Boden und ziehen Spieler an."
+        },
+        {
+          "id": "glaubige",
+          "name": "Die Gläubigen",
+          "from": "heroisch",
+          "telegraph": false,
+          "description": "Fanatiker opfern sich und stärken sie; sie müssen vorher gebunden werden."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "stab-der-hohepriesterin",
+          "schulterstuecke-der-erwachten",
+          "beinschienen-des-spalts",
+          "handschuhe-des-gebets"
+        ],
+        "heroisch": [
+          "stab-der-hohepriesterin-heroisch",
+          "schulterstuecke-der-erwachten-heroisch",
+          "beinschienen-des-spalts-heroisch",
+          "handschuhe-des-gebets-heroisch"
+        ],
+        "mythisch": []
+      }
+    },
+    {
+      "id": "das-echo-des-hungers",
+      "name": "Das Echo des Hungers",
+      "story": "Was die Erwachten im Saal gerufen haben: ein Abbild des Hungers, das in der Erinnerung des Saals lebt.",
+      "mechanics": [
+        {
+          "id": "verzehrende-stille",
+          "name": "Verzehrende Stille",
+          "from": "normal",
+          "telegraph": true,
+          "description": "Wellen aus Stille laufen über den Boden; wer getroffen wird, kann kurz nichts wirken."
+        },
+        {
+          "id": "erinnerung-fressen",
+          "name": "Erinnerung fressen",
+          "from": "normal",
+          "telegraph": false,
+          "description": "Ein Spieler vergisst seine Stärkungen; ein Heiler muss sie mit Läuterung zurückholen."
+        },
+        {
+          "id": "der-beschluss-wankt",
+          "name": "Der Beschluss wankt",
+          "from": "heroisch",
+          "telegraph": true,
+          "description": "Bei 30 % beginnt der Saal zu zerfallen; die Gruppe muss die vier Siegel an den Wänden halten, während sie kämpft."
+        }
+      ],
+      "loot": {
+        "normal": [
+          "klinge-des-beschlusses",
+          "schild-des-beschlusses",
+          "stab-des-beschlusses",
+          "amulett-von-vel-karoth"
+        ],
+        "heroisch": [
+          "klinge-des-beschlusses-heroisch",
+          "schild-des-beschlusses-heroisch",
+          "stab-des-beschlusses-heroisch",
+          "amulett-von-vel-karoth-heroisch"
+        ],
+        "mythisch": []
+      }
+    }
+  ]
+}

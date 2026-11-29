@@ -1,0 +1,11 @@
+{
+  "id": "tamir-sturmmaehne",
+  "contentVersion": 1,
+  "name": "Tamir Sturmmähne",
+  "title": "Altans Sohn, Reiter der Kharun",
+  "zone": "vel-karoth",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Altans Sohn, der den Platz rechts von seinem Vater dem Spieler überließ und dafür nach Vel Karoth ritt. Er will beweisen, dass er ihn verdient."
+}

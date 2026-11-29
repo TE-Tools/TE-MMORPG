@@ -1,0 +1,35 @@
+{
+  "id": "stab-der-hohepriesterin-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 32614,
+  "name": "Stab der Hohepriesterin (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Sie glaubte. Das macht ihn nicht weniger mächtig. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 58,
+    "requiredLevel": 56,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 46,
+      "ausdauer": 30,
+      "willenskraft": 25
+    },
+    "weapon": {
+      "min": 87,
+      "max": 131,
+      "speed": 3,
+      "kind": "stab"
+    },
+    "effect": {
+      "id": "glaube",
+      "text": "Deine Heilungen und Schilde halten 20 % länger."
+    }
+  },
+  "heroicOf": "stab-der-hohepriesterin"
+}

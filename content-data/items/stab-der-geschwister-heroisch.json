@@ -1,0 +1,35 @@
+{
+  "id": "stab-der-geschwister-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 65598,
+  "name": "Stab der Geschwister (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Mit zwölf kleinen Kerben. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 60,
+    "requiredLevel": 58,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 56,
+      "ausdauer": 37,
+      "willenskraft": 31
+    },
+    "weapon": {
+      "min": 90,
+      "max": 135,
+      "speed": 3,
+      "kind": "stab"
+    },
+    "effect": {
+      "id": "kinderhunger",
+      "text": "Besiegte Gegner stärken dich 6 s lang um 5 % Schaden (bis 3 Stapel)."
+    }
+  },
+  "heroicOf": "stab-der-geschwister"
+}

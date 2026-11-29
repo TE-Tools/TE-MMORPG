@@ -1,0 +1,10 @@
+{
+  "id": "leerenstaub",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 90,
+  "name": "Leerenstaub",
+  "kind": "material",
+  "description": "Er wiegt nichts und hat keine Farbe. Man sieht ihn nur, weil man weiß, dass er da ist."
+}

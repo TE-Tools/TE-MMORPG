@@ -1,0 +1,10 @@
+{
+  "id": "beschlusssiegel",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 0,
+  "name": "Siegel des Beschlusses",
+  "kind": "quest",
+  "description": "Das Siegel des Rates von Vel Karoth. Es öffnet den Saal, in dem der Pfortenfall beschlossen wurde."
+}

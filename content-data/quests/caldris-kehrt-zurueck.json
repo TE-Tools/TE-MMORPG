@@ -1,0 +1,33 @@
+{
+  "id": "caldris-kehrt-zurueck",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt3-vel-karoth",
+  "prerequisites": [
+    "die-stadt-am-rand"
+  ],
+  "name": "Caldris kehrt zurück",
+  "level": 52,
+  "giver": "saya-waechterin",
+  "turnIn": "caldris-der-reuige",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "vel-karoth",
+      "place": "Alte Gassen"
+    },
+    {
+      "type": "sprechen",
+      "npc": "caldris-der-reuige"
+    }
+  ],
+  "text": {
+    "intro": "In den alten Gassen lebt ein Mann, der durch die Tür kam. Er nennt sich Caldris. Er sucht dich. Er sagt, er hat sich geirrt. Ich glaube ihm. Ich habe 800 Jahre lang Menschen sich irren gesehen.",
+    "done": "Ich habe die Tür geöffnet, in Ithmar. Ich wollte Licht. Ich habe Nichts gefunden. Der Rat hat uns belogen. Und meine Leute stehen am Saal des Beschlusses und warten auf ein Wunder. Helfen Sie mir, sie aufzuhalten. Oder liefern Sie mich aus. Beides verdiene ich."
+  },
+  "rewards": {
+    "xp": 61750,
+    "copper": 8112,
+    "items": []
+  }
+}

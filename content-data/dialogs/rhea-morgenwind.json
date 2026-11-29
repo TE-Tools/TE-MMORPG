@@ -1,0 +1,26 @@
+{
+  "id": "rhea-morgenwind",
+  "contentVersion": 1,
+  "npc": "rhea-morgenwind",
+  "greetings": [
+    {
+      "text": "Willkommen am Rand der Welt. Ich zeichne jeden Tag eine neue Karte. Jeden Tag ist die Stadt kleiner."
+    },
+    {
+      "text": "Caldris. Hier. Und er bittet um Hilfe. Die Welt hat Humor.",
+      "when": {
+        "after": [
+          "caldris-kehrt-zurueck"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Corwin hat zwanzig Jahre gebraucht, bis die Velthari ihn grüßten. Ich habe hier zwanzig Tage gebraucht, bis ich aufhörte, nachts zu schreien."
+    },
+    {
+      "text": "Hinter der Stadt ist nichts. Kein Nebel, keine Dunkelheit. Nichts. Wenn man zu lange hinsieht, vergisst man, was Farbe ist."
+    }
+  ]
+}

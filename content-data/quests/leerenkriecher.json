@@ -1,0 +1,27 @@
+{
+  "id": "leerenkriecher",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt3-vel-karoth",
+  "prerequisites": [],
+  "name": "Am Rand nagen",
+  "level": 50,
+  "giver": "rhea-morgenwind",
+  "turnIn": "rhea-morgenwind",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "leerenkriecher",
+      "count": 10
+    }
+  ],
+  "text": {
+    "intro": "Die Leerenkriecher nagen an der Stadt. Jedes Haus, das sie fressen, muss ich von meiner Karte streichen. Ich hasse es, Häuser zu streichen.",
+    "done": "Heute habe ich nichts gestrichen. Das erste Mal seit zwanzig Tagen."
+  },
+  "rewards": {
+    "xp": 39550,
+    "copper": 5000,
+    "items": []
+  }
+}

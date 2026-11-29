@@ -1,0 +1,26 @@
+{
+  "id": "panzer-des-torhueters-heroisch",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 65598,
+  "name": "Panzer des Torhüters (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Viel zu groß. Er passt trotzdem. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 60,
+    "requiredLevel": 58,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 696,
+    "stats": {
+      "staerke": 62,
+      "ausdauer": 37,
+      "wucht": 25
+    },
+    "armorType": "platte"
+  },
+  "heroicOf": "panzer-des-torhueters"
+}

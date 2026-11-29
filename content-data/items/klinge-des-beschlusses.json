@@ -1,0 +1,30 @@
+{
+  "id": "klinge-des-beschlusses",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 25088,
+  "name": "Klinge des Beschlusses",
+  "kind": "ausruestung",
+  "description": "Mit ihr wurde der Beschluss besiegelt.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 56,
+    "requiredLevel": 54,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 42,
+      "ausdauer": 25,
+      "wucht": 17
+    },
+    "weapon": {
+      "min": 158,
+      "max": 237,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "speer-der-garde",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 50460,
+  "name": "Speer der Garde",
+  "kind": "ausruestung",
+  "description": "Er wurde nie geworfen. Er wurde gehalten.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 58,
+    "requiredLevel": 56,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 52,
+      "ausdauer": 31,
+      "wucht": 21
+    },
+    "weapon": {
+      "min": 163,
+      "max": 245,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}

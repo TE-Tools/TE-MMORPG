@@ -1,0 +1,9 @@
+{
+  "id": "ondar-vel-karoth",
+  "contentVersion": 1,
+  "name": "Teleport nach Vel Karoth",
+  "npc": "nira-wolkengang",
+  "from": "ondar",
+  "to": "vel-karoth",
+  "costCopper": 2000
+}

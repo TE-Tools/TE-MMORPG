@@ -1,0 +1,30 @@
+{
+  "id": "stab-des-letzten-riegels",
+  "contentVersion": 1,
+  "quality": "episch",
+  "stack": 1,
+  "vendorPrice": 50460,
+  "name": "Stab des letzten Riegels",
+  "kind": "ausruestung",
+  "description": "Man kann mit ihm eine Tür verschließen.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 58,
+    "requiredLevel": 56,
+    "classes": [
+      "priester"
+    ],
+    "armor": 0,
+    "stats": {
+      "intellekt": 47,
+      "ausdauer": 31,
+      "eile": 26
+    },
+    "weapon": {
+      "min": 87,
+      "max": 131,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}

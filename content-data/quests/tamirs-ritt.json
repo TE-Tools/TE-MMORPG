@@ -1,0 +1,32 @@
+{
+  "id": "tamirs-ritt",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "akt3-vel-karoth",
+  "prerequisites": [],
+  "name": "Tamirs Ritt",
+  "level": 53,
+  "giver": "tamir-sturmmaehne",
+  "turnIn": "tamir-sturmmaehne",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "vel-karoth",
+      "place": "Rand der Welt"
+    },
+    {
+      "type": "erreichen",
+      "zone": "vel-karoth",
+      "place": "Torplatz"
+    }
+  ],
+  "text": {
+    "intro": "Ich will bis an den Rand reiten und zurück. Dann bis zum Torplatz. Mein Vater hat das Weiße Zelt durch einen Rissturm gebracht. Ich will auch etwas haben, das ich erzählen kann. Reitest du mit?",
+    "done": "Wir leben. Ich habe es meinem Vater geschrieben. Er schreibt zurück: Komm heim, du Narr. Und darunter: Ich bin stolz auf dich."
+  },
+  "rewards": {
+    "xp": 41950,
+    "copper": 5618,
+    "items": []
+  }
+}

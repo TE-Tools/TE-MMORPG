@@ -1,0 +1,33 @@
+{
+  "id": "die-stadt-am-rand",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "akt3-vel-karoth",
+  "prerequisites": [
+    "nach-vel-karoth"
+  ],
+  "name": "Die Stadt am Rand",
+  "level": 51,
+  "giver": "rhea-morgenwind",
+  "turnIn": "saya-waechterin",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "vel-karoth",
+      "place": "Rand der Welt"
+    },
+    {
+      "type": "sprechen",
+      "npc": "saya-waechterin"
+    }
+  ],
+  "text": {
+    "intro": "Am Rand der Welt steht eine Gestalt, halb Licht, halb nichts. Sie bewegt sich. Sie ist kein Echo. Geh hin. Ich komme nicht mit. Ich zeichne.",
+    "done": "Lebende. Ihr seid echt. Ich bin Saya. Ich bin geblieben, als sie die Tür schlossen. Jemand musste Wache halten. Ich halte sie noch. Aber ich werde müde."
+  },
+  "rewards": {
+    "xp": 60550,
+    "copper": 7803,
+    "items": []
+  }
+}

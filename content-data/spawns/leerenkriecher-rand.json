@@ -1,0 +1,14 @@
+{
+  "id": "leerenkriecher-rand",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "vel-karoth",
+  "creature": "leerenkriecher",
+  "position": {
+    "x": 900,
+    "y": 300,
+    "z": 300
+  },
+  "count": 10,
+  "wanderRadius": 130
+}

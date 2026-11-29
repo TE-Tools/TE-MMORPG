@@ -1,0 +1,38 @@
+{
+  "id": "vel-karoth-nebenquests",
+  "contentVersion": 1,
+  "hidden": false,
+  "name": "Wächter am Rand",
+  "category": "quests",
+  "points": 10,
+  "description": "Schließe alle Nebenquests im Kapitel „Akt III, Kapitel 11: Vel Karoth“ ab.",
+  "criteria": [
+    {
+      "type": "quest-abschliessen",
+      "quest": "leerenkriecher"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "verschlungene-buerger"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "sayas-erinnerung"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "tamirs-ritt"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "hungerwaechter"
+    },
+    {
+      "type": "quest-abschliessen",
+      "quest": "die-letzten-erwachten"
+    }
+  ],
+  "reward": {
+    "title": "Wächter am Rand"
+  }
+}

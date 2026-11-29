@@ -1,0 +1,35 @@
+{
+  "id": "klinge-des-beschlusses-heroisch",
+  "contentVersion": 1,
+  "quality": "selten",
+  "stack": 1,
+  "vendorPrice": 32614,
+  "name": "Klinge des Beschlusses (Pfortenlicht)",
+  "kind": "ausruestung",
+  "description": "Mit ihr wurde der Beschluss besiegelt. Die Kanten schimmern blau.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 58,
+    "requiredLevel": 56,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 50,
+      "ausdauer": 30,
+      "wucht": 20
+    },
+    "weapon": {
+      "min": 163,
+      "max": 245,
+      "speed": 3.4,
+      "kind": "zweihand"
+    },
+    "effect": {
+      "id": "beschluss",
+      "text": "Unter 25 % Leben des Ziels richten deine Angriffe und Zauber 10 % mehr aus."
+    }
+  },
+  "heroicOf": "klinge-des-beschlusses"
+}

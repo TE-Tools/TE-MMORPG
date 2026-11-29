@@ -1,0 +1,12 @@
+{
+  "id": "tor-von-vel-karoth",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Das Tor von Vel Karoth",
+  "kind": "raid",
+  "levelRange": [
+    55,
+    55
+  ],
+  "description": "Das größte Tor der Pfortenbauer am Rand der Stadt. Durch seinen Spalt drängt die Andere Seite ins Pfortenland."
+}
