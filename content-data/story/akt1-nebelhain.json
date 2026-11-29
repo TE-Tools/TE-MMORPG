@@ -3,7 +3,6 @@
   "contentVersion": 1,
   "name": "Akt I, Kapitel 2: Der Nebelhain",
   "act": "akt-1",
-  "race": "mensch-aldren",
   "levelRange": [
     13,
     17

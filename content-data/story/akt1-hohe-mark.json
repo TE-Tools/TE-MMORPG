@@ -3,7 +3,6 @@
   "contentVersion": 1,
   "name": "Akt I, Kapitel 1: Die Hohe Mark",
   "act": "akt-1",
-  "race": "mensch-aldren",
   "levelRange": [
     10,
     14

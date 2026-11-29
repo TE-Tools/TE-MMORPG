@@ -19,6 +19,30 @@
       "when": {
         "time": "nacht"
       }
+    },
+    {
+      "text": "Eine Ezhari am Brückenmarkt. Setz dich ans Feuer, wir haben extra eines, das nicht ausgeht.",
+      "when": {
+        "after": [
+          "eine-einladung-ueber-den-pass"
+        ]
+      }
+    },
+    {
+      "text": "Ah, unser Gast aus dem Frostkamm. Ich habe dir einen Platz am Fenster freigehalten. Weit weg vom Kamin.",
+      "when": {
+        "after": [
+          "eine-einladung-aus-dem-tal"
+        ]
+      }
+    },
+    {
+      "text": "Willkommen zurück. Die Nägel sind immer noch aus Holz, versprochen.",
+      "when": {
+        "after": [
+          "eine-einladung-unter-den-baeumen"
+        ]
+      }
     }
   ],
   "rumors": [
