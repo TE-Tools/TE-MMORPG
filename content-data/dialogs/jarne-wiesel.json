@@ -7,7 +7,7 @@
       "text": "Psst! Nicht so laut. Die Wölfe am Grat hören alles."
     },
     {
-      "text": "Die Ritterin will, dass ich hierbleibe und lerne, was die Durgen lernen. Ich glaube, sie meint das freundlich.",
+      "text": "Die Ritterin will, dass ich hierbleibe und lerne, was die Rhimen lernen. Ich glaube, sie meint das freundlich.",
       "when": {
         "after": [
           "ein-kundschafter-aus-aldren"
@@ -20,7 +20,7 @@
       "text": "Auf dem Gipfel steht die Kronfeste. Wer sie hält, sieht über drei Länder. Ich wette, irgendwann streiten sich alle Völker darum."
     },
     {
-      "text": "Die Ritterin von Harrwald hat einen Durgen-Schmied ins Westlager gelassen. Ich habe es mit eigenen Augen gesehen. Die Welt ist verrückt geworden."
+      "text": "Die Ritterin von Harrwald hat einen Rhimen-Schmied ins Westlager gelassen. Ich habe es mit eigenen Augen gesehen. Die Welt ist verrückt geworden."
     }
   ]
 }

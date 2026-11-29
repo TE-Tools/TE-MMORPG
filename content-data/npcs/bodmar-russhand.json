@@ -2,11 +2,11 @@
   "id": "bodmar-russhand",
   "contentVersion": 1,
   "name": "Bodmar Rußhand",
-  "title": "Schmied der Durgen",
+  "title": "Schmied der Rhimen",
   "zone": "hohe-mark",
   "roles": [
     "questgeber",
     "haendler"
   ],
-  "description": "Durgen-Schmied, der seine Waren am Brückenmarkt verkaufen will. Die aldrische Grenzwacht lässt ihn nicht ins Westlager."
+  "description": "Rhimen-Schmied, der seine Waren am Brückenmarkt verkaufen will. Die aldrische Grenzwacht lässt ihn nicht ins Westlager."
 }

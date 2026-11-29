@@ -1,10 +1,10 @@
 {
-  "id": "ein-durgen-vor-dem-lager",
+  "id": "ein-rhimen-vor-dem-lager",
   "contentVersion": 1,
   "kind": "neben",
   "chapter": "akt1-hohe-mark",
   "prerequisites": [],
-  "name": "Ein Durgen vor dem Lager",
+  "name": "Ein Rhimen vor dem Lager",
   "level": 11,
   "giver": "bodmar-russhand",
   "turnIn": "bodmar-russhand",

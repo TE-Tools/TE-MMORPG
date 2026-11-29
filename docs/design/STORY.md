@@ -26,10 +26,11 @@ Gelehrte und Heere in einem Atemzug von einem Ende der Welt zum anderen.
 Dann kam der **Pfortenfall**: In einer einzigen Nacht erloschen alle Pforten. Ganze Städte, die
 von ihnen lebten, gingen unter. Die Völker waren plötzlich voneinander abgeschnitten.
 
-**Warum das wichtig ist:** Jahrhunderte der Trennung erklären, warum die Völker so
-unterschiedliche Kulturen, Traditionen und **Klassen** entwickelt haben. Das Waldvolk bewahrte die
-Naturmagie, die Steppenvölker ihre Geisterbräuche, das Königreich gründete Ritterorden und
-Magierschulen. Die Rasse-Klasse-Regeln sind damit Teil der Geschichte.
+**Warum das wichtig ist:** Jahrhunderte der Trennung erklären, warum die vier Völker so
+unterschiedliche Kulturen, Traditionen und **Klassen** entwickelt haben. Jedes Volk lebt mit
+seinem **Element** (E31, siehe „Die vier Elemente“ unten): Die Menschen bauten in Stein, die
+Velthari hüten den Wald, die Ezhari ihre Feuer, die Rhimen ihr Eis. Die Rasse-Klasse-Regeln sind
+damit Teil der Geschichte.
 
 ### Die Gegenwart – das Erwachen
 Seit einigen Jahren **flackern alte Pforten wieder auf**. Die Magierorden haben gelernt, kleine
@@ -78,15 +79,32 @@ brechen wollen, weil sie sich Macht davon versprechen.
   abdecken** (Tank, Heiler, Nahkampf, Fernkampf), sonst kann es keine eigene Dungeon-Gruppe bilden.
   Die Klassenlisten unten sind daraufhin geprüft.
 
-## Völker (Vorschlag)
+## Völker (E31, Zuordnung von Thomas bestätigt 29.11.2026)
 
-| Volk | Heimat | Kultur | Klassen (Vorschlag) | Im MVP |
-|---|---|---|---|---|
-| **Menschen von Aldren** | Königreich im gemäßigten Kernland | Ritterorden, Kirche des Lichts, Magierakademie | Krieger, Paladin, Priester, Magier | **ja** |
-| **Velthari** (Waldvolk) | Uralter Wald im Westen | bewahren die Naturmagie, misstrauen den Pforten | Druide, Waldläufer, Priester (Naturkult) | nein |
-| **Kharun** (Steppennomaden) | Steppen und Wüste im Süden | Geisterbräuche, Reiterkrieger, mündliche Überlieferung | Schamane, Krieger, Waldläufer, Assassine | nein |
-| **Durgen** (Bergvolk) | Gebirge im Norden | Bergbau, Schmiedekunst, Ahnenhallen | Krieger, Paladin, Schamane, Waldläufer (Armbrust) | nein |
-| *(später)* Volk mit Verbindung zur Anderen Seite | – | Hexenmeister | – | nein |
+| Volk | Element | Startgebiet | Herzland (Akt II) | Kultur | Im MVP |
+|---|---|---|---|---|---|
+| **Menschen von Aldren** | Erde | Falkenrast | Silbermark | Ritterorden, Kirche des Lichts, Sternwacht (Kristallmagie), Burgen aus Stein | **ja** |
+| **Ezhari** (Feuervolk) | Feuer | Glutkessel | Tal der tausend Feuer | Sippen, die mit Aschrössern zwischen den großen Feuern ziehen; Herdfeuer als Heiligtum | nein |
+| **Rhimen** (Frostvolk) | Frost | Frostkamm | Graue Tiefen | Bergleute und Schmiede in Eishallen, Ahnenhallen, Versprechen für Jahrhunderte | nein |
+| **Velthari** (Naturvolk) | Natur | Grünschleier | Tiefwald | Aus Samen der Kronenbäume gewachsen, Baumhäuser, Naturmagie, misstrauen den Pforten | nein |
+| *(später)* Volk mit Verbindung zur Anderen Seite | – | – | – | – | nein |
+
+Bis 28.11.2026 hießen das Feuervolk **Kharun** (Steppennomaden) und das Frostvolk **Durgen**
+(Bergvolk); E31 ersetzt beide. Alle Daten sind umbenannt; Orte, Personen und Handlung bleiben.
+
+**Klassen:** Jedes Volk muss alle Rollen abdecken (Tank, Heiler, Nahkampf, Fernkampf). Vorschlag:
+Die Klassen sind für alle Völker **dieselben Grundklassen**, das **Element kommt vom Volk**. Ein
+Krieger der Ezhari schlägt mit brennender Klinge und entzündet Gras, ein Krieger der Rhimen lässt
+den Boden vereisen. Mechanik und Rolle bleiben gleich, Aussehen, Namen und Umgebungswirkung
+(ELEMENTE.md) ändern sich. Das spart viel Arbeit und macht trotzdem jedes Volk unverwechselbar.
+Rückfrage an Thomas siehe unten.
+
+| Volk | Klassen (Vorschlag) |
+|---|---|
+| Menschen (Erde) | Krieger, Priester (MVP); später Paladin, Magier |
+| Ezhari (Feuer) | Krieger, Priester (Herdpriester), Magier (Glutrufer), Assassine |
+| Rhimen (Frost) | Krieger, Paladin, Priester (Eisweber), Waldläufer (Armbrust) |
+| Velthari (Natur) | Druide, Waldläufer, Priester (Naturkult), Krieger (Borkenhüter) |
 
 Jedes Volk erhält eine eigene Startregion mit eigenem Prolog. Die Prologe führen alle zur
 **selben** großen Geschichte, aber aus der Sicht des jeweiligen Volkes.
@@ -148,7 +166,7 @@ laufen nebeneinander:
 | **Die Spielfrau** | Gerüchte im Kessel (3) → Ein Lied für die Verschollenen (8) | Fenna Lautwind sammelt Geschichten und schreibt ein Lied über die Expedition: Zwölf sind gegangen, drei geblieben, sechs davongelaufen, drei hinabgestiegen, allen voran Aldric. |
 
 Begrüßungen und Gerüchte aller NPCs: [DIALOGE.md](DIALOGE.md). Die Gerüchte legen Fäden für Akt I
-(Durgen an der Grenze, Kharun-Händler, Bund der Brücke, das Velthari-Lied von den Steintüren).
+(Rhimen an der Grenze, Ezhari-Händler, Bund der Brücke, das Velthari-Lied von den Steintüren).
 
 ## Akt I: Funken (Stufe 10–25) – Entwurf 1, 28.11.2026
 
@@ -178,26 +196,26 @@ Der Spieler verfolgt drei Fragen:
 ### Kapitel 1: Die Hohe Mark (Stufe 10–14)
 **Gebiet:** Hügeliges Grenzland nordöstlich von Falkenrast, Burgruinen, ein breiter Fluss. Am
 einzigen Übergang liegt der **Brückenmarkt**, ein Handelsplatz des Bundes der Brücke. Dort treffen
-Menschen erstmals Durgen-Grenzer und Kharun-Händler.
+Menschen erstmals Rhimen-Grenzer und Ezhari-Händler.
 
 **Handlung:** Die Sternwacht schickt den Spieler mit Aldrics Tagebuch zum Brückenmarkt, weil dort
-angeblich jemand die alte Schrift lesen kann. Unterwegs reißen Risse am Fluss auf. Die Durgen
+angeblich jemand die alte Schrift lesen kann. Unterwegs reißen Risse am Fluss auf. Die Rhimen
 behaupten, die Menschen hätten sie mit ihren Teleportkreisen geöffnet. Die Menschen verdächtigen
-die Durgen, die in den Hügeln nach Pfortenbauer-Steinen graben. Der Spieler findet heraus: Beide
+die Rhimen, die in den Hügeln nach Pfortenbauer-Steinen graben. Der Spieler findet heraus: Beide
 liegen falsch. Die Risse öffnen sich dort, wo jemand Siegelsteine aus den alten Grenzwachtürmen
 gebrochen hat.
 
 **Hauptquestreihe (Stichworte):**
 1. Ankunft am Brückenmarkt, Halvard Esch (Gründer des Marktes, ein Mensch) stellt den Bund vor.
-2. Risse am Fluss schließen, gemeinsam mit einem Durgen-Grenzer (erste Begegnung mit einem anderen Volk, keine Kampfhandlung).
-3. Streit am Markt schlichten: Menschen und Durgen beschuldigen sich gegenseitig.
+2. Risse am Fluss schließen, gemeinsam mit einem Rhimen-Grenzer (erste Begegnung mit einem anderen Volk, keine Kampfhandlung).
+3. Streit am Markt schlichten: Menschen und Rhimen beschuldigen sich gegenseitig.
 4. Spuren an den Wachtürmen: Siegelsteine fehlen, frisch herausgebrochen.
 5. Die Spur führt zur alten Zollfeste der Pfortenbauer am Fluss.
 6. → **Dungeon „Die Zollfeste“** (5 Spieler, 3 Bosse): Schmuggler bauen dort Rissstaub ab und
    verkaufen Siegelsteine an einen unbekannten Käufer. Endboss ist ein Pfortenbauer-Wächter aus
    Stein, den die Schmuggler aus Versehen geweckt haben.
 
-**Nebenquest-Ideen:** Flussfähre, deren Fährmann von beiden Ufern bezahlt wird; ein Durgen-Händler,
+**Nebenquest-Ideen:** Flussfähre, deren Fährmann von beiden Ufern bezahlt wird; ein Rhimen-Händler,
 den die Menschen nicht in die Stadt lassen; Burgruine eines aldrischen Ritterordens.
 
 **Chronik:** Die Siegelsteine sind keine Bausteine, sondern **Teile eines Verschlusses**. Wer sie
@@ -230,17 +248,17 @@ Steinkreis, der nur bei Vollmond singt.
 Gesicht zur Pforte. Sie haben sie bewacht, nicht benutzt.
 
 ### Kapitel 3: Die Glutsteppe (Stufe 16–21)
-**Gebiet:** Weite, heiße Steppe an der Grenze zum Land der Kharun. Wanderlager, Grasbrände,
+**Gebiet:** Weite, heiße Steppe an der Grenze zum Land der Ezhari. Wanderlager, Grasbrände,
 Rissstürme, die über die Ebene ziehen.
 
-**Handlung:** Die Geisterseher der Kharun berichten, dass ihre Ahnen **verstummen**. Wo ein Riss
+**Handlung:** Die Geisterseher der Ezhari berichten, dass ihre Ahnen **verstummen**. Wo ein Riss
 aufgeht, antworten die Geister nicht mehr. Die Seherin **Yasna** glaubt, die Andere Seite fresse
 die Erinnerungen der Toten. Der Spieler begleitet ein Wanderlager durch die Rissstürme. Lioren
 übersetzt weiter: Aldric schreibt von einem Ort namens **Ithmar** und davon, dass „die Tür von
 innen geöffnet werden muss“.
 
 **Hauptquestreihe (Stichworte):**
-1. Ankunft am Brückenposten in der Steppe, ein Kharun-Händler (Ottmars Bekannter) bürgt für den Spieler.
+1. Ankunft am Brückenposten in der Steppe, ein Ezhari-Händler (Ottmars Bekannter) bürgt für den Spieler.
 2. Ein Wanderlager vor einem Rissturm in Sicherheit bringen.
 3. Geisterritual mit Yasna: Die Ahnen schweigen.
 4. Ein Ahne spricht doch, ein letztes Mal, und warnt vor „denen, die die Tür lieben“.
@@ -249,21 +267,21 @@ innen geöffnet werden muss“.
    einen Riss gefallen ist. Die Bewohner sind noch da, aber leer. Endboss ist ein Wesen der Anderen
    Seite, das sich von Erinnerungen ernährt.
 
-**Nebenquest-Ideen:** Pferdezucht der Kharun, Wettreiten; Salzhandel; ein Kharun, der zum Bund
+**Nebenquest-Ideen:** Pferdezucht der Ezhari, Wettreiten; Salzhandel; ein Ezhari, der zum Bund
 der Brücke überlaufen will und von seiner Sippe verstoßen wird.
 
 **Chronik:** Erste Spur einer Gruppe, die sich **„die Erwachten“** nennt. Sie halten die Andere
 Seite für ein verlorenes Paradies und das Siegel für ein Gefängnis, das man brechen muss.
 
 ### Kapitel 4: Die Eisenzinnen (Stufe 20–25)
-**Gebiet:** Schroffes Gebirge an der Grenze zum Land der Durgen. Bergwerke, Brücken über Schluchten,
+**Gebiet:** Schroffes Gebirge an der Grenze zum Land der Rhimen. Bergwerke, Brücken über Schluchten,
 hoch oben eine Festung der Pfortenbauer, die **Kronfeste**.
 
-**Handlung:** Die Durgen-Sippe Kaldrun gräbt unter ihrer Vorsteherin **Orla Kaldrun** eine
+**Handlung:** Die Rhimen-Sippe Kaldrun gräbt unter ihrer Vorsteherin **Orla Kaldrun** eine
 vollständig erhaltene Pforte aus. Sie will damit ihrem Volk die Kontrolle über das Pfortennetz
 sichern. Ihr Geldgeber ist derselbe unbekannte Käufer, der in der Zollfeste die Siegelsteine
 gekauft hat: die Erwachten. Orla weiß nicht, wem sie dient. Der Spieler muss entscheiden, ob er
-Orla bloßstellt (Ruf bei den Durgen sinkt, Bund der Brücke steigt) oder sie überzeugt, selbst
+Orla bloßstellt (Ruf bei den Rhimen sinkt, Bund der Brücke steigt) oder sie überzeugt, selbst
 gegen die Erwachten vorzugehen (schwerer, aber Orla wird später zur Verbündeten). Diese
 Entscheidung wird gespeichert (Regel 3).
 
@@ -316,10 +334,10 @@ jetzt gelten:
 |---|---|---|
 | Sprecher des Bundes der Brücke | **Halvard Esch** (Mensch) | Brückenmarkt, Hohe Mark |
 | Kreismagierin des Bundes, verließ die Sternwacht | **Ysolde Farn** | Brückenmarkt |
-| Durgen-Grenzer, erster Kontakt | **Hadrik Felsgrat** | Hohe Mark |
+| Rhimen-Grenzer, erster Kontakt | **Hadrik Felsgrat** | Hohe Mark |
 | Hauptfrau der aldrischen Grenzwacht | **Adela von Harrwald** | Hohe Mark |
 | Velthari-Gelehrte, liest die Pfortenbauer-Schrift | **Lioren Tauwind** | Nebelhain |
-| Kharun-Geisterseherin | **Yasna** | Glutsteppe |
+| Ezhari-Geisterseherin | **Yasna** | Glutsteppe |
 | Ältester des Weißen Zelts | **Altan Sturmmähne** | Glutsteppe |
 | Vorsteherin der Sippe Kaldrun | **Orla Kaldrun** | Eisenzinnen |
 | Anführer der Erwachten in Akt I | **Caldris, Stimme der Tür** | Tiefe Esse, Ithmar |
@@ -337,7 +355,7 @@ mehr leere Siegelfassungen in Ithmar, als die Erwachten gestohlen haben können.
 In Ithmar hat der Spieler gelernt, dass die Pfortenbauer sich selbst eingeschlossen haben, um das
 Siegel zu halten. Das Siegel hat **vier Hauptsiegel**, je eines im Herzland jedes Volkes, versteckt
 in etwas, das das Volk für heilig hält, ohne zu wissen, warum: der Sternenstein der Sternwacht, der
-Mutterbaum der Velthari, das Ewige Feuer der Kharun, der Ahnenamboss der Durgen.
+Mutterbaum der Velthari, das Ewige Feuer der Ezhari, der Ahnenamboss der Rhimen.
 
 Akt II führt in die **Herzländer der vier Völker**. Überall sammelt jemand Siegelsteine, und es sind
 nicht nur die Erwachten: In jedem Volk gibt es Mächtige, die glauben, wer das Siegel öffnet, könne
@@ -372,21 +390,21 @@ genau, was sie tut.
 aufhalten (die Wahrheit bleibt verborgen).
 **Chronik:** Der Stille Rat hat Mitglieder in jedem Volk.
 
-### Kapitel 7: Das Tal der tausend Feuer (Stufe 32–36) – Kharun
-**Gebiet:** Das Herzland der Kharun, ein großes Tal mit Lagerfeuern aller Sippen, heiße Quellen, das
+### Kapitel 7: Das Tal der tausend Feuer (Stufe 32–36) – Ezhari
+**Gebiet:** Das Herzland der Ezhari, ein großes Tal mit Lagerfeuern aller Sippen, heiße Quellen, das
 **Ewige Feuer**, das nie erlöschen darf.
 **Handlung:** Ein junger Khan, **Temujar Rotmähne**, eint die Sippen für einen Krieg gegen Aldren.
 Sein Berater flüstert ihm ein, das Ewige Feuer gebe dem, der es löscht, die Kraft aller Ahnen.
 Yasna und Altan versuchen den Krieg zu verhindern. Benno Grieß erscheint als Bote Rudgers und kann
-die Kharun überzeugen, dass Aldren keinen Krieg will (wenn der Spieler ihm im Akt I geholfen hat).
+die Ezhari überzeugen, dass Aldren keinen Krieg will (wenn der Spieler ihm im Akt I geholfen hat).
 **Dungeon:** **Die Glutgrotte** (5 Spieler) unter dem Ewigen Feuer.
-**PvP (später, E12):** Am Talausgang liegt die Burg **Rotwacht**, umstritten zwischen Kharun und Aldren.
+**PvP (später, E12):** Am Talausgang liegt die Burg **Rotwacht**, umstritten zwischen Ezhari und Aldren.
 **Chronik:** Der Berater des Khans ist ein Erwachter, aber seine Befehle kommen vom Stillen Rat.
 
-### Kapitel 8: Die Grauen Tiefen (Stufe 36–40) – Durgen
-**Gebiet:** Die unterirdischen Hallen der Durgen, Brücken über Lavaflüsse, die Schmiede des
+### Kapitel 8: Die Grauen Tiefen (Stufe 36–40) – Rhimen
+**Gebiet:** Die unterirdischen Hallen der Rhimen, Brücken über Lavaflüsse, die Schmiede des
 Königs mit dem **Ahnenamboss**.
-**Handlung:** Der Durgen-König liegt im Sterben, und seine Nachfolger streiten um den Thron. Orla
+**Handlung:** Der Rhimen-König liegt im Sterben, und seine Nachfolger streiten um den Thron. Orla
 Kaldrun (je nach Entscheidung in Akt I Verbündete oder Gegnerin) deckt auf, dass **Thane Gorvald
 Eisenhand** den Ahnenamboss zerschlagen will, um die Krone zu gewinnen. Gorvald ist der Kopf des
 Stillen Rats.
@@ -490,27 +508,77 @@ Ambosskind; die Letzte Glut und der Letzte Reif.
 2. Raidgrößen: Akt I und II mit 10 Spielern, Akt III und Endgame mit 20, Mythisch nur im Endgame?
 3. Ende: Alle vier Völker halten das Siegel gemeinsam, obwohl sich in Erweiterungen je zwei verbünden. Passt das?
 4. Caldris kann in Akt III Vergebung bekommen. Soll er das, oder soll er Gegenspieler bleiben?
-5. Die Glut- und Frostwesen bekommen am Ende ein Versprechen des Bundes („ein Platz ohne Bann“). Das ist der Faden zu den späteren Völkern Ezhari und Rhimen. Einverstanden?
+5. ~~Versprechen an Glut und Reif~~ → durch E31 überholt: Ezhari und Rhimen sind von Anfang an spielbar; am Ende werden die Gebundenen frei und gehen zu ihren Völkern (Abschnitt „Die vier Elemente“).
+6. **Neu (E31):** Sollen alle Völker dieselben Grundklassen haben, deren Element vom Volk kommt (Vorschlag, viel weniger Arbeit), oder soll jedes Volk ganz eigene Klassen bekommen?
+7. **Neu (E31):** Ezhari und Rhimen stammen von der Anderen Seite und wissen es anfangs nicht. Passt diese Wendung?
 
-## Feuer- und Frostwesen (E29) – Entwurf 1, 29.11.2026
+## Die vier Elemente (E31, E33) – Entwurf 2, 29.11.2026
 
-> **Status:** Entwurf von mmorpg-2a nach Wunsch von Thomas (E29). Namen sind Arbeitstitel.
+> **Status:** Entwurf von mmorpg-2a nach E31 (vier Elementar-Völker, Zuordnung bestätigt) und E33
+> (Startgebiet je Volk, danach gemeinsame Gebiete). Ersetzt den Abschnitt „Feuer- und Frostwesen
+> (E29)“ aus Entwurf 1. Startgebiete: [STARTGEBIETE.md](STARTGEBIETE.md), Regeln der Elemente:
+> [ELEMENTE.md](ELEMENTE.md).
 
-### Woher sie kommen
-Beide Vorschläge stimmen zugleich: Die Feuer- und Frostwesen stammen **von der Anderen Seite**,
-und die Pfortenbauer haben sie **an Orte in Vaelmar gebunden**.
+### Das Siegel besteht aus vier Elementen
+Die Pfortenbauer schlossen die Andere Seite mit einem Siegel aus **vier Elementen** ein, weil nur
+alle vier zusammen den Hunger halten. Darum liegen die **vier Hauptsiegel** (Akt II) je in einem
+Element und im Herzland des Volkes, das zu diesem Element gehört:
 
-- Bevor die Andere Seite verzehrt wurde (Akt III, Kapitel 10), war sie eine lebendige Welt. Zwei
-  ihrer Völker bestanden nicht aus Fleisch, sondern aus **Glut** und aus **Reif**.
-- Als der Hunger ihre Welt fraß, retteten die Pfortenbauer einen Teil von ihnen durch die Pforten
-  nach Vaelmar. Damit sie in einer fremden Welt nicht vergingen, **banden** die Pfortenbauer sie an
-  Orte, die ihnen glichen: die **Glutgebundenen** an die Feuer der Steppe (allen voran das Ewige
-  Feuer der Kharun), die **Frostgebundenen** an die Gletscher der Eisenzinnen.
-- Als Dank wurden sie **Wächter**: Sie bewachen Siegelsteine und Pfortenbauer-Orte. Darum stehen
-  Raureifhüter auf dem Weg zur Kronfeste und Glutwesen unter dem Glasfeld.
-- 800 Jahre lang schliefen sie. **Jetzt weckt sie das Erwachen der Pforten**, und die Risse
-  flüstern ihnen mit der Stimme der Anderen Seite zu. Viele verlieren dabei den Verstand und greifen
-  alles an. Sie sind keine bösen Wesen, sondern gebrochene Wächter.
+| Hauptsiegel | Element | Volk | Wo |
+|---|---|---|---|
+| Sternenstein | Erde | Menschen | Akademie der Sternwacht, Silbermark |
+| Ewiges Feuer | Feuer | Ezhari | Tal der tausend Feuer |
+| Ahnenamboss (aus Eis, das nie schmilzt) | Frost | Rhimen | Königsschmiede, Graue Tiefen |
+| Mutterbaum | Natur | Velthari | Tiefwald |
+
+Kein Volk weiß das zu Beginn. Jedes hält sein Hauptsiegel nur für sein größtes Heiligtum.
+
+### Woher die Völker kommen
+- **Menschen (Erde):** Sie lebten schon immer in Vaelmar. Sie waren die ersten Helfer der
+  Pfortenbauer und bauten mit ihnen die Pforten aus Stein. Darum liegt ihre Kraft in Stein und
+  Kristall.
+- **Velthari (Natur):** Die Pfortenbauer pflanzten den Mutterbaum als Hauptsiegel. Aus seinen Samen
+  wuchsen die ersten Velthari, um ihn zu hüten. Sie sind **gewachsen, nicht geboren**. Die
+  Kronenbäume des Grünschleiers sind Ableger des Mutterbaums.
+- **Ezhari (Feuer) und Rhimen (Frost):** Sie stammen **von der Anderen Seite**. Bevor der Hunger
+  ihre Welt fraß (Akt III, Ondar), war sie eine lebendige Welt mit zwei Völkern aus **Glut** und aus
+  **Reif**. Die Pfortenbauer retteten einen Teil von ihnen durch die Pforten nach Vaelmar.
+  - Ein Teil ließ sich als **Wächter** an Orte binden, die ihnen glichen: an Feuer und Gletscher,
+    an Siegelsteine und Schmiedefeuer. Das sind die **Gebundenen**: Glutlinge, Aschenwanderer,
+    Reiflinge, Raureifhüter. Sie schliefen 800 Jahre.
+  - Der andere Teil lehnte den Bann ab und baute eigene Städte: **Asharra** im Glutkessel und
+    **Velmhir** im Frostkamm. Das sind die **Ezhari** und **Rhimen**. In 800 Jahren haben sie
+    vergessen, woher sie kamen. Sie glauben, Vaelmars Feuer und Eis hätten sie geboren.
+
+### Warum Feuer- und Frostvolk von Anfang an spielbar sind
+Sie sind keine Fremden, die jetzt erst auftauchen: Sie leben seit 800 Jahren in Vaelmar, so lange
+wie die anderen Völker getrennt sind. Neu ist nur, dass **die Wahrheit über ihre Herkunft ans Licht
+kommt**. Das ist der Faden durch alle Akte:
+
+| Wann | Was die Spieler erfahren | Folge |
+|---|---|---|
+| Prolog Ezhari/Rhimen | Die wild gewordenen Glutlinge und Reiflinge sind **Verwandte**; im Eis sind Bilder einer fremden Stadt | Unruhe im eigenen Volk |
+| Akt I (Glutsteppe, Eisenzinnen) | Die Gebundenen hüten Siegelsteine. Sie hören die Stimme der Anderen Seite, weil sie **von dort** kommen | Erste Gerüchte bei Menschen und Velthari |
+| Akt II | Der Stille Rat nutzt das Gerücht: „Feuer und Frost sind Kinder der Anderen Seite und öffnen ihr die Tür.“ Misstrauen zwischen den Völkern wächst (passt zu „alle gegen alle“, E11) | Entscheidungen des Spielers zählen |
+| Akt III (Ondar) | Der Spieler sieht, wie ihre alte Welt verzehrt wurde. Ezhari und Rhimen sind **Überlebende**, keine Vorhut | Wendepunkt: Mitgefühl statt Angst |
+| Akt IV | Gebundene und freie Ezhari und Rhimen helfen gemeinsam, das Siegel neu zu schmieden | Die Gebundenen werden frei und dürfen zu ihren Völkern |
+
+Die bisherigen **Ungebundenen** aus Akt II (Ashvar von der Glut, Hrimvar vom Reif) sind Gebundene,
+die sich selbst befreit haben. Sie schließen sich jetzt den Ezhari und Rhimen an und werden zur
+Brücke zwischen beiden Teilen ihres Volkes.
+
+### Die Prologe der drei neuen Völker (E33)
+Jeder Prolog läuft wie Falkenrast: Stufe 1–10, eine flackernde Pforte, Unruhe, ein Dungeon am Ende,
+danach lädt ein Bote des Bundes der Brücke in die Hohe Mark ein (Akt I, gemeinsame Gebiete).
+
+| Volk | Gebiet, Hauptort | Wer führt | Handlung in Kürze | Dungeon und Endboss |
+|---|---|---|---|---|
+| Ezhari | Glutkessel, Asharra | Herdmutter **Sarekh** | Junge Glutlinge werden wild, ein Ahnenfeuer brennt blau. Im Obsidianbruch kommt eine Pfortenbauer-Inschrift ans Licht: „Wir brachten euch aus dem Feuer, das verging.“ | **Das Aschenherz**: *Die Asche, die spricht*, ein Gebundener, der die Stimme der Anderen Seite hört und die Ezhari „heimholen“ will |
+| Rhimen | Frostkamm, Velmhir | Eisweberin **Neyla** | Reiflinge verlassen den Eisfall, etwas bewegt sich unter dem gefrorenen See, eine Expedition steckt in einer Gletscherspalte | **Die Kalte Kammer**: *Der Eingefrorene*, ein Wächter, der seit 800 Jahren im Gletscher steckt und als Erster wieder spricht |
+| Velthari | Grünschleier, Lethwyn | Wurzelsprecher **Tahren** | Blüten welken, Pilze leuchten blau, Moorgeister erwachen. Hinter dem Wasserfall liegt ein vergessener Gang der Pfortenbauer | **Der Dornenhort**: *Die Dornenmutter*, ein Baumgeist, den ein Riss verdreht hat |
+
+Die Ezhari und Rhimen erfahren im Prolog nur einen **Hinweis** auf ihre Herkunft, nicht die ganze
+Wahrheit. So bleibt die Spannung bis Akt III.
 
 ### Wo sie auftauchen (Daten)
 | Akt | Wo | Wesen | Was der Spieler erfährt |
@@ -523,15 +591,13 @@ und die Pfortenbauer haben sie **an Orte in Vaelmar gebunden**.
 | III | Schwebende Gärten von Ondar (Kapitel 10) | Bilder ihrer verlorenen Heimat | Der Spieler sieht, wie ihre Welt verzehrt wurde. |
 | IV | Das Herz des Netzes | Glut- und Frostgebundene helfen, das Siegel neu zu schmieden | Erstmals kämpfen sie **mit** den Völkern. |
 
-### Faden zu spielbaren Völkern (nur Ausblick, Erweiterung)
-- Ab Akt II spricht eine kleine Gruppe von ihnen wieder klar: die **Ungebundenen**. Sie haben sich
-  vom Flüstern der Anderen Seite gelöst und wollen nicht mehr an Orte gefesselt sein.
-- In Akt IV erhalten sie für ihre Hilfe ein Versprechen des Bundes der Brücke: einen eigenen Platz
-  in Vaelmar, ohne Bann.
-- In einer Erweiterung werden daraus zwei spielbare Völker (Arbeitstitel): das Glutvolk der
-  **Ezhari** und das Frostvolk der **Rhimen**. Sie wären die ersten nichtmenschlichen Völker
-  (Ausnahme von E21, von Thomas gewollt). Aussehen: [VOELKER-AUSSEHEN.md](VOELKER-AUSSEHEN.md),
-  Abschnitt „Ausblick“.
+### Folgen für vorhandene Daten
+- Alle Daten sind umbenannt (Kharun → Ezhari, Durgen → Rhimen), Prüfung 0 Fehler.
+- Orte, Personen und Handlung von Akt I bis IV bleiben. Die Ezhari reiten **Aschrösser** (Pferde mit
+  glühender Mähne, die Hitze lieben); darum passen Pferde, Zelte und Sippen in der Glutsteppe
+  weiter. Die Rhimen bauen ihre Schmieden über die Lava der Grauen Tiefen, weil nur dort Metall
+  schmilzt; Hitze ist für sie Gefahr und Mutprobe zugleich (Kessa Lavaschritt).
+- Noch zu tun: Startgebiete und Prologe der drei Völker als Daten (Gebiete, Quests, NPCs, Dungeon).
 
 ## Zwischensequenzen (E18) – Entwurf 1, 28.11.2026
 
@@ -562,12 +628,12 @@ Raids die **ganze Gruppe**. Grundsätze für die Auswahl:
 
 | ID | Kapitel | Wann | Inhalt | Wer |
 |---|---|---|---|---|
-| `szene-brueckenmarkt` | Hohe Mark | Erste Ankunft | Der Charakter überquert die große Brücke. Auf dem Markt stehen Menschen, Durgen und Kharun nebeneinander, die Hände nahe an den Waffen, und handeln trotzdem. Halvard Esch breitet die Arme aus: „Willkommen auf der einzigen Brücke, die noch steht.“ | Allein |
-| `szene-der-erste-fremde` | Hohe Mark | Riss am Fluss | Ein Riss bricht zwischen dem Charakter und einem Durgen-Grenzer auf. Beide ziehen die Waffen gegeneinander, zögern, und wenden sich dann gemeinsam dem Riss zu. | Allein |
+| `szene-brueckenmarkt` | Hohe Mark | Erste Ankunft | Der Charakter überquert die große Brücke. Auf dem Markt stehen Menschen, Rhimen und Ezhari nebeneinander, die Hände nahe an den Waffen, und handeln trotzdem. Halvard Esch breitet die Arme aus: „Willkommen auf der einzigen Brücke, die noch steht.“ | Allein |
+| `szene-der-erste-fremde` | Hohe Mark | Riss am Fluss | Ein Riss bricht zwischen dem Charakter und einem Rhimen-Grenzer auf. Beide ziehen die Waffen gegeneinander, zögern, und wenden sich dann gemeinsam dem Riss zu. | Allein |
 | `szene-zollfeste-erwacht` | Hohe Mark | Dungeon, vor dem Endboss | Ein Schmuggler hebelt den letzten Siegelstein aus der Wand. Der Steinwächter öffnet die Augen. Die Schmuggler fliehen und lassen die Gruppe allein zurück. | Gruppe |
 | `szene-lioren-liest` | Nebelhain | Tagebuch, Teil 1 | Lioren fährt mit dem Finger über die Schrift, die Buchstaben leuchten auf, wo sie sie berührt. Ihre Stimme wird leiser: „Er hat das nicht geschrieben. Er hat zugehört.“ | Allein |
 | `szene-die-waechter-im-grab` | Nebelhain | Dungeon, Grabkammer | Die Gruppe tritt in die Grabkammer. Reihen von Pfortenbauern liegen da, alle mit dem Gesicht zur Pforte, die Waffen in den Händen. | Gruppe |
-| `szene-der-letzte-ahne` | Glutsteppe | Geisterritual | Yasnas Feuer brennt herunter, alle Geister schweigen. Dann flammt es noch einmal auf, ein alter Kharun erscheint im Rauch, sieht den Charakter direkt an: „Hütet euch vor denen, die die Tür lieben.“ Das Feuer erlischt. | Allein |
+| `szene-der-letzte-ahne` | Glutsteppe | Geisterritual | Yasnas Feuer brennt herunter, alle Geister schweigen. Dann flammt es noch einmal auf, ein alter Ezhari erscheint im Rauch, sieht den Charakter direkt an: „Hütet euch vor denen, die die Tür lieben.“ Das Feuer erlischt. | Allein |
 | `szene-das-leere-lager` | Glutsteppe | Dungeon, Eingang | Die Gruppe betritt das Lager: Feuer brennen, Menschen sitzen daran, bewegen sich nicht, Sand rieselt aus ihren offenen Händen. | Gruppe |
 | `szene-orlas-wahl` | Eisenzinnen | Entscheidung | Der Charakter legt Orla Kaldrun die Beweise hin. Zwei Fassungen, je nach Entscheidung: Orla zerreißt den Vertrag mit den Erwachten, oder ihre Sippe wendet sich von ihr ab. | Allein |
 | `szene-durch-die-pforte` | Eisenzinnen | Dungeon, nach dem Endboss | Der Anführer der Erwachten hebt die Hände, die Pforte öffnet sich auf das bekannte Bild aus dem Prolog. Er lächelt die Gruppe an und tritt hindurch. Die Pforte bleibt offen. | Gruppe |
@@ -604,7 +670,7 @@ gespeicherten Entscheidung.
 
 1. Grundidee (Pfortenfall, Erwachen, die Andere Seite): **passt**.
 2. Höchststufe 60: **passt**.
-3. Vier Völker (Menschen von Aldren, Velthari, Kharun, Durgen): **passen**. (Das Waldvolk hieß zuerst „Sylvari“; am 28.11.2026 umbenannt, weil der Name schon in einem anderen Spiel vergeben ist.)
+3. Vier Völker (Menschen von Aldren, Velthari, Ezhari, Rhimen): **passen**. (Das Waldvolk hieß zuerst „Sylvari“; am 28.11.2026 umbenannt, weil der Name schon in einem anderen Spiel vergeben ist.)
 4. Fraktionen: anfangs alle gegen alle, später je zwei verbündet.
 5. PvP nur in bestimmten Gebieten, dort Burgen erobern und Burgschlachten.
 6. Reden, Handeln und gemeinsame Dungeons über Völkergrenzen hinweg erlaubt.

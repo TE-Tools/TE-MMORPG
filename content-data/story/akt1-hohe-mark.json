@@ -22,7 +22,7 @@
   ],
   "climaxDungeon": "zollfeste",
   "chronicleHint": "Die Siegelsteine der Pfortenbauer sind keine Bausteine, sondern Teile eines Verschlusses. Jemand kauft sie mit Pfortengold auf.",
-  "summary": "Am Brückenmarkt des Bundes der Brücke treffen Menschen erstmals auf Durgen und Kharun. Gemeinsam schließen sie Risse am Fluss und finden heraus, dass Schmuggler Siegelsteine aus den alten Wachtürmen brechen und an einen unbekannten Käufer verkaufen.",
+  "summary": "Am Brückenmarkt des Bundes der Brücke treffen Menschen erstmals auf Rhimen und Ezhari. Gemeinsam schließen sie Risse am Fluss und finden heraus, dass Schmuggler Siegelsteine aus den alten Wachtürmen brechen und an einen unbekannten Käufer verkaufen.",
   "cutscenes": [
     {
       "id": "szene-brueckenmarkt",
@@ -33,7 +33,7 @@
         "place": "Brückenmarkt"
       },
       "group": false,
-      "summary": "Menschen, Durgen und Kharun handeln nebeneinander, die Hände nah an den Waffen. Halvard: „Willkommen auf der einzigen Brücke, die noch steht.“"
+      "summary": "Menschen, Rhimen und Ezhari handeln nebeneinander, die Hände nah an den Waffen. Halvard: „Willkommen auf der einzigen Brücke, die noch steht.“"
     },
     {
       "id": "szene-der-erste-fremde",

@@ -59,7 +59,7 @@
     {
       "id": "geist-des-ersten-koenigs",
       "name": "Der Geist des ersten Königs",
-      "story": "Der erste König der Durgen, der den Amboss im Berg fand. Er prüft jeden, der die Schmiede betritt.",
+      "story": "Der erste König der Rhimen, der den Amboss im Berg fand. Er prüft jeden, der die Schmiede betritt.",
       "mechanics": [
         {
           "id": "ahnenurteil",
@@ -86,13 +86,13 @@
       "loot": {
         "normal": [
           "krone-des-ersten-koenigs",
-          "ahnenstab-der-durgen",
+          "ahnenstab-der-rhimen",
           "beinschienen-der-koenige",
           "ahnenkette"
         ],
         "heroisch": [
           "krone-des-ersten-koenigs-heroisch",
-          "ahnenstab-der-durgen-heroisch",
+          "ahnenstab-der-rhimen-heroisch",
           "beinschienen-der-koenige-heroisch",
           "ahnenkette-heroisch"
         ],

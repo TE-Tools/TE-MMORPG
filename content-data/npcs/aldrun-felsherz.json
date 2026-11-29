@@ -2,10 +2,10 @@
   "id": "aldrun-felsherz",
   "contentVersion": 1,
   "name": "König Aldrun Felsherz",
-  "title": "König der Durgen",
+  "title": "König der Rhimen",
   "zone": "graue-tiefen",
   "roles": [
     "questgeber"
   ],
-  "description": "Der alte König der Durgen liegt im Sterben. Sein Verstand ist klar, sein Körper nicht mehr."
+  "description": "Der alte König der Rhimen liegt im Sterben. Sein Verstand ist klar, sein Körper nicht mehr."
 }

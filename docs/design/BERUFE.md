@@ -67,7 +67,7 @@ sind das insgesamt etwa 600–700 Rezepte. Für den Start reicht es, je Beruf de
 - **Material verbraucht sich:** Verzauberung zerlegt Ausrüstung, Reparaturen brauchen Material.
   So entsteht laufend neue Nachfrage.
 - **Handel über Völkergrenzen** (E13): Manche Materialien gibt es nur in einem Herzland (zum
-  Beispiel Kharunsalz, Velthari-Seide, Kaldrun-Erz). Wer handelt, kommt schneller voran.
+  Beispiel Ezharisalz, Velthari-Seide, Kaldrun-Erz). Wer handelt, kommt schneller voran.
 - **Gilden** ([GILDE.md](GILDE.md)) brauchen große Mengen für Gildenhalle und Gildenpforte.
 
 ## Lehrling (1–50) als Beispiel für die erste Umsetzung

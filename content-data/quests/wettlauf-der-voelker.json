@@ -24,17 +24,17 @@
     {
       "type": "erreichen",
       "zone": "saelen",
-      "place": "Lager der Kharun"
+      "place": "Lager der Ezhari"
     },
     {
       "type": "erreichen",
       "zone": "saelen",
-      "place": "Grabung der Durgen"
+      "place": "Grabung der Rhimen"
     }
   ],
   "text": {
     "intro": "Jede Expedition sammelt Wissen und versteckt es vor den anderen. Gehen Sie zu allen vier Lagern und fragen Sie, was sie gefunden haben. Sagen Sie, der Bund will es wissen. Sie werden Ihnen mehr erzählen als mir.",
-    "done": "Die Velthari haben Pflanzen aus Glas gefunden, die Kharun singende Steine, die Durgen eine zweite Stadt unter dieser. Und wir eine Bibliothek. Zusammen ergibt das ein Bild. Getrennt nichts."
+    "done": "Die Velthari haben Pflanzen aus Glas gefunden, die Ezhari singende Steine, die Rhimen eine zweite Stadt unter dieser. Und wir eine Bibliothek. Zusammen ergibt das ein Bild. Getrennt nichts."
   },
   "rewards": {
     "xp": 35300,

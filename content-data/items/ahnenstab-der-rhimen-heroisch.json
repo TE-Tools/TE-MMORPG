@@ -1,10 +1,10 @@
 {
-  "id": "ahnenstab-der-durgen-heroisch",
+  "id": "ahnenstab-der-rhimen-heroisch",
   "contentVersion": 1,
   "quality": "selten",
   "stack": 1,
   "vendorPrice": 17482,
-  "name": "Ahnenstab der Durgen (Pfortenlicht)",
+  "name": "Ahnenstab der Rhimen (Pfortenlicht)",
   "kind": "ausruestung",
   "description": "Mit Namen beschrieben, Tausenden. Die Kanten schimmern blau.",
   "equipment": {
@@ -31,5 +31,5 @@
       "text": "Wer dich angreift, wird 6 s lang von den Ahnen geprüft und erleidet 5 % mehr Schaden."
     }
   },
-  "heroicOf": "ahnenstab-der-durgen"
+  "heroicOf": "ahnenstab-der-rhimen"
 }

@@ -10,17 +10,17 @@
       "text": "Die Ritterin hat mir die Hand gegeben. Ich habe sie gewaschen, danach. Sie ihre auch, glaube ich. Aber sie hat sie gegeben.",
       "when": {
         "after": [
-          "ein-durgen-vor-dem-lager"
+          "ein-rhimen-vor-dem-lager"
         ]
       }
     }
   ],
   "rumors": [
     {
-      "text": "Kharunsalz härtet Stahl besser als alles aus den Bergen. Sagt es keinem Durgen."
+      "text": "Ezharisalz härtet Stahl besser als alles aus den Bergen. Sagt es keinem Rhimen."
     },
     {
-      "text": "Die Zollfeste am Fluss ist älter als jede Schmiede. Die Steine darin sind ohne Mörtel gefügt. Kein Durgen kann das heute."
+      "text": "Die Zollfeste am Fluss ist älter als jede Schmiede. Die Steine darin sind ohne Mörtel gefügt. Kein Rhimen kann das heute."
     }
   ]
 }

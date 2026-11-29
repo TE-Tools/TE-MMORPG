@@ -15,7 +15,7 @@
     },
     {
       "a": "aldren",
-      "b": "kharun",
+      "b": "ezhari",
       "stance": "feindlich",
       "allow": [
         "chat",
@@ -26,7 +26,7 @@
     },
     {
       "a": "aldren",
-      "b": "durgen",
+      "b": "rhimen",
       "stance": "feindlich",
       "allow": [
         "chat",
@@ -37,7 +37,7 @@
     },
     {
       "a": "velthari",
-      "b": "kharun",
+      "b": "ezhari",
       "stance": "feindlich",
       "allow": [
         "chat",
@@ -48,7 +48,7 @@
     },
     {
       "a": "velthari",
-      "b": "durgen",
+      "b": "rhimen",
       "stance": "feindlich",
       "allow": [
         "chat",
@@ -58,8 +58,8 @@
       ]
     },
     {
-      "a": "kharun",
-      "b": "durgen",
+      "a": "ezhari",
+      "b": "rhimen",
       "stance": "feindlich",
       "allow": [
         "chat",

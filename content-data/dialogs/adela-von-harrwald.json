@@ -7,7 +7,7 @@
       "text": "Halt. Grenzwacht von Aldren. Ihr kommt aus Falkenrast? Dann seid ihr willkommen."
     },
     {
-      "text": "Ich habe mich in Euch getäuscht, und in den Durgen vielleicht auch.",
+      "text": "Ich habe mich in Euch getäuscht, und in den Rhimen vielleicht auch.",
       "when": {
         "after": [
           "die-spur-der-schmuggler"
