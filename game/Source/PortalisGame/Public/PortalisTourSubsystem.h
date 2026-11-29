@@ -30,6 +30,7 @@ private:
 		FVector Offset;   // relativ zum Spieler
 		FRotator Rotation;
 		bool bLookAtPlayer = false;
+		float Hours = -1.f;  // >= 0: Uhrzeit für dieses Bild
 	};
 
 	enum class EPhase : uint8 { WaitForShaders, Settle, Positioning, Capture, Done };
@@ -45,6 +46,9 @@ private:
 	double PhaseTime = 0.0;
 	double TotalTime = 0.0;
 	double FrameTimeSum = 0.0;
+	double GameMsSum = 0.0;
+	double RenderMsSum = 0.0;
+	double GpuMsSum = 0.0;
 	int32 FrameCount = 0;
 	FVector Anchor = FVector::ZeroVector;
 	TWeakObjectPtr<ACameraActor> Camera;

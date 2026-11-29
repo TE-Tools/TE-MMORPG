@@ -12,7 +12,10 @@ public class PortalisGame : ModuleRules
 			"Core",
 			"CoreUObject",
 			"Engine",
-			"PortalisCore"
+			"PortalisCore",
+			"InputCore",
+			"RenderCore",
+			"RHI"
 		});
 	}
 }

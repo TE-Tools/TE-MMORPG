@@ -1,5 +1,8 @@
 #include "PortalisTourSubsystem.h"
 #include "PortalisLog.h"
+#include "PortalisDayNightSubsystem.h"
+#include "PortalisMMOCamera.h"
+#include "HAL/IConsoleManager.h"
 
 #include "Camera/CameraActor.h"
 #include "Engine/World.h"
@@ -12,6 +15,8 @@
 #include "Misc/Paths.h"
 #include "ShaderCompiler.h"
 #include "AssetCompilingManager.h"
+#include "RenderTimer.h"
+#include "DynamicRHI.h"
 #include "UnrealClient.h"
 
 namespace
@@ -44,7 +49,17 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		{TEXT("05_blick_ost"), FVector(0, 0, 250), FRotator(-4, 90, 0), false},
 		{TEXT("06_blick_sued"), FVector(0, 0, 250), FRotator(-4, 180, 0), false},
 		{TEXT("07_blick_west"), FVector(0, 0, 250), FRotator(-4, 270, 0), false},
+		{TEXT("08_morgen_0700"), FVector(-3500, -3500, 2500), FRotator::ZeroRotator, true, 7.0f},
+		{TEXT("09_mittag_1230"), FVector(-3500, -3500, 2500), FRotator::ZeroRotator, true, 12.5f},
+		{TEXT("10_abend_1820"), FVector(-3500, -3500, 2500), FRotator::ZeroRotator, true, 18.33f},
+		{TEXT("11_nacht_2230"), FVector(-3500, -3500, 2500), FRotator::ZeroRotator, true, 22.5f},
+		{TEXT("12_mmo_kamera"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 	};
+	// Zeit anhalten, damit Bilder vergleichbar sind
+	if (IConsoleVariable* DayLen = IConsoleManager::Get().FindConsoleVariable(TEXT("portalis.Tageslaenge")))
+	{
+		DayLen->Set(0.f);
+	}
 
 	Report(FString::Printf(TEXT("Tour gestartet auf Karte %s"), *InWorld.GetMapName()));
 	TickHandle = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateUObject(this, &UPortalisTourSubsystem::Tick));
@@ -73,9 +88,23 @@ void UPortalisTourSubsystem::BeginShot()
 		return;
 	}
 	const FShot& Shot = Shots[ShotIndex];
+	if (Shot.Hours >= 0.f)
+	{
+		if (UPortalisDayNightSubsystem* DN = World->GetSubsystem<UPortalisDayNightSubsystem>())
+		{
+			DN->SetTimeOfDay(Shot.Hours);
+		}
+	}
+	if (Shot.Name.StartsWith(TEXT("12_")))
+	{
+		// MMO-Kamera wie im Spiel
+		APortalisMMOCamera::bSuspended = false;
+		return;
+	}
+	APortalisMMOCamera::bSuspended = true;
 	if (Shot.Name.StartsWith(TEXT("01_")))
 	{
-		// Originale Spielerkamera
+		// Kamera des Game Animation Sample
 		if (APawn* Pawn = PC->GetPawn())
 		{
 			PC->SetViewTarget(Pawn);
@@ -133,6 +162,9 @@ bool UPortalisTourSubsystem::Tick(float DeltaSeconds)
 		if (PhaseTime > SettleSeconds * 0.5)
 		{
 			FrameTimeSum += DeltaSeconds;
+			GameMsSum += FPlatformTime::ToMilliseconds(GGameThreadTime);
+			RenderMsSum += FPlatformTime::ToMilliseconds(GRenderThreadTime);
+			GpuMsSum += FPlatformTime::ToMilliseconds(RHIGetGPUFrameCycles());
 			++FrameCount;
 		}
 		if (PhaseTime > SettleSeconds)
@@ -141,6 +173,8 @@ bool UPortalisTourSubsystem::Tick(float DeltaSeconds)
 			{
 				const double AvgMs = 1000.0 * FrameTimeSum / FrameCount;
 				Report(FString::Printf(TEXT("Bildrate an der Spielerkamera: %.1f FPS (%.1f ms je Bild)"), 1000.0 / AvgMs, AvgMs));
+				Report(FString::Printf(TEXT("  davon Spiellogik %.1f ms, Zeichen-Vorbereitung %.1f ms, Grafikkarte %.1f ms"),
+					GameMsSum / FrameCount, RenderMsSum / FrameCount, GpuMsSum / FrameCount));
 			}
 			UWorld* World = GetWorld();
 			APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;

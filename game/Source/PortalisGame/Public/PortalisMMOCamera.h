@@ -1,0 +1,58 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "Subsystems/WorldSubsystem.h"
+#include "PortalisMMOCamera.generated.h"
+
+class UCameraComponent;
+
+/**
+ * Kamera wie in klassischen MMORPGs:
+ *  - Mauszeiger ist frei sichtbar, solange keine Maustaste gedrückt ist.
+ *  - Rechte Maustaste halten + ziehen: Kamera und Blickrichtung der Figur drehen (Laufrichtung folgt).
+ *  - Linke Maustaste halten + ziehen: nur die Kamera um die Figur drehen.
+ *  - Mausrad: heran- und herauszoomen.
+ *  - Wände zwischen Kamera und Figur schieben die Kamera näher heran.
+ * Tickt nach dem PlayerController, damit Eingaben der Figur schon verarbeitet sind.
+ */
+UCLASS()
+class PORTALISGAME_API APortalisMMOCamera : public AActor
+{
+	GENERATED_BODY()
+
+public:
+	APortalisMMOCamera();
+	virtual void Tick(float DeltaSeconds) override;
+	void Attach(APlayerController* InPC);
+
+	/** Während der automatischen Bilder-Tour übernimmt die Tour die Kamera. */
+	static bool bSuspended;
+
+private:
+	UPROPERTY(VisibleAnywhere)
+	TObjectPtr<UCameraComponent> Camera;
+
+	TWeakObjectPtr<APlayerController> PC;
+	float Distance = 420.f;
+	float TargetDistance = 420.f;
+	FRotator OrbitRotation = FRotator(-20.f, 0.f, 0.f);
+	bool bOrbitInitialized = false;
+	bool bWasLeftDown = false;
+	FRotator ControlRotationAtLeftDown;
+};
+
+/** Legt die MMO-Kamera für den lokalen Spieler an. */
+UCLASS()
+class PORTALISGAME_API UPortalisMMOCameraSubsystem : public UTickableWorldSubsystem
+{
+	GENERATED_BODY()
+
+public:
+	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
+	virtual void Tick(float DeltaTime) override;
+	virtual TStatId GetStatId() const override;
+
+private:
+	TWeakObjectPtr<APortalisMMOCamera> Rig;
+};
