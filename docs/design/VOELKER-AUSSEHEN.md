@@ -1,22 +1,22 @@
-# Aussehen der Völker und Charaktererstellung (E19) – Entwurf 1, 28.11.2026
+# Aussehen der Völker und Charaktererstellung (E19, E31) – Entwurf 2, 29.11.2026
 
-> **Status:** Entwurf von mmorpg-2a (Quests & Story), noch nicht von Thomas bestätigt.
-> Grundlage: Völker aus [STORY.md](STORY.md), Entscheidung E19 in
-> [ENTSCHEIDUNGEN.md](../ENTSCHEIDUNGEN.md). Im MVP gibt es eine solide Grundversion für die
-> **Menschen von Aldren**, die anderen drei Völker kommen später.
+> **Status:** Entwurf von mmorpg-2a. **E31 (Thomas, 29.11.2026) ersetzt E21:** Es gibt vier
+> **Elementar-Völker**. Zuordnung bestätigt: Erde = Menschen von Aldren, Feuer = Ezhari,
+> Frost = Rhimen, Natur = Velthari. Kharun und Durgen gibt es nicht mehr. Im MVP sind nur die
+> Menschen spielbar; die anderen drei folgen, ihre Startgebiete stehen in
+> [STARTGEBIETE.md](STARTGEBIETE.md). Elemente: [ELEMENTE.md](ELEMENTE.md).
 
 ## Grundsatz
 
-**Das Aussehen erzählt die Geschichte.** 800 Jahre Trennung nach dem Pfortenfall haben jedes Volk
-an seine Heimat angepasst. Jedes Merkmal soll einen Grund in der Welt haben: Wer in Höhlen lebt,
-hat andere Augen als jemand in der Steppe. Bemalungen und Schmuck zeigen Herkunft, Rang oder
-Glauben.
+**Das Aussehen erzählt die Geschichte.** Jedes Volk ist aus seinem Element gemacht oder von ihm
+geprägt. Man soll ein Volk auf 50 m Entfernung erkennen, an der Form **und** am Licht: Ezhari
+glühen, Rhimen schimmern kalt, Velthari tragen Blätter und Rinde, Menschen tragen Stein und Metall.
 
 Damit die Völker nicht wie bekannte Fantasy-Völker aus anderen Spielen wirken:
-- **Keine spitzen Ohren, keine Zwergenbärte bis zum Gürtel, keine grüne Haut.**
-- Alle vier Völker sind **Menschen-ähnlich** (realistische Grafik, E5). Sie unterscheiden sich über
-  Körperbau, Haut, Augen und Kultur, nicht über Fantasy-Merkmale. Das spart außerdem viel Arbeit:
-  Ein gemeinsames Grundgerüst reicht für alle vier Völker (siehe „Technik“ unten).
+- **Keine spitzen Ohren, keine Zwergenbärte bis zum Gürtel, keine grüne Haut, keine Hörner.**
+- Alle vier haben eine **menschliche Grundform** (zwei Arme, zwei Beine, menschliche Größe), damit
+  Rüstungen, Animationen und das Skelett geteilt werden können. Fremd wirken Haut, Haare, Licht und
+  Bewegung.
 
 ## Was es bei allen Völkern gibt
 
@@ -33,11 +33,18 @@ Damit die Völker nicht wie bekannte Fantasy-Völker aus anderen Spielen wirken:
 | Schmuck | Ohrringe, Ringe in Brauen/Nase (je Volk), Haarschmuck |
 | Stimme | 3–4 Stimmen je Volk und Körpertyp, Tonhöhe leicht verstellbar |
 
+Bei Ezhari, Rhimen und Velthari ersetzen eigene Bereiche Haare, Bart und Haut (siehe unten).
+
 **Riss-Narben (Idee):** Wer in Akt I einen bestimmten Dungeon abschließt, kann beim Friseur/Heiler
 eine feine, blau schimmernde Narbe wählen. So trägt der Charakter die Geschichte sichtbar mit sich.
 Nur als Wahl, nie aufgezwungen.
 
-## Menschen von Aldren (MVP)
+## Menschen von Aldren, das Erdvolk (MVP)
+
+**Element Erde:** Die Menschen sind das einzige Volk aus Fleisch und Blut. Ihre Verbindung zur Erde
+zeigt sich nicht am Körper, sondern in ihrer Kultur: Burgen und Städte aus Stein, Bergbau, die
+Kristalle der Sternwacht. Ihre Magie bewegt Stein, Staub und Kristall.
+
 
 **Heimat und Lebensweise:** gemäßigtes Kernland, Städte, Bauernhöfe, Ritterorden, Kirche des
 Lichts, Magierschulen. Das „normalste“ Volk, damit sich Neulinge sofort zurechtfinden.
@@ -58,88 +65,84 @@ Lichts, Magierschulen. Das „normalste“ Volk, damit sich Neulinge sofort zure
 wichtigsten Gesichtsregler, 10 Frisuren, 6 Bärte, Haut- und Haarfarbe, 3 Ordenszeichen, 2 Stimmen
 je Körper.
 
-## Velthari, das Waldvolk (später)
+## Ezhari, das Feuervolk
 
-**Heimat und Lebensweise:** Uralter Wald im Westen, leben in und unter riesigen Bäumen, bewahren
-die Naturmagie, misstrauen den Pforten. Wenig Sonne, viel Nebel und Grün.
-
-| Merkmal | Beschreibung |
-|---|---|
-| Körperbau | Groß und schlank, lange Gliedmaßen, leise Bewegungen. 1,75–2,00 m (Männer), 1,70–1,90 m (Frauen). |
-| Gesicht | Schmal und lang, hohe Wangenknochen, große, leicht schräg stehende Augen. Ohren menschlich, eher klein und anliegend. |
-| Haut | Sehr hell bis olivfarben, mit leichtem Graustich (wenig Sonne). Typisch: **Rindenmuster**, feine dunklere Linien, die wie Holzmaserung über Schläfen, Hals und Unterarme laufen (angeboren, von schwach bis deutlich wählbar). |
-| Haare | Sehr lang. Farben: Aschblond, Moosbraun, Kupfer, Silbergrau (auch bei Jungen). Frisuren mit eingeflochtenen Zweigen, Federn, Fasern. |
-| Augen | Grün, Bernstein, Haselbraun, oft mit hellem Ring um die Iris. |
-| Bart | Selten und dünn, eher nicht üblich. |
-| Zeichen | **Saftmalerei**: Muster aus Pflanzenfarbe (Dunkelgrün, Ocker, Weiß) über Augen und Wangen. Zeigt den Hain, aus dem man stammt. |
-| Schmuck | Holz, Horn, geschliffene Samen, kein Metall am Körper (Metall „stört die Wurzeln“). |
-| Stimme | Ruhig, eher leise, langsam gesprochen. |
-
-## Kharun, die Steppennomaden (später)
-
-**Heimat und Lebensweise:** Steppen und Wüste im Süden, ziehen mit Herden und Pferden, Geisterbräuche,
-mündliche Überlieferung. Viel Sonne, Wind, Staub.
+**Heimat und Lebensweise:** Der Glutkessel, ein Vulkankrater (STARTGEBIETE.md). Sie brennen von
+innen, solange sie leben. Erlischt die Glut eines Ezhari, stirbt er. Darum hüten sie Feuer wie
+andere Völker Wasser. Sie sind laut, herzlich, schnell im Zorn und schnell im Verzeihen.
 
 | Merkmal | Beschreibung |
 |---|---|
-| Körperbau | Drahtig und zäh, eher mittelgroß, kräftige Beine (Reiter). Männer 1,70–1,90 m, Frauen 1,60–1,80 m. |
-| Gesicht | Breite Wangenknochen, kräftige Brauen, schmale Augen gegen Sonne und Staub, Lachfalten schon in jungen Jahren. |
-| Haut | Mittel- bis tiefbraun, bronzefarben, stark wettergegerbt. |
-| Haare | Schwarz, dunkelbraun, sonnengebleichte Spitzen. Typisch: **viele dünne Zöpfe**, an den Seiten geschoren oder zum Knoten gebunden. |
-| Augen | Dunkelbraun, Bernstein, selten auffällig hellgrau („Geisteraugen“, gelten als Zeichen der Seher). |
-| Bart | Verbreitet, kurz gehalten oder in einem einzelnen Zopf am Kinn. |
-| Zeichen | **Aschezeichen**: Bemalung aus weißer Asche und rotem Ocker, für Feste und Kämpfe. Dazu **Ahnenlinien**: tätowierte Punktreihen am Unterarm, ein Punkt für jeden Ahnen, an den man sich erinnert. |
-| Schmuck | Bronze, Knochenperlen, Türkis. Perlen in den Zöpfen erzählen von Taten. |
-| Stimme | Kräftig und warm, singender Tonfall. |
+| Körper | Menschliche Grundform, eher schlank und sehnig. 1,70–1,95 m. Der Körper ist **Glut unter einer Haut aus dunkler, rissiger Asche**. Durch die Risse scheint Licht. |
+| Gesicht | Kantig, wie aus Basalt gehauen. **Augen wie glühende Kohlen** (Farbe wählbar). |
+| Haut | Ruß, Schiefergrau, Ocker, Rotbraun. **Risse** in Orange, Rot, Gold oder selten Blau (sehr heiß). Muster und Dichte der Risse wählbar. |
+| Haare | Keine echten Haare: **Flammenkamm**, glimmende Strähnen oder ein Schopf aus flackerndem Feuer (Höhe und Farbe wählbar). |
+| Licht | Glut wird **heller bei Wut, Freude und im Kampf**, dunkler bei Trauer und im Schlaf. Im Regen zischt und dampft die Haut. |
+| Zeichen | **Herdzeichen**: helle Linien an Armen und Brust, die zeigen, an welchem Herdfeuer man entzündet wurde (Sippe). |
+| Schmuck | Ringe aus geschmolzenem Glas, Ketten aus Obsidian, Metall, das in der Glut leicht rot glüht. |
+| Stimme | Knisternd und warm, mit einem Fauchen bei harten Lauten. |
 
-## Durgen, das Bergvolk (später)
+## Rhimen, das Frostvolk
 
-**Heimat und Lebensweise:** Gebirge im Norden, Bergbau, Schmiedekunst, Ahnenhallen, leben zum Teil
-unter Tage. Kälte, Dunkelheit, Feuer der Essen.
+**Heimat und Lebensweise:** Der Frostkamm, ein Gletschertal (STARTGEBIETE.md). Ihr Körper ist aus
+Eis mit einem dunklen, lebendigen Kern. Sie sind geduldig, genau und denken in langen Zeiträumen;
+ein Versprechen eines Rhimen gilt für Jahrhunderte. Hitze schwächt sie, töten kann sie nur großes Feuer.
 
 | Merkmal | Beschreibung |
 |---|---|
-| Körperbau | **Gedrungen und breit**, aber keine Zwerge: Männer 1,55–1,75 m, Frauen 1,50–1,70 m, dabei sehr breite Schultern, kräftige Hände und Unterarme. |
-| Gesicht | Breit und kantig, tief liegende Augen unter schweren Brauen, kräftige Nase. |
-| Haut | Hell, oft mit **aschgrauem oder bläulichem Unterton** (Generationen unter Tage). Brandflecken von der Esse als Hautmerkmal. |
-| Haare | Dicht und kräftig: Schwarz, Eisengrau, Dunkelrot, Weißblond. Oft kurz, damit nichts ins Feuer gerät, oder streng zurückgebunden. |
-| Augen | Grau, Hellblau, Silber. Große Pupillen (an Dunkelheit gewöhnt). |
-| Bart | Sehr verbreitet, bei allen Geschlechtern als **kurzer, dichter Bart oder geflochtene Koteletten** möglich (eigene Kultur, keine Hüftbärte). |
-| Zeichen | **Erzstaub-Tätowierungen**: geometrische Linien aus eingeriebenem Metallstaub (Eisen = schwarz, Kupfer = grünlich, Silber = hell) an Stirn und Händen. Zeigen Sippe und Handwerk. |
-| Schmuck | Schwere Metallringe, Ringe in Brauen und Ohren, Bartspangen mit Sippenzeichen. |
-| Stimme | Tief, langsam, mit kurzen, festen Sätzen. |
+| Körper | Menschliche Grundform aus **klarem bis milchigem Eis** mit einem dunklen Kern, der in der Brust schwach leuchtet. Groß und kantig, 1,80–2,05 m. |
+| Gesicht | **Facettiert** wie geschliffener Kristall, Kanten wählbar von weich (alt, abgeschliffen) bis scharf (jung). Augen tiefblau oder weiß leuchtend. |
+| Haut | Glasklar, Gletscherblau, Schneeweiß, Rauchgrau. Feine **Raureifmuster**, Einschlüsse (Luftblasen, Risse). |
+| Haare | Keine Haare: **Eiszapfen-Krone**, Kamm aus Kristallen oder fein gefrorene Fäden, die bei Bewegung leise klingen. |
+| Licht | Der Kern pulsiert langsam. Bei Kälte glitzert die Oberfläche, bei Wärme läuft sie feucht an und tropft. |
+| Zeichen | **Silberlinien**: Sprünge im Eis, mit Silber ausgegossen. Jeder Sprung steht für eine überstandene Gefahr. |
+| Schmuck | Nichts Warmes: Silber, Bergkristall, Federn aus Eis, Perlen aus gefrorenem Wasser. |
+| Stimme | Klar und hallend, langsam, wie Glas, das klingt. |
 
-## Ausblick: Glut- und Frostvolk (E29, erst in einer Erweiterung)
+## Velthari, das Naturvolk
 
-> Nur Ausblick. Diese Völker wären die erste Ausnahme von E21 (menschenähnlich); Thomas will das so.
-> Herkunft: [STORY.md](STORY.md), Abschnitt „Feuer- und Frostwesen“.
+**Heimat und Lebensweise:** Der Grünschleier, ein Riesenwald mit Baumhäusern (STARTGEBIETE.md).
+Die Velthari sind **gewachsen, nicht geboren**: Sie keimen aus Samen der Kronenbäume und tragen Rinde,
+Blätter und Wurzeln am Körper. Sie bewahren die Naturmagie, misstrauen den Pforten und denken in
+Jahreszeiten. Mit den Jahreszeiten ändert sich auch ihr Laub.
 
-| Merkmal | Ezhari (Glutvolk, Arbeitstitel) | Rhimen (Frostvolk, Arbeitstitel) |
-|---|---|---|
-| Körper | Menschliche Grundform, aber der Körper ist **Glut unter einer Haut aus dunkler, rissiger Asche**. Durch die Risse scheint Licht, heller bei Wut oder Freude. | Menschliche Grundform aus **klarem bis milchigem Eis** mit einem dunklen Kern; schlank, kantig. |
-| Gesicht | Keine Haare; statt dessen **Flammenkamm** oder glimmende Strähnen. Augen wie Kohlen. | Facettiertes Gesicht wie geschliffener Kristall; Augen tiefblau leuchtend. |
-| Haut | Farben von Ruß bis Ocker; Risse in Orange, Rot, selten Blau (sehr heiß). | Von Glasklar über Gletscherblau bis Schneeweiß; feine Raureifmuster. |
-| Zeichen | **Bannmale**: helle Linien, wo einst der Bann der Pfortenbauer lag. Wer sie trägt, zeigt, dass er sich befreit hat. | **Bannrisse**: Sprünge im Eis an den alten Bannstellen, mit Silber ausgegossen. |
-| Schmuck | Ringe aus geschmolzenem Glas, Ketten aus Obsidian. | Nichts Warmes: Silber, Bergkristall, Federn aus Eis. |
-| Stimme | Knisternd, warm, mit einem Fauchen bei harten Lauten. | Klar, hallend, langsam, wie Glas, das klingt. |
+| Merkmal | Beschreibung |
+|---|---|
+| Körper | Groß und schlank, lange Gliedmaßen, 1,75–2,00 m. Haut aus **glatter, junger Rinde**, an Schultern, Unterarmen und Schienbeinen gröbere Borke wie natürliche Rüstung. |
+| Gesicht | Schmal und lang, hohe Wangenknochen, große Augen. Die **Maserung** läuft über Stirn und Wangen. |
+| Haut | Birkenweiß, Buchengrau, Eichenbraun, Kirschrot, Moosgrün nur als feiner Schimmer (keine grüne Haut). |
+| Haare | **Laub, Ranken oder Moos** statt Haaren, lang oder kurz; dazu Blüten, Beeren, Zapfen. Farbe nach Jahreszeit: frisches Grün im Frühling, Gold im Herbst, kahle Zweige mit Raureif im Winter (abschaltbar). |
+| Licht | Feine **Leuchtadern** in Moosgrün oder Bernstein, nachts sichtbar, wenn sie Naturmagie wirken. |
+| Zeichen | **Saftmalerei**: Muster aus Pflanzenfarbe über Augen und Wangen. Zeigt den Kronenbaum, aus dem man gekeimt ist. |
+| Schmuck | Holz, Horn, geschliffene Samen, kein Metall am Körper („Metall stört die Wurzeln“). |
+| Stimme | Ruhig, leise, mit einem leichten Rauschen wie Wind in Blättern. |
 
-**Technik (Ausblick):** Beide brauchen eigene Figuren und Materialien (leuchtende Risse, durchscheinendes Eis, Partikel). Das gemeinsame Skelett der anderen Völker lässt sich weiterverwenden, Körperformen und Materialien nicht. Aufwand deutlich höher als bei den vier Grundvölkern.
+## Alle Völker im Kampf
+
+- Rüstungen sitzen bei allen Völkern auf demselben Skelett. Bei Ezhari scheint die Glut durch die
+  Fugen, bei Rhimen bildet sich Raureif auf Metall, bei Velthari wachsen Ranken über Lederteile.
+- Treffer sehen je Volk anders aus: Ezhari sprühen Funken, Rhimen splittern Eis, Velthari verlieren
+  Blätter, Menschen bluten nicht sichtbar (Altersfreigabe), sondern zeigen Staub und Kratzer.
 
 ## Technik (Hinweis für mmorpg-01)
 
-- **Ein gemeinsames Grundgerüst** (Skelett) für alle vier Völker, mit Größen- und
-  Proportionsreglern. Völker unterscheiden sich über Formregler (Morph Targets), Material-Parameter
-  (Haut, Rindenmuster, Unterton, Zeichen als Maskenbilder) und eigene Frisuren/Schmuck.
-  Damit reichen pro Geschlecht **ein** Körpermodell und **ein** Kopfmodell plus Formregler.
-- Rindenmuster, Aschezeichen, Ahnenlinien, Erzstaub-Tätowierungen und Ordenszeichen sind alle
-  **Maskenbilder auf der Haut** mit einstellbarer Farbe und Deckkraft. Das ist dieselbe Technik und
-  muss nur einmal gebaut werden.
+- **Ein gemeinsames Skelett** für alle vier Völker, mit Größen- und Proportionsreglern. So passen
+  Animationen und Rüstungen überall.
+- **Eigene Körper- und Kopfmodelle** je Volk (anders als in Entwurf 1): Menschen normal, Ezhari mit
+  Aschehaut und Risskanal, Rhimen mit facettierter Oberfläche, Velthari mit Rindenformen.
+- **Materialien:** Ezhari: Emissive-Maske für die Risse, Helligkeit als Parameter (Stimmung, Kampf).
+  Rhimen: durchscheinendes Eis (Subsurface/Refraktion) mit Kern. Velthari: Rinde mit Maserung,
+  Laub-Haare als Karten wie Haare, Jahreszeit als Parameter. Menschen: Hautmasken wie gehabt.
+- **Partikel (Niagara):** Ezhari Funken und Hitzeflimmern, Rhimen Kältehauch und Schneeflocken,
+  Velthari fallende Blätter (sparsam, abschaltbar für schwache Rechner).
+- Zeichen (Herdzeichen, Silberlinien, Saftmalerei, Ordenszeichen) bleiben **Maskenbilder** mit
+  einstellbarer Farbe und Deckkraft. Dieselbe Technik für alle.
 - Gespeichert wird ein kleiner Datensatz (Volk, Körper, Reglerwerte, Farben, ausgewählte Teile).
-  Ein Vorschlag für das Format kommt, sobald es um die Umsetzung geht.
 
 ## Zu klären mit Thomas
 
-1. ~~Name des Waldvolks~~ → **erledigt:** Thomas hat am 28.11.2026 **Velthari** gewählt (vorher „Sylvari“, das in Guild Wars 2 vergeben ist).
-2. ~~Richtung~~ → **bestätigt (Thomas, 28.11.2026):** Alle Völker bleiben menschenähnlich.
-   Ursprüngliche Frage: Passt die Richtung „alle Völker menschenähnlich, Unterschiede über Körperbau, Haut und Kultur“?
-   Oder sollen einzelne Völker deutlich fremder aussehen (das wäre deutlich mehr Arbeit, E19)?
+1. ~~Name des Waldvolks~~ → **erledigt:** Velthari (28.11.2026).
+2. ~~Menschenähnlich~~ → **ersetzt durch E31** (29.11.2026): vier Elementar-Völker.
+3. Sollen Velthari ihr Laub mit den Jahreszeiten wechseln (schöne Idee, aber vier Fassungen je
+   Frisur)?
+4. Dürfen Ezhari im Regen dampfen und schwächer werden (ELEMENTE.md), oder ist das zu lästig?
