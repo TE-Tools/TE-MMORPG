@@ -2,7 +2,7 @@
  * Inhaltliche Prüfungen über alle Dateien hinweg:
  * Verweise, Story-Regeln (STORY.md), Rollen je Volk (E11), Fraktionen, Streifradius (E15).
  */
-import type { Content, Kind, Role } from "./schema.js";
+import type { Content, Criterion, Kind, Role } from "./schema.js";
 import type { LoadResult, Problem } from "./load.js";
 
 const ALL_ROLES: Role[] = ["tank", "healer", "melee", "ranged"];
@@ -26,6 +26,16 @@ export function checkContent({ content, fileOf }: Pick<LoadResult, "content" | "
   const ref = (entry: object, kind: Kind, id: string | undefined, what: string) => {
     if (id !== undefined && !ids[kind].has(id)) err(entry, `${what}: "${id}" gibt es nicht (${kind})`);
   };
+
+  /** Woher bekommt man einen Gegenstand? */
+  const itemHasSource = (item: string) =>
+    content.creatures.some((cr) => cr.loot.some((l) => l.item === item)) ||
+    content.recipes.some((r) => r.result.item === item) ||
+    content["gathering-nodes"].some((n) => n.yields.some((y) => y.item === item)) ||
+    (content.items.find((i) => i.id === item)?.soldBy.length ?? 0) > 0 ||
+    content.quests.some((q) => q.rewards.items.some((i) => i.item === item) || q.rewards.choice.some((i) => i.item === item)) ||
+    content["guild-quests"].some((q) => q.rewards.items.some((i) => i.item === item)) ||
+    content.dungeons.some((d) => d.bosses.some((b) => b.loot !== undefined && Object.values(b.loot).some((l) => l.includes(item))));
 
   // --- Völker und Klassen ----------------------------------------------------
   for (const race of content.races) {
@@ -105,16 +115,18 @@ export function checkContent({ content, fileOf }: Pick<LoadResult, "content" | "
         warn(d, `Nicht jeder Boss hat eine eigene Mechanik für "${diff}" – Schwierigkeit soll nicht nur Zahlen ändern`);
   }
 
-  // --- Quests ----------------------------------------------------------------
-  for (const q of content.quests) {
-    ref(q, "story", q.chapter, "Kapitel");
+  // --- Quests und Gildenquests -----------------------------------------------------
+  type AnyQuest = Content["quests"][number] | Content["guild-quests"][number];
+  const checkQuest = (q: AnyQuest, pool: AnyQuest[], kind: "quests" | "guild-quests") => {
     ref(q, "npcs", q.giver, "Questgeber");
     ref(q, "npcs", q.turnIn, "Abgabe bei");
-    q.prerequisites.forEach((p) => ref(q, "quests", p, "Voraussetzung"));
+    q.prerequisites.forEach((p) => {
+      if (!ids.quests.has(p) && !ids["guild-quests"].has(p)) err(q, `Voraussetzung: "${p}" gibt es nicht`);
+    });
     for (const x of q.exclusiveWith) {
-      ref(q, "quests", x, "Schließt aus");
+      ref(q, kind, x, "Schließt aus");
       if (x === q.id) err(q, "Quest schließt sich selbst aus");
-      const other = content.quests.find((o) => o.id === x);
+      const other = pool.find((o) => o.id === x);
       if (other && !other.exclusiveWith.includes(q.id)) err(q, `"${x}" muss "${q.id}" ebenfalls in exclusiveWith haben`);
       if (q.prerequisites.includes(x)) err(q, `"${x}" ist zugleich Voraussetzung und ausgeschlossen`);
     }
@@ -130,16 +142,26 @@ export function checkContent({ content, fileOf }: Pick<LoadResult, "content" | "
       if (o.type === "erreichen") ref(q, "zones", o.zone, "Ziel");
       if (o.type === "teleportieren") ref(q, "teleports", o.teleport, "Ziel");
       if (o.type === "dungeon-betreten") ref(q, "dungeons", o.dungeon, "Ziel");
-      if (o.type === "sammeln" && !content.creatures.some((c) => c.loot.some((l) => l.item === o.item))
-        && !content.recipes.some((r) => r.result.item === o.item))
-        warn(q, `Gegenstand "${o.item}" soll gesammelt werden, aber kein Gegner und kein Rezept liefert ihn`);
+      if (o.type === "sammeln" && !itemHasSource(o.item))
+        warn(q, `Gegenstand "${o.item}" soll gesammelt werden, aber nichts liefert ihn (Gegner, Rezept, Vorkommen, Händler)`);
     }
+  };
+  for (const q of content.quests) {
+    ref(q, "story", q.chapter, "Kapitel");
+    checkQuest(q, content.quests, "quests");
+  }
+  for (const q of content["guild-quests"]) {
+    checkQuest(q, content["guild-quests"], "guild-quests");
+    if (q.levelRange[0] > q.levelRange[1]) err(q, "levelRange: erste Zahl größer als zweite");
+    if (content["guild-levels"].length && !content["guild-levels"].some((l) => l.level === q.minGuildLevel))
+      err(q, `Gildenstufe ${q.minGuildLevel} gibt es nicht`);
   }
 
   // --- Ausrüstung, Sets, Fähigkeiten ---------------------------------------------
   const ARMOR_ORDER = ["stoff", "leder", "kette", "platte"];
   for (const it of content.items) {
     ref(it, "items", it.heroicOf, "Heroisch-Fassung von");
+    it.soldBy.forEach((n) => ref(it, "npcs", n, "Händler"));
     const eq = it.equipment;
     if (it.kind === "ausruestung" && !eq) err(it, "Ausrüstung ohne Feld equipment");
     if (!eq) continue;
@@ -206,21 +228,97 @@ export function checkContent({ content, fileOf }: Pick<LoadResult, "content" | "
       warn(npc, `NPC "${npc.name}" hat keine Dialogdatei`);
 
   // --- Erfolge ------------------------------------------------------------------
+  const checkCriterion = (owner: object, cr: Criterion) => {
+    if (cr.type === "quest-abschliessen") ref(owner, "quests", cr.quest, "Kriterium");
+    if (cr.type === "kapitel-abschliessen") ref(owner, "story", cr.chapter, "Kriterium");
+    if (cr.type === "kreaturen-toeten") ref(owner, "creatures", cr.creature, "Kriterium");
+    if (cr.type === "gebiet-entdecken") ref(owner, "zones", cr.zone, "Kriterium");
+    if (cr.type === "herstellen") ref(owner, "recipes", cr.recipe, "Kriterium");
+    if (cr.type === "erfolge") cr.achievements.forEach((x) => ref(owner, "achievements", x, "Kriterium"));
+    if (cr.type === "gildenstufe-erreichen" && content["guild-levels"].length && !content["guild-levels"].some((l) => l.level === cr.level))
+      err(owner, `Gildenstufe ${cr.level} gibt es nicht`);
+    if (cr.type === "gildenprojekt-schritt") {
+      ref(owner, "guild-projects", cr.project, "Kriterium");
+      const p = content["guild-projects"].find((x) => x.id === cr.project);
+      if (p && !p.steps.some((s) => s.id === cr.step)) err(owner, `Schritt "${cr.step}" gibt es im Projekt "${cr.project}" nicht`);
+    }
+    if (cr.type === "boss-besiegen") {
+      ref(owner, "dungeons", cr.dungeon, "Kriterium");
+      const d = content.dungeons.find((x) => x.id === cr.dungeon);
+      if (d && !d.bosses.some((b) => b.id === cr.boss)) err(owner, `Boss "${cr.boss}" gibt es in "${cr.dungeon}" nicht`);
+      if (d && cr.difficulty && !d.difficulties.includes(cr.difficulty)) err(owner, `"${cr.dungeon}" hat keinen Schwierigkeitsgrad "${cr.difficulty}"`);
+    }
+  };
   for (const a of content.achievements) {
     ref(a, "items", a.reward?.item, "Belohnung");
-    for (const c of a.criteria) {
-      if (c.type === "quest-abschliessen") ref(a, "quests", c.quest, "Kriterium");
-      if (c.type === "kapitel-abschliessen") ref(a, "story", c.chapter, "Kriterium");
-      if (c.type === "kreaturen-toeten") ref(a, "creatures", c.creature, "Kriterium");
-      if (c.type === "gebiet-entdecken") ref(a, "zones", c.zone, "Kriterium");
-      if (c.type === "herstellen") ref(a, "recipes", c.recipe, "Kriterium");
-      if (c.type === "erfolge") c.achievements.forEach((x) => ref(a, "achievements", x, "Kriterium"));
-      if (c.type === "boss-besiegen") {
-        ref(a, "dungeons", c.dungeon, "Kriterium");
-        const d = content.dungeons.find((x) => x.id === c.dungeon);
-        if (d && !d.bosses.some((b) => b.id === c.boss)) err(a, `Boss "${c.boss}" gibt es in "${c.dungeon}" nicht`);
-        if (d && c.difficulty && !d.difficulties.includes(c.difficulty)) err(a, `"${c.dungeon}" hat keinen Schwierigkeitsgrad "${c.difficulty}"`);
-      }
+    a.criteria.forEach((cr) => checkCriterion(a, cr));
+  }
+
+  // --- Gilde (GILDE.md) ------------------------------------------------------------
+  const levels = [...content["guild-levels"]].sort((x, y) => x.level - y.level);
+  levels.forEach((l, i) => {
+    const prev = levels[i - 1];
+    if (prev && prev.level === l.level) err(l, `Gildenstufe ${l.level} doppelt`);
+    if (prev && prev.reputation >= l.reputation) err(l, `Gildenstufe ${l.level} braucht nicht mehr Ruf als Stufe ${prev.level}`);
+  });
+  const maxGuildLevel = levels.at(-1)?.level ?? Infinity;
+  for (const ch of content["guild-challenges"]) {
+    ch.criteria.forEach((cr) => checkCriterion(ch, cr));
+    if (ch.minGuildLevel > maxGuildLevel) err(ch, `minGuildLevel ${ch.minGuildLevel} liegt über der höchsten Gildenstufe`);
+  }
+  const allScenes = new Set(content.story.flatMap((s) => s.cutscenes.map((x) => x.id)));
+  for (const p of content["guild-projects"]) {
+    ref(p, "items", p.reward?.item, "Belohnung");
+    let last = 0;
+    for (const s of p.steps) {
+      s.requirements.items.forEach((i) => ref(p, "items", i.item, `Bedarf in "${s.id}"`));
+      s.requirements.criteria.forEach((cr) => checkCriterion(p, cr));
+      if (s.cutscene && !allScenes.has(s.cutscene)) err(p, `Zwischensequenz "${s.cutscene}" (Schritt ${s.id}) gibt es in keinem Kapitel`);
+      if (s.minGuildLevel < last) err(p, `Schritt "${s.id}" verlangt eine niedrigere Gildenstufe als der vorige`);
+      if (s.minGuildLevel > maxGuildLevel) err(p, `Schritt "${s.id}": Gildenstufe ${s.minGuildLevel} gibt es nicht`);
+      last = s.minGuildLevel;
+    }
+  }
+
+  // --- Berufe (BERUFE.md) -----------------------------------------------------------
+  const tierOf = (prof: string, skill: number) =>
+    content.professions.find((p) => p.id === prof)?.tiers.findIndex((t) => skill >= t.skillRange[0] && skill <= t.skillRange[1]) ?? -1;
+  for (const p of content.professions) {
+    let expect = 1;
+    for (const t of p.tiers) {
+      ref(p, "npcs", t.trainer, `Lehrer (${t.name})`);
+      ref(p, "quests", t.unlockQuest, `Freischalt-Quest (${t.name})`);
+      if (t.skillRange[0] !== expect) err(p, `Abschnitt "${t.name}" beginnt bei ${t.skillRange[0]}, erwartet ${expect}`);
+      if (t.skillRange[0] > t.skillRange[1]) err(p, `Abschnitt "${t.name}": Bereich verkehrt herum`);
+      expect = t.skillRange[1] + 1;
+    }
+  }
+  for (const n of content["gathering-nodes"]) {
+    ref(n, "professions", n.profession, "Beruf");
+    ref(n, "zones", n.zone, "Gebiet");
+    n.yields.forEach((y) => ref(n, "items", y.item, "Ertrag"));
+    const prof = content.professions.find((p) => p.id === n.profession);
+    if (prof && prof.kind !== "sammeln") warn(n, `Vorkommen gehört zu "${prof.name}", das ist kein Sammelberuf`);
+  }
+  for (const r of content.recipes) {
+    if (content.professions.length) ref(r, "professions", r.profession, "Beruf");
+    r.tools.forEach((t) => ref(r, "items", t, "Werkzeug"));
+    const src = r.source;
+    if (src?.type === "lehrer") ref(r, "npcs", src.npc, "Quelle");
+    if (src?.type === "beute") ref(r, "creatures", src.creature, "Quelle");
+    if (src?.type === "quest") ref(r, "quests", src.quest, "Quelle");
+    const sc = r.skillColors;
+    if (sc && !(sc.orange <= sc.gelb && sc.gelb <= sc.gruen && sc.gruen <= sc.grau)) err(r, "skillColors müssen aufsteigen: orange ≤ gelb ≤ grün ≤ grau");
+    const myTier = tierOf(r.profession, r.skill);
+    if (content.professions.length && myTier < 0) warn(r, `Fertigkeit ${r.skill} liegt in keinem Abschnitt von "${r.profession}"`);
+    for (const ing of r.ingredients) {
+      if (!itemHasSource(ing.item)) err(r, `Zutat "${ing.item}" hat keine Quelle (Gegner, Rezept, Vorkommen, Händler, Quest)`);
+      // Abschnittsregel: Zutaten nicht erst aus einem späteren Abschnitt
+      const fromRecipes = content.recipes.filter((x) => x.result.item === ing.item).map((x) => tierOf(x.profession, x.skill));
+      const fromNodes = content["gathering-nodes"].filter((x) => x.yields.some((y) => y.item === ing.item)).map((x) => tierOf(x.profession, x.skill));
+      const tiers = [...fromRecipes, ...fromNodes].filter((t) => t >= 0);
+      if (myTier >= 0 && tiers.length && Math.min(...tiers) > myTier)
+        warn(r, `Zutat "${ing.item}" gibt es erst in einem späteren Abschnitt als dieses Rezept`);
     }
   }
 

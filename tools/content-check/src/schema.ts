@@ -144,6 +144,10 @@ export const Item = z.object({
   equipment: Equipment.optional(),
   /** Heroisch-Fassung eines anderen Gegenstands (eigene ID je Fassung). */
   heroicOf: Id.optional(),
+  /** Handelsware eines Volkes. */
+  tradeGood: z.boolean().optional(),
+  /** Händler, die den Gegenstand verkaufen (Quelle für Rezeptzutaten). */
+  soldBy: z.array(Id).default([]),
 });
 
 export const ItemSet = z.object({
@@ -221,11 +225,55 @@ export const Spawn = z.object({
 export const Recipe = z.object({
   ...Versioned,
   name: z.string(),
-  profession: z.enum(["kochen", "schmied", "schneider", "leder", "alchemie", "verzauberung", "ingenieur"]),
+  /** Verweis auf professions/ (z. B. kochen, schmied, alchemie). */
+  profession: Id,
   skill: z.number().int().min(0).max(300),
   ingredients: z.array(z.object({ item: Id, count: z.number().int().min(1) })).min(1),
   result: z.object({ item: Id, count: z.number().int().min(1) }),
   station: z.string().optional(),
+  /** Ab welcher Fertigkeit das Rezept leichter wird (orange → gelb → grün → grau = keine Punkte mehr). */
+  skillColors: z.object({ orange: z.number().int(), gelb: z.number().int(), gruen: z.number().int(), grau: z.number().int() }).optional(),
+  source: z
+    .discriminatedUnion("type", [
+      z.object({ type: z.literal("lehrer"), npc: Id }),
+      z.object({ type: z.literal("beute"), creature: Id }),
+      z.object({ type: z.literal("quest"), quest: Id }),
+    ])
+    .optional(),
+  /** Werkzeuge, die man besitzen muss (werden nicht verbraucht). */
+  tools: z.array(Id).default([]),
+});
+
+export const Profession = z.object({
+  ...Versioned,
+  name: z.string(),
+  kind: z.enum(["sammeln", "herstellen", "neben"]),
+  description: z.string(),
+  tiers: z
+    .array(
+      z.object({
+        id: Id,
+        name: z.string(),
+        skillRange: z.tuple([z.number().int().min(1).max(300), z.number().int().min(1).max(300)]),
+        trainer: Id,
+        unlockQuest: Id.optional(),
+      }),
+    )
+    .min(1),
+});
+
+export const GatheringNode = z.object({
+  ...Versioned,
+  name: z.string(),
+  profession: Id,
+  skill: z.number().int().min(1).max(300),
+  zone: Id,
+  yields: z
+    .array(z.object({ item: Id, min: z.number().int().min(1).default(1), max: z.number().int().min(1).default(1), chance: z.number().min(0).max(1).default(1) }))
+    .min(1),
+  respawnSeconds: z.number().int().min(10).default(300),
+  count: z.number().int().min(1).default(1),
+  positions: z.array(z.object({ x: z.number(), y: z.number(), z: z.number() })).default([]),
 });
 
 const Objective = z.discriminatedUnion("type", [
@@ -240,12 +288,9 @@ const Objective = z.discriminatedUnion("type", [
 ]);
 export type Objective = z.infer<typeof Objective>;
 
-export const Quest = z.object({
+const QuestBase = z.object({
   ...Versioned,
   name: z.string(),
-  kind: z.enum(["haupt", "neben", "handwerk", "gilde", "ereignis"]),
-  chapter: Id,
-  level: z.number().int().min(1).max(60),
   giver: Id,
   turnIn: Id,
   prerequisites: z.array(Id).default([]),
@@ -260,6 +305,20 @@ export const Quest = z.object({
     choice: z.array(z.object({ item: Id, count: z.number().int().min(1).default(1) })).default([]),
   }),
   text: z.object({ intro: z.string(), done: z.string() }),
+});
+
+export const Quest = QuestBase.extend({
+  kind: z.enum(["haupt", "neben", "handwerk", "gilde", "ereignis"]),
+  chapter: Id,
+  level: z.number().int().min(1).max(60),
+});
+
+/** Gildenquests (GILDE.md): ohne Kapitel, dafür Gildenstufe, Rhythmus und Gildenruf. */
+export const GuildQuest = QuestBase.extend({
+  minGuildLevel: z.number().int().min(1).default(1),
+  cadence: z.enum(["einmalig", "taeglich", "woechentlich"]),
+  levelRange: z.tuple([z.number().int().min(1).max(60), z.number().int().min(1).max(60)]),
+  guildReputation: z.number().int().min(0),
 });
 
 export const Teleport = z.object({
@@ -348,7 +407,70 @@ const Criterion = z.discriminatedUnion("type", [
   z.object({ type: z.literal("herstellen"), recipe: Id, count: z.number().int().min(1) }),
   z.object({ type: z.literal("stufe-erreichen"), level: z.number().int().min(2).max(60) }),
   z.object({ type: z.literal("erfolge"), achievements: z.array(Id).min(1) }),
+  z.object({ type: z.literal("gildenstufe-erreichen"), level: z.number().int().min(2) }),
+  z.object({ type: z.literal("gildenprojekt-schritt"), project: Id, step: Id }),
+  z.object({ type: z.literal("gildendungeon"), count: z.number().int().min(1), difficulty: z.enum(["normal", "heroisch", "mythisch"]).optional() }),
 ]);
+export type Criterion = z.infer<typeof Criterion>;
+
+/** Kriterium für Gildenherausforderungen: wie bei Erfolgen, plus Gruppenbedingungen. */
+const GuildCriterion = z.intersection(
+  Criterion,
+  z.object({
+    count: z.number().int().min(1).optional(),
+    /** Mindestens so viele Gildenmitglieder müssen beteiligt sein. */
+    minGuildMembers: z.number().int().min(1).optional(),
+    /** Gäste aus anderen Völkern zählen mit (E13). */
+    withGuests: z.boolean().optional(),
+  }),
+);
+
+export const GuildLevel = z.object({
+  ...Versioned,
+  level: z.number().int().min(1).max(50),
+  /** Gesamter Gildenruf, der für diese Stufe nötig ist. */
+  reputation: z.number().int().min(0),
+  unlocks: z.array(z.object({ id: Id, text: z.string() })).default([]),
+});
+
+export const GuildChallenge = z.object({
+  ...Versioned,
+  name: z.string(),
+  description: z.string(),
+  difficulty: z.enum(["leicht", "mittel", "schwer"]),
+  cadence: z.enum(["woechentlich", "monatlich"]),
+  minGuildLevel: z.number().int().min(1).default(1),
+  criteria: z.array(GuildCriterion).min(1),
+  guildReputation: z.number().int().min(0),
+});
+
+export const GuildProject = z.object({
+  ...Versioned,
+  name: z.string(),
+  description: z.string(),
+  steps: z
+    .array(
+      z.object({
+        id: Id,
+        name: z.string(),
+        minGuildLevel: z.number().int().min(1),
+        requirements: z.object({
+          items: z.array(z.object({ item: Id, count: z.number().int().min(1) })).default([]),
+          criteria: z.array(Criterion).default([]),
+        }),
+        cutscene: Id.optional(),
+        description: z.string().optional(),
+      }),
+    )
+    .min(1),
+  reward: z.object({ title: z.string().optional(), item: Id.optional(), unlock: z.string().optional() }).optional(),
+});
+
+/** Kleine Einstellungsdateien, z. B. settings/gilde.json mit maxReputationPerMemberWeek. */
+export const Settings = z.object({
+  ...Versioned,
+  values: z.record(z.string(), z.union([z.number(), z.string(), z.boolean()])),
+});
 
 /** Erfolge (Auftrag Abschnitt 12). */
 export const Achievement = z.object({
@@ -384,6 +506,13 @@ export const SCHEMAS = {
   achievements: Achievement,
   sets: ItemSet,
   abilities: Ability,
+  professions: Profession,
+  "gathering-nodes": GatheringNode,
+  "guild-levels": GuildLevel,
+  "guild-quests": GuildQuest,
+  "guild-challenges": GuildChallenge,
+  "guild-projects": GuildProject,
+  settings: Settings,
 } as const;
 
 export type Kind = keyof typeof SCHEMAS;
