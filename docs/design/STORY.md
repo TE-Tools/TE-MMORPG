@@ -458,6 +458,40 @@ Völker, und die Frage lautet: Wer bewacht die Wächter?
 3. Soll das Ende („alle vier Völker halten das Siegel gemeinsam“) so bleiben, obwohl sich in
    Erweiterungen je zwei Völker verbünden?
 
+## Datenstand Hauptgeschichte (29.11.2026)
+
+Die Hauptgeschichte von Stufe 1 bis 60 liegt vollständig als Daten in `content-data/`
+(`npm run check`: 0 Fehler, 0 Warnungen). Jedes Kapitel deckt mindestens 60 % der nötigen
+Erfahrung über Quests ab.
+
+| Akt | Kapitel (`story/`) | Gebiete | Dungeon / Raid |
+|---|---|---|---|
+| Prolog | `prolog-aldren` | Falkenrast, Graufichtenwald | Die Versunkene Pforte |
+| I | `akt1-hohe-mark`, `akt1-nebelhain`, `akt1-glutsteppe`, `akt1-eisenzinnen`, `akt1-finale` | Hohe Mark, Nebelhain, Glutsteppe, Eisenzinnen | Zollfeste, Wurzelgrab, Schweigendes Lager, Tiefe Esse; Raid **Die Kartenlose Warte** (10) |
+| II | `akt2-silbermark`, `akt2-tiefwald`, `akt2-tal-der-tausend-feuer`, `akt2-graue-tiefen`, `akt2-finale` | Silbermark, Tiefwald, Tal der tausend Feuer, Graue Tiefen | Sternkammer, Wurzelkrone, Glutgrotte, Königsschmiede; Raid **Die Halle des Stillen Rats** (10) |
+| III | `akt3-saelen`, `akt3-ondar`, `akt3-vel-karoth`, `akt3-finale` | Saelen, Ondar, Vel Karoth | Archiv von Saelen, Brutstätte, Saal des Beschlusses; Raid **Das Tor von Vel Karoth** (20) |
+| IV | `akt4-herz-des-netzes`, `akt4-schweigende-weite` | Herz des Netzes, Schweigende Weite | Ringe des Netzes; Endgame-Raid **Das Siegel** (20, normal/heroisch/mythisch) |
+
+**Umfang:** 225 Quests (96 Haupt-, 129 Nebenquests), 83 NPCs mit Dialogen, 78 Kreaturen,
+100 Spawns, 17 Dungeons und Raids, 605 Gegenstände (davon rund 550 Ausrüstung mit Heroisch- und
+Mythisch-Fassungen), 11 Kochrezepte, 30 Teleporte, 122 Erfolge, 40 Zwischensequenzen.
+
+**Gespeicherte Entscheidungen** (`exclusiveWith`): Orla bloßstellen oder überzeugen (Akt I),
+Maeriths Verrat öffentlich oder heimlich (Akt II), Caldris vertrauen oder ausliefern (Akt III).
+
+**Neue Namen aus Akt II–IV:** Hochmagister Severin Aurel, Älteste Maerith Silberrinde, Khan
+Temujar Rotmähne, Berater Qorin Rauchzunge, Thane Gorvald Eisenhand (Stiller Rat); Thane, später
+Königin Brynja Erzklang; die Ungebundenen Ashvar (Glut) und Hrimvar (Reif); das Lichtecho Ilyra
+und ihre Tochter Saya; Ratsherr Velan; der Letzte Gärtner; Netzwächter Oruun; Siegelschmied Thorn
+Ambosskind; die Letzte Glut und der Letzte Reif.
+
+### Rückfragen an Thomas (gesammelt, 29.11.2026)
+1. Akt II: Passt es, dass in jedem Volk Mächtige zum Stillen Rat gehören (nicht nur „böse Fremde“)?
+2. Raidgrößen: Akt I und II mit 10 Spielern, Akt III und Endgame mit 20, Mythisch nur im Endgame?
+3. Ende: Alle vier Völker halten das Siegel gemeinsam, obwohl sich in Erweiterungen je zwei verbünden. Passt das?
+4. Caldris kann in Akt III Vergebung bekommen. Soll er das, oder soll er Gegenspieler bleiben?
+5. Die Glut- und Frostwesen bekommen am Ende ein Versprechen des Bundes („ein Platz ohne Bann“). Das ist der Faden zu den späteren Völkern Ezhari und Rhimen. Einverstanden?
+
 ## Feuer- und Frostwesen (E29) – Entwurf 1, 29.11.2026
 
 > **Status:** Entwurf von mmorpg-2a nach Wunsch von Thomas (E29). Namen sind Arbeitstitel.
