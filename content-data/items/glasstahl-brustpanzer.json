@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 8836,
+  "id": "glasstahl-brustpanzer",
+  "name": "Glasstahlbrustpanzer",
+  "kind": "ausruestung",
+  "description": "Geschmiedet bei Ilse Brückner in Saelen. So gut wie Ausrüstung aus Quests.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 47,
+    "requiredLevel": 45,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 556,
+    "stats": {
+      "staerke": 29,
+      "ausdauer": 18,
+      "wucht": 12
+    },
+    "armorType": "platte"
+  }
+}

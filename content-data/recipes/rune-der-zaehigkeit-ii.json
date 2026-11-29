@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "rune-der-zaehigkeit-ii",
+  "name": "Rune der Zähigkeit II",
+  "profession": "verzauberung",
+  "skill": 81,
+  "ingredients": [
+    {
+      "item": "rissstaub",
+      "count": 4
+    },
+    {
+      "item": "flussgranit",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "rune-der-zaehigkeit-ii",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 81,
+    "gelb": 91,
+    "gruen": 100,
+    "grau": 115
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ottilie-brand"
+  },
+  "tools": [],
+  "station": "Werkstatt am Brückenmarkt"
+}

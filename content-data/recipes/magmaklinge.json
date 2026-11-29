@@ -1,0 +1,37 @@
+{
+  "contentVersion": 1,
+  "id": "magmaklinge",
+  "name": "Magmaklinge",
+  "profession": "schmied",
+  "skill": 177,
+  "ingredients": [
+    {
+      "item": "magmastahl",
+      "count": 8
+    },
+    {
+      "item": "echsenleder",
+      "count": 2
+    },
+    {
+      "item": "haertebad-meister",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "magmaklinge",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 177,
+    "gelb": 187,
+    "gruen": 197,
+    "grau": 212
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "oyun-glutfaden"
+  },
+  "tools": [],
+  "station": "Werkstatt von Oyun Glutfaden"
+}

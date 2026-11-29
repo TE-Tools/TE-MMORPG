@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "meister-kapuze",
+  "name": "Sippenkapuze",
+  "profession": "schneider",
+  "skill": 170,
+  "ingredients": [
+    {
+      "item": "sippentuchballen",
+      "count": 4
+    },
+    {
+      "item": "moorlichtstaub",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "meister-kapuze",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 170,
+    "gelb": 180,
+    "gruen": 190,
+    "grau": 205
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "oyun-glutfaden"
+  },
+  "tools": [],
+  "station": "Werkstatt von Oyun Glutfaden"
+}

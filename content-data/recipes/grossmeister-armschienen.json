@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "grossmeister-armschienen",
+  "name": "Glaslederarmschienen",
+  "profession": "leder",
+  "skill": 223,
+  "ingredients": [
+    {
+      "item": "glasleder",
+      "count": 3
+    },
+    {
+      "item": "glasstahl",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "grossmeister-armschienen",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 223,
+    "gelb": 233,
+    "gruen": 243,
+    "grau": 258
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ilse-brueckner"
+  },
+  "tools": [],
+  "station": "Glaswerkstatt von Ilse Brückner"
+}

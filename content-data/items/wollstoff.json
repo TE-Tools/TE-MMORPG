@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 4,
+  "id": "wollstoff",
+  "name": "Wollstoff",
+  "kind": "material",
+  "description": "Grober Stoff aus Schafwolle, wie ihn Schmuggler und Grenzer tragen."
+}

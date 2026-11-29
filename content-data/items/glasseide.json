@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 10,
+  "id": "glasseide",
+  "name": "Glasseide",
+  "kind": "material",
+  "description": "Fäden aus Glas, so fein, dass sie sich wie Seide weben lassen."
+}

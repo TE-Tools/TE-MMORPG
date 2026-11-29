@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "heiltrank-grossmeister",
+  "name": "Heiltrank IV",
+  "profession": "alchemie",
+  "skill": 211,
+  "ingredients": [
+    {
+      "item": "glasblume",
+      "count": 2
+    },
+    {
+      "item": "gartenmoos",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "heiltrank-grossmeister",
+    "count": 2
+  },
+  "skillColors": {
+    "orange": 211,
+    "gelb": 221,
+    "gruen": 231,
+    "grau": 246
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ilse-brueckner"
+  },
+  "tools": [],
+  "station": "Glaswerkstatt von Ilse Brückner"
+}

@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 12,
+  "id": "kaldrunstahl",
+  "name": "Kaldrunstahl",
+  "kind": "material",
+  "description": "Barren für Schmiede und Ingenieure (III. Abschnitt)."
+}

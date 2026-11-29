@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 60,
+  "id": "elixier-des-intellekts-grossmeister",
+  "name": "Elixier des Intellekts IV",
+  "kind": "sonstiges",
+  "description": "+40 Intellekt für 60 Minuten. Bleibt nach dem Tod erhalten."
+}

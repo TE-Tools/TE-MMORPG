@@ -1,0 +1,29 @@
+{
+  "contentVersion": 1,
+  "id": "meister-umhang",
+  "name": "Echsenumhang",
+  "profession": "leder",
+  "skill": 166,
+  "ingredients": [
+    {
+      "item": "echsenleder",
+      "count": 4
+    }
+  ],
+  "result": {
+    "item": "meister-umhang",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 166,
+    "gelb": 176,
+    "gruen": 186,
+    "grau": 201
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "oyun-glutfaden"
+  },
+  "tools": [],
+  "station": "Werkstatt von Oyun Glutfaden"
+}

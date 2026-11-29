@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "fachmann-kapuze",
+  "name": "Steppenkapuze",
+  "profession": "schneider",
+  "skill": 120,
+  "ingredients": [
+    {
+      "item": "steppenwollballen",
+      "count": 4
+    },
+    {
+      "item": "rissstaub",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "fachmann-kapuze",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 120,
+    "gelb": 130,
+    "gruen": 140,
+    "grau": 155
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "hedda-grat"
+  },
+  "tools": [],
+  "station": "Esse von Hedda Grat"
+}

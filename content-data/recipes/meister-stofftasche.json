@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "meister-stofftasche",
+  "name": "Sippentasche",
+  "profession": "schneider",
+  "skill": 191,
+  "ingredients": [
+    {
+      "item": "sippentuchballen",
+      "count": 4
+    },
+    {
+      "item": "echsenleder",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "meister-stofftasche",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 191,
+    "gelb": 200,
+    "gruen": 200,
+    "grau": 215
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "oyun-glutfaden"
+  },
+  "tools": [],
+  "station": "Werkstatt von Oyun Glutfaden"
+}

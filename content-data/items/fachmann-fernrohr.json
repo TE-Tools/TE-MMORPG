@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 50,
+  "id": "fachmann-fernrohr",
+  "name": "Fernrohr III",
+  "kind": "sonstiges",
+  "description": "Zeigt Gegner, Vorkommen und Orte in 400 m Entfernung."
+}

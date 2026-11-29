@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 1156,
+  "id": "geselle-robe",
+  "name": "Wollrobe",
+  "kind": "ausruestung",
+  "description": "Genäht nach den Mustern aus Hohe Mark.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 17,
+    "requiredLevel": 15,
+    "classes": [
+      "priester"
+    ],
+    "armor": 46,
+    "stats": {
+      "intellekt": 10,
+      "ausdauer": 6,
+      "willenskraft": 5
+    },
+    "armorType": "stoff"
+  }
+}

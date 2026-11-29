@@ -1,0 +1,29 @@
+{
+  "contentVersion": 1,
+  "id": "grossmeister-umhang",
+  "name": "Glaslederumhang",
+  "profession": "leder",
+  "skill": 216,
+  "ingredients": [
+    {
+      "item": "glasleder",
+      "count": 4
+    }
+  ],
+  "result": {
+    "item": "grossmeister-umhang",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 216,
+    "gelb": 226,
+    "gruen": 236,
+    "grau": 251
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ilse-brueckner"
+  },
+  "tools": [],
+  "station": "Glaswerkstatt von Ilse Brückner"
+}

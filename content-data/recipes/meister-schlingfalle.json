@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "meister-schlingfalle",
+  "name": "Schlingfalle III",
+  "profession": "ingenieur",
+  "skill": 181,
+  "ingredients": [
+    {
+      "item": "tiefeneisen-gelenk",
+      "count": 1
+    },
+    {
+      "item": "echsenleder",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "meister-schlingfalle",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 181,
+    "gelb": 191,
+    "gruen": 200,
+    "grau": 215
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "oyun-glutfaden"
+  },
+  "tools": [],
+  "station": "Werkstatt von Oyun Glutfaden"
+}

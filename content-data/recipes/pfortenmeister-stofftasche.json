@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "pfortenmeister-stofftasche",
+  "name": "Schattentasche",
+  "profession": "schneider",
+  "skill": 291,
+  "ingredients": [
+    {
+      "item": "schattenseidenballen",
+      "count": 4
+    },
+    {
+      "item": "leerenleder",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "pfortenmeister-stofftasche",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 291,
+    "gelb": 300,
+    "gruen": 300,
+    "grau": 315
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "siegelschmied-thorn"
+  },
+  "tools": [],
+  "station": "Siegelschmiede von Thorn Ambosskind"
+}

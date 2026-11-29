@@ -1,0 +1,22 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 12996,
+  "id": "pfortenmeister-umhang",
+  "name": "Leerenumhang",
+  "kind": "ausruestung",
+  "description": "Ein Umhang aus Leerenleder, für jede Klasse.",
+  "equipment": {
+    "slot": "ruecken",
+    "itemLevel": 57,
+    "requiredLevel": 55,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 20,
+      "wucht": 10,
+      "eile": 10
+    }
+  }
+}

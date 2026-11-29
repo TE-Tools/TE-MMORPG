@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 16,
+  "id": "silberfeder",
+  "name": "Silberne Feder (Bauteil)",
+  "kind": "material",
+  "description": "Feines Bauteil für Ingenieure."
+}

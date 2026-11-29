@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 2916,
+  "id": "fachmann-schaerpe",
+  "name": "Steppenschärpe",
+  "kind": "ausruestung",
+  "description": "Genäht nach den Mustern aus Eisenzinnen.",
+  "equipment": {
+    "slot": "taille",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "priester"
+    ],
+    "armor": 48,
+    "stats": {
+      "intellekt": 11,
+      "ausdauer": 7,
+      "eile": 6
+    },
+    "armorType": "stoff"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "elixier-der-staerke-geselle",
+  "name": "Elixier der Stärke I",
+  "profession": "alchemie",
+  "skill": 81,
+  "ingredients": [
+    {
+      "item": "varnwurz",
+      "count": 3
+    },
+    {
+      "item": "eisenerz",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "elixier-der-staerke-geselle",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 81,
+    "gelb": 91,
+    "gruen": 100,
+    "grau": 115
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ottilie-brand"
+  },
+  "tools": [],
+  "station": "Werkstatt am Brückenmarkt"
+}

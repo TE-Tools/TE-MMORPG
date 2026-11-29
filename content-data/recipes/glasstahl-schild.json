@@ -1,0 +1,37 @@
+{
+  "contentVersion": 1,
+  "id": "glasstahl-schild",
+  "name": "Glasstahlschild",
+  "profession": "schmied",
+  "skill": 235,
+  "ingredients": [
+    {
+      "item": "glasstahl",
+      "count": 7
+    },
+    {
+      "item": "glasleder",
+      "count": 1
+    },
+    {
+      "item": "haertebad-grossmeister",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "glasstahl-schild",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 235,
+    "gelb": 245,
+    "gruen": 250,
+    "grau": 265
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ilse-brueckner"
+  },
+  "tools": [],
+  "station": "Glaswerkstatt von Ilse Brückner"
+}

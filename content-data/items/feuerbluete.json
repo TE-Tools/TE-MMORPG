@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 8,
+  "id": "feuerbluete",
+  "name": "Feuerblüte",
+  "kind": "material",
+  "description": "Rote Blüte, die nur an den Lagerfeuern des Tals wächst."
+}

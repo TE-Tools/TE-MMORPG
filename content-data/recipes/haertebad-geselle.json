@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "haertebad-geselle",
+  "name": "Härtebad I",
+  "profession": "alchemie",
+  "skill": 56,
+  "ingredients": [
+    {
+      "item": "varnwurz",
+      "count": 2
+    },
+    {
+      "item": "flussgranit",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "haertebad-geselle",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 56,
+    "gelb": 66,
+    "gruen": 76,
+    "grau": 91
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ottilie-brand"
+  },
+  "tools": [],
+  "station": "Werkstatt am Brückenmarkt"
+}

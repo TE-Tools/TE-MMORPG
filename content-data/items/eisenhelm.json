@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 1156,
+  "id": "eisenhelm",
+  "name": "Eisenhelm",
+  "kind": "ausruestung",
+  "description": "Geschmiedet bei Ottilie Brand in Hohe Mark. So gut wie Ausrüstung aus Quests.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 17,
+    "requiredLevel": 15,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 208,
+    "stats": {
+      "staerke": 7,
+      "ausdauer": 9,
+      "standfestigkeit": 4
+    },
+    "armorType": "platte"
+  }
+}

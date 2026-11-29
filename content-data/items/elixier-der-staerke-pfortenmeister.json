@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 75,
+  "id": "elixier-der-staerke-pfortenmeister",
+  "name": "Elixier der Stärke V",
+  "kind": "sonstiges",
+  "description": "+50 Stärke für 60 Minuten. Bleibt nach dem Tod erhalten."
+}

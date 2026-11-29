@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 2916,
+  "id": "kaldrunhelm",
+  "name": "Kaldrunhelm",
+  "kind": "ausruestung",
+  "description": "Geschmiedet bei Hedda Grat in Eisenzinnen. So gut wie Ausrüstung aus Quests.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 306,
+    "stats": {
+      "staerke": 11,
+      "ausdauer": 14,
+      "standfestigkeit": 6
+    },
+    "armorType": "platte"
+  }
+}

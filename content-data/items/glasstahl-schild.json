@@ -1,0 +1,31 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 8836,
+  "id": "glasstahl-schild",
+  "name": "Glasstahlschild",
+  "kind": "ausruestung",
+  "description": "Geschmiedet bei Ilse Brückner in Saelen. So gut wie Ausrüstung aus Quests.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 47,
+    "requiredLevel": 45,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 611,
+    "stats": {
+      "staerke": 11,
+      "ausdauer": 15,
+      "standfestigkeit": 6
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    }
+  }
+}

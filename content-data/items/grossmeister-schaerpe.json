@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 8836,
+  "id": "grossmeister-schaerpe",
+  "name": "Glasseidenschärpe",
+  "kind": "ausruestung",
+  "description": "Genäht nach den Mustern aus Saelen.",
+  "equipment": {
+    "slot": "taille",
+    "itemLevel": 47,
+    "requiredLevel": 45,
+    "classes": [
+      "priester"
+    ],
+    "armor": 78,
+    "stats": {
+      "intellekt": 19,
+      "ausdauer": 12,
+      "eile": 10
+    },
+    "armorType": "stoff"
+  }
+}

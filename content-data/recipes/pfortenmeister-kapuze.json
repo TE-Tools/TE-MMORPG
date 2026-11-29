@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "pfortenmeister-kapuze",
+  "name": "Schattenkapuze",
+  "profession": "schneider",
+  "skill": 270,
+  "ingredients": [
+    {
+      "item": "schattenseidenballen",
+      "count": 4
+    },
+    {
+      "item": "netzstaub",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "pfortenmeister-kapuze",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 270,
+    "gelb": 280,
+    "gruen": 290,
+    "grau": 305
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "siegelschmied-thorn"
+  },
+  "tools": [],
+  "station": "Siegelschmiede von Thorn Ambosskind"
+}

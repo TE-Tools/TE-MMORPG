@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 5476,
+  "id": "meister-robe",
+  "name": "Sippenrobe",
+  "kind": "ausruestung",
+  "description": "Genäht nach den Mustern aus Tal der tausend Feuer.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 37,
+    "requiredLevel": 35,
+    "classes": [
+      "priester"
+    ],
+    "armor": 90,
+    "stats": {
+      "intellekt": 21,
+      "ausdauer": 14,
+      "willenskraft": 12
+    },
+    "armorType": "stoff"
+  }
+}

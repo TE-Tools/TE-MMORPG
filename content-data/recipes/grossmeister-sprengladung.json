@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "grossmeister-sprengladung",
+  "name": "Sprengladung IV",
+  "profession": "ingenieur",
+  "skill": 221,
+  "ingredients": [
+    {
+      "item": "glasstahl",
+      "count": 1
+    },
+    {
+      "item": "leerenstaub",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "grossmeister-sprengladung",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 221,
+    "gelb": 231,
+    "gruen": 241,
+    "grau": 256
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ilse-brueckner"
+  },
+  "tools": [],
+  "station": "Glaswerkstatt von Ilse Brückner"
+}

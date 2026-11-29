@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 10,
+  "id": "glasspinnenpanzer",
+  "name": "Glasspinnenpanzer",
+  "kind": "material",
+  "description": "Durchsichtige, biegsame Panzerplatten einer Glasspinne."
+}

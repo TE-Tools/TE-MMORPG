@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 4,
+  "id": "eisenerz",
+  "name": "Eisenerz",
+  "kind": "material",
+  "description": "Rötliches Erz aus den Hügeln der Hohen Mark."
+}

@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 50,
+  "id": "manatrank-pfortenmeister",
+  "name": "Manatrank V",
+  "kind": "sonstiges",
+  "description": "Stellt sofort 10000 Mana wieder her. Ab Stufe 55."
+}

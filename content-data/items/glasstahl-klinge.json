@@ -1,0 +1,30 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 8836,
+  "id": "glasstahl-klinge",
+  "name": "Glasstahlklinge",
+  "kind": "ausruestung",
+  "description": "Geschmiedet bei Ilse Brückner in Saelen. So gut wie Ausrüstung aus Quests.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 47,
+    "requiredLevel": 45,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 29,
+      "ausdauer": 18,
+      "wucht": 12
+    },
+    "weapon": {
+      "min": 133,
+      "max": 200,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}

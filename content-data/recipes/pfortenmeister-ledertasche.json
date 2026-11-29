@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "pfortenmeister-ledertasche",
+  "name": "Leerentasche",
+  "profession": "leder",
+  "skill": 281,
+  "ingredients": [
+    {
+      "item": "leerenleder",
+      "count": 5
+    },
+    {
+      "item": "schattenseidenballen",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "pfortenmeister-ledertasche",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 281,
+    "gelb": 291,
+    "gruen": 300,
+    "grau": 315
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "siegelschmied-thorn"
+  },
+  "tools": [],
+  "station": "Siegelschmiede von Thorn Ambosskind"
+}

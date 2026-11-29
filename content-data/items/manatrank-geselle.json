@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 10,
+  "id": "manatrank-geselle",
+  "name": "Manatrank I",
+  "kind": "sonstiges",
+  "description": "Stellt sofort 400 Mana wieder her. Ab Stufe 15."
+}

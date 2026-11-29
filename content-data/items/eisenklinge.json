@@ -1,0 +1,30 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 1156,
+  "id": "eisenklinge",
+  "name": "Eisenklinge",
+  "kind": "ausruestung",
+  "description": "Geschmiedet bei Ottilie Brand in Hohe Mark. So gut wie Ausrüstung aus Quests.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 17,
+    "requiredLevel": 15,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 11,
+      "ausdauer": 6,
+      "wucht": 4
+    },
+    "weapon": {
+      "min": 52,
+      "max": 78,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "contentVersion": 1,
+  "id": "magmabrustpanzer",
+  "name": "Magmabrustpanzer",
+  "profession": "schmied",
+  "skill": 169,
+  "ingredients": [
+    {
+      "item": "magmastahl",
+      "count": 8
+    },
+    {
+      "item": "echsenleder",
+      "count": 2
+    },
+    {
+      "item": "haertebad-meister",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "magmabrustpanzer",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 169,
+    "gelb": 179,
+    "gruen": 189,
+    "grau": 204
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "oyun-glutfaden"
+  },
+  "tools": [],
+  "station": "Werkstatt von Oyun Glutfaden"
+}

@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 75,
+  "id": "elixier-des-intellekts-pfortenmeister",
+  "name": "Elixier des Intellekts V",
+  "kind": "sonstiges",
+  "description": "+50 Intellekt für 60 Minuten. Bleibt nach dem Tod erhalten."
+}

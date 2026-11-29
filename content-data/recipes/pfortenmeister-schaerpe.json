@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "pfortenmeister-schaerpe",
+  "name": "Schattenschärpe",
+  "profession": "schneider",
+  "skill": 288,
+  "ingredients": [
+    {
+      "item": "schattenseidenballen",
+      "count": 3
+    },
+    {
+      "item": "netzstaub",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "pfortenmeister-schaerpe",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 288,
+    "gelb": 298,
+    "gruen": 300,
+    "grau": 315
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "siegelschmied-thorn"
+  },
+  "tools": [],
+  "station": "Siegelschmiede von Thorn Ambosskind"
+}

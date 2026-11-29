@@ -1,0 +1,19 @@
+{
+  "contentVersion": 1,
+  "id": "lebendes-glas-saelen",
+  "name": "Lebendes Glas",
+  "profession": "bergbau",
+  "skill": 201,
+  "zone": "saelen",
+  "yields": [
+    {
+      "item": "lebendes-glas",
+      "min": 1,
+      "max": 3,
+      "chance": 1
+    }
+  ],
+  "respawnSeconds": 300,
+  "count": 16,
+  "positions": []
+}

@@ -1,0 +1,31 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 5476,
+  "id": "magmaschild",
+  "name": "Magmaschild",
+  "kind": "ausruestung",
+  "description": "Geschmiedet bei Oyun Glutfaden in Tal der tausend Feuer. So gut wie Ausrüstung aus Quests.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 37,
+    "requiredLevel": 35,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 492,
+    "stats": {
+      "staerke": 9,
+      "ausdauer": 11,
+      "standfestigkeit": 5
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    }
+  }
+}

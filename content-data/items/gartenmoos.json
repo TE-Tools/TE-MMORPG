@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 10,
+  "id": "gartenmoos",
+  "name": "Gartenmoos",
+  "kind": "material",
+  "description": "Silbriges Moos aus den Schwebenden Gärten. Es wächst auch in der Luft."
+}

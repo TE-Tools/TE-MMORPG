@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 8836,
+  "id": "grossmeister-robe",
+  "name": "Glasseidenrobe",
+  "kind": "ausruestung",
+  "description": "Genäht nach den Mustern aus Saelen.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 47,
+    "requiredLevel": 45,
+    "classes": [
+      "priester"
+    ],
+    "armor": 111,
+    "stats": {
+      "intellekt": 26,
+      "ausdauer": 18,
+      "willenskraft": 15
+    },
+    "armorType": "stoff"
+  }
+}

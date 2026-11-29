@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "pfortenmeister-sprengladung",
+  "name": "Sprengladung V",
+  "profession": "ingenieur",
+  "skill": 271,
+  "ingredients": [
+    {
+      "item": "pfortenstahl",
+      "count": 1
+    },
+    {
+      "item": "netzstaub",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "pfortenmeister-sprengladung",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 271,
+    "gelb": 281,
+    "gruen": 291,
+    "grau": 306
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "siegelschmied-thorn"
+  },
+  "tools": [],
+  "station": "Siegelschmiede von Thorn Ambosskind"
+}

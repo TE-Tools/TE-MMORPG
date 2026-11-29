@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "glasstahl",
+  "name": "Glasstahl",
+  "profession": "schmied",
+  "skill": 201,
+  "ingredients": [
+    {
+      "item": "lebendes-glas",
+      "count": 2
+    },
+    {
+      "item": "sternquarz",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "glasstahl",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 201,
+    "gelb": 211,
+    "gruen": 221,
+    "grau": 236
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ilse-brueckner"
+  },
+  "tools": [],
+  "station": "Glaswerkstatt von Ilse Brückner"
+}

@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 12996,
+  "id": "pfortenmeister-kapuze",
+  "name": "Schattenkapuze",
+  "kind": "ausruestung",
+  "description": "Genäht nach den Mustern aus Herz des Netzes.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 57,
+    "requiredLevel": 55,
+    "classes": [
+      "priester"
+    ],
+    "armor": 119,
+    "stats": {
+      "intellekt": 29,
+      "ausdauer": 19,
+      "eile": 16
+    },
+    "armorType": "stoff"
+  }
+}

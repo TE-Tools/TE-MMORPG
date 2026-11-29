@@ -1,0 +1,29 @@
+{
+  "contentVersion": 1,
+  "id": "schakalleder",
+  "name": "Schakalleder",
+  "profession": "leder",
+  "skill": 101,
+  "ingredients": [
+    {
+      "item": "schakalfell",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "schakalleder",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 101,
+    "gelb": 111,
+    "gruen": 121,
+    "grau": 136
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "hedda-grat"
+  },
+  "tools": [],
+  "station": "Esse von Hedda Grat"
+}

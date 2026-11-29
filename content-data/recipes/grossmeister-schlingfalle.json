@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "grossmeister-schlingfalle",
+  "name": "Schlingfalle IV",
+  "profession": "ingenieur",
+  "skill": 231,
+  "ingredients": [
+    {
+      "item": "sternquarzlinse",
+      "count": 1
+    },
+    {
+      "item": "glasleder",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "grossmeister-schlingfalle",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 231,
+    "gelb": 241,
+    "gruen": 250,
+    "grau": 265
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ilse-brueckner"
+  },
+  "tools": [],
+  "station": "Glaswerkstatt von Ilse Brückner"
+}

@@ -1,0 +1,37 @@
+{
+  "contentVersion": 1,
+  "id": "eisenbrustpanzer",
+  "name": "Eisenbrustpanzer",
+  "profession": "schmied",
+  "skill": 69,
+  "ingredients": [
+    {
+      "item": "eisenbarren",
+      "count": 8
+    },
+    {
+      "item": "luchsleder",
+      "count": 2
+    },
+    {
+      "item": "haertebad-geselle",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "eisenbrustpanzer",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 69,
+    "gelb": 79,
+    "gruen": 89,
+    "grau": 104
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ottilie-brand"
+  },
+  "tools": [],
+  "station": "Werkstatt am Brückenmarkt"
+}

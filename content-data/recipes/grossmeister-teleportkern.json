@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "grossmeister-teleportkern",
+  "name": "Teleportkern IV",
+  "profession": "ingenieur",
+  "skill": 241,
+  "ingredients": [
+    {
+      "item": "sternquarzlinse",
+      "count": 3
+    },
+    {
+      "item": "leerenstaub",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "grossmeister-teleportkern",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 241,
+    "gelb": 250,
+    "gruen": 250,
+    "grau": 265
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ilse-brueckner"
+  },
+  "tools": [],
+  "station": "Glaswerkstatt von Ilse Brückner"
+}

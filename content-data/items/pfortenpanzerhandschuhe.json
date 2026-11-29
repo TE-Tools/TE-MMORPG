@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 12996,
+  "id": "pfortenpanzerhandschuhe",
+  "name": "Pforten-Panzerhandschuhe",
+  "kind": "ausruestung",
+  "description": "Geschmiedet bei Thorn Ambosskind in Herz des Netzes. So gut wie Ausrüstung aus Quests.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 57,
+    "requiredLevel": 55,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 465,
+    "stats": {
+      "staerke": 17,
+      "ausdauer": 22,
+      "standfestigkeit": 10
+    },
+    "armorType": "platte"
+  }
+}

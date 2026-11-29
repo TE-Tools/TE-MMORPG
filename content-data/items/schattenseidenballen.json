@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 30,
+  "id": "schattenseidenballen",
+  "name": "Ballen Schattenseide",
+  "kind": "material",
+  "description": "Gewebter Stoff für Schneider."
+}

@@ -1,0 +1,37 @@
+{
+  "contentVersion": 1,
+  "id": "kaldrunbrustpanzer",
+  "name": "Kaldrunbrustpanzer",
+  "profession": "schmied",
+  "skill": 119,
+  "ingredients": [
+    {
+      "item": "kaldrunstahl",
+      "count": 8
+    },
+    {
+      "item": "schakalleder",
+      "count": 2
+    },
+    {
+      "item": "haertebad-fachmann",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "kaldrunbrustpanzer",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 119,
+    "gelb": 129,
+    "gruen": 139,
+    "grau": 154
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "hedda-grat"
+  },
+  "tools": [],
+  "station": "Esse von Hedda Grat"
+}

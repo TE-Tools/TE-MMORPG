@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 5476,
+  "id": "magmahelm",
+  "name": "Magmahelm",
+  "kind": "ausruestung",
+  "description": "Geschmiedet bei Oyun Glutfaden in Tal der tausend Feuer. So gut wie Ausrüstung aus Quests.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 37,
+    "requiredLevel": 35,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 403,
+    "stats": {
+      "staerke": 15,
+      "ausdauer": 19,
+      "standfestigkeit": 8
+    },
+    "armorType": "platte"
+  }
+}

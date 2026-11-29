@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 40,
+  "id": "manatrank-grossmeister",
+  "name": "Manatrank IV",
+  "kind": "sonstiges",
+  "description": "Stellt sofort 6400 Mana wieder her. Ab Stufe 45."
+}

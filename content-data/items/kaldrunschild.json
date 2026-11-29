@@ -1,0 +1,31 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 2916,
+  "id": "kaldrunschild",
+  "name": "Kaldrunschild",
+  "kind": "ausruestung",
+  "description": "Geschmiedet bei Hedda Grat in Eisenzinnen. So gut wie Ausrüstung aus Quests.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 374,
+    "stats": {
+      "staerke": 6,
+      "ausdauer": 8,
+      "standfestigkeit": 4
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    }
+  }
+}

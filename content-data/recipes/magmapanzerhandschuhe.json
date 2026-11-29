@@ -1,0 +1,37 @@
+{
+  "contentVersion": 1,
+  "id": "magmapanzerhandschuhe",
+  "name": "Magma-Panzerhandschuhe",
+  "profession": "schmied",
+  "skill": 193,
+  "ingredients": [
+    {
+      "item": "magmastahl",
+      "count": 5
+    },
+    {
+      "item": "echsenleder",
+      "count": 1
+    },
+    {
+      "item": "haertebad-meister",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "magmapanzerhandschuhe",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 193,
+    "gelb": 200,
+    "gruen": 200,
+    "grau": 215
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "oyun-glutfaden"
+  },
+  "tools": [],
+  "station": "Werkstatt von Oyun Glutfaden"
+}

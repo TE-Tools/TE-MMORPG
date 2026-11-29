@@ -1,0 +1,37 @@
+{
+  "contentVersion": 1,
+  "id": "glasstahl-brustpanzer",
+  "name": "Glasstahlbrustpanzer",
+  "profession": "schmied",
+  "skill": 219,
+  "ingredients": [
+    {
+      "item": "glasstahl",
+      "count": 8
+    },
+    {
+      "item": "glasleder",
+      "count": 2
+    },
+    {
+      "item": "haertebad-grossmeister",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "glasstahl-brustpanzer",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 219,
+    "gelb": 229,
+    "gruen": 239,
+    "grau": 254
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ilse-brueckner"
+  },
+  "tools": [],
+  "station": "Glaswerkstatt von Ilse Brückner"
+}

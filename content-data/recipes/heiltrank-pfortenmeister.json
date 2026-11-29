@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "heiltrank-pfortenmeister",
+  "name": "Heiltrank V",
+  "profession": "alchemie",
+  "skill": 261,
+  "ingredients": [
+    {
+      "item": "aschenkraut",
+      "count": 2
+    },
+    {
+      "item": "leerenmohn",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "heiltrank-pfortenmeister",
+    "count": 2
+  },
+  "skillColors": {
+    "orange": 261,
+    "gelb": 271,
+    "gruen": 281,
+    "grau": 296
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "siegelschmied-thorn"
+  },
+  "tools": [],
+  "station": "Siegelschmiede von Thorn Ambosskind"
+}

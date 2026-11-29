@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 75,
+  "id": "meister-fernrohr",
+  "name": "Fernrohr IV",
+  "kind": "sonstiges",
+  "description": "Zeigt Gegner, Vorkommen und Orte in 500 m Entfernung."
+}

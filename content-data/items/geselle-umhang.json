@@ -1,0 +1,22 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 1156,
+  "id": "geselle-umhang",
+  "name": "Luchslederumhang",
+  "kind": "ausruestung",
+  "description": "Ein Umhang aus Luchsleder, für jede Klasse.",
+  "equipment": {
+    "slot": "ruecken",
+    "itemLevel": 17,
+    "requiredLevel": 15,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 6,
+      "wucht": 3,
+      "eile": 3
+    }
+  }
+}

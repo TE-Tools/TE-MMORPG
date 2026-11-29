@@ -1,0 +1,22 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 2916,
+  "id": "fachmann-umhang",
+  "name": "Schakalumhang",
+  "kind": "ausruestung",
+  "description": "Ein Umhang aus Schakalleder, für jede Klasse.",
+  "equipment": {
+    "slot": "ruecken",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 9,
+      "wucht": 5,
+      "eile": 5
+    }
+  }
+}

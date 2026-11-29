@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 125,
+  "id": "pfortenmeister-schlingfalle",
+  "name": "Schlingfalle V",
+  "kind": "sonstiges",
+  "description": "Eine Falle, die einen Gegner 4 s festhält (Bosse sind immun)."
+}

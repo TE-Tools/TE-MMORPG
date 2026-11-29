@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 12,
+  "id": "leerenhaut",
+  "name": "Leerenhaut",
+  "kind": "material",
+  "description": "Kühle, dunkle Haut von Wesen, die der Hunger berührt hat."
+}

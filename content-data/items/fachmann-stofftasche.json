@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 80,
+  "id": "fachmann-stofftasche",
+  "name": "Steppentasche",
+  "kind": "sonstiges",
+  "description": "Eine Tasche mit 10 Plätzen."
+}

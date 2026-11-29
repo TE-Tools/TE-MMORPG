@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "geselle-schaerpe",
+  "name": "Wollschärpe",
+  "profession": "schneider",
+  "skill": 88,
+  "ingredients": [
+    {
+      "item": "wollballen",
+      "count": 3
+    },
+    {
+      "item": "rissstaub",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "geselle-schaerpe",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 88,
+    "gelb": 98,
+    "gruen": 100,
+    "grau": 115
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ottilie-brand"
+  },
+  "tools": [],
+  "station": "Werkstatt am Brückenmarkt"
+}

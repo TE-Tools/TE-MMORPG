@@ -1,0 +1,29 @@
+{
+  "contentVersion": 1,
+  "id": "sippentuchballen",
+  "name": "Ballen Sippentuch",
+  "profession": "schneider",
+  "skill": 151,
+  "ingredients": [
+    {
+      "item": "sippentuch",
+      "count": 3
+    }
+  ],
+  "result": {
+    "item": "sippentuchballen",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 151,
+    "gelb": 161,
+    "gruen": 171,
+    "grau": 186
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "oyun-glutfaden"
+  },
+  "tools": [],
+  "station": "Werkstatt von Oyun Glutfaden"
+}

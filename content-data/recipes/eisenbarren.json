@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "eisenbarren",
+  "name": "Eisenbarren",
+  "profession": "schmied",
+  "skill": 51,
+  "ingredients": [
+    {
+      "item": "eisenerz",
+      "count": 2
+    },
+    {
+      "item": "flussgranit",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "eisenbarren",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 51,
+    "gelb": 61,
+    "gruen": 71,
+    "grau": 86
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ottilie-brand"
+  },
+  "tools": [],
+  "station": "Werkstatt am Brückenmarkt"
+}

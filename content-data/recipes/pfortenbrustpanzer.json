@@ -1,0 +1,37 @@
+{
+  "contentVersion": 1,
+  "id": "pfortenbrustpanzer",
+  "name": "Pfortenbrustpanzer",
+  "profession": "schmied",
+  "skill": 269,
+  "ingredients": [
+    {
+      "item": "pfortenstahl",
+      "count": 8
+    },
+    {
+      "item": "leerenleder",
+      "count": 2
+    },
+    {
+      "item": "haertebad-pfortenmeister",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "pfortenbrustpanzer",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 269,
+    "gelb": 279,
+    "gruen": 289,
+    "grau": 304
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "siegelschmied-thorn"
+  },
+  "tools": [],
+  "station": "Siegelschmiede von Thorn Ambosskind"
+}

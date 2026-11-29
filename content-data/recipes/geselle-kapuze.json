@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "geselle-kapuze",
+  "name": "Wollkapuze",
+  "profession": "schneider",
+  "skill": 70,
+  "ingredients": [
+    {
+      "item": "wollballen",
+      "count": 4
+    },
+    {
+      "item": "rissstaub",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "geselle-kapuze",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 70,
+    "gelb": 80,
+    "gruen": 90,
+    "grau": 105
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ottilie-brand"
+  },
+  "tools": [],
+  "station": "Werkstatt am Brückenmarkt"
+}

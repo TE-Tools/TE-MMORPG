@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 5476,
+  "id": "meister-kapuze",
+  "name": "Sippenkapuze",
+  "kind": "ausruestung",
+  "description": "Genäht nach den Mustern aus Tal der tausend Feuer.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 37,
+    "requiredLevel": 35,
+    "classes": [
+      "priester"
+    ],
+    "armor": 81,
+    "stats": {
+      "intellekt": 19,
+      "ausdauer": 12,
+      "eile": 10
+    },
+    "armorType": "stoff"
+  }
+}

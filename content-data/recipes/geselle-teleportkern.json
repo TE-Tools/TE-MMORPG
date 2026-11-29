@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "geselle-teleportkern",
+  "name": "Teleportkern I",
+  "profession": "ingenieur",
+  "skill": 91,
+  "ingredients": [
+    {
+      "item": "eisenzahnrad",
+      "count": 3
+    },
+    {
+      "item": "rissstaub",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "geselle-teleportkern",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 91,
+    "gelb": 100,
+    "gruen": 100,
+    "grau": 115
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ottilie-brand"
+  },
+  "tools": [],
+  "station": "Werkstatt am Brückenmarkt"
+}

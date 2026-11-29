@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 4,
+  "id": "flussgranit",
+  "name": "Flussgranit",
+  "kind": "material",
+  "description": "Fester, grauer Stein aus dem Bett der Varn. Ingenieure schleifen daraus Lager."
+}

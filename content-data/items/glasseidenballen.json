@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 24,
+  "id": "glasseidenballen",
+  "name": "Ballen Glasseide",
+  "kind": "material",
+  "description": "Gewebter Stoff für Schneider."
+}

@@ -23,6 +23,18 @@
       "max": 1,
       "item": "sternsaphir-splitter-2",
       "chance": 0.02
+    },
+    {
+      "item": "glasseide",
+      "chance": 0.35,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "glasspinnenpanzer",
+      "chance": 0.35,
+      "min": 1,
+      "max": 2
     }
   ],
   "name": "Glasspinne",

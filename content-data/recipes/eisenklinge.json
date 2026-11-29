@@ -1,0 +1,37 @@
+{
+  "contentVersion": 1,
+  "id": "eisenklinge",
+  "name": "Eisenklinge",
+  "profession": "schmied",
+  "skill": 77,
+  "ingredients": [
+    {
+      "item": "eisenbarren",
+      "count": 8
+    },
+    {
+      "item": "luchsleder",
+      "count": 2
+    },
+    {
+      "item": "haertebad-geselle",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "eisenklinge",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 77,
+    "gelb": 87,
+    "gruen": 97,
+    "grau": 112
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ottilie-brand"
+  },
+  "tools": [],
+  "station": "Werkstatt am Brückenmarkt"
+}

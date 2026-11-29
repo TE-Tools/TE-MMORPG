@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 5476,
+  "id": "magmabrustpanzer",
+  "name": "Magmabrustpanzer",
+  "kind": "ausruestung",
+  "description": "Geschmiedet bei Oyun Glutfaden in Tal der tausend Feuer. So gut wie Ausrüstung aus Quests.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 37,
+    "requiredLevel": 35,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 448,
+    "stats": {
+      "staerke": 23,
+      "ausdauer": 14,
+      "wucht": 9
+    },
+    "armorType": "platte"
+  }
+}

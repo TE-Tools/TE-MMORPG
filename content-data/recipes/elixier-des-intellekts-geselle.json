@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "elixier-des-intellekts-geselle",
+  "name": "Elixier des Intellekts I",
+  "profession": "alchemie",
+  "skill": 81,
+  "ingredients": [
+    {
+      "item": "nebelpilz",
+      "count": 3
+    },
+    {
+      "item": "rissstaub",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "elixier-des-intellekts-geselle",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 81,
+    "gelb": 91,
+    "gruen": 100,
+    "grau": 115
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ottilie-brand"
+  },
+  "tools": [],
+  "station": "Werkstatt am Brückenmarkt"
+}

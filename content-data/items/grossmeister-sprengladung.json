@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 100,
+  "id": "grossmeister-sprengladung",
+  "name": "Sprengladung IV",
+  "kind": "sonstiges",
+  "description": "Wirft eine Ladung (20 m): 1920 Schaden an allen Gegnern in 6 m. Erde: erstickt Feuer, zerbricht Eis."
+}

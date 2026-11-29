@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 8,
+  "id": "sippentuch",
+  "name": "Sippentuch",
+  "kind": "material",
+  "description": "Feines, rot gefärbtes Tuch der Sippen aus dem Tal der tausend Feuer."
+}

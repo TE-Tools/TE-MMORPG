@@ -1,0 +1,19 @@
+{
+  "contentVersion": 1,
+  "id": "glutdistel-silbermark",
+  "name": "Glutdistel",
+  "profession": "kraeuterkunde",
+  "skill": 101,
+  "zone": "silbermark",
+  "yields": [
+    {
+      "item": "glutdistel",
+      "min": 1,
+      "max": 3,
+      "chance": 1
+    }
+  ],
+  "respawnSeconds": 300,
+  "count": 16,
+  "positions": []
+}

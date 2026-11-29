@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 200,
+  "id": "pfortenmeister-stofftasche",
+  "name": "Schattentasche",
+  "kind": "sonstiges",
+  "description": "Eine Tasche mit 16 Plätzen."
+}

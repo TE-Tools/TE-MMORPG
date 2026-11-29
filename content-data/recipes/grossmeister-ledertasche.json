@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "grossmeister-ledertasche",
+  "name": "Glasledertasche",
+  "profession": "leder",
+  "skill": 231,
+  "ingredients": [
+    {
+      "item": "glasleder",
+      "count": 5
+    },
+    {
+      "item": "glasseidenballen",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "grossmeister-ledertasche",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 231,
+    "gelb": 241,
+    "gruen": 250,
+    "grau": 265
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ilse-brueckner"
+  },
+  "tools": [],
+  "station": "Glaswerkstatt von Ilse Brückner"
+}

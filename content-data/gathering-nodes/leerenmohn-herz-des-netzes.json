@@ -1,0 +1,19 @@
+{
+  "contentVersion": 1,
+  "id": "leerenmohn-herz-des-netzes",
+  "name": "Leerenmohn",
+  "profession": "kraeuterkunde",
+  "skill": 266,
+  "zone": "herz-des-netzes",
+  "yields": [
+    {
+      "item": "leerenmohn",
+      "min": 1,
+      "max": 3,
+      "chance": 1
+    }
+  ],
+  "respawnSeconds": 300,
+  "count": 16,
+  "positions": []
+}

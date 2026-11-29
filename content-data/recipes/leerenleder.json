@@ -1,0 +1,29 @@
+{
+  "contentVersion": 1,
+  "id": "leerenleder",
+  "name": "Leerenleder",
+  "profession": "leder",
+  "skill": 251,
+  "ingredients": [
+    {
+      "item": "leerenhaut",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "leerenleder",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 251,
+    "gelb": 261,
+    "gruen": 271,
+    "grau": 286
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "siegelschmied-thorn"
+  },
+  "tools": [],
+  "station": "Siegelschmiede von Thorn Ambosskind"
+}

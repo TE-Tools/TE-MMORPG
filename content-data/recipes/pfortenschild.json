@@ -1,0 +1,37 @@
+{
+  "contentVersion": 1,
+  "id": "pfortenschild",
+  "name": "Pfortenschild",
+  "profession": "schmied",
+  "skill": 285,
+  "ingredients": [
+    {
+      "item": "pfortenstahl",
+      "count": 7
+    },
+    {
+      "item": "leerenleder",
+      "count": 1
+    },
+    {
+      "item": "haertebad-pfortenmeister",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "pfortenschild",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 285,
+    "gelb": 295,
+    "gruen": 300,
+    "grau": 315
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "siegelschmied-thorn"
+  },
+  "tools": [],
+  "station": "Siegelschmiede von Thorn Ambosskind"
+}

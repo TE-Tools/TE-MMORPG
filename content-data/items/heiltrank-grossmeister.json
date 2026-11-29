@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 40,
+  "id": "heiltrank-grossmeister",
+  "name": "Heiltrank IV",
+  "kind": "sonstiges",
+  "description": "Heilt sofort 4800 Leben. Ab Stufe 45."
+}

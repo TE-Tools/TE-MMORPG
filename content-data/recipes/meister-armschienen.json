@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "meister-armschienen",
+  "name": "Echsenarmschienen",
+  "profession": "leder",
+  "skill": 173,
+  "ingredients": [
+    {
+      "item": "echsenleder",
+      "count": 3
+    },
+    {
+      "item": "magmastahl",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "meister-armschienen",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 173,
+    "gelb": 183,
+    "gruen": 193,
+    "grau": 208
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "oyun-glutfaden"
+  },
+  "tools": [],
+  "station": "Werkstatt von Oyun Glutfaden"
+}

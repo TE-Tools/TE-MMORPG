@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "rune-der-klarheit-vi",
+  "name": "Rune der Klarheit VI",
+  "profession": "verzauberung",
+  "skill": 271,
+  "ingredients": [
+    {
+      "item": "netzstaub",
+      "count": 8
+    },
+    {
+      "item": "aschenkraut",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "rune-der-klarheit-vi",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 271,
+    "gelb": 281,
+    "gruen": 291,
+    "grau": 306
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "siegelschmied-thorn"
+  },
+  "tools": [],
+  "station": "Siegelschmiede von Thorn Ambosskind"
+}

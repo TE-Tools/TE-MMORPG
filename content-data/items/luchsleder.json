@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 6,
+  "id": "luchsleder",
+  "name": "Luchsleder",
+  "kind": "material",
+  "description": "Gegerbtes Leder für Griffe, Taschen und Polster."
+}

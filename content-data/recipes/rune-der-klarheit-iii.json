@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "rune-der-klarheit-iii",
+  "name": "Rune der Klarheit III",
+  "profession": "verzauberung",
+  "skill": 121,
+  "ingredients": [
+    {
+      "item": "rissstaub",
+      "count": 5
+    },
+    {
+      "item": "glutdistel",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "rune-der-klarheit-iii",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 121,
+    "gelb": 131,
+    "gruen": 141,
+    "grau": 156
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "hedda-grat"
+  },
+  "tools": [],
+  "station": "Esse von Hedda Grat"
+}

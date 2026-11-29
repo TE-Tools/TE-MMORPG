@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 15,
+  "id": "elixier-der-staerke-geselle",
+  "name": "Elixier der Stärke I",
+  "kind": "sonstiges",
+  "description": "+10 Stärke für 60 Minuten. Bleibt nach dem Tod erhalten."
+}

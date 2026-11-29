@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 45,
+  "id": "elixier-der-staerke-meister",
+  "name": "Elixier der Stärke III",
+  "kind": "sonstiges",
+  "description": "+30 Stärke für 60 Minuten. Bleibt nach dem Tod erhalten."
+}

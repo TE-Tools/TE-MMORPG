@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "fachmann-stofftasche",
+  "name": "Steppentasche",
+  "profession": "schneider",
+  "skill": 141,
+  "ingredients": [
+    {
+      "item": "steppenwollballen",
+      "count": 4
+    },
+    {
+      "item": "schakalleder",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "fachmann-stofftasche",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 141,
+    "gelb": 150,
+    "gruen": 150,
+    "grau": 165
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "hedda-grat"
+  },
+  "tools": [],
+  "station": "Esse von Hedda Grat"
+}

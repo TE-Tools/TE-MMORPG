@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 10,
+  "id": "lebendes-glas",
+  "name": "Lebendes Glas",
+  "kind": "material",
+  "description": "Glas aus Saelen, das langsam nachwächst, wo man es abbricht."
+}

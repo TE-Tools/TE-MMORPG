@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 8836,
+  "id": "glasstahl-helm",
+  "name": "Glasstahlhelm",
+  "kind": "ausruestung",
+  "description": "Geschmiedet bei Ilse Brückner in Saelen. So gut wie Ausrüstung aus Quests.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 47,
+    "requiredLevel": 45,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 500,
+    "stats": {
+      "staerke": 19,
+      "ausdauer": 24,
+      "standfestigkeit": 11
+    },
+    "armorType": "platte"
+  }
+}

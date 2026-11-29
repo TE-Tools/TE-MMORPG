@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "heiltrank-meister",
+  "name": "Heiltrank III",
+  "profession": "alchemie",
+  "skill": 161,
+  "ingredients": [
+    {
+      "item": "moorlilie",
+      "count": 2
+    },
+    {
+      "item": "feuerbluete",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "heiltrank-meister",
+    "count": 2
+  },
+  "skillColors": {
+    "orange": 161,
+    "gelb": 171,
+    "gruen": 181,
+    "grau": 196
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "oyun-glutfaden"
+  },
+  "tools": [],
+  "station": "Werkstatt von Oyun Glutfaden"
+}

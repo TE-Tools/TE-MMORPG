@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 25,
+  "id": "geselle-fernrohr",
+  "name": "Fernrohr II",
+  "kind": "sonstiges",
+  "description": "Zeigt Gegner, Vorkommen und Orte in 300 m Entfernung."
+}

@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 12996,
+  "id": "pfortenmeister-robe",
+  "name": "Schattenrobe",
+  "kind": "ausruestung",
+  "description": "Genäht nach den Mustern aus Herz des Netzes.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 57,
+    "requiredLevel": 55,
+    "classes": [
+      "priester"
+    ],
+    "armor": 133,
+    "stats": {
+      "intellekt": 32,
+      "ausdauer": 21,
+      "willenskraft": 18
+    },
+    "armorType": "stoff"
+  }
+}

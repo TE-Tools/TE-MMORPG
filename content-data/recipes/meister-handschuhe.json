@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "meister-handschuhe",
+  "name": "Sippenhandschuhe",
+  "profession": "schneider",
+  "skill": 179,
+  "ingredients": [
+    {
+      "item": "sippentuchballen",
+      "count": 3
+    },
+    {
+      "item": "feuerbluete",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "meister-handschuhe",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 179,
+    "gelb": 189,
+    "gruen": 199,
+    "grau": 214
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "oyun-glutfaden"
+  },
+  "tools": [],
+  "station": "Werkstatt von Oyun Glutfaden"
+}

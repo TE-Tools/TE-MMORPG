@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "geselle-handschuhe",
+  "name": "Wollhandschuhe",
+  "profession": "schneider",
+  "skill": 79,
+  "ingredients": [
+    {
+      "item": "wollballen",
+      "count": 3
+    },
+    {
+      "item": "nebelpilz",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "geselle-handschuhe",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 79,
+    "gelb": 89,
+    "gruen": 99,
+    "grau": 114
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ottilie-brand"
+  },
+  "tools": [],
+  "station": "Werkstatt am Brückenmarkt"
+}

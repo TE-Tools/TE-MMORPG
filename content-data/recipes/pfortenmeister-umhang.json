@@ -1,0 +1,29 @@
+{
+  "contentVersion": 1,
+  "id": "pfortenmeister-umhang",
+  "name": "Leerenumhang",
+  "profession": "leder",
+  "skill": 266,
+  "ingredients": [
+    {
+      "item": "leerenleder",
+      "count": 4
+    }
+  ],
+  "result": {
+    "item": "pfortenmeister-umhang",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 266,
+    "gelb": 276,
+    "gruen": 286,
+    "grau": 301
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "siegelschmied-thorn"
+  },
+  "tools": [],
+  "station": "Siegelschmiede von Thorn Ambosskind"
+}

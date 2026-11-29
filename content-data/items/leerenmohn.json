@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 12,
+  "id": "leerenmohn",
+  "name": "Leerenmohn",
+  "kind": "material",
+  "description": "Schwarzer Mohn am Rand von Vel Karoth. Seine Blüte zeigt in Richtung der Pforten."
+}

@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "manatrank-fachmann",
+  "name": "Manatrank II",
+  "profession": "alchemie",
+  "skill": 121,
+  "ingredients": [
+    {
+      "item": "reifkristall",
+      "count": 2
+    },
+    {
+      "item": "rissstaub",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "manatrank-fachmann",
+    "count": 2
+  },
+  "skillColors": {
+    "orange": 121,
+    "gelb": 131,
+    "gruen": 141,
+    "grau": 156
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "hedda-grat"
+  },
+  "tools": [],
+  "station": "Esse von Hedda Grat"
+}

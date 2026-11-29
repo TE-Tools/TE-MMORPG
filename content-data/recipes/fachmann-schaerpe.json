@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "fachmann-schaerpe",
+  "name": "Steppenschärpe",
+  "profession": "schneider",
+  "skill": 138,
+  "ingredients": [
+    {
+      "item": "steppenwollballen",
+      "count": 3
+    },
+    {
+      "item": "rissstaub",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "fachmann-schaerpe",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 138,
+    "gelb": 148,
+    "gruen": 150,
+    "grau": 165
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "hedda-grat"
+  },
+  "tools": [],
+  "station": "Esse von Hedda Grat"
+}

@@ -1,0 +1,29 @@
+{
+  "contentVersion": 1,
+  "id": "glasleder",
+  "name": "Glasleder",
+  "profession": "leder",
+  "skill": 201,
+  "ingredients": [
+    {
+      "item": "glasspinnenpanzer",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "glasleder",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 201,
+    "gelb": 211,
+    "gruen": 221,
+    "grau": 236
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ilse-brueckner"
+  },
+  "tools": [],
+  "station": "Glaswerkstatt von Ilse Brückner"
+}

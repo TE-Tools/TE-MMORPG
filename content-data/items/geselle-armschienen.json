@@ -1,0 +1,22 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 1156,
+  "id": "geselle-armschienen",
+  "name": "Luchslederarmschienen",
+  "kind": "ausruestung",
+  "description": "Leichte Armschienen aus Luchsleder, für jede Klasse.",
+  "equipment": {
+    "slot": "handgelenke",
+    "itemLevel": 17,
+    "requiredLevel": 15,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 6,
+      "wucht": 3,
+      "eile": 3
+    }
+  }
+}

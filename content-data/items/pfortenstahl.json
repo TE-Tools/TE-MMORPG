@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 30,
+  "id": "pfortenstahl",
+  "name": "Pfortenstahl",
+  "kind": "material",
+  "description": "Barren für Schmiede und Ingenieure (VI. Abschnitt)."
+}

@@ -1,0 +1,37 @@
+{
+  "contentVersion": 1,
+  "id": "magmahelm",
+  "name": "Magmahelm",
+  "profession": "schmied",
+  "skill": 161,
+  "ingredients": [
+    {
+      "item": "magmastahl",
+      "count": 6
+    },
+    {
+      "item": "echsenleder",
+      "count": 1
+    },
+    {
+      "item": "haertebad-meister",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "magmahelm",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 161,
+    "gelb": 171,
+    "gruen": 181,
+    "grau": 196
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "oyun-glutfaden"
+  },
+  "tools": [],
+  "station": "Werkstatt von Oyun Glutfaden"
+}

@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "haertebad-grossmeister",
+  "name": "Härtebad IV",
+  "profession": "alchemie",
+  "skill": 206,
+  "ingredients": [
+    {
+      "item": "glasblume",
+      "count": 2
+    },
+    {
+      "item": "sternquarz",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "haertebad-grossmeister",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 206,
+    "gelb": 216,
+    "gruen": 226,
+    "grau": 241
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ilse-brueckner"
+  },
+  "tools": [],
+  "station": "Glaswerkstatt von Ilse Brückner"
+}

@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "meister-fernrohr",
+  "name": "Fernrohr IV",
+  "profession": "ingenieur",
+  "skill": 161,
+  "ingredients": [
+    {
+      "item": "tiefeneisen-gelenk",
+      "count": 2
+    },
+    {
+      "item": "tiefeneisen",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "meister-fernrohr",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 161,
+    "gelb": 171,
+    "gruen": 181,
+    "grau": 196
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "oyun-glutfaden"
+  },
+  "tools": [],
+  "station": "Werkstatt von Oyun Glutfaden"
+}

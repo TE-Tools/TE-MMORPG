@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "grossmeister-handschuhe",
+  "name": "Glasseidenhandschuhe",
+  "profession": "schneider",
+  "skill": 229,
+  "ingredients": [
+    {
+      "item": "glasseidenballen",
+      "count": 3
+    },
+    {
+      "item": "gartenmoos",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "grossmeister-handschuhe",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 229,
+    "gelb": 239,
+    "gruen": 249,
+    "grau": 264
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ilse-brueckner"
+  },
+  "tools": [],
+  "station": "Glaswerkstatt von Ilse Brückner"
+}

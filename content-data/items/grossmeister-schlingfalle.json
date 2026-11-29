@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 100,
+  "id": "grossmeister-schlingfalle",
+  "name": "Schlingfalle IV",
+  "kind": "sonstiges",
+  "description": "Eine Falle, die einen Gegner 4 s festhält (Bosse sind immun)."
+}

@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 1156,
+  "id": "eisenpanzerhandschuhe",
+  "name": "Eisen-Panzerhandschuhe",
+  "kind": "ausruestung",
+  "description": "Geschmiedet bei Ottilie Brand in Hohe Mark. So gut wie Ausrüstung aus Quests.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 17,
+    "requiredLevel": 15,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 162,
+    "stats": {
+      "staerke": 5,
+      "ausdauer": 7,
+      "standfestigkeit": 3
+    },
+    "armorType": "platte"
+  }
+}

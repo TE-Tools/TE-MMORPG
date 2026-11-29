@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "heiltrank-geselle",
+  "name": "Heiltrank I",
+  "profession": "alchemie",
+  "skill": 61,
+  "ingredients": [
+    {
+      "item": "varnwurz",
+      "count": 2
+    },
+    {
+      "item": "nebelpilz",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "heiltrank-geselle",
+    "count": 2
+  },
+  "skillColors": {
+    "orange": 61,
+    "gelb": 71,
+    "gruen": 81,
+    "grau": 96
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ottilie-brand"
+  },
+  "tools": [],
+  "station": "Werkstatt am Brückenmarkt"
+}

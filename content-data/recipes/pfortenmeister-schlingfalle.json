@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "pfortenmeister-schlingfalle",
+  "name": "Schlingfalle V",
+  "profession": "ingenieur",
+  "skill": 281,
+  "ingredients": [
+    {
+      "item": "netzkern",
+      "count": 1
+    },
+    {
+      "item": "leerenleder",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "pfortenmeister-schlingfalle",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 281,
+    "gelb": 291,
+    "gruen": 300,
+    "grau": 315
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "siegelschmied-thorn"
+  },
+  "tools": [],
+  "station": "Siegelschmiede von Thorn Ambosskind"
+}

@@ -1,0 +1,30 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 2916,
+  "id": "kaldrunklinge",
+  "name": "Kaldrunklinge",
+  "kind": "ausruestung",
+  "description": "Geschmiedet bei Hedda Grat in Eisenzinnen. So gut wie Ausrüstung aus Quests.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 17,
+      "ausdauer": 10,
+      "wucht": 7
+    },
+    "weapon": {
+      "min": 79,
+      "max": 118,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}

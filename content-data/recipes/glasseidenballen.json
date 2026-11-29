@@ -1,0 +1,29 @@
+{
+  "contentVersion": 1,
+  "id": "glasseidenballen",
+  "name": "Ballen Glasseide",
+  "profession": "schneider",
+  "skill": 201,
+  "ingredients": [
+    {
+      "item": "glasseide",
+      "count": 3
+    }
+  ],
+  "result": {
+    "item": "glasseidenballen",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 201,
+    "gelb": 211,
+    "gruen": 221,
+    "grau": 236
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ilse-brueckner"
+  },
+  "tools": [],
+  "station": "Glaswerkstatt von Ilse Brückner"
+}

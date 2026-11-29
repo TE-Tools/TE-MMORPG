@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "geselle-ledertasche",
+  "name": "Luchsledertasche",
+  "profession": "leder",
+  "skill": 81,
+  "ingredients": [
+    {
+      "item": "luchsleder",
+      "count": 5
+    },
+    {
+      "item": "wollballen",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "geselle-ledertasche",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 81,
+    "gelb": 91,
+    "gruen": 100,
+    "grau": 115
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ottilie-brand"
+  },
+  "tools": [],
+  "station": "Werkstatt am Brückenmarkt"
+}

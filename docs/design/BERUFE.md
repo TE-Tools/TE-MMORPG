@@ -96,3 +96,33 @@ sind das insgesamt etwa 600–700 Rezepte. Für den Start reicht es, je Beruf de
 4. **`items`**: `kind` „material“ reicht; optional `tradeGood: true` für Handelswaren einzelner Völker.
 5. **Prüfungen:** Jede Zutat eines Rezepts muss irgendwo herkommen (Node, Beute, anderes Rezept,
    Händler). Rezepte eines Abschnitts sollen nur Materialien dieses oder früherer Abschnitte brauchen.
+
+## Datenstand Geselle bis Pfortenmeister (51–300), 29.11.2026
+
+Alle sechs Abschnitte haben jetzt Rezepte und Rohstoffe (`npm run check`: 0 Fehler, 0 Warnungen).
+Erzeugt mit einem Generator, alle Zahlen sind erste Schätzungen.
+
+| Abschnitt | Lehrer (alle Berufe) | Erz (Bergbau) | Kräuter | Fell / Stoff (Beute) | Staub | Zwischenprodukte |
+|---|---|---|---|---|---|---|
+| Geselle 51–100 | Ottilie Brand, Hohe Mark | Eisenerz, Flussgranit | Varnwurz, Nebelpilz | Luchsfell / Wollstoff | Rissstaub | Eisenbarren, Luchsleder, Wollballen, Eisenzahnrad |
+| Fachmann 101–150 | Hedda Grat, Eisenzinnen | Kaldrun-Erz, Silbererz | Glutdistel, Reifkristall (Bergbau) | Schakalfell / Steppenwolle | Rissstaub | Kaldrunstahl, Schakalleder, Steppenwollballen, Silberfeder |
+| Meister 151–200 | Oyun Glutfaden, Tal der tausend Feuer | Magmastein, Tiefeneisen | Moorlilie, Feuerblüte | Echsenhaut / Sippentuch | Moorlichtstaub | Magmastahl, Echsenleder, Sippentuchballen, Tiefeneisen-Gelenk |
+| Großmeister 201–250 | Ilse Brückner, Saelen | Lebendes Glas, Sternquarz | Glasblume, Gartenmoos | Glasspinnenpanzer / Glasseide | Leerenstaub | Glasstahl, Glasleder, Glasseidenballen, Sternquarzlinse |
+| Pfortenmeister 251–300 | Thorn Ambosskind, Herz des Netzes | Pfortenstein, Netzerz | Aschenkraut, Leerenmohn | Leerenhaut / Schattenseide | Netzstaub | Pfortenstahl, Leerenleder, Schattenseidenballen, Netzkern |
+
+**Je Abschnitt (insgesamt 145 Rezepte, 26 Vorkommen):**
+- **Schmied:** Barren, Helm, Brustpanzer, Zweihandklinge, Schild, Panzerhandschuhe (Krieger). Braucht
+  Leder (Leder) und ein **Härtebad** (Alchemie).
+- **Leder:** Leder, Umhang und Armschienen (für jede Klasse), Ledertasche (Plätze 10/12/14/16/18).
+- **Schneider:** Ballen, Robe, Kapuze, Handschuhe, Schärpe (Priester), Stofftasche (8/10/12/14/16).
+  Braucht Kräuter oder Staub, Taschen auch Leder.
+- **Alchemie:** Härtebad, Heiltrank, Manatrank, Elixier der Stärke und des Intellekts.
+- **Verzauberung:** Runen der Schärfe, Klarheit und Zähigkeit (II–VI), dazu die Schutzrunen
+  ([VERBESSERUNG.md](VERBESSERUNG.md)).
+- **Ingenieur:** Bauteil, Fernrohr, Sprengladung, Schlingfalle, Teleportkern. Braucht Barren
+  (Schmied) und Staub (Verzauberung).
+- **Kochen:** hatte schon Rezepte bis 300; **Bergbau** und **Kräuterkunde** haben je Gebiet ihre
+  Vorkommen; **Kürschnerei** sammelt Felle von Gegnern (wie bisher).
+
+**Noch offen:** seltene Rezepte als Dungeonbeute (2–4 je Abschnitt) und je eine Berufsquest ab
+„Meister“; Schema-Wunsch `items.bagSlots` für Taschen (bisher nur im Text).

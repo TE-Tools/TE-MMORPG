@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 12996,
+  "id": "pfortenhelm",
+  "name": "Pfortenhelm",
+  "kind": "ausruestung",
+  "description": "Geschmiedet bei Thorn Ambosskind in Herz des Netzes. So gut wie Ausrüstung aus Quests.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 57,
+    "requiredLevel": 55,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 597,
+    "stats": {
+      "staerke": 22,
+      "ausdauer": 29,
+      "standfestigkeit": 13
+    },
+    "armorType": "platte"
+  }
+}

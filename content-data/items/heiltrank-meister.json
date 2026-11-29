@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 30,
+  "id": "heiltrank-meister",
+  "name": "Heiltrank III",
+  "kind": "sonstiges",
+  "description": "Heilt sofort 2700 Leben. Ab Stufe 35."
+}

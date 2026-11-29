@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 60,
+  "id": "elixier-der-staerke-grossmeister",
+  "name": "Elixier der Stärke IV",
+  "kind": "sonstiges",
+  "description": "+40 Stärke für 60 Minuten. Bleibt nach dem Tod erhalten."
+}

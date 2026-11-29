@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 2916,
+  "id": "fachmann-robe",
+  "name": "Steppenrobe",
+  "kind": "ausruestung",
+  "description": "Genäht nach den Mustern aus Eisenzinnen.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "priester"
+    ],
+    "armor": 68,
+    "stats": {
+      "intellekt": 15,
+      "ausdauer": 10,
+      "willenskraft": 8
+    },
+    "armorType": "stoff"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "manatrank-meister",
+  "name": "Manatrank III",
+  "profession": "alchemie",
+  "skill": 171,
+  "ingredients": [
+    {
+      "item": "feuerbluete",
+      "count": 2
+    },
+    {
+      "item": "moorlichtstaub",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "manatrank-meister",
+    "count": 2
+  },
+  "skillColors": {
+    "orange": 171,
+    "gelb": 181,
+    "gruen": 191,
+    "grau": 206
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "oyun-glutfaden"
+  },
+  "tools": [],
+  "station": "Werkstatt von Oyun Glutfaden"
+}

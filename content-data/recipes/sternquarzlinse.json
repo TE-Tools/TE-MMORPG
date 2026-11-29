@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "sternquarzlinse",
+  "name": "Sternquarzlinse",
+  "profession": "ingenieur",
+  "skill": 201,
+  "ingredients": [
+    {
+      "item": "glasstahl",
+      "count": 1
+    },
+    {
+      "item": "sternquarz",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "sternquarzlinse",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 201,
+    "gelb": 211,
+    "gruen": 221,
+    "grau": 236
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ilse-brueckner"
+  },
+  "tools": [],
+  "station": "Glaswerkstatt von Ilse Brückner"
+}

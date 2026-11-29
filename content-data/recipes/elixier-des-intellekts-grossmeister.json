@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "elixier-des-intellekts-grossmeister",
+  "name": "Elixier des Intellekts IV",
+  "profession": "alchemie",
+  "skill": 231,
+  "ingredients": [
+    {
+      "item": "gartenmoos",
+      "count": 3
+    },
+    {
+      "item": "leerenstaub",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "elixier-des-intellekts-grossmeister",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 231,
+    "gelb": 241,
+    "gruen": 250,
+    "grau": 265
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ilse-brueckner"
+  },
+  "tools": [],
+  "station": "Glaswerkstatt von Ilse Brückner"
+}

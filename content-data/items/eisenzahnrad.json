@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 8,
+  "id": "eisenzahnrad",
+  "name": "Eisenzahnrad",
+  "kind": "material",
+  "description": "Feines Bauteil für Ingenieure."
+}

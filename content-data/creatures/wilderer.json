@@ -29,6 +29,12 @@
       "max": 1,
       "item": "rissquarz-splitter-2",
       "chance": 0.025
+    },
+    {
+      "item": "wollstoff",
+      "chance": 0.35,
+      "min": 1,
+      "max": 2
     }
   ],
   "name": "Wilderer",

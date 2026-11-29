@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "manatrank-grossmeister",
+  "name": "Manatrank IV",
+  "profession": "alchemie",
+  "skill": 221,
+  "ingredients": [
+    {
+      "item": "gartenmoos",
+      "count": 2
+    },
+    {
+      "item": "leerenstaub",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "manatrank-grossmeister",
+    "count": 2
+  },
+  "skillColors": {
+    "orange": 221,
+    "gelb": 231,
+    "gruen": 241,
+    "grau": 256
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ilse-brueckner"
+  },
+  "tools": [],
+  "station": "Glaswerkstatt von Ilse Brückner"
+}

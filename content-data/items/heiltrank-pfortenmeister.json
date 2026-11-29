@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 50,
+  "id": "heiltrank-pfortenmeister",
+  "name": "Heiltrank V",
+  "kind": "sonstiges",
+  "description": "Heilt sofort 7500 Leben. Ab Stufe 55."
+}

@@ -1,0 +1,29 @@
+{
+  "contentVersion": 1,
+  "id": "luchsleder",
+  "name": "Luchsleder",
+  "profession": "leder",
+  "skill": 51,
+  "ingredients": [
+    {
+      "item": "luchsfell",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "luchsleder",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 51,
+    "gelb": 61,
+    "gruen": 71,
+    "grau": 86
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ottilie-brand"
+  },
+  "tools": [],
+  "station": "Werkstatt am Brückenmarkt"
+}

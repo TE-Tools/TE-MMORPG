@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 20,
+  "id": "heiltrank-fachmann",
+  "name": "Heiltrank II",
+  "kind": "sonstiges",
+  "description": "Heilt sofort 1200 Leben. Ab Stufe 25."
+}

@@ -1,0 +1,37 @@
+{
+  "contentVersion": 1,
+  "id": "pfortenhelm",
+  "name": "Pfortenhelm",
+  "profession": "schmied",
+  "skill": 261,
+  "ingredients": [
+    {
+      "item": "pfortenstahl",
+      "count": 6
+    },
+    {
+      "item": "leerenleder",
+      "count": 1
+    },
+    {
+      "item": "haertebad-pfortenmeister",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "pfortenhelm",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 261,
+    "gelb": 271,
+    "gruen": 281,
+    "grau": 296
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "siegelschmied-thorn"
+  },
+  "tools": [],
+  "station": "Siegelschmiede von Thorn Ambosskind"
+}

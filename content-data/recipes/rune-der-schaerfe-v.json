@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "rune-der-schaerfe-v",
+  "name": "Rune der Schärfe V",
+  "profession": "verzauberung",
+  "skill": 211,
+  "ingredients": [
+    {
+      "item": "leerenstaub",
+      "count": 7
+    },
+    {
+      "item": "glasblume",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "rune-der-schaerfe-v",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 211,
+    "gelb": 221,
+    "gruen": 231,
+    "grau": 246
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ilse-brueckner"
+  },
+  "tools": [],
+  "station": "Glaswerkstatt von Ilse Brückner"
+}

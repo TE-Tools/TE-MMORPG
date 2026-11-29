@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "rune-der-zaehigkeit-iii",
+  "name": "Rune der Zähigkeit III",
+  "profession": "verzauberung",
+  "skill": 131,
+  "ingredients": [
+    {
+      "item": "rissstaub",
+      "count": 5
+    },
+    {
+      "item": "silbererz",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "rune-der-zaehigkeit-iii",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 131,
+    "gelb": 141,
+    "gruen": 150,
+    "grau": 165
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "hedda-grat"
+  },
+  "tools": [],
+  "station": "Esse von Hedda Grat"
+}

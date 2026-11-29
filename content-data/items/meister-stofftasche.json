@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 120,
+  "id": "meister-stofftasche",
+  "name": "Sippentasche",
+  "kind": "sonstiges",
+  "description": "Eine Tasche mit 12 Plätzen."
+}

@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "magmastahl",
+  "name": "Magmastahl",
+  "profession": "schmied",
+  "skill": 151,
+  "ingredients": [
+    {
+      "item": "magmastein",
+      "count": 2
+    },
+    {
+      "item": "tiefeneisen",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "magmastahl",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 151,
+    "gelb": 161,
+    "gruen": 171,
+    "grau": 186
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "oyun-glutfaden"
+  },
+  "tools": [],
+  "station": "Werkstatt von Oyun Glutfaden"
+}

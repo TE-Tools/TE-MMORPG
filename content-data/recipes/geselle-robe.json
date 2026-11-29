@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "geselle-robe",
+  "name": "Wollrobe",
+  "profession": "schneider",
+  "skill": 61,
+  "ingredients": [
+    {
+      "item": "wollballen",
+      "count": 6
+    },
+    {
+      "item": "nebelpilz",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "geselle-robe",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 61,
+    "gelb": 71,
+    "gruen": 81,
+    "grau": 96
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ottilie-brand"
+  },
+  "tools": [],
+  "station": "Werkstatt am Brückenmarkt"
+}

@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 12,
+  "id": "pfortenstein",
+  "name": "Pfortenstein",
+  "kind": "material",
+  "description": "Stein, aus dem die Pfortenbauer ihre Bögen schnitten. Er summt leise."
+}

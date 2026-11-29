@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 32,
+  "id": "sternquarzlinse",
+  "name": "Sternquarzlinse",
+  "kind": "material",
+  "description": "Feines Bauteil für Ingenieure."
+}

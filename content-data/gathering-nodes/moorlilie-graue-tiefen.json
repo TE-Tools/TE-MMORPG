@@ -1,0 +1,19 @@
+{
+  "contentVersion": 1,
+  "id": "moorlilie-graue-tiefen",
+  "name": "Moorlilie",
+  "profession": "kraeuterkunde",
+  "skill": 151,
+  "zone": "graue-tiefen",
+  "yields": [
+    {
+      "item": "moorlilie",
+      "min": 1,
+      "max": 3,
+      "chance": 1
+    }
+  ],
+  "respawnSeconds": 300,
+  "count": 16,
+  "positions": []
+}

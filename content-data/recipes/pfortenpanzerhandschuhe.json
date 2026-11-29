@@ -1,0 +1,37 @@
+{
+  "contentVersion": 1,
+  "id": "pfortenpanzerhandschuhe",
+  "name": "Pforten-Panzerhandschuhe",
+  "profession": "schmied",
+  "skill": 293,
+  "ingredients": [
+    {
+      "item": "pfortenstahl",
+      "count": 5
+    },
+    {
+      "item": "leerenleder",
+      "count": 1
+    },
+    {
+      "item": "haertebad-pfortenmeister",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "pfortenpanzerhandschuhe",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 293,
+    "gelb": 300,
+    "gruen": 300,
+    "grau": 315
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "siegelschmied-thorn"
+  },
+  "tools": [],
+  "station": "Siegelschmiede von Thorn Ambosskind"
+}

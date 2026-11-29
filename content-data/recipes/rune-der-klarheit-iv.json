@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "rune-der-klarheit-iv",
+  "name": "Rune der Klarheit IV",
+  "profession": "verzauberung",
+  "skill": 171,
+  "ingredients": [
+    {
+      "item": "moorlichtstaub",
+      "count": 6
+    },
+    {
+      "item": "moorlilie",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "rune-der-klarheit-iv",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 171,
+    "gelb": 181,
+    "gruen": 191,
+    "grau": 206
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "oyun-glutfaden"
+  },
+  "tools": [],
+  "station": "Werkstatt von Oyun Glutfaden"
+}

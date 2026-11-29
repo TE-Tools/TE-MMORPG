@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 15,
+  "id": "elixier-des-intellekts-geselle",
+  "name": "Elixier des Intellekts I",
+  "kind": "sonstiges",
+  "description": "+10 Intellekt für 60 Minuten. Bleibt nach dem Tod erhalten."
+}

@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "haertebad-pfortenmeister",
+  "name": "Härtebad V",
+  "profession": "alchemie",
+  "skill": 256,
+  "ingredients": [
+    {
+      "item": "aschenkraut",
+      "count": 2
+    },
+    {
+      "item": "netzerz",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "haertebad-pfortenmeister",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 256,
+    "gelb": 266,
+    "gruen": 276,
+    "grau": 291
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "siegelschmied-thorn"
+  },
+  "tools": [],
+  "station": "Siegelschmiede von Thorn Ambosskind"
+}

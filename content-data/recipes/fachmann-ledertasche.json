@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "fachmann-ledertasche",
+  "name": "Schakaltasche",
+  "profession": "leder",
+  "skill": 131,
+  "ingredients": [
+    {
+      "item": "schakalleder",
+      "count": 5
+    },
+    {
+      "item": "steppenwollballen",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "fachmann-ledertasche",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 131,
+    "gelb": 141,
+    "gruen": 150,
+    "grau": 165
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "hedda-grat"
+  },
+  "tools": [],
+  "station": "Esse von Hedda Grat"
+}

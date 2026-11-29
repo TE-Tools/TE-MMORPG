@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "grossmeister-schaerpe",
+  "name": "Glasseidenschärpe",
+  "profession": "schneider",
+  "skill": 238,
+  "ingredients": [
+    {
+      "item": "glasseidenballen",
+      "count": 3
+    },
+    {
+      "item": "leerenstaub",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "grossmeister-schaerpe",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 238,
+    "gelb": 248,
+    "gruen": 250,
+    "grau": 265
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ilse-brueckner"
+  },
+  "tools": [],
+  "station": "Glaswerkstatt von Ilse Brückner"
+}

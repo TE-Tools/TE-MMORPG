@@ -1,0 +1,30 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 12996,
+  "id": "pfortenklinge",
+  "name": "Pfortenklinge",
+  "kind": "ausruestung",
+  "description": "Geschmiedet bei Thorn Ambosskind in Herz des Netzes. So gut wie Ausrüstung aus Quests.",
+  "equipment": {
+    "slot": "zweihand",
+    "itemLevel": 57,
+    "requiredLevel": 55,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 0,
+    "stats": {
+      "staerke": 36,
+      "ausdauer": 21,
+      "wucht": 14
+    },
+    "weapon": {
+      "min": 160,
+      "max": 241,
+      "speed": 3.4,
+      "kind": "zweihand"
+    }
+  }
+}

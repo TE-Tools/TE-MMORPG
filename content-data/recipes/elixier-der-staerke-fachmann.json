@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "elixier-der-staerke-fachmann",
+  "name": "Elixier der Stärke II",
+  "profession": "alchemie",
+  "skill": 131,
+  "ingredients": [
+    {
+      "item": "glutdistel",
+      "count": 3
+    },
+    {
+      "item": "kaldrun-erz",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "elixier-der-staerke-fachmann",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 131,
+    "gelb": 141,
+    "gruen": 150,
+    "grau": 165
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "hedda-grat"
+  },
+  "tools": [],
+  "station": "Esse von Hedda Grat"
+}

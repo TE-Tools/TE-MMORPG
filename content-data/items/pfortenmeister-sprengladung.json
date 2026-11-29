@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 125,
+  "id": "pfortenmeister-sprengladung",
+  "name": "Sprengladung V",
+  "kind": "sonstiges",
+  "description": "Wirft eine Ladung (20 m): 3000 Schaden an allen Gegnern in 6 m. Erde: erstickt Feuer, zerbricht Eis."
+}

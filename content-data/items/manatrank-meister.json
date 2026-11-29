@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 30,
+  "id": "manatrank-meister",
+  "name": "Manatrank III",
+  "kind": "sonstiges",
+  "description": "Stellt sofort 3600 Mana wieder her. Ab Stufe 35."
+}

@@ -1,0 +1,22 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 5476,
+  "id": "meister-umhang",
+  "name": "Echsenumhang",
+  "kind": "ausruestung",
+  "description": "Ein Umhang aus Echsenleder, für jede Klasse.",
+  "equipment": {
+    "slot": "ruecken",
+    "itemLevel": 37,
+    "requiredLevel": 35,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 13,
+      "wucht": 6,
+      "eile": 6
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "rune-der-klarheit-ii",
+  "name": "Rune der Klarheit II",
+  "profession": "verzauberung",
+  "skill": 71,
+  "ingredients": [
+    {
+      "item": "rissstaub",
+      "count": 4
+    },
+    {
+      "item": "varnwurz",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "rune-der-klarheit-ii",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 71,
+    "gelb": 81,
+    "gruen": 91,
+    "grau": 106
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ottilie-brand"
+  },
+  "tools": [],
+  "station": "Werkstatt am Brückenmarkt"
+}

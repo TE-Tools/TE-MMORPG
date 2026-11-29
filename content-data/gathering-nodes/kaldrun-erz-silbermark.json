@@ -1,0 +1,19 @@
+{
+  "contentVersion": 1,
+  "id": "kaldrun-erz-silbermark",
+  "name": "Kaldrun-Ader",
+  "profession": "bergbau",
+  "skill": 101,
+  "zone": "silbermark",
+  "yields": [
+    {
+      "item": "kaldrun-erz",
+      "min": 1,
+      "max": 3,
+      "chance": 1
+    }
+  ],
+  "respawnSeconds": 300,
+  "count": 16,
+  "positions": []
+}

@@ -1,0 +1,37 @@
+{
+  "contentVersion": 1,
+  "id": "kaldrunschild",
+  "name": "Kaldrunschild",
+  "profession": "schmied",
+  "skill": 135,
+  "ingredients": [
+    {
+      "item": "kaldrunstahl",
+      "count": 7
+    },
+    {
+      "item": "schakalleder",
+      "count": 1
+    },
+    {
+      "item": "haertebad-fachmann",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "kaldrunschild",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 135,
+    "gelb": 145,
+    "gruen": 150,
+    "grau": 165
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "hedda-grat"
+  },
+  "tools": [],
+  "station": "Esse von Hedda Grat"
+}

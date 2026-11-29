@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "pfortenmeister-handschuhe",
+  "name": "Schattenhandschuhe",
+  "profession": "schneider",
+  "skill": 279,
+  "ingredients": [
+    {
+      "item": "schattenseidenballen",
+      "count": 3
+    },
+    {
+      "item": "leerenmohn",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "pfortenmeister-handschuhe",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 279,
+    "gelb": 289,
+    "gruen": 299,
+    "grau": 314
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "siegelschmied-thorn"
+  },
+  "tools": [],
+  "station": "Siegelschmiede von Thorn Ambosskind"
+}

@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "rune-der-schaerfe-iv",
+  "name": "Rune der Schärfe IV",
+  "profession": "verzauberung",
+  "skill": 161,
+  "ingredients": [
+    {
+      "item": "moorlichtstaub",
+      "count": 6
+    },
+    {
+      "item": "moorlilie",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "rune-der-schaerfe-iv",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 161,
+    "gelb": 171,
+    "gruen": 181,
+    "grau": 196
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "oyun-glutfaden"
+  },
+  "tools": [],
+  "station": "Werkstatt von Oyun Glutfaden"
+}

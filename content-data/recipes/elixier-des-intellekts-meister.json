@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "elixier-des-intellekts-meister",
+  "name": "Elixier des Intellekts III",
+  "profession": "alchemie",
+  "skill": 181,
+  "ingredients": [
+    {
+      "item": "feuerbluete",
+      "count": 3
+    },
+    {
+      "item": "moorlichtstaub",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "elixier-des-intellekts-meister",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 181,
+    "gelb": 191,
+    "gruen": 200,
+    "grau": 215
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "oyun-glutfaden"
+  },
+  "tools": [],
+  "station": "Werkstatt von Oyun Glutfaden"
+}

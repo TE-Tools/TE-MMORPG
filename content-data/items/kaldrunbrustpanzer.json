@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 2916,
+  "id": "kaldrunbrustpanzer",
+  "name": "Kaldrunbrustpanzer",
+  "kind": "ausruestung",
+  "description": "Geschmiedet bei Hedda Grat in Eisenzinnen. So gut wie Ausrüstung aus Quests.",
+  "equipment": {
+    "slot": "brust",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 340,
+    "stats": {
+      "staerke": 17,
+      "ausdauer": 10,
+      "wucht": 7
+    },
+    "armorType": "platte"
+  }
+}

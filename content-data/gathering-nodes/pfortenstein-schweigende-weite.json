@@ -1,0 +1,19 @@
+{
+  "contentVersion": 1,
+  "id": "pfortenstein-schweigende-weite",
+  "name": "Pfortenstein",
+  "profession": "bergbau",
+  "skill": 251,
+  "zone": "schweigende-weite",
+  "yields": [
+    {
+      "item": "pfortenstein",
+      "min": 1,
+      "max": 3,
+      "chance": 1
+    }
+  ],
+  "respawnSeconds": 300,
+  "count": 16,
+  "positions": []
+}

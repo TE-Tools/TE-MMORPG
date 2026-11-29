@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 8836,
+  "id": "glasstahl-panzerhandschuhe",
+  "name": "Glasstahl-Panzerhandschuhe",
+  "kind": "ausruestung",
+  "description": "Geschmiedet bei Ilse Brückner in Saelen. So gut wie Ausrüstung aus Quests.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 47,
+    "requiredLevel": 45,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 389,
+    "stats": {
+      "staerke": 14,
+      "ausdauer": 19,
+      "standfestigkeit": 8
+    },
+    "armorType": "platte"
+  }
+}

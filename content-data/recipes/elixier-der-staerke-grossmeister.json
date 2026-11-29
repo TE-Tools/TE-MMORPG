@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "elixier-der-staerke-grossmeister",
+  "name": "Elixier der Stärke IV",
+  "profession": "alchemie",
+  "skill": 231,
+  "ingredients": [
+    {
+      "item": "glasblume",
+      "count": 3
+    },
+    {
+      "item": "lebendes-glas",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "elixier-der-staerke-grossmeister",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 231,
+    "gelb": 241,
+    "gruen": 250,
+    "grau": 265
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ilse-brueckner"
+  },
+  "tools": [],
+  "station": "Glaswerkstatt von Ilse Brückner"
+}

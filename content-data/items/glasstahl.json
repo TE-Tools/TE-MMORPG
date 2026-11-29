@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 24,
+  "id": "glasstahl",
+  "name": "Glasstahl",
+  "kind": "material",
+  "description": "Barren für Schmiede und Ingenieure (V. Abschnitt)."
+}

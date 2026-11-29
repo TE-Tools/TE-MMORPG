@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 24,
+  "id": "glasleder",
+  "name": "Glasleder",
+  "kind": "material",
+  "description": "Gegerbtes Leder für Griffe, Taschen und Polster."
+}

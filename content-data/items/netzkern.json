@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 40,
+  "id": "netzkern",
+  "name": "Netzkern",
+  "kind": "material",
+  "description": "Feines Bauteil für Ingenieure."
+}

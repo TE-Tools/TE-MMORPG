@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 10,
+  "id": "heiltrank-geselle",
+  "name": "Heiltrank I",
+  "kind": "sonstiges",
+  "description": "Heilt sofort 300 Leben. Ab Stufe 15."
+}

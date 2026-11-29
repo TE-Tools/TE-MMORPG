@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 18,
+  "id": "magmastahl",
+  "name": "Magmastahl",
+  "kind": "material",
+  "description": "Barren für Schmiede und Ingenieure (IV. Abschnitt)."
+}

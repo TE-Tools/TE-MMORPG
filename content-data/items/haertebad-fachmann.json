@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 16,
+  "id": "haertebad-fachmann",
+  "name": "Härtebad II",
+  "kind": "material",
+  "description": "Ein Bad aus Kräutern und Salzen, in dem Schmiede glühenden Stahl abschrecken."
+}

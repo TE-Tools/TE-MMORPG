@@ -1,0 +1,37 @@
+{
+  "contentVersion": 1,
+  "id": "glasstahl-panzerhandschuhe",
+  "name": "Glasstahl-Panzerhandschuhe",
+  "profession": "schmied",
+  "skill": 243,
+  "ingredients": [
+    {
+      "item": "glasstahl",
+      "count": 5
+    },
+    {
+      "item": "glasleder",
+      "count": 1
+    },
+    {
+      "item": "haertebad-grossmeister",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "glasstahl-panzerhandschuhe",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 243,
+    "gelb": 250,
+    "gruen": 250,
+    "grau": 265
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ilse-brueckner"
+  },
+  "tools": [],
+  "station": "Glaswerkstatt von Ilse Brückner"
+}

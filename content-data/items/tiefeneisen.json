@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 8,
+  "id": "tiefeneisen",
+  "name": "Tiefeneisen",
+  "kind": "material",
+  "description": "Schwarzes, schweres Eisen aus den tiefsten Gruben der Rhimen."
+}

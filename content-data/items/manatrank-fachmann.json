@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 20,
+  "id": "manatrank-fachmann",
+  "name": "Manatrank II",
+  "kind": "sonstiges",
+  "description": "Stellt sofort 1600 Mana wieder her. Ab Stufe 25."
+}

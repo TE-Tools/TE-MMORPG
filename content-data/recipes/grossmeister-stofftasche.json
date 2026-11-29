@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "grossmeister-stofftasche",
+  "name": "Glasseidentasche",
+  "profession": "schneider",
+  "skill": 241,
+  "ingredients": [
+    {
+      "item": "glasseidenballen",
+      "count": 4
+    },
+    {
+      "item": "glasleder",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "grossmeister-stofftasche",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 241,
+    "gelb": 250,
+    "gruen": 250,
+    "grau": 265
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ilse-brueckner"
+  },
+  "tools": [],
+  "station": "Glaswerkstatt von Ilse Brückner"
+}

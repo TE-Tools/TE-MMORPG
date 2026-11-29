@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 5476,
+  "id": "magmapanzerhandschuhe",
+  "name": "Magma-Panzerhandschuhe",
+  "kind": "ausruestung",
+  "description": "Geschmiedet bei Oyun Glutfaden in Tal der tausend Feuer. So gut wie Ausrüstung aus Quests.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 37,
+    "requiredLevel": 35,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 313,
+    "stats": {
+      "staerke": 11,
+      "ausdauer": 15,
+      "standfestigkeit": 6
+    },
+    "armorType": "platte"
+  }
+}

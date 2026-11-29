@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "pfortenmeister-robe",
+  "name": "Schattenrobe",
+  "profession": "schneider",
+  "skill": 261,
+  "ingredients": [
+    {
+      "item": "schattenseidenballen",
+      "count": 6
+    },
+    {
+      "item": "leerenmohn",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "pfortenmeister-robe",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 261,
+    "gelb": 271,
+    "gruen": 281,
+    "grau": 296
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "siegelschmied-thorn"
+  },
+  "tools": [],
+  "station": "Siegelschmiede von Thorn Ambosskind"
+}

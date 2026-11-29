@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 12,
+  "id": "schattenseide",
+  "name": "Schattenseide",
+  "kind": "material",
+  "description": "Schwarzer Stoff, der Licht schluckt. Fanatiker und Schatten tragen ihn."
+}

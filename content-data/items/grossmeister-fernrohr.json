@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 100,
+  "id": "grossmeister-fernrohr",
+  "name": "Fernrohr V",
+  "kind": "sonstiges",
+  "description": "Zeigt Gegner, Vorkommen und Orte in 600 m Entfernung."
+}

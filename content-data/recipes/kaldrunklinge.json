@@ -1,0 +1,37 @@
+{
+  "contentVersion": 1,
+  "id": "kaldrunklinge",
+  "name": "Kaldrunklinge",
+  "profession": "schmied",
+  "skill": 127,
+  "ingredients": [
+    {
+      "item": "kaldrunstahl",
+      "count": 8
+    },
+    {
+      "item": "schakalleder",
+      "count": 2
+    },
+    {
+      "item": "haertebad-fachmann",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "kaldrunklinge",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 127,
+    "gelb": 137,
+    "gruen": 147,
+    "grau": 162
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "hedda-grat"
+  },
+  "tools": [],
+  "station": "Esse von Hedda Grat"
+}

@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "grossmeister-kapuze",
+  "name": "Glasseidenkapuze",
+  "profession": "schneider",
+  "skill": 220,
+  "ingredients": [
+    {
+      "item": "glasseidenballen",
+      "count": 4
+    },
+    {
+      "item": "leerenstaub",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "grossmeister-kapuze",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 220,
+    "gelb": 230,
+    "gruen": 240,
+    "grau": 255
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ilse-brueckner"
+  },
+  "tools": [],
+  "station": "Glaswerkstatt von Ilse Brückner"
+}

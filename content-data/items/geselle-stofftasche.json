@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 40,
+  "id": "geselle-stofftasche",
+  "name": "Wolltasche",
+  "kind": "sonstiges",
+  "description": "Eine Tasche mit 8 Plätzen."
+}

@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 12,
+  "id": "steppenwollballen",
+  "name": "Ballen Steppenwolle",
+  "kind": "material",
+  "description": "Gewebter Stoff für Schneider."
+}

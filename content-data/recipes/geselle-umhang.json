@@ -1,0 +1,29 @@
+{
+  "contentVersion": 1,
+  "id": "geselle-umhang",
+  "name": "Luchslederumhang",
+  "profession": "leder",
+  "skill": 66,
+  "ingredients": [
+    {
+      "item": "luchsleder",
+      "count": 4
+    }
+  ],
+  "result": {
+    "item": "geselle-umhang",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 66,
+    "gelb": 76,
+    "gruen": 86,
+    "grau": 101
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ottilie-brand"
+  },
+  "tools": [],
+  "station": "Werkstatt am Brückenmarkt"
+}

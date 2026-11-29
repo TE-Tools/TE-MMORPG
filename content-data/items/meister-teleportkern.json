@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 75,
+  "id": "meister-teleportkern",
+  "name": "Teleportkern III",
+  "kind": "sonstiges",
+  "description": "Bringt dich einmal ohne Teleport-Magier zu einem bekannten Bund-Posten. Abklingzeit 1 Stunde."
+}

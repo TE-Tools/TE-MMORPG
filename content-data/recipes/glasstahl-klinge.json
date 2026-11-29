@@ -1,0 +1,37 @@
+{
+  "contentVersion": 1,
+  "id": "glasstahl-klinge",
+  "name": "Glasstahlklinge",
+  "profession": "schmied",
+  "skill": 227,
+  "ingredients": [
+    {
+      "item": "glasstahl",
+      "count": 8
+    },
+    {
+      "item": "glasleder",
+      "count": 2
+    },
+    {
+      "item": "haertebad-grossmeister",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "glasstahl-klinge",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 227,
+    "gelb": 237,
+    "gruen": 247,
+    "grau": 262
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ilse-brueckner"
+  },
+  "tools": [],
+  "station": "Glaswerkstatt von Ilse Brückner"
+}

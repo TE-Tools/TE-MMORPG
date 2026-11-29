@@ -1,0 +1,37 @@
+{
+  "contentVersion": 1,
+  "id": "pfortenklinge",
+  "name": "Pfortenklinge",
+  "profession": "schmied",
+  "skill": 277,
+  "ingredients": [
+    {
+      "item": "pfortenstahl",
+      "count": 8
+    },
+    {
+      "item": "leerenleder",
+      "count": 2
+    },
+    {
+      "item": "haertebad-pfortenmeister",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "pfortenklinge",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 277,
+    "gelb": 287,
+    "gruen": 297,
+    "grau": 312
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "siegelschmied-thorn"
+  },
+  "tools": [],
+  "station": "Siegelschmiede von Thorn Ambosskind"
+}

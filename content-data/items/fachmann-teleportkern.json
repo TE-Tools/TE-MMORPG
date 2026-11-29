@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 50,
+  "id": "fachmann-teleportkern",
+  "name": "Teleportkern II",
+  "kind": "sonstiges",
+  "description": "Bringt dich einmal ohne Teleport-Magier zu einem bekannten Bund-Posten. Abklingzeit 1 Stunde."
+}

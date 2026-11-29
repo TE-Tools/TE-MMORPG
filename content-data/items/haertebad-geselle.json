@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 8,
+  "id": "haertebad-geselle",
+  "name": "Härtebad I",
+  "kind": "material",
+  "description": "Ein Bad aus Kräutern und Salzen, in dem Schmiede glühenden Stahl abschrecken."
+}

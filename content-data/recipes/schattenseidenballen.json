@@ -1,0 +1,29 @@
+{
+  "contentVersion": 1,
+  "id": "schattenseidenballen",
+  "name": "Ballen Schattenseide",
+  "profession": "schneider",
+  "skill": 251,
+  "ingredients": [
+    {
+      "item": "schattenseide",
+      "count": 3
+    }
+  ],
+  "result": {
+    "item": "schattenseidenballen",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 251,
+    "gelb": 261,
+    "gruen": 271,
+    "grau": 286
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "siegelschmied-thorn"
+  },
+  "tools": [],
+  "station": "Siegelschmiede von Thorn Ambosskind"
+}

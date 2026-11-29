@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "pfortenmeister-armschienen",
+  "name": "Leerenarmschienen",
+  "profession": "leder",
+  "skill": 273,
+  "ingredients": [
+    {
+      "item": "leerenleder",
+      "count": 3
+    },
+    {
+      "item": "pfortenstahl",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "pfortenmeister-armschienen",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 273,
+    "gelb": 283,
+    "gruen": 293,
+    "grau": 308
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "siegelschmied-thorn"
+  },
+  "tools": [],
+  "station": "Siegelschmiede von Thorn Ambosskind"
+}

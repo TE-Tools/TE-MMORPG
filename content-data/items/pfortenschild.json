@@ -1,0 +1,31 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 12996,
+  "id": "pfortenschild",
+  "name": "Pfortenschild",
+  "kind": "ausruestung",
+  "description": "Geschmiedet bei Thorn Ambosskind in Herz des Netzes. So gut wie Ausrüstung aus Quests.",
+  "equipment": {
+    "slot": "nebenhand",
+    "itemLevel": 57,
+    "requiredLevel": 55,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 730,
+    "stats": {
+      "staerke": 14,
+      "ausdauer": 18,
+      "standfestigkeit": 8
+    },
+    "armorType": "platte",
+    "weapon": {
+      "min": 1,
+      "max": 1,
+      "speed": 2.4,
+      "kind": "schild"
+    }
+  }
+}

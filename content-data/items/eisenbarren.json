@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 6,
+  "id": "eisenbarren",
+  "name": "Eisenbarren",
+  "kind": "material",
+  "description": "Barren für Schmiede und Ingenieure (II. Abschnitt)."
+}

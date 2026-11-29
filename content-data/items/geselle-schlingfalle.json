@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 25,
+  "id": "geselle-schlingfalle",
+  "name": "Schlingfalle I",
+  "kind": "sonstiges",
+  "description": "Eine Falle, die einen Gegner 4 s festhält (Bosse sind immun)."
+}

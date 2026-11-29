@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 5476,
+  "id": "meister-handschuhe",
+  "name": "Sippenhandschuhe",
+  "kind": "ausruestung",
+  "description": "Genäht nach den Mustern aus Tal der tausend Feuer.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 37,
+    "requiredLevel": 35,
+    "classes": [
+      "priester"
+    ],
+    "armor": 63,
+    "stats": {
+      "intellekt": 15,
+      "ausdauer": 10,
+      "willenskraft": 8
+    },
+    "armorType": "stoff"
+  }
+}

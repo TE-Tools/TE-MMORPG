@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 1156,
+  "id": "geselle-schaerpe",
+  "name": "Wollschärpe",
+  "kind": "ausruestung",
+  "description": "Genäht nach den Mustern aus Hohe Mark.",
+  "equipment": {
+    "slot": "taille",
+    "itemLevel": 17,
+    "requiredLevel": 15,
+    "classes": [
+      "priester"
+    ],
+    "armor": 32,
+    "stats": {
+      "intellekt": 7,
+      "ausdauer": 4,
+      "eile": 4
+    },
+    "armorType": "stoff"
+  }
+}

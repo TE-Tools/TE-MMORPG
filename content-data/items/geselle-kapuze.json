@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 1156,
+  "id": "geselle-kapuze",
+  "name": "Wollkapuze",
+  "kind": "ausruestung",
+  "description": "Genäht nach den Mustern aus Hohe Mark.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 17,
+    "requiredLevel": 15,
+    "classes": [
+      "priester"
+    ],
+    "armor": 42,
+    "stats": {
+      "intellekt": 9,
+      "ausdauer": 6,
+      "eile": 5
+    },
+    "armorType": "stoff"
+  }
+}

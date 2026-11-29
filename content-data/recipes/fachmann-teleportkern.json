@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "fachmann-teleportkern",
+  "name": "Teleportkern II",
+  "profession": "ingenieur",
+  "skill": 141,
+  "ingredients": [
+    {
+      "item": "silberfeder",
+      "count": 3
+    },
+    {
+      "item": "rissstaub",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "fachmann-teleportkern",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 141,
+    "gelb": 150,
+    "gruen": 150,
+    "grau": 165
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "hedda-grat"
+  },
+  "tools": [],
+  "station": "Esse von Hedda Grat"
+}

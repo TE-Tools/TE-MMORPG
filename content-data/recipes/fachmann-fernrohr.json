@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "fachmann-fernrohr",
+  "name": "Fernrohr III",
+  "profession": "ingenieur",
+  "skill": 111,
+  "ingredients": [
+    {
+      "item": "silberfeder",
+      "count": 2
+    },
+    {
+      "item": "silbererz",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "fachmann-fernrohr",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 111,
+    "gelb": 121,
+    "gruen": 131,
+    "grau": 146
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "hedda-grat"
+  },
+  "tools": [],
+  "station": "Esse von Hedda Grat"
+}

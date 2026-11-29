@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 18,
+  "id": "sippentuchballen",
+  "name": "Ballen Sippentuch",
+  "kind": "material",
+  "description": "Gewebter Stoff für Schneider."
+}

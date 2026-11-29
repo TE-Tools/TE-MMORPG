@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 10,
+  "id": "sternquarz",
+  "name": "Sternquarz",
+  "kind": "material",
+  "description": "Klarer Quarz aus den Säulen Saelens, in dem Lichtpunkte wandern."
+}

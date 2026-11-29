@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "haertebad-meister",
+  "name": "Härtebad III",
+  "profession": "alchemie",
+  "skill": 156,
+  "ingredients": [
+    {
+      "item": "moorlilie",
+      "count": 2
+    },
+    {
+      "item": "tiefeneisen",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "haertebad-meister",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 156,
+    "gelb": 166,
+    "gruen": 176,
+    "grau": 191
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "oyun-glutfaden"
+  },
+  "tools": [],
+  "station": "Werkstatt von Oyun Glutfaden"
+}

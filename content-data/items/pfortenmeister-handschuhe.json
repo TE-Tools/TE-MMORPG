@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 12996,
+  "id": "pfortenmeister-handschuhe",
+  "name": "Schattenhandschuhe",
+  "kind": "ausruestung",
+  "description": "Genäht nach den Mustern aus Herz des Netzes.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 57,
+    "requiredLevel": 55,
+    "classes": [
+      "priester"
+    ],
+    "armor": 93,
+    "stats": {
+      "intellekt": 22,
+      "ausdauer": 15,
+      "willenskraft": 12
+    },
+    "armorType": "stoff"
+  }
+}

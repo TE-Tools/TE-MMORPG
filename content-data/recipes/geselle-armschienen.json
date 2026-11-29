@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "geselle-armschienen",
+  "name": "Luchslederarmschienen",
+  "profession": "leder",
+  "skill": 73,
+  "ingredients": [
+    {
+      "item": "luchsleder",
+      "count": 3
+    },
+    {
+      "item": "eisenbarren",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "geselle-armschienen",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 73,
+    "gelb": 83,
+    "gruen": 93,
+    "grau": 108
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ottilie-brand"
+  },
+  "tools": [],
+  "station": "Werkstatt am Brückenmarkt"
+}

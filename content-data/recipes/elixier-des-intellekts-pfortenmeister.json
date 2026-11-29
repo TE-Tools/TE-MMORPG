@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "elixier-des-intellekts-pfortenmeister",
+  "name": "Elixier des Intellekts V",
+  "profession": "alchemie",
+  "skill": 281,
+  "ingredients": [
+    {
+      "item": "leerenmohn",
+      "count": 3
+    },
+    {
+      "item": "netzstaub",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "elixier-des-intellekts-pfortenmeister",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 281,
+    "gelb": 291,
+    "gruen": 300,
+    "grau": 315
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "siegelschmied-thorn"
+  },
+  "tools": [],
+  "station": "Siegelschmiede von Thorn Ambosskind"
+}

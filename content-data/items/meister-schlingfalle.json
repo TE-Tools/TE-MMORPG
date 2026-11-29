@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 75,
+  "id": "meister-schlingfalle",
+  "name": "Schlingfalle III",
+  "kind": "sonstiges",
+  "description": "Eine Falle, die einen Gegner 4 s festhält (Bosse sind immun)."
+}

@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 8836,
+  "id": "grossmeister-kapuze",
+  "name": "Glasseidenkapuze",
+  "kind": "ausruestung",
+  "description": "Genäht nach den Mustern aus Saelen.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 47,
+    "requiredLevel": 45,
+    "classes": [
+      "priester"
+    ],
+    "armor": 100,
+    "stats": {
+      "intellekt": 24,
+      "ausdauer": 16,
+      "eile": 13
+    },
+    "armorType": "stoff"
+  }
+}

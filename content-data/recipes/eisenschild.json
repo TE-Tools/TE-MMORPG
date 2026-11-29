@@ -1,0 +1,37 @@
+{
+  "contentVersion": 1,
+  "id": "eisenschild",
+  "name": "Eisenschild",
+  "profession": "schmied",
+  "skill": 85,
+  "ingredients": [
+    {
+      "item": "eisenbarren",
+      "count": 7
+    },
+    {
+      "item": "luchsleder",
+      "count": 1
+    },
+    {
+      "item": "haertebad-geselle",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "eisenschild",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 85,
+    "gelb": 95,
+    "gruen": 100,
+    "grau": 115
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ottilie-brand"
+  },
+  "tools": [],
+  "station": "Werkstatt am Brückenmarkt"
+}

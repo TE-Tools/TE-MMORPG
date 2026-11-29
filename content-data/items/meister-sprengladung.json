@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 75,
+  "id": "meister-sprengladung",
+  "name": "Sprengladung III",
+  "kind": "sonstiges",
+  "description": "Wirft eine Ladung (20 m): 1080 Schaden an allen Gegnern in 6 m. Erde: erstickt Feuer, zerbricht Eis."
+}

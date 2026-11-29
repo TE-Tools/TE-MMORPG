@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 6,
+  "id": "steppenwolle",
+  "name": "Steppenwolle",
+  "kind": "material",
+  "description": "Dichte Wolle aus der Glutsteppe, von den Ezhari gegen Hitze und Asche gewebt."
+}

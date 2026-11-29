@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 20,
+  "vendorPrice": 12,
+  "id": "aschenkraut",
+  "name": "Aschenkraut",
+  "kind": "material",
+  "description": "Graue Pflanze aus der Schweigenden Weite, die in der Asche einer verzehrten Welt wächst."
+}

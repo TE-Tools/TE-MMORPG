@@ -1,0 +1,22 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 8836,
+  "id": "grossmeister-armschienen",
+  "name": "Glaslederarmschienen",
+  "kind": "ausruestung",
+  "description": "Leichte Armschienen aus Glasleder, für jede Klasse.",
+  "equipment": {
+    "slot": "handgelenke",
+    "itemLevel": 47,
+    "requiredLevel": 45,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "ausdauer": 16,
+      "wucht": 8,
+      "eile": 8
+    }
+  }
+}

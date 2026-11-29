@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 50,
+  "id": "fachmann-schlingfalle",
+  "name": "Schlingfalle II",
+  "kind": "sonstiges",
+  "description": "Eine Falle, die einen Gegner 4 s festhält (Bosse sind immun)."
+}

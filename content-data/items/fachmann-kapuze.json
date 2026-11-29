@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 2916,
+  "id": "fachmann-kapuze",
+  "name": "Steppenkapuze",
+  "kind": "ausruestung",
+  "description": "Genäht nach den Mustern aus Eisenzinnen.",
+  "equipment": {
+    "slot": "kopf",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "priester"
+    ],
+    "armor": 61,
+    "stats": {
+      "intellekt": 14,
+      "ausdauer": 9,
+      "eile": 8
+    },
+    "armorType": "stoff"
+  }
+}

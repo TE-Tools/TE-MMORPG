@@ -1,0 +1,29 @@
+{
+  "contentVersion": 1,
+  "id": "fachmann-umhang",
+  "name": "Schakalumhang",
+  "profession": "leder",
+  "skill": 116,
+  "ingredients": [
+    {
+      "item": "schakalleder",
+      "count": 4
+    }
+  ],
+  "result": {
+    "item": "fachmann-umhang",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 116,
+    "gelb": 126,
+    "gruen": 136,
+    "grau": 151
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "hedda-grat"
+  },
+  "tools": [],
+  "station": "Esse von Hedda Grat"
+}

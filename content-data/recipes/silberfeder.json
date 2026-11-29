@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "silberfeder",
+  "name": "Silberne Feder (Bauteil)",
+  "profession": "ingenieur",
+  "skill": 101,
+  "ingredients": [
+    {
+      "item": "kaldrunstahl",
+      "count": 1
+    },
+    {
+      "item": "silbererz",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "silberfeder",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 101,
+    "gelb": 111,
+    "gruen": 121,
+    "grau": 136
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "hedda-grat"
+  },
+  "tools": [],
+  "station": "Esse von Hedda Grat"
+}

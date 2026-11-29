@@ -1,0 +1,19 @@
+{
+  "contentVersion": 1,
+  "id": "sternquarz-ondar",
+  "name": "Sternquarz",
+  "profession": "bergbau",
+  "skill": 216,
+  "zone": "ondar",
+  "yields": [
+    {
+      "item": "sternquarz",
+      "min": 1,
+      "max": 3,
+      "chance": 1
+    }
+  ],
+  "respawnSeconds": 300,
+  "count": 16,
+  "positions": []
+}

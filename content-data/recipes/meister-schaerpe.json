@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "meister-schaerpe",
+  "name": "Sippenschärpe",
+  "profession": "schneider",
+  "skill": 188,
+  "ingredients": [
+    {
+      "item": "sippentuchballen",
+      "count": 3
+    },
+    {
+      "item": "moorlichtstaub",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "meister-schaerpe",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 188,
+    "gelb": 198,
+    "gruen": 200,
+    "grau": 215
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "oyun-glutfaden"
+  },
+  "tools": [],
+  "station": "Werkstatt von Oyun Glutfaden"
+}

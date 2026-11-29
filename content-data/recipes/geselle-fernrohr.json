@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "geselle-fernrohr",
+  "name": "Fernrohr II",
+  "profession": "ingenieur",
+  "skill": 61,
+  "ingredients": [
+    {
+      "item": "eisenzahnrad",
+      "count": 2
+    },
+    {
+      "item": "flussgranit",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "geselle-fernrohr",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 61,
+    "gelb": 71,
+    "gruen": 81,
+    "grau": 96
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ottilie-brand"
+  },
+  "tools": [],
+  "station": "Werkstatt am Brückenmarkt"
+}

@@ -1,0 +1,25 @@
+{
+  "contentVersion": 1,
+  "quality": "gut",
+  "stack": 1,
+  "vendorPrice": 2916,
+  "id": "kaldrunpanzerhandschuhe",
+  "name": "Kaldrun-Panzerhandschuhe",
+  "kind": "ausruestung",
+  "description": "Geschmiedet bei Hedda Grat in Eisenzinnen. So gut wie Ausrüstung aus Quests.",
+  "equipment": {
+    "slot": "haende",
+    "itemLevel": 27,
+    "requiredLevel": 25,
+    "classes": [
+      "krieger"
+    ],
+    "armor": 238,
+    "stats": {
+      "staerke": 8,
+      "ausdauer": 11,
+      "standfestigkeit": 5
+    },
+    "armorType": "platte"
+  }
+}
