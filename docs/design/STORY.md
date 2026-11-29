@@ -97,14 +97,8 @@ Die Klassen sind für alle Völker **dieselben Grundklassen**, das **Element kom
 Krieger der Ezhari schlägt mit brennender Klinge und entzündet Gras, ein Krieger der Rhimen lässt
 den Boden vereisen. Mechanik und Rolle bleiben gleich, Aussehen, Namen und Umgebungswirkung
 (ELEMENTE.md) ändern sich. Das spart viel Arbeit und macht trotzdem jedes Volk unverwechselbar.
-Rückfrage an Thomas siehe unten.
-
-| Volk | Klassen (Vorschlag) |
-|---|---|
-| Menschen (Erde) | Krieger, Priester (MVP); später Paladin, Magier |
-| Ezhari (Feuer) | Krieger, Priester (Herdpriester), Magier (Glutrufer), Assassine |
-| Rhimen (Frost) | Krieger, Paladin, Priester (Eisweber), Waldläufer (Armbrust) |
-| Velthari (Natur) | Druide, Waldläufer, Priester (Naturkult), Krieger (Borkenhüter) |
+**Entschieden (E40):** Vorerst kann **jedes Volk jede Klasse** spielen; das Element kommt vom Volk.
+Im MVP also Krieger und Priester für alle vier Völker, später kommen weitere Klassen für alle hinzu.
 
 Jedes Volk erhält eine eigene Startregion mit eigenem Prolog. Die Prologe führen alle zur
 **selben** großen Geschichte, aber aus der Sicht des jeweiligen Volkes.
@@ -509,8 +503,8 @@ Ambosskind; die Letzte Glut und der Letzte Reif.
 3. Ende: Alle vier Völker halten das Siegel gemeinsam, obwohl sich in Erweiterungen je zwei verbünden. Passt das?
 4. Caldris kann in Akt III Vergebung bekommen. Soll er das, oder soll er Gegenspieler bleiben?
 5. ~~Versprechen an Glut und Reif~~ → durch E31 überholt: Ezhari und Rhimen sind von Anfang an spielbar; am Ende werden die Gebundenen frei und gehen zu ihren Völkern (Abschnitt „Die vier Elemente“).
-6. **Neu (E31):** Sollen alle Völker dieselben Grundklassen haben, deren Element vom Volk kommt (Vorschlag, viel weniger Arbeit), oder soll jedes Volk ganz eigene Klassen bekommen?
-7. **Neu (E31):** Ezhari und Rhimen stammen von der Anderen Seite und wissen es anfangs nicht. Passt diese Wendung?
+6. ~~Klassen je Volk~~ → **E40:** vorerst kann jedes Volk jede Klasse spielen, das Element kommt vom Volk.
+7. ~~Herkunft von Ezhari und Rhimen~~ → **E41:** ja, sie stammen von der Anderen Seite und wissen es anfangs nicht.
 
 ## Die vier Elemente (E31, E33) – Entwurf 2, 29.11.2026
 
@@ -575,7 +569,7 @@ danach lädt ein Bote des Bundes der Brücke in die Hohe Mark ein (Akt I, gemein
 |---|---|---|---|---|
 | Ezhari | Glutkessel, Asharra | Herdmutter **Sarekh** | Junge Glutlinge werden wild, ein Ahnenfeuer brennt blau. Im Obsidianbruch kommt eine Pfortenbauer-Inschrift ans Licht: „Wir brachten euch aus dem Feuer, das verging.“ | **Das Aschenherz**: *Die Asche, die spricht*, ein Gebundener, der die Stimme der Anderen Seite hört und die Ezhari „heimholen“ will |
 | Rhimen | Frostkamm, Velmhir | Eisweberin **Neyla** | Reiflinge verlassen den Eisfall, etwas bewegt sich unter dem gefrorenen See, eine Expedition steckt in einer Gletscherspalte | **Die Kalte Kammer**: *Der Eingefrorene*, ein Wächter, der seit 800 Jahren im Gletscher steckt und als Erster wieder spricht |
-| Velthari | Grünschleier, Lethwyn | Wurzelsprecher **Tahren** | Blüten welken, Pilze leuchten blau, Moorgeister erwachen. Hinter dem Wasserfall liegt ein vergessener Gang der Pfortenbauer | **Der Dornenhort**: *Die Dornenmutter*, ein Baumgeist, den ein Riss verdreht hat |
+| Velthari | Grünschleier, Lethwyn | Wurzelsprecher **Tahren** | Blüten welken, Pilze leuchten blau, Moorgeister erwachen. Hinter dem Wasserfall liegt ein vergessener Gang der Pfortenbauer | **Der Dornenhort**: *Die Welkende*, ein Baumgeist, den ein Riss verdreht hat |
 
 Die Ezhari und Rhimen erfahren im Prolog nur einen **Hinweis** auf ihre Herkunft, nicht die ganze
 Wahrheit. So bleibt die Spannung bis Akt III.

@@ -89,7 +89,7 @@ umrankt, hält es nur halb so lange, beim dritten Mal gar nicht. Gilt für Spiel
 | Volk | Vorteil | Nachteil |
 |---|---|---|
 | **Menschen (Erde)** | Standfest: kein Rückstoß, Schlamm bremst nur halb | keiner |
-| **Ezhari (Feuer)** | Nehmen in „brennt“ keinen Schaden, erholen sich am Lagerfeuer doppelt schnell | Durchnässt halbiert ihre Lebensregeneration |
+| **Ezhari (Feuer)** | Nehmen in „brennt“ keinen Schaden, erholen sich am Lagerfeuer doppelt schnell | keiner (E45: im Regen nicht schwächer; ihre Haut dampft nur sichtbar) |
 | **Rhimen (Frost)** | Rutschen nicht auf Eis, „unterkühlt“ wirkt halb so lang | Brennend wirkt 2 s länger |
 | **Velthari (Natur)** | Bewuchs verbirgt sie (Gegner bemerken sie 30 % später), Ranken halten sie nicht fest | Brennend wirkt 2 s länger |
 
@@ -106,7 +106,7 @@ Die Nachteile sind bewusst klein. Sie sollen nur zeigen, woraus ein Volk besteht
   Gruppen an einem gemeinsamen Feuer bekommen +15 %.
 - **Kochen:** Am Lagerfeuer kann man kochen (Kochen braucht ein Feuer, siehe [BERUFE.md](BERUFE.md)).
 - **Grenzen gegen Missbrauch:**
-  - Der Bonus läuft 30 Minuten, danach kann man ihn **erst nach 30 Minuten wieder** holen.
+  - Der Bonus läuft 30 Minuten und lässt sich **jederzeit erneuern** (E43): Wer wieder 30 Sekunden am Feuer steht, beginnt die 30 Minuten von vorn. Er stapelt sich nicht.
   - Höchstens **ein Lagerfeuer je Spieler** gleichzeitig, es brennt 5 Minuten.
   - Nicht in Städten (dort gibt es feste Feuerstellen mit demselben Bonus), nicht in Dungeons und
     Raids, nicht im Wasser, nicht im Kampf entzündbar.
@@ -201,10 +201,8 @@ Fähigkeiten der MVP-Klassen und die Elementzuordnung stehen in [KLASSEN.md](KLA
 4. `dungeons.bosses[].mechanics[]`: optional `element`.
 5. `items`: `use` mit Umgebungswirkung (Wasserschlauch, Feuerstein).
 
-## Rückfragen an Thomas
+## Von Thomas entschieden (29.11.2026)
 
-1. Soll Feuer, das ein Spieler legt, außerhalb der PvP-Gebiete wirklich **nie** anderen Spielern
-   schaden (Vorschlag, gegen Ärger)?
-2. Lagerfeuer-Bonus: +10 % Erfahrung für 30 Minuten, danach 30 Minuten Pause. Passt das?
-3. Soll Wasser ein **fünftes Element** für eine spätere Klasse werden, oder bleibt es nur
-   Teil der Welt (Regen, Flüsse, Gegenstände)?
+- **E43:** Spielerfeuer schadet anderen Spielern außerhalb der PvP-Gebiete nie. Lagerfeuer +10 %
+  Erfahrung ohne Pause, jederzeit erneuerbar. Wasser wird später ein fünftes Element für eine Klasse.
+- **E45:** Ezhari sind im Regen nicht schwächer.

@@ -134,10 +134,28 @@ verbrauchter Stein, Kosten, Würfelergebnis. So lassen sich Beschwerden prüfen 
 4. Später `world-bosses/` (Weltbosse) mit Beute.
 5. Backend: `item_instances.enhancement` (0–10) und eine Protokolltabelle `enhancement_log`.
 
-## Rückfragen an Thomas
+## Schutzrunen (E44)
 
-1. Soll es einen **Schutz** geben, z. B. eine Schutzrune der Verzauberung, die bei einem Fehlschlag
-   das Zurückfallen auf +0 verhindert (dann nur eine Stufe zurück)? Das würde den Beruf
-   Verzauberung wichtig machen.
-2. Passen die Namen der Edelsteine (Amethyst, Rissquarz, Sternsaphir, Glasherz, Pfortenkristall)?
-3. Bonus bei +10: 45 % auf die Grundwerte. Zu viel, zu wenig?
+Die **Verzauberung** stellt Schutzrunen her, je eine für jede Edelsteinspanne. Eine Rune wird
+zusammen mit dem Stein eingesetzt und bei jedem Versuch verbraucht. Sie verhindert nur den Fall
+auf +0:
+
+| Versuch | ohne Rune | mit Rune |
+|---|---|---|
+| +3 → +4 misslingt (5 %) | fällt auf +0 | bleibt auf +3 |
+| +9 → +10 misslingt (5 %) | fällt auf +0 | fällt auf +8 |
+| alle anderen Fehlschläge | wie oben | wie ohne Rune |
+
+| Rune | für Stufe | Verzauberung | Zutaten | Lehrer |
+|---|---|---|---|---|
+| Schutzrune I | 1–15 | 45 | 3 Rissstaub, 2 Amethystsplitter (Stufe 2) | Elwine Sternhold |
+| Schutzrune II | 16–30 | 100 | 8 Rissstaub, 2 Rissquarzsplitter (Stufe 2) | Ottilie Brand |
+| Schutzrune III | 31–45 | 150 | 4 Moorlichtstaub, 2 Sternsaphirsplitter (Stufe 2) | Hedda Grat |
+| Schutzrune IV | 46–60 | 220 | 4 Leerenstaub, 2 Glasherzsplitter (Stufe 2) | Ilse Brückner |
+| Schutzrune V | 61–75 | 280 | 3 Asche der alten Welt, 2 Netzstaub, 2 Pfortenkristallsplitter (Stufe 2) | Siegelschmied Thorn |
+
+Daten: `items/schutzrune-*`, `recipes/schutzrune-*`.
+
+## Von Thomas entschieden (E44, 29.11.2026)
+
+Schutzrune ja (von einem Beruf hergestellt), Edelsteinnamen bestätigt, +10 = +45 % Grundwerte.

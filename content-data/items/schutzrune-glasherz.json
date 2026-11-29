@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "id": "schutzrune-glasherz",
+  "name": "Schutzrune IV",
+  "kind": "material",
+  "quality": "selten",
+  "stack": 10,
+  "vendorPrice": 440,
+  "description": "Wird beim Verbessern eines Gegenstands der Stufe 46–60 zusammen mit dem Stein eingesetzt und verbraucht. Misslingt der Versuch, fällt der Gegenstand nicht auf +0: Bei +3 → +4 bleibt er auf +3, bei +9 → +10 fällt er nur auf +8."
+}

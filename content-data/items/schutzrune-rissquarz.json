@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "id": "schutzrune-rissquarz",
+  "name": "Schutzrune II",
+  "kind": "material",
+  "quality": "selten",
+  "stack": 10,
+  "vendorPrice": 200,
+  "description": "Wird beim Verbessern eines Gegenstands der Stufe 16–30 zusammen mit dem Stein eingesetzt und verbraucht. Misslingt der Versuch, fällt der Gegenstand nicht auf +0: Bei +3 → +4 bleibt er auf +3, bei +9 → +10 fällt er nur auf +8."
+}

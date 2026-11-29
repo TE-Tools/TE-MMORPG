@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "schutzrune-amethyst",
+  "name": "Schutzrune I",
+  "profession": "verzauberung",
+  "skill": 45,
+  "ingredients": [
+    {
+      "item": "rissstaub",
+      "count": 3
+    },
+    {
+      "item": "amethyst-splitter-2",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "schutzrune-amethyst",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 45,
+    "gelb": 55,
+    "gruen": 65,
+    "grau": 80
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "elwine-sternhold"
+  },
+  "tools": [],
+  "station": "Verzaubertisch"
+}

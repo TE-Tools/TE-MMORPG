@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "schutzrune-rissquarz",
+  "name": "Schutzrune II",
+  "profession": "verzauberung",
+  "skill": 100,
+  "ingredients": [
+    {
+      "item": "rissstaub",
+      "count": 8
+    },
+    {
+      "item": "rissquarz-splitter-2",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "schutzrune-rissquarz",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 100,
+    "gelb": 110,
+    "gruen": 120,
+    "grau": 135
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "ottilie-brand"
+  },
+  "tools": [],
+  "station": "Verzaubertisch"
+}

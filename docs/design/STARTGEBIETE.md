@@ -245,12 +245,16 @@ Gebiete, E33).
 | Menschen | Wölfe mit blauem Fell, verschwundene Expedition | Wesen der Anderen Seite | Die Pforte zeigt ein unbekanntes Ziel |
 | Ezhari | Junge Glutlinge werden wild, Ahnenfeuer brennen blau | **Die Asche, die spricht**: ein Glutwesen, das die Stimme der Anderen Seite hört | Die Glutlinge sind **Verwandte** der Ezhari; die Ezhari kamen einst selbst durch die Pforten |
 | Rhimen | Reiflinge verlassen das Eis, etwas lebt unter dem See | **Der Eingefrorene**: ein Wächter, der seit 800 Jahren im Gletscher steckt | Im Eis sind Bilder einer Stadt unter einem fremden Himmel: die alte Heimat der Rhimen |
-| Velthari | Blüten welken, Pilze leuchten blau, Moorgeister erwachen | **Die Dornenmutter**: ein Baumgeist, von einem Riss verdreht | Die Velthari wuchsen aus einem Samen, den die Pfortenbauer pflanzten, um das Siegel zu hüten |
+| Velthari | Blüten welken, Pilze leuchten blau, Moorgeister erwachen | **Die Welkende**: ein Baumgeist, von einem Riss verdreht | Die Velthari wuchsen aus einem Samen, den die Pfortenbauer pflanzten, um das Siegel zu hüten |
 
 Ausführliche Fassung und Folgen für die große Geschichte: [STORY.md](STORY.md), Abschnitt „Die vier
 Elemente“ (folgt).
 
-## Rückfragen an Thomas
+## Von Thomas entschieden (E42, 29.11.2026)
+
+Namen bestätigt, Baumhäuser bis 40 m Höhe, in Lava fallen gibt Schaden und Rückstoß.
+
+## Frühere Rückfragen
 
 1. Gefallen die Namen **Glutkessel/Asharra**, **Frostkamm/Velmhir** und **Grünschleier/Lethwyn**?
 2. Sollen die Velthari-Baumhäuser drei Ebenen hoch sein (bis 40 m)? Das ist eindrucksvoll, kostet

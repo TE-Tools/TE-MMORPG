@@ -1,0 +1,10 @@
+{
+  "contentVersion": 1,
+  "id": "schutzrune-sternsaphir",
+  "name": "Schutzrune III",
+  "kind": "material",
+  "quality": "selten",
+  "stack": 10,
+  "vendorPrice": 300,
+  "description": "Wird beim Verbessern eines Gegenstands der Stufe 31–45 zusammen mit dem Stein eingesetzt und verbraucht. Misslingt der Versuch, fällt der Gegenstand nicht auf +0: Bei +3 → +4 bleibt er auf +3, bei +9 → +10 fällt er nur auf +8."
+}

@@ -1,0 +1,33 @@
+{
+  "contentVersion": 1,
+  "id": "schutzrune-sternsaphir",
+  "name": "Schutzrune III",
+  "profession": "verzauberung",
+  "skill": 150,
+  "ingredients": [
+    {
+      "item": "moorlichtstaub",
+      "count": 4
+    },
+    {
+      "item": "sternsaphir-splitter-2",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "schutzrune-sternsaphir",
+    "count": 1
+  },
+  "skillColors": {
+    "orange": 150,
+    "gelb": 160,
+    "gruen": 170,
+    "grau": 185
+  },
+  "source": {
+    "type": "lehrer",
+    "npc": "hedda-grat"
+  },
+  "tools": [],
+  "station": "Verzaubertisch"
+}

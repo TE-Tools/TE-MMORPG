@@ -77,7 +77,7 @@ andere Völker Wasser. Sie sind laut, herzlich, schnell im Zorn und schnell im V
 | Gesicht | Kantig, wie aus Basalt gehauen. **Augen wie glühende Kohlen** (Farbe wählbar). |
 | Haut | Ruß, Schiefergrau, Ocker, Rotbraun. **Risse** in Orange, Rot, Gold oder selten Blau (sehr heiß). Muster und Dichte der Risse wählbar. |
 | Haare | Keine echten Haare: **Flammenkamm**, glimmende Strähnen oder ein Schopf aus flackerndem Feuer (Höhe und Farbe wählbar). |
-| Licht | Glut wird **heller bei Wut, Freude und im Kampf**, dunkler bei Trauer und im Schlaf. Im Regen zischt und dampft die Haut. |
+| Licht | Glut wird **heller bei Wut, Freude und im Kampf**, dunkler bei Trauer und im Schlaf. Im Regen zischt und dampft die Haut (nur sichtbar, keine Schwächung, E45). |
 | Zeichen | **Herdzeichen**: helle Linien an Armen und Brust, die zeigen, an welchem Herdfeuer man entzündet wurde (Sippe). |
 | Schmuck | Ringe aus geschmolzenem Glas, Ketten aus Obsidian, Metall, das in der Glut leicht rot glüht. |
 | Stimme | Knisternd und warm, mit einem Fauchen bei harten Lauten. |
@@ -143,6 +143,5 @@ Jahreszeiten. Mit den Jahreszeiten ändert sich auch ihr Laub.
 
 1. ~~Name des Waldvolks~~ → **erledigt:** Velthari (28.11.2026).
 2. ~~Menschenähnlich~~ → **ersetzt durch E31** (29.11.2026): vier Elementar-Völker.
-3. Sollen Velthari ihr Laub mit den Jahreszeiten wechseln (schöne Idee, aber vier Fassungen je
-   Frisur)?
-4. Dürfen Ezhari im Regen dampfen und schwächer werden (ELEMENTE.md), oder ist das zu lästig?
+3. ~~Laub mit den Jahreszeiten~~ → **ja** (E45). Das Abschalten in den Einstellungen bleibt.
+4. ~~Ezhari im Regen schwächer~~ → **nein** (E45), sie dampfen nur sichtbar.
