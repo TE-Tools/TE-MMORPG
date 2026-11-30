@@ -35,7 +35,7 @@ namespace PortalisCharacters
 				C.People = LOCTEXT("Rhimen", "Rhimen"); C.Element = LOCTEXT("Frost", "Frost");
 				C.ClassName = LOCTEXT("Frostklinge", "Frostklinge"); C.Role = LOCTEXT("NahkampfF", "Nahkampf");
 				C.ClassId = TEXT("frostklinge"); C.Map = TEXT("Frostkamm"); C.Figure = TEXT("Quinn"); C.Image = TEXT("frostkamm");
-				C.Color = FLinearColor(0.45f, 0.75f, 1.f); C.bPlayable = false;
+				C.Color = FLinearColor(0.45f, 0.75f, 1.f); C.bPlayable = true;   // Frostkamm steht (P2-14); bis zur Frostklinge mit Krieger-Fähigkeiten
 				C.NotYet = LOCTEXT("FrostBald", "In Vorbereitung – der Frostkamm wird gerade gebaut");
 				L.Add(C);
 			}

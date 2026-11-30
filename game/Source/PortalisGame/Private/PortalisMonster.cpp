@@ -96,6 +96,58 @@ namespace
 			M.Glow = 3.f; M.CrackColor = FLinearColor(0.9f, 0.12f, 0.02f); M.SkinColor = FLinearColor(0.05f, 0.045f, 0.045f);
 			T.Add(M);
 		}
+		// --- Frostkamm (Frost, Rhimen-Prolog; P2-14, PC 2), Daten: content-data/creatures – Stufen steigen vom Tal zum Gletscher ---
+		const TCHAR* FrostSkin = TEXT("/Game/Portalis/Materialien/M_Portalis_Ezhari_Haut.M_Portalis_Ezhari_Haut");
+		{
+			// schneehuhn (St. 1–2, neutral): weiße Hühner der Moränenhügel – Platzhalter in Puppenform, klein
+			FPortalisMonsterType M = ByRule(TEXT("schneehuhn"), LOCTEXT("Schneehuhn", "Schneehuhn"), 1, 0.6f, 0.6f);
+			M.AttackInterval = 2.0f; M.AggroRadius = 0.f; M.Roam = 6000.f;
+			M.Scale = 0.45f; M.WalkSpeed = 160.f; M.RunSpeed = 520.f;
+			M.MaterialPath = FrostSkin; M.Glow = 0.3f; M.CrackColor = FLinearColor(0.9f, 0.8f, 0.6f); M.SkinColor = FLinearColor(0.72f, 0.73f, 0.76f);
+			T.Add(M);
+		}
+		{
+			// schneewolf (St. 2–4, revierhaft): weiße Wölfe des Frostwalds, deren Fell blau schimmert (Puppe als Platzhalter bis zum Wolfsmodell)
+			FPortalisMonsterType M = ByRule(TEXT("schneewolf"), LOCTEXT("Schneewolf", "Schneewolf"), 3, 1.f, 1.f);
+			M.AttackInterval = 1.9f; M.AggroRadius = 750.f; M.Roam = 9000.f;
+			M.Scale = 0.9f; M.WalkSpeed = 170.f; M.RunSpeed = 520.f;
+			M.MaterialPath = FrostSkin; M.Glow = 5.f; M.CrackColor = FLinearColor(0.3f, 0.62f, 1.f); M.SkinColor = FLinearColor(0.6f, 0.64f, 0.7f);
+			T.Add(M);
+		}
+		{
+			// erschrockener-reifling (St. 3–5, aggressiv): kleine Eiswesen vom Eisfall, verstört
+			FPortalisMonsterType M = ByRule(TEXT("erschrockener-reifling"), LOCTEXT("ErschrockenerReifling", "Erschrockener Reifling"), 4, 0.85f, 1.f);
+			M.AttackInterval = 1.8f; M.AggroRadius = 1000.f; M.Roam = 5000.f;
+			M.Scale = 0.7f; M.WalkSpeed = 170.f; M.RunSpeed = 480.f;
+			M.MaterialPath = FrostSkin; M.Glow = 12.f; M.CrackColor = FLinearColor(0.55f, 0.9f, 1.f); M.SkinColor = FLinearColor(0.36f, 0.52f, 0.68f);
+			M.LightIntensity = 1200.f;
+			T.Add(M);
+		}
+		{
+			// seeschatten (St. 5–7, aggressiv): dunkle Gestalten aus den Eislöchern des Sees
+			FPortalisMonsterType M = ByRule(TEXT("seeschatten"), LOCTEXT("Seeschatten", "Seeschatten"), 6, 1.f, 1.05f);
+			M.AttackInterval = 2.1f; M.AggroRadius = 1100.f; M.Roam = 7000.f;
+			M.Scale = 1.1f;
+			M.MaterialPath = FrostSkin; M.Glow = 7.f; M.CrackColor = FLinearColor(0.1f, 0.25f, 1.f); M.SkinColor = FLinearColor(0.015f, 0.02f, 0.035f);
+			T.Add(M);
+		}
+		{
+			// spaltenwurm (St. 6–8, revierhaft): blasse Wesen, die sich durch das Gletschereis schmelzen
+			FPortalisMonsterType M = ByRule(TEXT("spaltenwurm"), LOCTEXT("Spaltenwurm", "Spaltenwurm"), 7, 1.1f, 1.f);
+			M.AttackInterval = 2.4f; M.AggroRadius = 600.f; M.Roam = 4000.f;
+			M.Scale = 0.95f; M.WalkSpeed = 110.f; M.RunSpeed = 360.f;
+			M.MaterialPath = FrostSkin; M.Glow = 2.f; M.CrackColor = FLinearColor(1.f, 0.55f, 0.45f); M.SkinColor = FLinearColor(0.68f, 0.64f, 0.6f);
+			T.Add(M);
+		}
+		{
+			// erwachter-raureifwaechter (St. 8–9, revierhaft): große Eiswesen mit steinernen Bannringen vor der Eingeschlossenen Pforte
+			FPortalisMonsterType M = ByRule(TEXT("erwachter-raureifwaechter"), LOCTEXT("ErwachterRaureifwaechter", "Erwachter Raureifwächter"), 9, 1.6f, 1.1f);
+			M.AttackInterval = 3.0f; M.AggroRadius = 700.f; M.Roam = 3000.f;
+			M.Scale = 1.6f; M.WalkSpeed = 90.f; M.RunSpeed = 300.f;
+			M.MaterialPath = FrostSkin; M.Glow = 14.f; M.CrackColor = FLinearColor(0.5f, 0.85f, 1.f); M.SkinColor = FLinearColor(0.4f, 0.56f, 0.7f);
+			M.LightIntensity = 2500.f;
+			T.Add(M);
+		}
 		return T;
 	}
 }

@@ -122,6 +122,27 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			Camp(TEXT("schlackenkriecher"), FVector2D(450.f, -500.f), 3, 1000.f);  // Obsidianbruch
 		}
 	}
+	else if (Map.EndsWith(TEXT("Frostkamm")))
+	{
+		// Ylva Frostkreis, Kreismagierin der Galerie (P2-14, PC 2) – öffnet das Tor nach Falkenrast; steht am Markt unter der Galerie
+		PortalNpc(Start + FVector(3200.f, 1600.f, 0.f), 200.f,
+			LOCTEXT("Ylva", "Ylva Frostkreis"), LOCTEXT("YlvaTitel", "Kreismagierin der Galerie"),
+			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Quinn.BP_Quinn_C"), false,
+			TEXT("Falkenrast"), LOCTEXT("FalkenrastF", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.55f, 0.82f, 1.f));
+		if (bMonsters)
+		{
+			// Questorte aus docs/design/STARTGEBIETE.md (Meter, Mitte = Velmhir-Mitte); Stufen steigen vom Tal zum Gletscher
+			Camp(TEXT("schneehuhn"), FVector2D(60.f, -440.f), 5, 2500.f);                   // Moränenhügel, St. 1
+			Camp(TEXT("schneehuhn"), FVector2D(-160.f, -330.f), 4, 2000.f);                 // vor der Stadt, St. 1
+			Camp(TEXT("schneewolf"), FVector2D(-420.f, -420.f), 3, 1500.f);                 // Frostwald, St. 3 (9 Wölfe laut spawns/)
+			Camp(TEXT("schneewolf"), FVector2D(-500.f, -490.f), 3, 1500.f);
+			Camp(TEXT("schneewolf"), FVector2D(-390.f, -520.f), 3, 1500.f);
+			Camp(TEXT("erschrockener-reifling"), FVector2D(-585.f, 300.f), 5, 1800.f);      // Eisfall, St. 4
+			Camp(TEXT("seeschatten"), FVector2D(460.f, 50.f), 4, 3500.f);                   // Gefrorener See, St. 6
+			Camp(TEXT("spaltenwurm"), FVector2D(30.f, 600.f), 5, 4000.f);                   // Spaltenfeld, St. 7
+			Camp(TEXT("erwachter-raureifwaechter"), FVector2D(250.f, 775.f), 3, 1500.f);    // Eingeschlossene Pforte, St. 9
+		}
+	}
 }
 
 #undef LOCTEXT_NAMESPACE
