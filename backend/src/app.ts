@@ -10,11 +10,16 @@ import { WorldRegistry } from "./modules/world/registry.js";
 import { internalWorldRoutes, worldRoutes } from "./modules/world/routes.js";
 import { ProgressionService } from "./modules/progression/service.js";
 import { internalProgressionRoutes } from "./modules/progression/routes.js";
+import { LootService } from "./modules/loot/service.js";
+import { internalLootRoutes } from "./modules/loot/routes.js";
+import type { Rng } from "./modules/loot/rules.js";
 
 export interface Deps {
   db: Db;
   content: Content;
   world: WorldRegistry;
+  /** Zufall für Beute; nur Tests setzen ihn, sonst kryptografischer Zufall. */
+  rng?: Rng;
 }
 
 function withErrors(app: Hono): Hono {
@@ -48,5 +53,6 @@ export function createInternalApp(config: Pick<Config, "serverKey">, deps: Deps)
   app.get("/health", (c) => c.json({ status: "ok", service: "portalis-internal" }));
   app.route("/", internalWorldRoutes(config.serverKey, deps.db, deps.world));
   app.route("/", internalProgressionRoutes(config.serverKey, new ProgressionService(deps.db, deps.content)));
+  app.route("/", internalLootRoutes(config.serverKey, new LootService(deps.db, deps.content, deps.rng)));
   return withErrors(app);
 }
