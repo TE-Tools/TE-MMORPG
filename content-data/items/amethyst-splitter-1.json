@@ -6,5 +6,15 @@
   "quality": "selten",
   "stack": 20,
   "vendorPrice": 100,
-  "description": "Violetter Stein aus den Hügeln von Aldren, überall in der Welt zu finden. Fünf Splitter dieser Stufe ergeben einen perfekten Amethyst. Für Gegenstände der Stufe 1–15."
+  "description": "Violetter Stein aus den Hügeln von Aldren, überall in der Welt zu finden. Fünf Splitter dieser Stufe ergeben einen perfekten Amethyst. Für Gegenstände der Stufe 1–15.",
+  "gem": {
+    "family": "amethyst",
+    "grade": 1,
+    "itemLevelRange": [
+      1,
+      15
+    ],
+    "fusesInto": "amethyst-perfekt",
+    "fuseCount": 5
+  }
 }

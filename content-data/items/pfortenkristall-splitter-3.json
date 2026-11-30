@@ -6,5 +6,15 @@
   "quality": "normal",
   "stack": 100,
   "vendorPrice": 2,
-  "description": "Ein Splitter aus dem Herz des Netzes, in dem noch die Kraft der Pfortenbauer liegt. Fünf Splitter dieser Stufe ergeben einen Splitter der Stufe 2. Für Gegenstände der Stufe 61–75."
+  "description": "Ein Splitter aus dem Herz des Netzes, in dem noch die Kraft der Pfortenbauer liegt. Fünf Splitter dieser Stufe ergeben einen Splitter der Stufe 2. Für Gegenstände der Stufe 61–75.",
+  "gem": {
+    "family": "pfortenkristall",
+    "grade": 3,
+    "itemLevelRange": [
+      61,
+      75
+    ],
+    "fusesInto": "pfortenkristall-splitter-2",
+    "fuseCount": 5
+  }
 }

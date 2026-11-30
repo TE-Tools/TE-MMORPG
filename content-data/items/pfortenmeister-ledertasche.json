@@ -6,5 +6,6 @@
   "id": "pfortenmeister-ledertasche",
   "name": "Leerentasche",
   "kind": "sonstiges",
-  "description": "Eine Tasche mit 18 Plätzen. Fest und haltbar."
+  "description": "Eine Tasche mit 18 Plätzen. Fest und haltbar.",
+  "bagSlots": 18
 }

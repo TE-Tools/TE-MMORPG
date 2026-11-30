@@ -6,5 +6,6 @@
   "id": "geselle-stofftasche",
   "name": "Wolltasche",
   "kind": "sonstiges",
-  "description": "Eine Tasche mit 8 Plätzen."
+  "description": "Eine Tasche mit 8 Plätzen.",
+  "bagSlots": 8
 }

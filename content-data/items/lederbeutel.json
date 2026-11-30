@@ -6,5 +6,6 @@
   "vendorPrice": 60,
   "name": "Lederbeutel",
   "kind": "sonstiges",
-  "description": "Eine Tasche mit 6 Plätzen."
+  "description": "Eine Tasche mit 6 Plätzen.",
+  "bagSlots": 6
 }

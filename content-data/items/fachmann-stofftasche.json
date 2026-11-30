@@ -6,5 +6,6 @@
   "id": "fachmann-stofftasche",
   "name": "Steppentasche",
   "kind": "sonstiges",
-  "description": "Eine Tasche mit 10 Plätzen."
+  "description": "Eine Tasche mit 10 Plätzen.",
+  "bagSlots": 10
 }

@@ -6,5 +6,15 @@
   "quality": "selten",
   "stack": 20,
   "vendorPrice": 100,
-  "description": "Ein Stück lebendes Glas aus Saelen, das leise in der Hand pulsiert. Fünf Splitter dieser Stufe ergeben ein perfektes Glasherz. Für Gegenstände der Stufe 46–60."
+  "description": "Ein Stück lebendes Glas aus Saelen, das leise in der Hand pulsiert. Fünf Splitter dieser Stufe ergeben ein perfektes Glasherz. Für Gegenstände der Stufe 46–60.",
+  "gem": {
+    "family": "glasherz",
+    "grade": 1,
+    "itemLevelRange": [
+      46,
+      60
+    ],
+    "fusesInto": "glasherz-perfekt",
+    "fuseCount": 5
+  }
 }

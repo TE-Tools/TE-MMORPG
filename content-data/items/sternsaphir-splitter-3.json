@@ -6,5 +6,15 @@
   "quality": "normal",
   "stack": 100,
   "vendorPrice": 2,
-  "description": "Tiefblauer Stein mit einem Stern im Inneren; die Sternwacht schleift ihn seit Jahrhunderten. Fünf Splitter dieser Stufe ergeben einen Splitter der Stufe 2. Für Gegenstände der Stufe 31–45."
+  "description": "Tiefblauer Stein mit einem Stern im Inneren; die Sternwacht schleift ihn seit Jahrhunderten. Fünf Splitter dieser Stufe ergeben einen Splitter der Stufe 2. Für Gegenstände der Stufe 31–45.",
+  "gem": {
+    "family": "sternsaphir",
+    "grade": 3,
+    "itemLevelRange": [
+      31,
+      45
+    ],
+    "fusesInto": "sternsaphir-splitter-2",
+    "fuseCount": 5
+  }
 }

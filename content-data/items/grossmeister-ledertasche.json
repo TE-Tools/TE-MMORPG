@@ -6,5 +6,6 @@
   "id": "grossmeister-ledertasche",
   "name": "Glasledertasche",
   "kind": "sonstiges",
-  "description": "Eine Tasche mit 16 Plätzen. Fest und haltbar."
+  "description": "Eine Tasche mit 16 Plätzen. Fest und haltbar.",
+  "bagSlots": 16
 }

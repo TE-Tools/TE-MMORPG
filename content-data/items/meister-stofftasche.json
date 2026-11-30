@@ -6,5 +6,6 @@
   "id": "meister-stofftasche",
   "name": "Sippentasche",
   "kind": "sonstiges",
-  "description": "Eine Tasche mit 12 Plätzen."
+  "description": "Eine Tasche mit 12 Plätzen.",
+  "bagSlots": 12
 }

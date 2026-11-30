@@ -6,5 +6,6 @@
   "id": "meister-ledertasche",
   "name": "Echsentasche",
   "kind": "sonstiges",
-  "description": "Eine Tasche mit 14 Plätzen. Fest und haltbar."
+  "description": "Eine Tasche mit 14 Plätzen. Fest und haltbar.",
+  "bagSlots": 14
 }

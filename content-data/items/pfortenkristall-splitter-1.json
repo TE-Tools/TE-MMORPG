@@ -6,5 +6,15 @@
   "quality": "selten",
   "stack": 20,
   "vendorPrice": 100,
-  "description": "Ein Splitter aus dem Herz des Netzes, in dem noch die Kraft der Pfortenbauer liegt. Fünf Splitter dieser Stufe ergeben einen perfekten Pfortenkristall. Für Gegenstände der Stufe 61–75."
+  "description": "Ein Splitter aus dem Herz des Netzes, in dem noch die Kraft der Pfortenbauer liegt. Fünf Splitter dieser Stufe ergeben einen perfekten Pfortenkristall. Für Gegenstände der Stufe 61–75.",
+  "gem": {
+    "family": "pfortenkristall",
+    "grade": 1,
+    "itemLevelRange": [
+      61,
+      75
+    ],
+    "fusesInto": "pfortenkristall-perfekt",
+    "fuseCount": 5
+  }
 }

@@ -6,5 +6,13 @@
   "quality": "episch",
   "stack": 10,
   "vendorPrice": 600,
-  "description": "Ein Stück lebendes Glas aus Saelen, das leise in der Hand pulsiert. Wird in eine Waffe oder ein Rüstungsteil der Stufe 46–60 eingesetzt und verbessert sie um +1 (siehe Verbesserung)."
+  "description": "Ein Stück lebendes Glas aus Saelen, das leise in der Hand pulsiert. Wird in eine Waffe oder ein Rüstungsteil der Stufe 46–60 eingesetzt und verbessert sie um +1 (siehe Verbesserung).",
+  "gem": {
+    "family": "glasherz",
+    "grade": 0,
+    "itemLevelRange": [
+      46,
+      60
+    ]
+  }
 }

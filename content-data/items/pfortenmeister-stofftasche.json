@@ -6,5 +6,6 @@
   "id": "pfortenmeister-stofftasche",
   "name": "Schattentasche",
   "kind": "sonstiges",
-  "description": "Eine Tasche mit 16 Plätzen."
+  "description": "Eine Tasche mit 16 Plätzen.",
+  "bagSlots": 16
 }

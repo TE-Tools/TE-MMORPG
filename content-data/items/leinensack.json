@@ -6,5 +6,6 @@
   "vendorPrice": 50,
   "name": "Leinensack",
   "kind": "sonstiges",
-  "description": "Eine Tasche mit 6 Plätzen. Leichter als Leder, weniger haltbar."
+  "description": "Eine Tasche mit 6 Plätzen. Leichter als Leder, weniger haltbar.",
+  "bagSlots": 6
 }

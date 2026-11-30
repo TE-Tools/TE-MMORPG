@@ -6,5 +6,15 @@
   "quality": "normal",
   "stack": 100,
   "vendorPrice": 2,
-  "description": "Ein Stück lebendes Glas aus Saelen, das leise in der Hand pulsiert. Fünf Splitter dieser Stufe ergeben einen Splitter der Stufe 2. Für Gegenstände der Stufe 46–60."
+  "description": "Ein Stück lebendes Glas aus Saelen, das leise in der Hand pulsiert. Fünf Splitter dieser Stufe ergeben einen Splitter der Stufe 2. Für Gegenstände der Stufe 46–60.",
+  "gem": {
+    "family": "glasherz",
+    "grade": 3,
+    "itemLevelRange": [
+      46,
+      60
+    ],
+    "fusesInto": "glasherz-splitter-2",
+    "fuseCount": 5
+  }
 }

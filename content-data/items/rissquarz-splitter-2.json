@@ -6,5 +6,15 @@
   "quality": "gut",
   "stack": 50,
   "vendorPrice": 15,
-  "description": "Blau schimmernder Quarz, der an den Rändern der Dimensionsrisse wächst. Fünf Splitter dieser Stufe ergeben einen Splitter der Stufe 1. Für Gegenstände der Stufe 16–30."
+  "description": "Blau schimmernder Quarz, der an den Rändern der Dimensionsrisse wächst. Fünf Splitter dieser Stufe ergeben einen Splitter der Stufe 1. Für Gegenstände der Stufe 16–30.",
+  "gem": {
+    "family": "rissquarz",
+    "grade": 2,
+    "itemLevelRange": [
+      16,
+      30
+    ],
+    "fusesInto": "rissquarz-splitter-1",
+    "fuseCount": 5
+  }
 }
