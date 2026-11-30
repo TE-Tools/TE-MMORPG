@@ -1,4 +1,7 @@
-# Nächste Schritte (Stand 29.11.2026, Abend – Thomas: „morgen weiter“)
+# Nächste Schritte (Stand 30.11.2026)
+
+**Erledigt am 30.11.:** Erd-Effekte (E50), Auswahlkreis + eigene Mauszeiger, Schwert in der Hand + Angriffsanimationen (Takedown/Tackle/Shove aus GASP), Bandit = MetaHuman Kellan (taumelt, fällt, steht wieder auf). **Als Nächstes: 3–4 Monster vor dem Dorf mit EP**, Banditen greifen zurück an.
+
 
 ## Rückmeldung von Thomas zum ersten Kampftest
 - „Sehr guter Anfang.“
