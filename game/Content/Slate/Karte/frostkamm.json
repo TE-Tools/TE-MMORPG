@@ -1,0 +1,95 @@
+{
+  "gebiet": "frostkamm",
+  "titel": "DER FROSTKAMM",
+  "groesseBild": 2048,
+  "kantenlaengeMeter": 2030.0,
+  "bildpunkteJeMeter": 1.00887,
+  "umrechnung": "u = 1024 - x * bildpunkteJeMeter, v = 1024 - y * bildpunkteJeMeter (x, y in Bauplan-Metern, gespiegelt wie im Spiel, Norden oben)",
+  "mitteWeltCm": [
+    0,
+    0
+  ],
+  "orte": [
+    {
+      "name": "Velmhir",
+      "x": -150,
+      "y": 0,
+      "u": 1175,
+      "v": 1024,
+      "art": "stadt",
+      "info": "Halle des Stillen Frosts"
+    },
+    {
+      "name": "Moränen",
+      "x": 60,
+      "y": -440,
+      "u": 963,
+      "v": 1468,
+      "art": "gegner",
+      "info": "Schneehühner St. 1"
+    },
+    {
+      "name": "Frostwald",
+      "x": -450,
+      "y": -450,
+      "u": 1478,
+      "v": 1478,
+      "art": "gegner",
+      "info": "Schneewölfe St. 3"
+    },
+    {
+      "name": "Eisfall",
+      "x": -600,
+      "y": 300,
+      "u": 1629,
+      "v": 721,
+      "art": "gegner",
+      "info": "Erschrockene Reiflinge St. 4"
+    },
+    {
+      "name": "Gefrorener See",
+      "x": 450,
+      "y": 50,
+      "u": 570,
+      "v": 974,
+      "art": "gegner",
+      "info": "Seeschatten St. 6"
+    },
+    {
+      "name": "Spaltenfeld",
+      "x": 0,
+      "y": 600,
+      "u": 1024,
+      "v": 419,
+      "art": "gegner",
+      "info": "Spaltenwürmer St. 7"
+    },
+    {
+      "name": "Die Eingeschlossene Pforte",
+      "x": 250,
+      "y": 800,
+      "u": 772,
+      "v": 217,
+      "art": "dungeon",
+      "info": "Die Kalte Kammer · Raureifwächter St. 9"
+    },
+    {
+      "name": "Heiße Quellen",
+      "x": 450,
+      "y": -470,
+      "u": 570,
+      "v": 1498,
+      "art": "haendler",
+      "info": "Lager der Fremden"
+    },
+    {
+      "name": "Pass",
+      "x": 0,
+      "y": -950,
+      "u": 1024,
+      "v": 1938,
+      "art": "pass",
+      "info": "zur Hohen Mark"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "gebiet": "falkenrast",
+  "titel": "FALKENRAST",
+  "groesseBild": 2048,
+  "kantenlaengeMeter": 2030.0,
+  "bildpunkteJeMeter": 1.00887,
+  "umrechnung": "u = 1024 - x * bildpunkteJeMeter, v = 1024 - y * bildpunkteJeMeter (x, y in Bauplan-Metern, gespiegelt wie im Spiel, Norden oben)",
+  "mitteWeltCm": [
+    2330,
+    2830
+  ],
+  "orte": [
+    {
+      "name": "Falkenrast",
+      "x": 0,
+      "y": 0,
+      "u": 1024,
+      "v": 1024,
+      "art": "stadt",
+      "info": ""
+    },
+    {
+      "name": "Strauchdiebe",
+      "x": -43,
+      "y": 246,
+      "u": 1067,
+      "v": 776,
+      "art": "gegner",
+      "info": "St. 1"
+    },
+    {
+      "name": "Wildererinnen",
+      "x": -235,
+      "y": 86,
+      "u": 1261,
+      "v": 937,
+      "art": "gegner",
+      "info": "St. 2"
+    },
+    {
+      "name": "Felslinge",
+      "x": -191,
+      "y": -161,
+      "u": 1217,
+      "v": 1186,
+      "art": "gegner",
+      "info": "St. 2"
+    },
+    {
+      "name": "Wolfsrudel",
+      "x": 43,
+      "y": -246,
+      "u": 981,
+      "v": 1272,
+      "art": "gegner",
+      "info": "St. 3"
+    },
+    {
+      "name": "See",
+      "x": -380,
+      "y": -330,
+      "u": 1407,
+      "v": 1357,
+      "art": "ort",
+      "info": ""
+    },
+    {
+      "name": "Fluss",
+      "x": 300,
+      "y": 380,
+      "u": 721,
+      "v": 641,
+      "art": "ort",
+      "info": ""
+    }
+  ]
+}

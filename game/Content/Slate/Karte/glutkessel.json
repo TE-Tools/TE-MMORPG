@@ -1,0 +1,95 @@
+{
+  "gebiet": "glutkessel",
+  "titel": "DER GLUTKESSEL",
+  "groesseBild": 2048,
+  "kantenlaengeMeter": 2030.0,
+  "bildpunkteJeMeter": 1.00887,
+  "umrechnung": "u = 1024 - x * bildpunkteJeMeter, v = 1024 - y * bildpunkteJeMeter (x, y in Bauplan-Metern, gespiegelt wie im Spiel, Norden oben)",
+  "mitteWeltCm": [
+    0,
+    0
+  ],
+  "orte": [
+    {
+      "name": "Asharra",
+      "x": 0,
+      "y": 0,
+      "u": 1024,
+      "v": 1024,
+      "art": "stadt",
+      "info": "Herdstein"
+    },
+    {
+      "name": "Schlackenfelder",
+      "x": 600,
+      "y": -100,
+      "u": 419,
+      "v": 1125,
+      "art": "gegner",
+      "info": "Junge Glutlinge St. 3"
+    },
+    {
+      "name": "Ascheebene",
+      "x": 250,
+      "y": 200,
+      "u": 772,
+      "v": 822,
+      "art": "gegner",
+      "info": "Junge Glutlinge St. 3"
+    },
+    {
+      "name": "Obsidianbruch",
+      "x": 450,
+      "y": -500,
+      "u": 570,
+      "v": 1528,
+      "art": "gegner",
+      "info": "Schlackenkriecher St. 5"
+    },
+    {
+      "name": "Obsidianhain",
+      "x": -550,
+      "y": 200,
+      "u": 1579,
+      "v": 822,
+      "art": "ort",
+      "info": "Bergbau"
+    },
+    {
+      "name": "Ufer der Ahnen",
+      "x": 500,
+      "y": 450,
+      "u": 520,
+      "v": 570,
+      "art": "ort",
+      "info": "Lavasee"
+    },
+    {
+      "name": "Dampfquellen",
+      "x": -200,
+      "y": -550,
+      "u": 1226,
+      "v": 1579,
+      "art": "haendler",
+      "info": "Lager der Fremden"
+    },
+    {
+      "name": "Die Erloschene Pforte",
+      "x": -500,
+      "y": 650,
+      "u": 1528,
+      "v": 368,
+      "art": "dungeon",
+      "info": "Das Aschenherz"
+    },
+    {
+      "name": "Pass",
+      "x": 0,
+      "y": -950,
+      "u": 1024,
+      "v": 1938,
+      "art": "pass",
+      "info": "zur Hohen Mark"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "gebiet": "gruenschleier",
+  "titel": "DER GRÜNSCHLEIER",
+  "groesseBild": 2048,
+  "kantenlaengeMeter": 2030.0,
+  "bildpunkteJeMeter": 1.00887,
+  "umrechnung": "u = 1024 - x * bildpunkteJeMeter, v = 1024 - y * bildpunkteJeMeter (x, y in Bauplan-Metern, gespiegelt wie im Spiel, Norden oben)",
+  "mitteWeltCm": [
+    0,
+    0
+  ],
+  "orte": [
+    {
+      "name": "Lethwyn",
+      "x": 0,
+      "y": 0,
+      "u": 1024,
+      "v": 1024,
+      "art": "stadt",
+      "info": "Sieben Kronenbäume"
+    },
+    {
+      "name": "Kronenwald",
+      "x": 150,
+      "y": -200,
+      "u": 873,
+      "v": 1226,
+      "art": "gegner",
+      "info": "Rindenkäfer St. 1"
+    },
+    {
+      "name": "Lichtung der Blüten",
+      "x": -500,
+      "y": 0,
+      "u": 1528,
+      "v": 1024,
+      "art": "gegner",
+      "info": "Dornfüchse St. 3 · Welklinge St. 4"
+    },
+    {
+      "name": "Pilzhain",
+      "x": -400,
+      "y": -600,
+      "u": 1428,
+      "v": 1629,
+      "art": "gegner",
+      "info": "Leuchtschnecken St. 5"
+    },
+    {
+      "name": "Moor",
+      "x": 550,
+      "y": -500,
+      "u": 469,
+      "v": 1528,
+      "art": "gegner",
+      "info": "Moorgeister St. 6"
+    },
+    {
+      "name": "Wasserfall",
+      "x": 300,
+      "y": 400,
+      "u": 721,
+      "v": 620,
+      "art": "gegner",
+      "info": "Steinwurzeln St. 8"
+    },
+    {
+      "name": "Die Verwurzelte Pforte",
+      "x": -600,
+      "y": 600,
+      "u": 1629,
+      "v": 419,
+      "art": "dungeon",
+      "info": "Der Dornenhort · Steinwurzeln St. 8"
+    },
+    {
+      "name": "Händlerlichtung",
+      "x": 800,
+      "y": 100,
+      "u": 217,
+      "v": 923,
+      "art": "haendler",
+      "info": "Bund der Brücke"
+    },
+    {
+      "name": "Pass",
+      "x": 950,
+      "y": 100,
+      "u": 120,
+      "v": 923,
+      "art": "pass",
+      "info": "zur Hohen Mark"
+    }
+  ]
+}
