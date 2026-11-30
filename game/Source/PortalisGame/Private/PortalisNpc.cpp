@@ -1,0 +1,235 @@
+#include "PortalisNpc.h"
+#include "PortalisHUD.h"
+#include "PortalisLog.h"
+#include "PortalisUnit.h"
+
+#include "Animation/AnimSequenceBase.h"
+#include "Components/CapsuleComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Engine/SkeletalMesh.h"
+#include "Engine/World.h"
+#include "GameFramework/Pawn.h"
+#include "GameFramework/PlayerController.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
+#include "UObject/ConstructorHelpers.h"
+
+#define LOCTEXT_NAMESPACE "PortalisNpc"
+
+namespace
+{
+	TSharedPtr<FJsonObject> ReadJson(const FString& Relative)
+	{
+		FString Text;
+		const FString File = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../content-data") / Relative);
+		if (!FFileHelper::LoadFileToString(Text, *File))
+		{
+			return nullptr;
+		}
+		TSharedPtr<FJsonObject> Obj;
+		const TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(Text);
+		return FJsonSerializer::Deserialize(Reader, Obj) ? Obj : nullptr;
+	}
+}
+
+APortalisNpc::APortalisNpc()
+{
+	PrimaryActorTick.bCanEverTick = true;
+	Capsule = CreateDefaultSubobject<UCapsuleComponent>(TEXT("Kapsel"));
+	Capsule->InitCapsuleSize(36.f, 90.f);
+	Capsule->SetCollisionProfileName(TEXT("BlockAllDynamic"));
+	Capsule->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
+	RootComponent = Capsule;
+
+	static ConstructorHelpers::FObjectFinder<USkeletalMesh> Mannequin(TEXT("/Game/Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin.SKM_UEFN_Mannequin"));
+	Driver = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("Puppe"));
+	Driver->SetupAttachment(Capsule);
+	Driver->SetSkeletalMesh(Mannequin.Object);
+	Driver->SetRelativeLocationAndRotation(FVector(0, 0, -90.f), FRotator(0, -90.f, 0));
+	Driver->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+	Driver->SetCollisionResponseToAllChannels(ECR_Ignore);
+	Driver->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);   // anklickbar
+	Driver->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+	Driver->bSuppressNotifyEventDispatch = true;
+
+	Unit = CreateDefaultSubobject<UPortalisUnitComponent>(TEXT("Einheit"));
+	Unit->bHostile = false;
+	Unit->bInteractable = true;
+}
+
+void APortalisNpc::Setup(FName InId, const TCHAR* InLookClass, EPortalisNpcSkin InSkin)
+{
+	Id = InId;
+	LookClass = InLookClass;
+	Skin = InSkin;
+}
+
+APortalisNpc* APortalisNpc::SpawnAt(UWorld* World, FName InId, const FVector2D& Meters, float Yaw, const TCHAR* InLookClass, EPortalisNpcSkin InSkin)
+{
+	if (!World)
+	{
+		return nullptr;
+	}
+	FVector L(Meters.X * 100.f, Meters.Y * 100.f, 0.f);
+	FHitResult Hit;
+	if (World->LineTraceSingleByChannel(Hit, L + FVector(0, 0, 60000.f), L - FVector(0, 0, 60000.f), ECC_WorldStatic))   // hohe Orte (Gletscher) mit abdecken
+	{
+		L = Hit.Location;
+	}
+	const FTransform Xf(FRotator(0.f, Yaw, 0.f), L + FVector(0, 0, 92.f));
+	FActorSpawnParameters P;
+	P.bDeferConstruction = true;
+	P.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+	APortalisNpc* N = World->SpawnActor<APortalisNpc>(APortalisNpc::StaticClass(), Xf, P);
+	if (N)
+	{
+		N->Setup(InId, InLookClass, InSkin);
+		N->FinishSpawning(Xf);
+	}
+	return N;
+}
+
+void APortalisNpc::LoadTexts()
+{
+	FText Name = FText::FromName(Id), Title;
+	if (const TSharedPtr<FJsonObject> Npc = ReadJson(FString::Printf(TEXT("npcs/%s.json"), *Id.ToString())))
+	{
+		Name = FText::FromString(Npc->GetStringField(TEXT("name")));
+		FString T;
+		if (Npc->TryGetStringField(TEXT("title"), T))
+		{
+			Title = FText::FromString(T);
+		}
+	}
+	Unit->DisplayName = Name;
+	Unit->Title = Title;
+	if (const TSharedPtr<FJsonObject> Dialog = ReadJson(FString::Printf(TEXT("dialogs/%s.json"), *Id.ToString())))
+	{
+		for (const TCHAR* Field : {TEXT("greetings"), TEXT("rumors")})
+		{
+			const TArray<TSharedPtr<FJsonValue>>* Arr = nullptr;
+			if (!Dialog->TryGetArrayField(Field, Arr))
+			{
+				continue;
+			}
+			for (const TSharedPtr<FJsonValue>& V : *Arr)
+			{
+				const TSharedPtr<FJsonObject>* O = nullptr;
+				FString Text;
+				// Begrüßungen mit Bedingung („after“ eine Quest) gibt es erst mit dem Questsystem
+				if (V->TryGetObject(O) && !(*O)->HasField(TEXT("when")) && (*O)->TryGetStringField(TEXT("text"), Text))
+				{
+					Lines.Add(Text);
+				}
+			}
+		}
+	}
+	if (Lines.Num() == 0)
+	{
+		Lines.Add(LOCTEXT("Hallo", "Sei gegrüßt.").ToString());
+	}
+}
+
+void APortalisNpc::BeginPlay()
+{
+	Super::BeginPlay();
+	LoadTexts();
+	Unit->Level = 10;
+	Unit->MaxHealth = Unit->Health = 2000.f;
+	HomeYaw = GetActorRotation().Yaw;
+	if (UAnimSequenceBase* Idle = LoadObject<UAnimSequenceBase>(nullptr, TEXT("/Game/Characters/UEFN_Mannequin/Animations/Idle/M_Neutral_Stand_Idle_Loop.M_Neutral_Stand_Idle_Loop")))
+	{
+		Driver->PlayAnimation(Idle, true);
+	}
+	UClass* Cls = LookClass ? LoadClass<AActor>(nullptr, LookClass) : nullptr;
+	if (Cls)
+	{
+		Driver->SetVisibility(false, false);
+		FActorSpawnParameters P;
+		P.Owner = this;
+		P.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		Look = GetWorld()->SpawnActor<AActor>(Cls, Driver->GetComponentTransform(), P);
+		if (Look)
+		{
+			Look->AttachToComponent(Driver, FAttachmentTransformRules::SnapToTargetIncludingScale);
+			Look->SetActorEnableCollision(false);
+		}
+	}
+	InteractHandle = UPortalisUnitComponent::OnInteract.AddUObject(this, &APortalisNpc::OnInteract);
+	UE_LOG(LogPortalis, Display, TEXT("[Figur] %s (%s) bei %s, %d Sätze"), *Unit->DisplayName.ToString(), *Id.ToString(), *GetActorLocation().ToCompactString(), Lines.Num());
+}
+
+void APortalisNpc::EndPlay(const EEndPlayReason::Type Reason)
+{
+	UPortalisUnitComponent::OnInteract.Remove(InteractHandle);
+	if (Look)
+	{
+		Look->Destroy();
+	}
+	Super::EndPlay(Reason);
+}
+
+void APortalisNpc::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+
+	// Haut der Völker auf die nachgeladene Figur legen (Material mit Parametern Glut/RissFarbe/HautFarbe)
+	if (Skin != EPortalisNpcSkin::Normal && SkinChecks < 5)
+	{
+		++SkinChecks;
+		UMaterialInterface* Base = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Portalis/Materialien/M_Portalis_Ezhari_Haut.M_Portalis_Ezhari_Haut"));
+		if (Base)
+		{
+			UMaterialInstanceDynamic* MID = UMaterialInstanceDynamic::Create(Base, this);
+			const bool bFrost = Skin == EPortalisNpcSkin::Rhimen;
+			MID->SetScalarParameterValue(TEXT("Glut"), bFrost ? 5.f : 1.5f);
+			MID->SetVectorParameterValue(TEXT("RissFarbe"), bFrost ? FLinearColor(0.7f, 0.92f, 1.f) : FLinearColor(0.5f, 0.95f, 0.35f));
+			MID->SetVectorParameterValue(TEXT("HautFarbe"), bFrost ? FLinearColor(0.46f, 0.6f, 0.74f) : FLinearColor(0.16f, 0.13f, 0.07f));
+			TArray<USkeletalMeshComponent*> Meshes;
+			if (Look)
+			{
+				Look->GetComponents(Meshes);
+			}
+			else
+			{
+				Meshes.Add(Driver);
+			}
+			for (USkeletalMeshComponent* M : Meshes)
+			{
+				for (int32 i = 0; i < M->GetNumMaterials(); ++i)
+				{
+					M->SetMaterial(i, MID);
+				}
+			}
+		}
+	}
+
+	// Zum Spieler drehen, wenn er nah ist; sonst zurück in die Ausgangsrichtung
+	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	const APawn* Player = PC ? PC->GetPawn() : nullptr;
+	float GoalYaw = HomeYaw;
+	if (Player && FVector::Dist2D(Player->GetActorLocation(), GetActorLocation()) < 700.f)
+	{
+		GoalYaw = (Player->GetActorLocation() - GetActorLocation()).GetSafeNormal2D().Rotation().Yaw;
+	}
+	const FRotator Now = GetActorRotation();
+	SetActorRotation(FMath::RInterpTo(Now, FRotator(0.f, GoalYaw, 0.f), DeltaSeconds, 3.f));
+}
+
+void APortalisNpc::OnInteract(UPortalisUnitComponent* Who, APawn* Player)
+{
+	if (Who != Unit || Lines.Num() == 0)
+	{
+		return;
+	}
+	if (UPortalisHUDSubsystem* Hud = GetWorld()->GetSubsystem<UPortalisHUDSubsystem>())
+	{
+		Hud->AddFloatingText(Unit, Lines[NextLine % Lines.Num()], FLinearColor(1.f, 0.93f, 0.75f));
+	}
+	++NextLine;
+}
+
+#undef LOCTEXT_NAMESPACE

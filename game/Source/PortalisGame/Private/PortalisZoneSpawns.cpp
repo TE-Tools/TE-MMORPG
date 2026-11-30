@@ -1,6 +1,7 @@
 #include "PortalisZoneSpawns.h"
 #include "PortalisLog.h"
 #include "PortalisMonster.h"
+#include "PortalisNpc.h"
 #include "PortalisPortal.h"
 
 #include "Engine/World.h"
@@ -41,7 +42,8 @@ void UPortalisZoneSpawnSubsystem::Tick(float DeltaTime)
 FVector UPortalisZoneSpawnSubsystem::Ground(const FVector& Where) const
 {
 	FHitResult Hit;
-	if (GetWorld()->LineTraceSingleByChannel(Hit, Where + FVector(0, 0, 5000), Where - FVector(0, 0, 8000), ECC_WorldStatic))
+	// von 600 m Höhe aus (PC 2): Lager auf dem Gletscher im Frostkamm liegen über 100 m hoch; Decken der Instanzen haben keine Kollision
+	if (GetWorld()->LineTraceSingleByChannel(Hit, Where + FVector(0, 0, 60000), Where - FVector(0, 0, 60000), ECC_WorldStatic))
 	{
 		return Hit.Location;
 	}
@@ -129,6 +131,19 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			LOCTEXT("Ylva", "Ylva Frostkreis"), LOCTEXT("YlvaTitel", "Kreismagierin der Galerie"),
 			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Quinn.BP_Quinn_C"), false,
 			TEXT("Falkenrast"), LOCTEXT("FalkenrastF", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.55f, 0.82f, 1.f));
+		// Figuren aus content-data/npcs (Zone velmhir/frostkamm) – sprechen ihre Begrüßung und Gerüchte (PortalisNpc.cpp)
+		{
+			const TCHAR* Quinn = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Quinn.BP_Quinn_C");
+			const TCHAR* Twinblast = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C");
+			const TCHAR* Kellan = TEXT("/Game/MetaHumans/Kellan/BP_Kellan.BP_Kellan_C");
+			UWorld* W = GetWorld();
+			APortalisNpc::SpawnAt(W, TEXT("eisweberin-neyla"), FVector2D(-168.f, 8.f), 0.f, Quinn, EPortalisNpcSkin::Rhimen);         // vor der Halle des Stillen Frosts
+			APortalisNpc::SpawnAt(W, TEXT("brann-kaltschmied"), FVector2D(-60.f, -104.f), 90.f, Twinblast, EPortalisNpcSkin::Rhimen); // Schmiede
+			APortalisNpc::SpawnAt(W, TEXT("joren-eisbruch"), FVector2D(292.f, 36.f), 190.f, Twinblast, EPortalisNpcSkin::Rhimen);     // Seetor
+			APortalisNpc::SpawnAt(W, TEXT("silja-reifhand"), FVector2D(-395.f, -375.f), 40.f, Quinn, EPortalisNpcSkin::Rhimen);       // Rand des Frostwalds
+			APortalisNpc::SpawnAt(W, TEXT("torvik-spaltengaenger"), FVector2D(-32.f, 532.f), -100.f, Twinblast, EPortalisNpcSkin::Rhimen); // Expedition
+			APortalisNpc::SpawnAt(W, TEXT("oswin-haller"), FVector2D(398.f, -425.f), 60.f, Kellan, EPortalisNpcSkin::Normal);          // Lager der Fremden
+		}
 		if (bMonsters)
 		{
 			// Questorte aus docs/design/STARTGEBIETE.md (Meter, Mitte = Velmhir-Mitte); Stufen steigen vom Tal zum Gletscher
@@ -162,6 +177,17 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			LOCTEXT("Lisan", "Lisan Blattkreis"), LOCTEXT("LisanTitel", "Kreismagier der oberen Ebene"),
 			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C"), false,
 			TEXT("Falkenrast"), LOCTEXT("FalkenrastN", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.5f, 0.95f, 0.45f));
+		// Figuren aus content-data/npcs (Zone lethwyn/gruenschleier)
+		{
+			const TCHAR* Quinn = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Quinn.BP_Quinn_C");
+			const TCHAR* Twinblast = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C");
+			const TCHAR* Kellan = TEXT("/Game/MetaHumans/Kellan/BP_Kellan.BP_Kellan_C");
+			UWorld* W = GetWorld();
+			APortalisNpc::SpawnAt(W, TEXT("wurzelsprecher-tahren"), FVector2D(6.f, 12.f), -90.f, Twinblast, EPortalisNpcSkin::Velthari); // an der Quelle
+			APortalisNpc::SpawnAt(W, TEXT("kerron-pilzhand"), FVector2D(-22.f, 24.f), -60.f, Twinblast, EPortalisNpcSkin::Velthari);      // Heiler am Platz
+			APortalisNpc::SpawnAt(W, TEXT("aelin-moosweg"), FVector2D(-468.f, 12.f), 0.f, Quinn, EPortalisNpcSkin::Velthari);            // Lichtung der Blüten
+			APortalisNpc::SpawnAt(W, TEXT("brom-hollerbach"), FVector2D(806.f, 94.f), 180.f, Kellan, EPortalisNpcSkin::Normal);          // Händlerlichtung
+		}
 		if (bMonsters)
 		{
 			// Orte und Anzahl aus content-data/spawns (Meter, Mitte = Lethwyn); Stufen steigen mit der Entfernung
