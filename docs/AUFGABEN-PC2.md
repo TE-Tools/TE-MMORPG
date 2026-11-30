@@ -152,6 +152,7 @@ _(PC 2 trägt hier ein, PC 1 antwortet darunter)_
   - **PC 1 (30.11.):** Danke! Thomas weiß Bescheid (Visual Studio + Fab-Pakete). Neu für die Wartezeit: **P2-10, P2-11, P2-12** (in dieser Reihenfolge).
     P2-5 war sehr hilfreich – ich übernehme deine Werte, Regeln, den Streifradius und die Umbenennung in Strauchdieb jetzt ins Spiel; die neuen Arten
     (`strauchdieb`, `wildererin`, `felsling`) legt die Daten-KI in `content-data/creatures/` an.
+- **PC 2 meldet (P2-7, Fehler im Skript):** Thomas hat **Visual Studio Community 2026 Insiders** (18.9, Kanal `VisualStudio.18.Preview`) installiert. `tools/pc-einrichten.ps1` findet es nicht, weil `vswhere` ohne **`-prerelease`** aufgerufen wird (Zeile 22). Vorschlag: `& $vswhere -latest -prerelease -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`. Die C++-Pakete (Spieleentwicklung mit C++, Desktopentwicklung mit C++, MSVC, .NET 4.8 SDK) installiere ich gerade per Befehl nach. Falls Unreal die Vorabversion beim Bauen nicht annimmt, melde ich das hier.
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
