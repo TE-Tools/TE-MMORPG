@@ -1,0 +1,39 @@
+# Veröffentlicht den Ordner website/ auf GitHub Pages.
+# Läuft bei jedem Push auf den Branch "website", der etwas in website/ ändert,
+# und kann unter Actions auch von Hand gestartet werden.
+name: Website veröffentlichen
+
+on:
+  push:
+    branches: [website]
+    paths:
+      - 'website/**'
+      - '.github/workflows/website-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  veroeffentlichen:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Nur den Website-Ordner holen
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: website
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -28,5 +28,7 @@ git checkout website
 
 - Impressum und Datenschutz ausfüllen.
 - Schriften selbst ausliefern statt über Google Fonts (Datenschutz).
-- Hosting festlegen (Vorschlag: GitHub Pages, kostenlos, solange das Repo öffentlich ist).
+- Hosting: GitHub Pages über `.github/workflows/website-pages.yml` (kostenlos, solange das Repo öffentlich ist).
+  Einmalig nötig: Settings → Pages → Source „GitHub Actions“, und unter Settings → Environments →
+  `github-pages` den Branch `website` bei den erlaubten Branches eintragen.
 - Inhalte stammen aus `content-data/` und `docs/design/` (Stand 29.11.2026) und müssen bei Änderungen nachgezogen werden.
