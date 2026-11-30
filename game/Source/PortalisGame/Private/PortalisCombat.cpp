@@ -6,6 +6,7 @@
 #include "PortalisHUD.h"
 
 #include "DefaultMovementSet/InstantMovementEffects/BasicInstantMovementEffects.h"
+#include "Brushes/SlateDynamicImageBrush.h"
 #include "Dom/JsonObject.h"
 #include "Engine/World.h"
 #include "Animation/AnimInstance.h"
@@ -220,6 +221,18 @@ void UPortalisCombatSubsystem::LoadAbilities()
 		else
 		{
 			UE_LOG(LogPortalis, Warning, TEXT("Fähigkeit %s: Datei fehlt in %s"), D.Id, *Dir);
+		}
+		// Symbolbild (P2-8): einmal laden, Slate hält die Textur danach im Speicher
+		const FString IconPath = FPaths::ConvertRelativePathToFull(FPaths::ProjectContentDir() / TEXT("Slate/Icons") / FString(D.Id) + TEXT(".png"));
+		if (FPaths::FileExists(IconPath))
+		{
+			// Dynamischer Pinsel: Slate lädt die Datei beim ersten Zeichnen (ein normaler FSlateImageBrush
+			// würde nur geladen, wenn er beim Start in einem Style registriert ist → sonst weiße Fläche)
+			A.Icon = MakeShared<FSlateDynamicImageBrush>(FName(*IconPath), FVector2D(128.f, 128.f));
+		}
+		else
+		{
+			UE_LOG(LogPortalis, Display, TEXT("Fähigkeit %s: kein Symbol (%s), zeige Zeichen"), D.Id, *IconPath);
 		}
 		Abilities.Add(A.Id, A);
 	}

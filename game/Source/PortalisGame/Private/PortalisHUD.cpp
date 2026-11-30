@@ -14,6 +14,7 @@
 #include "Misc/ConfigCacheIni.h"
 #include "Rendering/DrawElements.h"
 #include "Styling/CoreStyle.h"
+#include "Widgets/Images/SImage.h"
 #include "Widgets/Input/SButton.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SBox.h"
@@ -485,8 +486,20 @@ namespace
 						.HAlign(HAlign_Center).VAlign(VAlign_Center)
 						[
 							SNew(STextBlock).Font(Font(22)).ColorAndOpacity(FLinearColor(1.f, 0.96f, 0.85f))
-							.Text_Lambda([Ability]() { const FPortalisAbility* A = Ability(); return A ? FText::FromString(A->Glyph) : FText::GetEmpty(); })
+							.Text_Lambda([Ability]() { const FPortalisAbility* A = Ability(); return A && !A->Icon.IsValid() ? FText::FromString(A->Glyph) : FText::GetEmpty(); })
 						]
+					]
+					// Symbolbild (P2-8) über der Farbfläche; nicht nutzbar = abgedunkelt
+					+ SOverlay::Slot()
+					[
+						SNew(SImage)
+						.Image_Lambda([Ability]() -> const FSlateBrush* { const FPortalisAbility* A = Ability(); return A && A->Icon.IsValid() ? A->Icon.Get() : nullptr; })
+						.ColorAndOpacity_Lambda([Hud, Slot]()
+						{
+							UPortalisCombatSubsystem* C = Combat(Hud);
+							return FSlateColor(C && C->IsSlotUsable(Slot) ? FLinearColor::White : FLinearColor(0.38f, 0.38f, 0.45f, 1.f));
+						})
+						.Visibility_Lambda([Ability]() { const FPortalisAbility* A = Ability(); return A && A->Icon.IsValid() ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
 					]
 					// Glanz oben
 					+ SOverlay::Slot().VAlign(VAlign_Top)

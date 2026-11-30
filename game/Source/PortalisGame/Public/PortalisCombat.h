@@ -8,6 +8,7 @@ class APawn;
 class APlayerController;
 class UPortalisUnitComponent;
 class APortalisMonster;
+struct FSlateBrush;
 
 /** Eine Fähigkeit, wie sie die Leiste braucht (Grunddaten aus content-data/abilities/<id>.json). */
 struct FPortalisAbility
@@ -19,7 +20,9 @@ struct FPortalisAbility
 	float Cooldown = 0.f;
 	float Cost = 0.f;
 	FLinearColor Color = FLinearColor(0.55f, 0.4f, 0.22f);
-	FString Glyph;   // Zeichen auf dem Knopf, bis es echte Symbole gibt
+	FString Glyph;   // Zeichen auf dem Knopf, falls es kein Symbolbild gibt
+	/** Symbol aus Content/Slate/Icons/<id>.png (P2-3), einmal geladen; leer = Zeichen zeigen. */
+	TSharedPtr<FSlateBrush> Icon;
 };
 
 /**
