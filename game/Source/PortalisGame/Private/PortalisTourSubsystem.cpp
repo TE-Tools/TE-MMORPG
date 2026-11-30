@@ -62,6 +62,11 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		{TEXT("18_dauerlauf"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 		{TEXT("19_kampf"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 		{TEXT("20_oberflaeche_anpassen"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
+		{TEXT("21_waffe_a"), FVector(-190, -90, 140), FRotator::ZeroRotator, true, 10.0f},
+		{TEXT("21_waffe_b"), FVector(-190, -90, 140), FRotator::ZeroRotator, true, 10.0f},
+		{TEXT("21_waffe_c"), FVector(-190, -90, 140), FRotator::ZeroRotator, true, 10.0f},
+		{TEXT("21_waffe_d"), FVector(-190, -90, 140), FRotator::ZeroRotator, true, 10.0f},
+		{TEXT("22_schlag"), FVector(160, -260, 140), FRotator::ZeroRotator, true, 10.0f},
 	};
 	// -PortalisTourNur=18+19 macht nur die Bilder, deren Name so beginnt (schneller Test)
 	FString Only;
@@ -104,6 +109,17 @@ void UPortalisTourSubsystem::BeginShot()
 		return;
 	}
 	const FShot& Shot = Shots[ShotIndex];
+	bShotActionDone = false;
+	if (Shot.Name.StartsWith(TEXT("21_waffe_")))
+	{
+		// Haltung des Schwerts ausprobieren
+		const TCHAR* Rots[] = {TEXT("90,0,0"), TEXT("-90,0,0"), TEXT("0,0,90"), TEXT("0,0,-90")};
+		const int32 Index = FMath::Clamp(int32(Shot.Name[Shot.Name.Len() - 1] - TEXT('a')), 0, 3);
+		if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("portalis.WaffeDrehung")))
+		{
+			V->Set(Rots[Index], ECVF_SetByCode);
+		}
+	}
 	if (Shot.Hours >= 0.f)
 	{
 		if (UPortalisDayNightSubsystem* DN = World->GetSubsystem<UPortalisDayNightSubsystem>())
@@ -246,6 +262,13 @@ bool UPortalisTourSubsystem::Tick(float DeltaSeconds)
 		}
 		break;
 	case EPhase::Positioning:
+		if (Shots[ShotIndex].Name.StartsWith(TEXT("22_")) && PhaseTime > PositionSeconds - 0.45 && !bShotActionDone)
+		{
+			// Felsenhieb mitten in der Bewegung fotografieren
+			bShotActionDone = true;
+			GEngine->Exec(GetWorld(), TEXT("portalis.NaechsterGegner"));
+			GEngine->Exec(GetWorld(), TEXT("portalis.Taste 1"));
+		}
 		if (Shots[ShotIndex].Name.StartsWith(TEXT("19_")) && PhaseTime > PositionSeconds - 0.5 && !bShotActionDone)
 		{
 			// Erdstoß kurz vor dem Bild auslösen, damit Effekt und Brocken zu sehen sind

@@ -6,6 +6,9 @@
 #include "PortalisUnit.generated.h"
 
 class UStaticMeshComponent;
+class UCapsuleComponent;
+class USkeletalMeshComponent;
+class UAnimSequenceBase;
 class UPortalisUnitComponent;
 
 /** Schaden (Betrag > 0) oder Heilung (Betrag < 0) an einer Einheit – für schwebende Kampfzahlen. */
@@ -72,4 +75,49 @@ public:
 	TObjectPtr<UStaticMeshComponent> Arms;
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<UPortalisUnitComponent> Unit;
+};
+
+/**
+ * Menschlicher Gegner („Bandit“): MetaHuman Kellan aus dem Game Animation Sample.
+ * Eine unsichtbare Puppe (UEFN-Mannequin) spielt die Animationen ab, Kellan übernimmt sie per Umrechnung
+ * (ABP_GenericRetarget, Quelle = Bauteil, an dem Kellan hängt).
+ * Zustände: steht – taumelt bei Treffern – fällt beim Tod um – steht nach 12 s wieder auf.
+ * Greift noch nicht an (kommt mit den Monstern).
+ */
+UCLASS()
+class PORTALISGAME_API APortalisHumanEnemy : public AActor
+{
+	GENERATED_BODY()
+
+public:
+	APortalisHumanEnemy();
+	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
+	virtual void Tick(float DeltaSeconds) override;
+
+	UPROPERTY(VisibleAnywhere)
+	TObjectPtr<UCapsuleComponent> Capsule;
+	UPROPERTY(VisibleAnywhere)
+	TObjectPtr<USkeletalMeshComponent> Driver;
+	UPROPERTY(VisibleAnywhere)
+	TObjectPtr<UPortalisUnitComponent> Unit;
+
+private:
+	void OnDamage(UPortalisUnitComponent* Target, float Amount, bool bCritical);
+	void Play(UAnimSequenceBase* Anim, bool bLoop);
+
+	UPROPERTY(Transient)
+	TObjectPtr<AActor> Look;
+	UPROPERTY(Transient)
+	TObjectPtr<UAnimSequenceBase> IdleAnim;
+	UPROPERTY(Transient)
+	TObjectPtr<UAnimSequenceBase> HitAnim;
+	UPROPERTY(Transient)
+	TObjectPtr<UAnimSequenceBase> DeathAnim;
+
+	FDelegateHandle DamageHandle;
+	double BackToIdleAt = 0.0;
+	double RespawnAt = 0.0;
+	bool bDead = false;
+	float SpawnYaw = 0.f;
 };

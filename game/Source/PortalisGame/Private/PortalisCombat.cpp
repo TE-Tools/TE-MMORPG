@@ -7,6 +7,9 @@
 #include "DefaultMovementSet/InstantMovementEffects/BasicInstantMovementEffects.h"
 #include "Dom/JsonObject.h"
 #include "Engine/World.h"
+#include "Animation/AnimInstance.h"
+#include "Animation/AnimMontage.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "Engine/GameViewportClient.h"
 #include "Materials/MaterialInterface.h"
 #include "EngineUtils.h"
@@ -33,6 +36,7 @@
 
 namespace
 {
+	TAutoConsoleVariable<FString> CVarWeaponRot(TEXT("portalis.WaffeDrehung"), TEXT("0,0,90"), TEXT("Test: Drehung des Schwerts in der Hand (Pitch,Yaw,Roll)"));
 	TAutoConsoleVariable<bool> CVarDummies(TEXT("portalis.Uebungspuppen"), true, TEXT("Übungspuppen vor dem Spieler aufstellen"));
 	const TCHAR* BarSection = TEXT("Portalis.Leiste");
 	// Effekte schon beim Start laden, damit sie beim ersten Einsatz sofort fertig sind
@@ -299,6 +303,66 @@ void UPortalisCombatSubsystem::EnsurePlayerUnit(APawn* Pawn)
 		U->RegisterComponent();
 	}
 	PlayerUnit = U;
+	EquipWeapon(Pawn);
+}
+
+void UPortalisCombatSubsystem::EquipWeapon(APawn* Pawn)
+{
+	if (Weapon.IsValid() && Weapon->GetOwner() == Pawn)
+	{
+		return;
+	}
+	UStaticMesh* Sword = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/FreeMeleeWeaps/Static_Meshes/SM_Sword.SM_Sword"));
+	USkeletalMeshComponent* Body = nullptr;
+	TArray<USkeletalMeshComponent*> Meshes;
+	Pawn->GetComponents(Meshes);
+	for (USkeletalMeshComponent* M : Meshes)
+	{
+		if (M->DoesSocketExist(TEXT("weapon_r")) || M->DoesSocketExist(TEXT("hand_r")))
+		{
+			Body = M;
+			if (M->IsVisible())
+			{
+				break;
+			}
+		}
+	}
+	if (!Sword || !Body)
+	{
+		UE_LOG(LogPortalis, Warning, TEXT("Waffe: %s"), !Sword ? TEXT("SM_Sword fehlt") : TEXT("keine Hand gefunden"));
+		return;
+	}
+	UStaticMeshComponent* W = NewObject<UStaticMeshComponent>(Pawn, TEXT("PortalisSchwert"));
+	W->SetStaticMesh(Sword);
+	W->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	W->SetupAttachment(Body, Body->DoesSocketExist(TEXT("weapon_r")) ? FName(TEXT("weapon_r")) : FName(TEXT("hand_r")));
+	W->RegisterComponent();
+	Weapon = W;
+	UE_LOG(LogPortalis, Display, TEXT("Schwert an %s (%s)"), *Body->GetName(), *W->GetAttachSocketName().ToString());
+}
+
+float UPortalisCombatSubsystem::PlayMontage(AActor* Actor, const TCHAR* Path, float Rate)
+{
+	UAnimMontage* Montage = LoadObject<UAnimMontage>(nullptr, Path);
+	if (!Actor || !Montage)
+	{
+		UE_LOG(LogPortalis, Warning, TEXT("Animation fehlt: %s"), Path);
+		return 0.f;
+	}
+	TArray<USkeletalMeshComponent*> Meshes;
+	Actor->GetComponents(Meshes);
+	for (USkeletalMeshComponent* M : Meshes)
+	{
+		if (UAnimInstance* Anim = M->GetAnimInstance())
+		{
+			const float Len = Anim->Montage_Play(Montage, Rate);
+			if (Len > 0.f)
+			{
+				return Len;
+			}
+		}
+	}
+	return 0.f;
 }
 
 void UPortalisCombatSubsystem::SpawnDummies(APawn* Pawn)
@@ -311,7 +375,7 @@ void UPortalisCombatSubsystem::SpawnDummies(APawn* Pawn)
 	// Drei Puppen nah (Felsenhieb, Erdstoß), eine weiter weg (Ansturm braucht 8–25 m)
 	const FVector Base = Pawn->GetActorLocation();
 	const FRotator Yaw(0.f, Pawn->GetActorRotation().Yaw, 0.f);
-	const FVector Offsets[] = {FVector(330, -170, 0), FVector(360, 170, 0), FVector(300, 0, 0), FVector(1500, 300, 0)};
+	const FVector Offsets[] = {FVector(330, -220, 0), FVector(360, 220, 0), FVector(320, 0, 0), FVector(1500, 300, 0)};
 	for (const FVector& O : Offsets)
 	{
 		FVector L = Base + Yaw.RotateVector(O);
@@ -322,7 +386,16 @@ void UPortalisCombatSubsystem::SpawnDummies(APawn* Pawn)
 		}
 		FActorSpawnParameters Params;
 		Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
-		GetWorld()->SpawnActor<APortalisTrainingDummy>(L + FVector(0, 0, 80.f), FRotator(0.f, Yaw.Yaw + 180.f, 0.f), Params);
+		// Mitte und ferne Stelle: Banditen (Menschen), die beiden seitlichen: Übungspuppen
+		const bool bHuman = O.Y == 0.f || O.X > 1000.f;
+		if (bHuman)
+		{
+			GetWorld()->SpawnActor<APortalisHumanEnemy>(L + FVector(0, 0, 92.f), FRotator(0.f, Yaw.Yaw + 180.f, 0.f), Params);
+		}
+		else
+		{
+			GetWorld()->SpawnActor<APortalisTrainingDummy>(L + FVector(0, 0, 80.f), FRotator(0.f, Yaw.Yaw + 180.f, 0.f), Params);
+		}
 	}
 	UE_LOG(LogPortalis, Display, TEXT("Übungspuppen aufgestellt"));
 }
@@ -352,6 +425,18 @@ void UPortalisCombatSubsystem::Tick(float DeltaTime)
 	}
 	UpdateCharge(DeltaTime);
 	UpdateSelectionRing();
+	if (UStaticMeshComponent* W = Weapon.Get())
+	{
+		// Ruhe: Klinge nach vorn (Haltung aus portalis.WaffeDrehung); beim Schlag in Stoßrichtung drehen
+		TArray<FString> R;
+		CVarWeaponRot.GetValueOnGameThread().ParseIntoArray(R, TEXT(","));
+		const FRotator Idle = R.Num() == 3 ? FRotator(FCString::Atof(*R[0]), FCString::Atof(*R[1]), FCString::Atof(*R[2])) : FRotator(0, 0, 90);
+		const USkeletalMeshComponent* Body = Cast<USkeletalMeshComponent>(W->GetAttachParent());
+		const UAnimInstance* Anim = Body ? Body->GetAnimInstance() : nullptr;
+		const bool bAttacking = Anim && Anim->IsAnyMontagePlaying();
+		const FRotator Goal = bAttacking ? FRotator::ZeroRotator : Idle;
+		W->SetRelativeRotation(FMath::RInterpTo(W->GetRelativeRotation(), Goal, DeltaTime, bAttacking ? 18.f : 6.f));
+	}
 	if (!bCursorsReady)
 	{
 		SetupCursors();
@@ -689,6 +774,7 @@ void UPortalisCombatSubsystem::DoFelsenhieb()
 {
 	UPortalisUnitComponent* T = Target.Get();
 	AActor* Me = PlayerUnit->GetOwner();
+	PlayMontage(Me, TEXT("/Game/Characters/UEFN_Mannequin/Animations/Interactions/Takedowns/AM_M_relaxed_takedown_stand_F_A.AM_M_relaxed_takedown_stand_F_A"), 1.3f);
 	const bool bCrit = FMath::FRand() < 0.1f;
 	T->ApplyDamage((WeaponDamage() + 3.f) * (bCrit ? 2.f : 1.f), bCrit);
 	PlayerUnit->AddResource(10.f);
@@ -696,7 +782,7 @@ void UPortalisCombatSubsystem::DoFelsenhieb()
 	const FVector To = T->GetOwner()->GetActorLocation();
 	const FRotator Facing = (To - From).GetSafeNormal2D().Rotation();
 	// Erd-Stil (E50): Hieb mit Ocker-Funken und Staub, Steinsplitter am Ziel
-	SpawnEarthEffect(TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Slash.NS_Free_Magic_Slash"), FMath::Lerp(From, To, 0.55f) + FVector(0, 0, 30), Facing, 0.7f);
+	SpawnEarthEffect(TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Slash.NS_Free_Magic_Slash"), FMath::Lerp(From, To, 0.55f) + FVector(0, 0, 30), Facing, 0.35f);
 	SpawnEarthEffect(TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Hit1.NS_Free_Magic_Hit1"), To + FVector(0, 0, 40), Facing, 0.5f);
 	SpawnDebris(GroundBelow(To, T->GetOwner()), 5, 45.f, 380.f);
 }
@@ -737,6 +823,7 @@ void UPortalisCombatSubsystem::UpdateCharge(float DeltaTime)
 		T->StunnedUntil = Now(this) + 1.0;
 		T->ApplyDamage(0.f);
 		PlayerUnit->AddResource(15.f);
+		PlayMontage(Me, TEXT("/Game/Characters/UEFN_Mannequin/Animations/Interactions/Tackle/AM_M_relaxed_ragdoll_tackle_run_F_Rfoot_A.AM_M_relaxed_ragdoll_tackle_run_F_Rfoot_A"), 1.2f);
 		SpawnEarthEffect(TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Hit2.NS_Free_Magic_Hit2"), Goal + FVector(0, 0, 30), FRotator::ZeroRotator, 0.7f);
 		SpawnDebris(GroundBelow(Goal, T->GetOwner()), 8, 90.f, 420.f); // Bodenriss am Ziel
 		return;
@@ -776,6 +863,7 @@ void UPortalisCombatSubsystem::DoErdstoss()
 {
 	AActor* Me = PlayerUnit->GetOwner();
 	const FVector Center = Me->GetActorLocation();
+	PlayMontage(Me, TEXT("/Game/Characters/UEFN_Mannequin/Animations/Interactions/Shoves/AM_M_relaxed_ragdoll_shove_stand_F_A.AM_M_relaxed_ragdoll_shove_stand_F_A"), 1.4f);
 	int32 Hits = 0;
 	for (TObjectIterator<UPortalisUnitComponent> It; It && Hits < 8; ++It)
 	{

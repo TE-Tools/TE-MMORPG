@@ -69,6 +69,9 @@ private:
 	void UpdateCharge(float DeltaTime);
 	void UpdateSelectionRing();
 	void SetupCursors();
+	void EquipWeapon(APawn* Pawn);
+	/** Spielt eine Animationsmontage auf der Figur ab (Rückgabe: Länge in s, 0 = fehlgeschlagen). */
+	float PlayMontage(AActor* Actor, const TCHAR* Path, float Rate = 1.f);
 	void Error(const FText& Text);
 	bool CheckTarget(float MinRange, float MaxRange);
 	void SpawnEffect(const TCHAR* Path, const FVector& Location, const FRotator& Rotation, float Scale = 1.f);
@@ -94,6 +97,7 @@ private:
 	TWeakObjectPtr<UPortalisUnitComponent> Target;
 	bool bDummiesSpawned = false;
 	bool bCursorsReady = false;
+	TWeakObjectPtr<UStaticMeshComponent> Weapon;
 	TWeakObjectPtr<AActor> Ring;
 	UPROPERTY(Transient)
 	TObjectPtr<class UMaterialInstanceDynamic> RingMaterial;

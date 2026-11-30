@@ -1,6 +1,14 @@
 #include "PortalisUnit.h"
 
 #include "Components/StaticMeshComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Animation/AnimSequenceBase.h"
+#include "Engine/SkeletalMesh.h"
+#include "GameFramework/PlayerController.h"
+#include "GameFramework/Pawn.h"
+#include "Misc/Paths.h"
+#include "PortalisLog.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "Materials/MaterialInstanceDynamic.h"
@@ -129,6 +137,147 @@ void APortalisTrainingDummy::BeginPlay()
 	Tint(Body, FLinearColor(0.16f, 0.09f, 0.04f));  // dunkles Holz
 	Tint(Arms, FLinearColor(0.2f, 0.12f, 0.05f));
 	Tint(Head, FLinearColor(0.55f, 0.43f, 0.18f));  // Stroh
+}
+
+// ---------------------------------------------------------------------------------------------
+
+namespace
+{
+	const TCHAR* AnimBase = TEXT("/Game/Characters/UEFN_Mannequin/Animations/");
+
+	UAnimSequenceBase* LoadAnim(const FString& Relative)
+	{
+		const FString Name = FPaths::GetBaseFilename(Relative);
+		return LoadObject<UAnimSequenceBase>(nullptr, *(FString(AnimBase) + Relative + TEXT(".") + Name));
+	}
+}
+
+APortalisHumanEnemy::APortalisHumanEnemy()
+{
+	PrimaryActorTick.bCanEverTick = true;
+	Capsule = CreateDefaultSubobject<UCapsuleComponent>(TEXT("Kapsel"));
+	Capsule->InitCapsuleSize(38.f, 90.f);
+	Capsule->SetCollisionProfileName(TEXT("BlockAllDynamic"));
+	RootComponent = Capsule;
+
+	static ConstructorHelpers::FObjectFinder<USkeletalMesh> Mannequin(TEXT("/Game/Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin.SKM_UEFN_Mannequin"));
+	Driver = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("Puppe"));
+	Driver->SetupAttachment(Capsule);
+	Driver->SetSkeletalMesh(Mannequin.Object);
+	Driver->SetRelativeLocationAndRotation(FVector(0, 0, -90.f), FRotator(0, -90.f, 0));
+	Driver->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Driver->SetHiddenInGame(true);                      // nur Bewegungsquelle, Kellan ist sichtbar
+	Driver->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+
+	Unit = CreateDefaultSubobject<UPortalisUnitComponent>(TEXT("Einheit"));
+	Unit->DisplayName = LOCTEXT("Bandit", "Bandit");
+	Unit->Level = 2;
+	Unit->MaxHealth = Unit->Health = 180.f;
+	Unit->bHostile = true;
+	Unit->HeightCm = 185.f;
+}
+
+void APortalisHumanEnemy::BeginPlay()
+{
+	Super::BeginPlay();
+	SpawnYaw = GetActorRotation().Yaw;
+	IdleAnim = LoadAnim(TEXT("Idle/M_Neutral_Stand_Idle_Loop"));
+	HitAnim = LoadAnim(TEXT("Interactions/Shoves/M_relaxed_ragdoll_shove_stand_F_V_"));
+	DeathAnim = LoadAnim(TEXT("Interactions/Takedowns/M_relaxed_takedown_stand_F_V_"));
+	Play(IdleAnim, true);
+
+	if (UClass* KellanClass = LoadClass<AActor>(nullptr, TEXT("/Game/MetaHumans/Kellan/BP_Kellan.BP_Kellan_C")))
+	{
+		FActorSpawnParameters P;
+		P.Owner = this;
+		P.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		Look = GetWorld()->SpawnActor<AActor>(KellanClass, Driver->GetComponentTransform(), P);
+		if (Look)
+		{
+			Look->AttachToComponent(Driver, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+			Look->SetActorEnableCollision(false);
+		}
+	}
+	else
+	{
+		Driver->SetHiddenInGame(false); // ohne Kellan wenigstens die Puppe zeigen
+		UE_LOG(LogPortalis, Warning, TEXT("Bandit: BP_Kellan fehlt"));
+	}
+	DamageHandle = UPortalisUnitComponent::OnDamage.AddUObject(this, &APortalisHumanEnemy::OnDamage);
+}
+
+void APortalisHumanEnemy::EndPlay(const EEndPlayReason::Type Reason)
+{
+	UPortalisUnitComponent::OnDamage.Remove(DamageHandle);
+	if (Look)
+	{
+		Look->Destroy();
+	}
+	Super::EndPlay(Reason);
+}
+
+void APortalisHumanEnemy::Play(UAnimSequenceBase* Anim, bool bLoop)
+{
+	if (Anim)
+	{
+		Driver->PlayAnimation(Anim, bLoop);
+	}
+}
+
+void APortalisHumanEnemy::OnDamage(UPortalisUnitComponent* Target, float Amount, bool bCritical)
+{
+	if (Target != Unit || bDead)
+	{
+		return;
+	}
+	const double Now = GetWorld()->GetTimeSeconds();
+	if (!Unit->IsAlive())
+	{
+		bDead = true;
+		RespawnAt = Now + 12.0;
+		Play(DeathAnim, false);
+		Capsule->SetCollisionResponseToChannel(ECC_Pawn, ECR_Ignore);
+		return;
+	}
+	if (HitAnim && Now > BackToIdleAt - 0.4)
+	{
+		Play(HitAnim, false);
+		BackToIdleAt = Now + FMath::Min(HitAnim->GetPlayLength(), 1.3f);
+	}
+}
+
+void APortalisHumanEnemy::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	const double Now = GetWorld()->GetTimeSeconds();
+	if (bDead)
+	{
+		if (Now > RespawnAt)
+		{
+			bDead = false;
+			Unit->Health = Unit->MaxHealth;
+			Unit->StunnedUntil = Unit->SlowedUntil = 0.0;
+			Capsule->SetCollisionResponseToChannel(ECC_Pawn, ECR_Block);
+			SetActorRotation(FRotator(0.f, SpawnYaw, 0.f));
+			Play(IdleAnim, true);
+		}
+		return;
+	}
+	if (BackToIdleAt > 0.0 && Now > BackToIdleAt)
+	{
+		BackToIdleAt = 0.0;
+		Play(IdleAnim, true);
+	}
+	// Im Kampf zum Spieler drehen
+	if (Unit->IsInCombat())
+	{
+		const APlayerController* PC = GetWorld()->GetFirstPlayerController();
+		if (const APawn* Pawn = PC ? PC->GetPawn() : nullptr)
+		{
+			const float Yaw = (Pawn->GetActorLocation() - GetActorLocation()).Rotation().Yaw;
+			SetActorRotation(FMath::RInterpTo(GetActorRotation(), FRotator(0.f, Yaw, 0.f), DeltaSeconds, 4.f));
+		}
+	}
 }
 
 #undef LOCTEXT_NAMESPACE
