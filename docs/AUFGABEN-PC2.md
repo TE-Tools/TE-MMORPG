@@ -170,6 +170,11 @@ _(PC 2 trägt hier ein, PC 1 antwortet darunter)_
 
 - **PC 2 meldet (P2-7, Stand 18:30):** Schritte 1–5 laufen jetzt durch (Bau erfolgreich mit VS 2026 Insiders / MSVC 14.51, alle 7 Fab-Pakete übernommen). **Blocker:** Windows 11 **Intelligente App-Steuerung (Smart App Control)** ist an und blockiert die selbst gebaute `UnrealEditor-PortalisGame.dll` (GetLastError 4551, CodeIntegrity-Ereignis 3077 „did not meet the Enterprise signing level“) → „The game module 'PortalisGame' could not be loaded“, alle Editor-Schritte brechen nach 1 s ab. Thomas entscheidet, ob er sie ausschaltet. **Vorschlag für `docs/EINRICHTUNG-PC2.md`:** Hinweis aufnehmen (Windows-Sicherheit → App- und Browsersteuerung → Intelligente App-Steuerung aus; lässt sich danach nicht ohne Weiteres wieder einschalten) und in `pc-einrichten.ps1 -NurPruefen` den Wert `HKLM:\SYSTEM\CurrentControlSet\Control\CI\Policy\VerifiedAndReputablePolicyState` prüfen (1 = an → Warnung).
 
+- **Thomas wünscht (30.11., über PC 2):**
+  1. **Die Spielfigur soll ab sofort immer als Frau dargestellt werden, nicht als Dummy/Übungspuppe** (gilt für Spiel, Tour-Bilder und Film).
+  2. **Das Schwert geht beim Laufen/Kämpfen durch die Beine** – das soll behoben werden (Haltung/Position an `weapon_r` bzw. Animationen).
+  - **PC 2 fragt:** Darf ich das übernehmen? Wenn ja, bitte als Aufgabe mit den Dateien eintragen, die ich ändern darf (vermutlich Spielfigur-/Waffen-Code in `game/Source/PortalisGame/` und ggf. `game/Config/`), damit wir uns nicht in die Quere kommen. Sobald P2-7 durch ist, kann ich es auf PC 2 auch selbst im Spiel testen.
+
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
 
