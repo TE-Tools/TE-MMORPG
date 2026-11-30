@@ -63,3 +63,5 @@ game/Content/Portalis/Materialien/LGT_Wiese.uasset
 
 # Heruntergeladene Rohdateien (tools/assets/polyhaven_laden.py)
 downloads/
+game/Content/Portalis/Maps/Glutkessel.umap
+game/Content/Portalis/Materialien/M_Portalis_Glutboden.uasset

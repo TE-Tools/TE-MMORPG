@@ -16,6 +16,10 @@
 #include "Styling/CoreStyle.h"
 #include "Widgets/Images/SImage.h"
 #include "Widgets/Input/SButton.h"
+#include "ImageUtils.h"
+#include "Engine/Texture2D.h"
+#include "Misc/Paths.h"
+#include "Widgets/Images/SImage.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/Layout/SDPIScaler.h"
@@ -30,6 +34,7 @@
 #define LOCTEXT_NAMESPACE "PortalisHUD"
 
 bool UPortalisHUDSubsystem::bEditing = false;
+bool UPortalisHUDSubsystem::bMapOpen = false;
 
 namespace
 {
@@ -691,6 +696,75 @@ void UPortalisHUDSubsystem::RebuildActionBar()
 		[ Grid ]);
 }
 
+// Weltkarte Vaelmar (docs/bilder/weltkarte.png, P2-13) mit „Du bist hier“ (Lage aus docs/bilder/weltkarte_orte.json)
+TSharedRef<SWidget> UPortalisHUDSubsystem::MakeMapWindow()
+{
+	TWeakObjectPtr<UPortalisHUDSubsystem> Weak(this);
+	const FString File = FPaths::ProjectContentDir() / TEXT("Slate/Karte/weltkarte.png");
+	MapTexture = FImageUtils::ImportFileAsTexture2D(File);
+	MapBrush = MakeShared<FSlateBrush>();
+	if (MapTexture)
+	{
+		MapBrush->SetResourceObject(MapTexture);
+		MapBrush->ImageSize = FVector2D(MapTexture->GetSizeX(), MapTexture->GetSizeY());
+	}
+	else
+	{
+		UE_LOG(LogPortalis, Warning, TEXT("Weltkarte nicht gefunden: %s"), *File);
+	}
+	const FString Map = GetWorld()->GetMapName();
+	const bool bFire = Map.Contains(TEXT("Glutkessel"));
+	const FVector2D Here = bFire ? FVector2D(0.525, 0.82) : FVector2D(0.225, 0.585);   // Asharra bzw. Falkenrast
+	const FText Zone = bFire ? LOCTEXT("ZoneGlut", "Der Glutkessel – Asharra") : LOCTEXT("ZoneFalk", "Falkenrast");
+	auto MapSize = [Weak]() { const float W = Weak.IsValid() ? FMath::Min(Weak->CanvasSize().X * 0.78f, Weak->CanvasSize().Y * 0.8f * 16.f / 9.f) : 1280.f; return FVector2D(W, W * 9.f / 16.f); };
+	return SNew(SBorder)
+		.Visibility_Lambda([]() { return bMapOpen ? EVisibility::Visible : EVisibility::Collapsed; })
+		.BorderImage(Round(PanelFill, 10.f, PanelEdge, 2.f))
+		.Padding(8.f)
+		[
+			SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight().Padding(6, 2, 6, 8)
+			[
+				SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().FillWidth(1.f)
+				[ SNew(STextBlock).Font(Font(16)).ColorAndOpacity(TextLight).Text(FText::Format(LOCTEXT("KarteTitel", "Vaelmar  ·  {0}"), Zone)) ]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+				[ SNew(STextBlock).Font(Font(11, false)).ColorAndOpacity(TextLight).Text(LOCTEXT("KarteHilfe", "M oder Esc: schließen")) ]
+			]
+			+ SVerticalBox::Slot().AutoHeight()
+			[
+				SNew(SBox)
+				.WidthOverride_Lambda([MapSize]() { return MapSize().X; })
+				.HeightOverride_Lambda([MapSize]() { return MapSize().Y; })
+				[
+					SNew(SOverlay)
+					+ SOverlay::Slot()[ SNew(SImage).Image(MapBrush.Get()) ]
+					// Markierung: pulsierender Ring und Beschriftung
+					+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top)
+					.Padding(TAttribute<FMargin>::CreateLambda([MapSize, Here]() { const FVector2D S = MapSize(); return FMargin(S.X * Here.X - 11.f, S.Y * Here.Y - 11.f, 0, 0); }))
+					[
+						SNew(SHorizontalBox)
+						+ SHorizontalBox::Slot().AutoWidth()
+						[
+							SNew(SBox).WidthOverride(22.f).HeightOverride(22.f)
+							[
+								SNew(SBorder)
+								.BorderImage(Round(FLinearColor(1.f, 0.85f, 0.2f), 11.f, FLinearColor(0.1f, 0.05f, 0.f), 2.f))
+								.ColorAndOpacity_Lambda([]() { const float P = 0.6f + 0.4f * FMath::Sin(FPlatformTime::Seconds() * 5.0); return FLinearColor(1, 1, 1, P); })
+								.BorderBackgroundColor_Lambda([]() { const float P = 0.6f + 0.4f * FMath::Sin(FPlatformTime::Seconds() * 5.0); return FLinearColor(1, 1, 1, P); })
+							]
+						]
+						+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(6, 0, 0, 0)
+						[
+							SNew(SBorder).BorderImage(Round(PanelFill, 4.f, PanelEdge, 1.f)).Padding(FMargin(6, 2))
+							[ SNew(STextBlock).Font(Font(12)).ColorAndOpacity(FLinearColor(1.f, 0.9f, 0.5f)).Text(LOCTEXT("DuBistHier", "Du bist hier")) ]
+						]
+					]
+				]
+			]
+		];
+}
+
 void UPortalisHUDSubsystem::Build()
 {
 	TWeakObjectPtr<UPortalisHUDSubsystem> Weak(this);
@@ -766,6 +840,9 @@ void UPortalisHUDSubsystem::Build()
 				return FSlateColor(FLinearColor(1.f, 0.22f, 0.15f, C ? C->GetErrorAlpha() : 0.f));
 			})
 		]
+		// Weltkarte (M)
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
+		[ MakeMapWindow() ]
 		// Leiste für den Bearbeitungsmodus
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(0, 24, 0, 0)
 		[

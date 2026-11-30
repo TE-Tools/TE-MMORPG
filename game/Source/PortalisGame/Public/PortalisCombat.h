@@ -127,6 +127,14 @@ private:
 	int32 PlayerLevel = 1;
 	int32 PlayerXp = 0;
 	bool bPlayerDead = false;
+	// Feuergestalt (Ezhari): Aschehaut mit Glutrissen, Flammenkamm, Glutlicht – siehe PortalisFireForm.cpp
+	void UpdateFireForm(APawn* Pawn);
+	bool bFireForm = false;
+	double FireFormNextCheck = 0.0;
+	int32 FireFormChecks = 0;
+	int32 FireFormLastCount = -1;
+	UPROPERTY() TObjectPtr<class UNiagaraComponent> FireFlame;
+	UPROPERTY() TObjectPtr<class UPointLightComponent> FireLight;
 	double ReviveAt = 0.0;
 	FVector PlayerStart = FVector::ZeroVector;
 	FText BannerText;

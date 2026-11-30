@@ -149,6 +149,10 @@ namespace
 
 	int32 FigureIndex(const FString& Name)
 	{
+		if (Name.Equals(TEXT("Ezhari"), ESearchCase::IgnoreCase))
+		{
+			return 4; // Feuergestalt: Grundkörper Quinn, Aussehen kommt aus PortalisFireForm.cpp
+		}
 		for (int32 i = 0; i < UE_ARRAY_COUNT(FigureNames); ++i)
 		{
 			if (Name.Equals(FigureNames[i], ESearchCase::IgnoreCase))
@@ -167,7 +171,7 @@ namespace
 		}
 	}
 
-	FAutoConsoleCommand CmdFigur(TEXT("portalis.Figur"), TEXT("Spielfigur wählen: Echo, Twinblast, Kellan, Manny, Quinn, UE4 oder Puppe (gilt ab dem nächsten Start sicher)"),
+	FAutoConsoleCommand CmdFigur(TEXT("portalis.Figur"), TEXT("Spielfigur wählen: Echo, Ezhari (Feuervolk), Twinblast, Kellan, Manny, Quinn, UE4 oder Puppe (gilt ab dem nächsten Start sicher)"),
 		FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& Args)
 		{
 			const FString Name = Args.Num() > 0 ? Args[0] : TEXT("Echo");
@@ -182,6 +186,7 @@ void UPortalisCombatSubsystem::ApplyPlayerFigure()
 	FString Name = TEXT("Echo");
 	GConfig->GetString(TEXT("Portalis.Spieler"), TEXT("Figur"), Name, GGameUserSettingsIni);
 	SetFigureCVar(FigureIndex(Name));
+	bFireForm = Name.Equals(TEXT("Ezhari"), ESearchCase::IgnoreCase);
 	UE_LOG(LogPortalis, Display, TEXT("[Figur] %s (%d)"), *Name, FigureIndex(Name));
 }
 
@@ -500,6 +505,12 @@ void UPortalisCombatSubsystem::Tick(float DeltaTime)
 		return;
 	}
 	EnsurePlayerUnit(Pawn);
+	UpdateFireForm(Pawn);
+	if (!World->GetMapName().Contains(TEXT("Falkenrast")))
+	{
+		// Übungspuppen und Monsterlager gibt es bisher nur in Falkenrast (Koordinaten des Dorfs)
+		bDummiesSpawned = bMonstersSpawned = true;
+	}
 	if (!bDummiesSpawned)
 	{
 		SpawnDummies(Pawn);
@@ -547,6 +558,10 @@ void UPortalisCombatSubsystem::Tick(float DeltaTime)
 	if (PC->WasInputKeyJustPressed(EKeys::Tab))
 	{
 		TargetNearestEnemy();
+	}
+	if (PC->WasInputKeyJustPressed(EKeys::M))
+	{
+		UPortalisHUDSubsystem::SetMapOpen(!UPortalisHUDSubsystem::IsMapOpen());
 	}
 	HandleMouse(PC);
 	UpdateCursor(PC);

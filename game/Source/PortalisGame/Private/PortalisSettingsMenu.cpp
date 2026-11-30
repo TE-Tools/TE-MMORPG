@@ -288,7 +288,11 @@ void UPortalisSettingsMenuSubsystem::Tick(float DeltaTime)
 		// Wie WoW: Esc beendet erst die Bearbeitung, wählt dann das Ziel ab, öffnet erst danach das Menü
 		UPortalisHUDSubsystem* Hud = World->GetSubsystem<UPortalisHUDSubsystem>();
 		UPortalisCombatSubsystem* Combat = World->GetSubsystem<UPortalisCombatSubsystem>();
-		if (!IsOpen() && UPortalisHUDSubsystem::IsEditing() && Hud)
+		if (!IsOpen() && UPortalisHUDSubsystem::IsMapOpen())
+		{
+			UPortalisHUDSubsystem::SetMapOpen(false);
+		}
+		else if (!IsOpen() && UPortalisHUDSubsystem::IsEditing() && Hud)
 		{
 			Hud->SetEditing(false);
 		}

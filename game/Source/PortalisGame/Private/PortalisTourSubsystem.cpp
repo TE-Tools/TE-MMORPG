@@ -1,4 +1,5 @@
 #include "PortalisTourSubsystem.h"
+#include "PortalisHUD.h"
 #include "PortalisLog.h"
 #include "PortalisDayNightSubsystem.h"
 #include "PortalisMMOCamera.h"
@@ -72,6 +73,21 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		{TEXT("24_monsterkampf"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 		{TEXT("25_stufenaufstieg"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 	};
+	if (InWorld.GetMapName().Contains(TEXT("Glutkessel")))
+	{
+		// Feuer-Startgebiet: Start auf Asharra (10, −20 m); Versätze relativ dazu
+		Shots = {
+			{TEXT("G1_spielerkamera"), FVector::ZeroVector, FRotator::ZeroRotator, false, 14.0f},
+			{TEXT("G2_hinter_dem_spieler"), FVector(-450, 0, 180), FRotator::ZeroRotator, true, 14.0f},
+			{TEXT("G3_asharra_von_oben"), FVector(-14000, 14000, 9000), FRotator::ZeroRotator, true, 14.0f},
+			{TEXT("G4_lavasee"), FVector(29000, 22000, 1600), FRotator(-9, 51, 0), false, 14.0f},
+			{TEXT("G5_krater_luftbild"), FVector(0, -78000, 60000), FRotator(-35, 90, 0), false, 14.0f},
+			{TEXT("G6_lavarinne"), FVector(29000, -10000, -1400), FRotator(-4, 23, 0), false, 14.0f},
+			{TEXT("G7_nacht"), FVector(-14000, 14000, 9000), FRotator::ZeroRotator, true, 22.5f},
+			{TEXT("G8_karte"), FVector::ZeroVector, FRotator::ZeroRotator, false, 14.0f},
+			{TEXT("G9_feuergestalt"), FVector(260, 120, 120), FRotator::ZeroRotator, true, 22.5f},
+		};
+	}
 	// -PortalisTourNur=18+19 macht nur die Bilder, deren Name so beginnt (schneller Test)
 	FString Only;
 	if (FParse::Value(FCommandLine::Get(), TEXT("PortalisTourNur="), Only))
@@ -131,6 +147,7 @@ void UPortalisTourSubsystem::BeginShot()
 			DN->SetTimeOfDay(Shot.Hours);
 		}
 	}
+	UPortalisHUDSubsystem::SetMapOpen(Shot.Name.StartsWith(TEXT("G8_")));
 	if (Shot.Name.StartsWith(TEXT("17_")))
 	{
 		// Einstellungsmenü öffnen und mit Oberfläche fotografieren
@@ -322,7 +339,7 @@ bool UPortalisTourSubsystem::Tick(float DeltaSeconds)
 		if (PhaseTime > PositionSeconds)
 		{
 			const FString File = FPaths::ProjectSavedDir() / TEXT("Rundgang/Screenshots") / (Shots[ShotIndex].Name + TEXT(".png"));
-			FScreenshotRequest::RequestScreenshot(File, Shots[ShotIndex].Name.StartsWith(TEXT("17_")) || Shots[ShotIndex].Name.StartsWith(TEXT("19_")) || Shots[ShotIndex].Name.StartsWith(TEXT("20_"))
+			FScreenshotRequest::RequestScreenshot(File, Shots[ShotIndex].Name.StartsWith(TEXT("17_")) || Shots[ShotIndex].Name.StartsWith(TEXT("G8_")) || Shots[ShotIndex].Name.StartsWith(TEXT("19_")) || Shots[ShotIndex].Name.StartsWith(TEXT("20_"))
 				|| Shots[ShotIndex].Name.StartsWith(TEXT("23_")) || Shots[ShotIndex].Name.StartsWith(TEXT("24_")) || Shots[ShotIndex].Name.StartsWith(TEXT("25_")), false);
 			Report(FString::Printf(TEXT("Screenshot %s"), *File));
 			if (Shots[ShotIndex].Name.StartsWith(TEXT("18_")))

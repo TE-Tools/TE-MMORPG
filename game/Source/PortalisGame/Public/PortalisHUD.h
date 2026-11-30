@@ -39,6 +39,9 @@ public:
 	virtual TStatId GetStatId() const override;
 
 	static bool IsEditing() { return bEditing; }
+	// Weltkarte (Taste M, Esc schließt)
+	static bool IsMapOpen() { return bMapOpen; }
+	static void SetMapOpen(bool bOpen) { bMapOpen = bOpen; }
 	void SetEditing(bool bOn);
 	void ResetLayout();
 
@@ -66,6 +69,10 @@ private:
 	void OnDamage(UPortalisUnitComponent* Unit, float Amount, bool bCritical);
 
 	static bool bEditing;
+	static bool bMapOpen;
+	TSharedRef<SWidget> MakeMapWindow();
+	TSharedPtr<struct FSlateBrush> MapBrush;
+	UPROPERTY() TObjectPtr<class UTexture2D> MapTexture;
 	TSharedPtr<SWidget> Root;
 	TSharedPtr<SCanvas> Canvas;
 	TSharedPtr<SBox> ActionBarHolder;

@@ -70,6 +70,22 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
 	static FString BuildFalkenrastForest(const FPortalisTerrainSettings& Settings, const TArray<FString>& TreeMeshes, int32 MaxTrees = 20000);
 
+	/**
+	 * Feuer-Startgebiet „Der Glutkessel“ (docs/design/STARTGEBIETE.md): Vulkankrater 2 × 2 km um (0, 0),
+	 * Basaltplateau Asharra mit drei Terrassen, Schlackenkegel, Lavasee, zwei Lavarinnen mit drei Übergängen, Pass im Süden.
+	 * Koordinaten wie im Bauplan: x = Unreal-X (Osten), y = Unreal-Y (Norden), Meter. Ersetzt vorhandenes Gelände.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static FString BuildGlutkesselTerrain(const FPortalisTerrainSettings& Settings);
+
+	/** Lava als eine große leuchtende Fläche auf Lavahöhe; Senken im Gelände (See, Rinnen) liegen darunter. */
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static FString BuildGlutkesselLava(const FString& MaterialPath);
+
+	/** Höhe des Glutkessel-Geländes in Metern an (x, y) in Metern – auch zum Platzieren von Gebäuden. */
+	UFUNCTION(BlueprintPure, Category = "Portalis|Welt")
+	static float GlutkesselHeight(float XMeters, float YMeters, int32 Seed = 1207);
+
 	/** X-Position (m relativ zur Dorfmitte) der Flussmitte bei Y (m relativ zur Dorfmitte). */
 	UFUNCTION(BlueprintPure, Category = "Portalis|Welt")
 	static float RiverCenterX(const FPortalisTerrainSettings& Settings, float YMeters);
