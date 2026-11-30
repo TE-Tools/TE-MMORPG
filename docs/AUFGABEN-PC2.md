@@ -46,7 +46,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-4 | Backend: Erfahrung und Stufenaufstieg | fertig – PC2 (f5e130b) |
 | P2-5 | Monster-Liste für das Umland von Falkenrast | fertig – PC2 (428b93c) |
 | P2-6 | Kampfregeln als geprüfte TypeScript-Bibliothek | fertig – PC2 (276c484) |
-| P2-10 | Backend: Beute und Inventar | offen – **zuerst, solange Unreal fehlt** |
+| P2-10 | Backend: Beute und Inventar | in Arbeit – PC2 |
 | P2-11 | content-check: Hauptquestreihe zählt `prerequisitesAny` mit | offen |
 | P2-12 | Logo „Portalis“ und Ladebildschirm-Rahmen (PNG, Python) | offen |
 | P2-7 | **Unreal auf PC 2 einrichten** (sobald die Engine installiert ist) | wartet auf Installation (Engine lädt, Visual Studio fehlt) – PC2 |
