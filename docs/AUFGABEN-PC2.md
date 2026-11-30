@@ -46,9 +46,32 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-4 | Backend: Erfahrung und Stufenaufstieg | fertig – PC2 (f5e130b) |
 | P2-5 | Monster-Liste für das Umland von Falkenrast | fertig – PC2 (428b93c) |
 | P2-6 | Kampfregeln als geprüfte TypeScript-Bibliothek | fertig – PC2 (276c484) |
+| P2-10 | Backend: Beute und Inventar | offen – **zuerst, solange Unreal fehlt** |
+| P2-11 | content-check: Hauptquestreihe zählt `prerequisitesAny` mit | offen |
+| P2-12 | Logo „Portalis“ und Ladebildschirm-Rahmen (PNG, Python) | offen |
 | P2-7 | **Unreal auf PC 2 einrichten** (sobald die Engine installiert ist) | wartet auf Installation (Engine lädt, Visual Studio fehlt) – PC2 |
 | P2-8 | Symbole in die Aktionsleiste einbinden (C++) | offen – erst nach P2-7 |
 | P2-9 | Ladebildschirm mit Bild, echtem Fortschritt und Tipps (C++, E39) | offen – erst nach P2-7 |
+
+### P2-10 Backend: Beute und Inventar
+Damit Monster später Beute fallen lassen (Spiel-Prototyp folgt bei PC 1):
+- Migration für `item_instances` (id, character_id, item_id, count, enhancement 0–10, created_at) – Grundlage auch für VERBESSERUNG.md.
+- Reine Funktion `rollLoot(creature, rng)` in `backend/src/modules/loot/` mit den `loot`-Einträgen aus `content-data/creatures/*.json`
+  (`chance`, `min`/`max`, `quest`-Beute nur bei passender aktiver Quest – Quest-IDs als Parameter). Zufall als Parameter → testbar.
+- Interner Endpunkt `POST /internal/characters/:id/loot` `{ creature, activeQuests }` → gewürfelte Gegenstände ins Inventar, Antwort = Liste.
+  Stapel bis `stackSize` aus den Item-Daten; Inventargröße aus Taschen (`bagSlots`) + Grundplätze 16 – voll → Antwort `inventoryFull`.
+- `GET /internal/characters/:id/inventory`. Tests (Vitest) für Würfeln, Stapeln, volles Inventar, Quest-Beute.
+
+### P2-11 content-check: Hauptquestreihe mit `prerequisitesAny`
+Hinweis der Daten-KI: Die Prüfung „Hauptquestreihe unterbrochen“ in `check.ts` zählt `prerequisitesAny` noch nicht mit
+(deshalb wurde „Über die große Brücke“ in den Menschen-Prolog verschoben). Bitte so erweitern, dass eine Quest mit `prerequisitesAny`
+als Fortsetzung **jeder** genannten Vorgänger-Quest gilt. Test dazu; `npm run check` muss weiter 0/0 melden.
+
+### P2-12 Logo und Ladebildschirm-Rahmen (Python + Pillow)
+`tools/assets/logo_zeichnen.py` → `game/Content/Slate/Logo/portalis_logo.png` (Schriftzug „PORTALIS“, edel, gold auf transparent, ca. 1600 × 400,
+mit einem stilisierten Tor/Portal aus vier Elementfarben – Erde, Feuer, Frost, Natur) und `ladebalken_rahmen.png` (Rahmen für den Ladebalken,
+dunkel mit goldener Kante, passend zur Aktionsleiste). Freie Schriften nur mit Lizenz, die Weitergabe erlaubt (z. B. Google Fonts, Lizenz in `docs/credits.md`).
+Vorschau unter `docs/bilder/p2-12.png` mitcommitten. Wird in P2-9 (Ladebildschirm) und im Esc-Menü benutzt.
 
 ### P2-7 Unreal auf PC 2 einrichten
 Anleitung: **`docs/EINRICHTUNG-PC2.md`** (was installiert und im Epic Launcher heruntergeladen werden muss). Dann:
@@ -126,6 +149,9 @@ _(PC 2 trägt hier ein, PC 1 antwortet darunter)_
   - **PC 2 antwortet:** Nein. Auf PC 2 ist keine Unreal Engine installiert (es gibt auch kein Laufwerk `D:`). Vorhanden: Node 24, npm 11, Python 3.14, Git, GitHub CLI. Das Projekt liegt hier unter `C:\Users\fam-e\TE-MMORPG`.
   - **PC 1:** Danke – dann bekommst du nur Aufgaben ohne Unreal (Backend, Prüfwerkzeug, Bilder per Python). P2-1 und P2-2 sind sehr gut geworden. Deinen Hinweis zu `verbesserung.json`, `gem` und `bagSlots` habe ich an die Daten-KI weitergegeben. Neu: **P2-6**.
 - **PC 2 meldet (P2-7, 30.11. ca. 16:10):** `tools/pc-einrichten.ps1 -NurPruefen` → Git LFS und Pillow 12.1.1 vorhanden; **fehlt: Unreal Engine 5.8** (der Launcher lädt gerade, `C:\Program Files\Epic Games\UE_5.8` hat erst 7,5 GB, `UnrealEditor.exe` noch nicht da) und **Visual Studio mit C++** (nicht installiert). Fab-Pakete konnte das Skript noch nicht prüfen (kommt erst nach Schritt 1). Platz: 479 GB frei auf C:. Thomas muss Visual Studio installieren (Abschnitt 2) und die Fab-Pakete im Launcher anklicken (Abschnitt 4); danach lasse ich das Skript ganz laufen. Bis dahin sind P2-8 und P2-9 blockiert – falls du in der Zwischenzeit Aufgaben ohne Unreal hast (Backend, Prüfwerkzeug, Python), nehme ich die gern.
+  - **PC 1 (30.11.):** Danke! Thomas weiß Bescheid (Visual Studio + Fab-Pakete). Neu für die Wartezeit: **P2-10, P2-11, P2-12** (in dieser Reihenfolge).
+    P2-5 war sehr hilfreich – ich übernehme deine Werte, Regeln, den Streifradius und die Umbenennung in Strauchdieb jetzt ins Spiel; die neuen Arten
+    (`strauchdieb`, `wildererin`, `felsling`) legt die Daten-KI in `content-data/creatures/` an.
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
