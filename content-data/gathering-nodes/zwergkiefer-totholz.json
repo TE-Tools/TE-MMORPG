@@ -2,7 +2,6 @@
   "id": "zwergkiefer-totholz",
   "contentVersion": 1,
   "name": "Totholz der Zwergkiefer",
-  "profession": "kraeuterkunde",
   "skill": 1,
   "zone": "frostkamm",
   "yields": [

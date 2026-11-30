@@ -3,9 +3,7 @@
   "contentVersion": 1,
   "kind": "haupt",
   "chapter": "akt1-hohe-mark",
-  "prerequisites": [
-    "ueber-die-grosse-bruecke"
-  ],
+  "prerequisites": [],
   "name": "Risse am Fluss",
   "level": 11,
   "giver": "halvard-esch",
@@ -30,5 +28,11 @@
     "xp": 3550,
     "copper": 363,
     "items": []
-  }
+  },
+  "prerequisitesAny": [
+    "ueber-die-grosse-bruecke",
+    "eine-einladung-ueber-den-pass",
+    "eine-einladung-aus-dem-tal",
+    "eine-einladung-unter-den-baeumen"
+  ]
 }
