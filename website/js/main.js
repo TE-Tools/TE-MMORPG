@@ -82,7 +82,7 @@
         var r = portal.getBoundingClientRect();
         var dx = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
         var dy = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
-        portal.style.transform = 'perspective(900px) rotateY(' + (dx * 14) + 'deg) rotateX(' + (-dy * 10) + 'deg)';
+        portal.style.transform = 'translate(' + (dx * 18).toFixed(1) + 'px,' + (dy * 12).toFixed(1) + 'px)';
       }
     }, { passive: true });
   }
