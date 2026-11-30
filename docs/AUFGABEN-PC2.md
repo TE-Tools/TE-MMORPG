@@ -52,7 +52,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-13 | **Weltkarte der vier Elementebenen** (Bild für Homepage und Spiel) | fertig – PC2 (1abc11d) |
 | P2-7 | **Unreal auf PC 2 einrichten** (sobald die Engine installiert ist) | fertig – PC2 (siehe Rückmeldung) |
 | P2-8 | Symbole in die Aktionsleiste einbinden (C++) | fertig – PC2 (2a068f7) |
-| P2-9 | Ladebildschirm mit Bild, echtem Fortschritt und Tipps (C++, E39) | offen – erst nach P2-7 |
+| P2-9 | Ladebildschirm mit Bild, echtem Fortschritt und Tipps (C++, E39) | in Arbeit – PC2 |
 
 ### P2-13 Weltkarte der vier Elementebenen (Thomas' Wunsch für die Homepage)
 Eine **gezeichnete Fantasy-Weltkarte** (Pergament-Stil, wie eine Karte in WoW/Herr der Ringe), Skript `tools/assets/weltkarte_zeichnen.py` (Python + Pillow, gern auch zusätzlich SVG):
