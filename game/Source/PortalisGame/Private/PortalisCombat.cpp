@@ -39,6 +39,76 @@
 namespace
 {
 	TAutoConsoleVariable<FString> CVarWeaponRot(TEXT("portalis.WaffeDrehung"), TEXT("0,0,90"), TEXT("Test: Drehung des Schwerts in der Hand (Pitch,Yaw,Roll)"));
+	// Außerhalb des Kampfes steckt das Schwert auf dem Rücken, damit es beim Laufen nicht durch die Beine geht.
+	TAutoConsoleVariable<FString> CVarWeaponBack(TEXT("portalis.WaffeRuecken"), TEXT("-18 8 12 18"),
+		TEXT("Griff des Schwerts auf dem Rücken: vor, rechts, hoch (cm, von der oberen Wirbelsäule aus, in Blickrichtung der Figur) und Neigung der Klinge in Grad"));
+	TAutoConsoleVariable<float> CVarWeaponHolster(TEXT("portalis.WaffeWegstecken"), 4.f,
+		TEXT("Sekunden nach dem letzten Schlag, bis das Schwert auf den Rücken kommt (0 = immer in der Hand)"));
+	float GLastWeaponUse = -1000.f;
+
+	FName WeaponHandSocket(const USkeletalMeshComponent* Body)
+	{
+		return Body->DoesSocketExist(TEXT("weapon_r")) ? FName(TEXT("weapon_r")) : FName(TEXT("hand_r"));
+	}
+
+	FName WeaponBackBone(const USkeletalMeshComponent* Body)
+	{
+		for (const TCHAR* Name : {TEXT("spine_05"), TEXT("spine_04"), TEXT("spine_03"), TEXT("spine_02")})
+		{
+			if (Body->DoesSocketExist(Name))
+			{
+				return Name;
+			}
+		}
+		return NAME_None;
+	}
+
+	/** Schwert auf dem Rücken: senkrecht, Griff oben über der rechten Schulter, Klinge leicht schräg nach unten links,
+	 *  flach am Rücken. Die Achsen des Modells (Klinge = längste Seite, flache Seite = dünnste) werden aus den Maßen ermittelt,
+	 *  daher funktioniert das auch mit anderen Schwertmodellen. */
+	void PlaceWeaponOnBack(UStaticMeshComponent* W, const USkeletalMeshComponent* Body, FName Bone)
+	{
+		const AActor* Owner = W->GetOwner();
+		const UStaticMesh* Mesh = W->GetStaticMesh();
+		if (!Owner || !Mesh)
+		{
+			return;
+		}
+		TArray<FString> V;   // Komma oder Leerzeichen (über -ExecCmds nur Leerzeichen, dort trennt das Komma Befehle)
+		CVarWeaponBack.GetValueOnGameThread().Replace(TEXT(","), TEXT(" ")).ParseIntoArrayWS(V);
+		float F[4] = {-18, 8, 12, 18};
+		for (int32 i = 0; i < 4 && i < V.Num(); ++i)
+		{
+			F[i] = FCString::Atof(*V[i]);
+		}
+		const FVector Fwd = Owner->GetActorForwardVector(), Right = Owner->GetActorRightVector(), Up = Owner->GetActorUpVector();
+
+		const FBox Box = Mesh->GetBoundingBox();
+		const FVector Size = Box.GetSize(), Center = Box.GetCenter();
+		int32 Long = 0, Thin = 0;
+		for (int32 i = 1; i < 3; ++i)
+		{
+			Long = Size[i] > Size[Long] ? i : Long;
+			Thin = Size[i] < Size[Thin] ? i : Thin;
+		}
+		if (Thin == Long)
+		{
+			Thin = (Long + 1) % 3;
+		}
+		// Die Klinge zeigt vom Drehpunkt (Griff) zur Mitte des Modells
+		const float BladeSign = Center[Long] >= 0.f ? 1.f : -1.f;
+		const float Tilt = FMath::DegreesToRadians(F[3]);
+		const FVector BladeDir = (-Up * FMath::Cos(Tilt) - Right * FMath::Sin(Tilt)).GetSafeNormal();
+		FVector Axis[3];
+		Axis[Long] = BladeDir * BladeSign;
+		Axis[Thin] = (Fwd - FVector::DotProduct(Fwd, BladeDir) * BladeDir).GetSafeNormal();
+		const int32 Third = 3 - Long - Thin;
+		Axis[Third] = FVector::CrossProduct(Axis[(Third + 1) % 3], Axis[(Third + 2) % 3]);
+		const FRotator Rot = FMatrix(Axis[0], Axis[1], Axis[2], FVector::ZeroVector).Rotator();
+
+		const FVector Anchor = Body->GetSocketLocation(Bone);
+		W->SetWorldLocationAndRotation(Anchor + Fwd * F[0] + Right * F[1] + Up * F[2], Rot);
+	}
 	TAutoConsoleVariable<bool> CVarMonsters(TEXT("portalis.Monster"), true, TEXT("Monsterlager vor dem Dorf aufstellen"));
 
 	FAutoConsoleCommandWithWorldAndArgs CmdCamp(
@@ -425,7 +495,7 @@ void UPortalisCombatSubsystem::EquipWeapon(APawn* Pawn)
 	UStaticMeshComponent* W = NewObject<UStaticMeshComponent>(Pawn, TEXT("PortalisSchwert"));
 	W->SetStaticMesh(Sword);
 	W->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	W->SetupAttachment(Body, Body->DoesSocketExist(TEXT("weapon_r")) ? FName(TEXT("weapon_r")) : FName(TEXT("hand_r")));
+	W->SetupAttachment(Body, WeaponHandSocket(Body));
 	W->RegisterComponent();
 	Weapon = W;
 	UE_LOG(LogPortalis, Display, TEXT("Schwert an %s (%s)"), *Body->GetName(), *W->GetAttachSocketName().ToString());
@@ -532,11 +602,35 @@ void UPortalisCombatSubsystem::Tick(float DeltaTime)
 		TArray<FString> R;
 		CVarWeaponRot.GetValueOnGameThread().ParseIntoArray(R, TEXT(","));
 		const FRotator Idle = R.Num() == 3 ? FRotator(FCString::Atof(*R[0]), FCString::Atof(*R[1]), FCString::Atof(*R[2])) : FRotator(0, 0, 90);
-		const USkeletalMeshComponent* Body = Cast<USkeletalMeshComponent>(W->GetAttachParent());
+		USkeletalMeshComponent* Body = Cast<USkeletalMeshComponent>(W->GetAttachParent());
 		const UAnimInstance* Anim = Body ? Body->GetAnimInstance() : nullptr;
 		const bool bAttacking = Anim && Anim->IsAnyMontagePlaying();
-		const FRotator Goal = bAttacking ? FRotator::ZeroRotator : Idle;
-		W->SetRelativeRotation(FMath::RInterpTo(W->GetRelativeRotation(), Goal, DeltaTime, bAttacking ? 18.f : 6.f));
+		const float Now = World->GetTimeSeconds();
+		if (bAttacking)
+		{
+			GLastWeaponUse = Now;
+		}
+		const float Holster = CVarWeaponHolster.GetValueOnGameThread();
+		const FName BackBone = Body ? WeaponBackBone(Body) : NAME_None;
+		const bool bOnBack = Body && !BackBone.IsNone() && Holster > 0.f && Now - GLastWeaponUse > Holster;
+		if (Body)
+		{
+			const FName Want = bOnBack ? BackBone : WeaponHandSocket(Body);
+			if (W->GetAttachSocketName() != Want)
+			{
+				W->AttachToComponent(Body, FAttachmentTransformRules::SnapToTargetNotIncludingScale, Want);
+				W->SetRelativeTransform(FTransform(Idle));
+			}
+		}
+		if (bOnBack)
+		{
+			PlaceWeaponOnBack(W, Body, BackBone);   // jedes Bild neu, Werte live über portalis.WaffeRuecken änderbar
+		}
+		else
+		{
+			const FRotator Goal = bAttacking ? FRotator::ZeroRotator : Idle;
+			W->SetRelativeRotation(FMath::RInterpTo(W->GetRelativeRotation(), Goal, DeltaTime, bAttacking ? 18.f : 6.f));
+		}
 	}
 	if (!bCursorsReady)
 	{
