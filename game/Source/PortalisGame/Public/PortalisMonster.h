@@ -22,6 +22,7 @@ struct FPortalisMonsterType
 	float WalkSpeed = 140.f;       // cm/s beim Umherstreifen
 	float RunSpeed = 420.f;        // cm/s beim Verfolgen
 	float AggroRadius = 1000.f;    // 0 = friedlich (wehrt sich nur)
+	float Roam = 11000.f;          // Streifradius in cm (E15: 100–150 m)
 	float Scale = 1.f;
 	const TCHAR* LookClass = nullptr;   // Blueprint der sichtbaren Figur (Kellan, Echo …), nullptr = Steingestalt
 	int32 Xp = 50;

@@ -27,35 +27,48 @@ namespace
 		return LoadObject<UAnimSequenceBase>(nullptr, *(FString(AnimRoot) + R + TEXT(".") + FPaths::GetBaseFilename(R)));
 	}
 
+	// Werte nach den Regeln aus docs/technik/FALKENRAST-MONSTER.md (PC 2, P2-5):
+	//   Leben 60 + 30 × Stufe, Schaden (3 + 2 × Stufe) – (5 + 3 × Stufe), EP 40 + 10 × Stufe; Abweichungen als Faktor je Art.
+	FPortalisMonsterType ByRule(const TCHAR* Id, const FText& Name, int32 Level, float HealthFactor, float DamageFactor)
+	{
+		FPortalisMonsterType M;
+		M.Id = Id;
+		M.Name = Name;
+		M.Level = Level;
+		M.Health = FMath::RoundToFloat((60.f + 30.f * Level) * HealthFactor);
+		M.DamageMin = FMath::RoundToFloat((3.f + 2.f * Level) * DamageFactor);
+		M.DamageMax = FMath::RoundToFloat((5.f + 3.f * Level) * DamageFactor);
+		M.Xp = 40 + 10 * Level;
+		return M;
+	}
+
 	TArray<FPortalisMonsterType> MakeTypes()
 	{
 		TArray<FPortalisMonsterType> T;
 		{
-			FPortalisMonsterType M;
-			M.Id = TEXT("wegelagerer"); M.Name = LOCTEXT("Wegelagerer", "Wegelagerer");
-			M.Level = 1; M.Health = 90.f; M.DamageMin = 5.f; M.DamageMax = 8.f; M.AttackInterval = 2.2f;
-			M.AggroRadius = 900.f; M.LookClass = TEXT("/Game/MetaHumans/Kellan/BP_Kellan.BP_Kellan_C"); M.Xp = 50;
+			FPortalisMonsterType M = ByRule(TEXT("strauchdieb"), LOCTEXT("Strauchdieb", "Strauchdieb"), 1, 1.f, 1.f);
+			M.AttackInterval = 2.2f; M.AggroRadius = 900.f; M.Roam = 11000.f;
+			M.LookClass = TEXT("/Game/MetaHumans/Kellan/BP_Kellan.BP_Kellan_C");
 			T.Add(M);
 		}
 		{
-			FPortalisMonsterType M;
-			M.Id = TEXT("wildererin"); M.Name = LOCTEXT("Wildererin", "Wildererin");
-			M.Level = 2; M.Health = 115.f; M.DamageMin = 6.f; M.DamageMax = 10.f; M.AttackInterval = 2.0f;
-			M.AggroRadius = 1100.f; M.LookClass = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"); M.Xp = 60;
+			FPortalisMonsterType M = ByRule(TEXT("wildererin"), LOCTEXT("Wildererin", "Wildererin"), 2, 1.f, 1.f);
+			M.AttackInterval = 2.0f; M.AggroRadius = 1100.f; M.Roam = 13000.f;
+			M.LookClass = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C");
 			T.Add(M);
 		}
 		{
-			FPortalisMonsterType M;
-			M.Id = TEXT("soeldner"); M.Name = LOCTEXT("Soeldner", "Söldner");
-			M.Level = 3; M.Health = 150.f; M.DamageMin = 8.f; M.DamageMax = 12.f; M.AttackInterval = 2.4f;
-			M.AggroRadius = 1200.f; M.LookClass = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C"); M.Xp = 75;
+			// Platzhalter für den Graufichtenwolf (Rudel), bis es ein Wolfsmodell gibt
+			FPortalisMonsterType M = ByRule(TEXT("soeldner"), LOCTEXT("Soeldner", "Söldner"), 3, 1.f, 1.f);
+			M.AttackInterval = 2.2f; M.AggroRadius = 1200.f; M.Roam = 12500.f;
+			M.LookClass = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C");
 			T.Add(M);
 		}
 		{
-			FPortalisMonsterType M;
-			M.Id = TEXT("felsling"); M.Name = LOCTEXT("Felsling", "Felsling");
-			M.Level = 2; M.Health = 170.f; M.DamageMin = 7.f; M.DamageMax = 11.f; M.AttackInterval = 2.6f;
-			M.AggroRadius = 0.f; M.Scale = 1.25f; M.WalkSpeed = 110.f; M.RunSpeed = 330.f; M.Xp = 65;
+			// Erdwesen: zäh (Leben × 1,4), friedlich, langsam
+			FPortalisMonsterType M = ByRule(TEXT("felsling"), LOCTEXT("Felsling", "Felsling"), 2, 1.4f, 1.f);
+			M.AttackInterval = 2.6f; M.AggroRadius = 0.f; M.Roam = 10000.f;
+			M.Scale = 1.25f; M.WalkSpeed = 110.f; M.RunSpeed = 330.f;
 			T.Add(M);
 		}
 		return T;
@@ -101,7 +114,7 @@ void APortalisMonster::BeginPlay()
 	Super::BeginPlay();
 	if (!Type)
 	{
-		Type = FPortalisMonsterType::Find(TEXT("wegelagerer"));
+		Type = FPortalisMonsterType::Find(TEXT("strauchdieb"));
 	}
 	if (HomeLocation.IsZero())
 	{

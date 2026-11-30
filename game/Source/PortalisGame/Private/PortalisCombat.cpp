@@ -1099,11 +1099,12 @@ void UPortalisCombatSubsystem::TeleportPlayer(const FVector& Location)
 
 FVector UPortalisCombatSubsystem::CampLocation(int32 Index) const
 {
-	// Lager rund ums Dorf, knapp hinter dem Ortsrand (Dorfmitte und Radius wie im WorldBuilder)
+	// Lager rund ums Dorf: Mitte 250 m von der Dorfmitte (Dorfrand ≈ 107 m → mind. 140 m Abstand, P2-5),
+	// Richtungen weg vom Fluss (Osten) und vom See (Südwesten)
 	const FVector2D Center(2330.0, 2830.0);
-	const float Angles[] = {30.f, 120.f, 210.f, 300.f};
+	const float Angles[] = {100.f, 160.f, 220.f, 280.f};
 	const float Rad = FMath::DegreesToRadians(Angles[Index % 4]);
-	const FVector XY(Center.X + FMath::Cos(Rad) * 14000.0, Center.Y + FMath::Sin(Rad) * 14000.0, 0.0);
+	const FVector XY(Center.X + FMath::Cos(Rad) * 25000.0, Center.Y + FMath::Sin(Rad) * 25000.0, 0.0);
 	FHitResult Hit;
 	if (GetWorld()->LineTraceSingleByChannel(Hit, XY + FVector(0, 0, 50000), XY - FVector(0, 0, 50000), ECC_WorldStatic))
 	{
@@ -1121,10 +1122,10 @@ void UPortalisCombatSubsystem::SpawnMonsters()
 	}
 	struct FCamp { const TCHAR* Types[3]; };
 	const FCamp Camps[] = {
-		{{TEXT("wegelagerer"), TEXT("wegelagerer"), TEXT("wegelagerer")}},
-		{{TEXT("wildererin"), TEXT("wildererin"), TEXT("wegelagerer")}},
+		{{TEXT("strauchdieb"), TEXT("strauchdieb"), TEXT("strauchdieb")}},   // zu zweit/dritt
+		{{TEXT("wildererin"), TEXT("wildererin"), nullptr}},
 		{{TEXT("felsling"), TEXT("felsling"), nullptr}},
-		{{TEXT("soeldner"), TEXT("soeldner"), TEXT("wildererin")}},
+		{{TEXT("soeldner"), TEXT("soeldner"), TEXT("soeldner")}},            // Platzhalter für ein Wolfsrudel
 	};
 	int32 Count = 0;
 	for (int32 c = 0; c < 4; ++c)
@@ -1149,7 +1150,8 @@ void UPortalisCombatSubsystem::SpawnMonsters()
 			APortalisMonster* M = GetWorld()->SpawnActor<APortalisMonster>(L + FVector(0, 0, 95.f), FRotator(0.f, FMath::FRand() * 360.f, 0.f), P);
 			if (M)
 			{
-				M->Setup(Camps[c].Types[i], Home + FVector(0, 0, 95.f), 5000.f); // 50 m Streifradius (100 m Gebiet)
+				const FPortalisMonsterType* T = FPortalisMonsterType::Find(Camps[c].Types[i]);
+				M->Setup(Camps[c].Types[i], Home + FVector(0, 0, 95.f), T ? T->Roam : 11000.f); // Streifradius je Art (100–130 m)
 				M->FinishSpawning(FTransform(FRotator(0.f, FMath::FRand() * 360.f, 0.f), L + FVector(0, 0, 95.f)));
 				++Count;
 			}
