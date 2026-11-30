@@ -203,6 +203,35 @@ describe("quests.prerequisitesAny", () => {
     add(c, "quests", quest("c", ["a", "b", "fehlt"]));
     expect(relevant(c)).toEqual(['Voraussetzung (eine von): "fehlt" gibt es nicht']);
   });
+  it("Hauptquestreihe: prerequisitesAny zählt als Fortsetzung jeder genannten Vorgängerin (P2-11)", () => {
+    const zone = { id: "z", contentVersion: 1, name: "Z", kind: "offen", levelRange: [1, 5], pvp: false, description: "-" };
+    const haupt = (id: string, chapter: string, prerequisites: string[] = [], prerequisitesAny: string[] = []) =>
+      ({ ...quest(id), kind: "haupt", chapter, prerequisites, prerequisitesAny });
+    const chapter = (id: string, mainQuests: string[]) =>
+      ({ id, contentVersion: 1, name: id, act: "akt-1", levelRange: [1, 5], zones: ["z"], mainQuests, chronicleHint: "-", summary: "-" });
+    const chain = (c: Content) => errors(c).filter((m) => m.includes("Hauptquestreihe"));
+
+    // Zwei Prologe münden in dieselbe Akt-I-Quest; in jedem Prolog-Kapitel steht sie als Fortsetzung.
+    const c = emptyContent();
+    add(c, "zones", zone);
+    add(c, "quests", haupt("einladung-a", "prolog-a"));
+    add(c, "quests", haupt("einladung-b", "prolog-b"));
+    add(c, "quests", haupt("risse-am-fluss", "prolog-a", [], ["einladung-a", "einladung-b"]));
+    add(c, "story", chapter("prolog-a", ["einladung-a", "risse-am-fluss"]));
+    add(c, "story", chapter("prolog-b", ["einladung-b", "risse-am-fluss"]));
+    expect(chain(c)).toEqual([]);
+
+    // Ohne Eintrag in prerequisitesAny bleibt es ein Bruch.
+    const d = emptyContent();
+    add(d, "zones", zone);
+    add(d, "quests", haupt("einladung-a", "k"));
+    add(d, "quests", haupt("weiter", "k", [], ["etwas-anderes", "noch-etwas"]));
+    add(d, "quests", haupt("etwas-anderes", "k"));
+    add(d, "quests", haupt("noch-etwas", "k"));
+    add(d, "story", chapter("k", ["einladung-a", "weiter"]));
+    expect(chain(d)).toEqual(['Hauptquestreihe unterbrochen: "weiter" setzt "einladung-a" nicht voraus']);
+  });
+
   it("Quest darf sich nicht selbst voraussetzen", () => {
     const c = emptyContent();
     add(c, "quests", quest("a"));

@@ -435,8 +435,9 @@ export function checkContent({ content, fileOf }: Pick<LoadResult, "content" | "
       if (!q) return ref(ch, "quests", id, "Hauptquest");
       if (q.chapter !== ch.id) err(ch, `Hauptquest "${id}" gehört zu Kapitel "${q.chapter}", nicht zu "${ch.id}"`);
       if (q.kind !== "haupt") warn(ch, `Quest "${id}" steht in der Hauptquestreihe, ist aber vom Typ "${q.kind}"`);
+      // Fortsetzung: Vorgänger steht in prerequisites oder (eine von mehreren) in prerequisitesAny
       const prev = ch.mainQuests[i - 1];
-      if (prev && !q.prerequisites.includes(prev))
+      if (prev && !q.prerequisites.includes(prev) && !q.prerequisitesAny.includes(prev))
         err(ch, `Hauptquestreihe unterbrochen: "${id}" setzt "${prev}" nicht voraus`);
     });
     if (xp) {
