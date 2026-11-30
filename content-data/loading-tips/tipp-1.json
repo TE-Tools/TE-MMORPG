@@ -1,0 +1,7 @@
+{
+  "id": "tipp-1",
+  "contentVersion": 1,
+  "kind": "tipp",
+  "text": "Rechtsklick auf eine Person spricht sie an. Ein Ausrufezeichen über dem Kopf heißt: Sie hat eine Aufgabe für dich.",
+  "minLevel": 1
+}

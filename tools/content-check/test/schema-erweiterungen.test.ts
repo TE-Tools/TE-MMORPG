@@ -3,7 +3,7 @@
  * abilities.variants, items.gem, items.bagSlots, settings.enhancement,
  * dungeons.bosses[].bonusLoot, quests.prerequisitesAny, gathering-nodes.profession optional.
  */
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { SCHEMAS, type Content, type Kind } from "../src/schema.js";
@@ -208,6 +208,40 @@ describe("quests.prerequisitesAny", () => {
     add(c, "quests", quest("a"));
     add(c, "quests", quest("c", ["a", "c"]));
     expect(relevant(c).join()).toContain("selbst voraus");
+  });
+});
+
+describe("loading-tips (P2-2)", () => {
+  const zone = { id: "falkenrast", contentVersion: 1, name: "Falkenrast", kind: "stadt", levelRange: [1, 5], pvp: false, description: "-" };
+  it("Tipp mit Stufe und Zitat mit Gebiet sind gültig", () => {
+    const c = emptyContent();
+    add(c, "zones", zone);
+    add(c, "loading-tips", { id: "tipp-1", contentVersion: 1, kind: "tipp", text: "Tab wählt.", minLevel: 1 });
+    add(c, "loading-tips", { id: "zitat-1", contentVersion: 1, kind: "zitat", text: "„Blau.“", zone: "falkenrast" });
+    expect(errors(c)).toEqual([]);
+  });
+  it("Gebiet muss existieren", () => {
+    const c = emptyContent();
+    add(c, "loading-tips", { id: "zitat-1", contentVersion: 1, kind: "zitat", text: "x", zone: "gibt-es-nicht" });
+    expect(errors(c).join()).toContain('"gibt-es-nicht" gibt es nicht (zones)');
+  });
+  it("lehnt unbekannte Art, leeren Text und Stufe 0 ab", () => {
+    const ok = { id: "t", contentVersion: 1, kind: "tipp", text: "x" };
+    expect(SCHEMAS["loading-tips"].safeParse(ok).success).toBe(true);
+    expect(SCHEMAS["loading-tips"].safeParse({ ...ok, kind: "witz" }).success).toBe(false);
+    expect(SCHEMAS["loading-tips"].safeParse({ ...ok, text: "" }).success).toBe(false);
+    expect(SCHEMAS["loading-tips"].safeParse({ ...ok, minLevel: 0 }).success).toBe(false);
+  });
+  it("Texte in content-data stehen wörtlich in LADEBILDSCHIRM.md", () => {
+    const root = join(import.meta.dirname, "..", "..", "..");
+    const md = readFileSync(join(root, "docs", "design", "LADEBILDSCHIRM.md"), "utf8");
+    const dir = join(root, "content-data", "loading-tips");
+    const files = readdirSync(dir).filter((f) => f.endsWith(".json"));
+    expect(files.length).toBe(21);
+    for (const f of files) {
+      const tip = JSON.parse(readFileSync(join(dir, f), "utf8"));
+      expect(md, f).toContain(`| ${tip.text} |`);
+    }
   });
 });
 

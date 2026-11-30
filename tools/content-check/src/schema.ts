@@ -560,6 +560,17 @@ export const Achievement = z.object({
   reward: z.object({ title: z.string().optional(), item: Id.optional() }).optional(),
 });
 
+/** Ladebildschirm: Tipp oder Weltzitat (LADEBILDSCHIRM.md, E39). */
+export const LoadingTip = z.object({
+  ...Versioned,
+  kind: z.enum(["tipp", "zitat"]),
+  text: z.string().min(1),
+  /** Erst ab dieser Charakterstufe zeigen. */
+  minLevel: z.number().int().min(1).max(60).optional(),
+  /** Nur beim Reisen in dieses Gebiet zeigen (leer = überall). */
+  zone: Id.optional(),
+});
+
 /** Ordnername in content-data/ → Schema. */
 export const SCHEMAS = {
   factions: Faction,
@@ -588,6 +599,7 @@ export const SCHEMAS = {
   "guild-challenges": GuildChallenge,
   "guild-projects": GuildProject,
   settings: Settings,
+  "loading-tips": LoadingTip,
 } as const;
 
 export type Kind = keyof typeof SCHEMAS;

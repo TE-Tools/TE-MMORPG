@@ -398,6 +398,15 @@ export function checkContent({ content, fileOf }: Pick<LoadResult, "content" | "
     }
   }
 
+  // --- Ladebildschirm (LADEBILDSCHIRM.md) ---------------------------------------
+  const tipTexts = new Map<string, string>();
+  for (const t of content["loading-tips"]) {
+    ref(t, "zones", t.zone, "Gebiet");
+    const prev = tipTexts.get(t.text);
+    if (prev) warn(t, `Gleicher Text wie "${prev}"`);
+    tipTexts.set(t.text, t.id);
+  }
+
   // --- Story: Kapitel und Hauptquestreihe ------------------------------------
   const xp = content.progression[0]?.xpToNext;
   const sceneIds = new Set<string>();
