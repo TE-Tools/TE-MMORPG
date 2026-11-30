@@ -1,0 +1,551 @@
+{
+  "bild": {
+    "breite": 3840,
+    "hoehe": 2160
+  },
+  "orte": [
+    {
+      "id": "falkenrast",
+      "name": "Falkenrast",
+      "art": "stadt",
+      "element": "erde",
+      "x": 864,
+      "y": 1264,
+      "xRel": 0.225,
+      "yRel": 0.585,
+      "levelRange": [
+        1,
+        10
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "graufichtenwald",
+      "name": "Graufichtenwald",
+      "art": "gebiet",
+      "element": "erde",
+      "x": 672,
+      "y": 1415,
+      "xRel": 0.175,
+      "yRel": 0.655,
+      "levelRange": [
+        1,
+        10
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "versunkene-pforte",
+      "name": "Die Versunkene Pforte",
+      "art": "dungeon",
+      "element": "erde",
+      "x": 518,
+      "y": 1544,
+      "xRel": 0.135,
+      "yRel": 0.715,
+      "levelRange": [
+        8,
+        10
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "silbermark",
+      "name": "Die Silbermark",
+      "art": "gebiet",
+      "element": "erde",
+      "x": 480,
+      "y": 929,
+      "xRel": 0.125,
+      "yRel": 0.43,
+      "levelRange": [
+        25,
+        29
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "hohenkron",
+      "name": "Hohenkron",
+      "art": "stadt",
+      "element": "erde",
+      "x": 634,
+      "y": 821,
+      "xRel": 0.165,
+      "yRel": 0.38,
+      "zoneInDaten": false
+    },
+    {
+      "id": "sternkammer",
+      "name": "Die Sternkammer",
+      "art": "dungeon",
+      "element": "erde",
+      "x": 365,
+      "y": 745,
+      "xRel": 0.095,
+      "yRel": 0.345,
+      "levelRange": [
+        28,
+        30
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "hohe-mark",
+      "name": "Die Hohe Mark",
+      "art": "gebiet",
+      "element": "mitte",
+      "x": 1363,
+      "y": 983,
+      "xRel": 0.355,
+      "yRel": 0.455,
+      "levelRange": [
+        10,
+        14
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "brueckenmarkt",
+      "name": "Brückenmarkt",
+      "art": "stadt",
+      "element": "mitte",
+      "x": 1605,
+      "y": 1112,
+      "xRel": 0.418,
+      "yRel": 0.515,
+      "zoneInDaten": false
+    },
+    {
+      "id": "zollfeste",
+      "name": "Die Zollfeste",
+      "art": "dungeon",
+      "element": "mitte",
+      "x": 1736,
+      "y": 1264,
+      "xRel": 0.452,
+      "yRel": 0.585,
+      "levelRange": [
+        13,
+        15
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "nebelhain",
+      "name": "Der Nebelhain",
+      "art": "gebiet",
+      "element": "natur",
+      "x": 1286,
+      "y": 626,
+      "xRel": 0.335,
+      "yRel": 0.29,
+      "levelRange": [
+        13,
+        17
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "wurzelgrab",
+      "name": "Das Wurzelgrab",
+      "art": "dungeon",
+      "element": "natur",
+      "x": 1133,
+      "y": 529,
+      "xRel": 0.295,
+      "yRel": 0.245,
+      "levelRange": [
+        16,
+        18
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "tiefwald",
+      "name": "Der Tiefwald",
+      "art": "gebiet",
+      "element": "natur",
+      "x": 1056,
+      "y": 356,
+      "xRel": 0.275,
+      "yRel": 0.165,
+      "levelRange": [
+        29,
+        33
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "wurzelkrone",
+      "name": "Die Wurzelkrone",
+      "art": "dungeon",
+      "element": "natur",
+      "x": 1018,
+      "y": 205,
+      "xRel": 0.265,
+      "yRel": 0.095,
+      "levelRange": [
+        32,
+        34
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "gruenschleier",
+      "name": "Der Grünschleier",
+      "art": "gebiet",
+      "element": "natur",
+      "x": 1901,
+      "y": 259,
+      "xRel": 0.495,
+      "yRel": 0.12,
+      "levelRange": [
+        1,
+        10
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "lethwyn",
+      "name": "Lethwyn",
+      "art": "stadt",
+      "element": "natur",
+      "x": 1978,
+      "y": 378,
+      "xRel": 0.515,
+      "yRel": 0.175,
+      "levelRange": [
+        1,
+        10
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "dornenhort",
+      "name": "Der Dornenhort",
+      "art": "dungeon",
+      "element": "natur",
+      "x": 1517,
+      "y": 173,
+      "xRel": 0.395,
+      "yRel": 0.08,
+      "levelRange": [
+        8,
+        10
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "eisenzinnen",
+      "name": "Die Eisenzinnen",
+      "art": "gebiet",
+      "element": "frost",
+      "x": 2170,
+      "y": 767,
+      "xRel": 0.565,
+      "yRel": 0.355,
+      "levelRange": [
+        20,
+        25
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "tiefe-esse",
+      "name": "Die Tiefe Esse",
+      "art": "dungeon",
+      "element": "frost",
+      "x": 2323,
+      "y": 626,
+      "xRel": 0.605,
+      "yRel": 0.29,
+      "levelRange": [
+        23,
+        25
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "frostkamm",
+      "name": "Der Frostkamm",
+      "art": "gebiet",
+      "element": "frost",
+      "x": 2707,
+      "y": 540,
+      "xRel": 0.705,
+      "yRel": 0.25,
+      "levelRange": [
+        1,
+        10
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "velmhir",
+      "name": "Velmhir",
+      "art": "stadt",
+      "element": "frost",
+      "x": 2650,
+      "y": 670,
+      "xRel": 0.69,
+      "yRel": 0.31,
+      "levelRange": [
+        1,
+        10
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "kalte-kammer",
+      "name": "Die Kalte Kammer",
+      "art": "dungeon",
+      "element": "frost",
+      "x": 2861,
+      "y": 400,
+      "xRel": 0.745,
+      "yRel": 0.185,
+      "levelRange": [
+        8,
+        10
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "graue-tiefen",
+      "name": "Die Grauen Tiefen",
+      "art": "gebiet",
+      "element": "frost",
+      "x": 2611,
+      "y": 1188,
+      "xRel": 0.68,
+      "yRel": 0.55,
+      "levelRange": [
+        36,
+        40
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "koenigsschmiede",
+      "name": "Die Königsschmiede",
+      "art": "dungeon",
+      "element": "frost",
+      "x": 2765,
+      "y": 1339,
+      "xRel": 0.72,
+      "yRel": 0.62,
+      "levelRange": [
+        39,
+        41
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "glutsteppe",
+      "name": "Die Glutsteppe",
+      "art": "gebiet",
+      "element": "feuer",
+      "x": 1517,
+      "y": 1534,
+      "xRel": 0.395,
+      "yRel": 0.71,
+      "levelRange": [
+        16,
+        21
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "schweigendes-lager",
+      "name": "Das Schweigende Lager",
+      "art": "dungeon",
+      "element": "feuer",
+      "x": 1325,
+      "y": 1652,
+      "xRel": 0.345,
+      "yRel": 0.765,
+      "levelRange": [
+        19,
+        21
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "glutkessel",
+      "name": "Der Glutkessel",
+      "art": "gebiet",
+      "element": "feuer",
+      "x": 2112,
+      "y": 1912,
+      "xRel": 0.55,
+      "yRel": 0.885,
+      "levelRange": [
+        1,
+        10
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "asharra",
+      "name": "Asharra",
+      "art": "stadt",
+      "element": "feuer",
+      "x": 2016,
+      "y": 1771,
+      "xRel": 0.525,
+      "yRel": 0.82,
+      "levelRange": [
+        1,
+        10
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "aschenherz",
+      "name": "Das Aschenherz",
+      "art": "dungeon",
+      "element": "feuer",
+      "x": 2246,
+      "y": 1976,
+      "xRel": 0.585,
+      "yRel": 0.915,
+      "levelRange": [
+        8,
+        10
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "tal-der-tausend-feuer",
+      "name": "Das Tal der tausend Feuer",
+      "art": "gebiet",
+      "element": "feuer",
+      "x": 1094,
+      "y": 1879,
+      "xRel": 0.285,
+      "yRel": 0.87,
+      "levelRange": [
+        32,
+        36
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "glutgrotte",
+      "name": "Die Glutgrotte",
+      "art": "dungeon",
+      "element": "feuer",
+      "x": 941,
+      "y": 1998,
+      "xRel": 0.245,
+      "yRel": 0.925,
+      "levelRange": [
+        35,
+        37
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "rotwacht",
+      "name": "Burg Rotwacht",
+      "art": "ort",
+      "element": "feuer",
+      "x": 979,
+      "y": 1706,
+      "xRel": 0.255,
+      "yRel": 0.79,
+      "zoneInDaten": false
+    },
+    {
+      "id": "kartenlose-warte",
+      "name": "Ithmar, die Kartenlose Warte",
+      "art": "raid",
+      "element": "andere",
+      "x": 3302,
+      "y": 216,
+      "xRel": 0.86,
+      "yRel": 0.1,
+      "levelRange": [
+        25,
+        25
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "saelen",
+      "name": "Saelen",
+      "art": "gebiet",
+      "element": "andere",
+      "x": 3264,
+      "y": 648,
+      "xRel": 0.85,
+      "yRel": 0.3,
+      "levelRange": [
+        40,
+        45
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "ondar",
+      "name": "Gärten von Ondar",
+      "art": "gebiet",
+      "element": "andere",
+      "x": 3514,
+      "y": 443,
+      "xRel": 0.915,
+      "yRel": 0.205,
+      "levelRange": [
+        45,
+        50
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "vel-karoth",
+      "name": "Vel Karoth",
+      "art": "gebiet",
+      "element": "andere",
+      "x": 3302,
+      "y": 1015,
+      "xRel": 0.86,
+      "yRel": 0.47,
+      "levelRange": [
+        50,
+        55
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "herz-des-netzes",
+      "name": "Herz des Netzes",
+      "art": "gebiet",
+      "element": "andere",
+      "x": 3552,
+      "y": 810,
+      "xRel": 0.925,
+      "yRel": 0.375,
+      "levelRange": [
+        55,
+        58
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "schweigende-weite",
+      "name": "Die Schweigende Weite",
+      "art": "gebiet",
+      "element": "andere",
+      "x": 3514,
+      "y": 1242,
+      "xRel": 0.915,
+      "yRel": 0.575,
+      "levelRange": [
+        58,
+        60
+      ],
+      "zoneInDaten": true
+    }
+  ]
+}
