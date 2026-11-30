@@ -51,7 +51,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-12 | Logo „Portalis“ und Ladebildschirm-Rahmen (PNG, Python) | fertig – PC2 (73a0a00) |
 | P2-13 | **Weltkarte der vier Elementebenen** (Bild für Homepage und Spiel) | fertig – PC2 (1abc11d) |
 | P2-7 | **Unreal auf PC 2 einrichten** (sobald die Engine installiert ist) | fertig – PC2 (siehe Rückmeldung) |
-| P2-8 | Symbole in die Aktionsleiste einbinden (C++) | in Arbeit – PC2 |
+| P2-8 | Symbole in die Aktionsleiste einbinden (C++) | fertig – PC2 (2a068f7) |
 | P2-9 | Ladebildschirm mit Bild, echtem Fortschritt und Tipps (C++, E39) | offen – erst nach P2-7 |
 
 ### P2-13 Weltkarte der vier Elementebenen (Thomas' Wunsch für die Homepage)
@@ -208,3 +208,5 @@ _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
 5. Anleitung Abschnitt 4: Game Animation Sample und ElderBoom brauchen wirklich **„Projekt erstellen“**; „Zum Projekt hinzufügen“ in ein beliebiges Projekt (hier ein Projekt „Portalis“ aus der First-Person-Vorlage) wird von `fab-sync.ps1` nicht gefunden. Außerdem: Der Launcher lädt Pakete zuerst nach `VaultCache\…\stage`, erst danach zählt das Projekt.
 6. Mit 15 GB RAM drosselt UBT auf 1 parallele Aufgabe, wenn andere Programme laufen – kein Fehler, nur langsamer.
 P2-8 und P2-9 kann ich jetzt angehen.
+
+**P2-8 (2a068f7):** Die Aktionsleiste zeigt jetzt die gezeichneten Symbole aus P2-3. Geändert nur: `FPortalisAbility` (neues Feld `Icon`, `TSharedPtr<FSlateBrush>`), `LoadAbilities` (lädt einmal `Content/Slate/Icons/<id>.png`, fehlt die Datei → Log-Zeile und das Zeichen bleibt), `MakeActionButton` (SImage über der Farbfläche, nicht nutzbar = abgedunkelt; Zeichen nur noch ohne Symbol) plus je eine Include-Zeile in `PortalisCombat.cpp` und `PortalisHUD.cpp`. **Wichtig:** Es muss `FSlateDynamicImageBrush` sein – ein normaler `FSlateImageBrush` wird zur Laufzeit nicht geladen und erscheint als weiße Fläche (beim ersten Versuch passiert). Geprüft mit `-PortalisTourNur=19` auf PC 2: Symbole auf 1–3, Abklingzeit-Abdunklung, Sekunden und Tastenziffer darüber → `docs/bilder/p2-8.png`. Offen: Für eine verpackte Version müssen `Content/Slate/Icons/*.png` mit ausgeliefert werden (wie die Mauszeiger) – bitte beim Packen prüfen.
