@@ -107,6 +107,9 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 			{TEXT("F7_nacht"), FVector(16000, -12000, 7000), FRotator::ZeroRotator, true, 22.5f},
 			{TEXT("F8_eisfall"), FVector(-32000, 26000, 1800), FRotator(-4, 175, 0), false, 11.0f},
 			{TEXT("F9_heisse_quellen"), FVector(56000, -36000, 1800), FRotator(-22, -80, 0), false, 11.0f},
+			{TEXT("F10_velmhir_markt"), FVector(10000, -2500, 900), FRotator(-9, 180, 0), false, 11.0f},
+			{TEXT("F11_halle_und_galerie"), FVector(2500, 9000, 2600), FRotator(-14, -150, 0), false, 11.0f},
+			{TEXT("F12_velmhir_abend"), FVector(10000, -2500, 900), FRotator(-9, 180, 0), false, 19.5f},
 		};
 	}
 	// -PortalisTourNur=18+19 macht nur die Bilder, deren Name so beginnt (schneller Test)

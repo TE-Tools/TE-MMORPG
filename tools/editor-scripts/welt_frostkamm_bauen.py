@@ -86,10 +86,264 @@ try:
     for i, y in enumerate((-180, -60, 60, 180)):
         pl = spawn(unreal.PointLight, (-18500, y * 100, (H(-180, y) + 12) * 100), label=f"Eislicht_{i}")
         c = pl.get_component_by_class(unreal.PointLightComponent)
-        c.set_editor_property("intensity", 12000.0)
-        c.set_editor_property("attenuation_radius", 5000.0)
+        c.set_editor_property("intensity", 3500.0)
+        c.set_editor_property("attenuation_radius", 4000.0)
         c.set_editor_property("light_color", unreal.Color(r=120, g=190, b=255, a=255))
         c.set_editor_property("cast_shadows", False)
+
+    # ---------------------------------------------------------------------------------
+    # Velmhir (STARTGEBIETE.md): Halle des Stillen Frosts in der Eiswand, Gänge und Galerie bis 40 m,
+    # Häuser aus Stein und Eisblöcken auf zwei Terrassen, Markt, Schmiede hinter Steinmauern
+    # ---------------------------------------------------------------------------------
+    import math
+    import random
+    rnd = random.Random(1207)
+    CUBE = unreal.load_asset("/Engine/BasicShapes/Cube")
+    SPHERE = unreal.load_asset("/Engine/BasicShapes/Sphere")
+    CYL = unreal.load_asset("/Engine/BasicShapes/Cylinder")
+    CONE = unreal.load_asset("/Engine/BasicShapes/Cone")
+    M_STONE = unreal.load_asset(MAT + "M_Portalis_Frostfels")
+    M_SNOW = unreal.load_asset(MAT + "M_Portalis_Schneedach")
+    M_ICE = unreal.load_asset(MAT + "M_Portalis_Eis")
+    M_WIN = unreal.load_asset(MAT + "M_Portalis_Eisfenster")
+    M_CLOTH = unreal.load_asset(MAT + "M_Portalis_Tuch")
+    M_DARK = unreal.load_asset(MAT + "M_Portalis_Dunkel")
+    M_EMBER = unreal.load_asset(MAT + "M_Portalis_Glutfenster")
+    M_PORTAL = unreal.load_asset(MAT + "M_Portalis_Portal")
+    EB = "/Game/ElderboomVillage/Meshes/"
+    count = {"teile": 0}
+
+    def part(mesh, mat, loc_m, rot=(0, 0, 0), scale=(1, 1, 1), label="Teil"):
+        """Grundform an loc_m (Meter), rot = (pitch, yaw, roll), scale in Metern (Grundformen sind 1 m groß)."""
+        a = actor_sub.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(loc_m[0] * 100, loc_m[1] * 100, loc_m[2] * 100),
+                                             unreal.Rotator(pitch=rot[0], yaw=rot[1], roll=rot[2]))
+        a.set_actor_label(label)
+        c = a.static_mesh_component
+        c.set_static_mesh(mesh)
+        if mat:
+            c.set_material(0, mat)
+        a.set_actor_scale3d(unreal.Vector(*scale))
+        count["teile"] += 1
+        return a
+
+    def prop(name, loc_m, yaw=0.0, s=1.0, label="Ding"):
+        mesh = unreal.load_asset(EB + name)
+        if not mesh:
+            log(f"WARNUNG: {name} fehlt")
+            return None
+        return part(mesh, None, loc_m, (0, yaw, 0), (s, s, s), label)
+
+    def light(loc_m, color, intensity=9000.0, radius=2200.0, label="Licht"):
+        pl = spawn(unreal.PointLight, (loc_m[0] * 100, loc_m[1] * 100, loc_m[2] * 100), label=label)
+        c = pl.get_component_by_class(unreal.PointLightComponent)
+        c.set_editor_property("intensity", intensity)
+        c.set_editor_property("attenuation_radius", radius)
+        c.set_editor_property("light_color", unreal.Color(r=color[0], g=color[1], b=color[2], a=255))
+        c.set_editor_property("cast_shadows", False)
+
+    def local(cx, cy, yaw_deg, fx, fy):
+        """Punkt (fx vorwärts, fy rechts) relativ zu (cx, cy) bei Blickrichtung yaw → Welt (m)."""
+        r = math.radians(yaw_deg)
+        return cx + fx * math.cos(r) - fy * math.sin(r), cy + fx * math.sin(r) + fy * math.cos(r)
+
+    def house(name, xm, ym, yaw, w, d, h):
+        """Rhimen-Haus: Steinwände, Eisblöcke an den Ecken und als Band unter dem Dach, Schneedach, blaue Fenster."""
+        z = H(xm, ym)
+        part(CUBE, M_STONE, (xm, ym, z + h / 2 - 0.3), (0, yaw, 0), (d, w, h + 0.6), f"Velmhir_{name}_Wand")
+        part(CUBE, M_ICE, (xm, ym, z + h + 0.3), (0, yaw, 0), (d + 0.4, w + 0.4, 1.2), f"Velmhir_{name}_Eisband")
+        part(CUBE, M_SNOW, (xm, ym, z + h + 1.2), (0, yaw, 0), (d + 1.2, w + 1.2, 0.7), f"Velmhir_{name}_Dach")
+        part(CUBE, M_SNOW, (xm, ym, z + h + 1.9), (0, yaw, 0), (d * 0.6, w * 0.75, 0.8), f"Velmhir_{name}_Dachkuppe")
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                px, py = local(xm, ym, yaw, sx * d / 2, sy * w / 2)
+                part(CUBE, M_ICE, (px, py, z + h / 2), (0, yaw, 0), (1.3, 1.3, h + 0.4), f"Velmhir_{name}_Ecke")
+        dx, dy = local(xm, ym, yaw, d / 2 + 0.05, 0)
+        part(CUBE, M_DARK, (dx, dy, z + 1.15), (0, yaw, 0), (0.12, 1.4, 2.3), f"Velmhir_{name}_Tuer")
+        for side in (-1, 1):
+            wx, wy = local(xm, ym, yaw, d / 2 + 0.05, side * w * 0.3)
+            part(CUBE, M_WIN, (wx, wy, z + 2.6), (0, yaw, 0), (0.12, 0.9, 1.1), f"Velmhir_{name}_Fenster")
+            sx2, sy2 = local(xm, ym, yaw, 0, side * (w / 2 + 0.05))
+            part(CUBE, M_WIN, (sx2, sy2, z + 2.6), (0, yaw + 90, 0), (0.12, 0.9, 1.1), f"Velmhir_{name}_Fenster")
+
+    def lamp(xm, ym, label):
+        z = H(xm, ym)
+        part(CYL, M_STONE, (xm, ym, z + 1.5), (0, 0, 0), (0.45, 0.45, 3.0), f"{label}_Pfahl")
+        part(SPHERE, M_WIN, (xm, ym, z + 3.3), (0, 0, 0), (0.75, 0.75, 0.75), f"{label}_Eislicht")
+
+    # 1) Halle des Stillen Frosts: Fassade vor der Eiswand, großes Tor, gewölbte Eisdecke darüber
+    zh = H(-170, 0)
+    part(CUBE, M_STONE, (-183, 0, zh + 12), (0, 0, 0), (7, 46, 24), "Halle_Fassade")
+    part(CUBE, M_DARK, (-179.4, 0, zh + 7), (0, 0, 0), (0.3, 12, 14), "Halle_Tor")
+    for s in (-1, 1):
+        part(CUBE, M_STONE, (-178.6, s * 7.6, zh + 8), (0, 0, 0), (2.6, 2.6, 16), f"Halle_Pfeiler_{s}")
+        part(CUBE, M_ICE, (-178.4, s * 15.5, zh + 9), (0, 0, 0), (1.8, 3.0, 18), f"Halle_Eissaeule_{s}")
+        for k, yy in enumerate((11.5, 19.5)):
+            part(CUBE, M_WIN, (-179.4, s * yy, zh + 17), (0, 0, 0), (0.3, 1.4, 4.5), f"Halle_Fenster_{s}_{k}")
+        # Eisfeuer-Schalen neben dem Tor (Velmhir kennt kein offenes Feuer)
+        part(CYL, M_STONE, (-173, s * 11, zh + 0.6), (0, 0, 0), (1.6, 1.6, 1.2), f"Halle_Schale_{s}")
+        part(SPHERE, M_WIN, (-173, s * 11, zh + 1.5), (0, 0, 0), (1.3, 1.3, 0.9), f"Halle_Eisfeuer_{s}")
+    part(CUBE, M_STONE, (-178.4, 0, zh + 15.6), (0, 0, 0), (3.2, 18.5, 2.6), "Halle_Sturz")
+    part(SPHERE, M_ICE, (-187, 0, zh + 24), (0, 0, 0), (14, 44, 16), "Halle_Eiskuppel")
+    for i in range(3):
+        part(CUBE, M_STONE, (-176.5 + i * 1.6, 0, zh + 0.15 - i * 0.3), (0, 0, 0), (1.6, 16 - i * 0.5, 0.6), f"Halle_Stufe_{i}")
+    light((-170, 0, zh + 6), (140, 200, 255), 6000.0, 2500.0, "Halle_Licht")
+
+    # 2) Rampen in der Wand und Aussichtsgalerie auf 40 m (nördlich der Halle)
+    def ramp(y0, y1, z0, z1, label):
+        L = math.hypot(y1 - y0, z1 - z0)
+        pitch = math.degrees(math.atan2(z1 - z0, y1 - y0))
+        mid = ((y0 + y1) / 2, (z0 + z1) / 2)
+        part(CUBE, M_STONE, (-183.2, mid[0], mid[1] - 0.3), (pitch, 90, 0), (L, 4.2, 0.6), f"{label}")
+        part(CUBE, M_ICE, (-181.0, mid[0], mid[1] + 0.35), (pitch, 90, 0), (L, 0.25, 1.1), f"{label}_Gelaender")
+    zr = H(-175, 30)
+    levels = [(30, zr), (62, zr + 14), (70, zr + 14), (102, zr + 27), (110, zr + 27), (142, zr + 40)]
+    ramp(levels[0][0], levels[1][0], levels[0][1], levels[1][1], "Galerie_Rampe_1")
+    ramp(levels[2][0], levels[3][0], levels[2][1], levels[3][1], "Galerie_Rampe_2")
+    ramp(levels[4][0], levels[5][0], levels[4][1], levels[5][1], "Galerie_Rampe_3")
+    for k, (ya, yb, zz) in enumerate(((62, 70, zr + 14), (102, 110, zr + 27))):
+        part(CUBE, M_STONE, (-183.2, (ya + yb) / 2, zz - 0.3), (0, 0, 0), (4.4, yb - ya + 0.6, 0.6), f"Galerie_Absatz_{k}")
+        part(CUBE, M_WIN, (-185.8, (ya + yb) / 2, zz + 2.5), (0, 0, 0), (0.3, 3.0, 3.6), f"Galerie_Gang_{k}")   # Gang in die Wand
+    part(CUBE, M_STONE, (-182.5, 180, zr + 39.7), (0, 0, 0), (6.0, 76, 0.7), "Galerie_Boden")
+    part(CUBE, M_ICE, (-179.6, 180, zr + 40.6), (0, 0, 0), (0.3, 76, 1.2), "Galerie_Gelaender")
+    for i in range(6):
+        part(CUBE, M_WIN, (-185.7, 150 + i * 12, zr + 43), (0, 0, 0), (0.3, 2.2, 3.2), f"Galerie_Fenster_{i}")
+    for i in range(5):
+        part(CUBE, M_WIN, (-185.7, -40 - i * 18, zh + 14 + (i % 2) * 12), (0, 0, 0), (0.3, 1.6, 2.8), f"Wand_Fenster_{i}")
+
+    # 3) Stützmauer zwischen den Terrassen (x = −120) und niedrige Mauer am Rand der unteren Terrasse
+    zl, zu = H(-80, 40), H(-150, 40)
+    for s in (-1, 1):
+        part(CUBE, M_STONE, (-120, s * 76, (zl + zu) / 2 - 0.2), (0, 0, 0), (1.6, 136, zu - zl + 1.0), f"Stuetzmauer_{s}")
+        part(CUBE, M_SNOW, (-120, s * 76, zu + 0.35), (0, 0, 0), (1.9, 136, 0.3), f"Stuetzmauer_Schnee_{s}")
+    for k, (ya, yb) in enumerate(((-145, -50), (-20, -12), (12, 45), (75, 145))):
+        part(CUBE, M_STONE, (-38, (ya + yb) / 2, H(-38, (ya + yb) / 2) + 0.5), (0, 0, 0), (1.2, yb - ya, 1.6), f"Randmauer_{k}")
+
+    # 4) Häuser: obere Terrasse zwei Reihen (Tür nach Osten), untere Terrasse an den Rändern
+    houses = 0
+    for row_x in (-162.0, -138.0):
+        for s in (-1, 1):
+            for k, yy in enumerate((34, 56, 78, 100, 122)):
+                if row_x < -150 and s > 0 and yy < 40:
+                    continue
+                if row_x < -150 and s > 0:
+                    continue   # nördlich der Halle laufen die Rampen
+                w = rnd.uniform(11, 15)
+                house(f"Oben_{int(row_x)}_{s}_{k}", row_x, s * yy + rnd.uniform(-1.5, 1.5), 0.0, w, rnd.uniform(10, 13), rnd.uniform(5.5, 7.5))
+                houses += 1
+    for s in (-1, 1):
+        for k, yy in enumerate((48, 72, 96, 120)):
+            for row_x in (-104.0, -62.0):
+                if s < 0 and row_x > -80 and yy > 90:
+                    continue   # dort steht die Schmiede
+                yaw = -90.0 * s   # Tür zur Hauptstraße
+                house(f"Unten_{int(row_x)}_{s}_{k}", row_x, s * yy, yaw, rnd.uniform(11, 14), rnd.uniform(9, 12), rnd.uniform(5, 6.5))
+                houses += 1
+    log(f"Velmhir: Halle des Stillen Frosts, Galerie mit 3 Rampen, {houses} Häuser")
+
+    # 5) Markt vor der Halle (untere Terrasse, um (−80, 0))
+    stalls = 0
+    for i in range(7):
+        ang = math.radians(100 + i * 26)
+        sx, sy = -80 + math.cos(ang) * 20, math.sin(ang) * 20
+        if abs(sy) < 7:
+            continue
+        yaw = math.degrees(math.atan2(-sy, -80 - sx))
+        z = H(sx, sy)
+        for fx in (-1.6, 1.6):
+            for fy in (-2.2, 2.2):
+                px, py = local(sx, sy, yaw, fx, fy)
+                part(CYL, M_STONE, (px, py, z + 1.3), (0, 0, 0), (0.25, 0.25, 2.6), f"Markt_{i}_Pfosten")
+        part(CUBE, M_CLOTH, (sx, sy, z + 2.75), (8, yaw, 0), (4.2, 5.6, 0.12), f"Markt_{i}_Dach")
+        part(CUBE, M_STONE, (*local(sx, sy, yaw, 1.0, 0), z + 0.5), (0, yaw, 0), (1.0, 4.0, 1.0), f"Markt_{i}_Tisch")
+        prop("SM_Wooden_Barrel_uc2ichvqx_lod3", (*local(sx, sy, yaw, -1.0, 2.8), z), rnd.uniform(0, 360), 1.0, f"Markt_{i}_Fass")
+        stalls += 1
+    for i in range(4):
+        prop("SM_Old_Wooden_Bench_uchpfjefa_lod3", (-80 + (i - 1.5) * 9, 9.5 if i % 2 else -9.5, H(-80, 9.5)), 0.0, 1.0, f"Markt_Bank_{i}")
+    log(f"Markt: {stalls} Stände")
+
+    # 6) Schmiede hinter dicken Steinmauern (nur dort brennt Feuer), Brann Kaltschmied
+    fx0, fy0 = -62.0, -112.0
+    zf = H(fx0, fy0)
+    part(CUBE, M_STONE, (fx0 - 9, fy0, zf + 2.5), (0, 0, 0), (1.6, 20, 5), "Schmiede_Mauer_W")
+    part(CUBE, M_STONE, (fx0 + 9, fy0, zf + 2.5), (0, 0, 0), (1.6, 20, 5), "Schmiede_Mauer_O")
+    part(CUBE, M_STONE, (fx0, fy0 - 10, zf + 2.5), (0, 0, 0), (19.6, 1.6, 5), "Schmiede_Mauer_S")
+    part(CUBE, M_STONE, (fx0 - 5.5, fy0 + 10, zf + 2.5), (0, 0, 0), (8.6, 1.6, 5), "Schmiede_Mauer_N1")
+    part(CUBE, M_STONE, (fx0 + 5.5, fy0 + 10, zf + 2.5), (0, 0, 0), (8.6, 1.6, 5), "Schmiede_Mauer_N2")
+    part(CUBE, M_STONE, (fx0, fy0 - 5, zf + 2.0), (0, 0, 0), (5, 3, 4), "Schmiede_Esse")
+    part(CUBE, M_EMBER, (fx0, fy0 - 3.45, zf + 1.6), (0, 0, 0), (2.6, 0.12, 1.4), "Schmiede_Glut")
+    part(CYL, M_STONE, (fx0, fy0 - 5, zf + 6), (0, 0, 0), (1.4, 1.4, 4), "Schmiede_Schlot")
+    prop("SM_Blacksmith_Anvil_uckmegpfa_lod3", (fx0 + 2.5, fy0 + 1, zf), 30.0, 1.0, "Schmiede_Amboss")
+    prop("SM_Chopped_Wood_Pile_rlCaz_lod3_Var1", (fx0 - 6, fy0 + 6, zf), 0.0, 1.0, "Schmiede_Holz")
+    prop("SM_Old_Wooden_Trough_ugrxdbsfa_lod3_Var1", (fx0 + 6, fy0 - 6, zf), 90.0, 1.0, "Schmiede_Trog")
+    light((fx0, fy0 - 2, zf + 2.5), (255, 120, 40), 30000.0, 1800.0, "Schmiede_Feuer")
+
+    # 7) Eislicht-Laternen an der Hauptstraße und auf den Terrassen
+    lamps = 0
+    for xx in (-110, -95, -66, -50):
+        for s in (-1, 1):
+            lamp(xx, s * 9, f"Laterne_{lamps}")
+            lamps += 1
+    for yy in (-120, -60, 60, 120):
+        lamp(-128, yy, f"Laterne_{lamps}")
+        lamps += 1
+    for i, (xx, yy) in enumerate(((-100, 0), (-60, 0), (-140, 60), (-140, -60), (-100, 85), (-100, -85))):
+        light((xx, yy, H(xx, yy) + 5), (150, 205, 255), 7000.0, 2200.0, f"Velmhir_Licht_{i}")
+    log(f"{lamps} Eislicht-Laternen")
+
+    # ---------------------------------------------------------------------------------
+    # Questorte im Tal (STARTGEBIETE.md, Tabelle „Questorte“)
+    # ---------------------------------------------------------------------------------
+    # Seetor (Joren Eisbruch): Bogen aus Eis am Weg zum See
+    for s in (-1, 1):
+        part(CUBE, M_ICE, (300, 46 + s * 6, H(300, 46 + s * 6) + 4), (0, 10, 0), (2.4, 2.4, 9), f"Seetor_Pfeiler_{s}")
+    part(CUBE, M_ICE, (300, 46, H(300, 46) + 9), (0, 10, 0), (2.8, 15, 2), "Seetor_Sturz")
+    lamp(296, 36, "Seetor_Laterne")
+
+    # Lager der Fremden an den heißen Quellen (Oswin Haller, Bund der Brücke)
+    cx, cy = 405.0, -415.0
+    for i, (dx, dy) in enumerate(((0, 0), (12, 6), (-10, 9))):
+        z = H(cx + dx, cy + dy)
+        part(CONE, M_CLOTH, (cx + dx, cy + dy, z + 1.6), (0, rnd.uniform(0, 90), 0), (5.5, 5.5, 3.4), f"Lager_Zelt_{i}")
+    prop("SM_Campfire_uenpfeifa_lod3_Var1", (cx + 2, cy - 9, H(cx + 2, cy - 9)), 0.0, 1.0, "Lager_Feuer")
+    light((cx + 2, cy - 9, H(cx + 2, cy - 9) + 1.5), (255, 140, 60), 12000.0, 1500.0, "Lager_Feuerlicht")
+    for i in range(3):
+        prop("SM_Wooden_Barrel_uc2ichvqx_lod3", (cx - 6 + i * 1.3, cy - 4, H(cx - 6, cy - 4)), rnd.uniform(0, 360), 1.0, f"Lager_Fass_{i}")
+    prop("SM_Old_Wooden_Bench_uchpfjefa_lod3", (cx + 6, cy - 12, H(cx + 6, cy - 12)), 20.0, 1.0, "Lager_Bank")
+
+    # Expedition auf der Gletscherzunge (Torvik Spaltengänger)
+    gx, gy = -40.0, 540.0
+    for i, (dx, dy) in enumerate(((0, 0), (9, -5))):
+        z = H(gx + dx, gy + dy)
+        part(CONE, M_CLOTH, (gx + dx, gy + dy, z + 1.4), (0, 0, 0), (4.5, 4.5, 3.0), f"Expedition_Zelt_{i}")
+    for i in range(4):
+        part(CUBE, M_STONE, (gx - 5 + i * 1.2, gy + 6, H(gx - 5, gy + 6) + 0.4), (0, rnd.uniform(0, 40), 0), (1.0, 0.8, 0.8), f"Expedition_Kiste_{i}")
+    lamp(gx + 4, gy + 4, "Expedition_Laterne")
+
+    # Steinmänner am Pass im Süden
+    for i, yy in enumerate((-760, -820, -880, -930)):
+        for s in (-1, 1):
+            xx = 15 * math.sin(yy / 50) + s * 9
+            z = H(xx, yy)
+            for k in range(3):
+                r = 1.0 - k * 0.25
+                part(SPHERE, M_STONE, (xx, yy, z + 0.4 + k * 0.8), (rnd.uniform(-10, 10), rnd.uniform(0, 360), 0), (r * 1.4, r * 1.2, r * 0.9), f"Steinmann_{i}_{s}_{k}")
+
+    # Die Eingeschlossene Pforte im Gletscher (Eingang zur Kalten Kammer): Pfortenbauer-Ring halb im Eis
+    px0, py0 = 250.0, 800.0
+    zp = H(px0, py0)
+    for i in range(14):
+        ang = math.pi * i / 13.0
+        rx, rz = math.cos(ang) * 9.0, math.sin(ang) * 9.0
+        part(CUBE, M_STONE, (px0 + rx, py0, zp + rz), (0, 0, math.degrees(ang) - 90), (2.2, 2.0, 3.2), f"Pforte_Stein_{i}")
+    part(CYL, M_PORTAL if M_PORTAL else M_WIN, (px0, py0 + 0.6, zp + 0.5), (0, 0, 90), (16.0, 16.0, 0.25), "Pforte_Schimmer")
+    for i in range(10):
+        a = rnd.uniform(0, 2 * math.pi)
+        rr = rnd.uniform(11, 20)
+        xx, yy = px0 + math.cos(a) * rr, py0 + math.sin(a) * rr
+        h = rnd.uniform(4, 10)
+        part(CUBE, M_ICE, (xx, yy, H(xx, yy) + h * 0.3), (rnd.uniform(-10, 10), rnd.uniform(0, 360), rnd.uniform(-10, 10)), (rnd.uniform(3, 6), rnd.uniform(3, 6), h), f"Pforte_Eis_{i}")
+    light((px0, py0 - 3, zp + 4), (120, 170, 255), 20000.0, 2500.0, "Pforte_Licht")
+    log(f"Questorte: Seetor, Lager der Fremden, Expedition, Steinmänner, Eingeschlossene Pforte; insgesamt {count['teile']} Teile")
 
     # Startpunkt: vor der Halle des Stillen Frosts (obere Terrasse von Velmhir), Blick nach Osten über das Tal
     z = H(-140, 0) * 100
