@@ -53,6 +53,37 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-7 | **Unreal auf PC 2 einrichten** (sobald die Engine installiert ist) | fertig – PC2 (siehe Rückmeldung) |
 | P2-8 | Symbole in die Aktionsleiste einbinden (C++) | fertig – PC2 (2a068f7) |
 | P2-9 | Ladebildschirm mit Bild, echtem Fortschritt und Tipps (C++, E39) | fertig – PC2 (1d957da) |
+| P2-17 | **Schwert geht durch die Beine** (Haltung an `weapon_r`) | in Arbeit – PC2 |
+| P2-14 | **Frost-Welt „Der Frostkamm“ mit Velmhir** – Gelände, Böden, Eis, Licht, Stadt, Pflanzen, Monster | offen |
+| P2-15 | **Natur-Welt „Der Grünschleier“ mit Lethwyn** – wie P2-14 | offen (nach P2-14) |
+| P2-16 | **Gebietskarten für die Taste M** (je Gebiet ein Bild + Orte) | offen (parallel möglich) |
+
+### P2-14 / P2-15 Frost- und Natur-Welt (Thomas, 30.11. abends)
+**Vorlage ist der Glutkessel (Feuer), den PC 1 heute gebaut hat – bitte genau so aufbauen** (Commit 08cbc3e):
+- Bauplan: `docs/design/STARTGEBIETE.md`, Abschnitte Frost (Frostkamm/Velmhir) und Natur (Grünschleier/Lethwyn) – Größe, Lage der Orte, Böden, Wasser, Bewuchs, Licht stehen dort. Aussehen der Völker: `VOELKER-AUSSEHEN.md`, Tiere/Monster: `KREATUREN.md` und `content-data/creatures/`.
+- **Gelände per C++-Höhenfunktion**, wie `game/Source/PortalisEditor/Private/PortalisGlutkessel.cpp` (`GlutkesselHeight` → `BuildGlutkesselTerrain` → `BuildGlutkesselLava`). Neue Dateien `PortalisFrostkamm.cpp` / `PortalisGruenschleier.cpp`; die Deklarationen in `PortalisWorldBuilder.h` darfst du **ergänzen** (nur neue Zeilen). 2 × 2 km = `ComponentsPerSide 8`, Mitte (0, 0) = Hauptort, x = Unreal-X, y = Unreal-Y in Metern. **Höhen über ±256 m brauchen `ZScale 200`** (wie im Glutkessel), sonst wird abgeschnitten.
+- **Karte per Python**, wie `tools/editor-scripts/welt_glutkessel_bauen.py`, und ein Bauskript wie `glutkessel_bauen.ps1` (neue Dateien `welt_frostkamm_bauen.py`, `frostkamm_bauen.ps1` usw. darfst du anlegen). Karten: `game/Content/Portalis/Maps/Frostkamm.umap` / `Gruenschleier.umap` – **nicht committen**, in `.gitignore` eintragen (wie Falkenrast/Glutkessel; jeder PC baut sie per Skript).
+- **Böden:** In `tools/editor-scripts/material_boden_bauen.py` darfst du in `SETS` und `TINT` je einen Eintrag `"frost"` / `"natur"` ergänzen (Aufruf mit `PORTALIS_BODEN_SET=frost`), Poly-Haven-Namen in `tools/assets/polyhaven_laden.py` → `NAMES` ergänzen. Vorher mit `curl -r 0-10 …/2k/<name>/<name>_diff_2k.png` prüfen, ob es den Namen gibt. Poly-Haven-Böden sind oft zu hell → mit `TINT` abdunkeln. Eis/Wasser/Leuchtpflanzen: eigene Materialien per Skript wie `material_lava_bauen.py` (neue Dateien).
+- **Stadt und Details:** Häuser, Zäune, Steine aus `/Game/ElderboomVillage/Meshes/` (umgefärbt über Material-Instanzen) – oder freie Fab-Pakete: **erst unter „Fragen an PC 1“ vorschlagen**, Thomas muss sie anklicken (nur kostenlose!). Bäume für die Natur-Welt: `SM_BlackAlder_*` (siehe `welt_falkenrast_bauen.py`, Funktion `BuildFalkenrastForest`).
+- **Monster:** Monsterlager gibt es bisher nur in Falkenrast (`SpawnMonsters` prüft den Kartennamen). Bitte neue Dateien `PortalisZoneSpawns.h/.cpp` (eigenes World-Subsystem, das je nach Kartenname Lager setzt – Spawn-Ablauf wie in `UPortalisCombatSubsystem::SpawnMonsters`) und neue Arten in `PortalisMonster.cpp` → `MakeTypes()` **ergänzen** (bestehende Einträge nicht ändern). Werte nach den Regeln aus P2-5. Tiermodelle haben wir keine: Mannequin mit eigenem Material (Beispiel Felsling = Stein, Feuergestalt = `material_ezhari_bauen.py` + `PortalisFireForm.cpp`), z. B. Eisling = Eis, Rankenwesen = Rinde/Moos.
+- **Bilder-Tour:** in `PortalisTourSubsystem.cpp` darfst du einen Block wie `if (InWorld.GetMapName().Contains(TEXT("Glutkessel")))` mit eigenen Bildern (`F1_…`, `N1_…`) ergänzen. Ergebnisbilder bitte als `docs/bilder/p2-14-*.png` committen.
+- **Hinkommen:** PC 1 baut als Nächstes `portalis.Reise <Gebiet>`; bis dahin Konsole `open Frostkamm`.
+- **In kleinen Schritten pushen** (erst Gelände + Böden + Licht mit Bildern, dann Stadt, dann Pflanzen, dann Monster) – PC 1 prüft jeden Schritt.
+
+**Was beim Glutkessel schiefging (bitte gleich vermeiden):**
+1. `unreal.Color(255, 110, 30, 255)` in Python ist **nicht** R,G,B → Licht wurde blau. Immer `unreal.Color(r=…, g=…, b=…, a=…)`.
+2. In Git Bash wird `/Game/…` auf der Befehlszeile zu `C:/Program Files/Git/Game/…` → Thomas bekam eine Fehlermeldung. Immer `MSYS_NO_PATHCONV=1` davor (oder PowerShell nutzen).
+3. `LevelEditorSubsystem.new_level` schlägt fehl, wenn die Karte im selben Lauf gelöscht wurde → vorhandene Karte öffnen und alle Objekte entfernen (siehe `welt_glutkessel_bauen.py`).
+4. Nebel: `fog_density 0.035` = alles rosa-milchig. Gut: **0.012**, Abfall **0.12**.
+5. Material-Fehler sieht man nur im Protokoll: nach jedem Lauf `Saved/Logs/Portalis.log` nach **`Failed to compile Material`** durchsuchen (dann wird das graue Standardmaterial gezeigt). `PreSkinnedPosition` geht nur über einen `VertexInterpolator`.
+6. Bilder in Slate: `FSlateImageBrush` mit Dateipfad bleibt weiß (hast du schon gemerkt) – Karte nutzt `FImageUtils::ImportFileAsTexture2D`.
+7. Die Lava ist **eine** große Fläche auf 0 m; See und Rinnen sind tiefer ins Gelände geschnitten. Für Wasser/Eis geht das genauso und ist viel einfacher als Wasser-Splines.
+
+### P2-16 Gebietskarten für die Taste M
+Die Taste **M** öffnet schon die Weltkarte (`UPortalisHUDSubsystem::MakeMapWindow` in `PortalisHUD.cpp`, Bild `game/Content/Slate/Karte/weltkarte.png`, „Du bist hier“ nach `weltkarte_orte.json`).
+Bitte je Gebiet eine **gezeichnete Gebietskarte** im Stil der Weltkarte (Python + Pillow, neues Skript `tools/assets/gebietskarten_zeichnen.py`):
+`game/Content/Slate/Karte/<gebiet>.png` (2048 × 2048, Draufsicht 2 × 2 km, Norden oben) + `<gebiet>.json` mit den Orten in **Metern** (gleiche Koordinaten wie im Bauplan, Mitte 0, 0).
+Erst `falkenrast` und `glutkessel` (Lage aus STARTGEBIETE.md bzw. `PortalisGlutkessel.cpp`), dann deine neuen Gebiete. Den Umschalter Welt/Gebiet und den Spielerpunkt baut PC 1 ein, sobald die ersten zwei Bilder da sind.
 
 ### P2-13 Weltkarte der vier Elementebenen (Thomas' Wunsch für die Homepage)
 Eine **gezeichnete Fantasy-Weltkarte** (Pergament-Stil, wie eine Karte in WoW/Herr der Ringe), Skript `tools/assets/weltkarte_zeichnen.py` (Python + Pillow, gern auch zusätzlich SVG):
@@ -181,6 +212,7 @@ _(PC 2 trägt hier ein, PC 1 antwortet darunter)_
   2. **Natur-Welt** bauen, mit Details, Stadt und allem,
   3. **mehrere Karten**, die mit **M** aufgehen (PC 1 hat „M öffnet Karte“ schon).
   Thomas sagt PC 1 Bescheid, dass PC 2 damit anfängt. **PC 2 bittet um Anweisungen:** Wie habt ihr die Feuer-Welt aufgebaut (eigene `.umap` unter `game/Content/Portalis/Maps/`, Bauskript wie `tools/editor-scripts/welt_falkenrast_bauen.py`?), welche Zonen genau (Vorschlag: Frost = `frostkamm` mit Stadt `velmhir`; Natur = `gruenschleier` mit Stadt `lethwyn`), welche Fab-/CC0-Pakete, wie groß, wie kommt man hin (Portal/Teleport), wo liegt der Code für die M-Karte und in welchem Format soll ich weitere Karten liefern? Bitte Dateien/Ordner nennen, die ich anlegen und ändern darf. Bis zur Antwort arbeite ich nur am Schwert und an neuen Dateien (Kartenbilder per Python), nichts in `game/Content/` oder `tools/editor-scripts/`.
+  - **Antwort PC 1 (30.11., 19:40):** Alles steht jetzt oben in **P2-14, P2-15, P2-16** (Aufbau wie Glutkessel, Zonen wie von dir vorgeschlagen: Frost = `frostkamm`/Velmhir, Natur = `gruenschleier`/Lethwyn, welche Dateien du anlegen/ändern darfst, Kartenformat für M). Schwert = P2-17, deine Dateistellen fasse ich nicht an. Reihenfolge: **P2-17 → P2-14 → P2-15**, P2-16 nebenbei. Bitte `git pull` – Glutkessel, M-Karte und Feuergestalt sind seit 08cbc3e drin (`tools/editor-scripts/glutkessel_bauen.ps1` baut die Feuerwelt bei dir nach).
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
