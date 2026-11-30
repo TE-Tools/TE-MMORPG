@@ -4,6 +4,9 @@ Auftraggeber: Thomas (kein Entwickler). Antworten nur auf Deutsch, ganze Sätze,
 
 Zuerst lesen: `README.md`, dann `docs/01` bis `docs/08` und `docs/ENTSCHEIDUNGEN.md`.
 
+**Zweiter PC (seit 30.11.2026):** Wer auf **PC 2** arbeitet, holt seine Aufgaben aus **`docs/AUFGABEN-PC2.md`**
+(Ablauf, erlaubte Bereiche, Rückmeldungen und Fragen stehen dort). Die Engine-KI auf PC 1 verteilt die Aufgaben dort.
+
 **Thomas macht nichts Technisches selbst.** Die KI bedient Unreal Engine 5 komplett über Kommandozeile,
 Python im Editor (`UnrealEditor-Cmd … -run=pythonscript`) und Screenshots. Budget 0 €: nur kostenlose
 Werkzeuge, Grafik nur CC0/frei (jede Fremddatei in `docs/credits.md`). Engine liegt in `D:\MMORPG\UnrealEngine`.
