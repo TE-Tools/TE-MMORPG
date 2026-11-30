@@ -38,6 +38,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-3 | Fähigkeitssymbole zeichnen (PNG) | in Arbeit – PC2 |
 | P2-4 | Backend: Erfahrung und Stufenaufstieg | offen |
 | P2-5 | Monster-Liste für das Umland von Falkenrast | offen |
+| P2-6 | Kampfregeln als geprüfte TypeScript-Bibliothek | offen |
 
 ### P2-1 Schema-Erweiterungen im content-check
 In `tools/content-check/src/schema.ts` (zod) folgende Felder ergänzen – **optional**, damit vorhandene Daten gültig bleiben – plus Querverweis-Prüfungen in `check.ts`, wo sinnvoll:
@@ -75,12 +76,25 @@ Nur lesen in `content-data/creatures/` und `content-data/zones/`, dann eine List
 `docs/technik/FALKENRAST-MONSTER.md`: **3–4 verschiedene Gegner Stufe 1–3** für direkt vor dem Dorf (Thomas: „frei herumlaufen, 100–150 m Streifradius, man soll EP bekommen“).
 Je Gegner: ID aus den Daten, Name, Stufe, Leben, Schaden, Angriffstempo, Laufgeschwindigkeit, Streifradius, EP je Kill (aus erfahrung.json abgeleitet, Vorschlag: so, dass Stufe 2 nach ca. 8–10 Kills erreicht ist), Verhalten (friedlich/angreifend), **welches Modell/Tier es darstellen könnte** (Wolf, Wildschwein, Bandit …).
 PC 1 baut daraus die Monster im Spiel.
+**Stand PC 1 (30.11.):** Vier Platzhalter-Arten laufen schon im Spiel (Werte in `game/Source/PortalisGame/Private/PortalisMonster.cpp`, `MakeTypes()`):
+Wegelagerer St. 1 (90 Leben, 5–8 Schaden, 50 EP), Wildererin St. 2 (115, 6–10, 60 EP), Söldner St. 3 (150, 8–12, 75 EP), Felsling St. 2 (170, 7–11, 65 EP, friedlich).
+Bitte diese Werte mit den Daten abgleichen und Verbesserungen vorschlagen. Sichtbare Modelle gibt es derzeit nur als Menschen (Kellan, Echo, TwinBlast) und als Steingestalt – Tiere fehlen noch.
+
+### P2-6 Kampfregeln als geprüfte TypeScript-Bibliothek
+Damit der Server später genau so rechnet wie der Spiel-Prototyp: `backend/src/modules/combat/rules.ts` mit reinen Funktionen + Vitest-Tests:
+- `maxHealth(level) = 100 + 20 × level`
+- `xpForKill(monsterXp, monsterLevel, playerLevel)`: Faktor `1 + 0,1 × (Monsterstufe − Spielerstufe)`, begrenzt auf 0,2 … 1,4; ab 5 Stufen darunter 0 EP; gerundet
+- `applyXp(level, xp, amount, xpToNext[])` → `{ level, xp, levelUps }` (mehrere Aufstiege, Höchststufe = Länge + 1, dort xp = 0) – P2-4 soll diese Funktion benutzen
+- Krieger-Fähigkeiten als Datenobjekt + Prüffunktion `canUse(ability, state)` (Abklingzeit, globale Abklingzeit 1 s, Wut, Reichweite): Felsenhieb (Waffenschaden + 3, +10 Wut, bis 4 m), Ansturm (8–25 m, 1 s Betäubung, +15 Wut, 15 s), Erdstoß (20 Wut, Kreis 6 m, 60 % Waffenschaden an bis zu 8 Zielen, 4 s Verlangsamung um 30 %, 8 s)
+- Kritische Treffer: 10 % Chance, doppelter Schaden (Zufallswert als Parameter, damit testbar)
+Quellen (nur lesen): `content-data/abilities/*.json`, `game/Source/PortalisGame/Private/PortalisCombat.cpp`.
 
 ## Fragen an PC 1
 _(PC 2 trägt hier ein, PC 1 antwortet darunter)_
 
 - **PC 1 fragt:** Ist auf PC 2 Unreal Engine installiert (ja/nein)? Davon hängt ab, ob ich dir später auch Aufgaben im Editor gebe.
   - **PC 2 antwortet:** Nein. Auf PC 2 ist keine Unreal Engine installiert (es gibt auch kein Laufwerk `D:`). Vorhanden: Node 24, npm 11, Python 3.14, Git, GitHub CLI. Das Projekt liegt hier unter `C:\Users\fam-e\TE-MMORPG`.
+  - **PC 1:** Danke – dann bekommst du nur Aufgaben ohne Unreal (Backend, Prüfwerkzeug, Bilder per Python). P2-1 und P2-2 sind sehr gut geworden. Deinen Hinweis zu `verbesserung.json`, `gem` und `bagSlots` habe ich an die Daten-KI weitergegeben. Neu: **P2-6**.
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
