@@ -148,6 +148,34 @@ namespace
 			M.LightIntensity = 2500.f;
 			T.Add(M);
 		}
+		// --- Die Kalte Kammer (erste Instanz, St. 8–10; P2-18, PC 2), Daten: content-data/dungeons/kalte-kammer.json ---
+		{
+			// kammerfrost (St. 8–10, aggressiv): wirbelnder Frost aus der Kammer, bleibt in seinem Raum
+			FPortalisMonsterType M = ByRule(TEXT("kammerfrost"), LOCTEXT("Kammerfrost", "Kammerfrost"), 9, 0.9f, 1.f);
+			M.AttackInterval = 1.9f; M.AggroRadius = 1300.f; M.Roam = 900.f;
+			M.Scale = 0.95f; M.WalkSpeed = 160.f; M.RunSpeed = 470.f;
+			M.MaterialPath = FrostSkin; M.Glow = 16.f; M.CrackColor = FLinearColor(0.6f, 0.9f, 1.f); M.SkinColor = FLinearColor(0.55f, 0.7f, 0.85f);
+			M.LightIntensity = 1500.f;
+			T.Add(M);
+		}
+		{
+			// Boss 1 – Der Spaltenvater: der älteste und größte Spaltenwurm (für den Einzelspieler-Prototyp Leben ×4 statt Gruppenwerte)
+			FPortalisMonsterType M = ByRule(TEXT("der-spaltenvater"), LOCTEXT("Spaltenvater", "Der Spaltenvater"), 10, 4.f, 1.15f);
+			M.AttackInterval = 2.6f; M.AggroRadius = 1600.f; M.Roam = 500.f;
+			M.Scale = 2.3f; M.WalkSpeed = 90.f; M.RunSpeed = 320.f;
+			M.MaterialPath = FrostSkin; M.Glow = 3.f; M.CrackColor = FLinearColor(1.f, 0.5f, 0.4f); M.SkinColor = FLinearColor(0.72f, 0.68f, 0.64f);
+			M.Xp = 600;
+			T.Add(M);
+		}
+		{
+			// Endgegner – Der Eingefrorene: ein riesiger Gebundener, 800 Jahre in der Wand der Kammer eingefroren
+			FPortalisMonsterType M = ByRule(TEXT("der-eingefrorene"), LOCTEXT("Eingefrorene", "Der Eingefrorene"), 10, 6.f, 1.25f);
+			M.AttackInterval = 3.0f; M.AggroRadius = 1800.f; M.Roam = 600.f;
+			M.Scale = 3.0f; M.WalkSpeed = 80.f; M.RunSpeed = 280.f;
+			M.MaterialPath = FrostSkin; M.Glow = 20.f; M.CrackColor = FLinearColor(0.45f, 0.8f, 1.f); M.SkinColor = FLinearColor(0.3f, 0.45f, 0.62f);
+			M.LightIntensity = 5000.f; M.Xp = 1000;
+			T.Add(M);
+		}
 		// --- Grünschleier (Natur, Velthari-Prolog; P2-15, PC 2), Daten: content-data/creatures ---
 		{
 			// rindenkaefer (St. 1–2, neutral): große, gemächliche Käfer, auf deren Rücken Blätter wachsen

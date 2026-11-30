@@ -143,6 +143,18 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			Camp(TEXT("erwachter-raureifwaechter"), FVector2D(250.f, 775.f), 3, 1500.f);    // Eingeschlossene Pforte, St. 9
 		}
 	}
+	else if (Map.EndsWith(TEXT("KalteKammer")))
+	{
+		// Erste Instanz (P2-18, PC 2): Räume in Metern wie in tools/editor-scripts/welt_kalte_kammer_bauen.py; Decken haben keine Kollision
+		if (bMonsters)
+		{
+			Camp(TEXT("kammerfrost"), FVector2D(0.f, 46.f), 6, 1100.f);                     // Frosthalle
+			Camp(TEXT("der-spaltenvater"), FVector2D(-54.f, 48.f), 1, 100.f);               // Schmelzgrotte, Boss 1
+			Camp(TEXT("erwachter-raureifwaechter"), FVector2D(10.f, 88.f), 4, 600.f);       // Wachhalle: Die Erste Wache, Boss 2
+			Camp(TEXT("kammerfrost"), FVector2D(10.f, 128.f), 4, 1300.f);                   // vor der Pforte
+			Camp(TEXT("der-eingefrorene"), FVector2D(10.f, 152.f), 1, 100.f);               // Kammer der Pforte, Endgegner
+		}
+	}
 	else if (Map.EndsWith(TEXT("Gruenschleier")))
 	{
 		// Lisan Blattkreis, Kreismagier der oberen Ebene (P2-15, PC 2) – öffnet das Tor nach Falkenrast; steht am Platz bei der Quelle

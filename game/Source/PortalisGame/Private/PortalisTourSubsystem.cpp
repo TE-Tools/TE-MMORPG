@@ -133,6 +133,18 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 			{TEXT("N11_verwurzelte_pforte"), FVector(-60000, 57000, 3800), FRotator(-6, 90, 0), false, 10.0f},
 		};
 	}
+	if (InWorld.GetMapName().Contains(TEXT("KalteKammer")))
+	{
+		// Erste Instanz (P2-18, PC 2): Start in der Eingangshalle (0, −3 m); Versätze relativ dazu
+		Shots = {
+			{TEXT("K1_spielerkamera"), FVector::ZeroVector, FRotator::ZeroRotator, false, 12.0f},
+			{TEXT("K2_eingangshalle"), FVector(0, 1100, 400), FRotator(-12, -90, 0), false, 12.0f},
+			{TEXT("K3_frosthalle"), FVector(1300, 4000, -500), FRotator(-12, 140, 0), false, 12.0f},
+			{TEXT("K4_schmelzgrotte"), FVector(-3900, 5100, -600), FRotator(-10, 180, 0), false, 12.0f},
+			{TEXT("K5_wachhalle"), FVector(2500, 8000, -1200), FRotator(-14, 150, 0), false, 12.0f},
+			{TEXT("K6_kammer_der_pforte"), FVector(1000, 12000, -1700), FRotator(0, 90, 0), false, 12.0f},
+		};
+	}
 	// -PortalisTourNur=18+19 macht nur die Bilder, deren Name so beginnt (schneller Test)
 	FString Only;
 	if (FParse::Value(FCommandLine::Get(), TEXT("PortalisTourNur="), Only))
