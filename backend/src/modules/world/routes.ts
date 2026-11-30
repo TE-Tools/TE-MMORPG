@@ -1,6 +1,6 @@
-import { Hono, type MiddlewareHandler } from "hono";
-import { timingSafeEqual } from "node:crypto";
+import { Hono } from "hono";
 import { z } from "zod";
+import { requireServerKey } from "../../shared/server-key.js";
 import { requireAuth, type AuthVars } from "../auth/routes.js";
 import type { AuthService } from "../auth/service.js";
 import type { Db } from "../../shared/db.js";
@@ -26,16 +26,6 @@ export function worldRoutes(auth: AuthService, db: Db, world: WorldRegistry): Ho
   });
 
   return r;
-}
-
-/** Nur für Zonenserver: Schlüssel im Kopf „x-server-key“. */
-function requireServerKey(serverKey: string): MiddlewareHandler {
-  const expected = Buffer.from(serverKey);
-  return async (c, next) => {
-    const got = Buffer.from(c.req.header("x-server-key") ?? "");
-    if (got.length !== expected.length || !timingSafeEqual(got, expected)) return c.json({ error: "kein_zugriff" }, 401);
-    await next();
-  };
 }
 
 const Register = z.object({

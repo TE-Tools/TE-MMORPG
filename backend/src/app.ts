@@ -8,6 +8,8 @@ import { CharacterService } from "./modules/characters/service.js";
 import { characterRoutes } from "./modules/characters/routes.js";
 import { WorldRegistry } from "./modules/world/registry.js";
 import { internalWorldRoutes, worldRoutes } from "./modules/world/routes.js";
+import { ProgressionService } from "./modules/progression/service.js";
+import { internalProgressionRoutes } from "./modules/progression/routes.js";
 
 export interface Deps {
   db: Db;
@@ -45,5 +47,6 @@ export function createInternalApp(config: Pick<Config, "serverKey">, deps: Deps)
   const app = new Hono();
   app.get("/health", (c) => c.json({ status: "ok", service: "portalis-internal" }));
   app.route("/", internalWorldRoutes(config.serverKey, deps.db, deps.world));
+  app.route("/", internalProgressionRoutes(config.serverKey, new ProgressionService(deps.db, deps.content)));
   return withErrors(app);
 }
