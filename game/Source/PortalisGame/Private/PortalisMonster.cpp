@@ -148,6 +148,57 @@ namespace
 			M.LightIntensity = 2500.f;
 			T.Add(M);
 		}
+		// --- Grünschleier (Natur, Velthari-Prolog; P2-15, PC 2), Daten: content-data/creatures ---
+		{
+			// rindenkaefer (St. 1–2, neutral): große, gemächliche Käfer, auf deren Rücken Blätter wachsen
+			FPortalisMonsterType M = ByRule(TEXT("rindenkaefer"), LOCTEXT("Rindenkaefer", "Rindenkäfer"), 1, 0.9f, 0.8f);
+			M.AttackInterval = 2.4f; M.AggroRadius = 0.f; M.Roam = 7000.f;
+			M.Scale = 0.6f; M.WalkSpeed = 90.f; M.RunSpeed = 300.f;
+			M.MaterialPath = FrostSkin; M.Glow = 1.f; M.CrackColor = FLinearColor(0.35f, 0.8f, 0.2f); M.SkinColor = FLinearColor(0.11f, 0.075f, 0.035f);
+			T.Add(M);
+		}
+		{
+			// dornfuchs (St. 2–4, revierhaft): Füchse mit dornigem Fell an der Blütenlichtung
+			FPortalisMonsterType M = ByRule(TEXT("dornfuchs"), LOCTEXT("Dornfuchs", "Dornfuchs"), 3, 0.95f, 1.f);
+			M.AttackInterval = 1.8f; M.AggroRadius = 700.f; M.Roam = 7000.f;
+			M.Scale = 0.62f; M.WalkSpeed = 180.f; M.RunSpeed = 540.f;
+			M.MaterialPath = FrostSkin; M.Glow = 1.5f; M.CrackColor = FLinearColor(0.95f, 0.5f, 0.15f); M.SkinColor = FLinearColor(0.24f, 0.09f, 0.04f);
+			T.Add(M);
+		}
+		{
+			// welkling (St. 3–5, aggressiv): kleine Pflanzenwesen aus welkem Laub
+			FPortalisMonsterType M = ByRule(TEXT("welkling"), LOCTEXT("Welkling", "Welkling"), 4, 0.85f, 1.f);
+			M.AttackInterval = 1.9f; M.AggroRadius = 950.f; M.Roam = 5000.f;
+			M.Scale = 0.6f; M.WalkSpeed = 150.f; M.RunSpeed = 450.f;
+			M.MaterialPath = FrostSkin; M.Glow = 2.f; M.CrackColor = FLinearColor(0.7f, 0.5f, 0.1f); M.SkinColor = FLinearColor(0.28f, 0.2f, 0.07f);
+			T.Add(M);
+		}
+		{
+			// leuchtschnecke (St. 4–6, neutral): Schnecken aus dem Pilzhain, leuchten jetzt blau
+			FPortalisMonsterType M = ByRule(TEXT("leuchtschnecke"), LOCTEXT("Leuchtschnecke", "Leuchtschnecke"), 5, 0.9f, 0.9f);
+			M.AttackInterval = 2.6f; M.AggroRadius = 0.f; M.Roam = 4000.f;
+			M.Scale = 0.42f; M.WalkSpeed = 60.f; M.RunSpeed = 200.f;
+			M.MaterialPath = FrostSkin; M.Glow = 10.f; M.CrackColor = FLinearColor(0.3f, 0.6f, 1.f); M.SkinColor = FLinearColor(0.14f, 0.14f, 0.17f);
+			M.LightIntensity = 800.f;
+			T.Add(M);
+		}
+		{
+			// erwachter-moorgeist (St. 5–7, aggressiv): Lichter in Hüllen aus Moos
+			FPortalisMonsterType M = ByRule(TEXT("erwachter-moorgeist"), LOCTEXT("ErwachterMoorgeist", "Erwachter Moorgeist"), 6, 1.f, 1.05f);
+			M.AttackInterval = 2.0f; M.AggroRadius = 1100.f; M.Roam = 7000.f;
+			M.Scale = 1.05f;
+			M.MaterialPath = FrostSkin; M.Glow = 12.f; M.CrackColor = FLinearColor(0.5f, 1.f, 0.6f); M.SkinColor = FLinearColor(0.05f, 0.11f, 0.035f);
+			M.LightIntensity = 1500.f;
+			T.Add(M);
+		}
+		{
+			// steinwurzel (St. 7–9, revierhaft): Wurzelwesen, mit alten Pfortenbauer-Steinen verwachsen
+			FPortalisMonsterType M = ByRule(TEXT("steinwurzel"), LOCTEXT("Steinwurzel", "Steinwurzel"), 8, 1.4f, 1.05f);
+			M.AttackInterval = 2.8f; M.AggroRadius = 650.f; M.Roam = 3500.f;
+			M.Scale = 1.4f; M.WalkSpeed = 90.f; M.RunSpeed = 300.f;
+			M.MaterialPath = FrostSkin; M.Glow = 3.f; M.CrackColor = FLinearColor(0.6f, 0.9f, 0.3f); M.SkinColor = FLinearColor(0.17f, 0.15f, 0.11f);
+			T.Add(M);
+		}
 		return T;
 	}
 }

@@ -116,6 +116,23 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 			{TEXT("F16_schneewoelfe"), FVector(-24000, -38000, 0), FRotator(-6, -135, 0), false, 11.0f},
 		};
 	}
+	if (InWorld.GetMapName().Contains(TEXT("Gruenschleier")))
+	{
+		// Natur-Startgebiet (P2-15, PC 2): Start auf dem Platz von Lethwyn (0, −30 m); Versätze relativ dazu
+		Shots = {
+			{TEXT("N1_spielerkamera"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
+			{TEXT("N2_hinter_dem_spieler"), FVector(-450, 0, 180), FRotator::ZeroRotator, true, 10.0f},
+			{TEXT("N3_lethwyn_von_oben"), FVector(-9000, -15000, 9000), FRotator::ZeroRotator, true, 10.0f},
+			{TEXT("N4_kronenbaeume"), FVector(6000, 7000, 1800), FRotator(6, 140, 0), false, 10.0f},
+			{TEXT("N5_wasserfall"), FVector(33000, 36000, -200), FRotator(4, 113, 0), false, 10.0f},
+			{TEXT("N6_luftbild"), FVector(0, -107000, 39000), FRotator(-25, 90, 0), false, 10.0f},
+			{TEXT("N7_nacht"), FVector(-9000, -15000, 9000), FRotator::ZeroRotator, true, 22.5f},
+			{TEXT("N8_pilzhain"), FVector(-34000, -53000, 1100), FRotator(-8, -146, 0), false, 21.0f},
+			{TEXT("N9_moor_morgens"), FVector(47000, -40000, 0), FRotator(-6, -41, 0), false, 7.0f},
+			{TEXT("N10_lichtung"), FVector(-43000, 5000, 1300), FRotator(-12, 196, 0), false, 10.0f},
+			{TEXT("N11_verwurzelte_pforte"), FVector(-60000, 57000, 3800), FRotator(-6, 90, 0), false, 10.0f},
+		};
+	}
 	// -PortalisTourNur=18+19 macht nur die Bilder, deren Name so beginnt (schneller Test)
 	FString Only;
 	if (FParse::Value(FCommandLine::Get(), TEXT("PortalisTourNur="), Only))

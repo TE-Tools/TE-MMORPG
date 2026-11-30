@@ -106,6 +106,29 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Portalis|Welt")
 	static float FrostkammHeight(float XMeters, float YMeters, int32 Seed = 1207);
 
+	/**
+	 * Natur-Startgebiet „Der Grünschleier“ (docs/design/STARTGEBIETE.md, Aufgabe P2-15): Hügelland 2 × 2 km um Lethwyn (0, 0),
+	 * Waldkamm im Norden, Steilstufe mit Wasserfall, Fluss mit zwei Furten, Moor, Lichtung, Pilzhain, Hügel der Pforte, Pass im Osten.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static FString BuildGruenschleierTerrain(const FPortalisTerrainSettings& Settings);
+
+	/** Fluss (oberer und unterer Lauf als je eine Fläche), Moortümpel, Wasserfall mit Gischt. */
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static FString BuildGruenschleierWater(const FString& WaterMaterialPath, const FString& FallMaterialPath, int32 Seed = 1207);
+
+	/** Dichter Riesenwald (Bäume 30–50 m) als Instanzen, frei bleiben Lethwyn, Lichtungen, Wege, Fluss und Moor. */
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static FString BuildGruenschleierForest(const TArray<FString>& TreeMeshes, int32 MaxTrees = 9000, int32 Seed = 1207);
+
+	/** Höhe des Grünschleier-Geländes in Metern an (x, y) in Metern. */
+	UFUNCTION(BlueprintPure, Category = "Portalis|Welt")
+	static float GruenschleierHeight(float XMeters, float YMeters, int32 Seed = 1207);
+
+	/** Abstand (m) zum nächsten Weg im Grünschleier. */
+	UFUNCTION(BlueprintPure, Category = "Portalis|Welt")
+	static float GruenschleierRoadDistance(float XMeters, float YMeters);
+
 	/** X-Position (m relativ zur Dorfmitte) der Flussmitte bei Y (m relativ zur Dorfmitte). */
 	UFUNCTION(BlueprintPure, Category = "Portalis|Welt")
 	static float RiverCenterX(const FPortalisTerrainSettings& Settings, float YMeters);

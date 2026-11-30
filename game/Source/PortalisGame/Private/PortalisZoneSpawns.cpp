@@ -143,6 +143,28 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			Camp(TEXT("erwachter-raureifwaechter"), FVector2D(250.f, 775.f), 3, 1500.f);    // Eingeschlossene Pforte, St. 9
 		}
 	}
+	else if (Map.EndsWith(TEXT("Gruenschleier")))
+	{
+		// Lisan Blattkreis, Kreismagier der oberen Ebene (P2-15, PC 2) – öffnet das Tor nach Falkenrast; steht am Platz bei der Quelle
+		PortalNpc(Start + FVector(1400.f, 1600.f, 0.f), 220.f,
+			LOCTEXT("Lisan", "Lisan Blattkreis"), LOCTEXT("LisanTitel", "Kreismagier der oberen Ebene"),
+			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C"), false,
+			TEXT("Falkenrast"), LOCTEXT("FalkenrastN", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.5f, 0.95f, 0.45f));
+		if (bMonsters)
+		{
+			// Orte und Anzahl aus content-data/spawns (Meter, Mitte = Lethwyn); Stufen steigen mit der Entfernung
+			Camp(TEXT("rindenkaefer"), FVector2D(150.f, -200.f), 5, 2500.f);               // Kronenwald, St. 1
+			Camp(TEXT("rindenkaefer"), FVector2D(-180.f, 220.f), 5, 2500.f);
+			Camp(TEXT("dornfuchs"), FVector2D(-440.f, 85.f), 4, 1800.f);                   // Rand der Lichtung, St. 3
+			Camp(TEXT("dornfuchs"), FVector2D(-430.f, -80.f), 3, 1800.f);
+			Camp(TEXT("welkling"), FVector2D(-520.f, -40.f), 5, 2000.f);                   // Lichtung der Blüten, St. 4
+			Camp(TEXT("welkling"), FVector2D(-560.f, 30.f), 4, 1800.f);
+			Camp(TEXT("leuchtschnecke"), FVector2D(-400.f, -600.f), 10, 3500.f);           // Pilzhain, St. 5
+			Camp(TEXT("erwachter-moorgeist"), FVector2D(550.f, -500.f), 8, 5000.f);        // Moor, St. 6
+			Camp(TEXT("steinwurzel"), FVector2D(300.f, 430.f), 5, 2000.f);                 // Wasserfall (oben), St. 8
+			Camp(TEXT("steinwurzel"), FVector2D(-600.f, 600.f), 5, 2000.f);                // Verwurzelte Pforte, St. 8
+		}
+	}
 }
 
 #undef LOCTEXT_NAMESPACE

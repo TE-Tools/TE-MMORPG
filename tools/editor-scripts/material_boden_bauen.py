@@ -44,7 +44,7 @@ SETS = {
         "/Game/ElderboomVillage/Landscape/LI_Grass": "forest_leaves_03",
         "/Game/ElderboomVillage/Landscape/LI_Dirt": "mud_forest",
         "/Game/ElderboomVillage/Landscape/LI_Path": "wood_chip_path",
-        "/Game/ElderboomVillage/Landscape/LI_Rock": "rock_pitted_mossy",
+        "/Game/ElderboomVillage/Landscape/LI_Rock": "mossy_rock",
     }),
 }
 MAT_NAME, WITH_GRASS, LAYERS = SETS[SET]
@@ -52,7 +52,7 @@ MAT_NAME, WITH_GRASS, LAYERS = SETS[SET]
 TINT = {
     "glut": {"burned_ground_01": 0.5, "dark_rock": 0.7, "cracked_red_ground": 0.7, "red_laterite_soil_stones": 0.5},
     "frost": {"snow_02": 0.9, "snow_floor": 0.8, "rock_face_04": 0.75, "rocky_gravel": 0.8},
-    "natur": {"forest_leaves_03": 0.75, "mud_forest": 0.7, "rock_pitted_mossy": 0.8},
+    "natur": {"forest_leaves_03": 0.42, "mud_forest": 0.5, "mossy_rock": 0.6, "wood_chip_path": 0.6},
 }.get(SET, {})
 NEAR_TILE_M, FAR_TILE_M = 4.0, 19.0
 if os.environ.get("PORTALIS_BODEN_SET", "erde") != "erde":

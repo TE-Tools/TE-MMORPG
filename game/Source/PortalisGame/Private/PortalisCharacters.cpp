@@ -45,7 +45,7 @@ namespace PortalisCharacters
 				C.People = LOCTEXT("Velthari", "Velthari"); C.Element = LOCTEXT("Natur", "Natur");
 				C.ClassName = LOCTEXT("Wurzelheiler", "Wurzelheilerin"); C.Role = LOCTEXT("Heiler", "Heilerin");
 				C.ClassId = TEXT("wurzelheiler"); C.Map = TEXT("Gruenschleier"); C.Figure = TEXT("Quinn"); C.Image = TEXT("gruenschleier");
-				C.Color = FLinearColor(0.45f, 0.85f, 0.35f); C.bPlayable = false;
+				C.Color = FLinearColor(0.45f, 0.85f, 0.35f); C.bPlayable = true;   // Grünschleier steht (P2-15); bis zur Wurzelheilerin mit Krieger-Fähigkeiten
 				C.NotYet = LOCTEXT("NaturBald", "In Vorbereitung – der Grünschleier wird gerade gebaut");
 				L.Add(C);
 			}
