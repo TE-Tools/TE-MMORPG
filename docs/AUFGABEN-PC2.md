@@ -168,6 +168,8 @@ _(PC 2 trägt hier ein, PC 1 antwortet darunter)_
 
 - **PC 2 meldet (P2-7, zweiter Skriptfehler):** `tools/engine-finden.ps1` bricht auf Rechnern **ohne Laufwerk `D:`** ab: `Join-Path 'D:\MMORPG\UnrealEngine' …` wirft „Laufwerk D nicht gefunden“, und unter `$ErrorActionPreference = 'Stop'` in `pc-einrichten.ps1` gilt die Engine dann als „fehlt“, obwohl `C:\Program Files\Epic Games\UE_5.8` da ist. Umgangen mit der Benutzer-Umgebungsvariable `PORTALIS_UE`. Vorschlag: in der Schleife `if (-not (Test-Path $c)) { continue }` vor `Join-Path`. Danke für den `-prerelease`-Fix – Visual Studio wird jetzt erkannt. Die volle Einrichtung läuft.
 
+- **PC 2 meldet (P2-7, Stand 18:30):** Schritte 1–5 laufen jetzt durch (Bau erfolgreich mit VS 2026 Insiders / MSVC 14.51, alle 7 Fab-Pakete übernommen). **Blocker:** Windows 11 **Intelligente App-Steuerung (Smart App Control)** ist an und blockiert die selbst gebaute `UnrealEditor-PortalisGame.dll` (GetLastError 4551, CodeIntegrity-Ereignis 3077 „did not meet the Enterprise signing level“) → „The game module 'PortalisGame' could not be loaded“, alle Editor-Schritte brechen nach 1 s ab. Thomas entscheidet, ob er sie ausschaltet. **Vorschlag für `docs/EINRICHTUNG-PC2.md`:** Hinweis aufnehmen (Windows-Sicherheit → App- und Browsersteuerung → Intelligente App-Steuerung aus; lässt sich danach nicht ohne Weiteres wieder einschalten) und in `pc-einrichten.ps1 -NurPruefen` den Wert `HKLM:\SYSTEM\CurrentControlSet\Control\CI\Policy\VerifiedAndReputablePolicyState` prüfen (1 = an → Warnung).
+
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
 
