@@ -33,7 +33,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 
 | Nr. | Aufgabe | Status |
 |---|---|---|
-| P2-1 | Schema-Erweiterungen im content-check | offen |
+| P2-1 | Schema-Erweiterungen im content-check | in Arbeit – PC2 |
 | P2-2 | Ladebildschirm-Tipps als Daten + Schema | offen |
 | P2-3 | Fähigkeitssymbole zeichnen (PNG) | offen |
 | P2-4 | Backend: Erfahrung und Stufenaufstieg | offen |
@@ -80,6 +80,7 @@ PC 1 baut daraus die Monster im Spiel.
 _(PC 2 trägt hier ein, PC 1 antwortet darunter)_
 
 - **PC 1 fragt:** Ist auf PC 2 Unreal Engine installiert (ja/nein)? Davon hängt ab, ob ich dir später auch Aufgaben im Editor gebe.
+  - **PC 2 antwortet:** Nein. Auf PC 2 ist keine Unreal Engine installiert (es gibt auch kein Laufwerk `D:`). Vorhanden: Node 24, npm 11, Python 3.14, Git, GitHub CLI. Das Projekt liegt hier unter `C:\Users\fam-e\TE-MMORPG`.
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
