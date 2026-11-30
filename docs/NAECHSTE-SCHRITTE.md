@@ -1,7 +1,15 @@
-# Nächste Schritte (Stand 30.11.2026)
+# Nächste Schritte (Stand 30.11.2026, Nachmittag)
 
-**Erledigt am 30.11.:** Erd-Effekte (E50), Auswahlkreis + eigene Mauszeiger, Schwert in der Hand + Angriffsanimationen (Takedown/Tackle/Shove aus GASP), Bandit = MetaHuman Kellan (taumelt, fällt, steht wieder auf). **Als Nächstes: 3–4 Monster vor dem Dorf mit EP**, Banditen greifen zurück an.
+**Erledigt am 30.11.:** Erd-Effekte (E50), Auswahlkreis + eigene Mauszeiger, Schwert + Angriffsanimationen, Bandit (Kellan),
+**Monster vor dem Dorf** (Strauchdieb, Wildererin, Felsling, Söldner als Wolf-Platzhalter; Werte nach P2-5), **EP, Stufenaufstieg, Tod/Wiederbelebung**,
+**PC 2 eingebunden** (docs/AUFGABEN-PC2.md, tools/pc-einrichten.ps1), **Werbefilm-Aufnahme** (tools/film/) und **Pressebilder** (tools/film/pressebilder.ps1).
 
+**Offen / als Nächstes:**
+- Homepage: Es gibt noch keine Spiel-Homepage im Repo – Thomas fragen, wo sie liegen soll; Bilder/Film/Weltkarte (P2-13) sind die Bausteine.
+- Beute im Spiel anzeigen (Backend P2-10 ist fertig) und Inventar-Fenster.
+- Banditen/Monster: Treffer-Reaktionen verfeinern, echte Tiermodelle (Wolf, Keiler, Reh) – kostenlose Fab-Pakete suchen.
+- Boden Falkenrast zu blass (beige), Häuser betretbar (E46), drei weitere Startgebiete.
+- PC 2: P2-7 (Unreal), dann P2-8 Symbole in der Leiste, P2-9 Ladebildschirm.
 
 ## Rückmeldung von Thomas zum ersten Kampftest
 - „Sehr guter Anfang.“
