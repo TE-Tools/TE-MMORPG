@@ -32,6 +32,7 @@
     </button>
     <nav id="menue" class="menue" aria-label="Hauptnavigation">
       <a href="#welt">Welt</a>
+      <a href="#karte">Karte</a>
       <a href="#voelker">Völker</a>
       <a href="#elemente">Elemente</a>
       <a href="#klassen">Klassen</a>
@@ -52,44 +53,8 @@
     <div class="sterne-fern"></div>
     <div class="sterne"></div>
     <div class="nebula"></div>
-    <svg class="land" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice">
-      <defs>
-        <linearGradient id="lStrahl" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#FFD27A" stop-opacity="0.35"/><stop offset="100%" stop-color="#FFD27A" stop-opacity="0"/></linearGradient>
-        <radialGradient id="lSpitze" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF4D6"/><stop offset="40%" stop-color="#D9A441" stop-opacity="0.7"/><stop offset="100%" stop-color="#D9A441" stop-opacity="0"/></radialGradient>
-        <filter id="lGlut" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      </defs>
-      <!-- ferne Berge -->
-      <path d="M0,330 L120,260 L230,300 L360,210 L480,290 L600,240 L740,310 L860,230 L990,290 L1110,210 L1240,300 L1370,250 L1490,300 L1600,260 L1600,600 L0,600 Z" fill="#1B2245"/>
-      <!-- Lichtstrahl und Pyramide -->
-      <rect x="417" y="0" width="6" height="300" fill="url(#lStrahl)"/>
-      <path d="M300,420 L420,300 L540,420 Z" fill="#2A3158"/>
-      <path d="M420,300 L540,420 L470,420 Z" fill="#1C2244"/>
-      <path d="M420,300 L300,420" stroke="#D9A441" stroke-opacity="0.25" stroke-width="1.5"/>
-      <circle class="spitze" cx="420" cy="300" r="22" fill="url(#lSpitze)"/>
-      <!-- mittlere Hügel -->
-      <path d="M0,440 L140,400 L300,430 L440,395 L600,430 L760,400 L920,445 L1080,405 L1240,440 L1400,400 L1600,430 L1600,600 L0,600 Z" fill="#131834"/>
-      <!-- Obelisk links -->
-      <g transform="translate(150,450)">
-        <path d="M-15,0 L-11,-190 L0,-208 L11,-190 L15,0 Z" fill="#0C1020"/>
-        <g fill="none" stroke="#E8C27A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#lGlut)">
-          <use class="glyphe-glimmt" href="#h-anch" transform="translate(0,-160) scale(0.6)"/>
-          <use class="glyphe-glimmt" style="animation-delay:1.2s" href="#h-auge" transform="translate(0,-115) scale(0.6)"/>
-          <use class="glyphe-glimmt" style="animation-delay:2.4s" href="#h-djed" transform="translate(0,-70) scale(0.6)"/>
-        </g>
-      </g>
-      <!-- zerbrochene Säule -->
-      <path d="M680,455 L680,380 L688,372 L694,384 L702,368 L708,378 L708,455 Z" fill="#0C1020"/>
-      <!-- Obelisk rechts -->
-      <g transform="translate(1480,455)">
-        <path d="M-12,0 L-9,-150 L0,-165 L9,-150 L12,0 Z" fill="#0C1020"/>
-        <g fill="none" stroke="#E8C27A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#lGlut)">
-          <use class="glyphe-glimmt" style="animation-delay:.6s" href="#h-feder" transform="translate(0,-120) scale(0.5)"/>
-          <use class="glyphe-glimmt" style="animation-delay:1.8s" href="#h-sonne" transform="translate(0,-80) scale(0.5)"/>
-        </g>
-      </g>
-      <!-- Vordergrund -->
-      <path d="M0,520 Q400,470 800,505 T1600,485 L1600,600 L0,600 Z" fill="#090B14"/>
-    </svg>
+    <img class="weltkarte" src="img/karte-vaelmar-hintergrund.svg" alt="">
+    <div class="karte-blende"></div>
     <div class="nebel"></div>
     <div class="nebel zwei"></div>
     <span class="funke" style="left:8%;animation-delay:0s"></span>
@@ -203,6 +168,26 @@
   </div>
 </section>
 
+<section id="karte" class="abschnitt dunkel" aria-labelledby="h-karte">
+  <div class="huelle">
+    <div class="einleitung">
+      <span class="oberzeile">Die Karte</span>
+      <h2 id="h-karte">Vier Reiche, ein Herz</h2>
+      <p class="leise">In jeder Ecke Vaelmars herrscht ein Element. In der Mitte liegt die Hohe Mark, wo die alten Pforten wieder erwachen und sich die Wege aller Völker kreuzen.</p>
+    </div>
+    <figure class="karten-rahmen">
+      <img src="img/karte-vaelmar.svg" width="1600" height="1000" loading="lazy" alt="Karte von Vaelmar: im Nordwesten der Frostkamm der Rhimen, im Nordosten der Glutkessel der Ezhari, im Südwesten der Grünschleier der Velthari, im Südosten Aldren, das Reich der Menschen. In der Mitte die Hohe Mark mit dem Portal.">
+      <figcaption>Entwurf der Weltkarte. Die genaue Lage der Gebiete kann sich noch ändern.</figcaption>
+    </figure>
+    <ul class="legende">
+      <li class="frost"><span></span>Frost · Frostkamm</li>
+      <li class="feuer"><span></span>Feuer · Glutkessel</li>
+      <li class="natur"><span></span>Natur · Grünschleier</li>
+      <li class="erde"><span></span>Erde · Aldren</li>
+    </ul>
+  </div>
+</section>
+
 <section id="voelker" class="abschnitt dunkel" aria-labelledby="h-voelker">
   <div class="huelle">
     <div class="einleitung">
@@ -304,7 +289,7 @@
       </article>
       <article class="karte">
         <span class="marke-klein">Fernkampf</span>
-        <h3>Magier</h3>
+        <h3>Magier · Zauberer</h3>
         <p>Magische Funken sammeln und in einem gewaltigen Strahl entladen.</p>
         <p class="frage">Stehe ich still für den großen Zauber, oder muss ich laufen?</p>
       </article>

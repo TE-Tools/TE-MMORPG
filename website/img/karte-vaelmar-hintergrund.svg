@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <!-- Karte von Vaelmar ohne Beschriftung, für Hintergründe (Entwurf, Platzhalter bis echte Spielbilder da sind).
+       Nordwesten Frost, Nordosten Feuer, Südwesten Natur, Südosten Erde, Mitte: Hohe Mark mit Portal. -->
+  <defs>
+    <radialGradient id="meer" cx="50%" cy="50%" r="75%"><stop offset="0%" stop-color="#101833"/><stop offset="100%" stop-color="#070A14"/></radialGradient>
+    <radialGradient id="frostG" gradientUnits="userSpaceOnUse" cx="260" cy="170" r="700"><stop offset="0%" stop-color="#9CCBE6" stop-opacity="0.42"/><stop offset="100%" stop-color="#9CCBE6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="feuerG" gradientUnits="userSpaceOnUse" cx="1360" cy="170" r="700"><stop offset="0%" stop-color="#E8734B" stop-opacity="0.45"/><stop offset="100%" stop-color="#E8734B" stop-opacity="0"/></radialGradient>
+    <radialGradient id="naturG" gradientUnits="userSpaceOnUse" cx="260" cy="860" r="700"><stop offset="0%" stop-color="#8DBE72" stop-opacity="0.42"/><stop offset="100%" stop-color="#8DBE72" stop-opacity="0"/></radialGradient>
+    <radialGradient id="erdeG" gradientUnits="userSpaceOnUse" cx="1360" cy="860" r="700"><stop offset="0%" stop-color="#C9996A" stop-opacity="0.45"/><stop offset="100%" stop-color="#C9996A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="mitteG" gradientUnits="userSpaceOnUse" cx="800" cy="500" r="260"><stop offset="0%" stop-color="#D9A441" stop-opacity="0.35"/><stop offset="100%" stop-color="#D9A441" stop-opacity="0"/></radialGradient>
+    <radialGradient id="lava" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFD27A"/><stop offset="45%" stop-color="#E8734B"/><stop offset="100%" stop-color="#5A1E10"/></radialGradient>
+    <radialGradient id="portal" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF6DA"/><stop offset="35%" stop-color="#D9A441"/><stop offset="75%" stop-color="#5B3A8C"/><stop offset="100%" stop-color="#5B3A8C" stop-opacity="0"/></radialGradient>
+    <filter id="glut" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="weich" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2"/></filter>
+    <clipPath id="land"><path id="landform" d="M180,170 C260,90 420,110 520,80 C640,45 760,95 860,70 C990,40 1120,90 1240,85 C1360,80 1450,150 1440,250 C1430,330 1490,390 1460,480 C1430,570 1480,650 1420,740 C1360,830 1250,850 1140,880 C1020,912 900,880 800,905 C690,932 560,890 450,900 C330,912 220,860 170,770 C120,680 150,600 120,520 C90,430 140,350 120,270 C110,220 140,200 180,170 Z"/></clipPath>
+    <symbol id="eisberg" viewBox="-32 -32 64 54" overflow="visible"><path d="M-30,20 L0,-30 L30,20 Z" fill="#2B3D58"/><path d="M0,-30 L30,20 L12,20 Z" fill="#22314A"/><path d="M-11,-12 L0,-30 L11,-12 L5,-15 L0,-9 L-5,-15 Z" fill="#E6F2FA"/></symbol>
+    <symbol id="feuerberg" viewBox="-32 -32 64 54" overflow="visible"><path d="M-30,20 L-8,-22 L8,-22 L30,20 Z" fill="#3A1C16"/><path d="M8,-22 L30,20 L14,20 Z" fill="#2C140F"/><ellipse cx="0" cy="-22" rx="8" ry="3" fill="#E8734B"/><path d="M0,-22 C-3,-8 4,2 -2,18" stroke="#E8734B" stroke-width="2" fill="none" opacity="0.8"/></symbol>
+    <symbol id="baum" viewBox="-14 -26 28 34" overflow="visible"><rect x="-2" y="0" width="4" height="8" fill="#3B2A1A"/><circle cx="0" cy="-8" r="11" fill="#2E4A2A"/><circle cx="-4" cy="-12" r="6" fill="#3E6236"/></symbol>
+    <symbol id="erdberg" viewBox="-32 -32 64 54" overflow="visible"><path d="M-30,20 L0,-28 L30,20 Z" fill="#4A3826"/><path d="M0,-28 L30,20 L12,20 Z" fill="#3A2B1D"/><path d="M-8,-14 L0,-28 L8,-14" stroke="#C9996A" stroke-width="1.5" fill="none"/></symbol>
+    <symbol id="burg" viewBox="-16 -20 32 26" overflow="visible"><path d="M-14,6 L-14,-8 L-10,-8 L-10,-12 L-6,-12 L-6,-8 L-2,-8 L-2,-16 L2,-20 L6,-16 L6,-8 L10,-8 L10,-12 L14,-12 L14,6 Z" fill="#C9996A"/><rect x="-2" y="-2" width="4" height="8" fill="#2A1E14"/></symbol>
+    <symbol id="ort" viewBox="-8 -8 16 16" overflow="visible"><circle r="6" fill="#0B0D12" stroke="#EDE5D3" stroke-width="2"/><circle r="2.2" fill="#EDE5D3"/></symbol>
+  </defs>
+
+  <!-- Meer -->
+  <rect width="1600" height="1000" fill="url(#meer)"/>
+  <g stroke="#2A3A66" stroke-width="1.5" fill="none" opacity="0.5" stroke-linecap="round">
+    <path d="M60,120 q10,-8 20,0 t20,0"/><path d="M1500,140 q10,-8 20,0 t20,0"/><path d="M70,640 q10,-8 20,0 t20,0"/>
+    <path d="M1520,600 q10,-8 20,0 t20,0"/><path d="M300,960 q10,-8 20,0 t20,0"/><path d="M1180,950 q10,-8 20,0 t20,0"/>
+    <path d="M650,30 q10,-8 20,0 t20,0"/><path d="M1000,25 q10,-8 20,0 t20,0"/>
+  </g>
+  <!-- Gradnetz -->
+  <g stroke="#D9A441" stroke-opacity="0.07" stroke-width="1">
+    <path d="M200,0 V1000 M400,0 V1000 M600,0 V1000 M800,0 V1000 M1000,0 V1000 M1200,0 V1000 M1400,0 V1000"/>
+    <path d="M0,200 H1600 M0,400 H1600 M0,600 H1600 M0,800 H1600"/>
+  </g>
+
+  <!-- Land mit den vier Element-Ecken -->
+  <use href="#landform" fill="none" stroke="#D9A441" stroke-opacity="0.25" stroke-width="10" filter="url(#weich)"/>
+  <g clip-path="url(#land)">
+    <rect width="1600" height="1000" fill="#151B2E"/>
+    <rect width="1600" height="1000" fill="url(#frostG)"/>
+    <rect width="1600" height="1000" fill="url(#feuerG)"/>
+    <rect width="1600" height="1000" fill="url(#naturG)"/>
+    <rect width="1600" height="1000" fill="url(#erdeG)"/>
+    <rect width="1600" height="1000" fill="url(#mitteG)"/>
+    <!-- Grenzen der Reiche -->
+    <g fill="none" stroke="#EDE5D3" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="6 8">
+      <path d="M800,75 C780,250 830,380 800,500 C770,640 830,780 800,900"/>
+      <path d="M125,500 C330,470 560,530 800,500 C1040,470 1260,530 1465,490"/>
+    </g>
+    <!-- Flüsse -->
+    <g fill="none" stroke="#3D5A80" stroke-width="3" stroke-linecap="round" opacity="0.8">
+      <path d="M800,500 C700,430 620,360 520,300 C430,250 330,250 200,215"/>
+      <path d="M800,500 C700,580 600,660 480,720 C380,770 290,800 190,820"/>
+      <path d="M800,500 C900,580 1000,660 1120,720 C1230,775 1330,790 1430,760"/>
+    </g>
+
+    <!-- Nordwesten: Frost -->
+    <g>
+      <use href="#eisberg" x="280" y="200" width="64" height="54"/>
+      <use href="#eisberg" x="350" y="170" width="80" height="68"/>
+      <use href="#eisberg" x="430" y="215" width="64" height="54"/>
+      <use href="#eisberg" x="230" y="290" width="70" height="60"/>
+      <use href="#eisberg" x="520" y="170" width="60" height="50"/>
+      <use href="#eisberg" x="600" y="250" width="56" height="46"/>
+      <use href="#eisberg" x="330" y="330" width="60" height="50"/>
+      <path d="M470,300 C520,320 560,360 600,350" stroke="#E6F2FA" stroke-opacity="0.5" stroke-width="3" fill="none"/>
+      <path d="M260,380 C300,400 360,395 400,410" stroke="#E6F2FA" stroke-opacity="0.4" stroke-width="3" fill="none"/>
+    </g>
+    <!-- Nordosten: Feuer -->
+    <g>
+      <ellipse cx="1180" cy="290" rx="150" ry="88" fill="#2A120D" stroke="#3A1C16" stroke-width="18"/>
+      <ellipse cx="1180" cy="290" rx="120" ry="66" fill="#1E0D09"/>
+      <ellipse cx="1250" cy="255" rx="40" ry="22" fill="url(#lava)" opacity="0.9"/>
+      <ellipse cx="1250" cy="255" rx="60" ry="34" fill="#E8734B" opacity="0.35" filter="url(#glut)"/>
+      <path d="M1215,265 C1190,290 1150,295 1110,320 M1250,275 C1240,310 1210,330 1200,350" stroke="#E8734B" stroke-width="3" fill="none" opacity="0.85"/>
+      <use href="#feuerberg" x="960" y="170" width="64" height="54"/>
+      <use href="#feuerberg" x="1360" y="200" width="72" height="60"/>
+      <use href="#feuerberg" x="1030" y="390" width="56" height="46"/>
+      <use href="#feuerberg" x="1330" y="390" width="60" height="50"/>
+      <path d="M1360,230 C1390,300 1380,360 1420,420" stroke="#E8734B" stroke-width="2.5" fill="none" opacity="0.7"/>
+    </g>
+    <!-- Südwesten: Natur -->
+    <g>
+      <use href="#baum" x="220" y="600" width="28" height="34"/><use href="#baum" x="250" y="620" width="34" height="40"/>
+      <use href="#baum" x="290" y="600" width="28" height="34"/><use href="#baum" x="320" y="640" width="30" height="36"/>
+      <use href="#baum" x="230" y="670" width="32" height="38"/><use href="#baum" x="270" y="700" width="28" height="34"/>
+      <use href="#baum" x="360" y="610" width="34" height="40"/><use href="#baum" x="390" y="660" width="28" height="34"/>
+      <use href="#baum" x="430" y="620" width="30" height="36"/><use href="#baum" x="470" y="660" width="34" height="40"/>
+      <use href="#baum" x="300" y="740" width="30" height="36"/><use href="#baum" x="350" y="760" width="28" height="34"/>
+      <use href="#baum" x="400" y="720" width="34" height="40"/><use href="#baum" x="450" y="760" width="30" height="36"/>
+      <use href="#baum" x="510" y="720" width="28" height="34"/><use href="#baum" x="540" y="770" width="32" height="38"/>
+      <use href="#baum" x="200" y="760" width="30" height="36"/><use href="#baum" x="250" y="800" width="28" height="34"/>
+      <use href="#baum" x="580" y="640" width="28" height="34"/><use href="#baum" x="620" y="700" width="30" height="36"/>
+      <circle cx="380" cy="690" r="46" fill="#8DBE72" opacity="0.12" filter="url(#glut)"/>
+    </g>
+    <!-- Südosten: Erde -->
+    <g>
+      <use href="#erdberg" x="1000" y="620" width="64" height="54"/>
+      <use href="#erdberg" x="1070" y="590" width="80" height="68"/>
+      <use href="#erdberg" x="1300" y="600" width="70" height="60"/>
+      <use href="#erdberg" x="1370" y="660" width="60" height="50"/>
+      <use href="#erdberg" x="1260" y="770" width="60" height="50"/>
+      <g fill="#C9996A" opacity="0.18">
+        <rect x="1100" y="760" width="40" height="22" transform="rotate(-8 1120 771)"/>
+        <rect x="1150" y="790" width="46" height="20" transform="rotate(6 1173 800)"/>
+        <rect x="1060" y="800" width="38" height="20" transform="rotate(-4 1079 810)"/>
+      </g>
+      <use href="#burg" x="1180" y="690" width="32" height="26"/>
+      <use href="#burg" x="1380" y="560" width="24" height="20"/>
+    </g>
+
+    <!-- Mitte: die Hohe Mark mit Portal -->
+    <g>
+      <circle cx="800" cy="500" r="70" fill="#D9A441" opacity="0.18" filter="url(#glut)"/>
+      <ellipse cx="800" cy="492" rx="16" ry="26" fill="url(#portal)"/>
+      <ellipse cx="800" cy="492" rx="34" ry="46" fill="none" stroke="#D9A441" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="3 6"/>
+    </g>
+  </g>
+  <use href="#landform" fill="none" stroke="#D9A441" stroke-opacity="0.45" stroke-width="2"/>
+
+  <!-- Orte -->
+  <g font-family="Marcellus SC, Georgia, serif" font-size="20" fill="#EDE5D3">
+  </g>
+
+  <!-- Namen der Reiche -->
+  <g font-family="Marcellus SC, Georgia, serif" letter-spacing="8" text-anchor="middle">
+  </g>
+
+  <!-- Titel und Windrose -->
+  <g font-family="Marcellus SC, Georgia, serif" text-anchor="middle">
+  </g>
+  <g transform="translate(1520,900)" stroke="#D9A441" fill="none" stroke-width="1.5" opacity="0.8">
+    <circle r="34" stroke-opacity="0.5"/>
+    <path d="M0,-46 L7,-7 L0,0 L-7,-7 Z" fill="#D9A441"/>
+    <path d="M0,46 L7,7 L0,0 L-7,7 Z"/>
+    <path d="M46,0 L7,7 L0,0 L7,-7 Z"/>
+    <path d="M-46,0 L-7,7 L0,0 L-7,-7 Z"/>
+  </g>
+  <rect x="10" y="10" width="1580" height="980" fill="none" stroke="#D9A441" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="18" y="18" width="1564" height="964" fill="none" stroke="#D9A441" stroke-opacity="0.18" stroke-width="1"/>
+</svg>

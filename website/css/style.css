@@ -179,11 +179,17 @@ p { margin: 0; }
 
 body { background: #07080C; }
 /* Kaum sichtbares Hieroglyphen-Muster über der ganzen Seite */
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+html::before {
+  content: ""; position: fixed; inset: 0; z-index: -3; pointer-events: none;
   background-image: url('../img/hieroglyphen-muster.svg');
   background-size: 220px 220px;
-  opacity: 0.045;
+  opacity: 0.04;
+}
+/* Die Karte von Vaelmar schimmert hinter der ganzen Seite */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background: url('../img/karte-vaelmar-hintergrund.svg') center / cover no-repeat;
+  opacity: 0.08; filter: blur(2px);
 }
 /* Wandernder Nebel in Violett und Gold hinter allem */
 body::after {
@@ -294,6 +300,62 @@ body::after {
 /* Sanftes Einblenden beim Scrollen (nur mit JavaScript) */
 .js .aufdecken { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s ease; }
 .js .aufdecken.sichtbar { opacity: 1; transform: none; }
+
+/* ===== Karte und die vier Elemente ===== */
+
+/* Startbereich: Karte statt gezeichneter Landschaft, langsam heranzoomend */
+.kulisse .weltkarte { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; filter: blur(2px) saturate(1.2); transform-origin: 55% 50%; animation: karteZoom 60s ease-in-out infinite alternate; }
+@keyframes karteZoom { from { transform: scale(1.04); } to { transform: scale(1.16) translate(-1.5%, 1%); } }
+.kulisse .karte-blende { position: absolute; inset: 0; background: radial-gradient(65% 75% at 28% 50%, rgba(7, 8, 12, 0.82), rgba(7, 8, 12, 0.35) 70%, rgba(7, 8, 12, 0.55)); }
+
+/* Abschnitt „Karte“ */
+.karten-rahmen { margin: 0; position: relative; border-radius: 12px; overflow: hidden; border: 1px solid rgba(217, 164, 65, 0.25); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 60px rgba(217, 164, 65, 0.08); }
+.karten-rahmen img { display: block; width: 100%; height: auto; }
+.karten-rahmen figcaption { position: absolute; left: 16px; bottom: 12px; font-size: 13px; color: var(--sehr-leise); background: rgba(7, 8, 12, 0.7); padding: 4px 10px; border-radius: 6px; }
+.legende { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 15px; color: var(--text); }
+.legende li { display: flex; align-items: center; gap: 8px; }
+.legende span { width: 14px; height: 14px; border-radius: 50%; background: var(--akzent); box-shadow: 0 0 12px var(--akzent); }
+
+/* Völker: jede Karte zeigt ihre Ecke der Weltkarte in ihrer Elementfarbe */
+.karte.volk {
+  position: relative; isolation: isolate;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--akzent) 14%, rgba(14, 17, 26, 0.9)), rgba(14, 17, 26, 0.94) 60%);
+  border-color: color-mix(in srgb, var(--akzent) 35%, transparent);
+}
+.karte.volk::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url('../img/karte-vaelmar-hintergrund.svg') no-repeat;
+  background-size: 300% 300%;
+  background-position: var(--kartenecke, 50% 50%);
+  filter: blur(1.5px) saturate(1.4) brightness(1.3);
+  opacity: 1;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.6) 35%, transparent 70%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.6) 35%, transparent 70%);
+}
+.karte.volk.frost { --kartenecke: 14% 12%; }
+.karte.volk.feuer { --kartenecke: 82% 14%; }
+.karte.volk.natur { --kartenecke: 14% 86%; }
+.karte.volk.erde { --kartenecke: 84% 86%; }
+.karte.volk h3 { color: var(--pergament); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8); }
+
+/* Abschnitt „Elemente“: jede Ecke leuchtet in ihrem Element, wie auf der Karte */
+#elemente {
+  background:
+    radial-gradient(55% 65% at 0% 0%, rgba(156, 203, 230, 0.14), transparent 70%),
+    radial-gradient(55% 65% at 100% 0%, rgba(232, 115, 75, 0.14), transparent 70%),
+    radial-gradient(55% 65% at 0% 100%, rgba(141, 190, 114, 0.13), transparent 70%),
+    radial-gradient(55% 65% at 100% 100%, rgba(201, 153, 106, 0.14), transparent 70%),
+    rgba(15, 18, 24, 0.55);
+}
+.kombi { border-top: 2px solid color-mix(in srgb, var(--akzent, #D9A441) 60%, transparent); }
+.kombi:has(.paar span:first-child.natur) { --akzent: var(--natur); }
+.kombi:has(.paar span:first-child.frost) { --akzent: var(--frost); }
+.kombi:has(.paar span:first-child.erde) { --akzent: var(--erde); }
+.kombi:has(.paar span:first-child.feuer) { --akzent: var(--feuer); }
+
+@media (prefers-reduced-motion: reduce) {
+  .kulisse .weltkarte { animation: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .js .aufdecken { opacity: 1; transform: none; transition: none; }
