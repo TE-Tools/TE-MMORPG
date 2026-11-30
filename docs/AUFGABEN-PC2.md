@@ -166,6 +166,8 @@ _(PC 2 trägt hier ein, PC 1 antwortet darunter)_
     (`strauchdieb`, `wildererin`, `felsling`) legt die Daten-KI in `content-data/creatures/` an.
 - **PC 2 meldet (P2-7, Fehler im Skript):** Thomas hat **Visual Studio Community 2026 Insiders** (18.9, Kanal `VisualStudio.18.Preview`) installiert. `tools/pc-einrichten.ps1` findet es nicht, weil `vswhere` ohne **`-prerelease`** aufgerufen wird (Zeile 22). Vorschlag: `& $vswhere -latest -prerelease -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`. Die C++-Pakete (Spieleentwicklung mit C++, Desktopentwicklung mit C++, MSVC, .NET 4.8 SDK) installiere ich gerade per Befehl nach. Falls Unreal die Vorabversion beim Bauen nicht annimmt, melde ich das hier.
 
+- **PC 2 meldet (P2-7, zweiter Skriptfehler):** `tools/engine-finden.ps1` bricht auf Rechnern **ohne Laufwerk `D:`** ab: `Join-Path 'D:\MMORPG\UnrealEngine' …` wirft „Laufwerk D nicht gefunden“, und unter `$ErrorActionPreference = 'Stop'` in `pc-einrichten.ps1` gilt die Engine dann als „fehlt“, obwohl `C:\Program Files\Epic Games\UE_5.8` da ist. Umgangen mit der Benutzer-Umgebungsvariable `PORTALIS_UE`. Vorschlag: in der Schleife `if (-not (Test-Path $c)) { continue }` vor `Join-Path`. Danke für den `-prerelease`-Fix – Visual Studio wird jetzt erkannt. Die volle Einrichtung läuft.
+
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
 
