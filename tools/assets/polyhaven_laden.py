@@ -13,7 +13,9 @@ import urllib.request
 from PIL import Image
 
 NAMES = ("leafy_grass", "forest_ground_04", "grass_path_2", "rock_face_03",            # Erde: Falkenrast
-         "burned_ground_01", "cracked_red_ground", "red_laterite_soil_stones", "dark_rock")  # Feuer: Glutkessel
+         "burned_ground_01", "cracked_red_ground", "red_laterite_soil_stones", "dark_rock",  # Feuer: Glutkessel
+         "snow_02", "rocky_gravel", "snow_floor", "rock_face_04",                           # Frost: Frostkamm
+         "forest_leaves_03", "mud_forest", "wood_chip_path", "rock_pitted_mossy")           # Natur: Grünschleier
 MAPS = {"diff": "diff", "nor": "nor_dx", "arm": "arm"}   # Unreal braucht DirectX-Normalen
 BASE = "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/{n}/{n}_{m}_2k.png"
 

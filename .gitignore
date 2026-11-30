@@ -66,3 +66,7 @@ downloads/
 game/Content/Portalis/Maps/Glutkessel.umap
 game/Content/Portalis/Materialien/M_Portalis_Glutboden.uasset
 game/Content/Portalis/Materialien/M_Portalis_Basalt.uasset
+game/Content/Portalis/Maps/Frostkamm.umap
+game/Content/Portalis/Materialien/M_Portalis_Frostboden.uasset
+game/Content/Portalis/Maps/Gruenschleier.umap
+game/Content/Portalis/Materialien/M_Portalis_Naturboden.uasset

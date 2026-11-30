@@ -90,6 +90,22 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Portalis|Welt")
 	static float GlutkesselRoadDistance(float XMeters, float YMeters);
 
+	/**
+	 * Frost-Startgebiet „Der Frostkamm“ (docs/design/STARTGEBIETE.md, Aufgabe P2-14): Gletschertal 2 × 2 km um (0, 0),
+	 * Gipfelkranz 500–700 m, Gletscherzunge mit Spaltenfeld, Eiswand und Terrassen von Velmhir, gefrorener See,
+	 * Eisfall, Gletscherbach, heiße Quellen, Moränen, Pass im Süden. Koordinaten wie im Bauplan (m). Ersetzt vorhandenes Gelände.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static FString BuildFrostkammTerrain(const FPortalisTerrainSettings& Settings);
+
+	/** Eis (See, Eiswand, Gletscherstirn, Spalten, Eistürme, Eisfall) und Wasser (Bach, Quellen) als Grundformen mit eigenem Material. */
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static FString BuildFrostkammIce(const FString& IceMaterialPath, const FString& WaterMaterialPath, const FString& SpringMaterialPath, int32 Seed = 1207);
+
+	/** Höhe des Frostkamm-Geländes in Metern an (x, y) in Metern – auch zum Platzieren von Gebäuden. */
+	UFUNCTION(BlueprintPure, Category = "Portalis|Welt")
+	static float FrostkammHeight(float XMeters, float YMeters, int32 Seed = 1207);
+
 	/** X-Position (m relativ zur Dorfmitte) der Flussmitte bei Y (m relativ zur Dorfmitte). */
 	UFUNCTION(BlueprintPure, Category = "Portalis|Welt")
 	static float RiverCenterX(const FPortalisTerrainSettings& Settings, float YMeters);

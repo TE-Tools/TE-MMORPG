@@ -32,10 +32,28 @@ SETS = {
         "/Game/ElderboomVillage/Landscape/LI_Path": "red_laterite_soil_stones",
         "/Game/ElderboomVillage/Landscape/LI_Rock": "dark_rock",
     }),
+    # Frostkamm (P2-14, PC 2): Schnee, Geröll, festgetretener Schnee, Fels – kein Gras
+    "frost": ("M_Portalis_Frostboden", False, {
+        "/Game/ElderboomVillage/Landscape/LI_Grass": "snow_02",
+        "/Game/ElderboomVillage/Landscape/LI_Dirt": "rocky_gravel",
+        "/Game/ElderboomVillage/Landscape/LI_Path": "snow_floor",
+        "/Game/ElderboomVillage/Landscape/LI_Rock": "rock_face_04",
+    }),
+    # Grünschleier (P2-15, PC 2): Laub und Moos, Walderde, Holzschnitzelweg, bemooster Fels – mit Gras
+    "natur": ("M_Portalis_Naturboden", True, {
+        "/Game/ElderboomVillage/Landscape/LI_Grass": "forest_leaves_03",
+        "/Game/ElderboomVillage/Landscape/LI_Dirt": "mud_forest",
+        "/Game/ElderboomVillage/Landscape/LI_Path": "wood_chip_path",
+        "/Game/ElderboomVillage/Landscape/LI_Rock": "rock_pitted_mossy",
+    }),
 }
 MAT_NAME, WITH_GRASS, LAYERS = SETS[SET]
-# Helligkeit je Schicht (Asche soll dunkel sein, Basalt fast schwarz)
-TINT = {"burned_ground_01": 0.5, "dark_rock": 0.7, "cracked_red_ground": 0.7, "red_laterite_soil_stones": 0.5} if SET == "glut" else {}
+# Helligkeit je Schicht (Asche soll dunkel sein, Basalt fast schwarz; Schnee nicht grell; Waldboden schattig)
+TINT = {
+    "glut": {"burned_ground_01": 0.5, "dark_rock": 0.7, "cracked_red_ground": 0.7, "red_laterite_soil_stones": 0.5},
+    "frost": {"snow_02": 0.9, "snow_floor": 0.8, "rock_face_04": 0.75, "rocky_gravel": 0.8},
+    "natur": {"forest_leaves_03": 0.75, "mud_forest": 0.7, "rock_pitted_mossy": 0.8},
+}.get(SET, {})
 NEAR_TILE_M, FAR_TILE_M = 4.0, 19.0
 if os.environ.get("PORTALIS_BODEN_SET", "erde") != "erde":
     NEAR_TILE_M, FAR_TILE_M = 5.0, 31.0   # größere Kacheln, weniger Wiederholung

@@ -94,6 +94,21 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 			{TEXT("GE_glutrufer_strahl"), FVector(-150, 480, 160), FRotator::ZeroRotator, true, 14.0f},
 		};
 	}
+	if (InWorld.GetMapName().Contains(TEXT("Frostkamm")))
+	{
+		// Frost-Startgebiet (P2-14, PC 2): Start vor der Halle des Stillen Frosts (−140, 0 m); Versätze relativ dazu
+		Shots = {
+			{TEXT("F1_spielerkamera"), FVector::ZeroVector, FRotator::ZeroRotator, false, 11.0f},
+			{TEXT("F2_hinter_dem_spieler"), FVector(-450, 0, 180), FRotator::ZeroRotator, true, 11.0f},
+			{TEXT("F3_velmhir_von_oben"), FVector(16000, -12000, 7000), FRotator::ZeroRotator, true, 11.0f},
+			{TEXT("F4_gefrorener_see"), FVector(36000, -12000, 1500), FRotator(-6, 70, 0), false, 11.0f},
+			{TEXT("F5_tal_luftbild"), FVector(14000, -105000, 52000), FRotator(-28, 90, 0), false, 11.0f},
+			{TEXT("F6_gletscherzunge"), FVector(16000, 30000, 4500), FRotator(-8, 80, 0), false, 11.0f},
+			{TEXT("F7_nacht"), FVector(16000, -12000, 7000), FRotator::ZeroRotator, true, 22.5f},
+			{TEXT("F8_eisfall"), FVector(-32000, 26000, 1800), FRotator(-4, 175, 0), false, 11.0f},
+			{TEXT("F9_heisse_quellen"), FVector(56000, -36000, 1800), FRotator(-22, -80, 0), false, 11.0f},
+		};
+	}
 	// -PortalisTourNur=18+19 macht nur die Bilder, deren Name so beginnt (schneller Test)
 	FString Only;
 	if (FParse::Value(FCommandLine::Get(), TEXT("PortalisTourNur="), Only))
