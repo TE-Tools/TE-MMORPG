@@ -1,0 +1,32 @@
+# Website „Portalis“
+
+Öffentliche Website zum Spiel. Reines HTML, CSS und ein kleines Skript, kein Build-Schritt, 0 €.
+
+- `index.html` – Startseite: Welt, Völker, Elemente, Klassen, Dungeons, Berufe, Gilden, Neuigkeiten
+- `impressum.html`, `datenschutz.html` – **Platzhalter, vor der Veröffentlichung ausfüllen**
+- `css/style.css` – Farben und Schriften wie Logo und Launcher (Nachtstein, Pfortengold, Elementfarben)
+- `js/main.js` – Menü auf dem Handy
+- `favicon.svg` – das schwebende Portal
+
+## Ansehen
+
+`index.html` im Browser öffnen. Es braucht keinen Server.
+
+## Arbeitsweise
+
+Die Website liegt im eigenen Ordner `website/` auf dem eigenen Branch `website`.
+Wer nur an der Website arbeitet, holt sich nicht das ganze Spiel:
+
+```
+git clone --filter=blob:none --no-checkout https://github.com/TE-Tools/TE-MMORPG.git
+cd TE-MMORPG
+git sparse-checkout set --no-cone /website/
+git checkout website
+```
+
+## Offen
+
+- Impressum und Datenschutz ausfüllen.
+- Schriften selbst ausliefern statt über Google Fonts (Datenschutz).
+- Hosting festlegen (Vorschlag: GitHub Pages, kostenlos, solange das Repo öffentlich ist).
+- Inhalte stammen aus `content-data/` und `docs/design/` (Stand 29.11.2026) und müssen bei Änderungen nachgezogen werden.

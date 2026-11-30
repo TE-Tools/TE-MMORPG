@@ -1,0 +1,170 @@
+/* Portalis – Website. Farben und Schriften wie in Logo und Launcher. */
+:root {
+  --nacht: #0B0D12;
+  --nacht-2: #0F1218;
+  --karte: #151922;
+  --linie: #22262E;
+  --stein: #4A505B;
+  --pergament: #EDE5D3;
+  --text: #D8D0BE;
+  --leise: #B7AF9E;
+  --sehr-leise: #A8A190;
+  --gold: #D9A441;
+  --gold-hell: #E8C27A;
+  --erde: #C9996A;
+  --feuer: #E8734B;
+  --frost: #9CCBE6;
+  --natur: #8DBE72;
+  --wasser: #7FA7D9;
+  --titel: 'Marcellus SC', Georgia, serif;
+  --erzaehlung: 'Spectral', Georgia, serif;
+  --ui: 'Source Sans 3', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  background: var(--nacht);
+  color: var(--pergament);
+  font-family: var(--ui);
+  font-size: 17px;
+  line-height: 1.55;
+}
+a { color: var(--gold-hell); }
+a:hover { color: #FFF4D6; }
+img, svg { max-width: 100%; }
+h1, h2, h3 { font-family: var(--titel); font-weight: 400; margin: 0; }
+p { margin: 0; }
+
+.huelle { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.sprung { position: absolute; left: -9999px; }
+.sprung:focus { left: 16px; top: 16px; z-index: 20; background: var(--gold); color: var(--nacht); padding: 10px 16px; border-radius: 6px; }
+
+/* Kopfzeile */
+.kopf { position: sticky; top: 0; z-index: 10; background: rgba(8, 9, 13, 0.94); border-bottom: 1px solid var(--linie); }
+.kopf .huelle { display: flex; align-items: center; gap: 12px 28px; min-height: 64px; flex-wrap: wrap; }
+.marke { display: flex; align-items: center; gap: 10px; color: var(--pergament); text-decoration: none; }
+.marke span { font-family: var(--titel); font-size: 21px; letter-spacing: 0.14em; }
+.menue-knopf { display: none; margin-left: auto; min-width: 44px; min-height: 44px; background: none; border: 1px solid var(--stein); border-radius: 6px; color: var(--pergament); cursor: pointer; }
+.menue { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; flex: 1; font-size: 15px; }
+.menue a { color: var(--text); text-decoration: none; padding: 10px 0; }
+.menue a:hover { color: var(--gold-hell); }
+.menue .knopf { margin-left: auto; }
+
+.knopf { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 6px; background: var(--gold); color: var(--nacht) !important; font-weight: 700; text-decoration: none; }
+.knopf:hover { background: var(--gold-hell); }
+.knopf-gross { min-height: 52px; padding: 0 26px; font-family: var(--titel); font-weight: 400; font-size: 19px; letter-spacing: 0.1em; }
+.knopf-rahmen { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 6px; border: 1px solid var(--stein); color: var(--pergament); text-decoration: none; }
+.knopf-rahmen:hover { border-color: var(--gold); color: var(--pergament); }
+
+@media (max-width: 860px) {
+  .menue-knopf { display: inline-flex; align-items: center; justify-content: center; }
+  .menue { display: none; flex-basis: 100%; flex-direction: column; align-items: flex-start; padding-bottom: 16px; }
+  .menue.offen { display: flex; }
+  .menue .knopf { margin-left: 0; margin-top: 8px; }
+}
+
+/* Abschnitte */
+.abschnitt { padding: 88px 0; }
+.abschnitt.dunkel { background: var(--nacht); }
+.abschnitt.hell { background: var(--nacht-2); }
+.einleitung { display: flex; flex-direction: column; gap: 10px; max-width: 46rem; margin-bottom: 40px; }
+.oberzeile { font-size: 13px; font-weight: 700; letter-spacing: 0.22em; color: var(--gold); text-transform: uppercase; }
+.einleitung h2, .zweispaltig h2 { font-size: clamp(34px, 4vw, 48px); line-height: 1.1; }
+.leise { color: var(--leise); }
+
+.raster { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.raster.eng { gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.karte { padding: 26px; border-radius: 10px; background: var(--karte); border: 1px solid var(--linie); display: flex; flex-direction: column; gap: 10px; }
+.karte h3 { font-size: 23px; line-height: 1.2; }
+.karte .meta { font-size: 13px; color: var(--sehr-leise); }
+.karte .erzaehlung { font-family: var(--erzaehlung); color: var(--text); }
+.karte .frage { font-family: var(--erzaehlung); font-style: italic; color: var(--sehr-leise); }
+.marke-klein { align-self: flex-start; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--stein); font-size: 13px; font-weight: 600; color: var(--gold-hell); }
+
+.zweispaltig { display: flex; flex-wrap: wrap; gap: 48px; }
+.zweispaltig > .text { flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px; }
+.zweispaltig > .inhalt { flex: 2 1 520px; }
+
+/* Startbereich */
+.start { border-bottom: 1px solid #1A1E26; }
+.start .huelle { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-top: 72px; padding-bottom: 80px; }
+.start .text { flex: 1 1 440px; display: flex; flex-direction: column; gap: 20px; }
+.start h1 { font-size: clamp(44px, 6vw, 76px); line-height: 1.02; letter-spacing: 0.02em; }
+.start .unterzeile { font-family: var(--erzaehlung); font-size: 21px; line-height: 1.5; color: var(--text); max-width: 34rem; }
+.start .knoepfe { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
+.portal { flex: 0 1 420px; width: 100%; max-width: 420px; margin: 0 auto; }
+.portal svg { display: block; width: 100%; height: auto; }
+
+/* Völker */
+.volk { padding: 0 0 26px; overflow: hidden; gap: 12px; }
+.volk .band { height: 4px; }
+.volk > *:not(.band) { padding: 0 24px; }
+.volk .element { display: flex; align-items: center; gap: 12px; padding-top: 14px !important; font-size: 13px; font-weight: 700; letter-spacing: 0.18em; }
+.volk h3 { font-size: 26px; }
+.erde { --akzent: var(--erde); }
+.feuer { --akzent: var(--feuer); }
+.frost { --akzent: var(--frost); }
+.natur { --akzent: var(--natur); }
+.wasser { --akzent: var(--wasser); }
+.volk .band { background: var(--akzent); }
+.volk .element { color: var(--akzent); }
+.volk .element svg { stroke: var(--akzent); }
+
+/* Elemente */
+.kombi .paar { display: flex; gap: 8px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; }
+.kombi .paar .plus { color: #6B6F78; }
+.kombi .paar span:not(.plus) { color: var(--akzent); }
+.kombi h3 { font-size: 21px; }
+.kombi p { font-size: 16px; color: var(--leise); }
+
+/* Dungeons */
+.dungeon { gap: 6px; padding: 22px 24px; }
+.dungeon .zeile { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600; color: var(--sehr-leise); }
+.dungeon h3 { font-size: 22px; }
+.dungeon .modi { font-size: 15px; color: var(--leise); }
+.dungeon.raid { border-color: #5A4A2A; }
+.dungeon.raid .groesse { color: var(--gold-hell); }
+
+/* Berufe */
+.beruf { padding: 16px 18px; border-radius: 8px; background: var(--karte); border: 1px solid var(--linie); display: flex; flex-direction: column; }
+.beruf strong { font-size: 17px; font-weight: 600; }
+.beruf span { font-size: 14px; color: var(--sehr-leise); }
+
+/* Zahlen */
+.zahlen { padding: 64px 0; border-top: 1px solid #1A1E26; border-bottom: 1px solid #1A1E26; }
+.zahlen h2 { font-family: var(--ui); font-size: 13px; font-weight: 700; letter-spacing: 0.22em; color: var(--gold); margin-bottom: 28px; }
+.zahlen dl { margin: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.zahlen dl div { display: flex; flex-direction: column-reverse; }
+.zahlen dd { margin: 0; font-family: var(--titel); font-size: 44px; line-height: 1.1; }
+.zahlen dt { font-size: 15px; color: var(--sehr-leise); }
+
+/* Fußzeile */
+.fuss { background: #08090D; border-top: 1px solid var(--linie); font-size: 14px; color: var(--sehr-leise); }
+.fuss .huelle { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-top: 40px; padding-bottom: 40px; }
+.fuss .name { font-family: var(--titel); font-size: 20px; letter-spacing: 0.14em; color: var(--pergament); display: block; }
+.fuss nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.fuss nav a { color: var(--leise); }
+
+/* Unterseiten */
+.seite { padding: 72px 0 96px; }
+.seite h1 { font-size: clamp(36px, 5vw, 56px); margin-bottom: 24px; }
+.seite p { max-width: 46rem; margin-bottom: 16px; color: var(--text); }
+.hinweis { padding: 16px 20px; border: 1px dashed var(--stein); border-radius: 8px; color: var(--leise); max-width: 46rem; }
+
+/* Portal-Animation */
+@keyframes oeffnen { to { transform: scaleX(1); } }
+@keyframes drehen { to { transform: rotate(360deg); } }
+@keyframes pulsieren { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@keyframes leuchten { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
+.p-oeffnen { transform-box: fill-box; transform-origin: center; transform: scaleX(0); animation: oeffnen 1.8s cubic-bezier(.2, .7, .2, 1) .5s forwards; }
+.p-dreh { transform-box: fill-box; transform-origin: center; animation: drehen 16s linear infinite; }
+.p-dreh-r { transform-box: fill-box; transform-origin: center; animation: drehen 24s linear infinite reverse; }
+.p-rune { animation: pulsieren 4s ease-in-out infinite; }
+.p-glanz { animation: leuchten 3.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+}

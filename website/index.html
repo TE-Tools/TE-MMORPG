@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portalis – Die Pforten erwachen</title>
+<meta name="description" content="Portalis ist ein Online-Rollenspiel in Entwicklung: vier Völker, vier Elemente und eine Welt, deren Pforten nach 800 Jahren wieder erwachen.">
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus+SC&amp;family=Spectral:ital,wght@0,400;0,600;1,400&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf">
+  <div class="huelle">
+    <a class="marke" href="#start">
+      <svg width="20" height="26" viewBox="0 0 100 130" aria-hidden="true"><ellipse cx="50" cy="65" rx="30" ry="48" fill="#D9A441" fill-opacity="0.35"/><ellipse cx="50" cy="65" rx="13" ry="22" fill="#FFF4D6" fill-opacity="0.85"/><ellipse cx="50" cy="65" rx="30" ry="48" fill="none" stroke="#D9A441" stroke-width="7"/><ellipse cx="50" cy="65" rx="43" ry="60" fill="none" stroke="#D9A441" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/></svg>
+      <span>PORTALIS</span>
+    </a>
+    <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="menue" aria-label="Menü öffnen">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <nav id="menue" class="menue" aria-label="Hauptnavigation">
+      <a href="#welt">Welt</a>
+      <a href="#voelker">Völker</a>
+      <a href="#elemente">Elemente</a>
+      <a href="#klassen">Klassen</a>
+      <a href="#dungeons">Dungeons</a>
+      <a href="#berufe">Berufe</a>
+      <a href="#gilden">Gilden</a>
+      <a href="#neuigkeiten">Neuigkeiten</a>
+      <a class="knopf" href="#neuigkeiten">Entwicklung verfolgen</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+
+<section id="start" class="start">
+  <div class="huelle">
+    <div class="text">
+      <span class="oberzeile">Ein Online-Rollenspiel in Entwicklung</span>
+      <h1>Die Pforten erwachen</h1>
+      <p class="unterzeile">Achthundert Jahre lang lagen die Pforten von Vaelmar still. Jetzt flackern sie wieder auf, und durch die Risse sieht etwas von der Anderen Seite zurück.</p>
+      <div class="knoepfe">
+        <a class="knopf knopf-gross" href="#welt">Die Welt entdecken</a>
+        <a class="knopf-rahmen" href="#voelker">Die vier Völker</a>
+      </div>
+    </div>
+    <div class="portal">
+      <svg viewBox="0 0 200 220" role="img" aria-label="Ein frei schwebendes, goldenes Portal in einem Kreis aus Runen">
+        <defs>
+          <radialGradient id="pKern" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#FFF4D6"/><stop offset="25%" stop-color="#D9A441"/><stop offset="65%" stop-color="#3B2C6E"/><stop offset="100%" stop-color="#0E0A1E"/></radialGradient>
+          <radialGradient id="pHof" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#D9A441" stop-opacity="0.32"/><stop offset="100%" stop-color="#D9A441" stop-opacity="0"/></radialGradient>
+          <radialGradient id="pWeiss" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF8E6"/><stop offset="100%" stop-color="#FFF8E6" stop-opacity="0"/></radialGradient>
+          <filter id="pGlut" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="pWeich" x="-50%" y="-300%" width="200%" height="700%"><feGaussianBlur stdDeviation="4"/></filter>
+          <clipPath id="pInnen"><ellipse cx="100" cy="110" rx="45" ry="70"/></clipPath>
+        </defs>
+        <circle class="p-glanz" cx="100" cy="110" r="100" fill="url(#pHof)"/>
+        <ellipse cx="100" cy="210" rx="60" ry="6" fill="#D9A441" fill-opacity="0.4" filter="url(#pWeich)"/>
+        <g clip-path="url(#pInnen)">
+          <ellipse cx="100" cy="110" rx="45" ry="70" fill="#05060A"/>
+          <g class="p-oeffnen">
+            <ellipse cx="100" cy="110" rx="45" ry="70" fill="url(#pKern)"/>
+            <g transform="translate(100,110) scale(1,1.45)" fill="none">
+              <circle class="p-dreh-r" r="66" stroke="#2B1F5C" stroke-width="8" stroke-dasharray="60 35" opacity="0.7"/>
+              <circle class="p-dreh" r="53" stroke="#6E5BD0" stroke-width="3.5" stroke-dasharray="45 25" opacity="0.6"/>
+              <circle class="p-dreh-r" r="40" stroke="#D9A441" stroke-width="2" stroke-dasharray="32 18" opacity="0.75"/>
+              <circle class="p-dreh" r="28" stroke="#B9A8FF" stroke-width="1.5" stroke-dasharray="20 13" opacity="0.7" style="animation-duration:10s"/>
+              <circle class="p-dreh-r" r="16" stroke="#FFF4D6" stroke-width="1" stroke-dasharray="9 6" opacity="0.9" style="animation-duration:7s"/>
+            </g>
+            <ellipse class="p-glanz" cx="100" cy="111" rx="23" ry="35" fill="url(#pWeiss)"/>
+          </g>
+        </g>
+        <ellipse cx="100" cy="110" rx="45" ry="70" fill="none" stroke="#D9A441" stroke-width="2" filter="url(#pGlut)"/>
+        <ellipse cx="100" cy="110" rx="53" ry="78" fill="none" stroke="#D9A441" stroke-opacity="0.4" stroke-width="0.8" stroke-dasharray="1.5 6"/>
+        <g fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#pGlut)">
+          <path class="p-rune" style="animation-delay:0s" transform="translate(100,25) scale(0.6)" d="M-6,0 L0,-7 L6,0 L0,7 Z" stroke="#E8C27A"/>
+          <path class="p-rune" style="animation-delay:.4s" transform="translate(136.75,41.25) scale(0.6)" d="M-5,-7 L5,-7 M0,-7 L0,7" stroke="#E8C27A"/>
+          <path class="p-rune" style="animation-delay:.8s" transform="translate(159.45,83.75) scale(0.6)" d="M0,-8 L0,8 M-6,-3 L6,3" stroke="#E8734B"/>
+          <path class="p-rune" style="animation-delay:1.2s" transform="translate(159.45,136.25) scale(0.6)" d="M-6,-8 L6,8 M0,-8 L0,8" stroke="#9CCBE6"/>
+          <path class="p-rune" style="animation-delay:1.6s" transform="translate(136.75,178.75) scale(0.6)" d="M-5,-6 L0,6 L5,-6" stroke="#E8C27A"/>
+          <path class="p-rune" style="animation-delay:2s" transform="translate(100,195) scale(0.6)" d="M-6,0 L0,-7 L6,0 L0,7 Z" stroke="#E8C27A"/>
+          <path class="p-rune" style="animation-delay:2.4s" transform="translate(63.25,178.75) scale(0.6)" d="M-5,-6 L5,6 M5,-6 L-5,6" stroke="#E8C27A"/>
+          <path class="p-rune" style="animation-delay:2.8s" transform="translate(40.55,136.25) scale(0.6)" d="M-6,-8 L0,8 L6,-8" stroke="#C9996A"/>
+          <path class="p-rune" style="animation-delay:3.2s" transform="translate(40.55,83.75) scale(0.6)" d="M-6,8 L0,-8 L6,8 M-3,2 L3,2" stroke="#8DBE72"/>
+          <path class="p-rune" style="animation-delay:3.6s" transform="translate(63.25,41.25) scale(0.6)" d="M-5,7 L5,7 M0,-7 L0,7" stroke="#E8C27A"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="welt" class="abschnitt hell" aria-labelledby="h-welt">
+  <div class="huelle">
+    <div class="einleitung">
+      <span class="oberzeile">Die Welt</span>
+      <h2 id="h-welt">Vaelmar</h2>
+      <p class="leise">Vom ersten bis zum letzten Level erzählt Portalis eine zusammenhängende Geschichte. Jedes Gebiet ist ein Kapitel, jeder Dungeon sein Höhepunkt, jeder Raid das Finale eines Akts.</p>
+    </div>
+    <div class="raster">
+      <article class="karte">
+        <span class="meta">Vor 800 Jahren</span>
+        <h3>Die Pforten</h3>
+        <p class="erzaehlung">Ein Netz aus steinernen Pforten verband alle Länder. Händler, Gelehrte und Heere reisten in einem Atemzug von einem Ende der Welt zum anderen.</p>
+      </article>
+      <article class="karte">
+        <span class="meta">In einer einzigen Nacht</span>
+        <h3>Der Pfortenfall</h3>
+        <p class="erzaehlung">Alle Pforten erloschen. Städte gingen unter, die Völker waren voneinander abgeschnitten und entwickelten über Jahrhunderte ihre eigenen Kulturen.</p>
+      </article>
+      <article class="karte">
+        <span class="meta">Heute</span>
+        <h3>Das Erwachen</h3>
+        <p class="erzaehlung">Die Pforten flackern wieder auf. Zugleich reißen Dimensionsrisse auf, und durch sie kommt etwas von der Anderen Seite. Wer hat die Pforten damals verschlossen, und warum?</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="voelker" class="abschnitt dunkel" aria-labelledby="h-voelker">
+  <div class="huelle">
+    <div class="einleitung">
+      <span class="oberzeile">Die vier Völker</span>
+      <h2 id="h-voelker">Jedes Volk lebt mit seinem Element</h2>
+      <p class="leise">Zum Start kämpft jedes Volk für sich. Jedes Volk kann jede Klasse spielen, und seine Fähigkeiten tragen immer die Handschrift seines Elements.</p>
+    </div>
+    <div class="raster">
+      <article class="karte volk erde">
+        <div class="band"></div>
+        <div class="element"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 20 L9.5 7 L13.5 13.5 L16 10 L22 20 Z"/></svg>ERDE</div>
+        <h3>Menschen von Aldren</h3>
+        <span class="meta">Heimat: Königreich Aldren · Start in Falkenrast</span>
+        <p class="erzaehlung">Das einzige Volk aus Fleisch und Blut. Sie bauen Burgen aus Stein, graben nach Kristallen, und ihre Magie bewegt Stein, Staub und Kristall.</p>
+      </article>
+      <article class="karte volk feuer">
+        <div class="band"></div>
+        <div class="element"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 C14 7 18.5 9 18.5 14.5 A6.5 6.5 0 0 1 5.5 14.5 C5.5 10.5 8.5 9.5 9 6 C10.5 8.5 11.5 8 12 2.5 Z"/></svg>FEUER</div>
+        <h3>Ezhari</h3>
+        <span class="meta">Heimat: der Glutkessel · Start in Asharra</span>
+        <p class="erzaehlung">Glut unter einer Haut aus Asche. Erlischt ihre Glut, sterben sie, darum hüten sie das Feuer. Laut, herzlich, schnell im Zorn und schnell im Verzeihen.</p>
+      </article>
+      <article class="karte volk frost">
+        <div class="band"></div>
+        <div class="element"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 2 V22 M3.3 7 L20.7 17 M20.7 7 L3.3 17"/></svg>FROST</div>
+        <h3>Rhimen</h3>
+        <span class="meta">Heimat: der Frostkamm · Start in Velmhir</span>
+        <p class="erzaehlung">Eis mit einem dunklen, lebendigen Kern. Geduldig, genau und mit langem Atem: Ein Versprechen der Rhimen gilt für Jahrhunderte.</p>
+      </article>
+      <article class="karte volk natur">
+        <div class="band"></div>
+        <div class="element"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 C4 10 10.5 4 20 4 C20 13.5 14.5 20 4 20 Z M4 20 L14.5 9.5"/></svg>NATUR</div>
+        <h3>Velthari</h3>
+        <span class="meta">Heimat: der Grünschleier · Start in Lethwyn</span>
+        <p class="erzaehlung">Gewachsen, nicht geboren: Sie keimen aus den Samen der Kronenbäume. Sie hüten die Naturmagie und misstrauen den Pforten.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="elemente" class="abschnitt hell" aria-labelledby="h-elemente">
+  <div class="huelle zweispaltig">
+    <div class="text">
+      <span class="oberzeile">Die Elemente</span>
+      <h2 id="h-elemente">Zauber verändern die Welt</h2>
+      <p class="leise">Feuer setzt Gras in Brand, Frost lässt Wasser gefrieren, Ranken wachsen aus dem Boden. Alles bleibt natürlich und vorübergehend: Verbranntes wächst nach, Eis taut wieder.</p>
+      <p class="leise">Wer die Elemente kombiniert, hat in der Gruppe einen Vorteil.</p>
+    </div>
+    <div class="inhalt raster">
+      <article class="karte kombi">
+        <div class="paar"><span class="natur">NATUR</span><span class="plus">+</span><span class="feuer">FEUER</span></div>
+        <h3>Brennende Ranken</h3>
+        <p>Ranken halten Gegner fest, Feuer setzt sie in Brand.</p>
+      </article>
+      <article class="karte kombi">
+        <div class="paar"><span class="frost">FROST</span><span class="plus">+</span><span class="wasser">WASSER</span></div>
+        <h3>Gefrorener Fluss</h3>
+        <p>Nasse Gegner bleiben doppelt so lange vereist, gefrorenes Wasser wird zur Brücke.</p>
+      </article>
+      <article class="karte kombi">
+        <div class="paar"><span class="erde">ERDE</span><span class="plus">+</span><span class="feuer">FEUER</span></div>
+        <h3>Erstickte Flammen</h3>
+        <p>Sand und Staub löschen jedes Feuer sofort.</p>
+      </article>
+      <article class="karte kombi">
+        <div class="paar"><span class="feuer">FEUER</span><span class="plus">+</span><span class="frost">FROST</span></div>
+        <h3>Dampfschleier</h3>
+        <p>Feuer auf Eis erzeugt Dampf, in dem Fernkämpfer schlechter treffen.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="klassen" class="abschnitt dunkel" aria-labelledby="h-klassen">
+  <div class="huelle">
+    <div class="einleitung">
+      <span class="oberzeile">Klassen</span>
+      <h2 id="h-klassen">Krieger und Priester</h2>
+      <p class="leise">Zwei Klassen mit je zwei Spezialisierungen decken alle vier Rollen ab. Weitere Klassen folgen später.</p>
+    </div>
+    <div class="raster">
+      <article class="karte">
+        <span class="marke-klein">Tank</span>
+        <h3>Krieger · Schutz</h3>
+        <p>Der Fels in der Brandung. Wut kommt aus eingesteckten Schlägen.</p>
+        <p class="frage">Wann blocke ich, wann halte ich die Gegner zusammen?</p>
+      </article>
+      <article class="karte">
+        <span class="marke-klein">Nahkampf</span>
+        <h3>Krieger · Waffen</h3>
+        <p>Wenige, schwere Schläge mit einem großen Zweihänder.</p>
+        <p class="frage">Spare ich Wut für den nächsten großen Schlag?</p>
+      </article>
+      <article class="karte">
+        <span class="marke-klein">Heiler</span>
+        <h3>Priester · Heilung</h3>
+        <p>Haushalten ist alles, denn das Mana reicht nie für alles.</p>
+        <p class="frage">Heile ich günstig und langsam oder teuer und schnell?</p>
+      </article>
+      <article class="karte">
+        <span class="marke-klein">Fernkampf</span>
+        <h3>Priester · Zorn des Lichts</h3>
+        <p>Lichtfunken sammeln und in einem Strahl entladen.</p>
+        <p class="frage">Stehe ich still für den großen Zauber, oder muss ich laufen?</p>
+      </article>
+    </div>
+    <p class="leise" style="margin-top: 32px; font-size: 15px">Kampf mit Zielauswahl und freier Bewegung. Gefährliche Flächen werden vorher am Boden angezeigt, und Unterbrechen gehört im Dungeon zum Handwerk.</p>
+  </div>
+</section>
+
+<section id="dungeons" class="abschnitt hell" aria-labelledby="h-dungeons">
+  <div class="huelle">
+    <div class="einleitung">
+      <span class="oberzeile">Dungeons und Raids</span>
+      <h2 id="h-dungeons">Jedes Kapitel endet in der Tiefe</h2>
+      <p class="leise">Dungeons für fünf Spieler sind der Höhepunkt eines Kapitels, Raids für zwanzig das Finale eines Akts. Eine Auswahl:</p>
+    </div>
+    <div class="raster">
+      <article class="karte dungeon"><div class="zeile"><span>Prolog der Menschen</span><span class="groesse">5 Spieler</span></div><h3>Die Versunkene Pforte</h3><span class="modi">Normal · Heroisch</span></article>
+      <article class="karte dungeon"><div class="zeile"><span>Prolog der Ezhari</span><span class="groesse">5 Spieler</span></div><h3>Das Aschenherz</h3><span class="modi">Normal · Heroisch</span></article>
+      <article class="karte dungeon"><div class="zeile"><span>Prolog der Rhimen</span><span class="groesse">5 Spieler</span></div><h3>Die Kalte Kammer</h3><span class="modi">Normal · Heroisch</span></article>
+      <article class="karte dungeon"><div class="zeile"><span>Prolog der Velthari</span><span class="groesse">5 Spieler</span></div><h3>Der Dornenhort</h3><span class="modi">Normal · Heroisch</span></article>
+      <article class="karte dungeon"><div class="zeile"><span>Akt II · Graue Tiefen</span><span class="groesse">5 Spieler</span></div><h3>Die Königsschmiede</h3><span class="modi">Normal · Heroisch</span></article>
+      <article class="karte dungeon"><div class="zeile"><span>Akt II · Silbermark</span><span class="groesse">5 Spieler</span></div><h3>Die Sternkammer</h3><span class="modi">Normal · Heroisch</span></article>
+      <article class="karte dungeon raid"><div class="zeile"><span>Finale Akt III</span><span class="groesse">Raid · 20 Spieler</span></div><h3>Das Tor von Vel Karoth</h3><span class="modi">Normal · Heroisch</span></article>
+      <article class="karte dungeon raid"><div class="zeile"><span>Akt IV · Schweigende Weite</span><span class="groesse">Raid · 20 Spieler</span></div><h3>Das Siegel</h3><span class="modi">Normal · Heroisch · Mythisch</span></article>
+    </div>
+  </div>
+</section>
+
+<section id="berufe" class="abschnitt dunkel" aria-labelledby="h-berufe">
+  <div class="huelle zweispaltig">
+    <div class="text">
+      <span class="oberzeile">Berufe</span>
+      <h2 id="h-berufe">Vom Lehrling zum Pfortenmeister</h2>
+      <p class="leise">Zehn Berufe in 300 Stufen. Sammler beliefern Handwerker, Handwerker beliefern Abenteurer und Gilden. Manche Rohstoffe gibt es nur in einem Herzland, darum lohnt sich Handel über Völkergrenzen.</p>
+    </div>
+    <ul class="inhalt raster eng" style="list-style: none; margin: 0; padding: 0">
+      <li class="beruf"><strong>Bergbau</strong><span>Sammeln</span></li>
+      <li class="beruf"><strong>Kräuterkunde</strong><span>Sammeln</span></li>
+      <li class="beruf"><strong>Kürschnerei</strong><span>Sammeln</span></li>
+      <li class="beruf"><strong>Schmied</strong><span>Herstellen</span></li>
+      <li class="beruf"><strong>Leder</strong><span>Herstellen</span></li>
+      <li class="beruf"><strong>Schneider</strong><span>Herstellen</span></li>
+      <li class="beruf"><strong>Alchemie</strong><span>Herstellen</span></li>
+      <li class="beruf"><strong>Verzauberung</strong><span>Herstellen</span></li>
+      <li class="beruf"><strong>Ingenieur</strong><span>Herstellen</span></li>
+      <li class="beruf"><strong>Kochen</strong><span>Nebenberuf</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="gilden" class="abschnitt hell" aria-labelledby="h-gilden">
+  <div class="huelle">
+    <div class="einleitung">
+      <span class="oberzeile">Gilden und Burgen</span>
+      <h2 id="h-gilden">Gemeinsam eine eigene Pforte bauen</h2>
+    </div>
+    <div class="raster">
+      <article class="karte"><h3>20 Gildenstufen</h3><p class="leise">Ruf sammeln, aufsteigen und gemeinsam Vorteile freischalten.</p></article>
+      <article class="karte"><h3>Tägliche Gildenquests</h3><p class="leise">Lieferungen, Jagden, Erkundungen und das Schließen von Rissen.</p></article>
+      <article class="karte"><h3>Die Gildenpforte</h3><p class="leise">Das große, gemeinsame Ziel: eine eigene Pforte für die Gilde errichten.</p></article>
+      <article class="karte"><span class="marke-klein">Später</span><h3>Burgschlachten</h3><p class="leise">In eigenen Kampfgebieten erobern Völker Burgen und fordern einander heraus.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="zahlen dunkel" aria-labelledby="h-zahlen">
+  <div class="huelle">
+    <h2 id="h-zahlen">BEREITS AUSGEARBEITET · STAND 29.11.2026</h2>
+    <dl>
+      <div><dt>Quests</dt><dd>278</dd></div>
+      <div><dt>Gebiete</dt><dd>41</dd></div>
+      <div><dt>Dungeons und Raids</dt><dd>20</dd></div>
+      <div><dt>Gegenstände</dt><dd>919</dd></div>
+      <div><dt>Kreaturen</dt><dd>99</dd></div>
+      <div><dt>Erfolge</dt><dd>150</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="neuigkeiten" class="abschnitt hell" aria-labelledby="h-news">
+  <div class="huelle">
+    <div class="einleitung">
+      <span class="oberzeile">Neuigkeiten</span>
+      <h2 id="h-news">Aus der Entwicklung</h2>
+    </div>
+    <div class="raster">
+      <article class="karte"><span class="meta">29.11.2026 · Kampf</span><h3 style="font-family: var(--ui); font-size: 20px; font-weight: 600">Erster Kampftest spielbar</h3><p class="leise">Ziele anvisieren, Aktionsleiste 1–0 und die ersten Erd-Fähigkeiten des Kriegers.</p></article>
+      <article class="karte"><span class="meta">29.11.2026 · Berufe</span><h3 style="font-family: var(--ui); font-size: 20px; font-weight: 600">Berufe bis Stufe 300</h3><p class="leise">145 neue Rezepte vom Gesellen bis zum Pfortenmeister.</p></article>
+      <article class="karte"><span class="meta">29.11.2026 · Geschichte</span><h3 style="font-family: var(--ui); font-size: 20px; font-weight: 600">Drei neue Völker-Prologe</h3><p class="leise">Ezhari, Rhimen und Velthari beginnen in ihren eigenen Startgebieten mit eigenem Dungeon.</p></article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="fuss">
+  <div class="huelle">
+    <div>
+      <span class="name">PORTALIS</span>
+      <span>Arbeitstitel. Ein Online-Rollenspiel in Entwicklung.</span>
+    </div>
+    <nav aria-label="Rechtliches">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+      <a href="#start">Nach oben</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
