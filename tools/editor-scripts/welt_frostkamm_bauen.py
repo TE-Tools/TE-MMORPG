@@ -344,6 +344,85 @@ try:
         part(CUBE, M_ICE, (xx, yy, H(xx, yy) + h * 0.3), (rnd.uniform(-10, 10), rnd.uniform(0, 360), rnd.uniform(-10, 10)), (rnd.uniform(3, 6), rnd.uniform(3, 6), h), f"Pforte_Eis_{i}")
     light((px0, py0 - 3, zp + 4), (120, 170, 255), 20000.0, 2500.0, "Pforte_Licht")
     log(f"Questorte: Seetor, Lager der Fremden, Expedition, Steinmänner, Eingeschlossene Pforte; insgesamt {count['teile']} Teile")
+    # ---------------------------------------------------------------------------------
+    # Bewuchs (ca. 10 %): Zwergkiefern in windgeschützten Mulden, Eisblumen (Sammelpflanze), Gras an den warmen Quellen
+    # ---------------------------------------------------------------------------------
+    M_PINE = unreal.load_asset(MAT + "M_Portalis_Kiefer")
+    M_BARK = unreal.load_asset(MAT + "M_Portalis_Rinde")
+    M_FLOWER = unreal.load_asset(MAT + "M_Portalis_Eisblume")
+
+    def slope_ok(x, y, max_step=1.6):
+        return abs(H(x + 2, y) - H(x - 2, y)) < max_step and abs(H(x, y + 2) - H(x, y - 2)) < max_step
+
+    def near_road_or_town(x, y):
+        if -200 < x < -30 and abs(y) < 160:
+            return True
+        for (ax, ay, bx, by) in ((-60, 0, 318, 48), (-60, -30, 0, -950), (-40, -200, -450, -450), (-10, -380, 415, -440),
+                                 (-80, 120, -545, 292), (-40, 60, 10, 600)):
+            dx, dy = bx - ax, by - ay
+            t = max(0.0, min(1.0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)))
+            if math.hypot(x - (ax + dx * t), y - (ay + dy * t)) < 7:
+                return True
+        return False
+
+    def kiefer(x, y, h, label):
+        z = H(x, y) - 0.3
+        part(CYL, M_BARK, (x, y, z + h * 0.2), (0, 0, 0), (h * 0.06, h * 0.06, h * 0.4), f"{label}_Stamm")
+        for k, (zf, rf, hf) in enumerate(((0.22, 0.42, 0.42), (0.45, 0.32, 0.36), (0.66, 0.22, 0.32))):
+            r = h * rf * rnd.uniform(0.9, 1.1)
+            part(CONE, M_PINE, (x + rnd.uniform(-0.2, 0.2), y + rnd.uniform(-0.2, 0.2), z + h * zf + h * hf * 0.5),
+                 (rnd.uniform(-3, 3), rnd.uniform(0, 360), rnd.uniform(-3, 3)), (r * 2, r * 2, h * hf), f"{label}_Krone{k}")
+
+    trees = 0
+    tries = 0
+    # Frostwald: dichter Bestand um (−450, −450)
+    while trees < 230 and tries < 4000:
+        tries += 1
+        a, d = rnd.uniform(0, 2 * math.pi), 170 * math.sqrt(rnd.random())
+        x, y = -450 + math.cos(a) * d, -450 + math.sin(a) * d * 0.85
+        if near_road_or_town(x, y) or not slope_ok(x, y):
+            continue
+        kiefer(x, y, rnd.uniform(4.5, 9.5) * (1.15 - d / 340), f"Frostwald_{trees}")
+        trees += 1
+    # Kleine Gruppen in Mulden am Talrand
+    groups = 0
+    for gx, gy in ((-330, 520), (380, -250), (-250, -700), (220, -650), (500, 300), (-560, 60), (330, 480)):
+        for i in range(rnd.randint(6, 12)):
+            x, y = gx + rnd.uniform(-35, 35), gy + rnd.uniform(-35, 35)
+            if near_road_or_town(x, y) or not slope_ok(x, y) or H(x, y) < 2.6:
+                continue
+            kiefer(x, y, rnd.uniform(3.5, 7.0), f"Kiefern_{groups}_{i}")
+            trees += 1
+        groups += 1
+    log(f"{trees} Zwergkiefern (Frostwald und {groups} Gruppen)")
+
+    # Eisblumen: leuchtende Kristallpflanzen in Büscheln am Eisfall, am Gletscherrand und am Seeufer
+    flowers = 0
+    for cx0, cy0, n in ((-600, 300, 14), (-150, 480, 10), (160, 520, 10), (470, 150, 8), (-480, -330, 6), (300, 760, 8)):
+        for i in range(n):
+            x, y = cx0 + rnd.uniform(-45, 45), cy0 + rnd.uniform(-45, 45)
+            if near_road_or_town(x, y) or not slope_ok(x, y, 2.5) or H(x, y) < 2.6:
+                continue
+            z = H(x, y)
+            for k in range(rnd.randint(3, 5)):
+                hh = rnd.uniform(0.35, 0.9)
+                part(CONE, M_FLOWER, (x + rnd.uniform(-0.4, 0.4), y + rnd.uniform(-0.4, 0.4), z + hh * 0.45),
+                     (rnd.uniform(-25, 25), rnd.uniform(0, 360), rnd.uniform(-25, 25)), (0.18, 0.18, hh), f"Eisblume_{flowers}_{k}")
+            flowers += 1
+    log(f"{flowers} Eisblumen-Büschel")
+
+    # Grünes Gras und Moos an den heißen Quellen (Gegensatz zum Eis)
+    grass = 0
+    for (sx, sy, sr) in ((440, -430, 15), (484, -462, 11), (450, -500, 9)):
+        for i in range(22):
+            a = rnd.uniform(0, 2 * math.pi)
+            d = sr + rnd.uniform(2, 11)
+            x, y = sx + math.cos(a) * d, sy + math.sin(a) * d
+            prop(rnd.choice(("SM_Grass_Clumps_rbojr_Var1_lod1", "SM_Grass_Clumps_rbojr_Var2_lod1", "SM_Grass_Clumps_rbojr_Var3_lod1")),
+                 (x, y, H(x, y) - 0.05), rnd.uniform(0, 360), rnd.uniform(1.0, 1.6), f"Quellgras_{grass}")
+            grass += 1
+    log(f"{grass} Grasbüschel an den Quellen")
+
     log("Höhen (m): " + ", ".join(f"({x}, {y}) {H(x, y):.1f}" for x, y in ((250, 800), (250, 740), (30, 600), (-585, 300), (460, 50), (-450, -450), (60, -440))))
 
     # Startpunkt: vor der Halle des Stillen Frosts (obere Terrasse von Velmhir), Blick nach Osten über das Tal

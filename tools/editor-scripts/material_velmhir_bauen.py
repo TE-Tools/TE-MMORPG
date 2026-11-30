@@ -91,7 +91,57 @@ def flat(name, base, emissive=None, rough=0.8):
     log(f"{name} gebaut")
 
 
+def pine():
+    """M_Portalis_Kiefer: dunkelgrüne Nadeln mit Farbflecken, auf nach oben zeigenden Flächen liegt Schnee."""
+    mat = new_mat("M_Portalis_Kiefer")
+
+    def expr(cls, x, y, **props):
+        e = lib.create_material_expression(mat, cls, x, y)
+        for k, v in props.items():
+            e.set_editor_property(k, v)
+        return e
+
+    def link(a, out, b, inp):
+        if not lib.connect_material_expressions(a, out, b, inp):
+            log(f"WARNUNG: Kiefer: {a.get_name()}.{out} -> {b.get_name()}.{inp}")
+
+    wp = expr(unreal.MaterialExpressionWorldPosition, -1400, 0)
+    n1 = expr(unreal.MaterialExpressionNoise, -1150, -150, scale=0.02, levels=3, output_min=0.0, output_max=1.0, quality=1)
+    link(wp, "", n1, "")
+    n2 = expr(unreal.MaterialExpressionNoise, -1150, 150, scale=0.09, levels=2, output_min=0.0, output_max=1.0, quality=1)
+    link(wp, "", n2, "")
+    g1 = expr(unreal.MaterialExpressionConstant3Vector, -900, -350, constant=unreal.LinearColor(0.018, 0.045, 0.025, 1.0))
+    g2 = expr(unreal.MaterialExpressionConstant3Vector, -900, -200, constant=unreal.LinearColor(0.045, 0.085, 0.045, 1.0))
+    green = expr(unreal.MaterialExpressionLinearInterpolate, -650, -250)
+    link(g1, "", green, "A"); link(g2, "", green, "B"); link(n1, "", green, "Alpha")
+    nrm = expr(unreal.MaterialExpressionVertexNormalWS, -1150, 450)
+    nz = expr(unreal.MaterialExpressionComponentMask, -950, 450, r=False, g=False, b=True, a=False)
+    link(nrm, "", nz, "")
+    patch = expr(unreal.MaterialExpressionMultiply, -800, 350, const_b=0.5)
+    link(n2, "", patch, "A")
+    nzp = expr(unreal.MaterialExpressionAdd, -650, 450)
+    link(nz, "", nzp, "A"); link(patch, "", nzp, "B")
+    s1 = expr(unreal.MaterialExpressionSubtract, -500, 450, const_b=0.72)
+    link(nzp, "", s1, "A")
+    s2 = expr(unreal.MaterialExpressionMultiply, -350, 450, const_b=5.0)
+    link(s1, "", s2, "A")
+    snow_a = expr(unreal.MaterialExpressionSaturate, -200, 450)
+    link(s2, "", snow_a, "")
+    snow = expr(unreal.MaterialExpressionConstant3Vector, -450, 0, constant=unreal.LinearColor(0.82, 0.86, 0.92, 1.0))
+    col = expr(unreal.MaterialExpressionLinearInterpolate, -100, -100)
+    link(green, "", col, "A"); link(snow, "", col, "B"); link(snow_a, "", col, "Alpha")
+    lib.connect_material_property(col, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    r = expr(unreal.MaterialExpressionConstant, -100, 200, r=0.85)
+    lib.connect_material_property(r, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    lib.recompile_material(mat)
+    eal.save_loaded_asset(mat)
+    log("M_Portalis_Kiefer gebaut")
+
+
 try:
+    pine()
+    flat("M_Portalis_Rinde", (0.07, 0.045, 0.03), rough=0.95)
+    flat("M_Portalis_Eisblume", (0.4, 0.7, 0.9), emissive=(0.6, 2.2, 4.0), rough=0.1)
     world_aligned("M_Portalis_Frostfels", "rock_face_04", (0.62, 0.67, 0.74), 320.0)
     world_aligned("M_Portalis_Schneedach", "snow_02", (0.95, 0.97, 1.0), 260.0)
     flat("M_Portalis_Eisfenster", (0.15, 0.32, 0.45), emissive=(1.1, 3.0, 6.5), rough=0.2)
