@@ -49,9 +49,21 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-10 | Backend: Beute und Inventar | fertig – PC2 (574f521) |
 | P2-11 | content-check: Hauptquestreihe zählt `prerequisitesAny` mit | fertig – PC2 (f0139a5) |
 | P2-12 | Logo „Portalis“ und Ladebildschirm-Rahmen (PNG, Python) | in Arbeit – PC2 |
+| P2-13 | **Weltkarte der vier Elementebenen** (Bild für Homepage und Spiel) | offen – nach P2-12 |
 | P2-7 | **Unreal auf PC 2 einrichten** (sobald die Engine installiert ist) | wartet auf Installation (Engine lädt, Visual Studio fehlt) – PC2 |
 | P2-8 | Symbole in die Aktionsleiste einbinden (C++) | offen – erst nach P2-7 |
 | P2-9 | Ladebildschirm mit Bild, echtem Fortschritt und Tipps (C++, E39) | offen – erst nach P2-7 |
+
+### P2-13 Weltkarte der vier Elementebenen (Thomas' Wunsch für die Homepage)
+Eine **gezeichnete Fantasy-Weltkarte** (Pergament-Stil, wie eine Karte in WoW/Herr der Ringe), Skript `tools/assets/weltkarte_zeichnen.py` (Python + Pillow, gern auch zusätzlich SVG):
+- Inhalt aus `docs/design/STORY.md`, `STARTGEBIETE.md`, `ELEMENTE.md` und `content-data/zones/*.json` (Namen, Stufenbereiche, Lage zueinander).
+- Die **vier Elementebenen** deutlich erkennbar: **Erde** (Menschen, Falkenrast), **Feuer** (Ezhari, Glutkessel/Asharra), **Frost** (Rhimen, Frostkamm/Velmhir),
+  **Natur** (Velthari, Grünschleier/Lethwyn) – je eigene Farbwelt und Landschaftszeichen (Berge, Lava, Gletscher, Riesenwald), dazu die **gemeinsamen Gebiete**
+  in der Mitte (Brückenmarkt usw.) und Andeutungen der „Anderen Seite“.
+- Ausgaben: `docs/bilder/weltkarte.png` (3840 × 2160, für die Homepage), `docs/bilder/weltkarte_klein.jpg` (1920 × 1080), **ohne** und **mit** Beschriftung
+  (`…_ohne_text.png`, damit die Homepage eigene Texte darüberlegen kann), außerdem eine Liste der Orte mit Bildkoordinaten als JSON (`docs/bilder/weltkarte_orte.json`) für eine klickbare Karte.
+- Nur eigene Zeichnung oder CC0-Material (Quelle in `docs/credits.md`), Schriften mit freier Lizenz.
+- Zwei Entwürfe sind willkommen – Thomas sucht aus. Rückmeldung mit kurzer Beschreibung, was wo liegt.
 
 ### P2-10 Backend: Beute und Inventar
 Damit Monster später Beute fallen lassen (Spiel-Prototyp folgt bei PC 1):
