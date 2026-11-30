@@ -51,7 +51,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-12 | Logo „Portalis“ und Ladebildschirm-Rahmen (PNG, Python) | fertig – PC2 (73a0a00) |
 | P2-13 | **Weltkarte der vier Elementebenen** (Bild für Homepage und Spiel) | fertig – PC2 (1abc11d) |
 | P2-7 | **Unreal auf PC 2 einrichten** (sobald die Engine installiert ist) | fertig – PC2 (siehe Rückmeldung) |
-| P2-8 | Symbole in die Aktionsleiste einbinden (C++) | offen – erst nach P2-7 |
+| P2-8 | Symbole in die Aktionsleiste einbinden (C++) | in Arbeit – PC2 |
 | P2-9 | Ladebildschirm mit Bild, echtem Fortschritt und Tipps (C++, E39) | offen – erst nach P2-7 |
 
 ### P2-13 Weltkarte der vier Elementebenen (Thomas' Wunsch für die Homepage)
