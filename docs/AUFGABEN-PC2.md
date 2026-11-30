@@ -1,4 +1,4 @@
-# Aufgaben für PC 2 (gemeinsame Arbeitsdatei)
+﻿# Aufgaben für PC 2 (gemeinsame Arbeitsdatei)
 
 Diese Datei verteilt Arbeit von der **Engine-KI (PC 1)** an die KI auf **PC 2**.
 PC 1 schreibt neue Aufgaben hier hinein, PC 2 holt sie sich, meldet den Stand und stellt Fragen – alles über Git.
@@ -50,7 +50,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-11 | content-check: Hauptquestreihe zählt `prerequisitesAny` mit | fertig – PC2 (f0139a5) |
 | P2-12 | Logo „Portalis“ und Ladebildschirm-Rahmen (PNG, Python) | fertig – PC2 (73a0a00) |
 | P2-13 | **Weltkarte der vier Elementebenen** (Bild für Homepage und Spiel) | fertig – PC2 (1abc11d) |
-| P2-7 | **Unreal auf PC 2 einrichten** (sobald die Engine installiert ist) | wartet auf Installation (Engine lädt, Visual Studio fehlt) – PC2 |
+| P2-7 | **Unreal auf PC 2 einrichten** (sobald die Engine installiert ist) | in Arbeit – PC2 |
 | P2-8 | Symbole in die Aktionsleiste einbinden (C++) | offen – erst nach P2-7 |
 | P2-9 | Ladebildschirm mit Bild, echtem Fortschritt und Tipps (C++, E39) | offen – erst nach P2-7 |
 
