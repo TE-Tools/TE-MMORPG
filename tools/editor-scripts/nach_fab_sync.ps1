@@ -4,9 +4,11 @@
   Aufruf: powershell -NoProfile -ExecutionPolicy Bypass -File tools/editor-scripts/nach_fab_sync.ps1
 #>
 $ErrorActionPreference = 'Stop'
-$ue      = 'D:\MMORPG\UnrealEngine\Engine\Binaries\Win64'
-$project = 'D:\MMORPG\TE-MMORPG\game\Portalis.uproject'
-$saved   = 'D:\MMORPG\TE-MMORPG\game\Saved\Rundgang'
+$ue      = & (Join-Path $PSScriptRoot '..\engine-finden.ps1')
+$game    = Resolve-Path (Join-Path $PSScriptRoot '..\..\game')
+$project = Join-Path $game 'Portalis.uproject'
+$saved   = Join-Path $game 'Saved\Rundgang'
+New-Item -ItemType Directory -Force $saved | Out-Null
 foreach ($s in 'nanite_aktivieren.py', 'nanite_pflanzen_aus.py') {
   Write-Host "== $s"
   & "$ue\UnrealEditor-Cmd.exe" $project -run=pythonscript "-script=$PSScriptRoot\$s" -unattended -nosplash -nopause *> "$saved\nach_fab_sync_editor.log"
