@@ -824,16 +824,25 @@ void UPortalisCombatSubsystem::UseSlot(int32 Slot)
 	bool bDone = false;
 	if (A->Id == TEXT("felsenhieb") && CheckTarget(0.f, 400.f))
 	{
+		FaceTarget();
 		DoFelsenhieb();
 		bDone = true;
 	}
 	else if (A->Id == TEXT("ansturm") && CheckTarget(800.f, 2500.f))
 	{
-		DoAnsturm();
-		bDone = true;
+		if (HasChargePath(P->GetOwner(), Target->GetOwner()))
+		{
+			DoAnsturm();
+			bDone = true;
+		}
+		else
+		{
+			Error(LOCTEXT("KeinWeg", "Kein freier Weg zum Ziel"));
+		}
 	}
 	else if (A->Id == TEXT("erdstoss"))
 	{
+		FaceTarget();
 		DoErdstoss();
 		bDone = true;
 	}
@@ -844,6 +853,86 @@ void UPortalisCombatSubsystem::UseSlot(int32 Slot)
 		GlobalReadyAt = T + GlobalCooldown;
 		ReadyAt.Add(A->Id, T + A->Cooldown);
 		UE_LOG(LogPortalis, Display, TEXT("Fähigkeit: %s"), *A->Name.ToString());
+	}
+}
+
+// Ansturm nur, wenn man wirklich hinlaufen könnte: kein Hindernis (Wand, Haus, Zaun, Baum) auf der Strecke,
+// keine Stufe höher als ~60 cm, kein Abgrund. Wie in WoW: sonst Fehlermeldung statt durch alles hindurch.
+bool UPortalisCombatSubsystem::HasChargePath(const AActor* Me, const AActor* Goal) const
+{
+	if (!Me || !Goal)
+	{
+		return false;
+	}
+	FCollisionQueryParams Q(SCENE_QUERY_STAT(PortalisChargePath), false, Me);
+	Q.AddIgnoredActor(Goal);
+	for (TObjectIterator<UPortalisUnitComponent> It; It; ++It)
+	{
+		if (It->GetWorld() == GetWorld() && It->GetOwner())
+		{
+			Q.AddIgnoredActor(It->GetOwner()); // andere Figuren blockieren nicht
+		}
+	}
+	const FVector From = Me->GetActorLocation();
+	const FVector To = Goal->GetActorLocation();
+	// 1. Körper-Sweep auf Hüft-/Brusthöhe (Boden selbst zählt nicht)
+	const FCollisionShape Body = FCollisionShape::MakeCapsule(30.f, 45.f);
+	const FVector Lift(0, 0, 40);
+	FHitResult Hit;
+	if (GetWorld()->SweepSingleByChannel(Hit, From + Lift, FVector(To.X, To.Y, From.Z) + Lift, FQuat::Identity, ECC_Pawn, Body, Q)
+		&& GetWorld()->SweepSingleByChannel(Hit, From + Lift, To + Lift, FQuat::Identity, ECC_Pawn, Body, Q))
+	{
+		UE_LOG(LogPortalis, Display, TEXT("[Ansturm] blockiert durch %s"), *GetNameSafe(Hit.GetActor()));
+		return false;
+	}
+	// 2. Boden entlang der Strecke abtasten: keine großen Stufen, keine Löcher
+	const int32 Steps = FMath::Max(2, FMath::CeilToInt(FVector::Dist2D(From, To) / 75.f));
+	float LastZ = From.Z - 90.f;
+	for (int32 i = 1; i <= Steps; ++i)
+	{
+		const FVector P = FMath::Lerp(From, To, float(i) / Steps);
+		FHitResult G;
+		if (!GetWorld()->LineTraceSingleByChannel(G, FVector(P.X, P.Y, LastZ + 150.f), FVector(P.X, P.Y, LastZ - 250.f), ECC_WorldStatic, Q))
+		{
+			UE_LOG(LogPortalis, Display, TEXT("[Ansturm] kein Boden bei Schritt %d"), i);
+			return false;
+		}
+		if (FMath::Abs(G.Location.Z - LastZ) > 60.f)
+		{
+			UE_LOG(LogPortalis, Display, TEXT("[Ansturm] Stufe %.0f cm bei Schritt %d"), G.Location.Z - LastZ, i);
+			return false;
+		}
+		LastZ = G.Location.Z;
+	}
+	return true;
+}
+
+// Beim Angreifen zum Ziel drehen (nur waagerecht)
+void UPortalisCombatSubsystem::FaceTarget()
+{
+	UPortalisUnitComponent* T = Target.Get();
+	AActor* Me = PlayerUnit.IsValid() ? PlayerUnit->GetOwner() : nullptr;
+	if (!T || !T->GetOwner() || !Me || T->GetOwner() == Me)
+	{
+		return;
+	}
+	const FVector Dir = (T->GetOwner()->GetActorLocation() - Me->GetActorLocation()).GetSafeNormal2D();
+	if (Dir.IsNearlyZero())
+	{
+		return;
+	}
+	const FRotator Facing(0.f, Dir.Rotation().Yaw, 0.f);
+	if (UMoverComponent* Mover = Me->FindComponentByClass<UMoverComponent>())
+	{
+		TSharedPtr<FTeleportEffect> Turn = MakeShared<FTeleportEffect>();
+		Turn->TargetLocation = Me->GetActorLocation();
+		Turn->bUseActorRotation = false;
+		Turn->TargetRotation = Facing;
+		Mover->QueueInstantMovementEffect(Turn);
+	}
+	else
+	{
+		Me->SetActorRotation(Facing);
 	}
 }
 
@@ -920,6 +1009,13 @@ void UPortalisCombatSubsystem::UpdateCharge(float DeltaTime)
 	if (GetWorld()->LineTraceSingleByChannel(Ground, Next + FVector(0, 0, 200), Next - FVector(0, 0, 600), ECC_WorldStatic, Q))
 	{
 		Next.Z = Ground.Location.Z + HalfHeight;
+	}
+	// Ziel ist hinter ein Hindernis gelaufen: Ansturm endet an der Stelle
+	FHitResult Block;
+	if (GetWorld()->SweepSingleByChannel(Block, Pos + FVector(0, 0, 40), Next + FVector(0, 0, 40), FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(30.f, 45.f), Q))
+	{
+		bCharging = false;
+		return;
 	}
 	const FRotator Facing = Dir.Rotation();
 	if (UMoverComponent* Mover = Me->FindComponentByClass<UMoverComponent>())
