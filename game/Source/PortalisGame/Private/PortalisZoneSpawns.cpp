@@ -1,0 +1,127 @@
+#include "PortalisZoneSpawns.h"
+#include "PortalisLog.h"
+#include "PortalisMonster.h"
+#include "PortalisPortal.h"
+
+#include "Engine/World.h"
+#include "GameFramework/Pawn.h"
+#include "GameFramework/PlayerController.h"
+#include "HAL/IConsoleManager.h"
+
+#define LOCTEXT_NAMESPACE "PortalisZoneSpawns"
+
+bool UPortalisZoneSpawnSubsystem::ShouldCreateSubsystem(UObject* Outer) const
+{
+	const UWorld* World = Cast<UWorld>(Outer);
+	return World && World->IsGameWorld() && Super::ShouldCreateSubsystem(Outer);
+}
+
+TStatId UPortalisZoneSpawnSubsystem::GetStatId() const
+{
+	RETURN_QUICK_DECLARE_CYCLE_STAT(UPortalisZoneSpawnSubsystem, STATGROUP_Tickables);
+}
+
+void UPortalisZoneSpawnSubsystem::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+	UWorld* World = GetWorld();
+	if (bDone || !World || !World->HasBegunPlay() || World->GetNetMode() == NM_DedicatedServer)
+	{
+		return;
+	}
+	APlayerController* PC = World->GetFirstPlayerController();
+	if (!PC || !PC->GetPawn())
+	{
+		return;
+	}
+	bDone = true;
+	Spawn(PC->GetPawn()->GetActorLocation());   // erster Stand der Figur = Startpunkt der Karte
+}
+
+FVector UPortalisZoneSpawnSubsystem::Ground(const FVector& Where) const
+{
+	FHitResult Hit;
+	if (GetWorld()->LineTraceSingleByChannel(Hit, Where + FVector(0, 0, 5000), Where - FVector(0, 0, 8000), ECC_WorldStatic))
+	{
+		return Hit.Location;
+	}
+	return Where;
+}
+
+void UPortalisZoneSpawnSubsystem::Camp(FName Type, const FVector2D& CenterMeters, int32 Count, float SpreadCm)
+{
+	const FPortalisMonsterType* T = FPortalisMonsterType::Find(Type);
+	if (!T)
+	{
+		UE_LOG(LogPortalis, Warning, TEXT("[Gebiet] unbekannte Art %s"), *Type.ToString());
+		return;
+	}
+	const FVector Home = Ground(FVector(CenterMeters.X * 100.f, CenterMeters.Y * 100.f, 0.f)) + FVector(0, 0, 95.f * T->Scale);
+	for (int32 i = 0; i < Count; ++i)
+	{
+		const FVector L = Ground(Home + FVector(FMath::FRandRange(-SpreadCm, SpreadCm), FMath::FRandRange(-SpreadCm, SpreadCm), 0.f)) + FVector(0, 0, 95.f * T->Scale);
+		const FTransform Xf(FRotator(0.f, FMath::FRand() * 360.f, 0.f), L);
+		FActorSpawnParameters P;
+		P.bDeferConstruction = true;
+		P.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+		if (APortalisMonster* M = GetWorld()->SpawnActor<APortalisMonster>(APortalisMonster::StaticClass(), Xf, P))
+		{
+			M->Setup(Type, Home, T->Roam);
+			M->FinishSpawning(Xf);
+		}
+	}
+	UE_LOG(LogPortalis, Display, TEXT("[Gebiet] Lager %s × %d bei (%.0f, %.0f) m"), *Type.ToString(), Count, CenterMeters.X, CenterMeters.Y);
+}
+
+void UPortalisZoneSpawnSubsystem::PortalNpc(const FVector& Where, float Yaw, const FText& Name, const FText& Title, const TCHAR* LookClass, bool bFireSkin,
+	const FString& DestMap, const FText& DestName, const FString& Image, const FLinearColor& Rim)
+{
+	const FTransform Xf(FRotator(0.f, Yaw, 0.f), Ground(Where) + FVector(0, 0, 92.f));
+	FActorSpawnParameters P;
+	P.bDeferConstruction = true;
+	P.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+	if (APortalisPortalNpc* N = GetWorld()->SpawnActor<APortalisPortalNpc>(APortalisPortalNpc::StaticClass(), Xf, P))
+	{
+		FPortalisPortalTarget T;
+		T.Map = DestMap;
+		T.Name = DestName;
+		T.Image = Image;
+		T.Rim = Rim;
+		N->Setup(Name, Title, LookClass, bFireSkin, T);
+		N->FinishSpawning(Xf);
+		UE_LOG(LogPortalis, Display, TEXT("[Gebiet] Portalmagierin %s bei %s"), *Name.ToString(), *Xf.GetLocation().ToCompactString());
+	}
+}
+
+void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
+{
+	const FString Map = GetWorld()->GetMapName();
+	const bool bMonsters = IConsoleManager::Get().FindConsoleVariable(TEXT("portalis.Monster")) == nullptr
+		|| IConsoleManager::Get().FindConsoleVariable(TEXT("portalis.Monster"))->GetBool();
+
+	if (Map.EndsWith(TEXT("Falkenrast")))
+	{
+		// Magistra Elwine Sternhold (Orden der Sternwacht) öffnet das Tor nach Asharra
+		PortalNpc(Start + FVector(-150.f, -520.f, 0.f), 90.f,
+			LOCTEXT("Elwine", "Magistra Elwine Sternhold"), LOCTEXT("ElwineTitel", "Orden der Sternwacht"),
+			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), false,
+			TEXT("Glutkessel"), LOCTEXT("Asharra", "Asharra"), TEXT("glutkessel"), FLinearColor(1.f, 0.42f, 0.08f));
+	}
+	else if (Map.EndsWith(TEXT("Glutkessel")))
+	{
+		// Zahra Glutkreis, Kreismagierin – öffnet das Tor nach Falkenrast (Ezhari: Aschehaut mit Glut)
+		PortalNpc(Start + FVector(420.f, -380.f, 0.f), 180.f,
+			LOCTEXT("Zahra", "Zahra Glutkreis"), LOCTEXT("ZahraTitel", "Kreismagierin am Lavablick"),
+			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Quinn.BP_Quinn_C"), true,
+			TEXT("Falkenrast"), LOCTEXT("Falkenrast", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.95f, 0.78f, 0.35f));
+		if (bMonsters)
+		{
+			// Questorte aus docs/design/STARTGEBIETE.md (Meter, Mitte = Asharra)
+			Camp(TEXT("junger-glutling"), FVector2D(600.f, -100.f), 5, 1500.f);    // Schlackenfelder
+			Camp(TEXT("junger-glutling"), FVector2D(250.f, 200.f), 3, 900.f);      // Ascheebene vor der Ostrampe
+			Camp(TEXT("schlackenkriecher"), FVector2D(450.f, -500.f), 3, 1000.f);  // Obsidianbruch
+		}
+	}
+}
+
+#undef LOCTEXT_NAMESPACE

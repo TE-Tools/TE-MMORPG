@@ -14,7 +14,7 @@ New-Item -ItemType Directory -Force $saved | Out-Null
 
 python (Join-Path $PSScriptRoot '..\assets\polyhaven_laden.py')
 $env:PORTALIS_BODEN_SET = 'glut'
-foreach ($s in 'material_boden_bauen', 'material_lava_bauen', 'material_ezhari_bauen', 'welt_glutkessel_bauen') {
+foreach ($s in 'material_boden_bauen', 'material_lava_bauen', 'material_ezhari_bauen', 'material_portal_bauen', 'material_asharra_bauen', 'welt_glutkessel_bauen') {
   & "$ue\UnrealEditor-Cmd.exe" $project -run=pythonscript "-script=$PSScriptRoot\$s.py" -unattended -nosplash -nopause *> "$saved\${s}_editor.log"
 }
 Remove-Item Env:\PORTALIS_BODEN_SET

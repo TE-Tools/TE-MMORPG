@@ -201,6 +201,11 @@ float UPortalisWorldBuilder::GlutkesselHeight(float X, float Y, int32 SeedInt)
 	return Z;
 }
 
+float UPortalisWorldBuilder::GlutkesselRoadDistance(float X, float Y)
+{
+	return Glut::RoadDist(FVector2D(X, Y));
+}
+
 FString UPortalisWorldBuilder::BuildGlutkesselTerrain(const FPortalisTerrainSettings& S)
 {
 	using namespace Glut;

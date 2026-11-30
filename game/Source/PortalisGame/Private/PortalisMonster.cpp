@@ -12,6 +12,8 @@
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "Materials/MaterialInterface.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Components/PointLightComponent.h"
 #include "Misc/Paths.h"
 #include "HAL/IConsoleManager.h"
 #include "UObject/ConstructorHelpers.h"
@@ -72,6 +74,26 @@ namespace
 			FPortalisMonsterType M = ByRule(TEXT("felsling"), LOCTEXT("Felsling", "Felsling"), 2, 1.4f, 1.f);
 			M.AttackInterval = 2.6f; M.AggroRadius = 0.f; M.Roam = 10000.f;
 			M.Scale = 1.25f; M.WalkSpeed = 110.f; M.RunSpeed = 330.f;
+			T.Add(M);
+		}
+		// --- Glutkessel (Feuer, Ezhari-Prolog), Daten: content-data/creatures ---
+		{
+			// junger-glutling (St. 2–4, aggressiv): kleine Feuerwesen der Schlackenfelder, verwirrt und gereizt
+			FPortalisMonsterType M = ByRule(TEXT("junger-glutling"), LOCTEXT("JungerGlutling", "Junger Glutling"), 3, 0.85f, 1.f);
+			M.AttackInterval = 1.8f; M.AggroRadius = 1000.f; M.Roam = 6000.f;
+			M.Scale = 0.72f; M.WalkSpeed = 170.f; M.RunSpeed = 480.f;
+			M.MaterialPath = TEXT("/Game/Portalis/Materialien/M_Portalis_Ezhari_Haut.M_Portalis_Ezhari_Haut");
+			M.Glow = 16.f; M.CrackColor = FLinearColor(1.f, 0.55f, 0.08f); M.SkinColor = FLinearColor(0.12f, 0.03f, 0.01f);
+			M.LightIntensity = 1800.f;
+			T.Add(M);
+		}
+		{
+			// schlackenkriecher (St. 4–6, revierhaft): schwerfällige Wesen aus Schlacke im Obsidianbruch
+			FPortalisMonsterType M = ByRule(TEXT("schlackenkriecher"), LOCTEXT("Schlackenkriecher", "Schlackenkriecher"), 5, 1.3f, 1.f);
+			M.AttackInterval = 2.8f; M.AggroRadius = 550.f; M.Roam = 5000.f;
+			M.Scale = 1.35f; M.WalkSpeed = 90.f; M.RunSpeed = 300.f;
+			M.MaterialPath = TEXT("/Game/Portalis/Materialien/M_Portalis_Ezhari_Haut.M_Portalis_Ezhari_Haut");
+			M.Glow = 3.f; M.CrackColor = FLinearColor(0.9f, 0.12f, 0.02f); M.SkinColor = FLinearColor(0.05f, 0.045f, 0.045f);
 			T.Add(M);
 		}
 		return T;
@@ -153,9 +175,31 @@ void APortalisMonster::BeginPlay()
 	}
 	else
 	{
-		// Felsling: die Puppe selbst, mit Steinoberfläche aus dem Dorf-Paket
+		// Felsling: die Puppe selbst, mit Steinoberfläche aus dem Dorf-Paket; Feuerwesen: Glutmaterial
 		Driver->SetHiddenInGame(false);
-		if (UStaticMesh* Stone = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/ElderboomVillage/Meshes/SM_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1.SM_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1")))
+		UMaterialInterface* Custom = Type->MaterialPath ? LoadObject<UMaterialInterface>(nullptr, Type->MaterialPath) : nullptr;
+		if (Custom)
+		{
+			UMaterialInstanceDynamic* MID = UMaterialInstanceDynamic::Create(Custom, this);
+			MID->SetScalarParameterValue(TEXT("Glut"), Type->Glow);
+			MID->SetVectorParameterValue(TEXT("RissFarbe"), Type->CrackColor);
+			MID->SetVectorParameterValue(TEXT("HautFarbe"), Type->SkinColor);
+			for (int32 i = 0; i < Driver->GetNumMaterials(); ++i)
+			{
+				Driver->SetMaterial(i, MID);
+			}
+			if (Type->LightIntensity > 0.f)
+			{
+				UPointLightComponent* L = NewObject<UPointLightComponent>(this);
+				L->SetupAttachment(Driver, TEXT("spine_03"));
+				L->SetIntensity(Type->LightIntensity);
+				L->SetAttenuationRadius(380.f);
+				L->SetLightColor(Type->CrackColor);
+				L->SetCastShadows(false);
+				L->RegisterComponent();
+			}
+		}
+		else if (UStaticMesh* Stone = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/ElderboomVillage/Meshes/SM_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1.SM_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1")))
 		{
 			if (UMaterialInterface* Mat = Stone->GetMaterial(0))
 			{

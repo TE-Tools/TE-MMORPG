@@ -77,6 +77,7 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 	{
 		// Feuer-Startgebiet: Start auf Asharra (10, −20 m); Versätze relativ dazu
 		Shots = {
+			{TEXT("G0_charakterwahl"), FVector::ZeroVector, FRotator::ZeroRotator, false, 14.0f},
 			{TEXT("G1_spielerkamera"), FVector::ZeroVector, FRotator::ZeroRotator, false, 14.0f},
 			{TEXT("G2_hinter_dem_spieler"), FVector(-450, 0, 180), FRotator::ZeroRotator, true, 14.0f},
 			{TEXT("G3_asharra_von_oben"), FVector(-14000, 14000, 9000), FRotator::ZeroRotator, true, 14.0f},
@@ -86,6 +87,11 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 			{TEXT("G7_nacht"), FVector(-14000, 14000, 9000), FRotator::ZeroRotator, true, 22.5f},
 			{TEXT("G8_karte"), FVector::ZeroVector, FRotator::ZeroRotator, false, 14.0f},
 			{TEXT("G9_feuergestalt"), FVector(260, 120, 120), FRotator::ZeroRotator, true, 22.5f},
+			{TEXT("GA_portal"), FVector(-500, -700, 230), FRotator(-6, 45, 0), false, 14.0f},
+			{TEXT("GB_asharra_strasse"), FVector(-1500, -9000, -1400), FRotator(2, 100, 0), false, 14.0f},
+			{TEXT("GC_glutlinge"), FVector(48000, -3000, 800), FRotator(-8, 10, 0), false, 14.0f},
+			{TEXT("GD_glutrufer_kampf"), FVector(-420, 220, 190), FRotator::ZeroRotator, true, 14.0f},
+			{TEXT("GE_glutrufer_strahl"), FVector(-150, 480, 160), FRotator::ZeroRotator, true, 14.0f},
 		};
 	}
 	// -PortalisTourNur=18+19 macht nur die Bilder, deren Name so beginnt (schneller Test)
@@ -130,6 +136,7 @@ void UPortalisTourSubsystem::BeginShot()
 	}
 	const FShot& Shot = Shots[ShotIndex];
 	bShotActionDone = false;
+	bShotAction2Done = false;
 	if (Shot.Name.StartsWith(TEXT("21_waffe_")))
 	{
 		// Haltung des Schwerts ausprobieren
@@ -148,6 +155,20 @@ void UPortalisTourSubsystem::BeginShot()
 		}
 	}
 	UPortalisHUDSubsystem::SetMapOpen(Shot.Name.StartsWith(TEXT("G8_")));
+	if (Shot.Name.StartsWith(TEXT("G0_")) || Shot.Name.StartsWith(TEXT("G1_")))
+	{
+		GEngine->Exec(World, TEXT("portalis.Charakterwahl"));   // öffnen (G0) bzw. wieder schließen (G1)
+	}
+	if (Shot.Name.StartsWith(TEXT("GD_")))
+	{
+		// Glutruferin bei den Glutlingen: Glutwort sofort, dann Lichtschlag (Bild mitten im Zaubern)
+		GEngine->Exec(World, TEXT("portalis.Teleport 585 -75"));
+		APortalisMMOCamera::bSuspended = true;
+	}
+	if (Shot.Name.StartsWith(TEXT("GA_")))
+	{
+		GEngine->Exec(World, TEXT("portalis.Ansprechen"));   // Portalmagierin öffnet das Tor
+	}
 	if (Shot.Name.StartsWith(TEXT("17_")))
 	{
 		// Einstellungsmenü öffnen und mit Oberfläche fotografieren
@@ -323,6 +344,24 @@ bool UPortalisTourSubsystem::Tick(float DeltaSeconds)
 				Camera->SetActorLocationAndRotation(Eye, (Camp - Eye).Rotation());
 			}
 		}
+		if (Shots[ShotIndex].Name.StartsWith(TEXT("GD_")) && PhaseTime > PositionSeconds - 1.6 && !bShotActionDone)
+		{
+			bShotActionDone = true;
+			GEngine->Exec(GetWorld(), TEXT("portalis.NaechsterGegner"));
+			GEngine->Exec(GetWorld(), TEXT("portalis.Taste 2"));
+		}
+		if (Shots[ShotIndex].Name.StartsWith(TEXT("GD_")) && PhaseTime > PositionSeconds - 0.6 && bShotActionDone && !bShotAction2Done)
+		{
+			bShotAction2Done = true;
+			GEngine->Exec(GetWorld(), TEXT("portalis.Taste 1"));
+		}
+		if (Shots[ShotIndex].Name.StartsWith(TEXT("GE_")) && PhaseTime > PositionSeconds - 0.3 && !bShotActionDone)
+		{
+			bShotActionDone = true;
+			GEngine->Exec(GetWorld(), TEXT("portalis.NaechsterGegner"));
+			GEngine->Exec(GetWorld(), TEXT("portalis.Funken 3"));
+			GEngine->Exec(GetWorld(), TEXT("portalis.Taste 4"));
+		}
 		if (Shots[ShotIndex].Name.StartsWith(TEXT("22_")) && PhaseTime > PositionSeconds - 0.45 && !bShotActionDone)
 		{
 			// Felsenhieb mitten in der Bewegung fotografieren
@@ -339,7 +378,7 @@ bool UPortalisTourSubsystem::Tick(float DeltaSeconds)
 		if (PhaseTime > PositionSeconds)
 		{
 			const FString File = FPaths::ProjectSavedDir() / TEXT("Rundgang/Screenshots") / (Shots[ShotIndex].Name + TEXT(".png"));
-			FScreenshotRequest::RequestScreenshot(File, Shots[ShotIndex].Name.StartsWith(TEXT("17_")) || Shots[ShotIndex].Name.StartsWith(TEXT("G8_")) || Shots[ShotIndex].Name.StartsWith(TEXT("19_")) || Shots[ShotIndex].Name.StartsWith(TEXT("20_"))
+			FScreenshotRequest::RequestScreenshot(File, Shots[ShotIndex].Name.StartsWith(TEXT("17_")) || Shots[ShotIndex].Name.StartsWith(TEXT("G8_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GA_")) || Shots[ShotIndex].Name.StartsWith(TEXT("G0_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GD_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GE_")) || Shots[ShotIndex].Name.StartsWith(TEXT("19_")) || Shots[ShotIndex].Name.StartsWith(TEXT("20_"))
 				|| Shots[ShotIndex].Name.StartsWith(TEXT("23_")) || Shots[ShotIndex].Name.StartsWith(TEXT("24_")) || Shots[ShotIndex].Name.StartsWith(TEXT("25_")), false);
 			Report(FString::Printf(TEXT("Screenshot %s"), *File));
 			if (Shots[ShotIndex].Name.StartsWith(TEXT("18_")))

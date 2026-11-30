@@ -37,6 +37,7 @@ private:
 
 	bool Tick(float DeltaSeconds);
 	bool bShotActionDone = false;
+	bool bShotAction2Done = false;
 	void Report(const FString& Line);
 	void BeginShot();
 

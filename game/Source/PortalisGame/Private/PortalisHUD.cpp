@@ -840,6 +840,20 @@ void UPortalisHUDSubsystem::Build()
 				return FSlateColor(FLinearColor(1.f, 0.22f, 0.15f, C ? C->GetErrorAlpha() : 0.f));
 			})
 		]
+		// Zauberleiste (Glutrufer): über der Aktionsleiste, nur während eines Zaubers
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 0, 0, 215)
+		[
+			SNew(SBorder)
+			.Visibility_Lambda([Weak]() { UPortalisCombatSubsystem* C = Combat(Weak); return C && C->GetCastProgress() >= 0.f ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+			.BorderImage(Round(PanelFill, 6.f, PanelEdge, 1.5f))
+			.Padding(4.f)
+			[
+				SNew(SPortalisBar).Width(320.f).Height(20.f).FontSize(10)
+				.Fraction_Lambda([Weak]() { UPortalisCombatSubsystem* C = Combat(Weak); return C ? FMath::Max(0.f, C->GetCastProgress()) : 0.f; })
+				.Color(FLinearColor(1.f, 0.5f, 0.1f))
+				.Text_Lambda([Weak]() { UPortalisCombatSubsystem* C = Combat(Weak); return C ? C->GetCastName().ToString() : FString(); })
+			]
+		]
 		// Weltkarte (M)
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
 		[ MakeMapWindow() ]

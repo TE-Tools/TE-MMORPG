@@ -1,0 +1,90 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "PortalisPortal.generated.h"
+
+class UBoxComponent;
+class UCapsuleComponent;
+class UMaterialInstanceDynamic;
+class UPointLightComponent;
+class USkeletalMeshComponent;
+class UStaticMeshComponent;
+class UTextRenderComponent;
+class UPortalisUnitComponent;
+class APawn;
+
+/** Wohin ein Portal führt. */
+struct FPortalisPortalTarget
+{
+	FString Map;            // z. B. "Glutkessel"
+	FText Name;             // z. B. „Asharra“
+	FString Image;          // Bild der Zielwelt (Content/Slate/Portal/<Image>.jpg)
+	FLinearColor Rim = FLinearColor(1.f, 0.45f, 0.1f);
+};
+
+/**
+ * Reiseportal: öffnet sich, bleibt 30 Sekunden offen, jeder Spieler darf in der Zeit hindurch.
+ * Im runden Fenster schimmert die Zielwelt. Wer hineinläuft, reist in die andere Welt und kommt
+ * dort neben dem Portalmagier an.
+ */
+UCLASS()
+class PORTALISGAME_API APortalisPortal : public AActor
+{
+	GENERATED_BODY()
+
+public:
+	APortalisPortal();
+	void Setup(const FPortalisPortalTarget& InTarget);
+	virtual void BeginPlay() override;
+	virtual void Tick(float DeltaSeconds) override;
+	float GetRemaining() const;
+
+	static constexpr float OpenSeconds = 30.f;
+
+	UPROPERTY(VisibleAnywhere) TObjectPtr<USceneComponent> Root;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Window;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UBoxComponent> Trigger;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UTextRenderComponent> Label;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UPointLightComponent> Light;
+
+private:
+	void Travel(APawn* Pawn);
+
+	FPortalisPortalTarget Target;
+	UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> Mat;
+	UPROPERTY() TObjectPtr<class UTexture2D> Image;
+	double OpenedAt = 0.0;
+	bool bTraveling = false;
+};
+
+/** Portalmagier(in): ansprechen (Rechtsklick) → öffnet ein Portal in die andere Welt. */
+UCLASS()
+class PORTALISGAME_API APortalisPortalNpc : public AActor
+{
+	GENERATED_BODY()
+
+public:
+	APortalisPortalNpc();
+	void Setup(const FText& InName, const FText& InTitle, const TCHAR* InLookClass, bool bInFireSkin, const FPortalisPortalTarget& InTarget);
+	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
+	virtual void Tick(float DeltaSeconds) override;
+
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UCapsuleComponent> Capsule;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<USkeletalMeshComponent> Driver;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UPortalisUnitComponent> Unit;
+
+private:
+	void OnInteract(UPortalisUnitComponent* Who, APawn* Player);
+
+	FText NpcName;
+	FText NpcTitle;
+	const TCHAR* LookClass = nullptr;
+	bool bFireSkin = false;
+	FPortalisPortalTarget Target;
+	UPROPERTY() TObjectPtr<AActor> Look;
+	TWeakObjectPtr<APortalisPortal> Portal;
+	FDelegateHandle InteractHandle;
+	int32 SkinChecks = 0;
+};

@@ -37,6 +37,8 @@ MAT_NAME, WITH_GRASS, LAYERS = SETS[SET]
 # Helligkeit je Schicht (Asche soll dunkel sein, Basalt fast schwarz)
 TINT = {"burned_ground_01": 0.5, "dark_rock": 0.7, "cracked_red_ground": 0.7, "red_laterite_soil_stones": 0.5} if SET == "glut" else {}
 NEAR_TILE_M, FAR_TILE_M = 4.0, 19.0
+if os.environ.get("PORTALIS_BODEN_SET", "erde") != "erde":
+    NEAR_TILE_M, FAR_TILE_M = 5.0, 31.0   # größere Kacheln, weniger Wiederholung
 REIMPORT = True   # Quellbilder sind 8-Bit (16-Bit-PNG führte zu weißem Boden)
 
 lines = []
@@ -173,7 +175,21 @@ try:
         lib.connect_material_expressions(r_near, "G", blend_rough, f"Layer {name}")
         y += 1000
 
-    lib.connect_material_property(blend_color, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    color_out = blend_color
+    if SET != "erde":
+        # Großflächige Hell-Dunkel-Flecken (40–150 m) gegen das sichtbare Kachelmuster
+        wpos = expr(unreal.MaterialExpressionWorldPosition, -400, 1600)
+        macro = expr(unreal.MaterialExpressionNoise, -200, 1600)
+        macro.set_editor_property("scale", 0.00018)
+        macro.set_editor_property("levels", 3)
+        macro.set_editor_property("output_min", 0.62)
+        macro.set_editor_property("output_max", 1.25)
+        lib.connect_material_expressions(wpos, "", macro, "")
+        mul = expr(unreal.MaterialExpressionMultiply, 450, -400)
+        lib.connect_material_expressions(blend_color, "", mul, "A")
+        lib.connect_material_expressions(macro, "", mul, "B")
+        color_out = mul
+    lib.connect_material_property(color_out, "", unreal.MaterialProperty.MP_BASE_COLOR)
     lib.connect_material_property(blend_normal, "", unreal.MaterialProperty.MP_NORMAL)
     lib.connect_material_property(blend_rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
 

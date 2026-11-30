@@ -86,6 +86,10 @@ private:
 	void TeleportPlayer(const FVector& Location);
 	void Banner(const FText& Text);
 	void ApplyPlayerFigure();
+public:
+	void TalkToNearest();   // portalis.Ansprechen (Test)
+	void TeleportToMeters(float X, float Y);   // portalis.Teleport (Test)
+private:
 	void LoadAbilities();
 	void LoadBar();
 	void HandleMouse(APlayerController* PC);
@@ -107,6 +111,35 @@ private:
 	void SpawnDebris(const FVector& Center, int32 Count, float Radius, float Strength);
 	FVector GroundBelow(const FVector& Location, const AActor* Ignore) const;
 	float WeaponDamage() const;
+
+	// Glutrufer (Feuer-Fernkampf) – PortalisFireCombat.cpp
+	bool UseFireAbility(const FPortalisAbility& A);
+	void UpdateFireCombat(float DeltaTime);
+	void FinishCast();
+	void LaunchFireBolt(UPortalisUnitComponent* T, float Damage, float Scale);
+	class UNiagaraComponent* SpawnFireEffect(const TCHAR* Path, const FVector& Location, const FRotator& Rotation, float Scale = 1.f);
+	float SpellPower() const;
+	void SetSparks(int32 Value);
+	struct FBolt { TWeakObjectPtr<UPortalisUnitComponent> Target; FVector Pos; float Damage = 0.f; bool bCrit = false; TWeakObjectPtr<class UNiagaraComponent> Fx; float Scale = 1.f; };
+	struct FDot { TWeakObjectPtr<UPortalisUnitComponent> Target; double NextTick = 0.0; int32 TicksLeft = 0; float Damage = 0.f; };
+	TArray<FBolt> Bolts;
+	TArray<FDot> Dots;
+	bool bCaster = false;
+	bool bCasting = false;
+	FName CastId;
+	double CastStart = 0.0;
+	double CastEnd = 0.0;
+	FVector CastStartPos = FVector::ZeroVector;
+	TWeakObjectPtr<UPortalisUnitComponent> CastTarget;
+	int32 Sparks = 0;
+public:
+	/** Zauberleiste: 0…1 während eines Zaubers, sonst < 0. */
+	float GetCastProgress() const;
+	FText GetCastName() const;
+	int32 GetSparks() const { return Sparks; }
+	bool IsCaster() const { return bCaster; }
+	void SetSparksForTest(int32 V) { Sparks = FMath::Clamp(V, 0, 5); }   // portalis.Funken
+private:
 
 	void DoFelsenhieb();
 	void DoAnsturm();

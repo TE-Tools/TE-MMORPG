@@ -1,4 +1,17 @@
-# Nächste Schritte (Stand 30.11.2026, Nachmittag)
+# Nächste Schritte (Stand 30.11.2026, Abend)
+
+**Erledigt am 30.11. abends:** Feuerwelt **Glutkessel** (Krater, Lava, Asharra mit 41 Kuppelhäusern, Halle, Herdstein, Feuerschalen, Basaltbrocken;
+`tools/editor-scripts/glutkessel_bauen.ps1`), **Gegner** Junger Glutling und Schlackenkriecher (`PortalisZoneSpawns.cpp`),
+**Reisen per Portal** (Elwine in Falkenrast ↔ Zahra in Asharra, Rechtsklick → Tor 30 s offen, Zielwelt schimmert darin; `PortalisPortal.cpp`, Konsole `portalis.Reise`),
+**Weltkarte auf M**, **Charakterauswahl beim Start** (Erde-Kriegerin Ilka, Feuer-Glutruferin Zerah; Frost/Natur vorbereitet; `PortalisCharacters.cpp`, `PortalisCharacterSelect.cpp`),
+**Glutruferin** (Fernkampf: Lichtschlag, Glutwort, Lichtlanze, Strahl des Urteils, Zauberleiste, Funken, Mana; `PortalisFireCombat.cpp`).
+
+**Für später vorgemerkt (Thomas, 30.11.):**
+- **Feuergestalt mit mehr Feuer:** Die Ezhari sollen nicht nur „Lavahaut“ haben, sondern **leicht von Feuer umgeben** sein (Flammenkamm statt Haaren,
+  Funken/Glut um Hände und Schultern, Hitzeflimmern) – erst wenn der Grund (Welten, Gegner, Quests) weiter steht. Der erste Versuch mit
+  `NS_Free_Magic_Aura` war ein einmaliger Feuerstoß (abgeschaltet in `PortalisFireForm.cpp`, `bFlameCrest`); dafür braucht es einen eigenen, dauerhaft brennenden Effekt.
+- Frostklinge (Frost-Nahkampf) und Wurzelheilerin (Natur-Heiler) spielbar machen, sobald PC 2 Frostkamm und Grünschleier gebaut hat.
+
 
 **Erledigt am 30.11.:** Erd-Effekte (E50), Auswahlkreis + eigene Mauszeiger, Schwert + Angriffsanimationen, Bandit (Kellan),
 **Monster vor dem Dorf** (Strauchdieb, Wildererin, Felsling, Söldner als Wolf-Platzhalter; Werte nach P2-5), **EP, Stufenaufstieg, Tod/Wiederbelebung**,

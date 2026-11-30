@@ -86,6 +86,10 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Portalis|Welt")
 	static float GlutkesselHeight(float XMeters, float YMeters, int32 Seed = 1207);
 
+	/** Abstand (m) zum nächsten Weg im Glutkessel – damit Felsen und Deko nicht auf Wegen landen. */
+	UFUNCTION(BlueprintPure, Category = "Portalis|Welt")
+	static float GlutkesselRoadDistance(float XMeters, float YMeters);
+
 	/** X-Position (m relativ zur Dorfmitte) der Flussmitte bei Y (m relativ zur Dorfmitte). */
 	UFUNCTION(BlueprintPure, Category = "Portalis|Welt")
 	static float RiverCenterX(const FPortalisTerrainSettings& Settings, float YMeters);

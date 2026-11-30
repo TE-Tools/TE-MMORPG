@@ -10,9 +10,12 @@ class UCapsuleComponent;
 class USkeletalMeshComponent;
 class UAnimSequenceBase;
 class UPortalisUnitComponent;
+class APawn;
 
 /** Schaden (Betrag > 0) oder Heilung (Betrag < 0) an einer Einheit – für schwebende Kampfzahlen. */
 DECLARE_MULTICAST_DELEGATE_ThreeParams(FPortalisDamageEvent, UPortalisUnitComponent* /*Ziel*/, float /*Betrag*/, bool /*bKritisch*/);
+/** Spieler spricht eine Einheit an (Rechtsklick auf einen NPC in Reichweite). */
+DECLARE_MULTICAST_DELEGATE_TwoParams(FPortalisInteractEvent, UPortalisUnitComponent* /*NPC*/, APawn* /*Spieler*/);
 
 /**
  * Alles, was im Kampf ein Ziel sein kann: Spieler, Monster, NPCs, Übungspuppen.
@@ -35,6 +38,7 @@ public:
 	FText ResourceName;
 	float Resource = 0.f;
 	float MaxResource = 0.f;          // 0 = keine Ressource
+	bool bResourceRegenerates = false; // true = Mana (füllt sich auf), false = Wut (sinkt außerhalb des Kampfes)
 	FLinearColor ResourceColor = FLinearColor(0.75f, 0.12f, 0.08f);
 	bool bHostile = false;            // angreifbar
 	bool bInteractable = false;       // ansprechbar (NPC)
@@ -55,6 +59,8 @@ public:
 
 	static UPortalisUnitComponent* Find(const AActor* Actor);
 	static FPortalisDamageEvent OnDamage;
+	static FPortalisInteractEvent OnInteract;
+	FText Title;                      // Zeile unter dem Namen (z. B. „Kreismagierin am Lavablick“)
 };
 
 /** Übungspuppe: Holzpfahl mit Strohkopf, zum Ausprobieren der Fähigkeiten. */

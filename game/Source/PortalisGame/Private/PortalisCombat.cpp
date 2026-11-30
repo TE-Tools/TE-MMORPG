@@ -1,4 +1,6 @@
 #include "PortalisCombat.h"
+#include "PortalisCharacters.h"
+#include "PortalisCharacterSelect.h"
 #include "PortalisLog.h"
 #include "PortalisUnit.h"
 #include "PortalisMonster.h"
@@ -170,6 +172,27 @@ namespace
 			}
 		}));
 
+	FAutoConsoleCommandWithWorldAndArgs CmdTeleport(
+		TEXT("portalis.Teleport"), TEXT("Test: Spieler an x y (Meter) setzen"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			UPortalisCombatSubsystem* S = World ? World->GetSubsystem<UPortalisCombatSubsystem>() : nullptr;
+			if (S && Args.Num() >= 2)
+			{
+				S->TeleportToMeters(FCString::Atof(*Args[0]), FCString::Atof(*Args[1]));
+			}
+		}));
+
+	FAutoConsoleCommandWithWorld CmdTalk(
+		TEXT("portalis.Ansprechen"), TEXT("Test: nächsten NPC ansprechen (wie Rechtsklick)"),
+		FConsoleCommandWithWorldDelegate::CreateLambda([](UWorld* World)
+		{
+			if (UPortalisCombatSubsystem* S = World ? World->GetSubsystem<UPortalisCombatSubsystem>() : nullptr)
+			{
+				S->TalkToNearest();
+			}
+		}));
+
 	FAutoConsoleCommandWithWorldAndArgs CmdWut(
 		TEXT("portalis.Wut"), TEXT("Test: Wut des Spielers setzen (0-100)"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
@@ -245,7 +268,7 @@ namespace
 		FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& Args)
 		{
 			const FString Name = Args.Num() > 0 ? Args[0] : TEXT("Echo");
-			GConfig->SetString(TEXT("Portalis.Spieler"), TEXT("Figur"), *Name, GGameUserSettingsIni);
+			GConfig->SetString(*PortalisCharacters::Section(), TEXT("Figur"), *Name, GGameUserSettingsIni);
 			GConfig->Flush(false, GGameUserSettingsIni);
 			SetFigureCVar(FigureIndex(Name));
 		}));
@@ -253,8 +276,9 @@ namespace
 
 void UPortalisCombatSubsystem::ApplyPlayerFigure()
 {
-	FString Name = TEXT("Echo");
-	GConfig->GetString(TEXT("Portalis.Spieler"), TEXT("Figur"), Name, GGameUserSettingsIni);
+	// Figur des gewählten Charakters (Charakterauswahl); portalis.Figur kann sie je Charakter überschreiben
+	FString Name = PortalisCharacters::Active().Figure;
+	GConfig->GetString(*PortalisCharacters::Section(), TEXT("Figur"), Name, GGameUserSettingsIni);
 	SetFigureCVar(FigureIndex(Name));
 	bFireForm = Name.Equals(TEXT("Ezhari"), ESearchCase::IgnoreCase);
 	UE_LOG(LogPortalis, Display, TEXT("[Figur] %s (%d)"), *Name, FigureIndex(Name));
@@ -267,7 +291,13 @@ void UPortalisCombatSubsystem::LoadAbilities()
 		{TEXT("felsenhieb"), TEXT("◆"), FLinearColor(0.62f, 0.42f, 0.2f)},
 		{TEXT("ansturm"), TEXT("»"), FLinearColor(0.75f, 0.5f, 0.18f)},
 		{TEXT("erdstoss"), TEXT("●"), FLinearColor(0.45f, 0.35f, 0.2f)},
+		// Glutrufer (Feuer-Fernkampf = Priester „Zorn des Lichts“ in Feuer-Fassung, KLASSEN.md)
+		{TEXT("lichtschlag"), TEXT("✦"), FLinearColor(0.9f, 0.4f, 0.1f)},
+		{TEXT("splitterwort"), TEXT("~"), FLinearColor(0.8f, 0.3f, 0.08f)},
+		{TEXT("lichtlanze"), TEXT("|"), FLinearColor(1.f, 0.55f, 0.15f)},
+		{TEXT("strahl-des-urteils"), TEXT("*"), FLinearColor(1.f, 0.7f, 0.2f)},
 	};
+	const bool bFire = PortalisCharacters::Active().ClassId == TEXT("glutrufer");
 	const FString Dir = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../content-data/abilities"));
 	for (const FDefault& D : Defaults)
 	{
@@ -309,6 +339,11 @@ void UPortalisCombatSubsystem::LoadAbilities()
 		{
 			UE_LOG(LogPortalis, Display, TEXT("Fähigkeit %s: kein Symbol (%s), zeige Zeichen"), D.Id, *IconPath);
 		}
+		if (bFire)
+		{
+			// Feuer-Fassungen (KLASSEN.md „Fähigkeiten mit Element-Fassung“)
+			if (A.Id == TEXT("splitterwort")) { A.Name = NSLOCTEXT("PortalisCombat", "Glutwort", "Glutwort"); }
+		}
 		Abilities.Add(A.Id, A);
 	}
 }
@@ -317,14 +352,19 @@ void UPortalisCombatSubsystem::LoadBar()
 {
 	FString Saved;
 	TArray<FString> Ids;
-	if (GConfig->GetString(BarSection, TEXT("Leiste1"), Saved, GGameUserSettingsIni))
+	// Leiste je Charakter; die alte gemeinsame Leiste gilt weiter für die Menschen-Kriegerin
+	const FPortalisCharacterDef& Char = PortalisCharacters::Active();
+	const FString CharSection = PortalisCharacters::Section();
+	const FString Default = Char.ClassId == TEXT("glutrufer") ? TEXT("lichtschlag,splitterwort,lichtlanze,strahl-des-urteils") : TEXT("felsenhieb,ansturm,erdstoss");
+	if (GConfig->GetString(*CharSection, TEXT("Leiste1"), Saved, GGameUserSettingsIni)
+		|| (Char.Id == TEXT("mensch") && GConfig->GetString(BarSection, TEXT("Leiste1"), Saved, GGameUserSettingsIni)))
 	{
 		Saved.ParseIntoArray(Ids, TEXT(","), false);
 	}
 	else
 	{
-		Ids = {TEXT("felsenhieb"), TEXT("ansturm"), TEXT("erdstoss")};
-		GConfig->SetString(BarSection, TEXT("Leiste1"), TEXT("felsenhieb,ansturm,erdstoss"), GGameUserSettingsIni);
+		Default.ParseIntoArray(Ids, TEXT(","), false);
+		GConfig->SetString(*CharSection, TEXT("Leiste1"), *Default, GGameUserSettingsIni);
 	}
 	for (int32 i = 0; i < NumSlots; ++i)
 	{
@@ -447,23 +487,30 @@ void UPortalisCombatSubsystem::EnsurePlayerUnit(APawn* Pawn)
 	{
 		return;
 	}
+	bCaster = PortalisCharacters::Active().ClassId == TEXT("glutrufer");
 	UPortalisUnitComponent* U = UPortalisUnitComponent::Find(Pawn);
 	if (!U)
 	{
 		U = NewObject<UPortalisUnitComponent>(Pawn, TEXT("PortalisEinheit"));
-		U->DisplayName = LOCTEXT("Spieler", "Krieger");
+		const FPortalisCharacterDef& Char = PortalisCharacters::Active();
+		U->DisplayName = Char.Name;
 		U->Level = PlayerLevel;
 		U->MaxHealth = U->Health = 100.f + 20.f * PlayerLevel;
-		U->ResourceName = LOCTEXT("Wut", "Wut");
+		U->ResourceName = bCaster ? LOCTEXT("Mana", "Mana") : LOCTEXT("Wut", "Wut");
+		U->ResourceColor = bCaster ? FLinearColor(0.15f, 0.35f, 0.9f) : U->ResourceColor;
 		U->MaxResource = 100.f;
-		U->Resource = 0.f;
+		U->Resource = bCaster ? 100.f : 0.f;
+		U->bResourceRegenerates = bCaster;
 		U->HeightCm = 180.f;
 		U->RegisterComponent();
 	}
 	PlayerUnit = U;
 	PlayerStart = Pawn->GetActorLocation();
 	ApplyLevelStats();
-	EquipWeapon(Pawn);
+	if (!bCaster)
+	{
+		EquipWeapon(Pawn);   // Glutrufer kämpfen ohne Schwert, mit Feuer aus den Händen
+	}
 }
 
 void UPortalisCombatSubsystem::EquipWeapon(APawn* Pawn)
@@ -595,6 +642,7 @@ void UPortalisCombatSubsystem::Tick(float DeltaTime)
 		Target = nullptr;
 	}
 	UpdateCharge(DeltaTime);
+	UpdateFireCombat(DeltaTime);
 	UpdateSelectionRing();
 	if (UStaticMeshComponent* W = Weapon.Get())
 	{
@@ -638,7 +686,7 @@ void UPortalisCombatSubsystem::Tick(float DeltaTime)
 	}
 
 	const UPortalisSettingsMenuSubsystem* Menu = World->GetSubsystem<UPortalisSettingsMenuSubsystem>();
-	if ((Menu && Menu->IsOpen()) || UPortalisHUDSubsystem::IsEditing())
+	if ((Menu && Menu->IsOpen()) || UPortalisHUDSubsystem::IsEditing() || UPortalisCharacterSelectSubsystem::IsOpen())
 	{
 		return;
 	}
@@ -659,6 +707,27 @@ void UPortalisCombatSubsystem::Tick(float DeltaTime)
 	}
 	HandleMouse(PC);
 	UpdateCursor(PC);
+}
+
+void UPortalisCombatSubsystem::TalkToNearest()
+{
+	APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	APawn* Me = PC ? PC->GetPawn() : nullptr;
+	UPortalisUnitComponent* Best = nullptr;
+	float BestDist = 1e9f;
+	for (TObjectIterator<UPortalisUnitComponent> It; It && Me; ++It)
+	{
+		if (It->GetWorld() == GetWorld() && It->bInteractable && It->GetOwner())
+		{
+			const float D = FVector::Dist(It->GetOwner()->GetActorLocation(), Me->GetActorLocation());
+			if (D < BestDist) { BestDist = D; Best = *It; }
+		}
+	}
+	if (Best)
+	{
+		SetTarget(Best);
+		UPortalisUnitComponent::OnInteract.Broadcast(Best, Me);
+	}
 }
 
 void UPortalisCombatSubsystem::SetupCursors()
@@ -751,7 +820,16 @@ void UPortalisCombatSubsystem::HandleMouse(APlayerController* PC)
 			SetTarget(U);
 			if (bRightReleased && U->bInteractable)
 			{
-				UE_LOG(LogPortalis, Display, TEXT("Ansprechen: %s"), *U->DisplayName.ToString()); // Dialoge folgen
+				APawn* Me = PC->GetPawn();
+				if (Me && U->GetOwner() && FVector::Dist(Me->GetActorLocation(), U->GetOwner()->GetActorLocation()) > 600.f)
+				{
+					Error(LOCTEXT("ZuWeitReden", "Zu weit entfernt – geh näher heran"));
+				}
+				else
+				{
+					UE_LOG(LogPortalis, Display, TEXT("Ansprechen: %s"), *U->DisplayName.ToString());
+					UPortalisUnitComponent::OnInteract.Broadcast(U, Me);
+				}
 			}
 		}
 		else if (bLeftReleased)
@@ -943,6 +1021,15 @@ void UPortalisCombatSubsystem::UseSlot(int32 Slot)
 		return;
 	}
 
+	if (bCasting)
+	{
+		Error(LOCTEXT("WirktSchon", "Du wirkst bereits einen Zauber"));
+		return;
+	}
+	if (UseFireAbility(*A))
+	{
+		return;   // Glutrufer-Fähigkeiten (PortalisFireCombat.cpp) rechnen Kosten und Abklingzeit selbst
+	}
 	bool bDone = false;
 	if (A->Id == TEXT("felsenhieb") && CheckTarget(0.f, 400.f))
 	{
@@ -1212,15 +1299,17 @@ void UPortalisCombatSubsystem::LoadProgression()
 		XpToNext = {400, 1200, 2300, 3700, 5250};
 		UE_LOG(LogPortalis, Warning, TEXT("erfahrung.json fehlt – Ersatzwerte"));
 	}
-	GConfig->GetInt(TEXT("Portalis.Spieler"), TEXT("Stufe"), PlayerLevel, GGameUserSettingsIni);
-	GConfig->GetInt(TEXT("Portalis.Spieler"), TEXT("EP"), PlayerXp, GGameUserSettingsIni);
+	const FString CharSection = PortalisCharacters::Section();
+	GConfig->GetInt(*CharSection, TEXT("Stufe"), PlayerLevel, GGameUserSettingsIni);
+	GConfig->GetInt(*CharSection, TEXT("EP"), PlayerXp, GGameUserSettingsIni);
 	PlayerLevel = FMath::Clamp(PlayerLevel, 1, XpToNext.Num() + 1);
 }
 
 void UPortalisCombatSubsystem::SaveProgression()
 {
-	GConfig->SetInt(TEXT("Portalis.Spieler"), TEXT("Stufe"), PlayerLevel, GGameUserSettingsIni);
-	GConfig->SetInt(TEXT("Portalis.Spieler"), TEXT("EP"), PlayerXp, GGameUserSettingsIni);
+	const FString CharSection = PortalisCharacters::Section();
+	GConfig->SetInt(*CharSection, TEXT("Stufe"), PlayerLevel, GGameUserSettingsIni);
+	GConfig->SetInt(*CharSection, TEXT("EP"), PlayerXp, GGameUserSettingsIni);
 	GConfig->Flush(false, GGameUserSettingsIni);
 }
 
@@ -1338,6 +1427,17 @@ void UPortalisCombatSubsystem::UpdatePlayerLife(float DeltaTime)
 	{
 		P->Health = FMath::Min(P->MaxHealth, P->Health + P->MaxHealth * 0.04f * DeltaTime);
 	}
+}
+
+void UPortalisCombatSubsystem::TeleportToMeters(float X, float Y)
+{
+	FHitResult Hit;
+	FVector L(X * 100.f, Y * 100.f, 0.f);
+	if (GetWorld()->LineTraceSingleByChannel(Hit, L + FVector(0, 0, 60000), L - FVector(0, 0, 60000), ECC_WorldStatic))
+	{
+		L = Hit.Location;
+	}
+	TeleportPlayer(L + FVector(0, 0, 100.f));
 }
 
 void UPortalisCombatSubsystem::TeleportPlayer(const FVector& Location)

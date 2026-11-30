@@ -26,6 +26,12 @@ struct FPortalisMonsterType
 	float Scale = 1.f;
 	const TCHAR* LookClass = nullptr;   // Blueprint der sichtbaren Figur (Kellan, Echo …), nullptr = Steingestalt
 	int32 Xp = 50;
+	// Ohne LookClass: Oberfläche der Puppe. nullptr = Stein (Felsling); sonst Material mit Parametern Glut/RissFarbe/HautFarbe
+	const TCHAR* MaterialPath = nullptr;
+	float Glow = 9.f;
+	FLinearColor CrackColor = FLinearColor(1.f, 0.32f, 0.04f);
+	FLinearColor SkinColor = FLinearColor(0.035f, 0.03f, 0.028f);
+	float LightIntensity = 0.f;   // > 0: eigenes Glutlicht
 
 	static const FPortalisMonsterType* Find(FName Id);
 };

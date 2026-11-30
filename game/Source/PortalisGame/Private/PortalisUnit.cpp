@@ -17,6 +17,7 @@
 #define LOCTEXT_NAMESPACE "PortalisUnit"
 
 FPortalisDamageEvent UPortalisUnitComponent::OnDamage;
+FPortalisInteractEvent UPortalisUnitComponent::OnInteract;
 
 namespace
 {
@@ -45,8 +46,12 @@ void UPortalisUnitComponent::TickComponent(float DeltaTime, ELevelTick TickType,
 	{
 		Health = MaxHealth; // Übungspuppe steht wieder heil da
 	}
-	// Wut sinkt außerhalb des Kampfes langsam
-	if (MaxResource > 0.f && !IsInCombat() && Resource > 0.f)
+	// Mana füllt sich langsam auf (im Kampf langsamer); Wut sinkt außerhalb des Kampfes langsam
+	if (bResourceRegenerates)
+	{
+		Resource = FMath::Min(MaxResource, Resource + (IsInCombat() ? 1.2f : 4.f) * DeltaTime);
+	}
+	else if (MaxResource > 0.f && !IsInCombat() && Resource > 0.f)
 	{
 		Resource = FMath::Max(0.f, Resource - 2.f * DeltaTime);
 	}
