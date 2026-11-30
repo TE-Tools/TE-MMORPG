@@ -57,7 +57,7 @@ namespace
 		{
 			FPortalisMonsterType M = ByRule(TEXT("wildererin"), LOCTEXT("Wildererin", "Wildererin"), 2, 1.f, 1.f);
 			M.AttackInterval = 2.0f; M.AggroRadius = 1100.f; M.Roam = 13000.f;
-			M.LookClass = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C");
+			M.LookClass = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Quinn.BP_Quinn_C"); // Echo ist die Spielfigur
 			T.Add(M);
 		}
 		{
@@ -100,6 +100,7 @@ APortalisMonster::APortalisMonster()
 	Driver->SetRelativeLocationAndRotation(FVector(0, 0, -90.f), FRotator(0, -90.f, 0));
 	Driver->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Driver->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+	Driver->bSuppressNotifyEventDispatch = true; // keine Schrittgeräusche aus den Animationen (waren überall zu hören)
 
 	Unit = CreateDefaultSubobject<UPortalisUnitComponent>(TEXT("Einheit"));
 	Unit->bHostile = true;

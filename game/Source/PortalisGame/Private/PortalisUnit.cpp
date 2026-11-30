@@ -168,6 +168,7 @@ APortalisHumanEnemy::APortalisHumanEnemy()
 	Driver->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Driver->SetHiddenInGame(true);                      // nur Bewegungsquelle, Kellan ist sichtbar
 	Driver->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+	Driver->bSuppressNotifyEventDispatch = true; // keine Schrittgeräusche aus den Animationen (waren überall zu hören)
 
 	Unit = CreateDefaultSubobject<UPortalisUnitComponent>(TEXT("Einheit"));
 	Unit->DisplayName = LOCTEXT("Bandit", "Bandit");

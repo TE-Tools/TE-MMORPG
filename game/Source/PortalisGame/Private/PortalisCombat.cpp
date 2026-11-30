@@ -127,6 +127,7 @@ TStatId UPortalisCombatSubsystem::GetStatId() const
 void UPortalisCombatSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
 	Super::Initialize(Collection);
+	ApplyPlayerFigure();
 	LoadAbilities();
 	LoadBar();
 	LoadProgression();
@@ -137,6 +138,50 @@ void UPortalisCombatSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 			Preloaded.Add(Sys);
 		}
 	}
+}
+
+// Spielfigur: nutzt die Figurenauswahl des Game Animation Sample (DDCvar.VisualOverride, Liste in GM_Sandbox).
+// Einstellung in GameUserSettings.ini [Portalis.Spieler] Figur=…, Standard Echo (Heldin). Ändern: portalis.Figur <Name>
+namespace
+{
+	const TCHAR* const FigureNames[] = {TEXT("Echo"), TEXT("Twinblast"), TEXT("Kellan"), TEXT("Manny"), TEXT("Quinn"), TEXT("UE4")};
+
+	int32 FigureIndex(const FString& Name)
+	{
+		for (int32 i = 0; i < UE_ARRAY_COUNT(FigureNames); ++i)
+		{
+			if (Name.Equals(FigureNames[i], ESearchCase::IgnoreCase))
+			{
+				return i;
+			}
+		}
+		return -1; // Puppe
+	}
+
+	void SetFigureCVar(int32 Index)
+	{
+		if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("DDCvar.VisualOverride")))
+		{
+			V->Set(Index, ECVF_SetByCode);
+		}
+	}
+
+	FAutoConsoleCommand CmdFigur(TEXT("portalis.Figur"), TEXT("Spielfigur wählen: Echo, Twinblast, Kellan, Manny, Quinn, UE4 oder Puppe (gilt ab dem nächsten Start sicher)"),
+		FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& Args)
+		{
+			const FString Name = Args.Num() > 0 ? Args[0] : TEXT("Echo");
+			GConfig->SetString(TEXT("Portalis.Spieler"), TEXT("Figur"), *Name, GGameUserSettingsIni);
+			GConfig->Flush(false, GGameUserSettingsIni);
+			SetFigureCVar(FigureIndex(Name));
+		}));
+}
+
+void UPortalisCombatSubsystem::ApplyPlayerFigure()
+{
+	FString Name = TEXT("Echo");
+	GConfig->GetString(TEXT("Portalis.Spieler"), TEXT("Figur"), Name, GGameUserSettingsIni);
+	SetFigureCVar(FigureIndex(Name));
+	UE_LOG(LogPortalis, Display, TEXT("[Figur] %s (%d)"), *Name, FigureIndex(Name));
 }
 
 void UPortalisCombatSubsystem::LoadAbilities()

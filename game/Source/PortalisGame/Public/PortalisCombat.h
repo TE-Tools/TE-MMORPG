@@ -82,6 +82,7 @@ private:
 	void UpdatePlayerLife(float DeltaTime);
 	void TeleportPlayer(const FVector& Location);
 	void Banner(const FText& Text);
+	void ApplyPlayerFigure();
 	void LoadAbilities();
 	void LoadBar();
 	void HandleMouse(APlayerController* PC);
