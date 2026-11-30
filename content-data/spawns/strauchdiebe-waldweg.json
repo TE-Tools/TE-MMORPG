@@ -1,0 +1,14 @@
+{
+  "contentVersion": 1,
+  "id": "strauchdiebe-waldweg",
+  "respawnSeconds": 300,
+  "zone": "graufichtenwald",
+  "creature": "strauchdieb",
+  "position": {
+    "x": 250,
+    "y": -650,
+    "z": 60
+  },
+  "count": 6,
+  "wanderRadius": 110
+}

@@ -1,0 +1,34 @@
+{
+  "contentVersion": 1,
+  "id": "wildererin",
+  "activity": "immer",
+  "idleActions": [
+    "fallen-stellen",
+    "lauern"
+  ],
+  "loot": [
+    {
+      "item": "wildbret",
+      "chance": 0.6
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "item": "amethyst-splitter-3",
+      "chance": 0.3
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "amethyst-splitter-2",
+      "chance": 0.03
+    }
+  ],
+  "name": "Wildererin",
+  "levelRange": [
+    2,
+    3
+  ],
+  "behavior": "revierhaft",
+  "description": "Jägerinnen ohne Erlaubnis, die im Graufichtenwald Fallen stellen. Wer ihren Fallen zu nahe kommt, wird erst gewarnt und dann angegriffen."
+}

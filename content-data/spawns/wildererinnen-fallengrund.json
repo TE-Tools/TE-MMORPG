@@ -1,0 +1,14 @@
+{
+  "contentVersion": 1,
+  "id": "wildererinnen-fallengrund",
+  "respawnSeconds": 300,
+  "zone": "graufichtenwald",
+  "creature": "wildererin",
+  "position": {
+    "x": 750,
+    "y": -600,
+    "z": 70
+  },
+  "count": 4,
+  "wanderRadius": 130
+}

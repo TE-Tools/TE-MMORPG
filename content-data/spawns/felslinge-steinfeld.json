@@ -1,0 +1,14 @@
+{
+  "contentVersion": 1,
+  "id": "felslinge-steinfeld",
+  "respawnSeconds": 300,
+  "zone": "graufichtenwald",
+  "creature": "felsling",
+  "position": {
+    "x": -350,
+    "y": -550,
+    "z": 65
+  },
+  "count": 5,
+  "wanderRadius": 120
+}
