@@ -132,6 +132,22 @@ const Equipment = z.object({
   set: Id.optional(),
 });
 
+/** Edelstein für die Verbesserung +1 … +10 (VERBESSERUNG.md, E35/E44). */
+const Gem = z.object({
+  /** Edelsteinart, z. B. "amethyst". */
+  family: Id,
+  /** 3, 2, 1 = Splitter dieser Stufe, 0 = perfekter Stein. */
+  grade: z.number().int().min(0).max(3),
+  /** Gegenstandsstufen, für die der Stein passt. */
+  itemLevelRange: z
+    .tuple([z.number().int().min(1).max(500), z.number().int().min(1).max(500)])
+    .refine(([a, b]) => a <= b, "itemLevelRange: erste Zahl muss <= zweite sein"),
+  /** Nächsthöhere Stufe beim Verschmelzen. */
+  fusesInto: Id.optional(),
+  /** Wie viele Stück zu einem der nächsten Stufe verschmelzen. */
+  fuseCount: z.number().int().min(2).optional(),
+});
+
 export const Item = z.object({
   ...Versioned,
   name: z.string(),
@@ -148,6 +164,10 @@ export const Item = z.object({
   tradeGood: z.boolean().optional(),
   /** Händler, die den Gegenstand verkaufen (Quelle für Rezeptzutaten). */
   soldBy: z.array(Id).default([]),
+  /** Edelstein für die Verbesserung. */
+  gem: Gem.optional(),
+  /** Taschenplätze (nur bei Taschen). */
+  bagSlots: z.number().int().min(1).optional(),
 });
 
 export const ItemSet = z.object({
@@ -186,6 +206,13 @@ export const Ability = z.object({
   role: z.string().optional(),
   effects: z.string(),
   description: z.string().optional(),
+  /** Element-Fassungen derselben Fähigkeit (KLASSEN.md „Vier Rollen in jedem Element“). */
+  variants: z
+    .partialRecord(
+      z.enum(["erde", "feuer", "frost", "natur"]),
+      z.object({ name: z.string(), description: z.string().optional(), environment: z.string().optional() }),
+    )
+    .optional(),
 });
 
 export const Creature = z.object({
@@ -265,7 +292,8 @@ export const Profession = z.object({
 export const GatheringNode = z.object({
   ...Versioned,
   name: z.string(),
-  profession: Id,
+  /** Leer = jeder darf sammeln (z. B. Totholz). */
+  profession: Id.optional(),
   skill: z.number().int().min(1).max(300),
   zone: Id,
   yields: z
@@ -294,6 +322,8 @@ const QuestBase = z.object({
   giver: Id,
   turnIn: Id,
   prerequisites: z.array(Id).default([]),
+  /** Mindestens eine dieser Quests muss erledigt sein. */
+  prerequisitesAny: z.array(Id).default([]),
   /** Entscheidung: Wer eine dieser Quests annimmt, kann diese hier nicht mehr bekommen (gegenseitig eintragen). */
   exclusiveWith: z.array(Id).default([]),
   objectives: z.array(Objective).min(1),
@@ -366,6 +396,17 @@ export const Dungeon = z.object({
           .optional(),
         /** Wie viele Gegenstände der Boss fallen lässt. */
         lootCount: z.number().int().min(0).max(10).default(2),
+        /** Zusätzliche Beute neben der Ausrüstung, z. B. Splitter und Steine (VERBESSERUNG.md). */
+        bonusLoot: z
+          .array(
+            z.object({
+              item: Id,
+              chance: z.number().gt(0).max(1),
+              min: z.number().int().min(1).default(1),
+              max: z.number().int().min(1).default(1),
+            }),
+          )
+          .default([]),
       }),
     )
     .min(1),
@@ -466,10 +507,44 @@ export const GuildProject = z.object({
   reward: z.object({ title: z.string().optional(), item: Id.optional(), unlock: z.string().optional() }).optional(),
 });
 
+/**
+ * Verbesserung +0 … +10 (settings/verbesserung.json, VERBESSERUNG.md, E35/E44).
+ * Chancen in Prozent; je Stufe müssen gelingt + bleibt + alle Rückfälle 100 ergeben.
+ */
+const Enhancement = z.object({
+  maxLevel: z.number().int().min(1).max(20),
+  steps: z
+    .array(
+      z.object({
+        /** Stufe vor dem Versuch (0 = +0). */
+        from: z.number().int().min(0),
+        success: z.number().min(0).max(100),
+        stay: z.number().min(0).max(100).default(0),
+        /** Rückfälle: auf welche Stufe der Gegenstand fällt und wie wahrscheinlich. */
+        fallback: z.array(z.object({ to: z.number().int().min(0), chance: z.number().gt(0).max(100) })).default([]),
+      }),
+    )
+    .min(1),
+  /** Bonus auf die Grundwerte in Prozent je Stufe, Index 0 = +1. */
+  bonusPercent: z.array(z.number().min(0)).optional(),
+  /** Kosten je Versuch als Text, z. B. "itemLevel * zielstufe^2 * 2". */
+  costFormula: z.string().optional(),
+  /** Welche Edelsteinart zu welcher Spanne von Gegenstandsstufen gehört. */
+  gemFamilies: z
+    .array(
+      z.object({
+        family: Id,
+        itemLevelRange: z.tuple([z.number().int().min(1).max(500), z.number().int().min(1).max(500)]),
+      }),
+    )
+    .optional(),
+});
+
 /** Kleine Einstellungsdateien, z. B. settings/gilde.json mit maxReputationPerMemberWeek. */
 export const Settings = z.object({
   ...Versioned,
-  values: z.record(z.string(), z.union([z.number(), z.string(), z.boolean()])),
+  values: z.record(z.string(), z.union([z.number(), z.string(), z.boolean()])).default({}),
+  enhancement: Enhancement.optional(),
 });
 
 /** Erfolge (Auftrag Abschnitt 12). */

@@ -40,7 +40,8 @@ export function checkContent({ content, fileOf }: Pick<LoadResult, "content" | "
     (content.items.find((i) => i.id === item)?.soldBy.length ?? 0) > 0 ||
     content.quests.some((q) => q.rewards.items.some((i) => i.item === item) || q.rewards.choice.some((i) => i.item === item)) ||
     content["guild-quests"].some((q) => q.rewards.items.some((i) => i.item === item)) ||
-    content.dungeons.some((d) => d.bosses.some((b) => b.loot !== undefined && Object.values(b.loot).some((l) => l.includes(item))));
+    content.dungeons.some((d) => d.bosses.some((b) =>
+      (b.loot !== undefined && Object.values(b.loot).some((l) => l.includes(item))) || b.bonusLoot.some((l) => l.item === item)));
 
   // --- Völker und Klassen ----------------------------------------------------
   for (const race of content.races) {
@@ -114,6 +115,11 @@ export function checkContent({ content, fileOf }: Pick<LoadResult, "content" | "
         if (b.loot[diff].length && b.loot[diff].length < b.lootCount)
           warn(d, `${b.name} (${diff}): Beuteliste hat weniger Einträge (${b.loot[diff].length}) als lootCount (${b.lootCount})`);
     }
+    for (const b of d.bosses)
+      for (const l of b.bonusLoot) {
+        ref(d, "items", l.item, `Zusatzbeute ${b.name}`);
+        if (l.min > l.max) err(d, `Zusatzbeute ${b.name} ("${l.item}"): min > max`);
+      }
     const extra = d.difficulties.filter((x) => x !== "normal");
     for (const diff of extra)
       if (!d.bosses.every((b) => b.mechanics.some((m) => m.from === diff)))
@@ -128,6 +134,12 @@ export function checkContent({ content, fileOf }: Pick<LoadResult, "content" | "
     q.prerequisites.forEach((p) => {
       if (!ids.quests.has(p) && !ids["guild-quests"].has(p)) err(q, `Voraussetzung: "${p}" gibt es nicht`);
     });
+    q.prerequisitesAny.forEach((p) => {
+      if (!ids.quests.has(p) && !ids["guild-quests"].has(p)) err(q, `Voraussetzung (eine von): "${p}" gibt es nicht`);
+      if (p === q.id) err(q, "Quest setzt sich selbst voraus (prerequisitesAny)");
+    });
+    if (q.prerequisitesAny.length === 1)
+      warn(q, "prerequisitesAny mit nur einer Quest – dann besser prerequisites");
     for (const x of q.exclusiveWith) {
       ref(q, kind, x, "Schließt aus");
       if (x === q.id) err(q, "Quest schließt sich selbst aus");
@@ -204,6 +216,29 @@ export function checkContent({ content, fileOf }: Pick<LoadResult, "content" | "
     if (set && !set.pieces.includes(it.id) && !set.pieces.includes(base))
       err(it, `Gehört laut equipment.set zu "${set.id}", steht dort aber nicht in pieces`);
   }
+  // --- Edelsteine (VERBESSERUNG.md) ----------------------------------------------
+  for (const it of content.items) {
+    const gem = it.gem;
+    if (!gem) continue;
+    if (gem.fusesInto === undefined) {
+      if (gem.grade !== 0) warn(it, `Splitter Stufe ${gem.grade} hat kein fusesInto – woraus wird der nächste Stein?`);
+      if (gem.fuseCount !== undefined) warn(it, "fuseCount ohne fusesInto");
+      continue;
+    }
+    if (gem.fusesInto === it.id) { err(it, "Edelstein verschmilzt zu sich selbst"); continue; }
+    ref(it, "items", gem.fusesInto, "Verschmilzt zu");
+    if (gem.fuseCount === undefined) warn(it, "fusesInto ohne fuseCount – wie viele Stück braucht man?");
+    const target = content.items.find((x) => x.id === gem.fusesInto);
+    if (!target) continue;
+    if (!target.gem) { err(it, `Verschmilzt zu "${target.id}", das ist kein Edelstein (Feld gem fehlt)`); continue; }
+    if (target.gem.family !== gem.family)
+      err(it, `Verschmilzt zu "${target.id}" aus der Art "${target.gem.family}", erwartet "${gem.family}"`);
+    if (target.gem.grade !== gem.grade - 1)
+      err(it, `Verschmilzt zu Stufe ${target.gem.grade}, erwartet Stufe ${gem.grade - 1}`);
+    if (target.gem.itemLevelRange.join("-") !== gem.itemLevelRange.join("-"))
+      warn(it, `Verschmilzt zu "${target.id}" mit anderer Gegenstandsstufen-Spanne`);
+  }
+
   for (const ab of content.abilities) {
     ref(ab, "classes", ab.class, "Klasse");
     const cls = content.classes.find((c) => c.id === ab.class);
@@ -286,8 +321,8 @@ export function checkContent({ content, fileOf }: Pick<LoadResult, "content" | "
   }
 
   // --- Berufe (BERUFE.md) -----------------------------------------------------------
-  const tierOf = (prof: string, skill: number) =>
-    content.professions.find((p) => p.id === prof)?.tiers.findIndex((t) => skill >= t.skillRange[0] && skill <= t.skillRange[1]) ?? -1;
+  const tierOf = (prof: string | undefined, skill: number) =>
+    prof === undefined ? -1 : content.professions.find((p) => p.id === prof)?.tiers.findIndex((t) => skill >= t.skillRange[0] && skill <= t.skillRange[1]) ?? -1;
   for (const p of content.professions) {
     let expect = 1;
     for (const t of p.tiers) {
@@ -324,6 +359,42 @@ export function checkContent({ content, fileOf }: Pick<LoadResult, "content" | "
       const tiers = [...fromRecipes, ...fromNodes].filter((t) => t >= 0);
       if (myTier >= 0 && tiers.length && Math.min(...tiers) > myTier)
         warn(r, `Zutat "${ing.item}" gibt es erst in einem späteren Abschnitt als dieses Rezept`);
+    }
+  }
+
+  // --- Einstellungen: Verbesserung (settings/verbesserung.json) -------------------
+  const gemFamilies = new Set(content.items.flatMap((i) => (i.gem ? [i.gem.family] : [])));
+  for (const s of content.settings) {
+    const en = s.enhancement;
+    if (!en) continue;
+    const seen = new Set<number>();
+    for (const st of en.steps) {
+      const label = `Verbesserung +${st.from} → +${st.from + 1}`;
+      if (st.from >= en.maxLevel) err(s, `${label}: liegt über der Höchststufe +${en.maxLevel}`);
+      if (seen.has(st.from)) err(s, `${label}: Stufe doppelt`);
+      seen.add(st.from);
+      const sum = st.success + st.stay + st.fallback.reduce((a, f) => a + f.chance, 0);
+      if (Math.abs(sum - 100) > 1e-6) err(s, `${label}: Chancen ergeben ${Math.round(sum * 1000) / 1000} %, nicht 100 %`);
+      for (const f of st.fallback)
+        if (f.to >= st.from) err(s, `${label}: Rückfall auf +${f.to} ist kein Rückfall`);
+    }
+    for (let lv = 0; lv < en.maxLevel; lv++)
+      if (!seen.has(lv)) err(s, `Verbesserung: Chancen für +${lv} → +${lv + 1} fehlen`);
+    if (en.bonusPercent) {
+      if (en.bonusPercent.length !== en.maxLevel)
+        err(s, `Verbesserung: bonusPercent hat ${en.bonusPercent.length} Werte, erwartet ${en.maxLevel} (je Stufe einer)`);
+      en.bonusPercent.forEach((b, i, all) => {
+        const prev = all[i - 1];
+        if (prev !== undefined && b < prev) err(s, `Verbesserung: Bonus für +${i + 1} ist kleiner als für +${i}`);
+      });
+    }
+    let lastMax = 0;
+    for (const g of [...(en.gemFamilies ?? [])].sort((a, b) => a.itemLevelRange[0] - b.itemLevelRange[0])) {
+      const [from, to] = g.itemLevelRange;
+      if (from > to) err(s, `Edelsteinart "${g.family}": Spanne verkehrt herum`);
+      if (from !== lastMax + 1) warn(s, `Edelsteinart "${g.family}" beginnt bei Stufe ${from}, erwartet ${lastMax + 1} (Lücke oder Überschneidung)`);
+      lastMax = to;
+      if (gemFamilies.size && !gemFamilies.has(g.family)) warn(s, `Edelsteinart "${g.family}": kein Gegenstand mit gem.family "${g.family}"`);
     }
   }
 

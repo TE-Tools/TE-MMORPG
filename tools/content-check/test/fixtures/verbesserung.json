@@ -1,0 +1,28 @@
+{
+  "id": "verbesserung",
+  "contentVersion": 1,
+  "enhancement": {
+    "maxLevel": 10,
+    "steps": [
+      { "from": 0, "success": 100 },
+      { "from": 1, "success": 100 },
+      { "from": 2, "success": 100 },
+      { "from": 3, "success": 75, "stay": 20, "fallback": [{ "to": 0, "chance": 5 }] },
+      { "from": 4, "success": 80, "fallback": [{ "to": 3, "chance": 20 }] },
+      { "from": 5, "success": 80, "fallback": [{ "to": 4, "chance": 20 }] },
+      { "from": 6, "success": 80, "fallback": [{ "to": 5, "chance": 20 }] },
+      { "from": 7, "success": 80, "fallback": [{ "to": 6, "chance": 20 }] },
+      { "from": 8, "success": 80, "fallback": [{ "to": 7, "chance": 20 }] },
+      { "from": 9, "success": 75, "fallback": [{ "to": 8, "chance": 20 }, { "to": 0, "chance": 5 }] }
+    ],
+    "bonusPercent": [3, 6, 9, 13, 17, 21, 26, 31, 37, 45],
+    "costFormula": "itemLevel * zielstufe^2 * 2",
+    "gemFamilies": [
+      { "family": "amethyst", "itemLevelRange": [1, 15] },
+      { "family": "rissquarz", "itemLevelRange": [16, 30] },
+      { "family": "sternsaphir", "itemLevelRange": [31, 45] },
+      { "family": "glasherz", "itemLevelRange": [46, 60] },
+      { "family": "pfortenkristall", "itemLevelRange": [61, 75] }
+    ]
+  }
+}
