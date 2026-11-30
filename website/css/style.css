@@ -175,6 +175,132 @@ p { margin: 0; }
 .p-rune { animation: pulsieren 4s ease-in-out infinite; }
 .p-glanz { animation: leuchten 3.6s ease-in-out infinite; }
 
+/* ===== Atmosphäre: Hintergrund, Kulisse, Nebel, Funken ===== */
+
+body { background: #07080C; }
+/* Kaum sichtbares Hieroglyphen-Muster über der ganzen Seite */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background-image: url('../img/hieroglyphen-muster.svg');
+  background-size: 220px 220px;
+  opacity: 0.045;
+}
+/* Wandernder Nebel in Violett und Gold hinter allem */
+body::after {
+  content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40% 30% at 20% 30%, rgba(110, 80, 200, 0.10), transparent 70%),
+    radial-gradient(35% 28% at 80% 70%, rgba(217, 164, 65, 0.07), transparent 70%),
+    radial-gradient(30% 25% at 60% 15%, rgba(90, 60, 160, 0.08), transparent 70%);
+  animation: nebelWandern 40s ease-in-out infinite alternate;
+}
+@keyframes nebelWandern { to { transform: translate3d(4%, -3%, 0) scale(1.08); } }
+
+.kopf { background: rgba(7, 8, 12, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom-color: rgba(217, 164, 65, 0.12); }
+
+/* Startbereich mit gezeichneter Spielwelt */
+.start { position: relative; overflow: hidden; min-height: calc(100vh - 64px); display: flex; align-items: center; border-bottom: none; }
+.start > .huelle { position: relative; z-index: 2; width: 100%; }
+.start h1 {
+  background: linear-gradient(180deg, #FFF6DA 0%, #EDE5D3 45%, #D9A441 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 0 40px rgba(217, 164, 65, 0.15);
+}
+.kulisse { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.kulisse .himmel { position: absolute; inset: 0; background: radial-gradient(120% 80% at 70% 0%, #1C1840 0%, #10122A 35%, #07080C 75%); }
+.kulisse .sterne, .kulisse .sterne-fern { position: absolute; inset: 0; background-repeat: repeat; }
+.kulisse .sterne {
+  background-image:
+    radial-gradient(1.4px 1.4px at 22px 34px, #FFF6DA, transparent),
+    radial-gradient(1px 1px at 140px 80px, #FFFFFF, transparent),
+    radial-gradient(1.2px 1.2px at 90px 160px, #E8C27A, transparent),
+    radial-gradient(1px 1px at 200px 220px, #FFFFFF, transparent),
+    radial-gradient(1.6px 1.6px at 260px 40px, #FFF6DA, transparent);
+  background-size: 300px 260px;
+  animation: funkeln 5s ease-in-out infinite alternate;
+}
+.kulisse .sterne-fern {
+  background-image:
+    radial-gradient(0.8px 0.8px at 60px 100px, #B9A8FF, transparent),
+    radial-gradient(0.8px 0.8px at 180px 20px, #FFFFFF, transparent),
+    radial-gradient(0.8px 0.8px at 230px 140px, #FFFFFF, transparent),
+    radial-gradient(0.8px 0.8px at 10px 200px, #B9A8FF, transparent);
+  background-size: 240px 220px; opacity: 0.7;
+  animation: funkeln 7s ease-in-out infinite alternate-reverse;
+}
+@keyframes funkeln { from { opacity: 0.35; } to { opacity: 1; } }
+.kulisse .nebula {
+  position: absolute; width: 70vw; height: 60vh; right: -10vw; top: -10vh; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(140, 107, 224, 0.28), rgba(217, 164, 65, 0.10) 55%, transparent);
+  filter: blur(40px);
+  animation: nebelWandern 30s ease-in-out infinite alternate;
+}
+.kulisse .land { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 75%; }
+.kulisse .nebel {
+  position: absolute; left: -20%; right: -20%; height: 220px; bottom: 30px;
+  background:
+    radial-gradient(30% 60% at 20% 60%, rgba(185, 168, 255, 0.10), transparent 70%),
+    radial-gradient(35% 55% at 65% 50%, rgba(237, 229, 211, 0.08), transparent 70%),
+    radial-gradient(25% 50% at 90% 70%, rgba(185, 168, 255, 0.08), transparent 70%);
+  filter: blur(18px);
+  animation: nebelZiehen 26s linear infinite alternate;
+}
+.kulisse .nebel.zwei { bottom: -20px; opacity: 0.8; animation-duration: 38s; animation-direction: alternate-reverse; }
+@keyframes nebelZiehen { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
+.kulisse .boden-blende { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; background: linear-gradient(180deg, transparent, rgba(7, 8, 12, 0.7) 55%, #07080C); }
+.start + .abschnitt.hell { background: linear-gradient(180deg, transparent, rgba(15, 18, 24, 0.55) 160px); }
+.kulisse .funke {
+  position: absolute; bottom: 8%; width: 3px; height: 3px; border-radius: 50%;
+  background: #FFE3A0; box-shadow: 0 0 8px 2px rgba(255, 210, 122, 0.6);
+  opacity: 0; animation: funkeSteigt 9s ease-in infinite;
+}
+@keyframes funkeSteigt {
+  0% { opacity: 0; transform: translate(0, 0); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(30px, -60vh); }
+}
+.land .glyphe-glimmt { animation: pulsieren 5s ease-in-out infinite; }
+.land .spitze { animation: leuchten 4s ease-in-out infinite; }
+
+/* Abschnitte durchscheinend, damit Muster und Nebel durchkommen */
+.abschnitt.dunkel { background: transparent; }
+.abschnitt.hell { background: rgba(15, 18, 24, 0.55); }
+.zahlen { background: rgba(7, 8, 12, 0.4); border-color: rgba(217, 164, 65, 0.12); }
+.fuss { background: rgba(5, 6, 9, 0.85); }
+
+/* Trenner mit Hieroglyphen zwischen den Abschnitten */
+.abschnitt { position: relative; }
+.abschnitt::before {
+  content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: min(640px, 86%); height: 28px; margin-top: -14px;
+  background: url('../img/trenner.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* Karten: leicht durchscheinend, goldener Schimmer beim Darüberfahren */
+.karte, .beruf {
+  background: linear-gradient(180deg, rgba(28, 32, 44, 0.78), rgba(18, 21, 30, 0.78));
+  border: 1px solid rgba(217, 164, 65, 0.10);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+.karte:hover, .beruf:hover {
+  transform: translateY(-4px);
+  border-color: rgba(217, 164, 65, 0.38);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(217, 164, 65, 0.10);
+}
+.volk:hover { box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), 0 0 32px color-mix(in srgb, var(--akzent) 25%, transparent); }
+
+/* Sanftes Einblenden beim Scrollen (nur mit JavaScript) */
+.js .aufdecken { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s ease; }
+.js .aufdecken.sichtbar { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .aufdecken { opacity: 1; transform: none; transition: none; }
+  body::after, .kulisse .nebula, .kulisse .nebel { animation: none !important; }
+  .kulisse .funke { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }

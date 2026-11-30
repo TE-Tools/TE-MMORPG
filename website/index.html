@@ -15,6 +15,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/marcellus-sc-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');</script>
 <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -46,6 +47,63 @@
 <main id="inhalt">
 
 <section id="start" class="start">
+  <div class="kulisse" aria-hidden="true">
+    <div class="himmel"></div>
+    <div class="sterne-fern"></div>
+    <div class="sterne"></div>
+    <div class="nebula"></div>
+    <svg class="land" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="lStrahl" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#FFD27A" stop-opacity="0.35"/><stop offset="100%" stop-color="#FFD27A" stop-opacity="0"/></linearGradient>
+        <radialGradient id="lSpitze" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF4D6"/><stop offset="40%" stop-color="#D9A441" stop-opacity="0.7"/><stop offset="100%" stop-color="#D9A441" stop-opacity="0"/></radialGradient>
+        <filter id="lGlut" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <!-- ferne Berge -->
+      <path d="M0,330 L120,260 L230,300 L360,210 L480,290 L600,240 L740,310 L860,230 L990,290 L1110,210 L1240,300 L1370,250 L1490,300 L1600,260 L1600,600 L0,600 Z" fill="#1B2245"/>
+      <!-- Lichtstrahl und Pyramide -->
+      <rect x="417" y="0" width="6" height="300" fill="url(#lStrahl)"/>
+      <path d="M300,420 L420,300 L540,420 Z" fill="#2A3158"/>
+      <path d="M420,300 L540,420 L470,420 Z" fill="#1C2244"/>
+      <path d="M420,300 L300,420" stroke="#D9A441" stroke-opacity="0.25" stroke-width="1.5"/>
+      <circle class="spitze" cx="420" cy="300" r="22" fill="url(#lSpitze)"/>
+      <!-- mittlere Hügel -->
+      <path d="M0,440 L140,400 L300,430 L440,395 L600,430 L760,400 L920,445 L1080,405 L1240,440 L1400,400 L1600,430 L1600,600 L0,600 Z" fill="#131834"/>
+      <!-- Obelisk links -->
+      <g transform="translate(150,450)">
+        <path d="M-15,0 L-11,-190 L0,-208 L11,-190 L15,0 Z" fill="#0C1020"/>
+        <g fill="none" stroke="#E8C27A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#lGlut)">
+          <use class="glyphe-glimmt" href="#h-anch" transform="translate(0,-160) scale(0.6)"/>
+          <use class="glyphe-glimmt" style="animation-delay:1.2s" href="#h-auge" transform="translate(0,-115) scale(0.6)"/>
+          <use class="glyphe-glimmt" style="animation-delay:2.4s" href="#h-djed" transform="translate(0,-70) scale(0.6)"/>
+        </g>
+      </g>
+      <!-- zerbrochene Säule -->
+      <path d="M680,455 L680,380 L688,372 L694,384 L702,368 L708,378 L708,455 Z" fill="#0C1020"/>
+      <!-- Obelisk rechts -->
+      <g transform="translate(1480,455)">
+        <path d="M-12,0 L-9,-150 L0,-165 L9,-150 L12,0 Z" fill="#0C1020"/>
+        <g fill="none" stroke="#E8C27A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#lGlut)">
+          <use class="glyphe-glimmt" style="animation-delay:.6s" href="#h-feder" transform="translate(0,-120) scale(0.5)"/>
+          <use class="glyphe-glimmt" style="animation-delay:1.8s" href="#h-sonne" transform="translate(0,-80) scale(0.5)"/>
+        </g>
+      </g>
+      <!-- Vordergrund -->
+      <path d="M0,520 Q400,470 800,505 T1600,485 L1600,600 L0,600 Z" fill="#090B14"/>
+    </svg>
+    <div class="nebel"></div>
+    <div class="nebel zwei"></div>
+    <span class="funke" style="left:8%;animation-delay:0s"></span>
+    <span class="funke" style="left:18%;animation-delay:2.2s"></span>
+    <span class="funke" style="left:29%;animation-delay:4.1s"></span>
+    <span class="funke" style="left:41%;animation-delay:1.3s"></span>
+    <span class="funke" style="left:52%;animation-delay:5.6s"></span>
+    <span class="funke" style="left:63%;animation-delay:3.2s"></span>
+    <span class="funke" style="left:71%;animation-delay:6.4s"></span>
+    <span class="funke" style="left:80%;animation-delay:0.8s"></span>
+    <span class="funke" style="left:88%;animation-delay:4.9s"></span>
+    <span class="funke" style="left:95%;animation-delay:7.3s"></span>
+    <div class="boden-blende"></div>
+  </div>
   <div class="huelle">
     <div class="text">
       <span class="oberzeile">Ein Online-Rollenspiel in Entwicklung</span>
