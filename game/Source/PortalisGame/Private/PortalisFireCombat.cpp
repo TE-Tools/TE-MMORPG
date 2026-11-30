@@ -28,7 +28,7 @@ namespace
 	const TCHAR* CastFx = TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Circle2.NS_Free_Magic_Circle2");
 	const TCHAR* PushMontage = TEXT("/Game/Characters/UEFN_Mannequin/Animations/Interactions/Shoves/AM_M_relaxed_ragdoll_shove_stand_F_A.AM_M_relaxed_ragdoll_shove_stand_F_A");
 
-	double Now(const UObject* O) { return O->GetWorld()->GetTimeSeconds(); }
+	double FireNow(const UObject* O) { return O->GetWorld()->GetTimeSeconds(); }
 
 	FAutoConsoleCommandWithWorldAndArgs CmdSparks(TEXT("portalis.Funken"), TEXT("Test: Funken der Glutruferin setzen (0-5)"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
@@ -128,7 +128,7 @@ bool UPortalisCombatSubsystem::UseFireAbility(const FPortalisAbility& A)
 		return true;
 	}
 	FaceTarget();
-	const double T = Now(this);
+	const double T = FireNow(this);
 	GlobalReadyAt = T + 1.0;
 	const float Cast = CastTimeOf(A.Id);
 	if (Cast > 0.f)
@@ -191,7 +191,7 @@ void UPortalisCombatSubsystem::FinishCast()
 		return;
 	}
 	P->Resource -= A->Cost;
-	ReadyAt.Add(A->Id, Now(this) + A->Cooldown);
+	ReadyAt.Add(A->Id, FireNow(this) + A->Cooldown);
 	AActor* Me = P->GetOwner();
 	PlayMontage(Me, PushMontage, 1.6f);
 	const bool bLance = CastId == TEXT("lichtlanze");
@@ -219,7 +219,7 @@ void UPortalisCombatSubsystem::LaunchFireBolt(UPortalisUnitComponent* T, float D
 
 void UPortalisCombatSubsystem::UpdateFireCombat(float DeltaTime)
 {
-	const double T = Now(this);
+	const double T = FireNow(this);
 	UPortalisUnitComponent* P = PlayerUnit.Get();
 
 	// Zauber: Laufen oder totes Ziel unterbricht

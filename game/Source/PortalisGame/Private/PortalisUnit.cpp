@@ -21,7 +21,7 @@ FPortalisInteractEvent UPortalisUnitComponent::OnInteract;
 
 namespace
 {
-	double Now(const UObject* O)
+	double UnitNow(const UObject* O)
 	{
 		const UWorld* W = O ? O->GetWorld() : nullptr;
 		return W ? W->GetTimeSeconds() : 0.0;
@@ -34,14 +34,14 @@ UPortalisUnitComponent::UPortalisUnitComponent()
 	PrimaryComponentTick.TickInterval = 0.1f;
 }
 
-bool UPortalisUnitComponent::IsStunned() const { return Now(this) < StunnedUntil; }
-bool UPortalisUnitComponent::IsSlowed() const { return Now(this) < SlowedUntil; }
-bool UPortalisUnitComponent::IsInCombat() const { return Now(this) - LastCombatTime < 6.0; }
+bool UPortalisUnitComponent::IsStunned() const { return UnitNow(this) < StunnedUntil; }
+bool UPortalisUnitComponent::IsSlowed() const { return UnitNow(this) < SlowedUntil; }
+bool UPortalisUnitComponent::IsInCombat() const { return UnitNow(this) - LastCombatTime < 6.0; }
 
 void UPortalisUnitComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
-	const double T = Now(this);
+	const double T = UnitNow(this);
 	if (bTrainingDummy && T - LastCombatTime > 8.0 && Health < MaxHealth)
 	{
 		Health = MaxHealth; // Übungspuppe steht wieder heil da
@@ -64,14 +64,14 @@ void UPortalisUnitComponent::ApplyDamage(float Amount, bool bCritical)
 		return;
 	}
 	Health = FMath::Clamp(Health - Amount, bTrainingDummy ? 1.f : 0.f, MaxHealth);
-	LastCombatTime = Now(this);
+	LastCombatTime = UnitNow(this);
 	OnDamage.Broadcast(this, Amount, bCritical);
 }
 
 void UPortalisUnitComponent::AddResource(float Amount)
 {
 	Resource = FMath::Clamp(Resource + Amount, 0.f, MaxResource);
-	LastCombatTime = Now(this);
+	LastCombatTime = UnitNow(this);
 }
 
 FVector UPortalisUnitComponent::GetHeadLocation() const

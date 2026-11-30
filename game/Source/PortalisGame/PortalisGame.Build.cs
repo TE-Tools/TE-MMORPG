@@ -6,6 +6,7 @@ public class PortalisGame : ModuleRules
 	public PortalisGame(ReadOnlyTargetRules Target) : base(Target)
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+		bUseUnity = false; // jede Datei einzeln übersetzen: zwei Rechner fügen parallel Dateien hinzu, Namen in anonymen Namensräumen kollidieren sonst
 
 		PublicDependencyModuleNames.AddRange(new string[]
 		{
