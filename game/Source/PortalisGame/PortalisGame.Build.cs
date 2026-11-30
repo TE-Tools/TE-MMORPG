@@ -21,7 +21,8 @@ public class PortalisGame : ModuleRules
 			"RenderCore",
 			"RHI",
 			"Slate",
-			"SlateCore"
+			"SlateCore",
+			"MoviePlayer"   // Ladebildschirm (P2-9)
 		});
 	}
 }
