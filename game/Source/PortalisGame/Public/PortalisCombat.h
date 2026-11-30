@@ -67,9 +67,16 @@ private:
 	void HandleMouse(APlayerController* PC);
 	void UpdateCursor(APlayerController* PC);
 	void UpdateCharge(float DeltaTime);
+	void UpdateSelectionRing();
+	void SetupCursors();
 	void Error(const FText& Text);
 	bool CheckTarget(float MinRange, float MaxRange);
 	void SpawnEffect(const TCHAR* Path, const FVector& Location, const FRotator& Rotation, float Scale = 1.f);
+	/** Effekt im Erd-Stil (E50): Farben auf Ocker/Staub/Stein umgestellt. */
+	void SpawnEarthEffect(const TCHAR* Path, const FVector& Location, const FRotator& Rotation, float Scale = 1.f);
+	/** Steinbrocken, die aus dem Boden springen und nach kurzer Zeit verschwinden. */
+	void SpawnDebris(const FVector& Center, int32 Count, float Radius, float Strength);
+	FVector GroundBelow(const FVector& Location, const AActor* Ignore) const;
 	float WeaponDamage() const;
 
 	void DoFelsenhieb();
@@ -77,6 +84,8 @@ private:
 	void DoErdstoss();
 
 	TMap<FName, FPortalisAbility> Abilities;
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UObject>> Preloaded;
 	FName Bar[NumSlots];
 	TMap<FName, double> ReadyAt;
 	double GlobalReadyAt = 0.0;
@@ -84,6 +93,10 @@ private:
 	TWeakObjectPtr<UPortalisUnitComponent> PlayerUnit;
 	TWeakObjectPtr<UPortalisUnitComponent> Target;
 	bool bDummiesSpawned = false;
+	bool bCursorsReady = false;
+	TWeakObjectPtr<AActor> Ring;
+	UPROPERTY(Transient)
+	TObjectPtr<class UMaterialInstanceDynamic> RingMaterial;
 
 	// Linksklick-Erkennung: kurzer Klick ohne Ziehen = anvisieren
 	bool bLeftWasDown = false;

@@ -7,6 +7,8 @@
 #include "DefaultMovementSet/InstantMovementEffects/BasicInstantMovementEffects.h"
 #include "Dom/JsonObject.h"
 #include "Engine/World.h"
+#include "Engine/GameViewportClient.h"
+#include "Materials/MaterialInterface.h"
 #include "EngineUtils.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
@@ -17,7 +19,12 @@
 #include "Misc/Paths.h"
 #include "MoverComponent.h"
 #include "NiagaraFunctionLibrary.h"
+#include "NiagaraComponent.h"
 #include "NiagaraSystem.h"
+#include "Engine/StaticMeshActor.h"
+#include "Engine/StaticMesh.h"
+#include "Components/StaticMeshComponent.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
 #include "UObject/UObjectIterator.h"
@@ -28,6 +35,15 @@ namespace
 {
 	TAutoConsoleVariable<bool> CVarDummies(TEXT("portalis.Uebungspuppen"), true, TEXT("Übungspuppen vor dem Spieler aufstellen"));
 	const TCHAR* BarSection = TEXT("Portalis.Leiste");
+	// Effekte schon beim Start laden, damit sie beim ersten Einsatz sofort fertig sind
+	const TCHAR* PreloadEffects[] = {
+		TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Slash.NS_Free_Magic_Slash"),
+		TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Hit1.NS_Free_Magic_Hit1"),
+		TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Hit2.NS_Free_Magic_Hit2"),
+		TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Attack_Line.NS_Free_Magic_Attack_Line"),
+		TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Area2.NS_Free_Magic_Area2"),
+		TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Circle1.NS_Free_Magic_Circle1"),
+	};
 	constexpr double GlobalCooldown = 1.0;
 	constexpr float ChargeSpeed = 2500.f;   // 25 m/s
 
@@ -55,6 +71,17 @@ namespace
 			}
 		}));
 
+	FAutoConsoleCommandWithWorldAndArgs CmdWut(
+		TEXT("portalis.Wut"), TEXT("Test: Wut des Spielers setzen (0-100)"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			UPortalisCombatSubsystem* S = World ? World->GetSubsystem<UPortalisCombatSubsystem>() : nullptr;
+			if (UPortalisUnitComponent* P = S ? S->GetPlayerUnit() : nullptr)
+			{
+				P->Resource = FMath::Clamp(Args.Num() > 0 ? FCString::Atof(*Args[0]) : 100.f, 0.f, P->MaxResource);
+			}
+		}));
+
 	double Now(const UObject* O) { return O->GetWorld() ? O->GetWorld()->GetTimeSeconds() : 0.0; }
 }
 
@@ -74,15 +101,22 @@ void UPortalisCombatSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 	Super::Initialize(Collection);
 	LoadAbilities();
 	LoadBar();
+	for (const TCHAR* Path : PreloadEffects)
+	{
+		if (UNiagaraSystem* Sys = LoadObject<UNiagaraSystem>(nullptr, Path))
+		{
+			Preloaded.Add(Sys);
+		}
+	}
 }
 
 void UPortalisCombatSubsystem::LoadAbilities()
 {
 	struct FDefault { const TCHAR* Id; const TCHAR* Glyph; FLinearColor Color; };
 	const FDefault Defaults[] = {
-		{TEXT("felsenhieb"), TEXT("⛏"), FLinearColor(0.62f, 0.42f, 0.2f)},
+		{TEXT("felsenhieb"), TEXT("◆"), FLinearColor(0.62f, 0.42f, 0.2f)},
 		{TEXT("ansturm"), TEXT("»"), FLinearColor(0.75f, 0.5f, 0.18f)},
-		{TEXT("erdstoss"), TEXT("◎"), FLinearColor(0.45f, 0.35f, 0.2f)},
+		{TEXT("erdstoss"), TEXT("●"), FLinearColor(0.45f, 0.35f, 0.2f)},
 	};
 	const FString Dir = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../content-data/abilities"));
 	for (const FDefault& D : Defaults)
@@ -317,6 +351,11 @@ void UPortalisCombatSubsystem::Tick(float DeltaTime)
 		Target = nullptr;
 	}
 	UpdateCharge(DeltaTime);
+	UpdateSelectionRing();
+	if (!bCursorsReady)
+	{
+		SetupCursors();
+	}
 
 	const UPortalisSettingsMenuSubsystem* Menu = World->GetSubsystem<UPortalisSettingsMenuSubsystem>();
 	if ((Menu && Menu->IsOpen()) || UPortalisHUDSubsystem::IsEditing())
@@ -336,6 +375,67 @@ void UPortalisCombatSubsystem::Tick(float DeltaTime)
 	}
 	HandleMouse(PC);
 	UpdateCursor(PC);
+}
+
+void UPortalisCombatSubsystem::SetupCursors()
+{
+	UGameViewportClient* VP = GetWorld()->GetGameViewport();
+	if (!VP)
+	{
+		return;
+	}
+	bCursorsReady = true;
+	// Eigene Mauszeiger (tools/assets/mauszeiger_zeichnen.py): Pfeil, Schwert über Gegnern, Sprechblase über NPCs
+	const bool bOk = VP->SetHardwareCursor(EMouseCursor::Default, TEXT("Slate/Cursors/Zeiger"), FVector2D(0.03, 0.03))
+		& VP->SetHardwareCursor(EMouseCursor::Crosshairs, TEXT("Slate/Cursors/Schwert"), FVector2D(0.03, 0.03))
+		& VP->SetHardwareCursor(EMouseCursor::Hand, TEXT("Slate/Cursors/Sprechen"), FVector2D(0.03, 0.03));
+	UE_LOG(LogPortalis, Display, TEXT("Mauszeiger %s"), bOk ? TEXT("geladen") : TEXT("FEHLEN"));
+}
+
+void UPortalisCombatSubsystem::UpdateSelectionRing()
+{
+	UPortalisUnitComponent* T = Target.Get();
+	AActor* R = Ring.Get();
+	if (!R)
+	{
+		UStaticMesh* Plane = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Plane.Plane"));
+		UMaterialInterface* Mat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Portalis/Materialien/M_Portalis_Auswahlring.M_Portalis_Auswahlring"));
+		if (!Plane || !Mat)
+		{
+			return;
+		}
+		FActorSpawnParameters P;
+		P.ObjectFlags |= RF_Transient;
+		AStaticMeshActor* A = GetWorld()->SpawnActor<AStaticMeshActor>(FVector::ZeroVector, FRotator::ZeroRotator, P);
+		UStaticMeshComponent* M = A->GetStaticMeshComponent();
+		M->SetMobility(EComponentMobility::Movable);
+		M->SetStaticMesh(Plane);
+		M->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		M->SetCastShadow(false);
+		RingMaterial = UMaterialInstanceDynamic::Create(Mat, A);
+		M->SetMaterial(0, RingMaterial);
+		A->SetActorHiddenInGame(true);
+		Ring = A;
+		R = A;
+	}
+	if (!T || !T->GetOwner())
+	{
+		R->SetActorHiddenInGame(true);
+		return;
+	}
+	const AActor* Owner = T->GetOwner();
+	FVector Origin, Extent;
+	Owner->GetActorBounds(true, Origin, Extent);
+	const float Radius = FMath::Clamp(FMath::Max(Extent.X, Extent.Y) * 1.25f, 45.f, 400.f);
+	const double Time = GetWorld()->GetTimeSeconds();
+	R->SetActorLocationAndRotation(GroundBelow(Owner->GetActorLocation(), Owner) + FVector(0, 0, 4.f), FRotator(0.f, Time * 25.0, 0.f));
+	R->SetActorScale3D(FVector(Radius / 44.f, Radius / 44.f, 1.f)); // Ring liegt bei 44 % der 100-cm-Fläche
+	R->SetActorHiddenInGame(false);
+	if (RingMaterial)
+	{
+		RingMaterial->SetVectorParameterValue(TEXT("Farbe"), T->bHostile ? FLinearColor(1.f, 0.12f, 0.05f) : FLinearColor(1.f, 0.78f, 0.2f));
+		RingMaterial->SetScalarParameterValue(TEXT("Helligkeit"), 2.5f + 0.8f * FMath::Sin(Time * 3.0));
+	}
 }
 
 void UPortalisCombatSubsystem::HandleMouse(APlayerController* PC)
@@ -441,6 +541,101 @@ void UPortalisCombatSubsystem::SpawnEffect(const TCHAR* Path, const FVector& Loc
 	}
 }
 
+void UPortalisCombatSubsystem::SpawnEarthEffect(const TCHAR* Path, const FVector& Location, const FRotator& Rotation, float Scale)
+{
+	UNiagaraSystem* System = LoadObject<UNiagaraSystem>(nullptr, Path);
+	if (!System)
+	{
+		UE_LOG(LogPortalis, Warning, TEXT("Effekt fehlt: %s"), Path);
+		return;
+	}
+	UNiagaraComponent* C = UNiagaraFunctionLibrary::SpawnSystemAtLocation(GetWorld(), System, Location, Rotation, FVector(Scale), true, false);
+	if (!C)
+	{
+		return;
+	}
+	// Erdfarben: Staub braungrau, Funken ocker, feste Teile steinbraun
+	TArray<FNiagaraVariable> Params;
+	System->GetExposedParameters().GetUserParameters(Params);
+	for (const FNiagaraVariable& V : Params)
+	{
+		FString Name = V.GetName().ToString();
+		Name.RemoveFromStart(TEXT("User."));
+		if (!Name.StartsWith(TEXT("Color")))
+		{
+			continue;
+		}
+		FLinearColor Col(1.6f, 1.0f, 0.45f);                                                 // Funken, Strahlen: Ocker
+		if (Name.Contains(TEXT("Smoke"))) { Col = FLinearColor(0.3f, 0.23f, 0.15f, 0.85f); }  // Staub
+		else if (Name.Contains(TEXT("Mesh")) || Name.Contains(TEXT("Circle")) || Name.Contains(TEXT("Wave"))) { Col = FLinearColor(0.55f, 0.38f, 0.2f); }
+		else if (Name.Contains(TEXT("Flash"))) { Col = FLinearColor(1.2f, 0.85f, 0.5f); }
+		if (V.GetType() == FNiagaraTypeDefinition::GetColorDef())
+		{
+			C->SetVariableLinearColor(FName(*Name), Col);
+		}
+		else if (V.GetType() == FNiagaraTypeDefinition::GetVec3Def())
+		{
+			C->SetVariableVec3(FName(*Name), FVector(Col.R, Col.G, Col.B));
+		}
+		else if (V.GetType() == FNiagaraTypeDefinition::GetVec4Def())
+		{
+			C->SetVariableVec4(FName(*Name), FVector4(Col.R, Col.G, Col.B, Col.A));
+		}
+	}
+	C->Activate(true);
+}
+
+FVector UPortalisCombatSubsystem::GroundBelow(const FVector& Location, const AActor* Ignore) const
+{
+	FHitResult Hit;
+	FCollisionQueryParams Q(SCENE_QUERY_STAT(PortalisGround), false, Ignore);
+	if (GetWorld()->LineTraceSingleByChannel(Hit, Location + FVector(0, 0, 100), Location - FVector(0, 0, 500), ECC_WorldStatic, Q))
+	{
+		return Hit.Location;
+	}
+	return Location - FVector(0, 0, 90);
+}
+
+void UPortalisCombatSubsystem::SpawnDebris(const FVector& Center, int32 Count, float Radius, float Strength)
+{
+	UStaticMesh* Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
+	if (!Cube)
+	{
+		return;
+	}
+	for (int32 i = 0; i < Count; ++i)
+	{
+		const float Angle = (i + FMath::FRand() * 0.6f) / Count * 2.f * PI;
+		const FVector Dir(FMath::Cos(Angle), FMath::Sin(Angle), 0.f);
+		const FVector L = Center + Dir * Radius * FMath::FRandRange(0.5f, 1.f) + FVector(0, 0, 15);
+		FActorSpawnParameters P;
+		P.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		AStaticMeshActor* A = GetWorld()->SpawnActor<AStaticMeshActor>(L, FRotator(FMath::FRand() * 360.f, FMath::FRand() * 360.f, 0.f), P);
+		if (!A)
+		{
+			continue;
+		}
+		UStaticMeshComponent* M = A->GetStaticMeshComponent();
+		M->SetMobility(EComponentMobility::Movable);
+		M->SetStaticMesh(Cube);
+		const float S = FMath::FRandRange(0.06f, 0.16f);
+		M->SetWorldScale3D(FVector(S, S * FMath::FRandRange(0.7f, 1.3f), S * FMath::FRandRange(0.6f, 1.1f)));
+		M->SetCollisionProfileName(TEXT("PhysicsActor"));
+		M->SetCollisionResponseToChannel(ECC_Pawn, ECR_Ignore);
+		M->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
+		M->SetCollisionResponseToChannel(ECC_Visibility, ECR_Ignore);
+		if (UMaterialInstanceDynamic* Mat = M->CreateDynamicMaterialInstance(0))
+		{
+			const float G = FMath::FRandRange(0.06f, 0.14f);
+			Mat->SetVectorParameterValue(TEXT("Color"), FLinearColor(G * 1.3f, G * 1.05f, G * 0.8f));
+		}
+		M->SetSimulatePhysics(true);
+		M->AddImpulse((Dir * 0.35f + FVector(0, 0, 1.f)) * Strength * FMath::FRandRange(0.7f, 1.2f), NAME_None, true);
+		M->AddAngularImpulseInDegrees(FVector(FMath::FRandRange(-600.f, 600.f), FMath::FRandRange(-600.f, 600.f), 0.f), NAME_None, true);
+		A->SetLifeSpan(FMath::FRandRange(1.6f, 2.4f));
+	}
+}
+
 void UPortalisCombatSubsystem::UseSlot(int32 Slot)
 {
 	const FPortalisAbility* A = GetSlotAbility(Slot);
@@ -500,11 +695,10 @@ void UPortalisCombatSubsystem::DoFelsenhieb()
 	const FVector From = Me->GetActorLocation();
 	const FVector To = T->GetOwner()->GetActorLocation();
 	const FRotator Facing = (To - From).GetSafeNormal2D().Rotation();
-	static const TCHAR* Slashes[] = {
-		TEXT("/Game/Knife_light/VFX/NE_attack01.NE_attack01"), TEXT("/Game/Knife_light/VFX/NE_attack02.NE_attack02"),
-		TEXT("/Game/Knife_light/VFX/NE_attack03.NE_attack03")};
-	SpawnEffect(Slashes[FMath::RandRange(0, 2)], FMath::Lerp(From, To, 0.6f) + FVector(0, 0, 40), Facing, 0.8f);
-	SpawnEffect(TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Hit1.NS_Free_Magic_Hit1"), To + FVector(0, 0, 50), Facing, 0.6f);
+	// Erd-Stil (E50): Hieb mit Ocker-Funken und Staub, Steinsplitter am Ziel
+	SpawnEarthEffect(TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Slash.NS_Free_Magic_Slash"), FMath::Lerp(From, To, 0.55f) + FVector(0, 0, 30), Facing, 0.7f);
+	SpawnEarthEffect(TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Hit1.NS_Free_Magic_Hit1"), To + FVector(0, 0, 40), Facing, 0.5f);
+	SpawnDebris(GroundBelow(To, T->GetOwner()), 5, 45.f, 380.f);
 }
 
 void UPortalisCombatSubsystem::DoAnsturm()
@@ -513,6 +707,9 @@ void UPortalisCombatSubsystem::DoAnsturm()
 	ChargeTarget = Target;
 	const float Dist = FVector::Dist(PlayerUnit->GetOwner()->GetActorLocation(), Target->GetOwner()->GetActorLocation());
 	ChargeEnd = Now(this) + Dist / ChargeSpeed + 0.4;
+	AActor* Me = PlayerUnit->GetOwner();
+	const FRotator Facing = (Target->GetOwner()->GetActorLocation() - Me->GetActorLocation()).GetSafeNormal2D().Rotation();
+	SpawnEarthEffect(TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Attack_Line.NS_Free_Magic_Attack_Line"), GroundBelow(Me->GetActorLocation(), Me) + FVector(0, 0, 20), Facing, 0.8f);
 	PlayerUnit->AddResource(0.f);
 }
 
@@ -540,7 +737,8 @@ void UPortalisCombatSubsystem::UpdateCharge(float DeltaTime)
 		T->StunnedUntil = Now(this) + 1.0;
 		T->ApplyDamage(0.f);
 		PlayerUnit->AddResource(15.f);
-		SpawnEffect(TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Hit2.NS_Free_Magic_Hit2"), Goal + FVector(0, 0, 40), FRotator::ZeroRotator, 0.8f);
+		SpawnEarthEffect(TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Hit2.NS_Free_Magic_Hit2"), Goal + FVector(0, 0, 30), FRotator::ZeroRotator, 0.7f);
+		SpawnDebris(GroundBelow(Goal, T->GetOwner()), 8, 90.f, 420.f); // Bodenriss am Ziel
 		return;
 	}
 	const float Step = FMath::Min(Remaining, ChargeSpeed * DeltaTime);
@@ -601,8 +799,10 @@ void UPortalisCombatSubsystem::DoErdstoss()
 	{
 		Feet = Ground.Location + FVector(0, 0, 5);
 	}
-	SpawnEffect(TEXT("/Game/Demonslayer_Akaza/Niagaras/NS_Demonslayer_Akaza_Optimized.NS_Demonslayer_Akaza_Optimized"), Feet, FRotator::ZeroRotator, 0.6f);
-	SpawnEffect(TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Area1.NS_Free_Magic_Area1"), Feet, FRotator::ZeroRotator, 1.f);
+	// Erd-Stil (E50): Ring aus Erde hebt sich, Staubwelle, Brocken fliegen
+	SpawnEarthEffect(TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Area2.NS_Free_Magic_Area2"), Feet, FRotator::ZeroRotator, 1.f);
+	SpawnEarthEffect(TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Circle1.NS_Free_Magic_Circle1"), Feet, FRotator::ZeroRotator, 1.2f);
+	SpawnDebris(Feet, 14, 450.f, 520.f);
 	if (Hits == 0)
 	{
 		PlayerUnit->LastCombatTime = Now(this);

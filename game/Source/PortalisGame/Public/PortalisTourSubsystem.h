@@ -36,6 +36,7 @@ private:
 	enum class EPhase : uint8 { WaitForShaders, Settle, Positioning, Capture, Done };
 
 	bool Tick(float DeltaSeconds);
+	bool bShotActionDone = false;
 	void Report(const FString& Line);
 	void BeginShot();
 

@@ -139,6 +139,7 @@ void UPortalisTourSubsystem::BeginShot()
 		APortalisMMOCamera::bSuspended = false;
 		GEngine->Exec(World, TEXT("portalis.NaechsterGegner"));
 		GEngine->Exec(World, TEXT("portalis.Taste 1"));
+		GEngine->Exec(World, TEXT("portalis.Wut 100"));
 		return;
 	}
 	if (Shot.Name.StartsWith(TEXT("20_")))
@@ -245,6 +246,12 @@ bool UPortalisTourSubsystem::Tick(float DeltaSeconds)
 		}
 		break;
 	case EPhase::Positioning:
+		if (Shots[ShotIndex].Name.StartsWith(TEXT("19_")) && PhaseTime > PositionSeconds - 0.5 && !bShotActionDone)
+		{
+			// Erdstoß kurz vor dem Bild auslösen, damit Effekt und Brocken zu sehen sind
+			bShotActionDone = true;
+			GEngine->Exec(GetWorld(), TEXT("portalis.Taste 3"));
+		}
 		if (PhaseTime > PositionSeconds)
 		{
 			const FString File = FPaths::ProjectSavedDir() / TEXT("Rundgang/Screenshots") / (Shots[ShotIndex].Name + TEXT(".png"));
