@@ -35,8 +35,8 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 |---|---|---|
 | P2-1 | Schema-Erweiterungen im content-check | fertig – PC2 (97c8a2d) |
 | P2-2 | Ladebildschirm-Tipps als Daten + Schema | fertig – PC2 (af2a223) |
-| P2-3 | Fähigkeitssymbole zeichnen (PNG) | in Arbeit – PC2 |
-| P2-4 | Backend: Erfahrung und Stufenaufstieg | offen |
+| P2-3 | Fähigkeitssymbole zeichnen (PNG) | fertig – PC2 (ca8c1ab) |
+| P2-4 | Backend: Erfahrung und Stufenaufstieg | in Arbeit – PC2 |
 | P2-5 | Monster-Liste für das Umland von Falkenrast | offen |
 | P2-6 | Kampfregeln als geprüfte TypeScript-Bibliothek | offen |
 
@@ -103,3 +103,5 @@ _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
 - **Für die Daten-KI (keine Fehler, nur noch nicht eingetragen):** `settings/verbesserung.json` gibt es noch nicht – eine fertige Fassung mit den Werten aus VERBESSERUNG.md/E35 liegt als Vorlage in `tools/content-check/test/fixtures/verbesserung.json` (einfach nach `content-data/settings/` kopieren). Format: `enhancement.steps[]` mit `from`, `success`, `stay`, `fallback: [{to, chance}]` in Prozent. Die 20 Edelstein-Gegenstände (`amethyst-splitter-3` … `pfortenkristall-perfekt`) haben noch kein Feld `gem`, die Taschen (`*-stofftasche`, `*-ledertasche`) noch kein `bagSlots` (die Platzzahl steht nur in der Beschreibung).
 
 **P2-2 (af2a223):** 21 Dateien in `content-data/loading-tips/`: `tipp-1` … `tipp-11` (mit `minLevel` aus der Spalte „ab Stufe“) und `zitat-1` … `zitat-10` (mit `zone`, Z8 und Z9 ohne Gebiet = überall). Die Gebietsnamen der Tabelle sind auf die Zonen-IDs abgebildet (Glutsteppe → `glutsteppe`, Nebelhain → `nebelhain`, Grünschleier → `gruenschleier` usw.), alle vorhanden. Schema `LoadingTip` + Prüfung (`zone` muss existieren); ein Test vergleicht jeden Text Zeichen für Zeichen mit LADEBILDSCHIRM.md. Offen: Auswahl im Spiel (zufällig, passend zu Stufe/Zielgebiet) baut PC 1.
+
+**P2-3 (ca8c1ab):** `tools/assets/symbole_zeichnen.py` (Python + Pillow) zeichnet für alle 45 Fähigkeiten ein Symbol `game/Content/Slate/Icons/<ability-id>.png`, 128 × 128 px, dunkler Rahmen mit goldener Kante und Eckknöpfen, Erd-Farben (E50). Krieger haben einen warm-braunen, Priester einen moosgrünen Hintergrund, damit man sie in der Leiste unterscheidet; das Licht der Priester ist ocker-golden. Jede Fähigkeit hat ein eigenes Motiv (Felsenhieb = Schwert mit Steinsplittern, Ansturm = Pfeile mit Staubspur, Erdstoß = Erdring, Rufe = Kriegshorn, Heilzauber = Lichtkreuz …); eine neue Fähigkeit ohne Motiv bekommt automatisch ein Runensiegel mit dem Anfangsbuchstaben. Prüfen: `python tools/assets/symbole_zeichnen.py`, dann `game/Saved/Symbole/uebersicht.png` ansehen (alle mit Namen). Die PNGs laufen über Git LFS. Offen: Einbinden in die Aktionsleiste (PC 1); Motive für Feuer/Frost/Natur-Fassungen (`variants`) gibt es noch nicht.
