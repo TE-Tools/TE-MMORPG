@@ -43,3 +43,70 @@
     beobachter.observe(el);
   });
 })();
+
+// Portal-Effekte: Tiefe beim Scrollen, Fortschrittsbalken, Lichtschein, geneigtes Portal, Zähler.
+(function () {
+  var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var feineMaus = window.matchMedia('(pointer: fine)').matches;
+  var wurzel = document.documentElement;
+  var balken = document.querySelector('.fortschritt');
+  var portale = document.querySelectorAll('.portale [data-tiefe]');
+  var geplant = false;
+
+  function beimScrollen() {
+    geplant = false;
+    var y = window.scrollY;
+    var max = wurzel.scrollHeight - window.innerHeight;
+    if (balken) balken.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+    if (!ruhig) {
+      portale.forEach(function (p) {
+        p.style.transform = 'translate3d(0,' + (-y * parseFloat(p.dataset.tiefe)) + 'px,0)';
+      });
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (!geplant) { geplant = true; requestAnimationFrame(beimScrollen); }
+  }, { passive: true });
+  beimScrollen();
+
+  // Lichtschein folgt der Maus, das große Portal neigt sich leicht.
+  if (!ruhig && feineMaus) {
+    var schein = document.querySelector('.lichtschein');
+    var portal = document.querySelector('.start .portal');
+    window.addEventListener('pointermove', function (e) {
+      if (schein) {
+        schein.style.opacity = '1';
+        schein.style.transform = 'translate3d(' + (e.clientX - 300) + 'px,' + (e.clientY - 300) + 'px,0)';
+      }
+      if (portal) {
+        var r = portal.getBoundingClientRect();
+        var dx = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
+        var dy = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
+        portal.style.transform = 'perspective(900px) rotateY(' + (dx * 14) + 'deg) rotateX(' + (-dy * 10) + 'deg)';
+      }
+    }, { passive: true });
+  }
+
+  // Zahlen hochzählen, sobald sie sichtbar werden.
+  if (!('IntersectionObserver' in window)) return;
+  var zahlen = document.querySelectorAll('.zahlen dd');
+  var zaehler = new IntersectionObserver(function (eintraege) {
+    eintraege.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target, ziel = parseInt(el.dataset.ziel, 10), start = null;
+      zaehler.unobserve(el);
+      if (ruhig) { el.textContent = ziel; return; }
+      function schritt(t) {
+        if (!start) start = t;
+        var anteil = Math.min(1, (t - start) / 1600);
+        el.textContent = Math.round(ziel * (1 - Math.pow(1 - anteil, 3)));
+        if (anteil < 1) requestAnimationFrame(schritt);
+      }
+      requestAnimationFrame(schritt);
+    });
+  }, { threshold: 0.6 });
+  zahlen.forEach(function (el) {
+    el.dataset.ziel = el.textContent.trim();
+    zaehler.observe(el);
+  });
+})();

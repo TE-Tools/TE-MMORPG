@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280" width="200" height="280">
+  <!-- Kleines schwebendes Portal für den Hintergrund. Ohne Rand, weich auslaufend, Wirbel dreht sich. -->
+  <style>
+    .d { transform-box: fill-box; transform-origin: center; animation: dreh 18s linear infinite; }
+    .r { transform-box: fill-box; transform-origin: center; animation: dreh 26s linear infinite reverse; }
+    .p { animation: puls 4s ease-in-out infinite; }
+    @keyframes dreh { to { transform: rotate(360deg); } }
+    @keyframes puls { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .d, .r, .p { animation: none; } }
+  </style>
+  <defs>
+    <radialGradient id="k" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#FFF6DA"/><stop offset="18%" stop-color="#FFE2A0"/><stop offset="38%" stop-color="#D9A441"/><stop offset="68%" stop-color="#4B2F7E"/><stop offset="100%" stop-color="#120B26"/></radialGradient>
+    <radialGradient id="f" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff"/><stop offset="70%" stop-color="#fff"/><stop offset="100%" stop-color="#000"/></radialGradient>
+    <radialGradient id="h" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#D9A441" stop-opacity="0.45"/><stop offset="100%" stop-color="#D9A441" stop-opacity="0"/></radialGradient>
+    <radialGradient id="w" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF8E6"/><stop offset="100%" stop-color="#FFF8E6" stop-opacity="0"/></radialGradient>
+    <mask id="m"><ellipse cx="100" cy="140" rx="62" ry="100" fill="url(#f)"/></mask>
+    <filter id="b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.2"/></filter>
+  </defs>
+  <ellipse class="p" cx="100" cy="140" rx="98" ry="138" fill="url(#h)"/>
+  <g mask="url(#m)">
+    <ellipse cx="100" cy="140" rx="62" ry="100" fill="url(#k)"/>
+    <g transform="translate(100,140) scale(1,1.55)" fill="none" stroke-linecap="round" filter="url(#b)">
+      <circle class="r" r="74" stroke="#3B2A73" stroke-width="12" stroke-dasharray="86 50" opacity="0.8"/>
+      <circle class="d" r="58" stroke="#8C6BE0" stroke-width="6" stroke-dasharray="62 36" opacity="0.6"/>
+      <circle class="r" r="44" stroke="#D9A441" stroke-width="5" stroke-dasharray="48 26" opacity="0.85"/>
+      <circle class="d" r="31" stroke="#FFD27A" stroke-width="4" stroke-dasharray="32 20" opacity="0.8" style="animation-duration:12s"/>
+      <circle class="r" r="18" stroke="#FFF1C8" stroke-width="3" stroke-dasharray="16 12" opacity="0.9" style="animation-duration:8s"/>
+    </g>
+    <ellipse class="p" cx="100" cy="142" rx="26" ry="42" fill="url(#w)"/>
+  </g>
+</svg>

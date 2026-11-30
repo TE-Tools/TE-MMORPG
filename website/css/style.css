@@ -357,6 +357,90 @@ body::after {
   .kulisse .weltkarte { animation: none; }
 }
 
+/* ===== Portal-Thema: schwebende Portale, Ringe, Licht ===== */
+
+@property --winkel { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+/* Schwebende Portale in verschiedenen Tiefen hinter der ganzen Seite */
+.portale { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+#inhalt { position: relative; z-index: 1; }
+.start .kulisse .himmel { opacity: 0.85; }
+.portale .pw { position: absolute; display: block; opacity: 0.75; will-change: transform; }
+.kulisse .hero-portal {
+  position: absolute; height: auto; opacity: 0.7;
+  filter: blur(var(--unschaerfe, 0px)) hue-rotate(var(--farbe, 0deg)) drop-shadow(0 0 22px rgba(217, 164, 65, 0.35));
+  animation: schweben 12s ease-in-out infinite alternate;
+}
+.kulisse .hero-portal.fern { opacity: 0.4; --unschaerfe: 3px; }
+.kulisse .hero-portal.frost { --farbe: 165deg; }
+.kulisse .hero-portal.natur { --farbe: 65deg; }
+.portale img {
+  display: block; width: 100%; height: auto;
+  filter: blur(var(--unschaerfe, 0px)) hue-rotate(var(--farbe, 0deg)) drop-shadow(0 0 22px rgba(217, 164, 65, 0.35));
+  animation: schweben 14s ease-in-out infinite alternate;
+}
+@keyframes schweben { 0% { transform: translateY(0) rotate(-4deg) scale(1); } 100% { transform: translateY(-26px) rotate(4deg) scale(1.04); } }
+.pw.fern { opacity: 0.3; --unschaerfe: 3px; }
+.pw.sehr-fern { opacity: 0.16; --unschaerfe: 7px; }
+.pw.frost { --farbe: 165deg; }
+.pw.natur { --farbe: 65deg; }
+.pw.feuer { --farbe: -25deg; }
+.pw.erde { --farbe: -10deg; }
+@media (max-width: 700px) {
+  .pw.fern, .pw.sehr-fern { display: none; }
+  .portale .pw { opacity: 0.35; }
+}
+
+/* Lichtschein, der dem Mauszeiger folgt */
+.lichtschein {
+  position: fixed; left: 0; top: 0; width: 600px; height: 600px; border-radius: 50%;
+  pointer-events: none; z-index: 0; opacity: 0; transition: opacity .6s; will-change: transform;
+  background: radial-gradient(closest-side, rgba(217, 164, 65, 0.10), rgba(140, 107, 224, 0.06) 50%, transparent);
+}
+
+/* Fortschrittsbalken in der Kopfzeile */
+.fortschritt { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, #8C6BE0, #D9A441, #FFE2A0); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* Großes Portal neigt sich mit der Maus */
+.start .portal { transition: transform .3s ease-out; transform-style: preserve-3d; }
+
+/* Kapitelnummern vor den Abschnitten */
+body { counter-reset: kapitel; }
+.abschnitt .oberzeile::before {
+  counter-increment: kapitel; content: counter(kapitel, decimal-leading-zero);
+  display: inline-block; margin-right: 12px; padding: 2px 9px; border-radius: 999px;
+  border: 1px solid rgba(217, 164, 65, 0.4); font-size: 11px; letter-spacing: 0.1em;
+  box-shadow: 0 0 14px rgba(217, 164, 65, 0.15);
+}
+.einleitung h2, .zweispaltig h2 { text-shadow: 0 0 32px rgba(217, 164, 65, 0.14); }
+
+/* Portalring: leuchtender Ring läuft beim Darüberfahren um die Karte */
+.karte, .beruf { position: relative; }
+.karte::after, .beruf::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--winkel), transparent 0deg, transparent 210deg, #8C6BE0 275deg, #FFE2A0 330deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity .4s; animation: ringDreh 3s linear infinite;
+}
+.karte:hover::after, .beruf:hover::after { opacity: 1; }
+@keyframes ringDreh { to { --winkel: 360deg; } }
+
+/* Lichtschimmer über die goldenen Knöpfe */
+.knopf { position: relative; overflow: hidden; }
+.knopf::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-20deg); animation: schimmer 4.5s ease-in-out infinite;
+}
+@keyframes schimmer { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .portale img { animation: none; }
+  .lichtschein, .knopf::after { display: none; }
+  .karte::after, .beruf::after { animation: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .js .aufdecken { opacity: 1; transform: none; transition: none; }
   body::after, .kulisse .nebula, .kulisse .nebel { animation: none !important; }
