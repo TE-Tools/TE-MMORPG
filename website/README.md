@@ -7,6 +7,8 @@
 - `css/style.css` – Farben und Schriften wie Logo und Launcher (Nachtstein, Pfortengold, Elementfarben)
 - `js/main.js` – Menü auf dem Handy
 - `favicon.svg` – das schwebende Portal
+- `fonts/` – Marcellus SC, Spectral, Source Sans 3 als WOFF2 (SIL Open Font License, Lizenzen liegen bei).
+  Selbst ausgeliefert, damit keine Besucherdaten an Google gehen. Quelle: Fontsource-Pakete 5.3.
 
 ## Ansehen
 
@@ -27,7 +29,6 @@ git checkout website
 ## Offen
 
 - Impressum und Datenschutz ausfüllen.
-- Schriften selbst ausliefern statt über Google Fonts (Datenschutz).
 - Hosting: GitHub Pages über `.github/workflows/website-pages.yml` (kostenlos, solange das Repo öffentlich ist).
   Einmalig nötig: Settings → Pages → Source „GitHub Actions“, und unter Settings → Environments →
   `github-pages` den Branch `website` bei den erlaubten Branches eintragen.
