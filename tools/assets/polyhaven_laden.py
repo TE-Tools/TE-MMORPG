@@ -1,0 +1,39 @@
+"""
+Lädt die Bodentexturen von Poly Haven (CC0, kostenlos) und wandelt sie in 8-Bit-RGB-PNG um,
+so wie tools/editor-scripts/material_boden_bauen.py sie erwartet: T_<name>_{diff,nor,arm}.png (2048 × 2048).
+
+Ziel: Umgebungsvariable PORTALIS_POLYHAVEN, sonst <Repo>/downloads/polyhaven (in .gitignore).
+Aufruf: python tools/assets/polyhaven_laden.py
+Bereits vorhandene Dateien werden übersprungen.
+"""
+import io
+import os
+import urllib.request
+
+from PIL import Image
+
+NAMES = ("leafy_grass", "forest_ground_04", "grass_path_2", "rock_face_03")
+MAPS = {"diff": "diff", "nor": "nor_dx", "arm": "arm"}   # Unreal braucht DirectX-Normalen
+BASE = "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/{n}/{n}_{m}_2k.png"
+
+repo = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+out = os.environ.get("PORTALIS_POLYHAVEN") or os.path.join(repo, "downloads", "polyhaven")
+os.makedirs(out, exist_ok=True)
+
+for name in NAMES:
+    for short, remote in MAPS.items():
+        target = os.path.join(out, f"T_{name}_{short}.png")
+        if os.path.exists(target):
+            print("vorhanden:", os.path.basename(target))
+            continue
+        url = BASE.format(n=name, m=remote)
+        print("lade", url)
+        req = urllib.request.Request(url, headers={"User-Agent": "Portalis-Asset-Loader"})
+        data = urllib.request.urlopen(req, timeout=120).read()
+        img = Image.open(io.BytesIO(data))
+        if img.mode not in ("RGB", "L"):
+            img = img.convert("RGB")   # 16-Bit/RGBA → 8-Bit RGB (Unreal liest sonst weiß)
+        if img.mode == "L":
+            img = img.convert("RGB")
+        img.save(target)
+print("Fertig:", out)

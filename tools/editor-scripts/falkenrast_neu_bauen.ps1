@@ -4,13 +4,16 @@
 #>
 param([switch]$OhneTour)
 $ErrorActionPreference = 'Stop'
-$ue      = 'D:\MMORPG\UnrealEngine\Engine\Binaries\Win64'
-$project = 'D:\MMORPG\TE-MMORPG\game\Portalis.uproject'
-$saved   = 'D:\MMORPG\TE-MMORPG\game\Saved\Rundgang'
-$maps    = 'D:\MMORPG\TE-MMORPG\game\Content\Portalis\Maps'
+$ue      = & (Join-Path $PSScriptRoot '..\engine-finden.ps1')
+$game    = Resolve-Path (Join-Path $PSScriptRoot '..\..\game')
+$project = Join-Path $game 'Portalis.uproject'
+$saved   = Join-Path $game 'Saved\Rundgang'
+$maps    = Join-Path $game 'Content\Portalis\Maps'
+New-Item -ItemType Directory -Force $saved | Out-Null
 
+# Nur die erzeugte Karte selbst wird ersetzt (sie steht in .gitignore und entsteht hier neu)
 Remove-Item "$maps\Falkenrast.umap", "$maps\Falkenrast_BuiltData.uasset", "$maps\_Leer.umap" -ErrorAction SilentlyContinue
-Remove-Item "D:\MMORPG\TE-MMORPG\game\Content\__ExternalActors__\Portalis\Maps\Falkenrast", "D:\MMORPG\TE-MMORPG\game\Content\__ExternalObjects__\Portalis\Maps\Falkenrast" -Recurse -ErrorAction SilentlyContinue
+Remove-Item (Join-Path $game 'Content\__ExternalActors__\Portalis\Maps\Falkenrast'), (Join-Path $game 'Content\__ExternalObjects__\Portalis\Maps\Falkenrast') -Recurse -ErrorAction SilentlyContinue
 
 & "$ue\UnrealEditor-Cmd.exe" $project -run=pythonscript "-script=$PSScriptRoot\welt_falkenrast_bauen.py" -unattended -nosplash -nopause *> "$saved\falkenrast_bauen_editor.log"
 Get-Content "$saved\falkenrast_bauen.log" -Encoding UTF8

@@ -42,6 +42,14 @@ function Find-Source($pack) {
         if (Test-Path (Join-Path $c $first)) { return $c }
       }
     }
+    # Fallback: Paket wurde im Launcher „zum Projekt hinzugefügt“ (z. B. zum Game-Animation-Sample-Projekt)
+    foreach ($p in $ProjectDirs) {
+      if (-not (Test-Path $p)) { continue }
+      foreach ($d in Get-ChildItem $p -Directory -ErrorAction SilentlyContinue) {
+        $c = Join-Path $d.FullName 'Content'
+        if (Test-Path (Join-Path $c $first)) { return $c }
+      }
+    }
   } else {
     foreach ($p in $ProjectDirs) {
       if (-not (Test-Path $p)) { continue }

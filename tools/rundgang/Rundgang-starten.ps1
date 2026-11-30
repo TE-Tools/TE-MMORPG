@@ -8,10 +8,8 @@
   Vollbild: Alt+Enter.
 #>
 $ErrorActionPreference = 'Stop'
-$editor  = 'D:\MMORPG\UnrealEngine\Engine\Binaries\Win64\UnrealEditor.exe'
-$project = 'D:\MMORPG\TE-MMORPG\game\Portalis.uproject'
+$editor  = Join-Path (& (Join-Path $PSScriptRoot '..\engine-finden.ps1')) 'UnrealEditor.exe'
+$project = Join-Path (Resolve-Path (Join-Path $PSScriptRoot '..\..\game')) 'Portalis.uproject'
 $map     = '/Game/Portalis/Maps/Rundgang_Falkenrast'
-
-if (-not (Test-Path $editor)) { throw "Die Engine ist noch nicht fertig gebaut: $editor fehlt." }
 
 & $editor $project $map -game -windowed -ResX=1920 -ResY=1080 -nosplash "-ExecCmds=scalability 2"

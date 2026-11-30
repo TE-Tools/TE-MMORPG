@@ -60,3 +60,6 @@ game/Content/Portalis/Maps/Falkenrast_BuiltData.uasset
 game/Content/Portalis/Texturen/Boden/
 game/Content/Portalis/Materialien/M_Portalis_Boden.uasset
 game/Content/Portalis/Materialien/LGT_Wiese.uasset
+
+# Heruntergeladene Rohdateien (tools/assets/polyhaven_laden.py)
+downloads/

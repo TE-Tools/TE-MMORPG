@@ -4,13 +4,16 @@ Importiert die Poly-Haven-Bodentexturen (CC0) und baut daraus das Bodenmaterial 
  - jede Schicht in zwei Kachelgrößen gemischt (gegen sichtbare Wiederholung)
  - automatisches 3D-Gras (LandscapeGrassType) auf der Grasschicht
 
-Quellen: D:/MMORPG/Downloads/polyhaven/T_<name>_{diff,nor,arm}.png
+Quellen: T_<name>_{diff,nor,arm}.png aus tools/assets/polyhaven_laden.py
+  (Ordner: PORTALIS_POLYHAVEN, sonst <Repo>/downloads/polyhaven, sonst D:/MMORPG/Downloads/polyhaven auf PC 1)
 Protokoll: game/Saved/Rundgang/material_boden.log
 """
 import os
 import unreal
 
-SRC = "D:/MMORPG/Downloads/polyhaven"
+_repo = os.path.abspath(os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()), ".."))
+SRC = next((p for p in (os.environ.get("PORTALIS_POLYHAVEN"), os.path.join(_repo, "downloads", "polyhaven"), "D:/MMORPG/Downloads/polyhaven")
+            if p and os.path.exists(os.path.join(p, "T_leafy_grass_diff.png"))), os.path.join(_repo, "downloads", "polyhaven"))
 TEX_DIR = "/Game/Portalis/Texturen/Boden"
 MAT_DIR = "/Game/Portalis/Materialien"
 LAYERS = {  # Layer-Info → Poly-Haven-Name

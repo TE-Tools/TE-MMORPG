@@ -4,7 +4,7 @@
 $desktop = [Environment]::GetFolderPath('Desktop')
 $lnk     = Join-Path $desktop 'Portalis – Rundgang.lnk'
 $script  = Join-Path $PSScriptRoot 'Rundgang-starten.ps1'
-$icon    = 'D:\MMORPG\UnrealEngine\Engine\Binaries\Win64\UnrealEditor.exe'
+$icon    = Join-Path (& (Join-Path $PSScriptRoot '..\engine-finden.ps1')) 'UnrealEditor.exe'
 
 $shell = New-Object -ComObject WScript.Shell
 $s = $shell.CreateShortcut($lnk)
