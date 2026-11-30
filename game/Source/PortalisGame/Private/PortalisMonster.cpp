@@ -13,6 +13,7 @@
 #include "GameFramework/PlayerController.h"
 #include "Materials/MaterialInterface.h"
 #include "Misc/Paths.h"
+#include "HAL/IConsoleManager.h"
 #include "UObject/ConstructorHelpers.h"
 
 #define LOCTEXT_NAMESPACE "PortalisMonster"
@@ -20,6 +21,8 @@
 namespace
 {
 	const TCHAR* AnimRoot = TEXT("/Game/Characters/UEFN_Mannequin/Animations/");
+
+	TAutoConsoleVariable<bool> CVarRoam(TEXT("portalis.MonsterStreifen"), true, TEXT("Monster streifen umher (0 = bleiben am Lager stehen, z. B. für Filmaufnahmen)"));
 
 	UAnimSequenceBase* Anim(const TCHAR* Relative)
 	{
@@ -366,7 +369,7 @@ void APortalisMonster::Tick(float DeltaSeconds)
 	{
 	case EState::Wait:
 		PlayLoop(IdleAnim);
-		if (Now > StateUntil)
+		if (Now > StateUntil && CVarRoam.GetValueOnGameThread())
 		{
 			SetState(EState::Roam);
 		}

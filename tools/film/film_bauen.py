@@ -33,10 +33,10 @@ def build(name, video_filter):
     args = [ffmpeg, "-y", *inputs]
     if os.path.exists(logo):
         # Logo in den letzten 4 Sekunden mittig einblenden
-        args += ["-i", logo, "-filter_complex",
+        args += ["-loop", "1", "-framerate", "30", "-i", logo, "-filter_complex",
                  f"[0:v]{video_filter}[v];[1:v]scale=iw*0.5:-1,format=rgba,fade=t=in:st={seconds - 4:.2f}:d=1:alpha=1[l];"
                  f"[v][l]overlay=(W-w)/2:(H-h)/2:enable='gte(t,{seconds - 4:.2f})',{fade}[out]",
-                 "-map", "[out]"]
+                 "-map", "[out]", "-t", f"{seconds:.2f}"]
     else:
         args += ["-vf", f"{video_filter},{fade}"]
     args += ["-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", target]

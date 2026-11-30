@@ -55,6 +55,10 @@ void UPortalisFilmSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		DayLen->Set(0.f); // Zeit steuert der Film selbst
 	}
 	APortalisMMOCamera::bSuspended = true;
+	if (IConsoleVariable* Roam = IConsoleManager::Get().FindConsoleVariable(TEXT("portalis.MonsterStreifen")))
+	{
+		Roam->Set(false); // Monster bleiben für die Aufnahme am Lager
+	}
 	UE_LOG(LogPortalis, Display, TEXT("[Film] wartet auf Shader und Assets"));
 }
 
@@ -174,6 +178,7 @@ void UPortalisFilmSubsystem::Shoot(float T)
 		const FVector Side = FVector::CrossProduct(ToCamp, FVector::UpVector);
 		Eye = Player - ToCamp * FMath::Lerp(700.f, 450.f, A) + Side * 420.f + FVector(0, 0, 230);
 		Look = FMath::Lerp(Player, CampCenter, 0.3f);
+		Look.Z = FMath::Max(Look.Z, Player.Z);   // nicht auf den Boden blicken
 	}
 	else                    // 5. Aufstieg in den Abendhimmel, Blick über das Land zum Dorf
 	{
@@ -182,7 +187,7 @@ void UPortalisFilmSubsystem::Shoot(float T)
 		Look = FMath::Lerp(CampCenter, Village + FVector(0, 0, 1500), A);
 	}
 	// Hindernisse (Bäume, Häuser) zwischen Ziel und Kamera: Kamera heranziehen, damit sie nicht im Laub steckt
-	if (T >= 7.f && T < 25.f)
+	if (T >= 7.f && T < 19.f)
 	{
 		FHitResult Hit;
 		FCollisionQueryParams Q(SCENE_QUERY_STAT(PortalisFilmCam), true, Pawn);
