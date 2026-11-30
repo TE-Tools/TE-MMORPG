@@ -19,7 +19,7 @@ function Schritt($text) { Write-Host ''; Write-Host "== $text" -ForegroundColor 
 Schritt '1. Voraussetzungen'
 try { $ue = & (Join-Path $PSScriptRoot 'engine-finden.ps1'); Write-Host "Unreal Engine: $ue" } catch { $fehler += 'Unreal Engine 5.8 fehlt (Epic Games Launcher → Unreal Engine → Bibliothek → 5.8 installieren).' }
 $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
-$vs = if (Test-Path $vswhere) { & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath } else { $null }
+$vs = if (Test-Path $vswhere) { & $vswhere -latest -prerelease -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath } else { $null }
 if ($vs) { Write-Host "Visual Studio (C++): $vs" } else { $fehler += 'Visual Studio mit C++ fehlt (siehe docs/EINRICHTUNG-PC2.md, Abschnitt 2).' }
 if (Get-Command git-lfs -ErrorAction SilentlyContinue) { Write-Host 'Git LFS: vorhanden' } else { $fehler += 'Git LFS fehlt (https://git-lfs.com, danach: git lfs install).' }
 $pil = & python -c "import PIL; print(PIL.__version__)" 2>$null
