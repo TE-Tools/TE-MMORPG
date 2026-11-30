@@ -36,6 +36,7 @@ namespace
 	const FName IdActionBar(TEXT("Aktionsleiste"));
 	const FName IdPlayer(TEXT("Spieler"));
 	const FName IdTarget(TEXT("Ziel"));
+	const FName IdXp(TEXT("Erfahrung"));
 	const int32 BarColumns[] = {10, 5, 2, 1};
 	constexpr float ButtonSize = 54.f;
 
@@ -121,7 +122,7 @@ namespace
 			int32 Layer, const FWidgetStyle&, bool) const override
 		{
 			const FVector2f Size = FVector2f(G.GetLocalSize());
-			FSlateDrawElement::MakeBox(Out, Layer, G.ToPaintGeometry(), Round(FLinearColor(0.f, 0.f, 0.f, 0.75f), 3.f, FLinearColor(0.f, 0.f, 0.f, 1.f), 1.f));
+			FSlateDrawElement::MakeBox(Out, Layer, G.ToPaintGeometry(), Round(FLinearColor::White, 3.f, FLinearColor(0.f, 0.f, 0.f, 1.f), 1.f), ESlateDrawEffect::None, FLinearColor(0.02f, 0.02f, 0.02f, 0.8f));
 			const float F = FMath::Clamp(Fraction.Get(0.f), 0.f, 1.f);
 			if (F > 0.f)
 			{
@@ -332,7 +333,7 @@ namespace
 				{
 					const float W = bIsTarget ? 96.f : 72.f;
 					const FVector2f BarPos(P.X - W * 0.5f, P.Y - 6.f);
-					FSlateDrawElement::MakeBox(Out, Layer + 1, G.ToPaintGeometry(FVector2f(W, 7.f), FSlateLayoutTransform(BarPos)), Round(FLinearColor(0, 0, 0, 0.8f), 2.f));
+					FSlateDrawElement::MakeBox(Out, Layer + 1, G.ToPaintGeometry(FVector2f(W, 7.f), FSlateLayoutTransform(BarPos)), Round(FLinearColor::White, 2.f), ESlateDrawEffect::None, FLinearColor(0.f, 0.f, 0.f, 0.8f));
 					FSlateDrawElement::MakeBox(Out, Layer + 2, G.ToPaintGeometry(FVector2f((W - 2.f) * U->Health / FMath::Max(U->MaxHealth, 1.f), 5.f), FSlateLayoutTransform(BarPos + FVector2f(1.f, 1.f))),
 						Round(FLinearColor::White, 1.5f), ESlateDrawEffect::None, HostileRed);
 				}
@@ -359,11 +360,11 @@ namespace
 					continue;
 				}
 				const bool bPlayerHit = N.Unit.Get() == C->GetPlayerUnit();
-				const FString S = N.Amount > 0.f ? Number(N.Amount) : TEXT("Betäubt!");
-				const FSlateFontInfo F = Font(N.bCritical ? 22 : 16);
+				const FString S = !N.Text.IsEmpty() ? N.Text : (N.Amount > 0.f ? Number(N.Amount) : TEXT("Betäubt!"));
+				const FSlateFontInfo F = Font(N.bCritical || !N.Text.IsEmpty() ? 20 : 16);
 				const FVector2D M = Measure(S, F);
 				const FVector2D P = Px / Scale + FVector2D(N.Drift, -70.f * Age);
-				FLinearColor Col = bPlayerHit ? FLinearColor(1.f, 0.25f, 0.2f) : (N.bCritical ? FLinearColor(1.f, 0.6f, 0.15f) : FLinearColor(1.f, 0.95f, 0.4f));
+				FLinearColor Col = !N.Text.IsEmpty() ? N.Color : (bPlayerHit ? FLinearColor(1.f, 0.25f, 0.2f) : (N.bCritical ? FLinearColor(1.f, 0.6f, 0.15f) : FLinearColor(1.f, 0.95f, 0.4f)));
 				Col.A = FMath::Clamp(1.f - (Age - 0.8f) / 0.5f, 0.f, 1.f);
 				FSlateDrawElement::MakeText(Out, Layer + 4, G.ToPaintGeometry(FVector2f(M), FSlateLayoutTransform(FVector2f(P - M * 0.5))), S, F, ESlateDrawEffect::None, Col);
 			}
@@ -563,6 +564,7 @@ FPortalisFrameLayout& UPortalisHUDSubsystem::Layout(FName Id)
 	if (Id == IdActionBar) { L.Center = FVector2D(0.5, 0.93); }
 	else if (Id == IdPlayer) { L.Center = FVector2D(0.13, 0.08); }
 	else if (Id == IdTarget) { L.Center = FVector2D(0.3, 0.08); }
+	else if (Id == IdXp) { L.Center = FVector2D(0.5, 0.878); }
 	FString Saved;
 	if (GConfig->GetString(LayoutSection, *Id.ToString(), Saved, GGameUserSettingsIni))
 	{
@@ -623,6 +625,21 @@ void UPortalisHUDSubsystem::OnDamage(UPortalisUnitComponent* Unit, float Amount,
 	{
 		return; // nur Betäubung ohne Schaden zeigen
 	}
+	CombatNumbers.Add(N);
+}
+
+void UPortalisHUDSubsystem::AddFloatingText(UPortalisUnitComponent* Unit, const FString& Text, const FLinearColor& Color)
+{
+	if (!Unit)
+	{
+		return;
+	}
+	FCombatNumber N;
+	N.Unit = Unit;
+	N.WorldLocation = Unit->GetHeadLocation() + FVector(0, 0, 50);
+	N.Time = GetWorld()->GetTimeSeconds();
+	N.Text = Text;
+	N.Color = Color;
 	CombatNumbers.Add(N);
 }
 
@@ -687,6 +704,23 @@ void UPortalisHUDSubsystem::Build()
 	};
 	AddFrame(IdActionBar, LOCTEXT("TitelLeiste", "Aktionsleiste – Rechtsklick: Form"), true, true, ActionBarHolder.ToSharedRef());
 	AddFrame(IdPlayer, LOCTEXT("TitelSpieler", "Spieler"), false, true, MakeUnitFrame(Weak, false));
+	AddFrame(IdXp, LOCTEXT("TitelEP", "Erfahrung"), false, true,
+		SNew(SBorder)
+		.BorderImage(Round(PanelFill, 5.f, PanelEdge, 1.f))
+		.Padding(3.f)
+		[
+			SNew(SPortalisBar).Width(588.f).Height(13.f).FontSize(8)
+			.Fraction_Lambda([Weak]() { UPortalisCombatSubsystem* C = Combat(Weak); return C && C->GetXpToNext() > 0 ? float(C->GetXp()) / C->GetXpToNext() : 1.f; })
+			.Color(FLinearColor(0.45f, 0.2f, 0.75f))
+			.Text_Lambda([Weak]()
+			{
+				UPortalisCombatSubsystem* C = Combat(Weak);
+				if (!C) { return FString(); }
+				return C->GetXpToNext() > 0
+					? FString::Printf(TEXT("Stufe %d  ·  %d / %d EP"), C->GetPlayerLevel(), C->GetXp(), C->GetXpToNext())
+					: FString::Printf(TEXT("Stufe %d  ·  Höchststufe"), C->GetPlayerLevel());
+			})
+		]);
 	AddFrame(IdTarget, LOCTEXT("TitelZiel", "Ziel"), false,
 		TAttribute<bool>::CreateLambda([Weak]() { UPortalisCombatSubsystem* C = Combat(Weak); return C && C->GetTarget() != nullptr; }),
 		MakeUnitFrame(Weak, true));
@@ -697,6 +731,17 @@ void UPortalisHUDSubsystem::Build()
 		[ SNew(SPortalisWorldLayer, this).Visibility(EVisibility::HitTestInvisible) ]
 		+ SOverlay::Slot()
 		[ Canvas.ToSharedRef() ]
+		// Große Einblendung (Stufenaufstieg, Tod)
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(0, 230, 0, 0)
+		[
+			SNew(STextBlock).Font(Font(34)).Visibility(EVisibility::HitTestInvisible)
+			.Text_Lambda([Weak]() { UPortalisCombatSubsystem* C = Combat(Weak); return C ? C->GetBannerText() : FText::GetEmpty(); })
+			.ColorAndOpacity_Lambda([Weak]()
+			{
+				UPortalisCombatSubsystem* C = Combat(Weak);
+				return FSlateColor(FLinearColor(1.f, 0.85f, 0.4f, C ? C->GetBannerAlpha() : 0.f));
+			})
+		]
 		// Fehlermeldungen oben in der Mitte
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(0, 140, 0, 0)
 		[

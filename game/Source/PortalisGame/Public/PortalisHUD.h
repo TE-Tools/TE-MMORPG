@@ -55,7 +55,10 @@ public:
 		bool bCritical = false;
 		double Time = 0.0;
 		float Drift = 0.f;
+		FString Text;                 // statt Zahl (z. B. „+50 EP“)
+		FLinearColor Color = FLinearColor::White;
 	};
+	void AddFloatingText(UPortalisUnitComponent* Unit, const FString& Text, const FLinearColor& Color);
 	const TArray<FCombatNumber>& GetCombatNumbers() const { return CombatNumbers; }
 
 private:

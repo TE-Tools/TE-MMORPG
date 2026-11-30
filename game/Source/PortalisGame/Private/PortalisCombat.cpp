@@ -1,6 +1,7 @@
 #include "PortalisCombat.h"
 #include "PortalisLog.h"
 #include "PortalisUnit.h"
+#include "PortalisMonster.h"
 #include "PortalisSettingsMenu.h"
 #include "PortalisHUD.h"
 
@@ -37,6 +38,28 @@
 namespace
 {
 	TAutoConsoleVariable<FString> CVarWeaponRot(TEXT("portalis.WaffeDrehung"), TEXT("0,0,90"), TEXT("Test: Drehung des Schwerts in der Hand (Pitch,Yaw,Roll)"));
+	TAutoConsoleVariable<bool> CVarMonsters(TEXT("portalis.Monster"), true, TEXT("Monsterlager vor dem Dorf aufstellen"));
+
+	FAutoConsoleCommandWithWorldAndArgs CmdCamp(
+		TEXT("portalis.ZuMonstern"), TEXT("Zum Monsterlager 1–4 springen (Test)"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			if (UPortalisCombatSubsystem* S = World ? World->GetSubsystem<UPortalisCombatSubsystem>() : nullptr)
+			{
+				S->GoToCamp(Args.Num() > 0 ? FMath::Clamp(FCString::Atoi(*Args[0]), 1, 4) - 1 : 0);
+			}
+		}));
+
+	FAutoConsoleCommandWithWorldAndArgs CmdXp(
+		TEXT("portalis.EP"), TEXT("Test: Erfahrung gutschreiben"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			if (UPortalisCombatSubsystem* S = World ? World->GetSubsystem<UPortalisCombatSubsystem>() : nullptr)
+			{
+				S->GrantXp(Args.Num() > 0 ? FCString::Atoi(*Args[0]) : 100);
+			}
+		}));
+
 	TAutoConsoleVariable<bool> CVarDummies(TEXT("portalis.Uebungspuppen"), true, TEXT("Übungspuppen vor dem Spieler aufstellen"));
 	const TCHAR* BarSection = TEXT("Portalis.Leiste");
 	// Effekte schon beim Start laden, damit sie beim ersten Einsatz sofort fertig sind
@@ -47,6 +70,7 @@ namespace
 		TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Attack_Line.NS_Free_Magic_Attack_Line"),
 		TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Area2.NS_Free_Magic_Area2"),
 		TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Circle1.NS_Free_Magic_Circle1"),
+		TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Buff.NS_Free_Magic_Buff"),
 	};
 	constexpr double GlobalCooldown = 1.0;
 	constexpr float ChargeSpeed = 2500.f;   // 25 m/s
@@ -105,6 +129,7 @@ void UPortalisCombatSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 	Super::Initialize(Collection);
 	LoadAbilities();
 	LoadBar();
+	LoadProgression();
 	for (const TCHAR* Path : PreloadEffects)
 	{
 		if (UNiagaraSystem* Sys = LoadObject<UNiagaraSystem>(nullptr, Path))
@@ -294,8 +319,8 @@ void UPortalisCombatSubsystem::EnsurePlayerUnit(APawn* Pawn)
 	{
 		U = NewObject<UPortalisUnitComponent>(Pawn, TEXT("PortalisEinheit"));
 		U->DisplayName = LOCTEXT("Spieler", "Krieger");
-		U->Level = 1;
-		U->MaxHealth = U->Health = 120.f;
+		U->Level = PlayerLevel;
+		U->MaxHealth = U->Health = 100.f + 20.f * PlayerLevel;
 		U->ResourceName = LOCTEXT("Wut", "Wut");
 		U->MaxResource = 100.f;
 		U->Resource = 0.f;
@@ -303,6 +328,8 @@ void UPortalisCombatSubsystem::EnsurePlayerUnit(APawn* Pawn)
 		U->RegisterComponent();
 	}
 	PlayerUnit = U;
+	PlayerStart = Pawn->GetActorLocation();
+	ApplyLevelStats();
 	EquipWeapon(Pawn);
 }
 
@@ -419,6 +446,11 @@ void UPortalisCombatSubsystem::Tick(float DeltaTime)
 	{
 		SpawnDummies(Pawn);
 	}
+	if (!bMonstersSpawned)
+	{
+		SpawnMonsters();
+	}
+	UpdatePlayerLife(DeltaTime);
 	if (Target.IsValid() && (!Target->IsAlive() || !Target->GetOwner()))
 	{
 		Target = nullptr;
@@ -729,7 +761,7 @@ void UPortalisCombatSubsystem::UseSlot(int32 Slot)
 	{
 		return;
 	}
-	if (bCharging)
+	if (bCharging || bPlayerDead)
 	{
 		return;
 	}
@@ -895,6 +927,250 @@ void UPortalisCombatSubsystem::DoErdstoss()
 	{
 		PlayerUnit->LastCombatTime = Now(this);
 	}
+}
+
+// ---------------------------------------------------------------------------------------------
+// Erfahrung, Stufen, Tod und Wiederbelebung, Monsterlager
+
+void UPortalisCombatSubsystem::LoadProgression()
+{
+	const FString File = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../content-data/progression/erfahrung.json"));
+	FString Json;
+	TSharedPtr<FJsonObject> Obj;
+	if (FFileHelper::LoadFileToString(Json, *File) && FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json), Obj) && Obj.IsValid())
+	{
+		for (const TSharedPtr<FJsonValue>& V : Obj->GetArrayField(TEXT("xpToNext")))
+		{
+			XpToNext.Add(V->AsNumber());
+		}
+	}
+	if (XpToNext.IsEmpty())
+	{
+		XpToNext = {400, 1200, 2300, 3700, 5250};
+		UE_LOG(LogPortalis, Warning, TEXT("erfahrung.json fehlt – Ersatzwerte"));
+	}
+	GConfig->GetInt(TEXT("Portalis.Spieler"), TEXT("Stufe"), PlayerLevel, GGameUserSettingsIni);
+	GConfig->GetInt(TEXT("Portalis.Spieler"), TEXT("EP"), PlayerXp, GGameUserSettingsIni);
+	PlayerLevel = FMath::Clamp(PlayerLevel, 1, XpToNext.Num() + 1);
+}
+
+void UPortalisCombatSubsystem::SaveProgression()
+{
+	GConfig->SetInt(TEXT("Portalis.Spieler"), TEXT("Stufe"), PlayerLevel, GGameUserSettingsIni);
+	GConfig->SetInt(TEXT("Portalis.Spieler"), TEXT("EP"), PlayerXp, GGameUserSettingsIni);
+	GConfig->Flush(false, GGameUserSettingsIni);
+}
+
+int32 UPortalisCombatSubsystem::GetXpToNext() const
+{
+	return PlayerLevel - 1 < XpToNext.Num() ? XpToNext[PlayerLevel - 1] : 0;
+}
+
+void UPortalisCombatSubsystem::ApplyLevelStats()
+{
+	if (UPortalisUnitComponent* P = PlayerUnit.Get())
+	{
+		P->Level = PlayerLevel;
+		P->MaxHealth = 100.f + 20.f * PlayerLevel;
+		P->Health = FMath::Min(P->Health, P->MaxHealth);
+	}
+}
+
+void UPortalisCombatSubsystem::Banner(const FText& Text)
+{
+	BannerText = Text;
+	BannerTime = Now(this);
+}
+
+float UPortalisCombatSubsystem::GetBannerAlpha() const
+{
+	const double Age = Now(this) - BannerTime;
+	return Age < 3.0 ? FMath::Clamp(float(Age) * 4.f, 0.f, 1.f) : FMath::Clamp(1.f - float(Age - 3.0), 0.f, 1.f);
+}
+
+void UPortalisCombatSubsystem::GrantXp(int32 Amount)
+{
+	UPortalisUnitComponent* P = PlayerUnit.Get();
+	if (!P || Amount <= 0)
+	{
+		return;
+	}
+	PlayerXp += Amount;
+	if (UPortalisHUDSubsystem* Hud = GetWorld()->GetSubsystem<UPortalisHUDSubsystem>())
+	{
+		Hud->AddFloatingText(P, FString::Printf(TEXT("+%d EP"), Amount), FLinearColor(0.75f, 0.45f, 1.f));
+	}
+	bool bLevelUp = false;
+	while (GetXpToNext() > 0 && PlayerXp >= GetXpToNext())
+	{
+		PlayerXp -= GetXpToNext();
+		++PlayerLevel;
+		bLevelUp = true;
+	}
+	if (GetXpToNext() == 0)
+	{
+		PlayerXp = 0; // Höchststufe
+	}
+	if (bLevelUp)
+	{
+		ApplyLevelStats();
+		P->Health = P->MaxHealth;
+		P->Resource = 0.f;
+		Banner(FText::Format(LOCTEXT("Aufstieg", "Stufe {0} erreicht!"), PlayerLevel));
+		const FVector Feet = GroundBelow(P->GetOwner()->GetActorLocation(), P->GetOwner());
+		SpawnEarthEffect(TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Buff.NS_Free_Magic_Buff"), Feet, FRotator::ZeroRotator, 1.f);
+		SpawnEarthEffect(TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Circle1.NS_Free_Magic_Circle1"), Feet + FVector(0, 0, 3), FRotator::ZeroRotator, 1.f);
+		UE_LOG(LogPortalis, Display, TEXT("Stufenaufstieg: %d"), PlayerLevel);
+	}
+	SaveProgression();
+}
+
+void UPortalisCombatSubsystem::OnMonsterKilled(APortalisMonster* Monster)
+{
+	const FPortalisMonsterType* T = Monster ? Monster->GetType() : nullptr;
+	if (!T)
+	{
+		return;
+	}
+	if (Target.Get() == Monster->Unit)
+	{
+		Target = nullptr;
+	}
+	// Wie WoW: höhere Gegner geben mehr, viel niedrigere (5+ Stufen) nichts
+	const int32 Diff = T->Level - PlayerLevel;
+	const float Factor = Diff <= -5 ? 0.f : FMath::Clamp(1.f + 0.1f * Diff, 0.2f, 1.4f);
+	GrantXp(FMath::RoundToInt(T->Xp * Factor));
+}
+
+void UPortalisCombatSubsystem::UpdatePlayerLife(float DeltaTime)
+{
+	UPortalisUnitComponent* P = PlayerUnit.Get();
+	APawn* Pawn = P ? Cast<APawn>(P->GetOwner()) : nullptr;
+	if (!P || !Pawn)
+	{
+		return;
+	}
+	const double T = Now(this);
+	if (!bPlayerDead && !P->IsAlive())
+	{
+		bPlayerDead = true;
+		ReviveAt = T + 5.0;
+		Target = nullptr;
+		Banner(LOCTEXT("Tot", "Du bist gestorben – Wiederbelebung im Dorf …"));
+		UE_LOG(LogPortalis, Display, TEXT("Spieler gestorben"));
+	}
+	if (bPlayerDead)
+	{
+		if (T >= ReviveAt)
+		{
+			bPlayerDead = false;
+			P->Health = P->MaxHealth;
+			P->Resource = 0.f;
+			TeleportPlayer(PlayerStart);
+		}
+		return;
+	}
+	// Außerhalb des Kampfes erholt man sich zügig (4 % je Sekunde)
+	if (!P->IsInCombat() && P->Health < P->MaxHealth)
+	{
+		P->Health = FMath::Min(P->MaxHealth, P->Health + P->MaxHealth * 0.04f * DeltaTime);
+	}
+}
+
+void UPortalisCombatSubsystem::TeleportPlayer(const FVector& Location)
+{
+	AActor* Me = PlayerUnit.IsValid() ? PlayerUnit->GetOwner() : nullptr;
+	if (!Me)
+	{
+		return;
+	}
+	if (UMoverComponent* Mover = Me->FindComponentByClass<UMoverComponent>())
+	{
+		TSharedPtr<FTeleportEffect> Teleport = MakeShared<FTeleportEffect>();
+		Teleport->TargetLocation = Location;
+		Teleport->bUseActorRotation = true;
+		Mover->QueueInstantMovementEffect(Teleport);
+	}
+	else
+	{
+		Me->SetActorLocation(Location, false, nullptr, ETeleportType::TeleportPhysics);
+	}
+}
+
+FVector UPortalisCombatSubsystem::CampLocation(int32 Index) const
+{
+	// Lager rund ums Dorf, knapp hinter dem Ortsrand (Dorfmitte und Radius wie im WorldBuilder)
+	const FVector2D Center(2330.0, 2830.0);
+	const float Angles[] = {30.f, 120.f, 210.f, 300.f};
+	const float Rad = FMath::DegreesToRadians(Angles[Index % 4]);
+	const FVector XY(Center.X + FMath::Cos(Rad) * 14000.0, Center.Y + FMath::Sin(Rad) * 14000.0, 0.0);
+	FHitResult Hit;
+	if (GetWorld()->LineTraceSingleByChannel(Hit, XY + FVector(0, 0, 50000), XY - FVector(0, 0, 50000), ECC_WorldStatic))
+	{
+		return Hit.Location;
+	}
+	return XY;
+}
+
+void UPortalisCombatSubsystem::SpawnMonsters()
+{
+	bMonstersSpawned = true;
+	if (!CVarMonsters.GetValueOnGameThread())
+	{
+		return;
+	}
+	struct FCamp { const TCHAR* Types[3]; };
+	const FCamp Camps[] = {
+		{{TEXT("wegelagerer"), TEXT("wegelagerer"), TEXT("wegelagerer")}},
+		{{TEXT("wildererin"), TEXT("wildererin"), TEXT("wegelagerer")}},
+		{{TEXT("felsling"), TEXT("felsling"), nullptr}},
+		{{TEXT("soeldner"), TEXT("soeldner"), TEXT("wildererin")}},
+	};
+	int32 Count = 0;
+	for (int32 c = 0; c < 4; ++c)
+	{
+		const FVector Home = CampLocation(c);
+		for (int32 i = 0; i < 3; ++i)
+		{
+			if (!Camps[c].Types[i])
+			{
+				continue;
+			}
+			const FVector Offset(FMath::FRandRange(-600.f, 600.f), FMath::FRandRange(-600.f, 600.f), 0.f);
+			FHitResult Hit;
+			FVector L = Home + Offset;
+			if (GetWorld()->LineTraceSingleByChannel(Hit, L + FVector(0, 0, 3000), L - FVector(0, 0, 3000), ECC_WorldStatic))
+			{
+				L = Hit.Location;
+			}
+			FActorSpawnParameters P;
+			P.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+			P.bDeferConstruction = true;
+			APortalisMonster* M = GetWorld()->SpawnActor<APortalisMonster>(L + FVector(0, 0, 95.f), FRotator(0.f, FMath::FRand() * 360.f, 0.f), P);
+			if (M)
+			{
+				M->Setup(Camps[c].Types[i], Home + FVector(0, 0, 95.f), 5000.f); // 50 m Streifradius (100 m Gebiet)
+				M->FinishSpawning(FTransform(FRotator(0.f, FMath::FRand() * 360.f, 0.f), L + FVector(0, 0, 95.f)));
+				++Count;
+			}
+		}
+	}
+	UE_LOG(LogPortalis, Display, TEXT("Monster aufgestellt: %d in 4 Lagern"), Count);
+}
+
+void UPortalisCombatSubsystem::GoToCamp(int32 Index)
+{
+	const FVector Camp = CampLocation(Index);
+	const FVector2D Center(2330.0, 2830.0);
+	// 25 m vor dem Lager, Richtung Dorf
+	const FVector ToVillage = (FVector(Center.X, Center.Y, Camp.Z) - Camp).GetSafeNormal();
+	FVector L = Camp + ToVillage * 2500.f;
+	FHitResult Hit;
+	if (GetWorld()->LineTraceSingleByChannel(Hit, L + FVector(0, 0, 5000), L - FVector(0, 0, 5000), ECC_WorldStatic))
+	{
+		L = Hit.Location;
+	}
+	TeleportPlayer(L + FVector(0, 0, 100.f));
 }
 
 #undef LOCTEXT_NAMESPACE

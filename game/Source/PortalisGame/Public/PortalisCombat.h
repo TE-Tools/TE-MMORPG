@@ -7,6 +7,7 @@
 class APawn;
 class APlayerController;
 class UPortalisUnitComponent;
+class APortalisMonster;
 
 /** Eine Fähigkeit, wie sie die Leiste braucht (Grunddaten aus content-data/abilities/<id>.json). */
 struct FPortalisAbility
@@ -55,6 +56,17 @@ public:
 	void UseSlot(int32 Slot);
 	static FText GetSlotKeyLabel(int32 Slot);
 
+	// Erfahrung und Stufe (vorerst lokal gespeichert; später vom Server, siehe AUFGABEN-PC2 P2-4)
+	int32 GetPlayerLevel() const { return PlayerLevel; }
+	int32 GetXp() const { return PlayerXp; }
+	int32 GetXpToNext() const;
+	void GrantXp(int32 Amount);
+	void OnMonsterKilled(APortalisMonster* Monster);
+	void GoToCamp(int32 Index);
+	FVector GetCampLocation(int32 Index) const { return CampLocation(Index); }
+	FText GetBannerText() const { return BannerText; }
+	float GetBannerAlpha() const;
+
 	/** Rote Meldung oben in der Mitte (z. B. „Zu weit entfernt“). */
 	FText GetErrorText() const { return ErrorText; }
 	float GetErrorAlpha() const;
@@ -62,6 +74,14 @@ public:
 private:
 	void EnsurePlayerUnit(APawn* Pawn);
 	void SpawnDummies(APawn* Pawn);
+	void SpawnMonsters();
+	FVector CampLocation(int32 Index) const;
+	void LoadProgression();
+	void SaveProgression();
+	void ApplyLevelStats();
+	void UpdatePlayerLife(float DeltaTime);
+	void TeleportPlayer(const FVector& Location);
+	void Banner(const FText& Text);
 	void LoadAbilities();
 	void LoadBar();
 	void HandleMouse(APlayerController* PC);
@@ -96,6 +116,15 @@ private:
 	TWeakObjectPtr<UPortalisUnitComponent> PlayerUnit;
 	TWeakObjectPtr<UPortalisUnitComponent> Target;
 	bool bDummiesSpawned = false;
+	bool bMonstersSpawned = false;
+	TArray<int32> XpToNext;
+	int32 PlayerLevel = 1;
+	int32 PlayerXp = 0;
+	bool bPlayerDead = false;
+	double ReviveAt = 0.0;
+	FVector PlayerStart = FVector::ZeroVector;
+	FText BannerText;
+	double BannerTime = -100.0;
 	bool bCursorsReady = false;
 	TWeakObjectPtr<UStaticMeshComponent> Weapon;
 	TWeakObjectPtr<AActor> Ring;

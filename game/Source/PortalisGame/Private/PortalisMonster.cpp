@@ -1,0 +1,407 @@
+#include "PortalisMonster.h"
+#include "PortalisCombat.h"
+#include "PortalisLog.h"
+#include "PortalisUnit.h"
+
+#include "Animation/AnimSequenceBase.h"
+#include "Components/CapsuleComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Engine/SkeletalMesh.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/World.h"
+#include "GameFramework/Pawn.h"
+#include "GameFramework/PlayerController.h"
+#include "Materials/MaterialInterface.h"
+#include "Misc/Paths.h"
+#include "UObject/ConstructorHelpers.h"
+
+#define LOCTEXT_NAMESPACE "PortalisMonster"
+
+namespace
+{
+	const TCHAR* AnimRoot = TEXT("/Game/Characters/UEFN_Mannequin/Animations/");
+
+	UAnimSequenceBase* Anim(const TCHAR* Relative)
+	{
+		const FString R(Relative);
+		return LoadObject<UAnimSequenceBase>(nullptr, *(FString(AnimRoot) + R + TEXT(".") + FPaths::GetBaseFilename(R)));
+	}
+
+	TArray<FPortalisMonsterType> MakeTypes()
+	{
+		TArray<FPortalisMonsterType> T;
+		{
+			FPortalisMonsterType M;
+			M.Id = TEXT("wegelagerer"); M.Name = LOCTEXT("Wegelagerer", "Wegelagerer");
+			M.Level = 1; M.Health = 90.f; M.DamageMin = 5.f; M.DamageMax = 8.f; M.AttackInterval = 2.2f;
+			M.AggroRadius = 900.f; M.LookClass = TEXT("/Game/MetaHumans/Kellan/BP_Kellan.BP_Kellan_C"); M.Xp = 50;
+			T.Add(M);
+		}
+		{
+			FPortalisMonsterType M;
+			M.Id = TEXT("wildererin"); M.Name = LOCTEXT("Wildererin", "Wildererin");
+			M.Level = 2; M.Health = 115.f; M.DamageMin = 6.f; M.DamageMax = 10.f; M.AttackInterval = 2.0f;
+			M.AggroRadius = 1100.f; M.LookClass = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"); M.Xp = 60;
+			T.Add(M);
+		}
+		{
+			FPortalisMonsterType M;
+			M.Id = TEXT("soeldner"); M.Name = LOCTEXT("Soeldner", "Söldner");
+			M.Level = 3; M.Health = 150.f; M.DamageMin = 8.f; M.DamageMax = 12.f; M.AttackInterval = 2.4f;
+			M.AggroRadius = 1200.f; M.LookClass = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C"); M.Xp = 75;
+			T.Add(M);
+		}
+		{
+			FPortalisMonsterType M;
+			M.Id = TEXT("felsling"); M.Name = LOCTEXT("Felsling", "Felsling");
+			M.Level = 2; M.Health = 170.f; M.DamageMin = 7.f; M.DamageMax = 11.f; M.AttackInterval = 2.6f;
+			M.AggroRadius = 0.f; M.Scale = 1.25f; M.WalkSpeed = 110.f; M.RunSpeed = 330.f; M.Xp = 65;
+			T.Add(M);
+		}
+		return T;
+	}
+}
+
+const FPortalisMonsterType* FPortalisMonsterType::Find(FName Id)
+{
+	static const TArray<FPortalisMonsterType> Types = MakeTypes();
+	return Types.FindByPredicate([Id](const FPortalisMonsterType& T) { return T.Id == Id; });
+}
+
+APortalisMonster::APortalisMonster()
+{
+	PrimaryActorTick.bCanEverTick = true;
+	Capsule = CreateDefaultSubobject<UCapsuleComponent>(TEXT("Kapsel"));
+	Capsule->InitCapsuleSize(36.f, 90.f);
+	Capsule->SetCollisionProfileName(TEXT("BlockAllDynamic"));
+	Capsule->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
+	RootComponent = Capsule;
+
+	static ConstructorHelpers::FObjectFinder<USkeletalMesh> Mannequin(TEXT("/Game/Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin.SKM_UEFN_Mannequin"));
+	Driver = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("Puppe"));
+	Driver->SetupAttachment(Capsule);
+	Driver->SetSkeletalMesh(Mannequin.Object);
+	Driver->SetRelativeLocationAndRotation(FVector(0, 0, -90.f), FRotator(0, -90.f, 0));
+	Driver->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Driver->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+
+	Unit = CreateDefaultSubobject<UPortalisUnitComponent>(TEXT("Einheit"));
+	Unit->bHostile = true;
+}
+
+void APortalisMonster::Setup(FName TypeId, const FVector& Home, float RoamRadius)
+{
+	Type = FPortalisMonsterType::Find(TypeId);
+	HomeLocation = Home;
+	Roam = RoamRadius;
+}
+
+void APortalisMonster::BeginPlay()
+{
+	Super::BeginPlay();
+	if (!Type)
+	{
+		Type = FPortalisMonsterType::Find(TEXT("wegelagerer"));
+	}
+	if (HomeLocation.IsZero())
+	{
+		HomeLocation = GetActorLocation();
+	}
+	Unit->DisplayName = Type->Name;
+	Unit->Level = Type->Level;
+	Unit->MaxHealth = Unit->Health = Type->Health;
+	Unit->HeightCm = 185.f * Type->Scale;
+	SetActorScale3D(FVector(Type->Scale));
+
+	IdleAnim = Anim(TEXT("Idle/M_Neutral_Stand_Idle_Loop"));
+	WalkAnim = Anim(TEXT("Walk/M_Neutral_Walk_Loop_F"));
+	RunAnim = Anim(TEXT("Run/M_Neutral_Run_Loop_F"));
+	AttackAnim = Anim(TEXT("Interactions/Takedowns/M_relaxed_takedown_stand_F_A_"));
+	HitAnim = Anim(TEXT("Interactions/Shoves/M_relaxed_ragdoll_shove_stand_F_V_"));
+	DeathAnim = Anim(TEXT("Interactions/Takedowns/M_relaxed_takedown_stand_F_V_"));
+
+	UClass* LookClass = Type->LookClass ? LoadClass<AActor>(nullptr, Type->LookClass) : nullptr;
+	if (LookClass)
+	{
+		Driver->SetHiddenInGame(true); // Bewegungsquelle; sichtbar ist die Figur, die daran hängt
+		FActorSpawnParameters P;
+		P.Owner = this;
+		P.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		Look = GetWorld()->SpawnActor<AActor>(LookClass, Driver->GetComponentTransform(), P);
+		if (Look)
+		{
+			Look->AttachToComponent(Driver, FAttachmentTransformRules::SnapToTargetIncludingScale);
+			Look->SetActorEnableCollision(false);
+		}
+	}
+	else
+	{
+		// Felsling: die Puppe selbst, mit Steinoberfläche aus dem Dorf-Paket
+		Driver->SetHiddenInGame(false);
+		if (UStaticMesh* Stone = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/ElderboomVillage/Meshes/SM_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1.SM_Mossy_Stone_Wall_ukhgdfyga_lod3_Var1")))
+		{
+			if (UMaterialInterface* Mat = Stone->GetMaterial(0))
+			{
+				for (int32 i = 0; i < Driver->GetNumMaterials(); ++i)
+				{
+					Driver->SetMaterial(i, Mat);
+				}
+			}
+		}
+	}
+	DamageHandle = UPortalisUnitComponent::OnDamage.AddUObject(this, &APortalisMonster::OnDamage);
+	SetState(EState::Wait);
+}
+
+void APortalisMonster::EndPlay(const EEndPlayReason::Type Reason)
+{
+	UPortalisUnitComponent::OnDamage.Remove(DamageHandle);
+	if (Look)
+	{
+		Look->Destroy();
+	}
+	Super::EndPlay(Reason);
+}
+
+APawn* APortalisMonster::GetPlayerPawn() const
+{
+	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	return PC ? PC->GetPawn() : nullptr;
+}
+
+void APortalisMonster::PlayLoop(UAnimSequenceBase* A)
+{
+	if (A && CurrentLoop != A && GetWorld()->GetTimeSeconds() >= ActionUntil)
+	{
+		CurrentLoop = A;
+		Driver->PlayAnimation(A, true);
+	}
+}
+
+void APortalisMonster::PlayOnce(UAnimSequenceBase* A, float BlockSeconds)
+{
+	if (A)
+	{
+		CurrentLoop = nullptr;
+		Driver->PlayAnimation(A, false);
+		ActionUntil = GetWorld()->GetTimeSeconds() + BlockSeconds;
+	}
+}
+
+void APortalisMonster::SetState(EState NewState)
+{
+	State = NewState;
+	const double Now = GetWorld()->GetTimeSeconds();
+	switch (State)
+	{
+	case EState::Wait:
+		StateUntil = Now + FMath::FRandRange(3.0, 9.0);
+		break;
+	case EState::Roam:
+		RoamGoal = PickRoamPoint();
+		StateUntil = Now + 25.0;
+		break;
+	case EState::Return:
+		Unit->Health = Unit->MaxHealth; // wie WoW: zurücklaufen und heilen
+		break;
+	default:
+		break;
+	}
+}
+
+FVector APortalisMonster::PickRoamPoint() const
+{
+	const float Angle = FMath::FRand() * 2.f * PI;
+	const float Dist = FMath::Sqrt(FMath::FRand()) * Roam;
+	return HomeLocation + FVector(FMath::Cos(Angle) * Dist, FMath::Sin(Angle) * Dist, 0.f);
+}
+
+bool APortalisMonster::MoveTowards(const FVector& Goal, float Speed, float DeltaSeconds, float StopDistance)
+{
+	const FVector Pos = GetActorLocation();
+	FVector Dir = Goal - Pos;
+	Dir.Z = 0.f;
+	const float Dist = Dir.Size();
+	if (Dist <= StopDistance)
+	{
+		return true;
+	}
+	Dir /= Dist;
+	if (Unit->IsSlowed())
+	{
+		Speed *= 0.7f;
+	}
+	FVector Next = Pos + Dir * FMath::Min(Speed * DeltaSeconds, Dist - StopDistance);
+	// Bodenhöhe: Kapselmitte = Boden + halbe Höhe
+	FHitResult Ground;
+	FCollisionQueryParams Q(SCENE_QUERY_STAT(PortalisMonsterGround), false, this);
+	if (Look)
+	{
+		Q.AddIgnoredActor(Look);
+	}
+	if (APawn* P = GetPlayerPawn())
+	{
+		Q.AddIgnoredActor(P);
+	}
+	const float Half = Capsule->GetScaledCapsuleHalfHeight();
+	if (GetWorld()->LineTraceSingleByChannel(Ground, Next + FVector(0, 0, Half + 60.f), Next - FVector(0, 0, Half + 300.f), ECC_WorldStatic, Q))
+	{
+		Next.Z = Ground.Location.Z + Half + 2.f;
+	}
+	FHitResult Block;
+	SetActorLocation(Next, true, &Block);
+	const FRotator Face(0.f, Dir.Rotation().Yaw, 0.f);
+	SetActorRotation(FMath::RInterpTo(GetActorRotation(), Face, DeltaSeconds, 8.f));
+	if (Block.bBlockingHit && State == EState::Roam)
+	{
+		SetState(EState::Wait); // gegen eine Wand gelaufen: kurz warten, dann neues Ziel
+	}
+	return false;
+}
+
+void APortalisMonster::OnDamage(UPortalisUnitComponent* Target, float Amount, bool bCritical)
+{
+	if (Target != Unit || State == EState::Dead)
+	{
+		return;
+	}
+	const double Now = GetWorld()->GetTimeSeconds();
+	LastHurtTime = Now;
+	if (!Unit->IsAlive())
+	{
+		SetState(EState::Dead);
+		StateUntil = Now + 20.0;
+		PlayOnce(DeathAnim, 30.f);
+		Capsule->SetCollisionResponseToChannel(ECC_Pawn, ECR_Ignore);
+		if (UPortalisCombatSubsystem* C = GetWorld()->GetSubsystem<UPortalisCombatSubsystem>())
+		{
+			C->OnMonsterKilled(this);
+		}
+		return;
+	}
+	if (State == EState::Return)
+	{
+		return;
+	}
+	if (State != EState::Chase && State != EState::Attack)
+	{
+		SetState(EState::Chase);
+	}
+	if (Amount > 0.f && HitAnim && Now >= ActionUntil && FMath::FRand() < 0.5f)
+	{
+		PlayOnce(HitAnim, 0.7f);
+	}
+}
+
+void APortalisMonster::Respawn()
+{
+	SetActorLocation(HomeLocation);
+	Unit->Health = Unit->MaxHealth;
+	Unit->StunnedUntil = Unit->SlowedUntil = 0.0;
+	Capsule->SetCollisionResponseToChannel(ECC_Pawn, ECR_Block);
+	ActionUntil = 0.0;
+	CurrentLoop = nullptr;
+	SetState(EState::Wait);
+}
+
+void APortalisMonster::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	const double Now = GetWorld()->GetTimeSeconds();
+	APawn* Player = GetPlayerPawn();
+	UPortalisCombatSubsystem* Combat = GetWorld()->GetSubsystem<UPortalisCombatSubsystem>();
+	UPortalisUnitComponent* PlayerUnit = Combat ? Combat->GetPlayerUnit() : nullptr;
+	const bool bPlayerAlive = Player && PlayerUnit && PlayerUnit->IsAlive();
+	const float PlayerDist = Player ? FVector::Dist2D(Player->GetActorLocation(), GetActorLocation()) : 1e9f;
+
+	if (State == EState::Dead)
+	{
+		if (Now > StateUntil)
+		{
+			Respawn();
+		}
+		return;
+	}
+	// Getroffener Schlag kommt mit kurzer Verzögerung an (passend zur Ausholbewegung)
+	if (PendingHitAt > 0.0 && Now >= PendingHitAt)
+	{
+		PendingHitAt = 0.0;
+		if (bPlayerAlive && PlayerDist < 320.f && !Unit->IsStunned())
+		{
+			PlayerUnit->ApplyDamage(FMath::FRandRange(Type->DamageMin, Type->DamageMax));
+		}
+	}
+	if (Unit->IsStunned() || Now < ActionUntil)
+	{
+		return;
+	}
+
+	// Aggro: angreifende Arten bemerken den Spieler im Umkreis
+	if ((State == EState::Wait || State == EState::Roam) && bPlayerAlive && Type->AggroRadius > 0.f && PlayerDist < Type->AggroRadius
+		&& FVector::Dist2D(Player->GetActorLocation(), HomeLocation) < Roam + 1500.f)
+	{
+		SetState(EState::Chase);
+	}
+	// Leine: zu weit vom Lager oder Spieler tot → zurück
+	if ((State == EState::Chase || State == EState::Attack)
+		&& (!bPlayerAlive || FVector::Dist2D(GetActorLocation(), HomeLocation) > Roam + 2500.f || (Now - LastHurtTime > 12.0 && PlayerDist > 1500.f)))
+	{
+		SetState(EState::Return);
+	}
+
+	switch (State)
+	{
+	case EState::Wait:
+		PlayLoop(IdleAnim);
+		if (Now > StateUntil)
+		{
+			SetState(EState::Roam);
+		}
+		break;
+	case EState::Roam:
+		PlayLoop(WalkAnim);
+		if (MoveTowards(RoamGoal, Type->WalkSpeed, DeltaSeconds, 50.f) || Now > StateUntil)
+		{
+			SetState(EState::Wait);
+		}
+		break;
+	case EState::Chase:
+		PlayLoop(RunAnim);
+		if (MoveTowards(Player->GetActorLocation(), Type->RunSpeed, DeltaSeconds, 170.f))
+		{
+			SetState(EState::Attack);
+		}
+		break;
+	case EState::Attack:
+	{
+		if (PlayerDist > 260.f)
+		{
+			SetState(EState::Chase);
+			break;
+		}
+		PlayLoop(IdleAnim);
+		const FRotator Face(0.f, (Player->GetActorLocation() - GetActorLocation()).Rotation().Yaw, 0.f);
+		SetActorRotation(FMath::RInterpTo(GetActorRotation(), Face, DeltaSeconds, 10.f));
+		if (Now >= NextAttack)
+		{
+			NextAttack = Now + Type->AttackInterval;
+			PlayOnce(AttackAnim, 1.0f);
+			PendingHitAt = Now + 0.45;
+			Unit->LastCombatTime = Now;
+		}
+		break;
+	}
+	case EState::Return:
+		PlayLoop(RunAnim);
+		Unit->Health = Unit->MaxHealth;
+		if (MoveTowards(HomeLocation, Type->RunSpeed * 1.2f, DeltaSeconds, 80.f))
+		{
+			SetState(EState::Wait);
+		}
+		break;
+	default:
+		break;
+	}
+}
+
+#undef LOCTEXT_NAMESPACE

@@ -2,6 +2,7 @@
 #include "PortalisLog.h"
 #include "PortalisDayNightSubsystem.h"
 #include "PortalisMMOCamera.h"
+#include "PortalisCombat.h"
 #include "HAL/IConsoleManager.h"
 
 #include "Camera/CameraActor.h"
@@ -67,6 +68,9 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		{TEXT("21_waffe_c"), FVector(-190, -90, 140), FRotator::ZeroRotator, true, 10.0f},
 		{TEXT("21_waffe_d"), FVector(-190, -90, 140), FRotator::ZeroRotator, true, 10.0f},
 		{TEXT("22_schlag"), FVector(160, -260, 140), FRotator::ZeroRotator, true, 10.0f},
+		{TEXT("23_monsterlager"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
+		{TEXT("24_monsterkampf"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
+		{TEXT("25_stufenaufstieg"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 	};
 	// -PortalisTourNur=18+19 macht nur die Bilder, deren Name so beginnt (schneller Test)
 	FString Only;
@@ -156,6 +160,31 @@ void UPortalisTourSubsystem::BeginShot()
 		GEngine->Exec(World, TEXT("portalis.NaechsterGegner"));
 		GEngine->Exec(World, TEXT("portalis.Taste 1"));
 		GEngine->Exec(World, TEXT("portalis.Wut 100"));
+		return;
+	}
+	if (Shot.Name.StartsWith(TEXT("23_")))
+	{
+		// Zum ersten Monsterlager springen; Kamera wird in Positioning hinter den Spieler mit Blick aufs Lager gesetzt
+		GEngine->Exec(World, TEXT("portalis.ZuMonstern 1"));
+		APortalisMMOCamera::bSuspended = true;
+		if (!Camera.IsValid())
+		{
+			Camera = World->SpawnActor<ACameraActor>(Anchor, FRotator::ZeroRotator);
+		}
+		PC->SetViewTarget(Camera.Get());
+		return;
+	}
+	if (Shot.Name.StartsWith(TEXT("24_")))
+	{
+		APortalisMMOCamera::bSuspended = true;
+		GEngine->Exec(World, TEXT("portalis.NaechsterGegner"));
+		GEngine->Exec(World, TEXT("portalis.Taste 2"));
+		return;
+	}
+	if (Shot.Name.StartsWith(TEXT("25_")))
+	{
+		APortalisMMOCamera::bSuspended = false;
+		GEngine->Exec(World, TEXT("portalis.EP 400"));
 		return;
 	}
 	if (Shot.Name.StartsWith(TEXT("20_")))
@@ -262,6 +291,21 @@ bool UPortalisTourSubsystem::Tick(float DeltaSeconds)
 		}
 		break;
 	case EPhase::Positioning:
+		if ((Shots[ShotIndex].Name.StartsWith(TEXT("23_")) || Shots[ShotIndex].Name.StartsWith(TEXT("24_"))) && PhaseTime > 1.0 && Camera.IsValid())
+		{
+			// Kamera hinter dem Spieler, Blick zum Lager
+			UWorld* W = GetWorld();
+			APlayerController* P = W ? W->GetFirstPlayerController() : nullptr;
+			UPortalisCombatSubsystem* C = W ? W->GetSubsystem<UPortalisCombatSubsystem>() : nullptr;
+			if (P && P->GetPawn() && C)
+			{
+				const FVector Me = P->GetPawn()->GetActorLocation();
+				const FVector Camp = C->GetCampLocation(0) + FVector(0, 0, 120);
+				const FVector Dir = (Camp - Me).GetSafeNormal2D();
+				const FVector Eye = Me - Dir * 450.f + FVector(0, 0, 260);
+				Camera->SetActorLocationAndRotation(Eye, (Camp - Eye).Rotation());
+			}
+		}
 		if (Shots[ShotIndex].Name.StartsWith(TEXT("22_")) && PhaseTime > PositionSeconds - 0.45 && !bShotActionDone)
 		{
 			// Felsenhieb mitten in der Bewegung fotografieren
@@ -278,7 +322,8 @@ bool UPortalisTourSubsystem::Tick(float DeltaSeconds)
 		if (PhaseTime > PositionSeconds)
 		{
 			const FString File = FPaths::ProjectSavedDir() / TEXT("Rundgang/Screenshots") / (Shots[ShotIndex].Name + TEXT(".png"));
-			FScreenshotRequest::RequestScreenshot(File, Shots[ShotIndex].Name.StartsWith(TEXT("17_")) || Shots[ShotIndex].Name.StartsWith(TEXT("19_")) || Shots[ShotIndex].Name.StartsWith(TEXT("20_")), false);
+			FScreenshotRequest::RequestScreenshot(File, Shots[ShotIndex].Name.StartsWith(TEXT("17_")) || Shots[ShotIndex].Name.StartsWith(TEXT("19_")) || Shots[ShotIndex].Name.StartsWith(TEXT("20_"))
+				|| Shots[ShotIndex].Name.StartsWith(TEXT("23_")) || Shots[ShotIndex].Name.StartsWith(TEXT("24_")) || Shots[ShotIndex].Name.StartsWith(TEXT("25_")), false);
 			Report(FString::Printf(TEXT("Screenshot %s"), *File));
 			if (Shots[ShotIndex].Name.StartsWith(TEXT("18_")))
 			{

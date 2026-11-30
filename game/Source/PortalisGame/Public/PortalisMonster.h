@@ -1,0 +1,99 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "PortalisMonster.generated.h"
+
+class UCapsuleComponent;
+class USkeletalMeshComponent;
+class UAnimSequenceBase;
+class UPortalisUnitComponent;
+
+/** Werte einer Gegnerart (vorerst im Code; später aus content-data/creatures, siehe docs/AUFGABEN-PC2.md P2-5). */
+struct FPortalisMonsterType
+{
+	FName Id;
+	FText Name;
+	int32 Level = 1;
+	float Health = 100.f;
+	float DamageMin = 5.f;
+	float DamageMax = 8.f;
+	float AttackInterval = 2.f;
+	float WalkSpeed = 140.f;       // cm/s beim Umherstreifen
+	float RunSpeed = 420.f;        // cm/s beim Verfolgen
+	float AggroRadius = 1000.f;    // 0 = friedlich (wehrt sich nur)
+	float Scale = 1.f;
+	const TCHAR* LookClass = nullptr;   // Blueprint der sichtbaren Figur (Kellan, Echo …), nullptr = Steingestalt
+	int32 Xp = 50;
+
+	static const FPortalisMonsterType* Find(FName Id);
+};
+
+/**
+ * Frei umherstreifender Gegner (Einzelspieler-Prototyp, später rechnet der Server):
+ *  Umherstreifen im Gebiet um sein Lager → Spieler kommt nah (oder greift an) → verfolgen → zuschlagen
+ *  → zu weit weg vom Lager: zurücklaufen und heilen (wie WoW) → tot: umfallen, nach 20 s neu erscheinen.
+ * Bewegung ohne KI-Controller: direkt verschieben, Bodenhöhe per Strahl, Wände per Kapsel-Sweep.
+ */
+UCLASS()
+class PORTALISGAME_API APortalisMonster : public AActor
+{
+	GENERATED_BODY()
+
+public:
+	APortalisMonster();
+	void Setup(FName TypeId, const FVector& Home, float RoamRadius);
+	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
+	virtual void Tick(float DeltaSeconds) override;
+
+	const FPortalisMonsterType* GetType() const { return Type; }
+
+	UPROPERTY(VisibleAnywhere)
+	TObjectPtr<UCapsuleComponent> Capsule;
+	UPROPERTY(VisibleAnywhere)
+	TObjectPtr<USkeletalMeshComponent> Driver;
+	UPROPERTY(VisibleAnywhere)
+	TObjectPtr<UPortalisUnitComponent> Unit;
+
+private:
+	enum class EState : uint8 { Wait, Roam, Chase, Attack, Return, Dead };
+
+	void OnDamage(UPortalisUnitComponent* Target, float Amount, bool bCritical);
+	void SetState(EState NewState);
+	void PlayLoop(UAnimSequenceBase* Anim);
+	void PlayOnce(UAnimSequenceBase* Anim, float BlockSeconds);
+	bool MoveTowards(const FVector& Goal, float Speed, float DeltaSeconds, float StopDistance);
+	FVector PickRoamPoint() const;
+	APawn* GetPlayerPawn() const;
+	void Respawn();
+
+	const FPortalisMonsterType* Type = nullptr;
+	FVector HomeLocation = FVector::ZeroVector;
+	float Roam = 3000.f;
+	EState State = EState::Wait;
+	double StateUntil = 0.0;
+	double NextAttack = 0.0;
+	double PendingHitAt = 0.0;
+	double ActionUntil = 0.0;
+	double LastHurtTime = -100.0;
+	FVector RoamGoal = FVector::ZeroVector;
+	UAnimSequenceBase* CurrentLoop = nullptr;
+
+	UPROPERTY(Transient)
+	TObjectPtr<AActor> Look;
+	UPROPERTY(Transient)
+	TObjectPtr<UAnimSequenceBase> IdleAnim;
+	UPROPERTY(Transient)
+	TObjectPtr<UAnimSequenceBase> WalkAnim;
+	UPROPERTY(Transient)
+	TObjectPtr<UAnimSequenceBase> RunAnim;
+	UPROPERTY(Transient)
+	TObjectPtr<UAnimSequenceBase> AttackAnim;
+	UPROPERTY(Transient)
+	TObjectPtr<UAnimSequenceBase> HitAnim;
+	UPROPERTY(Transient)
+	TObjectPtr<UAnimSequenceBase> DeathAnim;
+
+	FDelegateHandle DamageHandle;
+};
