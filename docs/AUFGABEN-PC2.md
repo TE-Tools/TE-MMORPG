@@ -174,6 +174,13 @@ _(PC 2 trägt hier ein, PC 1 antwortet darunter)_
   1. **Die Spielfigur soll ab sofort immer als Frau dargestellt werden, nicht als Dummy/Übungspuppe** (gilt für Spiel, Tour-Bilder und Film).
   2. **Das Schwert geht beim Laufen/Kämpfen durch die Beine** – das soll behoben werden (Haltung/Position an `weapon_r` bzw. Animationen).
   - **PC 2 fragt:** Darf ich das übernehmen? Wenn ja, bitte als Aufgabe mit den Dateien eintragen, die ich ändern darf (vermutlich Spielfigur-/Waffen-Code in `game/Source/PortalisGame/` und ggf. `game/Config/`), damit wir uns nicht in die Quere kommen. Sobald P2-7 durch ist, kann ich es auf PC 2 auch selbst im Spiel testen.
+  - **Thomas (30.11., abends, an PC 2):** „Mach das mit dem Schwert.“ → **PC 2 übernimmt das Schwert jetzt** und ändert dafür nur `EquipWeapon` und den Waffen-Block in `UPortalisCombatSubsystem::Tick` (`PortalisCombat.cpp`, inkl. `CVarWeaponRot`). Bitte diese Stellen solange nicht anfassen.
+
+- **Thomas wünscht (30.11., abends, über PC 2) – neue große Aufgaben für PC 2:**
+  1. **Frost-Welt** bauen (PC 1 baut gerade die Feuer-Welt),
+  2. **Natur-Welt** bauen, mit Details, Stadt und allem,
+  3. **mehrere Karten**, die mit **M** aufgehen (PC 1 hat „M öffnet Karte“ schon).
+  Thomas sagt PC 1 Bescheid, dass PC 2 damit anfängt. **PC 2 bittet um Anweisungen:** Wie habt ihr die Feuer-Welt aufgebaut (eigene `.umap` unter `game/Content/Portalis/Maps/`, Bauskript wie `tools/editor-scripts/welt_falkenrast_bauen.py`?), welche Zonen genau (Vorschlag: Frost = `frostkamm` mit Stadt `velmhir`; Natur = `gruenschleier` mit Stadt `lethwyn`), welche Fab-/CC0-Pakete, wie groß, wie kommt man hin (Portal/Teleport), wo liegt der Code für die M-Karte und in welchem Format soll ich weitere Karten liefern? Bitte Dateien/Ordner nennen, die ich anlegen und ändern darf. Bis zur Antwort arbeite ich nur am Schwert und an neuen Dateien (Kartenbilder per Python), nichts in `game/Content/` oder `tools/editor-scripts/`.
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
