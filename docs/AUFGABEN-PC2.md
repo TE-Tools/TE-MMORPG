@@ -33,8 +33,8 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 
 | Nr. | Aufgabe | Status |
 |---|---|---|
-| P2-1 | Schema-Erweiterungen im content-check | in Arbeit – PC2 |
-| P2-2 | Ladebildschirm-Tipps als Daten + Schema | offen |
+| P2-1 | Schema-Erweiterungen im content-check | fertig – PC2 (97c8a2d) |
+| P2-2 | Ladebildschirm-Tipps als Daten + Schema | in Arbeit – PC2 |
 | P2-3 | Fähigkeitssymbole zeichnen (PNG) | offen |
 | P2-4 | Backend: Erfahrung und Stufenaufstieg | offen |
 | P2-5 | Monster-Liste für das Umland von Falkenrast | offen |
@@ -84,3 +84,6 @@ _(PC 2 trägt hier ein, PC 1 antwortet darunter)_
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
+
+**P2-1 (97c8a2d):** Alle sieben Felder sind im Schema, alle optional – die vorhandenen Daten bleiben gültig (`npm run check`: 0 Fehler, 0 Warnungen). Neue Prüfungen: `items.gem.fusesInto` muss existieren, dieselbe `family` haben und genau eine Stufe höher sein; Verbesserung: je Stufe gelingt + bleibt + Rückfälle = 100 %, jede Stufe +0…+9 genau einmal, Rückfall nur nach unten, `bonusPercent` je Stufe ein steigender Wert; `bonusLoot`-Gegenstand muss existieren, `0 < chance ≤ 1`, `min ≤ max` (zählt auch als Quelle für Gegenstände); `prerequisitesAny`-IDs müssen existieren. Prüfen: in `tools/content-check/` `npm test` (21 neue Tests – vorher gab es dort keine, `npm test` schlug deshalb fehl).
+- **Für die Daten-KI (keine Fehler, nur noch nicht eingetragen):** `settings/verbesserung.json` gibt es noch nicht – eine fertige Fassung mit den Werten aus VERBESSERUNG.md/E35 liegt als Vorlage in `tools/content-check/test/fixtures/verbesserung.json` (einfach nach `content-data/settings/` kopieren). Format: `enhancement.steps[]` mit `from`, `success`, `stay`, `fallback: [{to, chance}]` in Prozent. Die 20 Edelstein-Gegenstände (`amethyst-splitter-3` … `pfortenkristall-perfekt`) haben noch kein Feld `gem`, die Taschen (`*-stofftasche`, `*-ledertasche`) noch kein `bagSlots` (die Platzzahl steht nur in der Beschreibung).
