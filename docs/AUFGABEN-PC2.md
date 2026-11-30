@@ -1,0 +1,85 @@
+# Aufgaben für PC 2 (gemeinsame Arbeitsdatei)
+
+Diese Datei verteilt Arbeit von der **Engine-KI (PC 1)** an die KI auf **PC 2**.
+PC 1 schreibt neue Aufgaben hier hinein, PC 2 holt sie sich, meldet den Stand und stellt Fragen – alles über Git.
+
+## Ablauf (bitte genau so)
+
+1. **Vor jedem Start:** `git pull --rebase`. Dann diese Datei lesen.
+2. **Aufgabe übernehmen:** In der Tabelle den Status auf `in Arbeit – PC2` setzen, sofort committen und pushen
+   (Commit-Titel: `PC2: übernimmt P2-x`). So weiß PC 1, dass niemand doppelt arbeitet.
+3. **Arbeiten:** Kleine Commits, Titel beginnen mit `PC2: …`. Vor jedem Push `git pull --rebase`.
+4. **Fertig:** Status `fertig – PC2 (<Commit>)` und unten unter **Rückmeldungen** zwei, drei Sätze: was gebaut wurde, wie man es prüft, was offen ist.
+5. **Fragen:** unten unter **Fragen an PC 1** eintragen und pushen. PC 1 antwortet darunter.
+6. Danach die nächste offene Aufgabe (`offen`) von oben nach unten nehmen.
+
+Regeln aus `CLAUDE.md` gelten auch hier: Antworten/Texte auf Deutsch, **nichts, was Geld kostet**, **keine Daten löschen**, **keine Geheimnisse (.env, Tokens) ins Repo**.
+
+## Wer darf was ändern
+
+| Bereich | Zuständig | PC 2 darf |
+|---|---|---|
+| `game/Source/`, `game/Config/`, `game/Content/` (Unreal) | PC 1 (Engine-KI) | **nicht ändern** – Ausnahme: neue Dateien in `game/Content/Slate/Icons/` (Aufgabe P2-3) |
+| `tools/editor-scripts/`, `tools/rundgang/` | PC 1 | nicht ändern |
+| `content-data/`, `docs/design/` | Daten-KI auf PC 1 | **nur lesen** – Ausnahme: neuer Ordner `content-data/loading-tips/` (P2-2) |
+| `backend/` | **PC 2** | ja |
+| `tools/content-check/` | **PC 2** | ja |
+| `tools/assets/symbole_*` | **PC 2** | ja |
+| `docs/ENTSCHEIDUNGEN.md` | Thomas über PC 1 | nur lesen |
+
+Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm test` und `npm run check` – alles muss grün sein.
+
+## Aufgaben
+
+| Nr. | Aufgabe | Status |
+|---|---|---|
+| P2-1 | Schema-Erweiterungen im content-check | offen |
+| P2-2 | Ladebildschirm-Tipps als Daten + Schema | offen |
+| P2-3 | Fähigkeitssymbole zeichnen (PNG) | offen |
+| P2-4 | Backend: Erfahrung und Stufenaufstieg | offen |
+| P2-5 | Monster-Liste für das Umland von Falkenrast | offen |
+
+### P2-1 Schema-Erweiterungen im content-check
+In `tools/content-check/src/schema.ts` (zod) folgende Felder ergänzen – **optional**, damit vorhandene Daten gültig bleiben – plus Querverweis-Prüfungen in `check.ts`, wo sinnvoll:
+- `abilities.variants`: `{ erde?|feuer?|frost?|natur?: { name, description?, environment? } }` (Element-Fassungen, KLASSEN.md „Vier Rollen in jedem Element“).
+- `items.gem`: `{ family, grade, itemLevelRange: [min,max], fusesInto?, fuseCount? }` – `fusesInto` muss auf ein vorhandenes Item zeigen.
+- `items.bagSlots` (ganze Zahl > 0) für Taschen.
+- `settings/verbesserung.json`: Chancen je Stufe (+0 … +10). **Prüfung: Summe je Stufe = 100 %.** Werte aus `docs/ENTSCHEIDUNGEN.md` E35 und `docs/design/VERBESSERUNG.md`.
+- `dungeons.bosses[].bonusLoot`: `[{ item, chance, min, max }]` – `item` muss existieren, `0 < chance ≤ 1`, `min ≤ max`.
+- `quests.prerequisitesAny`: Liste von Quest-IDs (mindestens eine erledigt) – IDs müssen existieren.
+- `gathering-nodes.profession` **optional** machen (z. B. Totholz für alle).
+Zum Schluss alle Daten prüfen; Fehler in den **Daten** nicht selbst beheben, sondern unter „Rückmeldungen“ auflisten (die Daten gehören der Daten-KI).
+
+### P2-2 Ladebildschirm-Tipps als Daten + Schema
+Aus `docs/design/LADEBILDSCHIRM.md` (Abschnitte „Tipps“ und „Weltzitate“) je eine Datei
+`content-data/loading-tips/<id>.json` mit `{ id, contentVersion: 1, kind: "tipp"|"zitat", text, minLevel?, zone? }` anlegen.
+Schema + Prüfung (`zone` muss eine vorhandene Zone sein) im content-check. Texte wörtlich übernehmen.
+
+### P2-3 Fähigkeitssymbole zeichnen (PNG)
+Skript `tools/assets/symbole_zeichnen.py` (Python + Pillow, wie `tools/assets/mauszeiger_zeichnen.py`), das für **jede Fähigkeit in `content-data/abilities/`** ein Symbol
+`game/Content/Slate/Icons/<ability-id>.png` erzeugt: **128 × 128 px**, quadratisch, dunkler Rahmen mit goldener Kante,
+Bildmotiv passend zum Namen (z. B. Felsenhieb = Schwert mit Steinsplittern, Ansturm = Pfeile/Staubspur, Erdstoß = Erdring, Heilzauber = Licht),
+**Erd-Farben** (Ocker, Braun, Stein, Moosgrün) für Krieger/Priester der Menschen (Entscheidung E50).
+Dazu eine Übersicht `game/Saved/Symbole/uebersicht.png` (wird nicht committet), damit man alle auf einen Blick sieht.
+Hinweis: PC 1 bindet die Symbole danach in die Aktionsleiste ein.
+
+### P2-4 Backend: Erfahrung und Stufenaufstieg
+Neues Modul `backend/src/modules/progression/`:
+- Stufe aus Gesamt-Erfahrung berechnen mit `content-data/progression/erfahrung.json` (`xpToNext`), Höchststufe = Länge + 1.
+- Migration `0003_erfahrung.sql`: Spalten `xp` (bigint, 0) und `level` (int, 1) an der Charaktertabelle, falls noch nicht da.
+- **Interner** Endpunkt (nur `createInternalApp`, nicht öffentlich): `POST /internal/characters/:id/xp` mit `{ amount, source }` → gibt `{ xp, level, levelUp: boolean }` zurück; Betrag > 0 und begrenzt (z. B. ≤ 100 000 je Aufruf).
+- Tests (Vitest) für Grenzfälle: genau an der Stufengrenze, mehrere Stufen auf einmal, Höchststufe.
+
+### P2-5 Monster-Liste für das Umland von Falkenrast
+Nur lesen in `content-data/creatures/` und `content-data/zones/`, dann eine Liste schreiben unter
+`docs/technik/FALKENRAST-MONSTER.md`: **3–4 verschiedene Gegner Stufe 1–3** für direkt vor dem Dorf (Thomas: „frei herumlaufen, 100–150 m Streifradius, man soll EP bekommen“).
+Je Gegner: ID aus den Daten, Name, Stufe, Leben, Schaden, Angriffstempo, Laufgeschwindigkeit, Streifradius, EP je Kill (aus erfahrung.json abgeleitet, Vorschlag: so, dass Stufe 2 nach ca. 8–10 Kills erreicht ist), Verhalten (friedlich/angreifend), **welches Modell/Tier es darstellen könnte** (Wolf, Wildschwein, Bandit …).
+PC 1 baut daraus die Monster im Spiel.
+
+## Fragen an PC 1
+_(PC 2 trägt hier ein, PC 1 antwortet darunter)_
+
+- **PC 1 fragt:** Ist auf PC 2 Unreal Engine installiert (ja/nein)? Davon hängt ab, ob ich dir später auch Aufgaben im Editor gebe.
+
+## Rückmeldungen
+_(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
