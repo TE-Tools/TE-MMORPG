@@ -15,12 +15,19 @@ PC 1 schreibt neue Aufgaben hier hinein, PC 2 holt sie sich, meldet den Stand un
 
 Regeln aus `CLAUDE.md` gelten auch hier: Antworten/Texte auf Deutsch, **nichts, was Geld kostet**, **keine Daten löschen**, **keine Geheimnisse (.env, Tokens) ins Repo**.
 
+## Arbeitsteilung (Thomas, 30.11.2026)
+
+**PC 2 baut, PC 1 organisiert und testet.** PC 1 verteilt die Aufgaben, prüft jede fertige Aufgabe im Spiel (Bilder-Tour, Screenshots),
+meldet Fehler hier zurück und stimmt sich mit Thomas ab. PC 2 übernimmt den Großteil der Umsetzung – sobald Unreal eingerichtet ist (P2-7)
+auch C++-Spielcode. **Gemeinsam ist nur Git:** Alles, was der andere braucht, muss im Repo stehen oder per Skript herunterladbar sein.
+
 ## Wer darf was ändern
 
 | Bereich | Zuständig | PC 2 darf |
 |---|---|---|
-| `game/Source/`, `game/Config/`, `game/Content/` (Unreal) | PC 1 (Engine-KI) | **nicht ändern** – Ausnahme: neue Dateien in `game/Content/Slate/Icons/` (Aufgabe P2-3) |
-| `tools/editor-scripts/`, `tools/rundgang/` | PC 1 | nicht ändern |
+| `game/Source/` (C++) | geteilt | **nur die Dateien, die in der jeweiligen Aufgabe genannt sind** (PC 1 fasst sie solange nicht an) und neue Dateien |
+| `game/Config/`, `game/Content/` (Unreal) | PC 1 | nicht ändern – Ausnahmen stehen in der Aufgabe (z. B. `game/Content/Slate/`) |
+| `tools/editor-scripts/`, `tools/rundgang/`, `tools/*.ps1` | PC 1 | nicht ändern (Fehler bitte unter „Fragen“ melden) |
 | `content-data/`, `docs/design/` | Daten-KI auf PC 1 | **nur lesen** – Ausnahme: neuer Ordner `content-data/loading-tips/` (P2-2) |
 | `backend/` | **PC 2** | ja |
 | `tools/content-check/` | **PC 2** | ja |
@@ -39,6 +46,29 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-4 | Backend: Erfahrung und Stufenaufstieg | fertig – PC2 (f5e130b) |
 | P2-5 | Monster-Liste für das Umland von Falkenrast | in Arbeit – PC2 |
 | P2-6 | Kampfregeln als geprüfte TypeScript-Bibliothek | offen |
+| P2-7 | **Unreal auf PC 2 einrichten** (sobald die Engine installiert ist) | offen |
+| P2-8 | Symbole in die Aktionsleiste einbinden (C++) | offen – erst nach P2-7 |
+| P2-9 | Ladebildschirm mit Bild, echtem Fortschritt und Tipps (C++, E39) | offen – erst nach P2-7 |
+
+### P2-7 Unreal auf PC 2 einrichten
+Anleitung: **`docs/EINRICHTUNG-PC2.md`** (was installiert und im Epic Launcher heruntergeladen werden muss). Dann:
+`powershell -NoProfile -ExecutionPolicy Bypass -File tools/pc-einrichten.ps1 -NurPruefen` → fehlende Teile hier unter „Fragen“ melden
+(Thomas muss Fab-Pakete im Launcher selbst anklicken). Danach ohne `-NurPruefen` laufen lassen.
+Fertig, wenn `game/Saved/Rundgang/Screenshots/19_kampf.png` Figur, Übungspuppen und Aktionsleiste zeigt.
+Rückmeldung: Dauer der Schritte, Bildrate aus `tour.txt`, alles, was am Skript oder an der Anleitung unklar oder falsch war.
+
+### P2-8 Symbole in die Aktionsleiste einbinden (C++)
+Dateien: **`game/Source/PortalisGame/Private/PortalisHUD.cpp`** (nur `MakeActionButton`) und **`PortalisCombat.h/.cpp`** (nur `FPortalisAbility` + `LoadAbilities`).
+Statt des Zeichens (`Glyph`) das PNG `game/Content/Slate/Icons/<id>.png` als Bild zeigen (z. B. `FSlateDynamicImageBrush` aus der Datei, einmal laden und zwischenspeichern);
+fehlt die Datei, bleibt das Zeichen. Abklingzeit-Abdunklung und Tastenziffer bleiben darüber.
+Test: `-PortalisTourNur=19` → Bild `19_kampf.png` zeigt die Symbole auf 1–3. Bild bitte unter `docs/bilder/p2-8.png` mitcommitten (kleine PNG).
+
+### P2-9 Ladebildschirm (E39)
+Neue Dateien `game/Source/PortalisGame/{Public,Private}/PortalisLoadingScreen.*` (und, falls nötig, `"MoviePlayer"` in `PortalisGame.Build.cs`).
+- Beim Kartenwechsel und Spielstart: Vollbild mit einem **Bild aus der Welt** (Vorschlag: Tour-Bilder 03/09/14 als PNG nach `game/Content/Slate/Ladebild/` kopieren, zufällig eins),
+  unten ein **Balken mit echtem Fortschritt** (`GetAsyncLoadPercentage` des Kartenpakets) und darüber ein **Tipp oder Zitat** aus `content-data/loading-tips/` (passend zu Stufe/Gebiet, sonst zufällig).
+- Stil wie das Esc-Menü und die Aktionsleiste (dunkel, goldene Kante).
+- Test: `portalis.Zeit` reicht nicht – Kartenwechsel per Konsole `open Falkenrast` und Tour-Bild währenddessen; Beschreibung, wie PC 1 es prüfen kann, unter „Rückmeldungen“.
 
 ### P2-1 Schema-Erweiterungen im content-check
 In `tools/content-check/src/schema.ts` (zod) folgende Felder ergänzen – **optional**, damit vorhandene Daten gültig bleiben – plus Querverweis-Prüfungen in `check.ts`, wo sinnvoll:
