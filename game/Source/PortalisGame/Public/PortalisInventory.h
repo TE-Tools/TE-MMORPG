@@ -15,8 +15,22 @@ struct FPortalisItemDef
 	int32 Stack = 1;
 	int32 VendorPrice = 0;
 	bool bValid = false;
+
+	// Ausrüstung (Feld `equipment` in den Daten)
+	FName Slot;           // kopf, hals, schultern, ruecken, brust, handgelenke, haende, taille, beine, fuesse, ring, haupthand, nebenhand, zweihand
+	int32 ItemLevel = 0;
+	int32 RequiredLevel = 0;
+	int32 Armor = 0;
+	TArray<TPair<FString, int32>> Stats;   // ausdauer, staerke, intellekt, wucht, eile, standfestigkeit, willenskraft
+	FString WeaponKind;   // einhand, zweihand, stab, schild
+	float DamageMin = 0.f, DamageMax = 0.f, Speed = 0.f;
+	FText EffectText;
+	bool IsEquipment() const { return !Slot.IsNone(); }
+
 	FLinearColor QualityColor() const;
 	FText QualityName() const;
+	/** Ausführlicher Tooltip wie in MMOs: Name, Qualität, Platz, Rüstung, Schaden, Werte, Effekt, Stufe, Beschreibung, Preis. */
+	FText Tooltip(int32 PlayerLevel) const;
 };
 
 /** Ein belegter Taschenplatz (Id = NAME_None: leer). */
@@ -27,11 +41,13 @@ struct FPortalisItemStack
 };
 
 /**
- * Taschen des aktiven Charakters (Prototyp ohne Server, wie Stufe/EP – Backend-Gegenstück: P2-10 `item_instances`).
+ * Taschen und Ausrüstung des aktiven Charakters (Prototyp ohne Server, wie Stufe/EP – Backend-Gegenstück: P2-10 `item_instances`).
  * 16 Plätze, gespeichert je Charakter in GameUserSettings.ini [Portalis.Char.<id>] Inventar=id:anzahl,…
+ * Ausrüstung: 14 Plätze, gespeichert als Ausruestung=platz:id,… (Rechtsklick in den Taschen legt an, Rechtsklick am Platz legt ab).
  * Beute: Gegner würfeln beim Tod ihre `loot`-Einträge aus content-data/creatures/<art>.json (ein Wurf je Eintrag),
  * gefundene Gegenstände kommen direkt in die Taschen (wie „Automatisch plündern“ in WoW).
  * Questbeute (Feld `quest`) nur, wenn IsQuestActive sie erlaubt – das Questsystem (P2-19, PC 2) setzt die Funktion.
+ * Die Werte der Ausrüstung liefert GetEquippedStats(); wirken im Kampf, sobald das Kampfsystem sie liest (PC 2).
  */
 UCLASS()
 class PORTALISGAME_API UPortalisInventorySubsystem : public UGameInstanceSubsystem
@@ -51,6 +67,19 @@ public:
 	/** Beute einer Gegnerart würfeln und einpacken; OutGot = was tatsächlich in die Taschen kam. */
 	void RollLoot(FName CreatureId, TArray<FPortalisItemStack>& OutGot, bool& bOutBagsFull);
 
+	// --- Ausrüstung ---
+	/** Die 14 Ausrüstungsplätze in Anzeige-Reihenfolge (Kennung, Anzeigename). */
+	static const TArray<TPair<FName, FText>>& EquipSlots();
+	FName GetEquipped(FName EquipSlot);
+	/** Gegenstand aus dem Taschenplatz anlegen; false + Grund, wenn es nicht geht. */
+	bool EquipFromBag(int32 BagIndex, FText& OutError);
+	/** Gegenstand (aus den Taschen) per Kennung anlegen – für Tests. */
+	bool EquipItem(FName ItemId, FText& OutError);
+	/** Platz leeren, Gegenstand zurück in die Taschen. */
+	bool Unequip(FName EquipSlot, FText& OutError);
+	/** Summe aller Werte der angelegten Ausrüstung (inkl. „ruestung“). */
+	TMap<FString, int32> GetEquippedStats();
+
 	/** Darf Questbeute für diese Quest fallen? Ohne Questsystem: nie. */
 	TFunction<bool(FName QuestId)> IsQuestActive;
 
@@ -66,5 +95,6 @@ private:
 	static bool bOpen;
 	TMap<FName, FPortalisItemDef> Items;
 	TArray<FPortalisItemStack> Slots;
+	TMap<FName, FName> Equipped;   // Platz → Gegenstand
 	FName LoadedFor;
 };

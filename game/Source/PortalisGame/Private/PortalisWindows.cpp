@@ -155,6 +155,10 @@ void UPortalisWindowsSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 
 void UPortalisWindowsSubsystem::Deinitialize()
 {
+	if (UGameInstance* GI = GetWorld() ? GetWorld()->GetGameInstance() : nullptr)
+	{
+		if (UPortalisInventorySubsystem* Inv = GI->GetSubsystem<UPortalisInventorySubsystem>()) { Inv->OnChanged.Remove(InventoryHandle); }
+	}
 	if (Root.IsValid() && GetWorld() && GetWorld()->GetGameViewport())
 	{
 		GetWorld()->GetGameViewport()->RemoveViewportWidgetContent(Root.ToSharedRef());
@@ -212,6 +216,70 @@ TSharedRef<SWidget> UPortalisWindowsSubsystem::BuildMicroBar()
 // Charakterfenster
 // ---------------------------------------------------------------------------------------------
 
+void UPortalisWindowsSubsystem::RebuildGear()
+{
+	if (!GearHolder.IsValid() || !GetWorld())
+	{
+		return;
+	}
+	UGameInstance* GI = GetWorld()->GetGameInstance();
+	UPortalisInventorySubsystem* Inv = GI ? GI->GetSubsystem<UPortalisInventorySubsystem>() : nullptr;
+	if (!Inv)
+	{
+		return;
+	}
+	TWeakObjectPtr<UPortalisWindowsSubsystem> Weak(this);
+	const int32 Level = PortalisCharacters::LevelOf(PortalisCharacters::Active().Id);
+	const TArray<TPair<FName, FText>>& Places = UPortalisInventorySubsystem::EquipSlots();
+	TSharedRef<SVerticalBox> Box = SNew(SVerticalBox);
+	auto Cell = [Inv, Weak, Level](const TPair<FName, FText>& P) -> TSharedRef<SWidget>
+	{
+		const FName Item = Inv->GetEquipped(P.Key);
+		const bool bHas = !Item.IsNone();
+		const FPortalisItemDef* D = bHas ? &Inv->GetItem(Item) : nullptr;
+		const FName SlotKey = P.Key;
+		return SNew(SBorder)
+			.BorderImage(Round(FLinearColor(0.06f, 0.05f, 0.04f, 0.95f), 4.f, D ? D->QualityColor() : FLinearColor(0.3f, 0.26f, 0.2f), D ? 1.5f : 1.f))
+			.Padding(FMargin(8, 4))
+			.ToolTipText(D ? D->Tooltip(Level) : FText::Format(LOCTEXT("LeerPlatz", "{0}: leer – Rechtsklick auf Ausrüstung in den Taschen legt sie an"), P.Value))
+			.OnMouseButtonDown_Lambda([Weak, SlotKey](const FGeometry&, const FPointerEvent& E)
+			{
+				if (E.GetEffectingButton() != EKeys::RightMouseButton || !Weak.IsValid()) { return FReply::Unhandled(); }
+				UGameInstance* G = Weak->GetWorld()->GetGameInstance();
+				UPortalisInventorySubsystem* I = G ? G->GetSubsystem<UPortalisInventorySubsystem>() : nullptr;
+				FText Error;
+				if (I) { I->Unequip(SlotKey, Error); }
+				return FReply::Handled();
+			})
+			[
+				SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight()[ Txt(P.Value, 9, Dim, false) ]
+				+ SVerticalBox::Slot().AutoHeight()[ SNew(STextBlock).Font(Font(11)).ColorAndOpacity(D ? D->QualityColor() : Dim).Text(D ? D->Name : LOCTEXT("Leer", "–")) ]
+			];
+	};
+	for (int32 i = 0; i + 1 < Places.Num(); i += 2)
+	{
+		Box->AddSlot().AutoHeight().Padding(0, 2)
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().FillWidth(1.f).Padding(0, 0, 3, 0)[ Cell(Places[i]) ]
+			+ SHorizontalBox::Slot().FillWidth(1.f).Padding(3, 0, 0, 0)[ Cell(Places[i + 1]) ]
+		];
+	}
+	// Werte der Ausrüstung (wirken, sobald das Kampfsystem sie liest – PC 2)
+	const TMap<FString, int32> Stats = Inv->GetEquippedStats();
+	FString Line;
+	const TPair<const TCHAR*, const TCHAR*> Order[] = { {TEXT("ruestung"), TEXT("Rüstung")}, {TEXT("ausdauer"), TEXT("Ausdauer")}, {TEXT("staerke"), TEXT("Stärke")},
+		{TEXT("intellekt"), TEXT("Intellekt")}, {TEXT("wucht"), TEXT("Wucht")}, {TEXT("eile"), TEXT("Eile")}, {TEXT("standfestigkeit"), TEXT("Standfestigkeit")}, {TEXT("willenskraft"), TEXT("Willenskraft")} };
+	for (const auto& O : Order)
+	{
+		if (const int32* V = Stats.Find(O.Key)) { Line += FString::Printf(TEXT("%s%s %d"), Line.IsEmpty() ? TEXT("") : TEXT("   ·   "), O.Value, *V); }
+	}
+	Box->AddSlot().AutoHeight().Padding(0, 6, 0, 0)
+	[ Txt(Line.IsEmpty() ? LOCTEXT("KeineWerte", "Noch keine Ausrüstung angelegt. Rechtsklick in den Taschen legt an, Rechtsklick hier legt ab.") : FText::FromString(Line), 11, Line.IsEmpty() ? Dim : Light, !Line.IsEmpty()) ];
+	GearHolder->SetContent(Box);
+}
+
 TSharedRef<SWidget> UPortalisWindowsSubsystem::BuildCharacter()
 {
 	TWeakObjectPtr<UPortalisWindowsSubsystem> Weak(this);
@@ -228,21 +296,17 @@ TSharedRef<SWidget> UPortalisWindowsSubsystem::BuildCharacter()
 			+ SHorizontalBox::Slot().FillWidth(0.55f)[ SNew(STextBlock).Font(Font(12)).ColorAndOpacity(Light).Text(Value) ];
 	};
 
-	// Ausrüstungsplätze (noch leer – Ausrüstung anlegen folgt; Transmog über `appearance`, Leitplanke 4)
-	const FText Slots[] = { LOCTEXT("Kopf", "Kopf"), LOCTEXT("Schultern", "Schultern"), LOCTEXT("Brust", "Brust"), LOCTEXT("Haende", "Hände"),
-		LOCTEXT("Beine", "Beine"), LOCTEXT("Fuesse", "Füße"), LOCTEXT("Waffe", "Waffe"), LOCTEXT("Nebenhand", "Nebenhand") };
-	TSharedRef<SVerticalBox> Gear = SNew(SVerticalBox);
-	for (int32 i = 0; i < 8; i += 2)
+	// Ausrüstung: 14 Plätze aus den Taschen (Rechtsklick dort legt an, hier legt ab), neu aufgebaut bei jeder Änderung
+	SAssignNew(GearHolder, SBox);
+	if (UGameInstance* GI = GetWorld()->GetGameInstance())
 	{
-		Gear->AddSlot().AutoHeight().Padding(0, 2)
-		[
-			SNew(SHorizontalBox)
-			+ SHorizontalBox::Slot().FillWidth(1.f).Padding(0, 0, 3, 0)
-			[ SNew(SBorder).BorderImage(Round(FLinearColor(0.06f, 0.05f, 0.04f, 0.95f), 4.f, FLinearColor(0.3f, 0.26f, 0.2f), 1.f)).Padding(FMargin(8, 5))[ Txt(Slots[i], 11, Dim, false) ] ]
-			+ SHorizontalBox::Slot().FillWidth(1.f).Padding(3, 0, 0, 0)
-			[ SNew(SBorder).BorderImage(Round(FLinearColor(0.06f, 0.05f, 0.04f, 0.95f), 4.f, FLinearColor(0.3f, 0.26f, 0.2f), 1.f)).Padding(FMargin(8, 5))[ Txt(Slots[i + 1], 11, Dim, false) ] ]
-		];
+		if (UPortalisInventorySubsystem* Inv = GI->GetSubsystem<UPortalisInventorySubsystem>())
+		{
+			Inv->OnChanged.Remove(InventoryHandle);
+			InventoryHandle = Inv->OnChanged.AddUObject(this, &UPortalisWindowsSubsystem::RebuildGear);
+		}
 	}
+	RebuildGear();
 
 	// Fünf Elementarrufe (E55) – nur Kosmetik; Werte folgen mit dem Rufsystem
 	struct FRep { FText Name; FLinearColor Color; };
@@ -276,8 +340,7 @@ TSharedRef<SWidget> UPortalisWindowsSubsystem::BuildCharacter()
 			+ SVerticalBox::Slot().AutoHeight()[ Row(LOCTEXT("Ressource", "Ressource"), TAttribute<FText>::CreateLambda([Unit]() { UPortalisUnitComponent* U = Unit(); return U && U->MaxResource > 0.f ? FText::FromString(FString::Printf(TEXT("%s %.0f / %.0f"), *U->ResourceName.ToString(), U->Resource, U->MaxResource)) : FText::GetEmpty(); })) ]
 			+ SVerticalBox::Slot().AutoHeight()[ Row(LOCTEXT("Heimat", "Heimat"), C.Home) ]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 4)[ Txt(LOCTEXT("Ausruestung", "Ausrüstung"), 13, Gold) ]
-			+ SVerticalBox::Slot().AutoHeight()[ Gear ]
-			+ SVerticalBox::Slot().AutoHeight().Padding(0, 2, 0, 0)[ Txt(LOCTEXT("AusruestungBald", "Ausrüstung anlegen und Transmog folgen."), 10, Dim, false) ]
+			+ SVerticalBox::Slot().AutoHeight()[ GearHolder.ToSharedRef() ]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 4)[ Txt(LOCTEXT("Rufe", "Elementarrufe (nur Kosmetik)"), 13, Gold) ]
 			+ SVerticalBox::Slot().AutoHeight()[ RepBox ]
 		];

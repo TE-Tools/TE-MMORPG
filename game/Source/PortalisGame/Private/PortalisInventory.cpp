@@ -63,6 +63,21 @@ namespace
 				UE_LOG(LogPortalis, Display, TEXT("[Taschen] Beute %s × %d: %d Stapel%s"), *Args[0], Times, Got.Num(), bFull ? TEXT(" (Taschen voll)") : TEXT(""));
 			}
 		}));
+	FAutoConsoleCommandWithWorldAndArgs CmdEquip(TEXT("portalis.Anlegen"), TEXT("Test: Gegenstand aus den Taschen anlegen – portalis.Anlegen graufichten-kurzschwert"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			FText Error;
+			if (UPortalisInventorySubsystem* Inv = Inventory(World); Inv && Args.Num() > 0 && !Inv->EquipItem(FName(*Args[0]), Error))
+			{
+				UE_LOG(LogPortalis, Display, TEXT("[Ausrüstung] nicht angelegt: %s"), *Error.ToString());
+			}
+		}));
+	FAutoConsoleCommandWithWorldAndArgs CmdUnequip(TEXT("portalis.Ablegen"), TEXT("Test: Ausrüstungsplatz leeren – portalis.Ablegen brust"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			FText Error;
+			if (UPortalisInventorySubsystem* Inv = Inventory(World); Inv && Args.Num() > 0) { Inv->Unequip(FName(*Args[0]), Error); }
+		}));
 	FAutoConsoleCommandWithWorld CmdBags(TEXT("portalis.Taschen"), TEXT("Taschen öffnen/schließen (wie Taste B)"),
 		FConsoleCommandWithWorldDelegate::CreateLambda([](UWorld*) { UPortalisInventorySubsystem::SetOpen(!UPortalisInventorySubsystem::IsOpen()); }));
 }
@@ -86,6 +101,188 @@ FText FPortalisItemDef::QualityName() const
 	return LOCTEXT("Normal", "Gewöhnlich");
 }
 
+namespace
+{
+	FString StatName(const FString& Key)
+	{
+		static const TMap<FString, FString> Names = {
+			{ TEXT("ausdauer"), TEXT("Ausdauer") }, { TEXT("staerke"), TEXT("Stärke") }, { TEXT("intellekt"), TEXT("Intellekt") },
+			{ TEXT("wucht"), TEXT("Wucht") }, { TEXT("eile"), TEXT("Eile") }, { TEXT("standfestigkeit"), TEXT("Standfestigkeit") },
+			{ TEXT("willenskraft"), TEXT("Willenskraft") }, { TEXT("ruestung"), TEXT("Rüstung") } };
+		const FString* N = Names.Find(Key);
+		return N ? *N : Key;
+	}
+
+	FString SlotName(FName Slot)
+	{
+		static const TMap<FName, FString> Names = {
+			{ TEXT("kopf"), TEXT("Kopf") }, { TEXT("hals"), TEXT("Hals") }, { TEXT("schultern"), TEXT("Schultern") }, { TEXT("ruecken"), TEXT("Rücken") },
+			{ TEXT("brust"), TEXT("Brust") }, { TEXT("handgelenke"), TEXT("Handgelenke") }, { TEXT("haende"), TEXT("Hände") }, { TEXT("taille"), TEXT("Taille") },
+			{ TEXT("beine"), TEXT("Beine") }, { TEXT("fuesse"), TEXT("Füße") }, { TEXT("ring"), TEXT("Finger") }, { TEXT("haupthand"), TEXT("Waffenhand") },
+			{ TEXT("nebenhand"), TEXT("Schildhand") }, { TEXT("zweihand"), TEXT("Zweihändig") } };
+		const FString* N = Names.Find(Slot);
+		return N ? *N : Slot.ToString();
+	}
+}
+
+FText FPortalisItemDef::Tooltip(int32 PlayerLevel) const
+{
+	const FString Nl = FString::Chr(TEXT('\n'));
+	FString T = Name.ToString() + Nl + QualityName().ToString();
+	if (IsEquipment())
+	{
+		T += Nl + SlotName(Slot);
+		if (!WeaponKind.IsEmpty() && WeaponKind != TEXT("schild")) { T += FString::Printf(TEXT("  ·  %s"), *WeaponKind.Left(1).ToUpper().Append(WeaponKind.Mid(1))); }
+		if (ItemLevel > 0) { T += FString::Printf(TEXT("  ·  Gegenstandsstufe %d"), ItemLevel); }
+		if (DamageMax > 0.f && WeaponKind != TEXT("schild"))
+		{
+			T += FString::Printf(TEXT("%s%.0f – %.0f Schaden   (%.1f s)%s%.1f Schaden je Sekunde"), *Nl, DamageMin, DamageMax, Speed, *Nl, Speed > 0.f ? (DamageMin + DamageMax) * 0.5f / Speed : 0.f);
+		}
+		if (Armor > 0) { T += FString::Printf(TEXT("%s%d Rüstung"), *Nl, Armor); }
+		for (const TPair<FString, int32>& S : Stats) { T += FString::Printf(TEXT("%s+%d %s"), *Nl, S.Value, *StatName(S.Key)); }
+		if (!EffectText.IsEmpty()) { T += Nl + TEXT("Effekt: ") + EffectText.ToString(); }
+		if (RequiredLevel > 1)
+		{
+			T += FString::Printf(TEXT("%sBenötigt Stufe %d%s"), *Nl, RequiredLevel, RequiredLevel > PlayerLevel ? TEXT("  (zu niedrig!)") : TEXT(""));
+		}
+	}
+	if (!Description.IsEmpty()) { T += Nl + Nl + TEXT("„") + Description.ToString() + TEXT("“"); }
+	if (VendorPrice > 0) { T += Nl + Nl + FString::Printf(TEXT("Verkaufswert: %d Kupfer"), VendorPrice); }
+	if (IsEquipment()) { T += Nl + TEXT("Rechtsklick: anlegen / ablegen"); }
+	return FText::FromString(T);
+}
+
+const TArray<TPair<FName, FText>>& UPortalisInventorySubsystem::EquipSlots()
+{
+	static const TArray<TPair<FName, FText>> List = {
+		{ TEXT("kopf"), LOCTEXT("SKopf", "Kopf") }, { TEXT("hals"), LOCTEXT("SHals", "Hals") },
+		{ TEXT("schultern"), LOCTEXT("SSchultern", "Schultern") }, { TEXT("ruecken"), LOCTEXT("SRuecken", "Rücken") },
+		{ TEXT("brust"), LOCTEXT("SBrust", "Brust") }, { TEXT("handgelenke"), LOCTEXT("SHandgelenke", "Handgelenke") },
+		{ TEXT("haende"), LOCTEXT("SHaende", "Hände") }, { TEXT("taille"), LOCTEXT("STaille", "Taille") },
+		{ TEXT("beine"), LOCTEXT("SBeine", "Beine") }, { TEXT("fuesse"), LOCTEXT("SFuesse", "Füße") },
+		{ TEXT("ring1"), LOCTEXT("SRing1", "Finger 1") }, { TEXT("ring2"), LOCTEXT("SRing2", "Finger 2") },
+		{ TEXT("haupthand"), LOCTEXT("SHaupthand", "Waffenhand") }, { TEXT("nebenhand"), LOCTEXT("SNebenhand", "Schildhand") },
+	};
+	return List;
+}
+
+FName UPortalisInventorySubsystem::GetEquipped(FName EquipSlot)
+{
+	EnsureLoaded();
+	const FName* Found = Equipped.Find(EquipSlot);
+	return Found ? *Found : NAME_None;
+}
+
+bool UPortalisInventorySubsystem::EquipItem(FName ItemId, FText& OutError)
+{
+	EnsureLoaded();
+	const int32 Index = Slots.IndexOfByPredicate([ItemId](const FPortalisItemStack& S) { return S.Id == ItemId; });
+	if (Index == INDEX_NONE)
+	{
+		OutError = LOCTEXT("NichtInTaschen", "Der Gegenstand ist nicht in deinen Taschen.");
+		return false;
+	}
+	return EquipFromBag(Index, OutError);
+}
+
+bool UPortalisInventorySubsystem::EquipFromBag(int32 BagIndex, FText& OutError)
+{
+	EnsureLoaded();
+	if (!Slots.IsValidIndex(BagIndex) || Slots[BagIndex].Id.IsNone())
+	{
+		return false;
+	}
+	const FName ItemId = Slots[BagIndex].Id;
+	const FPortalisItemDef& D = GetItem(ItemId);
+	if (!D.IsEquipment())
+	{
+		OutError = LOCTEXT("KeineAusruestung", "Das kann man nicht anlegen.");
+		return false;
+	}
+	const int32 Level = PortalisCharacters::LevelOf(PortalisCharacters::Active().Id);
+	if (D.RequiredLevel > Level)
+	{
+		OutError = FText::Format(LOCTEXT("StufeZuNiedrig", "Dafür brauchst du Stufe {0}."), FText::AsNumber(D.RequiredLevel));
+		return false;
+	}
+	// Zielplatz bestimmen
+	FName Target = D.Slot;
+	TArray<FName> AlsoFree;   // Plätze, die zusätzlich frei werden müssen
+	if (D.Slot == TEXT("ring")) { Target = GetEquipped(TEXT("ring1")).IsNone() || !GetEquipped(TEXT("ring2")).IsNone() ? FName(TEXT("ring1")) : FName(TEXT("ring2")); }
+	else if (D.Slot == TEXT("zweihand")) { Target = TEXT("haupthand"); AlsoFree.Add(TEXT("nebenhand")); }
+	else if (D.Slot == TEXT("nebenhand"))
+	{
+		const FName Main = GetEquipped(TEXT("haupthand"));
+		if (!Main.IsNone() && GetItem(Main).Slot == TEXT("zweihand")) { AlsoFree.Add(TEXT("haupthand")); }
+	}
+	// Platz in den Taschen für alles, was abgelegt wird (der Taschenplatz des neuen Gegenstands wird frei)
+	int32 Needed = 0;
+	for (const FName& S : AlsoFree) { if (!GetEquipped(S).IsNone()) { ++Needed; } }
+	if (Needed > FreeSlots() + (Slots[BagIndex].Count == 1 && GetEquipped(Target).IsNone() ? 1 : 0))
+	{
+		OutError = LOCTEXT("TaschenVoll", "Deine Taschen sind voll.");
+		return false;
+	}
+	// Gegenstand aus den Taschen nehmen
+	FPortalisItemStack& Bag = Slots[BagIndex];
+	--Bag.Count;
+	if (Bag.Count <= 0) { Bag = FPortalisItemStack(); }
+	// Bisherigen Gegenstand am Zielplatz in die Taschen (bevorzugt an dieselbe Stelle)
+	const FName Old = GetEquipped(Target);
+	if (!Old.IsNone())
+	{
+		if (Slots[BagIndex].Id.IsNone()) { Slots[BagIndex] = { Old, 1 }; }
+		else { Add(Old, 1); }
+	}
+	for (const FName& S : AlsoFree)
+	{
+		const FName Extra = GetEquipped(S);
+		if (!Extra.IsNone()) { Add(Extra, 1); Equipped.Remove(S); }
+	}
+	Equipped.Add(Target, ItemId);
+	UE_LOG(LogPortalis, Display, TEXT("[Ausrüstung] angelegt: %s → %s"), *ItemId.ToString(), *Target.ToString());
+	Save();
+	return true;
+}
+
+bool UPortalisInventorySubsystem::Unequip(FName EquipSlot, FText& OutError)
+{
+	EnsureLoaded();
+	const FName Item = GetEquipped(EquipSlot);
+	if (Item.IsNone())
+	{
+		return false;
+	}
+	if (FreeSlots() == 0 && CountOf(Item) == 0)
+	{
+		OutError = LOCTEXT("TaschenVollAb", "Deine Taschen sind voll.");
+		return false;
+	}
+	Equipped.Remove(EquipSlot);
+	if (Add(Item, 1) == 0)
+	{
+		Equipped.Add(EquipSlot, Item);
+		OutError = LOCTEXT("TaschenVollAb2", "Deine Taschen sind voll.");
+		return false;
+	}
+	UE_LOG(LogPortalis, Display, TEXT("[Ausrüstung] abgelegt: %s"), *Item.ToString());
+	Save();
+	return true;
+}
+
+TMap<FString, int32> UPortalisInventorySubsystem::GetEquippedStats()
+{
+	EnsureLoaded();
+	TMap<FString, int32> Sum;
+	for (const TPair<FName, FName>& E : Equipped)
+	{
+		const FPortalisItemDef& D = GetItem(E.Value);
+		if (D.Armor > 0) { Sum.FindOrAdd(TEXT("ruestung")) += D.Armor; }
+		for (const TPair<FString, int32>& S : D.Stats) { Sum.FindOrAdd(S.Key) += S.Value; }
+	}
+	return Sum;
+}
+
 const FPortalisItemDef& UPortalisInventorySubsystem::GetItem(FName Id)
 {
 	if (const FPortalisItemDef* Found = Items.Find(Id))
@@ -106,6 +303,33 @@ const FPortalisItemDef& UPortalisInventorySubsystem::GetItem(FName Id)
 		J->TryGetNumberField(TEXT("stack"), D.Stack);
 		J->TryGetNumberField(TEXT("vendorPrice"), D.VendorPrice);
 		D.Stack = FMath::Max(1, D.Stack);
+		const TSharedPtr<FJsonObject>* Eq = nullptr;
+		if (J->TryGetObjectField(TEXT("equipment"), Eq))
+		{
+			FString SlotName;
+			(*Eq)->TryGetStringField(TEXT("slot"), SlotName);
+			D.Slot = FName(*SlotName);
+			(*Eq)->TryGetNumberField(TEXT("itemLevel"), D.ItemLevel);
+			(*Eq)->TryGetNumberField(TEXT("requiredLevel"), D.RequiredLevel);
+			(*Eq)->TryGetNumberField(TEXT("armor"), D.Armor);
+			const TSharedPtr<FJsonObject>* Stats = nullptr;
+			if ((*Eq)->TryGetObjectField(TEXT("stats"), Stats))
+			{
+				for (const auto& KV : (*Stats)->Values) { D.Stats.Add(TPair<FString, int32>(KV.Key, (int32)KV.Value->AsNumber())); }
+			}
+			const TSharedPtr<FJsonObject>* Weapon = nullptr;
+			if ((*Eq)->TryGetObjectField(TEXT("weapon"), Weapon))
+			{
+				(*Weapon)->TryGetStringField(TEXT("kind"), D.WeaponKind);
+				double V = 0.0;
+				if ((*Weapon)->TryGetNumberField(TEXT("min"), V)) { D.DamageMin = V; }
+				if ((*Weapon)->TryGetNumberField(TEXT("max"), V)) { D.DamageMax = V; }
+				if ((*Weapon)->TryGetNumberField(TEXT("speed"), V)) { D.Speed = V; }
+			}
+			const TSharedPtr<FJsonObject>* Effect = nullptr;
+			FString EffectText;
+			if ((*Eq)->TryGetObjectField(TEXT("effect"), Effect) && (*Effect)->TryGetStringField(TEXT("text"), EffectText)) { D.EffectText = FText::FromString(EffectText); }
+		}
 	}
 	else
 	{
@@ -136,6 +360,19 @@ void UPortalisInventorySubsystem::EnsureLoaded()
 			Slots[i].Count = FMath::Max(1, FCString::Atoi(*Count));
 		}
 	}
+	Equipped.Reset();
+	FString Gear;
+	GConfig->GetString(*PortalisCharacters::Section(), TEXT("Ausruestung"), Gear, GGameUserSettingsIni);
+	TArray<FString> GearParts;
+	Gear.ParseIntoArray(GearParts, TEXT(","));
+	for (const FString& G : GearParts)
+	{
+		FString SlotKey, Item;
+		if (G.Split(TEXT(":"), &SlotKey, &Item) && !SlotKey.IsEmpty() && !Item.IsEmpty())
+		{
+			Equipped.Add(FName(*SlotKey), FName(*Item));
+		}
+	}
 }
 
 void UPortalisInventorySubsystem::Save()
@@ -146,6 +383,9 @@ void UPortalisInventorySubsystem::Save()
 		Parts.Add(S.Id.IsNone() ? FString() : FString::Printf(TEXT("%s:%d"), *S.Id.ToString(), S.Count));
 	}
 	GConfig->SetString(*PortalisCharacters::Section(), TEXT("Inventar"), *FString::Join(Parts, TEXT(",")), GGameUserSettingsIni);
+	TArray<FString> GearParts;
+	for (const TPair<FName, FName>& E : Equipped) { GearParts.Add(E.Key.ToString() + TEXT(":") + E.Value.ToString()); }
+	GConfig->SetString(*PortalisCharacters::Section(), TEXT("Ausruestung"), *FString::Join(GearParts, TEXT(",")), GGameUserSettingsIni);
 	GConfig->Flush(false, GGameUserSettingsIni);
 	OnChanged.Broadcast();
 }

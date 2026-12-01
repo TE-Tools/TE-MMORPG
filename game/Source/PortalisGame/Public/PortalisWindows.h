@@ -76,6 +76,9 @@ private:
 	static bool bCharacterOpen;
 	static bool bGuideOpen;
 	TSharedPtr<SWidget> Root;
+	TSharedPtr<SBox> GearHolder;
+	FDelegateHandle InventoryHandle;
+	void RebuildGear();
 	TSharedPtr<SBox> GuidePage;
 	TSharedPtr<SBox> GuideTabBody;
 	int32 GuideTab = 0;

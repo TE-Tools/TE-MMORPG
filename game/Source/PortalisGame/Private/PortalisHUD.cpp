@@ -1,4 +1,5 @@
 #include "PortalisHUD.h"
+#include "PortalisCharacters.h"
 #include "PortalisCombat.h"
 #include "PortalisInventory.h"
 #include "PortalisLog.h"
@@ -995,11 +996,7 @@ void UPortalisHUDSubsystem::RebuildBag()
 			Words.RemoveAll([](const FString& W) { return W.IsEmpty() || !FChar::IsAlpha(W[0]); });   // „(Splitter)“ usw. überspringen
 			FString Short;
 			for (int32 w = 0; w < Words.Num() && Short.Len() < 2; ++w) { Short += Words[w].Left(Words.Num() == 1 ? 2 : 1); }
-			const FString Nl = FString::Chr(TEXT('\n'));
-			FString TipText = D.Name.ToString() + Nl + D.QualityName().ToString();
-			if (!D.Description.IsEmpty()) { TipText += Nl + Nl + D.Description.ToString(); }
-			if (D.VendorPrice > 0) { TipText += Nl + Nl + FString::Printf(TEXT("Verkaufswert: %d Kupfer"), D.VendorPrice); }
-			Tip = FText::FromString(TipText);
+			Tip = D.Tooltip(PortalisCharacters::LevelOf(PortalisCharacters::Active().Id));
 			Content = SNew(SOverlay)
 				+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
 				[ SNew(STextBlock).Font(Font(15)).ColorAndOpacity(Edge).Text(FText::FromString(Short)) ]
@@ -1011,6 +1008,20 @@ void UPortalisHUDSubsystem::RebuildBag()
 			SNew(SBox).WidthOverride(52.f).HeightOverride(52.f).ToolTipText(Tip)
 			[
 				SNew(SBorder).BorderImage(Round(FLinearColor(0.06f, 0.05f, 0.04f, 0.95f), 5.f, Edge, S.Id.IsNone() ? 1.f : 2.f)).Padding(2.f)
+				.OnMouseButtonDown_Lambda([Weak = TWeakObjectPtr<UPortalisHUDSubsystem>(this), i](const FGeometry&, const FPointerEvent& E)
+				{
+					// Rechtsklick: Ausrüstung anlegen (wie in MMOs üblich)
+					if (E.GetEffectingButton() != EKeys::RightMouseButton || !Weak.IsValid()) { return FReply::Unhandled(); }
+					UGameInstance* G = Weak->GetWorld() ? Weak->GetWorld()->GetGameInstance() : nullptr;
+					UPortalisInventorySubsystem* I = G ? G->GetSubsystem<UPortalisInventorySubsystem>() : nullptr;
+					FText Error;
+					if (I && !I->EquipFromBag(i, Error) && !Error.IsEmpty())
+					{
+						UPortalisCombatSubsystem* C = Combat(Weak);
+						if (C && C->GetPlayerUnit()) { Weak->AddFloatingText(C->GetPlayerUnit(), Error.ToString(), FLinearColor(1.f, 0.4f, 0.3f)); }
+					}
+					return FReply::Handled();
+				})
 				[ Content ]
 			]
 		];
