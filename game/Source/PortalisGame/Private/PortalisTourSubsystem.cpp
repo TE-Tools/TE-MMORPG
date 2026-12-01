@@ -1,5 +1,6 @@
 #include "PortalisTourSubsystem.h"
 #include "PortalisHUD.h"
+#include "PortalisCharacters.h"
 #include "PortalisInventory.h"
 #include "PortalisWindows.h"
 #include "PortalisLog.h"
@@ -250,6 +251,8 @@ void UPortalisTourSubsystem::BeginShot()
 	if (Shot.Name.StartsWith(TEXT("35_")))
 	{
 		// Startausrüstung geben, einen Teil anlegen (Stufe 3): Schwert, Panzer, Stiefel, Ring; Kapuze (Stufe 4) und Handschuhe (5) bleiben in den Taschen
+		// Test T-2 (PC 2): neuer Charakter ist Stufe 1 – auf Stufe 3 bringen (400 + 1200 EP), damit Schwert und Ring passen
+		if (PortalisCharacters::LevelOf(PortalisCharacters::Active().Id) < 3) { GEngine->Exec(World, TEXT("portalis.EP 1600")); }
 		const TCHAR* Items[] = { TEXT("graufichten-kurzschwert"), TEXT("rekrutenpanzer"), TEXT("beschlagene-hofstiefel"), TEXT("rehhorn-ring"), TEXT("leinenkapuze"), TEXT("kupferbeschlagene-handschuhe"), TEXT("fuhrmannsaxt") };
 		for (const TCHAR* I : Items) { GEngine->Exec(World, *FString::Printf(TEXT("portalis.Gib %s"), I)); }
 		for (int32 i = 0; i < 4; ++i) { GEngine->Exec(World, *FString::Printf(TEXT("portalis.Anlegen %s"), Items[i])); }
@@ -258,6 +261,7 @@ void UPortalisTourSubsystem::BeginShot()
 		UPortalisInventorySubsystem::SetOpen(true);
 	}
 	GEngine->Exec(World, Shot.Name.StartsWith(TEXT("34_")) ? TEXT("portalis.Namensschilder 2") : TEXT("portalis.Namensschilder 0"));
+	if (Shot.Name.StartsWith(TEXT("34_"))) { GEngine->Exec(World, TEXT("portalis.NaechsterGegner")); }   // Test T-1: ohne Ziel gibt es kein Schild
 	if (Shot.Name.StartsWith(TEXT("29_")))
 	{
 		// Beute von je 8 Strauchdieben, Wildererinnen und Felslingen würfeln, dann Taschen zeigen

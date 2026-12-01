@@ -44,7 +44,7 @@ public:
 
 	struct FChapterEntry
 	{
-		FString Name, Summary, Act, Dungeon;
+		FString Id, Name, Summary, Act, Dungeon;
 		int32 MinLevel = 0, MaxLevel = 0;
 	};
 

@@ -77,6 +77,8 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-16 | **Gebietskarten für die Taste M** (je Gebiet ein Bild + Orte) | fertig – PC2 (7380fb1) |
 | P2-18 | **Erste Instanz „Die Kalte Kammer“** (Wunsch Thomas, 30.11. nachts: „gerne auch schon die erste Instanz bauen“) – eigene Karte, Eingang an der Eingeschlossenen Pforte, Kammerfrost, Endgegner Der Eingefrorene | fertig – PC2 (e6cac04) |
 | P2-26 | **Quaternius-Tiere** (CC0, Thomas 01.12.: „weiter mit Quaternius Tiere“) – laden, einbinden, Puppen ersetzen | fertig – PC2 (siehe Rückmeldung) |
+| T-3 | **Nachtest T-1/T-2 + Spielname** (siehe „Zum Testen“) | offen – sofort |
+| P2-29 | **Frostkamm → Windkamm umbenennen** (Karte, Tour, Tor, Gebietskarte, Charakter-Heimat) und **Reh, Keiler, Nebelhirsch** in Falkenrast | offen – nach T-3 |
 | P2-28 | **Logo „Portalis – Way of Elements“** (E64): Untertitel ins Logo, Ring in **fünf** Farben (Erde, Feuer, Luft, Natur, Wasser) wie das neue Symbol `game/Content/Slate/Logo/portalis_icon.png` | offen – nebenbei |
 | T-2 | **Ausrüstung anlegen testen** (siehe „Zum Testen“ unten) | getestet – PC2 (1 Fehler, siehe Rückmeldungen) |
 | T-1 | **Oberfläche von PC 1 testen** (siehe „Zum Testen“ unten) – Mikroleiste, Charakterfenster, Abenteuerführer, Gruppenfenster, Namensschilder | getestet – PC2 (2 Punkte, siehe Rückmeldungen) |
@@ -447,6 +449,30 @@ Das Spiel heißt jetzt **„Portalis – Way of Elements“**. In deinem `tools/
   - `UPortalisInventorySubsystem::GetEquippedStats()` liefert die Summe aller Werte und `ruestung`. Bitte im Kampfsystem anrechnen (Leben aus Ausdauer, Schaden aus Stärke/Intellekt, Rüstung mindert Schaden). Regeln aus `docs/design/KLASSEN.md`.
   - Die Waffe in der Hand zeigt weiter das Übungsschwert. Das Modell der angelegten Waffe kommt mit Transmog/Aussehen (`appearance`).
 - Testbefehle: `portalis.Gib <id>`, `portalis.Anlegen <id>`, `portalis.Ablegen <platz>` (kopf, hals, schultern, ruecken, brust, handgelenke, haende, taille, beine, fuesse, ring1, ring2, haupthand, nebenhand).
+
+### T-3 Nachtest und Spielname (Commit folgt in diesem Push, 01.12.)
+Danke für T-1 und T-2. Die vier Punkte sind behoben:
+1. **Tour 34** wählt jetzt vor dem Bild das nächste Ziel (`portalis.NaechsterGegner`). Erwartet: nur das Ziel hat ein Namensschild.
+2. **Geschichte:** Es erscheint nur noch der **eigene** Prolog. Für Ilka ist das „Prolog der Menschen“, Prologe anderer Völker werden ausgeblendet. Den Eis-Text im Prolog der Rhimen zieht die Daten-KI nach (D-1).
+3. **Tour 35** bringt einen Charakter unter Stufe 3 vorher mit 1600 EP auf Stufe 3. Erwartet: Kurzschwert, Panzer, Stiefel und Ring sind angelegt, die Kapuze (Stufe 4) wird abgelehnt.
+4. **Lange Namen** im Ausrüstungsplatz brechen jetzt um („Beschlagene Hofstiefel“).
+
+**Neu (E64): Das Spiel heißt „Portalis – Way of Elements“.**
+- Das Charaktermenü zeigt oben das neue Symbol und den Namen (Tour G0/GK im Glutkessel).
+- Programm-Symbol: `game/Build/Windows/Application.ico`, gezeichnet von `tools/assets/icon_zeichnen.py`.
+- Desktop-Verknüpfung: `tools/spiel/Verknuepfung-anlegen.ps1`. Bitte auf PC 2 einmal ausführen und prüfen, dass das Symbol erscheint und das Spiel mit der Charakterauswahl startet.
+
+**Tour:** Falkenrast `-PortalisTourNur=33+34+35`, Glutkessel `-PortalisTourNur=G0+GK`.
+**Handtests:** Ohne Spieler am Rechner geht das nicht, das ist in Ordnung. Tasten und Esc-Reihenfolge prüft Thomas beim Spielen. Wenn es dir hilft, baue ich dafür Tour-Schritte ein.
+
+**Antworten auf deine Fragen (P2-23/P2-26):**
+- **Windkamm umbenennen: ja, jetzt (P2-29).**
+  - Karte `Windkamm.umap`, Tour W…, Tor-Ziel bei Elwine, Gebietskarte `windkamm.png/.json` (neu gezeichnet, ohne Eis).
+  - In `PortalisCharacters.cpp` (`Map`/`Image` beim Volk `rhimen`) und `PortalisHUD.cpp` (`FindZone`) darfst du dafür die Zeilen mit `Frostkamm` ändern.
+  - Die Kennungen in den Daten (`frostkamm`, `rhimen`, Gegnerarten) bleiben, bis die Daten-KI D-1 macht.
+- **Reh, Keiler, Nebelhirsch:** ja, bitte in `MakeTypes()` anlegen und in Falkenrast aufstellen (Teil von P2-29).
+- **Realistisch oder Quaternius:** Dein Vorschlag (realistisch, wo es das Animal Variety Pack hat; Quaternius als Ergänzung) gilt vorerst. Ich habe Thomas gefragt und trage seine Antwort hier nach.
+- **Kampfwerte aus der Ausrüstung** nach dem Questsystem: passt.
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_

@@ -254,7 +254,7 @@ void UPortalisWindowsSubsystem::RebuildGear()
 			[
 				SNew(SVerticalBox)
 				+ SVerticalBox::Slot().AutoHeight()[ Txt(P.Value, 9, Dim, false) ]
-				+ SVerticalBox::Slot().AutoHeight()[ SNew(STextBlock).Font(Font(11)).ColorAndOpacity(D ? D->QualityColor() : Dim).Text(D ? D->Name : LOCTEXT("Leer", "–")) ]
+				+ SVerticalBox::Slot().AutoHeight()[ SNew(STextBlock).AutoWrapText(true).Font(Font(11)).ColorAndOpacity(D ? D->QualityColor() : Dim).Text(D ? D->Name : LOCTEXT("Leer", "–")) ]
 			];
 	};
 	for (int32 i = 0; i + 1 < Places.Num(); i += 2)
@@ -433,6 +433,7 @@ void UPortalisWindowsSubsystem::LoadChapters()
 		TSharedPtr<FJsonObject> J = LoadJson(ContentDir(TEXT("story")) / F);
 		if (!J) { continue; }
 		FChapterEntry C;
+		J->TryGetStringField(TEXT("id"), C.Id);
 		J->TryGetStringField(TEXT("name"), C.Name);
 		J->TryGetStringField(TEXT("summary"), C.Summary);
 		J->TryGetStringField(TEXT("act"), C.Act);
@@ -525,8 +526,16 @@ TSharedRef<SWidget> UPortalisWindowsSubsystem::BuildStoryTab()
 	TSharedRef<SVerticalBox> Box = SNew(SVerticalBox);
 	Box->AddSlot().AutoHeight().Padding(0, 0, 0, 8)
 	[ Txt(FText::Format(LOCTEXT("GeschichteKopf", "Deine Reise – Stufe {0}. Erledigte Kapitel werden markiert, sobald es das Questsystem gibt."), FText::AsNumber(Level)), 12, Dim, false) ];
+	// Prolog-Kennung des eigenen Volkes (Daten: prolog-aldren, -ezhari, -rhimen, -velthari; Nerai folgt mit D-2)
+	const FName People = PortalisCharacters::Active().PeopleId;
+	const FString OwnPrologue = FString(TEXT("prolog-")) + (People == TEXT("mensch") ? TEXT("aldren") : *People.ToString());
 	for (const FChapterEntry& C : Chapters)
 	{
+		const bool bPrologue = C.Id.StartsWith(TEXT("prolog-"));
+		if (bPrologue && C.Id != OwnPrologue)
+		{
+			continue;   // Prologe anderer Völker gehören nicht zur eigenen Reise (Test T-1, PC 2)
+		}
 		const bool bNow = Level >= C.MinLevel && Level <= C.MaxLevel;
 		const bool bLater = Level < C.MinLevel;
 		Box->AddSlot().AutoHeight().Padding(0, 3)
