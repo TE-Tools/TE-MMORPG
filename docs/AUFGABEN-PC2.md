@@ -87,7 +87,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-24 | **Wasserwelt „Gezeitenbucht“ mit Maelis** (E52, fünftes Volk Nerai) – Küste, Brandung, Pfahlstadt auf Riffen | offen – nach P2-23 |
 | P2-25 | **Backend: Vor- und Nachname** (Thomas, 01.12.) – `characters` mit `first_name`/`last_name` (je `^[A-ZÄÖÜ][a-zäöüß]{1,15}$`), ganzer Name eindeutig (ohne Groß/Klein), `POST /characters` nimmt beide; Völker `nerai` (vorbereitet) und `rhimen` = Aeren beachten. Das Spiel-Menü (PC 1, `PortalisCharacters.cpp`) prüft schon genauso | offen – klein, nebenbei |
 | P2-19 | **Questsystem im Spiel** – Figuren vergeben Quests aus `content-data/quests/`, Questbuch, Verfolger am Rand, Belohnung | offen – danach |
-| P2-20 | **Klassen für Rhuna und Lyth** – **Sturmklinge** (Krieger in Windgestalt, E51) und Wurzelheilerin (Priester in Naturgestalt, heilt) | offen – danach |
+| P2-20 | **NEU: Vier Skillungen für jeden Charakter** (E65/E66) – Tank, Nahkampf, Fernkampf, Heiler mit je 8 Fähigkeiten, Wechsel, Volks-Effekte, Animationen | offen – nach P2-19 |
 | P2-21 | **Tiermodelle und Figuren-Teile suchen** (Tiere, dazu Rüstungen/Haare/Gewänder für die fünf Völker nach E53) – nur kostenlos, Vorschlagsliste für Thomas | in Arbeit – PC2 (Tiere eingebaut, siehe Fragen an PC 1) |
 | P2-22 | Kleinkram: Tour-Kamera G1/F1/N1 steckt in der Figur, `engine-finden.ps1` ohne Laufwerk D: | offen – nebenbei |
 
@@ -209,6 +209,25 @@ Die Daten sind fertig (278 Quests in `content-data/quests/`, Ziele `toeten`, `er
 - **Zuerst Frostkamm und Grünschleier** (deine Figuren stehen schon), dann Falkenrast. Im Glutkessel stelle ich gerade die Figuren auf – sobald sie stehen, gehen dort die Quests automatisch mit.
 - Prüfen per Tour/Testschalter (z. B. `-PortalisQuestTest`: Quest annehmen, Ziele per Konsole erfüllen, abgeben), Bilder `docs/bilder/p2-19-*.png`. In kleinen Schritten pushen.
 
+### P2-20 NEU: Vier Skillungen für jeden Charakter (E65, E66 – ersetzt den alten Text darunter)
+Thomas hat entschieden: **keine festen Klassen.** Jeder Charakter kann **Tank, Nahkampf, Fernkampf und Heiler** spielen und jederzeit außerhalb des Kampfes wechseln. Das Volk bestimmt nur Element, Namen, Animationen und Effekte.
+- **Plan mit allen Fähigkeiten, Zahlen, Animationen:** `docs/planung/SKILLUNGEN-FAEHIGKEITEN.md`, Teil 1–7.
+- **Im Kampfcode:**
+  - Statt `ClassId` (krieger/glutrufer/…) gilt die **aktive Skillung** `tank | nahkampf | fernkampf | heiler`.
+  - PC 1 stellt `PortalisCharacters` darauf um und meldet das unter „Zum Testen“.
+  - Dein Glutrufer-Code (`PortalisFireCombat.cpp`) wird zur **Fernkampf-Skillung aller Völker**, mit Element-Effekt je Volk.
+  - Die Sturmklinge ist die **Nahkampf-Skillung der Aeren**, die Wurzelheilerin die **Heiler-Skillung der Velthari**.
+- **Reihenfolge:**
+  1. Tank (Schild, Block)
+  2. Heiler (mit Mouseover/Klickheilung, Heilkreis, Dispel, E61)
+  3. Fernkampf aus dem Glutrufer verallgemeinern
+  4. Nahkampf
+  - Danach Volks-Effekte (5 Elemente) und Volksfähigkeiten.
+- **Animationen:** zuerst Quaternius „Universal Animation Library“ (CC0) prüfen (Teil 7.6), dann Fab-Liste für Thomas.
+- **Freispiel-Quests** (Lehrer, ab Stufe 5) laufen über dein Questsystem (P2-19). Die Daten kommen von der Daten-KI (D-7).
+- **Kampfwerte aus der Ausrüstung** (`GetEquippedStats`) gleich mit einbauen.
+
+**(Alter Text, überholt durch E65:)**
 ### P2-20 Klassen für Rhuna (Sturmklinge, E51) und Lyth (Wurzelheilerin)
 **Neu (E59, E61, Leitplanke 12):**
 - Fernkampf ist jetzt die eigene Klasse **Magier**, der Priester ist nur noch Heiler. Für die Wurzelheilerin bitte gleich die Heiler-Werkzeuge vorsehen:

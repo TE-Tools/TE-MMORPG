@@ -92,6 +92,22 @@ Das Händlerfenster und das Geld gibt es jetzt im Spiel (Kupfer/Silber/Gold, 100
 - **Geld als Beute:** Feld `money: { min, max }` (Kupfer) in `creatures/<art>.json`. Bis dahin gibt jeder Gegner Stufe × 2–5 Kupfer.
 - Prüfen, dass `vendorPrice` bei Quest- und Sondergegenständen 0 ist. Diese sind unverkäuflich.
 
+## D-7 Vier Skillungen statt Klassen (E65, E66, Thomas 01.12.)
+
+Plan: `docs/planung/SKILLUNGEN-FAEHIGKEITEN.md`. Bitte als Daten anlegen:
+- `classes/` wird zu **Skillungen**: `tank`, `nahkampf`, `fernkampf`, `heiler`, je mit 8 Fähigkeiten (4 Angriff, 2 Abwehr, 2 Macht) und 2 Werkzeugen, Ressource und Werte-Reihenfolge.
+  - Vorhandene Fähigkeiten weiter nutzen.
+  - Neu sind: Steinhaut, Klingenwall, Kampfeswut, Heilkreis, Lichtflut, Kristallbarriere, Fokus.
+- **Element-Fassungen** (`variants`) für **fünf** Elemente: erde, feuer, luft, natur, wasser (Teil 3).
+- **Volksfähigkeiten** je Volk, aktiv und passiv (Teil 4), in `races/<volk>.json`.
+- **Talentbäume** je Skillung (Teil 5): Äste, Reihen, Knoten, Ränge, Meisterknoten.
+- **Freispiel-Questreihen:**
+  - je Volk und Skillung 3–5 Quests beim **Lehrer** der Hauptstadt (ab Stufe 5)
+  - dazu eine kurze Talentbaum-Quest ab Stufe 10 für die erste Skillung
+  - Inhalt: die Rolle in der Gruppe lernen (Halten, Heilen, Unterbrechen, Ausweichen).
+- **Ausrüstung:** `classes` → `roles` (Hinweis, keine Sperre). Dazu Rekrutenschild, Fokusse, Magierstab und Startausrüstung je Skillung (Teil 6).
+- KLASSEN.md entsprechend überarbeiten. Der alte Talent-Entwurf „1 aus 3 je Reihe“ entfällt.
+
 ## Rückmeldungen
 
 _(Daten-KI: je erledigter Aufgabe zwei, drei Sätze und der Commit)_
