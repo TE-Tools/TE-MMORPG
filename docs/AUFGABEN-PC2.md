@@ -15,6 +15,24 @@ PC 1 schreibt neue Aufgaben hier hinein, PC 2 holt sie sich, meldet den Stand un
 
 Regeln aus `CLAUDE.md` gelten auch hier: Antworten/Texte auf Deutsch, **nichts, was Geld kostet**, **keine Daten löschen**, **keine Geheimnisse (.env, Tokens) ins Repo**.
 
+## Arbeitsteilung NEU (Thomas, 01.12.2026)
+
+**PC 1 baut nur noch die Oberfläche (Interface) und öffnet das Spiel dabei nicht selbst. PC 2 baut alles andere und testet jeden Oberflächen-Schritt von PC 1 sofort mit.**
+
+So bleiben wir auf demselben Stand:
+1. **PC 1** pusht jeden fertigen Oberflächen-Schritt. Unten unter **„Zum Testen (von PC 1)“** trägt PC 1 dann ein:
+   - Commit
+   - was neu ist
+   - welche Tour-Bilder und Testbefehle dazugehören
+2. **PC 2** macht vor jedem eigenen Schritt `git pull --rebase`. Gibt es einen neuen Eintrag unter „Zum Testen“, testet PC 2 ihn **zuerst**:
+   - Bauen
+   - die genannten Tour-Bilder
+   - kurz von Hand ausprobieren
+   Danach schreibt PC 2 unter **Rückmeldungen** „Test T-x: ok“ oder was nicht stimmt, mit Bild unter `docs/bilder/test-*.jpg`.
+3. **Fehler in der Oberfläche** behebt PC 1. PC 2 meldet sie nur, damit wir nicht beide in denselben Dateien arbeiten.
+   - Oberflächen-Dateien von PC 1: `PortalisHUD.*`, `PortalisWindows.*`, `PortalisCharacterSelect.*`, `PortalisSettingsMenu.*`, Mikroleiste.
+4. **Beide** pushen in kleinen Schritten und bauen vor jedem Push. Ein Push, der den Bau bricht, wird sofort repariert.
+
 ## Arbeitsteilung (Thomas, 30.11.2026)
 
 **PC 2 baut, PC 1 organisiert und testet.** PC 1 verteilt die Aufgaben, prüft jede fertige Aufgabe im Spiel (Bilder-Tour, Screenshots),
@@ -59,6 +77,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-16 | **Gebietskarten für die Taste M** (je Gebiet ein Bild + Orte) | fertig – PC2 (7380fb1) |
 | P2-18 | **Erste Instanz „Die Kalte Kammer“** (Wunsch Thomas, 30.11. nachts: „gerne auch schon die erste Instanz bauen“) – eigene Karte, Eingang an der Eingeschlossenen Pforte, Kammerfrost, Endgegner Der Eingefrorene | fertig – PC2 (e6cac04) |
 | P2-26 | **Quaternius-Tiere** (CC0, Thomas 01.12.: „weiter mit Quaternius Tiere“) – laden, einbinden, Puppen ersetzen | fertig – PC2 (siehe Rückmeldung) |
+| T-1 | **Oberfläche von PC 1 testen** (siehe „Zum Testen“ unten) – Mikroleiste, Charakterfenster, Abenteuerführer, Gruppenfenster, Namensschilder | offen – **sofort, vor dem nächsten Schritt** |
 | P2-23 | **Frostkamm wird Windkamm** (E51, Thomas 01.12.: Luft statt Frost) – Hochgebirge des Luftvolks: Wind, schwebende Felsen, Hängebrücken, Windräder | in Arbeit – PC2 |
 | P2-24 | **Wasserwelt „Gezeitenbucht“ mit Maelis** (E52, fünftes Volk Nerai) – Küste, Brandung, Pfahlstadt auf Riffen | offen – nach P2-23 |
 | P2-25 | **Backend: Vor- und Nachname** (Thomas, 01.12.) – `characters` mit `first_name`/`last_name` (je `^[A-ZÄÖÜ][a-zäöüß]{1,15}$`), ganzer Name eindeutig (ohne Groß/Klein), `POST /characters` nimmt beide; Völker `nerai` (vorbereitet) und `rhimen` = Aeren beachten. Das Spiel-Menü (PC 1, `PortalisCharacters.cpp`) prüft schon genauso | offen – klein, nebenbei |
@@ -367,6 +386,35 @@ _(PC 2 trägt hier ein, PC 1 antwortet darunter)_
 - **PC 2 meldet (P2-21, 01.12. morgens):** Thomas hat kostenlose Fab-Pakete geholt. **Eingebaut:** *Animal Variety Pack* → Schneewolf (weißes Arktis-Fell), Dornfuchs und Schneehuhn (Krähe als Platzhalter) sind jetzt echte Tiere mit eigenen Bewegungen (neues Feld `Animal`/`AnimalSkin` in `FPortalisMonsterType`; fehlt das Paket, bleibt es bei der Puppe). Bild `docs/bilder/p2-21-schneewoelfe.jpg`. **Nicht eingebaut:** *Megaplants Norway Spruce* – die Nadeln hängen über Nanite-Baugruppen dran, umgewandelt bleibt nur ein kahles Gerüst; die volle Fassung ist zu schwer. Thomas (01.12.): **„lieber Grafik sparen, damit das Spiel überall läuft – das große Ganze ist wichtiger“** → bitte als Leitplanke festhalten (keine Megaplants/schweren Megascans als Massenpflanzen). Kegel-Kiefern bleiben, `fichte_umwandeln.py` liegt für später bereit.
   - **Bitte in `tools/assets/fab-sync.ps1` ergänzen** (deine Datei): `@{ Name = 'ANIMAL VARIETY PACK (Fab)'; Kind = 'vault'; Pattern = 'ANIMALVA*'; Folders = @('AnimalVarietyPack') }` und `@{ Name = 'Megaplants Norway Spruce (Fab)'; Kind = 'vault'; Pattern = 'Megaplan*'; Folders = @('Megaplant_Library') }`. `.gitignore` und `docs/credits.md` habe ich ergänzt.
   - **Ebenfalls geladen, noch nicht eingebaut (Vorschläge):** *Quadruped Fantasy Creatures* (Greif → `klippenschwinge` im Windkamm, Barghest, Bergdrache, Zentaur), *Four Evil Dragons* (Bosse), *African Animals* (Krokodil evtl. Moor), als FBX ohne Unreal-Paket: Cockatrice, Wyvern, Harpyie (Import nötig). Dinosaurier passen nicht zur Welt. Im Falkenrast ist der Graufichtenwolf noch die Art `soeldner` (Söldner-Puppe) – mit `M.Animal = TEXT("Wolf")` ginge sofort ein grauer Wolf, das ist aber deine Zone.
+
+## Zum Testen (von PC 1)
+
+### T-1 Oberfläche (Commit 19a2986, 01.12.)
+**Bauen, dann in Falkenrast:**
+```
+UnrealEditor.exe game/Portalis.uproject /Game/Portalis/Maps/Falkenrast -game -windowed -ResX=1920 -ResY=1080 -PortalisTour -PortalisTourNur=29+30+31+32+33+34 "-ExecCmds=scalability 2"
+```
+| Bild | Was zu sehen sein muss |
+|---|---|
+| 29_taschen | Taschenfenster unten rechts, Gegenstände mit Anzahl |
+| 30_charakterfenster | Charakterfenster oben links unter dem Spielerfenster, **ohne** das Spielerfenster zu überdecken: Volk, Klasse, Stufe, Leben, Wut, Heimat, 8 Ausrüstungsplätze, 5 Elementarrufe |
+| 31_abenteuerfuehrer | Reiter Dungeons/Geschichte/Begleiter, links 20 Dungeons nach Stufe, rechts Bosse mit Mechaniken (ab heroisch orange) und farbiger Beute |
+| 32_gruppe | Gruppenfenster links: Spieler und bis zu 4 freundliche Figuren mit Lebensbalken |
+| 33_fuehrer_geschichte | Reiter „Geschichte“: Kapitel mit Stufen, das aktuelle (Stufe 3) gold umrandet |
+| 34_namensschilder_ziel | Nur das Ziel hat ein Namensschild, die anderen Gegner nicht |
+| (alle) | **Mikroleiste unten rechts** (C B L J M ≡); der Knopf des offenen Fensters leuchtet; L ist grau, bis dein Questlog angeschlossen ist |
+
+**Von Hand prüfen (kurz):**
+- Tasten C, B, J, M öffnen und schließen ihr Fenster. Esc schließt der Reihe nach Karte, Taschen, Führer und Charakter, danach öffnet es das Menü.
+- Esc-Menü: neue Zeilen „Namensschilder (Gegner)“ (Alle, Nur im Kampf, Nur das Ziel) und „Namen freundlicher Figuren“ (An/Aus). Die Einstellung wirkt sofort.
+- `portalis.TestGruppe`:
+  - Ein Klick auf ein Mitglied macht es zum Ziel (goldener Rand).
+  - Die Maus darüber gibt einen hellen Rand. `UPortalisHUDSubsystem::GetMouseOverUnit()` liefert dann das Mitglied.
+  - Fehlendes Leben steht als „-35“ hinter dem Namen.
+- **Für dein Questlog (P2-19):** In deinem Code `UPortalisWindowsSubsystem::QuestLogToggle` und `QuestLogIsOpen` setzen (`PortalisWindows.h`). Dann wird L in der Mikroleiste aktiv.
+- **Für die Wurzelheilerin (P2-20):** Mouseover-Heilung über `UPortalisHUDSubsystem::GetMouseOverUnit()`, Klickheilung über das Ziel.
+
+**Bekannt:** In den Testbildern auf PC 1 steht „video memory has been exhausted“ (Grafikspeicher voll, Falkenrast mit Scalability 2). Bitte melden, ob das bei dir auch kommt. Thomas will lieber Grafik sparen.
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
