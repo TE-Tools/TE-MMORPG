@@ -41,11 +41,11 @@ TFunction<bool()> UPortalisWindowsSubsystem::QuestLogIsOpen;
 
 namespace
 {
-	const FLinearColor Fill(0.018f, 0.014f, 0.011f, 0.9f);
-	const FLinearColor Edge(0.55f, 0.42f, 0.2f, 0.9f);
-	const FLinearColor Gold(1.f, 0.84f, 0.5f);
-	const FLinearColor Light(0.93f, 0.9f, 0.82f);
-	const FLinearColor Dim(0.62f, 0.58f, 0.52f);
+	const FLinearColor Fill(0.227f, 0.173f, 0.118f, 0.85f);   // UI-STIL.md
+	const FLinearColor Edge(0.94f, 0.77f, 0.39f, 1.f);
+	const FLinearColor Gold(1.f, 0.863f, 0.51f);
+	const FLinearColor Light(0.96f, 0.933f, 0.87f);
+	const FLinearColor Dim(0.784f, 0.725f, 0.627f);
 
 	const FSlateBrush* Round(const FLinearColor& F, float R, const FLinearColor& O = FLinearColor::Transparent, float W = 0.f)
 	{
@@ -60,6 +60,16 @@ namespace
 		Fo.OutlineSettings.OutlineSize = 1;
 		Fo.OutlineSettings.OutlineColor = FLinearColor(0, 0, 0, 0.85f);
 		return Fo;
+	}
+
+	/** Titelschrift Cinzel (OFL, Content/Slate/Schrift/Cinzel.ttf, UI-STIL.md); ohne Datei die Standardschrift. */
+	FSlateFontInfo TitleFont(int32 Size)
+	{
+		static const FString Path = FPaths::ProjectContentDir() / TEXT("Slate/Schrift/Cinzel.ttf");
+		FSlateFontInfo F = FPaths::FileExists(Path) ? FSlateFontInfo(Path, Size) : FCoreStyle::GetDefaultFontStyle("Bold", Size);
+		F.OutlineSettings.OutlineSize = 1;
+		F.OutlineSettings.OutlineColor = FLinearColor(0.f, 0.f, 0.f, 0.85f);
+		return F;
 	}
 
 	TSharedRef<SWidget> Txt(const FText& T, int32 Size, const FLinearColor& C, bool bBold = true)
@@ -80,7 +90,7 @@ namespace
 				+ SVerticalBox::Slot().AutoHeight().Padding(2, 0, 2, 10)
 				[
 					SNew(SHorizontalBox)
-					+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center)[ Txt(Title, 17, Gold) ]
+					+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center)[ SNew(STextBlock).Font(TitleFont(18)).ColorAndOpacity(Gold).Text(Title) ]
 					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 10, 0)[ Txt(Key, 10, Dim, false) ]
 					+ SHorizontalBox::Slot().AutoWidth()
 					[
@@ -198,10 +208,24 @@ TSharedRef<SWidget> UPortalisWindowsSubsystem::BuildMicroBar()
 				}
 			}, []() { return false; }, true },
 	};
+	// Symbole von PC 2 (P2-30): Content/Slate/Mikroleiste/<name>.png – fehlt eines, steht der Buchstabe
+	const TCHAR* IconNames[] = { TEXT("charakter"), TEXT("taschen"), TEXT("questlog"), TEXT("fuehrer"), TEXT("karte"), TEXT("menue") };
+	int32 EntryIndex = 0;
 	for (const FEntry& E : Entries)
 	{
 		TFunction<void()> Do = E.Do;
 		TFunction<bool()> On = E.On;
+		TSharedRef<SWidget> Face = SNew(STextBlock).Font(Font(15)).ColorAndOpacity(E.bEnabled ? Light : Dim).Text(E.Glyph);
+		const FString IconFile = FPaths::ProjectContentDir() / TEXT("Slate/Mikroleiste") / (FString(IconNames[FMath::Min(EntryIndex++, 5)]) + TEXT(".png"));
+		if (UTexture2D* Tex = FPaths::FileExists(IconFile) ? FImageUtils::ImportFileAsTexture2D(IconFile) : nullptr)
+		{
+			Images.Add(Tex);
+			TSharedPtr<FSlateBrush> B = MakeShared<FSlateBrush>();
+			B->SetResourceObject(Tex);
+			B->ImageSize = FVector2D(32, 32);
+			Brushes.Add(B);
+			Face = SNew(SBox).WidthOverride(32.f).HeightOverride(32.f)[ SNew(SImage).Image(B.Get()) ];
+		}
 		Bar->AddSlot().AutoWidth().Padding(2.f)
 		[
 			SNew(SBox).WidthOverride(38.f).HeightOverride(38.f).ToolTipText(E.Tip)
@@ -210,9 +234,9 @@ TSharedRef<SWidget> UPortalisWindowsSubsystem::BuildMicroBar()
 				.OnClicked_Lambda([Do]() { Do(); return FReply::Handled(); })
 				[
 					SNew(SBorder)
-					.BorderImage_Lambda([On]() { return On() ? Round(FLinearColor(0.28f, 0.2f, 0.07f, 0.95f), 6.f, Gold, 2.f) : Round(FLinearColor(0.06f, 0.05f, 0.04f, 0.9f), 6.f, Edge, 1.f); })
+					.BorderImage_Lambda([On]() { return On() ? Round(FLinearColor(0.42f, 0.30f, 0.13f, 0.95f), 6.f, Gold, 2.f) : Round(FLinearColor(0.157f, 0.122f, 0.086f, 0.92f), 6.f, Edge, 1.f); })
 					.HAlign(HAlign_Center).VAlign(VAlign_Center)
-					[ SNew(STextBlock).Font(Font(15)).ColorAndOpacity(E.bEnabled ? Light : Dim).Text(E.Glyph) ]
+					[ Face ]
 				]
 			]
 		];
@@ -247,7 +271,7 @@ void UPortalisWindowsSubsystem::RebuildGear()
 		const FPortalisItemDef* D = bHas ? &Inv->GetItem(Item) : nullptr;
 		const FName SlotKey = P.Key;
 		return SNew(SBorder)
-			.BorderImage(Round(FLinearColor(0.06f, 0.05f, 0.04f, 0.95f), 4.f, D ? D->QualityColor() : FLinearColor(0.3f, 0.26f, 0.2f), D ? 1.5f : 1.f))
+			.BorderImage(Round(FLinearColor(0.157f, 0.122f, 0.086f, 0.92f), 4.f, D ? D->QualityColor() : FLinearColor(0.667f, 0.47f, 0.235f, 1.f), D ? 1.5f : 1.f))
 			.Padding(FMargin(8, 4))
 			.ToolTipText(D ? D->Tooltip(Level) : FText::Format(LOCTEXT("LeerPlatz", "{0}: leer – Rechtsklick auf Ausrüstung in den Taschen legt sie an"), P.Value))
 			.OnMouseButtonDown_Lambda([Weak, SlotKey](const FGeometry&, const FPointerEvent& E)
@@ -344,7 +368,7 @@ TSharedRef<SWidget> UPortalisWindowsSubsystem::BuildCharacter()
 			+ SHorizontalBox::Slot().FillWidth(0.35f)[ Txt(R.Name, 11, R.Color) ]
 			+ SHorizontalBox::Slot().FillWidth(0.65f)
 			[
-				SNew(SBorder).BorderImage(Round(FLinearColor(0.05f, 0.04f, 0.03f, 1.f), 3.f, R.Color * 0.5f, 1.f)).Padding(FMargin(6, 1))
+				SNew(SBorder).BorderImage(Round(FLinearColor(0.157f, 0.122f, 0.086f, 0.92f), 3.f, R.Color * 0.5f, 1.f)).Padding(FMargin(6, 1))
 				[ Txt(LOCTEXT("Neutral", "Neutral  ·  0 / 3000"), 10, Dim, false) ]
 			]
 		];
@@ -485,7 +509,7 @@ TSharedRef<SWidget> UPortalisWindowsSubsystem::BuildGuide()
 			.OnClicked_Lambda([Weak, t]() { if (Weak.IsValid()) { Weak->ShowTab(t); } return FReply::Handled(); })
 			[
 				SNew(SBorder)
-				.BorderImage_Lambda([Weak, t]() { return Weak.IsValid() && Weak->GuideTab == t ? Round(FLinearColor(0.28f, 0.2f, 0.07f, 0.95f), 5.f, Gold, 1.5f) : Round(FLinearColor(0.06f, 0.05f, 0.04f, 0.9f), 5.f, Edge, 1.f); })
+				.BorderImage_Lambda([Weak, t]() { return Weak.IsValid() && Weak->GuideTab == t ? Round(FLinearColor(0.42f, 0.30f, 0.13f, 0.95f), 5.f, Gold, 1.5f) : Round(FLinearColor(0.157f, 0.122f, 0.086f, 0.92f), 5.f, Edge, 1.f); })
 				.Padding(FMargin(14, 5))
 				[ Txt(Names[t], 13, Light) ]
 			]
@@ -523,7 +547,7 @@ TSharedRef<SWidget> UPortalisWindowsSubsystem::BuildDungeonTab()
 			.OnClicked_Lambda([Weak, i]() { if (Weak.IsValid()) { Weak->ShowDungeon(i); } return FReply::Handled(); })
 			[
 				SNew(SBorder)
-				.BorderImage_Lambda([Weak, i]() { const bool bSel = Weak.IsValid() && Weak->GuideSelected == i; return bSel ? Round(FLinearColor(0.2f, 0.15f, 0.06f, 0.95f), 5.f, Gold, 1.5f) : Round(FLinearColor(0.06f, 0.05f, 0.04f, 0.9f), 5.f, FLinearColor(0.3f, 0.26f, 0.2f), 1.f); })
+				.BorderImage_Lambda([Weak, i]() { const bool bSel = Weak.IsValid() && Weak->GuideSelected == i; return bSel ? Round(FLinearColor(0.42f, 0.30f, 0.13f, 0.95f), 5.f, Gold, 1.5f) : Round(FLinearColor(0.157f, 0.122f, 0.086f, 0.92f), 5.f, FLinearColor(0.667f, 0.47f, 0.235f, 1.f), 1.f); })
 				.Padding(FMargin(10, 6))
 				[
 					SNew(SVerticalBox)
@@ -562,7 +586,7 @@ TSharedRef<SWidget> UPortalisWindowsSubsystem::BuildStoryTab()
 		Box->AddSlot().AutoHeight().Padding(0, 3)
 		[
 			SNew(SBorder)
-			.BorderImage(Round(bNow ? FLinearColor(0.2f, 0.15f, 0.06f, 0.95f) : FLinearColor(0.06f, 0.05f, 0.04f, 0.9f), 5.f, bNow ? Gold : FLinearColor(0.3f, 0.26f, 0.2f), bNow ? 1.5f : 1.f))
+			.BorderImage(Round(bNow ? FLinearColor(0.42f, 0.30f, 0.13f, 0.95f) : FLinearColor(0.157f, 0.122f, 0.086f, 0.92f), 5.f, bNow ? Gold : FLinearColor(0.667f, 0.47f, 0.235f, 1.f), bNow ? 1.5f : 1.f))
 			.Padding(FMargin(12, 7))
 			[
 				SNew(SVerticalBox)
@@ -749,7 +773,7 @@ void UPortalisWindowsSubsystem::RebuildVendor()
 			SNew(SButton).ButtonStyle(FCoreStyle::Get(), "NoBorder").ToolTipText(D.Tooltip(Level))
 			.OnClicked_Lambda([OnClick]() { OnClick(); return FReply::Handled(); })
 			[
-				SNew(SBorder).BorderImage(Round(FLinearColor(0.06f, 0.05f, 0.04f, 0.95f), 4.f, D.QualityColor() * 0.8f, 1.f)).Padding(FMargin(8, 4))
+				SNew(SBorder).BorderImage(Round(FLinearColor(0.157f, 0.122f, 0.086f, 0.92f), 4.f, D.QualityColor() * 0.8f, 1.f)).Padding(FMargin(8, 4))
 				[
 					SNew(SHorizontalBox)
 					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 8, 0)
@@ -799,7 +823,7 @@ void UPortalisWindowsSubsystem::RebuildVendor()
 		return SNew(SButton).ButtonStyle(FCoreStyle::Get(), "NoBorder")
 			.OnClicked_Lambda([Weak, Index]() { if (Weak.IsValid()) { Weak->VendorTab = Index; Weak->RebuildVendor(); } return FReply::Handled(); })
 			[
-				SNew(SBorder).BorderImage(Current == Index ? Round(FLinearColor(0.28f, 0.2f, 0.07f, 0.95f), 5.f, Gold, 1.5f) : Round(FLinearColor(0.06f, 0.05f, 0.04f, 0.9f), 5.f, Edge, 1.f))
+				SNew(SBorder).BorderImage(Current == Index ? Round(FLinearColor(0.42f, 0.30f, 0.13f, 0.95f), 5.f, Gold, 1.5f) : Round(FLinearColor(0.157f, 0.122f, 0.086f, 0.92f), 5.f, Edge, 1.f))
 				.Padding(FMargin(12, 4))[ Txt(T, 12, Light) ]
 			];
 	};

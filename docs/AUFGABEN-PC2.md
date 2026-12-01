@@ -77,6 +77,8 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-16 | **Gebietskarten für die Taste M** (je Gebiet ein Bild + Orte) | fertig – PC2 (7380fb1) |
 | P2-18 | **Erste Instanz „Die Kalte Kammer“** (Wunsch Thomas, 30.11. nachts: „gerne auch schon die erste Instanz bauen“) – eigene Karte, Eingang an der Eingeschlossenen Pforte, Kammerfrost, Endgegner Der Eingefrorene | fertig – PC2 (e6cac04) |
 | P2-26 | **Quaternius-Tiere** (CC0, Thomas 01.12.: „weiter mit Quaternius Tiere“) – laden, einbinden, Puppen ersetzen | fertig – PC2 (siehe Rückmeldung) |
+| P2-30 | **Moderne, bunte Symbole** (Thomas: „UI bunter, modernere Icons, hellere Farben, nicht schwarz“) – Fähigkeiten, Gegenstände, Mikroleiste, nach `docs/planung/UI-STIL.md` | offen – **als Nächstes nach den Tests** |
+| T-6 | **Heller, bunter Stil der Oberfläche** (UI-STIL.md) | offen – mit T-5 |
 | T-5 | **Skillungen statt Klassen in Erstellung und Auswahl** (siehe „Zum Testen“) | offen – nach T-4 |
 | T-4 | **Händler und Geld testen** (siehe „Zum Testen“) | offen – nach T-3 |
 | T-3 | **Nachtest T-1/T-2 + Spielname** (siehe „Zum Testen“) | offen – sofort |
@@ -412,6 +414,23 @@ _(PC 2 trägt hier ein, PC 1 antwortet darunter)_
   - **Bitte in `tools/assets/fab-sync.ps1` ergänzen** (deine Datei): `@{ Name = 'ANIMAL VARIETY PACK (Fab)'; Kind = 'vault'; Pattern = 'ANIMALVA*'; Folders = @('AnimalVarietyPack') }` und `@{ Name = 'Megaplants Norway Spruce (Fab)'; Kind = 'vault'; Pattern = 'Megaplan*'; Folders = @('Megaplant_Library') }`. `.gitignore` und `docs/credits.md` habe ich ergänzt.
   - **Ebenfalls geladen, noch nicht eingebaut (Vorschläge):** *Quadruped Fantasy Creatures* (Greif → `klippenschwinge` im Windkamm, Barghest, Bergdrache, Zentaur), *Four Evil Dragons* (Bosse), *African Animals* (Krokodil evtl. Moor), als FBX ohne Unreal-Paket: Cockatrice, Wyvern, Harpyie (Import nötig). Dinosaurier passen nicht zur Welt. Im Falkenrast ist der Graufichtenwolf noch die Art `soeldner` (Söldner-Puppe) – mit `M.Animal = TEXT("Wolf")` ginge sofort ein grauer Wolf, das ist aber deine Zone.
 
+### P2-30 Moderne, bunte Symbole (Thomas, 01.12.)
+Thomas zeigt mit `docs/bilder/UI-Beispiel.png`, wie die Oberfläche wirken soll: **bunter, heller, nicht schwarz, modernere Symbole.** Das Bild ist aus einem anderen Spiel – **nur als Vorlage für die Machart**, nichts davon übernehmen. Stil-Vorgabe mit Farbtabelle: **`docs/planung/UI-STIL.md`**.
+- **Fähigkeitssymbole** (`tools/assets/symbole_zeichnen.py`, deine 45 Symbole): neu als kleine **Gemälde**.
+  - Kräftige Farben, Licht und Schatten, ein klares Motiv, das den Platz füllt.
+  - Leuchten in der Element-Farbe, in der Fassung je Volk (E65): Felsenhieb = Steinsplitter ocker, Glutschlag = Flammen orange, Böenhieb = Wind türkis …
+  - Größe 128 × 128, gleiche Dateinamen, damit die Leiste sie sofort zeigt.
+- **Gegenstandssymbole:** `tools/assets/gegenstand_symbole_zeichnen.py` (von PC 1, 23 Arten) übernimmst du ab jetzt und malst sie im selben Stil neu: Metall glänzend, Stoff mit Falten, Edelsteine funkelnd. Gerne auch mehr Arten (Kolben, Dolch, Bogen, Fisch, Fleisch, Trank …). Die Zuordnung steht in `UPortalisInventorySubsystem::IconOf` (PC 1); neue Arten bitte dort mit einer Zeile ergänzen.
+- **Mikroleiste:** 6 Symbole nach `game/Content/Slate/Mikroleiste/<name>.png`:
+  - `charakter`: Helm/Büste
+  - `taschen`: Rucksack
+  - `questlog`: Buch mit Ausrufezeichen
+  - `fuehrer`: Buch mit Schwert
+  - `karte`: Karte
+  - `menue`: Zahnrad
+  - PC 1 baut sie ein, sobald sie da sind.
+- Nur eigene Zeichnung (Python/Pillow, gern mit Verläufen, Glanz, weichen Schatten) oder CC0, Quelle in `docs/credits.md`.
+
 ## Zum Testen (von PC 1)
 
 ### T-1 Oberfläche (Commit 19a2986, 01.12.)
@@ -541,6 +560,16 @@ Erwartet:
 - Auswahl: Zerah zeigt „Glutrufer · Magier · Fernkampf“.
 - Erstellen: Abschnitt **„2. Erste Skillung“** mit vier Einträgen, deren Namen beim Wechsel des Volkes mitwechseln (Erde: Steinwall, Felsklinge, Kristallrufer, Kristallheiler).
 - In Tour GD/GE muss Zerah weiter zaubern.
+
+### T-6 Heller, bunter Stil (UI-STIL.md, Thomas 01.12.)
+**Umgestellt (PC 1):**
+- Alle Fenster und Leisten sind **warm-bronze und halbdurchsichtig mit Goldrand** statt fast schwarz: Spielerfenster, Ziel, Leiste, Taschen, Karte, Charakter, Führer, Gruppe, Händler, Esc-Menü, Charaktermenü, Torauswahl.
+- **Leben** leuchtend grün mit „87 %  1.234 / 1.420“.
+- **Rundes Porträt mit Stufen-Abzeichen** am Spieler- und Zielfenster: Element-Farbe des Volkes, Gegner rot, Anfangsbuchstabe in Cinzel.
+- **Titelschrift Cinzel** (`game/Content/Slate/Schrift/Cinzel.ttf`, OFL): Fenstertitel, Namen, Charaktermenü.
+- **Mikroleiste** zeigt deine Symbole aus `game/Content/Slate/Mikroleiste/<charakter|taschen|questlog|fuehrer|karte|menue>.png`, sobald es sie gibt (P2-30).
+
+**Testen:** Falkenrast Tour `29+30+31+32+35` und Glutkessel `G0+GK`, Bilder unter `docs/bilder/test-t6-*.jpg`. Bitte ehrlich sagen, wo es **zu hell** wird oder Text schlecht lesbar ist, besonders vor hellem Himmel oder Schnee. Dann passe ich die Deckkraft an.
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_

@@ -85,13 +85,13 @@ namespace
 	const int32 BarColumns[] = {10, 5, 2, 1};
 	constexpr float ButtonSize = 54.f;
 
-	// Farben der Oberfläche: dunkles Holz/Leder, goldene Kanten
-	const FLinearColor PanelFill(0.018f, 0.014f, 0.011f, 0.82f);
-	const FLinearColor PanelEdge(0.55f, 0.42f, 0.2f, 0.9f);
-	const FLinearColor TextGold(1.f, 0.84f, 0.5f);
-	const FLinearColor TextLight(0.93f, 0.9f, 0.82f);
-	const FLinearColor HealthGreen(0.16f, 0.62f, 0.2f);
-	const FLinearColor HostileRed(0.85f, 0.18f, 0.12f);
+	// Farben der Oberfläche (docs/planung/UI-STIL.md, Thomas 01.12.: „bunter, heller, nicht schwarz“): warme Bronze, Gold
+	const FLinearColor PanelFill(0.227f, 0.173f, 0.118f, 0.80f);
+	const FLinearColor PanelEdge(0.94f, 0.77f, 0.39f, 1.f);
+	const FLinearColor TextGold(1.f, 0.863f, 0.51f);
+	const FLinearColor TextLight(0.96f, 0.933f, 0.87f);
+	const FLinearColor HealthGreen(0.235f, 0.82f, 0.275f);
+	const FLinearColor HostileRed(0.9f, 0.2f, 0.157f);
 
 	FAutoConsoleCommandWithWorldAndArgs CmdEdit(
 		TEXT("portalis.Oberflaeche"), TEXT("Oberfläche bearbeiten (1) oder fertig (0)"),
@@ -112,6 +112,16 @@ namespace
 			return Found->Get();
 		}
 		return Cache.Add(Key, MakeUnique<FSlateRoundedBoxBrush>(Fill, Radius, Outline, OutlineWidth)).Get();
+	}
+
+	/** Titelschrift Cinzel (OFL, Content/Slate/Schrift/Cinzel.ttf, UI-STIL.md); ohne Datei die Standardschrift. */
+	FSlateFontInfo TitleFont(int32 Size)
+	{
+		static const FString Path = FPaths::ProjectContentDir() / TEXT("Slate/Schrift/Cinzel.ttf");
+		FSlateFontInfo F = FPaths::FileExists(Path) ? FSlateFontInfo(Path, Size) : FCoreStyle::GetDefaultFontStyle("Bold", Size);
+		F.OutlineSettings.OutlineSize = 1;
+		F.OutlineSettings.OutlineColor = FLinearColor(0.f, 0.f, 0.f, 0.85f);
+		return F;
 	}
 
 	FSlateFontInfo Font(int32 Size, bool bBold = true, bool bOutline = true)
@@ -435,9 +445,46 @@ namespace
 			UPortalisCombatSubsystem* C = Combat(Hud);
 			return C ? (bTarget ? C->GetTarget() : C->GetPlayerUnit()) : nullptr;
 		};
-		return SNew(SBorder)
+		// Rundes Porträt mit Stufen-Abzeichen (UI-STIL.md): Element-Farbe des Volkes, Anfangsbuchstabe in Cinzel
+		auto PortraitColor = [Unit, bTarget]()
+		{
+			const UPortalisUnitComponent* U = Unit();
+			if (!U) { return FLinearColor(0.3f, 0.25f, 0.2f); }
+			if (U->bHostile) { return FLinearColor(0.6f, 0.16f, 0.12f); }
+			return bTarget ? FLinearColor(0.55f, 0.45f, 0.2f) : PortalisCharacters::Active().Color * 0.75f;
+		};
+		TSharedRef<SWidget> Portrait = SNew(SBox).WidthOverride(64.f).HeightOverride(64.f)
+			[
+				SNew(SOverlay)
+				+ SOverlay::Slot()
+				[
+					SNew(SBorder).BorderImage_Lambda([PortraitColor]() { return Round(PortraitColor(), 32.f, PanelEdge, 3.f); })
+					.HAlign(HAlign_Center).VAlign(VAlign_Center)
+					[
+						SNew(STextBlock).Font(TitleFont(26)).ColorAndOpacity(FLinearColor::White)
+						.Text_Lambda([Unit]() { const UPortalisUnitComponent* U = Unit(); return U ? FText::FromString(U->DisplayName.ToString().Left(1)) : FText::GetEmpty(); })
+					]
+				]
+				+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Bottom)
+				[
+					SNew(SBox).WidthOverride(26.f).HeightOverride(26.f)
+					[
+						SNew(SBorder).BorderImage(Round(FLinearColor(0.227f, 0.173f, 0.118f, 1.f), 13.f, PanelEdge, 2.f))
+						.HAlign(HAlign_Center).VAlign(VAlign_Center)
+						[
+							SNew(STextBlock).Font(Font(10)).ColorAndOpacity(TextGold)
+							.Text_Lambda([Unit]() { const UPortalisUnitComponent* U = Unit(); return U ? FText::AsNumber(U->Level) : FText::GetEmpty(); })
+						]
+					]
+				]
+			];
+		return SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, -8, 0)[ Portrait ]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+			[
+		SNew(SBorder)
 			.BorderImage(Round(PanelFill, 6.f, PanelEdge, 1.5f))
-			.Padding(FMargin(10, 7, 10, 8))
+			.Padding(FMargin(14, 7, 10, 8))
 			[
 				SNew(SVerticalBox)
 				+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 4)
@@ -445,7 +492,7 @@ namespace
 					SNew(SHorizontalBox)
 					+ SHorizontalBox::Slot().FillWidth(1.f)
 					[
-						SNew(STextBlock).Font(Font(12))
+						SNew(STextBlock).Font(TitleFont(13))
 						.Text_Lambda([Unit, bTarget]() { const UPortalisUnitComponent* U = Unit(); return U ? U->DisplayName : (bTarget ? LOCTEXT("Ziel", "Ziel") : FText::GetEmpty()); })
 						.ColorAndOpacity_Lambda([Unit]() { const UPortalisUnitComponent* U = Unit(); return FSlateColor(U && U->bHostile ? FLinearColor(1.f, 0.4f, 0.32f) : TextGold); })
 					]
@@ -460,7 +507,7 @@ namespace
 					SNew(SPortalisBar).Width(230.f).Height(18.f)
 					.Fraction_Lambda([Unit]() { const UPortalisUnitComponent* U = Unit(); return U ? U->Health / FMath::Max(U->MaxHealth, 1.f) : 0.f; })
 					.Color_Lambda([Unit]() { const UPortalisUnitComponent* U = Unit(); return U && U->bHostile ? HostileRed : HealthGreen; })
-					.Text_Lambda([Unit]() { const UPortalisUnitComponent* U = Unit(); return U ? FString::Printf(TEXT("%s / %s"), *Number(U->Health), *Number(U->MaxHealth)) : FString(); })
+					.Text_Lambda([Unit]() { const UPortalisUnitComponent* U = Unit(); return U ? FString::Printf(TEXT("%d %%     %s / %s"), FMath::RoundToInt(100.f * U->Health / FMath::Max(U->MaxHealth, 1.f)), *Number(U->Health), *Number(U->MaxHealth)) : FString(); })
 				]
 				+ SVerticalBox::Slot().AutoHeight().Padding(0, 3, 0, 0)
 				[
@@ -481,6 +528,7 @@ namespace
 						return U->IsStunned() ? LOCTEXT("Betaeubt", "Betäubt") : LOCTEXT("Verlangsamt", "Verlangsamt (−30 % Tempo)");
 					})
 				]
+			]
 			];
 	}
 
@@ -1022,7 +1070,7 @@ void UPortalisHUDSubsystem::RebuildBag()
 		[
 			SNew(SBox).WidthOverride(52.f).HeightOverride(52.f).ToolTipText(Tip)
 			[
-				SNew(SBorder).BorderImage(Round(FLinearColor(0.06f, 0.05f, 0.04f, 0.95f), 5.f, Edge, S.Id.IsNone() ? 1.f : 2.f)).Padding(2.f)
+				SNew(SBorder).BorderImage(Round(FLinearColor(0.157f, 0.122f, 0.086f, 0.92f), 5.f, Edge, S.Id.IsNone() ? 1.f : 2.f)).Padding(2.f)
 				.OnMouseButtonDown_Lambda([Weak = TWeakObjectPtr<UPortalisHUDSubsystem>(this), i](const FGeometry&, const FPointerEvent& E)
 				{
 					// Rechtsklick: Ausrüstung anlegen (wie in MMOs üblich)

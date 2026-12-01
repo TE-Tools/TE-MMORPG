@@ -534,7 +534,7 @@ void APortalisPortalNpc::ShowChoice()
 		[
 			SNew(SBox).WidthOverride(330.f)
 			[
-				SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(FLinearColor(0.03f, 0.025f, 0.02f, 0.9f)).Padding(18)
+				SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(FLinearColor(0.227f, 0.173f, 0.118f, 0.92f)).Padding(18)
 				[
 					List
 				]

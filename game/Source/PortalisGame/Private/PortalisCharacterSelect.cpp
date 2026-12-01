@@ -35,12 +35,22 @@ namespace
 {
 	const FLinearColor Gold(0.95f, 0.8f, 0.45f);
 	const FLinearColor TextCol(0.92f, 0.88f, 0.8f);
-	const FLinearColor Dim(0.6f, 0.57f, 0.52f);
-	const FLinearColor PanelCol(0.05f, 0.045f, 0.04f, 0.94f);
+	const FLinearColor Dim(0.784f, 0.725f, 0.627f);
+	const FLinearColor PanelCol(0.227f, 0.173f, 0.118f, 0.88f);   // UI-STIL.md
 
 	// Gestalten je Geschlecht (Figuren des Game Animation Sample, portalis.Figur-Namen)
 	const TCHAR* FemaleLooks[] = { TEXT("Echo"), TEXT("Quinn") };
 	const TCHAR* MaleLooks[] = { TEXT("Twinblast"), TEXT("Kellan") };
+
+	/** Titelschrift Cinzel (OFL, Content/Slate/Schrift/Cinzel.ttf, UI-STIL.md); ohne Datei die Standardschrift. */
+	FSlateFontInfo TitleFont(int32 Size)
+	{
+		static const FString Path = FPaths::ProjectContentDir() / TEXT("Slate/Schrift/Cinzel.ttf");
+		FSlateFontInfo F = FPaths::FileExists(Path) ? FSlateFontInfo(Path, Size) : FCoreStyle::GetDefaultFontStyle("Bold", Size);
+		F.OutlineSettings.OutlineSize = 1;
+		F.OutlineSettings.OutlineColor = FLinearColor(0.f, 0.f, 0.f, 0.85f);
+		return F;
+	}
 
 	FSlateFontInfo SelFont(int32 Size, bool bBold = true)
 	{
@@ -162,7 +172,7 @@ void UPortalisCharacterSelectSubsystem::Show(bool bCreatePage)
 		Icon = SNew(SBox).WidthOverride(56.f).HeightOverride(56.f)[ SNew(SImage).Image(B.Get()) ];
 	}
 	Widget = SNew(SBorder)
-		.BorderImage(Box(FLinearColor(0.f, 0.f, 0.f, 0.78f), 0.f))
+		.BorderImage(Box(FLinearColor(0.12f, 0.085f, 0.05f, 0.55f), 0.f))
 		.HAlign(HAlign_Center)
 		.VAlign(VAlign_Center)
 		[
@@ -172,7 +182,7 @@ void UPortalisCharacterSelectSubsystem::Show(bool bCreatePage)
 				SNew(SHorizontalBox)
 				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 12, 0)[ Icon ]
 				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
-				[ SNew(STextBlock).Font(SelFont(22)).ColorAndOpacity(Gold).Text(LOCTEXT("Spielname", "Portalis – Way of Elements")) ]
+				[ SNew(STextBlock).Font(TitleFont(24)).ColorAndOpacity(Gold).Text(LOCTEXT("Spielname", "Portalis – Way of Elements")) ]
 			]
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[ Page.ToSharedRef() ]
 		];
@@ -285,7 +295,7 @@ TSharedRef<SWidget> UPortalisCharacterSelectSubsystem::BuildSelect()
 			})
 			[
 				SNew(SBorder)
-				.BorderImage(Box(bSel ? FLinearColor(0.16f, 0.12f, 0.06f, 0.95f) : FLinearColor(0.08f, 0.07f, 0.06f, 0.9f), 6.f, bSel ? Gold : C.Color * 0.6f, bSel ? 2.f : 1.f))
+				.BorderImage(Box(bSel ? FLinearColor(0.42f, 0.30f, 0.13f, 0.95f) : FLinearColor(0.157f, 0.122f, 0.086f, 0.92f), 6.f, bSel ? Gold : C.Color * 0.6f, bSel ? 2.f : 1.f))
 				.Padding(FMargin(12, 8))
 				[
 					SNew(SHorizontalBox)
@@ -424,18 +434,18 @@ TSharedRef<SWidget> UPortalisCharacterSelectSubsystem::BuildSelect()
 
 	return SNew(SVerticalBox)
 		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 0, 0, 20)
-		[ SNew(STextBlock).Font(SelFont(34)).ColorAndOpacity(Gold).Text(LOCTEXT("TitelAuswahl", "Charakterauswahl")) ]
+		[ SNew(STextBlock).Font(TitleFont(34)).ColorAndOpacity(Gold).Text(LOCTEXT("TitelAuswahl", "Charakterauswahl")) ]
 		+ SVerticalBox::Slot().AutoHeight()
 		[
 			SNew(SHorizontalBox)
 			+ SHorizontalBox::Slot().AutoWidth()
 			[
-				SNew(SBorder).BorderImage(Box(PanelCol, 10.f, Gold * 0.5f, 1.f)).Padding(14.f)
+				SNew(SBorder).BorderImage(Box(PanelCol, 10.f, Gold, 1.5f)).Padding(14.f)
 				[ SNew(SBox).WidthOverride(380.f).HeightOverride(640.f)[ Left ] ]
 			]
 			+ SHorizontalBox::Slot().AutoWidth().Padding(20, 0, 0, 0)
 			[
-				SNew(SBorder).BorderImage(Box(PanelCol, 10.f, Gold * 0.5f, 1.f)).Padding(14.f)
+				SNew(SBorder).BorderImage(Box(PanelCol, 10.f, Gold, 1.5f)).Padding(14.f)
 				[ SNew(SBox).WidthOverride(700.f).HeightOverride(640.f)[ Right ] ]
 			]
 		];
@@ -511,7 +521,7 @@ TSharedRef<SWidget> UPortalisCharacterSelectSubsystem::BuildCreate()
 			SNew(SButton).ButtonStyle(FCoreStyle::Get(), "NoBorder")
 			.OnClicked_Lambda([Weak, Id]() { if (Weak.IsValid()) { Weak->ChoosePeople(Id); Weak->Rebuild(); } return FReply::Handled(); })
 			[
-				SNew(SBorder).BorderImage(Box(FLinearColor(0.08f, 0.07f, 0.06f, 0.95f), 8.f, bSel ? Gold : Q.Color * 0.6f, bSel ? 3.f : 1.f)).Padding(6.f)
+				SNew(SBorder).BorderImage(Box(FLinearColor(0.157f, 0.122f, 0.086f, 0.92f), 8.f, bSel ? Gold : Q.Color * 0.6f, bSel ? 3.f : 1.f)).Padding(6.f)
 				[
 					SNew(SBox).WidthOverride(196.f)
 					[
@@ -548,7 +558,7 @@ TSharedRef<SWidget> UPortalisCharacterSelectSubsystem::BuildCreate()
 				SNew(SButton).ButtonStyle(FCoreStyle::Get(), "NoBorder")
 				.OnClicked_Lambda([Weak, CId]() { if (Weak.IsValid()) { Weak->NewClass = CId; Weak->CreateError = FText::GetEmpty(); Weak->Rebuild(); } return FReply::Handled(); })
 				[
-					SNew(SBorder).BorderImage(Box(bSel ? FLinearColor(0.16f, 0.12f, 0.06f, 0.95f) : FLinearColor(0.08f, 0.07f, 0.06f, 0.9f), 6.f, bSel ? Gold : FLinearColor(0.3f, 0.26f, 0.2f), bSel ? 2.f : 1.f))
+					SNew(SBorder).BorderImage(Box(bSel ? FLinearColor(0.42f, 0.30f, 0.13f, 0.95f) : FLinearColor(0.157f, 0.122f, 0.086f, 0.92f), 6.f, bSel ? Gold : FLinearColor(0.667f, 0.47f, 0.235f, 1.f), bSel ? 2.f : 1.f))
 					.Padding(FMargin(12, 7))
 					[
 						SNew(SVerticalBox)
@@ -632,13 +642,13 @@ TSharedRef<SWidget> UPortalisCharacterSelectSubsystem::BuildCreate()
 		];
 
 	const bool bHasChars = PortalisCharacters::All().Num() > 0;
-	return SNew(SBorder).BorderImage(Box(PanelCol, 10.f, Gold * 0.5f, 1.f)).Padding(22.f)
+	return SNew(SBorder).BorderImage(Box(PanelCol, 10.f, Gold, 1.5f)).Padding(22.f)
 		[
 			SNew(SBox).WidthOverride(1100.f)
 			[
 				SNew(SVerticalBox)
 				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
-				[ SNew(STextBlock).Font(SelFont(30)).ColorAndOpacity(Gold).Text(LOCTEXT("TitelNeu", "Neuen Charakter erstellen")) ]
+				[ SNew(STextBlock).Font(TitleFont(30)).ColorAndOpacity(Gold).Text(LOCTEXT("TitelNeu", "Neuen Charakter erstellen")) ]
 				+ SVerticalBox::Slot().AutoHeight()[ Heading(LOCTEXT("Schritt1", "1.  Volk und Element")) ]
 				+ SVerticalBox::Slot().AutoHeight()[ PeopleRow ]
 				+ SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)
