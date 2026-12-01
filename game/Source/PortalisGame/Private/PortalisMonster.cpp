@@ -59,6 +59,15 @@ namespace
 	};
 #undef PORTALIS_AVP
 #undef PORTALIS_QUAT
+	// Fab „Quadruped Fantasy Creatures“ (nicht im Repo): Greif, Bergdrache, Barghest
+	const FAnimalSet FantasySets[] = {
+		{ TEXT("Griffon"), TEXT("/Game/QuadrapedCreatures/Griffon/Meshes/SK_Griffon"), TEXT("/Game/QuadrapedCreatures/Griffon/Animations/ANIM_Griffon_"),
+			TEXT("Idle"), TEXT("Walk"), TEXT("Gallop"), TEXT("BiteAttack"), TEXT("GetHit1"), TEXT("Death"), 1.f },
+		{ TEXT("Dragon"), TEXT("/Game/QuadrapedCreatures/MountainDragon/Meshes/SK_MOUNTAIN_DRAGON"), TEXT("/Game/QuadrapedCreatures/MountainDragon/Animations/ANIM_MOUNTAIN_DRAGON_"),
+			TEXT("idleBreathe"), TEXT("walk"), TEXT("run"), TEXT("bite"), TEXT("getHitFront"), TEXT("death"), 1.f },
+		{ TEXT("Barghest"), TEXT("/Game/QuadrapedCreatures/Barghest/Meshes/SK_BARGHEST"), TEXT("/Game/QuadrapedCreatures/Barghest/Animations/BARGHEST_"),
+			TEXT("idleBreathe"), TEXT("walk"), TEXT("run"), TEXT("biteAggressive"), TEXT("getHitNormal"), TEXT("deathNormal"), 1.f },
+	};
 
 	template <class T>
 	T* LoadByPath(const FString& Path)
@@ -177,11 +186,13 @@ namespace
 		}
 		{
 			// spaltenwurm (St. 6–8, revierhaft): blasse Wesen, die sich durch das Gletschereis schmelzen
-			FPortalisMonsterType M = ByRule(TEXT("spaltenwurm"), LOCTEXT("Spaltenwurm", "Spaltenwurm"), 7, 1.1f, 1.f);
+			// Windkamm (P2-23): Klippenschwinge – Greif aus „Quadruped Fantasy Creatures“ (Kennung bleibt bis zur Datenumstellung)
+			FPortalisMonsterType M = ByRule(TEXT("spaltenwurm"), LOCTEXT("Klippenschwinge", "Klippenschwinge"), 7, 1.1f, 1.f);
 			M.AttackInterval = 2.4f; M.AggroRadius = 600.f; M.Roam = 4000.f;
 			M.Scale = 0.95f; M.WalkSpeed = 110.f; M.RunSpeed = 360.f;
 			// Windkamm (P2-23): bis zur Klippenschwinge (Raubvogel, Greif aus „Quadruped Fantasy Creatures“) felsfarbene Gestalten am alten Gletscherhang
 			M.MaterialPath = FrostSkin; M.Glow = 2.f; M.CrackColor = FLinearColor(0.9f, 0.75f, 0.45f); M.SkinColor = FLinearColor(0.36f, 0.32f, 0.27f);
+			M.Animal = TEXT("Griffon"); M.WalkSpeed = 150.f; M.RunSpeed = 520.f;
 			T.Add(M);
 		}
 		{
@@ -211,6 +222,7 @@ namespace
 			M.Scale = 2.3f; M.WalkSpeed = 90.f; M.RunSpeed = 320.f;
 			M.MaterialPath = FrostSkin; M.Glow = 3.f; M.CrackColor = FLinearColor(1.f, 0.5f, 0.4f); M.SkinColor = FLinearColor(0.72f, 0.68f, 0.64f);
 			M.Xp = 600;
+			M.Animal = TEXT("Dragon"); M.Scale = 1.f;   // Bergdrache aus „Quadruped Fantasy Creatures“ als erster Boss
 			T.Add(M);
 		}
 		{
@@ -274,7 +286,52 @@ namespace
 			M.MaterialPath = FrostSkin; M.Glow = 3.f; M.CrackColor = FLinearColor(0.6f, 0.9f, 0.3f); M.SkinColor = FLinearColor(0.17f, 0.15f, 0.11f);
 			T.Add(M);
 		}
+		// --- Falkenrast/Graufichtenwald: weitere Arten aus content-data/creatures (Thomas 01.12.: „mehr Monster“) ---
+		{
+			FPortalisMonsterType M = ByRule(TEXT("reh"), LOCTEXT("Reh", "Reh"), 1, 0.8f, 0.5f);   // scheu: wehrt sich nur
+			M.AggroRadius = 0.f; M.Roam = 9000.f; M.WalkSpeed = 150.f; M.RunSpeed = 600.f; M.Animal = TEXT("Doe");
+			T.Add(M);
+		}
+		{
+			FPortalisMonsterType M = ByRule(TEXT("keiler"), LOCTEXT("Keiler", "Graufichtenkeiler"), 3, 1.2f, 1.f);
+			M.AttackInterval = 2.2f; M.AggroRadius = 500.f; M.Roam = 7000.f; M.WalkSpeed = 120.f; M.RunSpeed = 480.f;
+			M.Animal = TEXT("Pig"); M.AnimalSkin = TEXT("Dirty"); M.Scale = 1.2f;   // M_Pig → M_PigDirty: borstig, dunkel
+			T.Add(M);
+		}
+		{
+			FPortalisMonsterType M = ByRule(TEXT("graufichtenwolf"), LOCTEXT("GFWolf", "Graufichtenwolf"), 3, 1.f, 1.f);
+			M.AttackInterval = 2.0f; M.AggroRadius = 800.f; M.Roam = 9000.f; M.WalkSpeed = 170.f; M.RunSpeed = 520.f;
+			M.Animal = TEXT("Wolf");
+			T.Add(M);
+		}
+		{
+			FPortalisMonsterType M = ByRule(TEXT("schimmerwolf"), LOCTEXT("Schimmerwolf", "Schimmerwolf"), 5, 1.05f, 1.05f);
+			M.AttackInterval = 1.8f; M.AggroRadius = 1100.f; M.Roam = 8000.f; M.WalkSpeed = 180.f; M.RunSpeed = 560.f;
+			M.Animal = TEXT("Wolf"); M.AnimalSkin = TEXT("Dark"); M.Scale = 1.1f;   // dunkles Fell, blaues Schimmern als Licht
+			M.LightIntensity = 600.f; M.CrackColor = FLinearColor(0.3f, 0.55f, 1.f);
+			T.Add(M);
+		}
+		{
+			FPortalisMonsterType M = ByRule(TEXT("wegelagerer"), LOCTEXT("Wegelagerer", "Wegelagerer"), 5, 1.1f, 1.f);
+			M.AttackInterval = 2.0f; M.AggroRadius = 1100.f; M.Roam = 6000.f;
+			M.LookClass = TEXT("/Game/MetaHumans/Kellan/BP_Kellan.BP_Kellan_C");
+			T.Add(M);
+		}
+		{
+			// risskriecher: Wesen der Anderen Seite aus den Rissen – dämonischer Hund (Barghest)
+			FPortalisMonsterType M = ByRule(TEXT("risskriecher"), LOCTEXT("Risskriecher", "Risskriecher"), 7, 1.1f, 1.05f);
+			M.AttackInterval = 1.9f; M.AggroRadius = 1200.f; M.Roam = 6000.f; M.WalkSpeed = 160.f; M.RunSpeed = 540.f;
+			M.Animal = TEXT("Barghest");
+			M.LightIntensity = 900.f; M.CrackColor = FLinearColor(0.55f, 0.3f, 1.f);
+			T.Add(M);
+		}
 		// Test-Arten für den Stilvergleich (-PortalisTierVergleich): je Tiermodell ein friedliches Tier „tier-<Kürzel>“
+		for (const FAnimalSet& A : FantasySets)
+		{
+			FPortalisMonsterType M = ByRule(*FString::Printf(TEXT("tier-%s"), A.Key).ToLower(), FText::FromString(A.Key), 1, 1.f, 1.f);
+			M.AggroRadius = 0.f; M.Roam = 300.f; M.Animal = A.Key;
+			T.Add(M);
+		}
 		for (const FAnimalSet& A : AnimalSets)
 		{
 			FPortalisMonsterType M = ByRule(*FString::Printf(TEXT("tier-%s"), A.Key).ToLower(), FText::FromString(A.Key), 1, 1.f, 1.f);
@@ -413,6 +470,13 @@ bool APortalisMonster::SetupAnimal()
 			S = &A;
 		}
 	}
+	for (const FAnimalSet& A : FantasySets)
+	{
+		if (FCString::Stricmp(A.Key, Type->Animal) == 0)
+		{
+			S = &A;
+		}
+	}
 	USkeletalMesh* Mesh = S ? LoadByPath<USkeletalMesh>(S->Mesh) : nullptr;
 	if (!Mesh)
 	{
@@ -448,6 +512,18 @@ bool APortalisMonster::SetupAnimal()
 	SetActorLocation(GetActorLocation() - Drop);
 	HomeLocation -= Drop;
 
+	if (Type->LightIntensity > 0.f)
+	{
+		// Schimmern (Schimmerwolf, Risskriecher): schwaches farbiges Licht am Körper
+		UPointLightComponent* L = NewObject<UPointLightComponent>(this);
+		L->SetupAttachment(Driver);
+		L->SetRelativeLocation(FVector(0, 0, MeshHeight * 0.6f / FMath::Max(0.01f, S->MeshScale)));
+		L->SetIntensity(Type->LightIntensity);
+		L->SetAttenuationRadius(320.f);
+		L->SetLightColor(Type->CrackColor);
+		L->SetCastShadows(false);
+		L->RegisterComponent();
+	}
 	IdleAnim = AnimalAnim(*S, S->Idle);
 	WalkAnim = AnimalAnim(*S, S->Walk);
 	RunAnim = AnimalAnim(*S, S->Run);

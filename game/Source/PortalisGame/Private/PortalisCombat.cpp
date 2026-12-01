@@ -57,6 +57,41 @@ namespace
 		return FString::Printf(TEXT("/Game/Portalis/Animationen/Schwert/AM_%s.AM_%s"), Name, Name);
 	}
 
+	// Test: Schwerthieb an einer Stelle anhalten, um Haltung und Bewegung von der Seite zu prüfen (Tour 36_hieb_*)
+	FAutoConsoleCommandWithWorldAndArgs CmdPose(TEXT("portalis.Hiebpose"),
+		TEXT("portalis.Hiebpose <Hieb_Seite|Hieb_Hoch|…> <Anteil 0–1>: Hieb abspielen und an dieser Stelle anhalten; ohne Angabe weiterlaufen lassen"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			const APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+			const APawn* P = PC ? PC->GetPawn() : nullptr;
+			if (!P)
+			{
+				return;
+			}
+			TArray<USkeletalMeshComponent*> Meshes;
+			P->GetComponents(Meshes);
+			UAnimMontage* M = Args.Num() > 0 ? LoadObject<UAnimMontage>(nullptr, *SwordMontage(*Args[0])) : nullptr;
+			for (USkeletalMeshComponent* Mesh : Meshes)
+			{
+				UAnimInstance* A = Mesh->GetAnimInstance();
+				if (!A)
+				{
+					continue;   // die Bewegung kommt von der (unsichtbaren) Steuerfigur, die sichtbare folgt ihr
+				}
+				if (!M)
+				{
+					A->Montage_Resume(nullptr);
+					continue;
+				}
+				if (A->Montage_Play(M, 1.f) > 0.f)
+				{
+					A->Montage_SetPosition(M, M->GetPlayLength() * FMath::Clamp(Args.Num() > 1 ? FCString::Atof(*Args[1]) : 0.5f, 0.f, 0.99f));
+					A->Montage_Pause(M);
+					UE_LOG(LogPortalis, Display, TEXT("[Schwert] Pose %s bei %s an %s"), *Args[0], Args.Num() > 1 ? *Args[1] : TEXT("0.5"), *Mesh->GetName());
+				}
+			}
+		}));
+
 	FName WeaponHandSocket(const USkeletalMeshComponent* Body)
 	{
 		return Body->DoesSocketExist(TEXT("weapon_r")) ? FName(TEXT("weapon_r")) : FName(TEXT("hand_r"));
@@ -707,7 +742,7 @@ void UPortalisCombatSubsystem::Tick(float DeltaTime)
 	{
 		// Ruhe: Klinge nach vorn (Haltung aus portalis.WaffeDrehung); beim Schlag in Stoßrichtung drehen
 		TArray<FString> R;
-		CVarWeaponRot.GetValueOnGameThread().ParseIntoArray(R, TEXT(","));
+		CVarWeaponRot.GetValueOnGameThread().Replace(TEXT(","), TEXT(" ")).ParseIntoArrayWS(R);   // Kommas oder Leerzeichen (ExecCmds trennt an Kommas)
 		const FRotator Idle = R.Num() == 3 ? FRotator(FCString::Atof(*R[0]), FCString::Atof(*R[1]), FCString::Atof(*R[2])) : FRotator(0, 0, 90);
 		USkeletalMeshComponent* Body = Cast<USkeletalMeshComponent>(W->GetAttachParent());
 		const UAnimInstance* Anim = Body ? Body->GetAnimInstance() : nullptr;

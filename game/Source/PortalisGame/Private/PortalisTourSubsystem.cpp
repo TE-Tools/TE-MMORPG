@@ -87,6 +87,11 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		{TEXT("34_namensschilder_ziel"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 		{TEXT("35_ausruestung"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 		{TEXT("28_tor_frostkamm"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
+		{TEXT("36_hieb_a"), FVector(40, 260, 110), FRotator::ZeroRotator, true, 10.0f},   // Schwerthieb von der Seite (PC 2)
+		{TEXT("36_hieb_b"), FVector(40, 260, 110), FRotator::ZeroRotator, true, 10.0f},
+		{TEXT("36_hieb_c"), FVector(40, 260, 110), FRotator::ZeroRotator, true, 10.0f},
+		{TEXT("36_hieb_d"), FVector(40, 260, 110), FRotator::ZeroRotator, true, 10.0f},
+		{TEXT("36_hieb_e"), FVector(40, 260, 110), FRotator::ZeroRotator, true, 10.0f},
 	};
 	if (InWorld.GetMapName().Contains(TEXT("Glutkessel")))
 	{
@@ -272,6 +277,12 @@ void UPortalisTourSubsystem::BeginShot()
 	UPortalisWindowsSubsystem::SetGuideOpen(Shot.Name.StartsWith(TEXT("31_")));
 	GEngine->Exec(World, Shot.Name.StartsWith(TEXT("32_")) ? TEXT("portalis.TestGruppe") : TEXT("portalis.TestGruppe 0"));
 	if (Shot.Name.StartsWith(TEXT("33_"))) { GEngine->Exec(World, TEXT("portalis.Fuehrer 1")); }
+	if (Shot.Name.StartsWith(TEXT("36_hieb_")))
+	{
+		// Schwerthieb von der Seite in fünf Stellungen (a = 10 % … e = 90 %), Thomas 01.12.: „Schwertangriff sieht schlecht aus“
+		const int32 Step = FMath::Clamp(int32(Shot.Name[Shot.Name.Len() - 1] - TEXT('a')), 0, 4);
+		GEngine->Exec(World, *FString::Printf(TEXT("portalis.Hiebpose Hieb_Seite %.2f"), 0.1f + 0.2f * Step));
+	}
 	if (Shot.Name.StartsWith(TEXT("FQ")) && Shot.Name.Len() > 2 && FChar::IsDigit(Shot.Name[2]) && Shot.Name[2] != TEXT('0'))
 	{
 		GEngine->Exec(World, *FString::Printf(TEXT("portalis.QuestTest %c"), Shot.Name[2]));   // Questsystem-Test (P2-19)

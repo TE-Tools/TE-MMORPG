@@ -124,6 +124,18 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			Natur.Rim = FLinearColor(0.5f, 0.95f, 0.45f);
 			Elwine->AddTarget(Natur);
 		}
+		// Weitere Arten rund um Falkenrast (Thomas 01.12.: „mehr Monster“; PC 2) – Stufen steigen mit der Entfernung vom Dorf.
+		// Die Lager aus content-data/spawns (Zone graufichtenwald) liegen in einem größeren Plan als die gebaute Karte,
+		// deshalb hier auf die Karte verteilt (Meter, Dorfmitte ≈ (23, 28)).
+		if (bMonsters)
+		{
+			Camp(TEXT("reh"), FVector2D(180.f, 120.f), 5, 3000.f);                 // Wiesen östlich, St. 1 (scheu)
+			Camp(TEXT("keiler"), FVector2D(330.f, -120.f), 5, 2500.f);             // Felder am Waldrand, St. 3
+			Camp(TEXT("graufichtenwolf"), FVector2D(-260.f, 380.f), 4, 2200.f);    // Wald im Nordwesten, St. 3
+			Camp(TEXT("schimmerwolf"), FVector2D(520.f, 150.f), 4, 2200.f);        // weiter draußen, St. 5
+			Camp(TEXT("wegelagerer"), FVector2D(-430.f, -60.f), 4, 1800.f);        // Hohlweg im Westen, St. 5
+			Camp(TEXT("risskriecher"), FVector2D(620.f, -480.f), 4, 2000.f);       // Risse am Ruinenrand, St. 7
+		}
 	}
 	else if (Map.EndsWith(TEXT("Glutkessel")))
 	{
@@ -235,12 +247,18 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 
 	// Stilvergleich der Tiermodelle (P2-26): -PortalisTierVergleich stellt je Modell ein Tier in eine Reihe 15 m vor den Start
 	// (realistisch = Animal Variety Pack, Q… = Quaternius); Bild mit Tour-Aufnahme „V1_tiervergleich“
-	if (FParse::Param(FCommandLine::Get(), TEXT("PortalisTierVergleich")))
+	if (FString(FCommandLine::Get()).Contains(TEXT("-PortalisTierVergleich")))
 	{
-		const TCHAR* Keys[] = { TEXT("wolf"), TEXT("qwolf"), TEXT("fox"), TEXT("qfox"), TEXT("stag"), TEXT("qstag"), TEXT("doe"), TEXT("qdeer"), TEXT("pig"), TEXT("qbull"), TEXT("qhusky") };
-		for (int32 i = 0; i < UE_ARRAY_COUNT(Keys); ++i)
+		// -PortalisTierVergleich=fantasy: Greif, Drache, Barghest neben Wolf und Hirsch (Größe prüfen)
+		FString Which;
+		FParse::Value(FCommandLine::Get(), TEXT("PortalisTierVergleich="), Which);
+		const TArray<const TCHAR*> Keys = Which == TEXT("fantasy")
+			? TArray<const TCHAR*>{ TEXT("wolf"), TEXT("barghest"), TEXT("stag"), TEXT("griffon"), TEXT("dragon") }
+			: TArray<const TCHAR*>{ TEXT("wolf"), TEXT("qwolf"), TEXT("fox"), TEXT("qfox"), TEXT("stag"), TEXT("qstag"), TEXT("doe"), TEXT("qdeer"), TEXT("pig"), TEXT("qbull"), TEXT("qhusky") };
+		const float Gap = Which == TEXT("fantasy") ? 600.f : 320.f;
+		for (int32 i = 0; i < Keys.Num(); ++i)
 		{
-			const FVector P = Start + FVector((i - 5) * 320.f, 1500.f, 0.f);
+			const FVector P = Start + FVector((i - (Keys.Num() - 1) * 0.5f) * Gap, Which == TEXT("fantasy") ? 2200.f : 1500.f, 0.f);
 			Camp(FName(FString(TEXT("tier-")) + Keys[i]), FVector2D(P.X / 100.f, P.Y / 100.f), 1, 0.f);
 		}
 	}
