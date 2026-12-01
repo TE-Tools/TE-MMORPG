@@ -17,6 +17,15 @@ die Glutkessel-Häuser sind noch einfache Formen; Dampf über den Quellen fehlt 
 **Weltkarte auf M**, **Charakterauswahl beim Start** (Erde-Kriegerin Ilka, Feuer-Glutruferin Zerah; Frost/Natur vorbereitet; `PortalisCharacters.cpp`, `PortalisCharacterSelect.cpp`),
 **Glutruferin** (Fernkampf: Lichtschlag, Glutwort, Lichtlanze, Strahl des Urteils, Zauberleiste, Funken, Mana; `PortalisFireCombat.cpp`).
 
+**Für später vorgemerkt (Thomas, 01.12.: „festhalten“):**
+- **Türen und betretbare Häuser (E25):**
+  - **Bedienung:** Türen öffnen sich mit **Rechtsklick**, wie das Ansprechen von Figuren. Keine eigene Taste, denn E und Q sind seitliches Laufen (E38).
+  - **Mauszeiger:** Über einer Tür wird er zur Hand.
+  - **Die Tür** schwingt auf und schließt nach einigen Sekunden von selbst.
+  - **Innenräume ohne Ladezeit:** zuerst Gasthaus und Schmiede in Falkenrast, dann je ein Haus in Asharra, Velmhir und Lethwyn. Große Anlagen wie Keller oder Burgen dürfen eigene Instanzen sein.
+  - **Einrichtung:** Tische, Bänke, Fässer, Feuerstelle und Licht aus dem ElderboomVillage-Paket.
+  - **Stand heute:** Alle Häuser sind nur Außenhüllen, keine Tür lässt sich öffnen.
+
 **Für später vorgemerkt (Thomas, 30.11.):**
 - **Feuergestalt mit mehr Feuer:** Die Ezhari sollen nicht nur „Lavahaut“ haben, sondern **leicht von Feuer umgeben** sein (Flammenkamm statt Haaren,
   Funken/Glut um Hände und Schultern, Hitzeflimmern) – erst wenn der Grund (Welten, Gegner, Quests) weiter steht. Der erste Versuch mit
