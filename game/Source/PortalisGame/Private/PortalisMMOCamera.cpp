@@ -1,4 +1,5 @@
 #include "PortalisMMOCamera.h"
+#include "PortalisCharacters.h"
 #include "PortalisLog.h"
 #include "PortalisSettingsMenu.h"
 
@@ -259,7 +260,7 @@ void APortalisMMOCamera::UpdateMovement(APlayerController* P, APawn* Pawn, bool 
 bool UPortalisMMOCameraSubsystem::ShouldCreateSubsystem(UObject* Outer) const
 {
 	const UWorld* World = Cast<UWorld>(Outer);
-	return World && World->IsGameWorld() && Super::ShouldCreateSubsystem(Outer);
+	return World && World->IsGameWorld() && !PortalisCharacters::IsMenuWorld(World) && Super::ShouldCreateSubsystem(Outer);
 }
 
 TStatId UPortalisMMOCameraSubsystem::GetStatId() const

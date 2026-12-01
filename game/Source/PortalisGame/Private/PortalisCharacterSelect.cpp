@@ -1,4 +1,6 @@
 #include "PortalisCharacterSelect.h"
+#include "Widgets/Layout/SScaleBox.h"
+#include "Brushes/SlateDynamicImageBrush.h"
 #include "PortalisCharacters.h"
 #include "PortalisLog.h"
 #include "PortalisMMOCamera.h"
@@ -226,8 +228,8 @@ void UPortalisCharacterSelectSubsystem::Show(bool bCreatePage)
 		Brushes.Add(TEXT("__icon"), B);
 		Icon = SNew(SBox).WidthOverride(56.f).HeightOverride(56.f)[ SNew(SImage).Image(B.Get()) ];
 	}
-	Widget = SNew(SBorder)
-		.BorderImage(Box(FLinearColor(0.12f, 0.085f, 0.05f, 0.55f), 0.f))
+	TSharedRef<SWidget> Menu = SNew(SBorder)
+		.BorderImage(Box(FLinearColor(0.12f, 0.085f, 0.05f, PortalisCharacters::IsMenuWorld(GetWorld()) ? 0.f : 0.55f), 0.f))
 		.HAlign(HAlign_Center)
 		.VAlign(VAlign_Center)
 		[
@@ -241,6 +243,20 @@ void UPortalisCharacterSelectSubsystem::Show(bool bCreatePage)
 			]
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[ Page.ToSharedRef() ]
 		];
+	// In der leeren Menü-Welt: gemaltes Portal als Hintergrund (tools/assets/ladebild_portal_malen.py)
+	const FString Bg = FPaths::ProjectContentDir() / TEXT("Slate/Hintergrund/charakterwahl.jpg");
+	if (PortalisCharacters::IsMenuWorld(GetWorld()) && FPaths::FileExists(Bg))
+	{
+		TSharedPtr<FSlateBrush> B = MakeShared<FSlateDynamicImageBrush>(FName(*FPaths::ConvertRelativePathToFull(Bg)), FVector2D(1920.f, 1080.f));
+		Brushes.Add(TEXT("__hintergrund"), B);
+		Widget = SNew(SOverlay)
+			+ SOverlay::Slot()[ SNew(SScaleBox).Stretch(EStretch::ScaleToFill)[ SNew(SImage).Image(B.Get()) ] ]
+			+ SOverlay::Slot()[ Menu ];
+	}
+	else
+	{
+		Widget = Menu;
+	}
 	Rebuild();
 	Viewport->AddViewportWidgetContent(Widget.ToSharedRef(), 200);
 	bOpen = true;
@@ -296,7 +312,8 @@ void UPortalisCharacterSelectSubsystem::Logout()
 	UE_LOG(LogPortalis, Display, TEXT("[Charaktermenü] ausgeloggt: %s"), *PortalisCharacters::Active().Name.ToString());
 	PortalisCharacters::ChosenThisSession() = false;
 	Hide();
-	Show();
+	// Zurück in die leere Menü-Welt (lädt sofort); dort öffnet sich die Auswahl von selbst
+	UGameplayStatics::OpenLevel(GetWorld(), FName(PortalisCharacters::MenuMap()));
 }
 
 FString UPortalisCharacterSelectSubsystem::LastMap(FName CharId)

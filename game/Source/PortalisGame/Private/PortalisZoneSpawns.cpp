@@ -1,4 +1,5 @@
 #include "PortalisZoneSpawns.h"
+#include "PortalisCharacters.h"
 #include "PortalisLog.h"
 #include "PortalisMonster.h"
 #include "PortalisNpc.h"
@@ -14,7 +15,7 @@
 bool UPortalisZoneSpawnSubsystem::ShouldCreateSubsystem(UObject* Outer) const
 {
 	const UWorld* World = Cast<UWorld>(Outer);
-	return World && World->IsGameWorld() && Super::ShouldCreateSubsystem(Outer);
+	return World && World->IsGameWorld() && !PortalisCharacters::IsMenuWorld(World) && Super::ShouldCreateSubsystem(Outer);
 }
 
 TStatId UPortalisZoneSpawnSubsystem::GetStatId() const

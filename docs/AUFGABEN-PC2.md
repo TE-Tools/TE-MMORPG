@@ -79,6 +79,11 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-26 | **Quaternius-Tiere** (CC0, Thomas 01.12.: „weiter mit Quaternius Tiere“) – laden, einbinden, Puppen ersetzen | fertig – PC2 (siehe Rückmeldung) |
 | P2-30 | **Moderne, bunte Symbole** (Thomas: „UI bunter, modernere Icons, hellere Farben, nicht schwarz“) – Fähigkeiten, Gegenstände, Mikroleiste, nach `docs/planung/UI-STIL.md` | offen – **als Nächstes nach den Tests** |
 | P2-34 | **Grünschleier: Treppen begehbar, natürlicher, Ranken zum Klettern, richtige Baumhäuser** (Thomas, 01.12.) | **übernimmt PC 1** (Thomas: „mach du die Häuser und die Baumgegend fertig, PC 2 hat genug eigenes“) |
+| P2-35 | **Porträt mit echtem Kopf** im Spieler- und Zielfenster statt Buchstabe (Thomas, 01.12.) | offen |
+| P2-36 | **Minikarte: viereckige Platte weg, nur der Portalring** (Thomas, 01.12.) | offen |
+| P2-37 | **Gebiets- und Weltkarten detailgetreuer, wie schöne Landkarten** (Thomas, 01.12.) | offen |
+| P2-38 | **Interagieren immer mit F:** ins Bett legen, Tür öffnen, Klettern … (Thomas, 01.12.) | offen |
+| T-16 | **Schneller Start: leere Menü-Welt mit Charakterauswahl, neues Portal-Ladebild, Klettern mit F** | offen – **zuerst** |
 | T-15 | **Heilzauber, Heilring und Klickzauber** (PC 1 übernimmt die Heiler-Wirkungen aus P2-20) | offen – **zuerst** |
 | T-14 | **Mikroleiste modern** (gemalte Symbole, Leuchten, offener Zustand) | offen |
 | T-13 | **Lethwyn neu: begehbare Treppen, Kletterranken, runde Baumhäuser, Netzbrücken** (P2-34 von PC 1) | offen – **zuerst** |
@@ -907,6 +912,53 @@ Thomas: „Die Stufen im Wald gehen nicht so, dass man hochlaufen kann. Bitte ä
   - Klickzauber-Fenster bedienbar?
   - Funktioniert der Rechtsklick im Gruppenfenster, ohne dass sich die Kamera dreht?
 - **Testen:** Heiler-Charakter, `docs/bilder/test-t15-*.jpg` (Ring, grüne Zahlen, Klickzauber-Fenster).
+
+### T-16 Schneller Start, Ladebild, Klettern mit F (PC 1, 01.12.)
+Thomas: „Warum so lange Ladezeit nur für die Charakterauswahl? Vorher soll ein eigener Bereich nur für Charaktere geladen werden, nicht schon alles – und dann das Gebiet“, „Ladebildschirm: schöneres, modernes Portal-Bild“, „Hochklettern an Ranken geht nicht, mit Taste F machen“.
+- **Startkarte ist jetzt `/Engine/Maps/Entry`** (leer, gehört zur Engine). Dazu:
+  - `DefaultEngine.ini`: `GameDefaultMap` und `+GameModeMapPrefixes=(Name="Entry",GameMode="/Script/PortalisGame.PortalisMenuGameMode")`.
+  - `APortalisMenuGameMode` hat keine Spielfigur.
+  - In dieser Welt starten HUD, Kampf, Fenster, Quests, Kamera, Tag/Nacht, Klettern, Zonen-Figuren und Dungeons **nicht** (`PortalisCharacters::IsMenuWorld`).
+  - Die Charakterauswahl liegt über dem gemalten Portal-Hintergrund (`Slate/Hintergrund/charakterwahl.jpg`).
+  - „Spielen“ lädt dann **einmal** das Gebiet; „Ausloggen“ geht zurück in die Menü-Welt.
+  - `tools/spiel/Portalis-starten.ps1` startet ohne Kartenangabe. Tour und Film geben ihre Karte weiter selbst an.
+- **Neues Ladebild** `Slate/Ladebild/ladebild_portal.jpg` (`tools/assets/ladebild_portal_malen.py`): Portalring mit fünf Element-Steinen und Farbwirbel, schwebende Inseln, Treppe, Gestalt. Die drei alten Bilder liegen jetzt in `tools/assets/archiv/ladebild/`.
+- **Klettern** (`PortalisClimb.cpp`):
+  - Die Spielfigur nutzt **Mover**, nicht CharacterMovement. Deshalb ging W vorher nicht.
+  - Jetzt: an der Ranke **F** = festhalten, **W/S** = hoch/runter, **F oder Leertaste** = loslassen.
+  - Mover-Figur: Flugmodus plus Teleport-Effekt je Bild.
+- **Bitte prüfen:**
+  - Start per Desktop-Verknüpfung: Auswahl sofort da, Bild dahinter, kein HUD.
+  - „Spielen“ lädt nur einmal, mit neuem Ladebild.
+  - Ausloggen und wieder einloggen.
+  - Klettern mit F im Grünschleier (`gruenschleier_bauen.ps1 -OhneTour` vorher).
+  - **Wichtig:** Falls die Mover-Figur im Flugmodus seltsam animiert oder durchrutscht, bitte melden.
+
+### P2-35 Porträt mit echtem Kopf (Thomas, 01.12.: „Spielercharakter-Fenster: da soll der Kopf dargestellt werden statt aktuell das I“)
+- Im runden Porträt von Spieler- und Zielfenster (`PortalisHUD.cpp`, `MakeUnitFrame`) steht noch ein Buchstabe.
+- Stattdessen das Gesicht der Figur zeigen, z. B. mit einer Szenen-Kamera (`USceneCaptureComponent2D`) vor dem Kopf in eine kleine Render-Textur (128 px). Die Textur nur alle paar Bilder aktualisieren, oder einmal je Figur als Bild speichern.
+- Für NPCs und Monster genauso, sonst ein Symbol je Gegnerart.
+
+### P2-36 Minikarte nur im Portalring (Thomas, 01.12.: „der viereckige Rand um die runde Karte kann weg, nur das Portal reicht“)
+- `tools/assets/portal_rahmen_zeichnen.py` zeichnet für `portalring_minikarte.png` eine bronzene Platte mit runden Ecken. Bitte weglassen, sodass nur der Ring bleibt (außen durchsichtig).
+- Die Karte darunter ist quadratisch und wird bisher durch die Platte verdeckt. Bitte rund ausschneiden, z. B. mit einer Kreis-Maske im Material oder einem runden Bild-Pinsel; sonst schauen die Ecken heraus.
+
+### P2-37 Karten wie schöne Landkarten (Thomas, 01.12.: „Karten etwas detailgetreuer wie schöne Landkarten“)
+- Gebietskarten (Taste M, Minikarte) und Weltkarte (`gebietskarten_zeichnen.py`, `weltkarte_zeichnen.py`) mehr wie gemalte Fantasy-Landkarten:
+  - Pergament-Untergrund, Höhenschattierung und Gebirgszeichen
+  - Wälder als Baumsymbole, Flüsse mit Uferlinie, Wege gestrichelt
+  - Orte mit kleinen Häuser- bzw. Turmsymbolen
+  - Namen in Cinzel, Kompassrose, verzierter Rand
+- Bitte eigene Zeichnung, keine fremden Kartenstile kopieren.
+
+### P2-38 Interagieren immer mit F (Thomas, 01.12.: „Betten in Häuser einbauen, wo man sich auch reinlegen kann; Interagieren immer F: Bett legen, Tür auf, hochklettern usw.“)
+- **Eine gemeinsame Interaktion auf F:** das nächste nutzbare Ding in etwa 2 m vor der Figur, mit Hinweis am Bildschirm („F: Hinlegen“, „F: Tür öffnen“, „F: Klettern“).
+  - Klettern nutzt schon F (`PortalisClimb.cpp`). Bitte in dein System einbinden, damit nicht zwei Dinge gleichzeitig reagieren.
+- **Betten:** In den Baumhäusern stehen Betten (`Kronenbaum*_Haus*_Bett`). F = hinlegen (Liege-Animation bzw. Haltung, Kamera etwas näher), nochmals F oder Laufen = aufstehen.
+  - Später vielleicht „ausgeruht“-Bonus.
+  - Bitte Betten als eigene Objekte mit Tag „Bett“ erkennen. Ich setze den Tag im Wald-Skript, wenn du mir sagst, welchen du willst.
+- **Türen:** Türen sind für später notiert (NAECHSTE-SCHRITTE.md, Rechtsklick). Thomas will jetzt **F** dafür.
+- Gern auch Kisten, Sitzbänke (hinsetzen) und Ansprechen von NPCs zusätzlich auf F.
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_

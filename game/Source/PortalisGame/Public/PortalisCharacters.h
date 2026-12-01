@@ -120,6 +120,14 @@ namespace PortalisCharacters
 	PORTALISGAME_API FString RandomFirstName(FName People, bool bFemale);
 	PORTALISGAME_API FString RandomSurname(FName People);
 
+	/**
+	 * Charakterauswahl in eigener, winziger Welt (Thomas, 01.12.: „warum so lange Ladezeit nur für die Charakterauswahl – vorher nur den
+	 * eigenen Bereich für Charaktere laden, nicht schon alles, und dann das Gebiet“): Startkarte ist /Engine/Maps/Entry (leer, lädt sofort),
+	 * Spielmodus APortalisMenuGameMode (ohne Figur). Dort laufen HUD, Kampf, Fenster usw. gar nicht erst an.
+	 */
+	PORTALISGAME_API bool IsMenuWorld(const UObject* WorldOrOuter);
+	PORTALISGAME_API const TCHAR* MenuMap();
+
 	/** Auswahl wurde in diesem Programmlauf schon getroffen (nach dem Laden der Startkarte nicht noch einmal fragen). */
 	PORTALISGAME_API bool& ChosenThisSession();
 }

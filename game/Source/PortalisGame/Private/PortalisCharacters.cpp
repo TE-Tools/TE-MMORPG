@@ -1,5 +1,6 @@
 #include "PortalisCharacters.h"
 
+#include "Engine/World.h"
 #include "Misc/ConfigCacheIni.h"
 #include "Misc/DateTime.h"
 
@@ -478,6 +479,18 @@ namespace PortalisCharacters
 	float HeightScale(int32 Height)
 	{
 		return Height <= 0 ? 0.94f : (Height >= 2 ? 1.06f : 1.f);
+	}
+
+	bool IsMenuWorld(const UObject* WorldOrOuter)
+	{
+		const UWorld* World = Cast<UWorld>(WorldOrOuter);
+		if (!World && WorldOrOuter) { World = WorldOrOuter->GetWorld(); }
+		return World && World->GetName() == TEXT("Entry");
+	}
+
+	const TCHAR* MenuMap()
+	{
+		return TEXT("/Engine/Maps/Entry");
 	}
 
 	void Delete(FName Id)

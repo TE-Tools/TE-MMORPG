@@ -10,4 +10,5 @@ $ErrorActionPreference = 'Stop'
 $editor  = Join-Path (& (Join-Path $PSScriptRoot '..\engine-finden.ps1')) 'UnrealEditor.exe'
 $project = Join-Path (Resolve-Path (Join-Path $PSScriptRoot '..\..\game')) 'Portalis.uproject'
 # Startkarte Falkenrast: die Charakterauswahl lädt danach die Heimat des gewählten Charakters
-& $editor $project /Game/Portalis/Maps/Falkenrast -game -windowed -ResX=1920 -ResY=1080 -nosplash "-ExecCmds=scalability 2"
+# Ohne Kartenangabe: Startkarte ist die leere Menü-Welt mit der Charakterauswahl, das Gebiet lädt erst nach „Spielen“
+& $editor $project -game -windowed -ResX=1920 -ResY=1080 -nosplash "-ExecCmds=scalability 2"

@@ -670,7 +670,7 @@ namespace
 bool UPortalisHUDSubsystem::ShouldCreateSubsystem(UObject* Outer) const
 {
 	const UWorld* World = Cast<UWorld>(Outer);
-	return World && World->IsGameWorld() && Super::ShouldCreateSubsystem(Outer);
+	return World && World->IsGameWorld() && !PortalisCharacters::IsMenuWorld(World) && Super::ShouldCreateSubsystem(Outer);
 }
 
 TStatId UPortalisHUDSubsystem::GetStatId() const

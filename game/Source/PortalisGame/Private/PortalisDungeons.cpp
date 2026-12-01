@@ -1,4 +1,5 @@
 #include "PortalisDungeons.h"
+#include "PortalisCharacters.h"
 #include "PortalisCombat.h"
 #include "PortalisLog.h"
 
@@ -21,7 +22,7 @@ namespace
 bool UPortalisDungeonSubsystem::ShouldCreateSubsystem(UObject* Outer) const
 {
 	const UWorld* World = Cast<UWorld>(Outer);
-	return World && World->IsGameWorld() && Super::ShouldCreateSubsystem(Outer);
+	return World && World->IsGameWorld() && !PortalisCharacters::IsMenuWorld(World) && Super::ShouldCreateSubsystem(Outer);
 }
 
 TStatId UPortalisDungeonSubsystem::GetStatId() const

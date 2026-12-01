@@ -8,7 +8,7 @@
  * Klettern an Ranken (Thomas, 01.12.: „vielleicht mit Hochklettern zusätzlich an Ranken“; P2-34, PC 1).
  * Ranken sind Objekte mit dem Tag „Kletterranke“ (tools/editor-scripts/welt_gruenschleier_bauen.py). Ihre Ausdehnung ergibt
  * unten/oben, ihre Blickrichtung (Yaw) zeigt zur Plattform, auf die man oben aussteigt.
- * Bedienung: vor der Ranke stehen und W drücken → hochklettern; S → hinunter; Leertaste → loslassen.
+ * Bedienung: an der Ranke F drücken → festhalten; W hoch, S hinunter; F oder Leertaste → loslassen.
  * Oben steigt die Figur von selbst auf die Plattform, unten geht sie auf dem Boden weiter.
  */
 UCLASS()
