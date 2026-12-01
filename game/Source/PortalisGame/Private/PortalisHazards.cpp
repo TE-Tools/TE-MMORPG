@@ -116,11 +116,13 @@ void UPortalisCombatSubsystem::UpdateFall(APawn* Pawn, float DeltaTime)
 	}
 	const float Speed = -FallMinVz;
 	FallMinVz = 0.f;
-	if (Speed <= FallSafeSpeed || T < FallGraceUntil || bPlayerDead || !P->IsAlive() || !CVarFallDamage.GetValueOnGameThread())
+	// Federleicht (Luftvolk, passive Volksfähigkeit, P2-42): kein Fallschaden bis 15 m (≈ 1715 cm/s)
+	const float Safe = PortalisCharacters::Active().PeopleId == TEXT("rhimen") ? 1715.f : FallSafeSpeed;
+	if (Speed <= Safe || T < FallGraceUntil || bPlayerDead || !P->IsAlive() || !CVarFallDamage.GetValueOnGameThread())
 	{
 		return;
 	}
-	const float Share = FMath::Clamp((Speed - FallSafeSpeed) / (FallDeadlySpeed - FallSafeSpeed), 0.f, 1.f);
+	const float Share = FMath::Clamp((Speed - Safe) / (FallDeadlySpeed - Safe), 0.f, 1.f);
 	const float Damage = FMath::Max(1.f, FMath::RoundToFloat(P->MaxHealth * Share));
 	P->ApplyDamage(Damage);
 	if (UPortalisHUDSubsystem* Hud = World->GetSubsystem<UPortalisHUDSubsystem>())

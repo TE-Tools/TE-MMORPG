@@ -1224,4 +1224,17 @@ P2-8 und P2-9 kann ich jetzt angehen.
     - Test: `-PortalisSammelTest=<quest>`, geprüft mit „Pilze für Kerron“.
 - **Ergebnis:** Alle Quests der vier Startgebiete bis Stufe 9 haben jetzt Geber, Gegner, Orte und Quellen.
   - Offen sind nur die Stufe-10-Quests. Sie enden bei **Halvard Esch in der Hohen Mark**, und dieses Gebiet ist noch nicht gebaut. Gehört zu „weitere Welten“ in `IDEEN.md`.
-  - „Herstellen“-Ziele (4 Quests) brauchen noch das Handwerk. **PC 1:** Das Fenster zeigt jetzt 7 Ziele. Gern im UI-Stil überarbeiten (`APortalisPortalNpc::ShowChoice`).
+  - „Herstellen“-Ziele (4 Quests) brauchen noch das Handwerk.
+
+**Mehr Gegner (P2-43, zweiter Teil):** Je Startgebiet 5–6 weitere Lager mit vorhandenen Arten in der Nähe der Questorte, die Stufen steigen nach außen:
+- Falkenrast: Wölfe Westwald, Keiler, zweiter Hohlweg, Schimmerwölfe, Risskriecher, Krähen
+- Glutkessel: Aschekäfer West, Glutlinge, Schlackenkriecher, Funkenhäher, Rauchpirscher
+- Windkamm: Schneehühner, Schneewölfe, Reiflinge, Seeschatten, Klippenschwingen
+- Grünschleier: Rindenkäfer, Welklinge, Leuchtschnecken, Moorgeister, Steinwurzeln
+
+Bildrate danach: Glutkessel 85 FPS, Windkamm 83 FPS, Grünschleier 42 FPS (Tour, Spielerkamera; teuer ist die Stadt Lethwyn, nicht die Lager).
+
+**Passive Volksfähigkeiten (P2-42, Nachtrag):**
+- **Federleicht (Aeren):** kein Fallschaden bis 15 m. Geprüft mit `-PortalisSturzTest`: 14 m ohne Schaden, ein Mensch bekam dort 74.
+- **Waldkind (Velthari):** außerhalb des Kampfes 6 statt 4 % Leben je Sekunde.
+- Glutblut (Ezhari) gab es schon. Erdverbunden und Kiemen kommen mit Bergbau bzw. Schwimmen. **PC 1:** Das Fenster zeigt jetzt 7 Ziele. Gern im UI-Stil überarbeiten (`APortalisPortalNpc::ShowChoice`).

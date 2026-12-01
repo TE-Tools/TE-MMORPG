@@ -1587,10 +1587,11 @@ void UPortalisCombatSubsystem::UpdatePlayerLife(float DeltaTime)
 		}
 		return;
 	}
-	// Außerhalb des Kampfes erholt man sich zügig (4 % je Sekunde)
+	// Außerhalb des Kampfes erholt man sich zügig (4 % je Sekunde); Waldkind (Naturvolk, passiv, P2-42): 50 % schneller
 	if (!P->IsInCombat() && P->Health < P->MaxHealth)
 	{
-		P->Health = FMath::Min(P->MaxHealth, P->Health + P->MaxHealth * 0.04f * DeltaTime);
+		const float Rate = PortalisCharacters::Active().PeopleId == TEXT("velthari") ? 0.06f : 0.04f;
+		P->Health = FMath::Min(P->MaxHealth, P->Health + P->MaxHealth * Rate * DeltaTime);
 	}
 }
 

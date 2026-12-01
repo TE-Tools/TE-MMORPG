@@ -257,6 +257,13 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			Camp(TEXT("wegelagerer"), FVector2D(-430.f, -60.f), 4, 1800.f);        // Hohlweg im Westen, St. 5
 			Camp(TEXT("risskriecher"), FVector2D(620.f, -480.f), 4, 2000.f);       // Risse am Ruinenrand, St. 7
 			Camp(TEXT("rissranke"), FVector2D(180.f, 320.f), 5, 1500.f);           // Welke Lichtung, St. 4 („Was die Rehe meiden“, P2-43)
+			// Mehr Gegner (Thomas 01.12.: „dass es viele Gegner gibt“, P2-43): weitere Rudel und Banden
+			Camp(TEXT("graufichtenwolf"), FVector2D(-420.f, 180.f), 5, 2500.f);    // Westwald, St. 3
+			Camp(TEXT("keiler"), FVector2D(420.f, -260.f), 4, 2500.f);             // Feldrand Süd, St. 3
+			Camp(TEXT("wegelagerer"), FVector2D(-380.f, -260.f), 4, 1800.f);       // zweiter Hohlweg, St. 5
+			Camp(TEXT("schimmerwolf"), FVector2D(560.f, -200.f), 4, 2200.f);       // vor den Ruinen, St. 5
+			Camp(TEXT("risskriecher"), FVector2D(560.f, -560.f), 3, 1500.f);       // Ruinen, St. 7
+			Camp(TEXT("kraehe"), FVector2D(250.f, 50.f), 4, 3000.f);               // Felder
 		}
 	}
 	else if (Map.EndsWith(TEXT("Glutkessel")))
@@ -319,6 +326,12 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			Camp(TEXT("rauchpirscher"), FVector2D(500.f, 450.f), 8, 2500.f);             // Ufer der Ahnen am Lavasee, St. 6
 			Camp(TEXT("erwachter-glutwaechter"), FVector2D(-500.f, 650.f), 5, 2000.f);   // vor der Erloschenen Pforte, St. 9
 			Camp(TEXT("aschekaefer"), FVector2D(180.f, 140.f), 7, 2500.f);              // Ascheebene, St. 1 („Käfer für den Kessel“, P2-43)
+			// Mehr Gegner (P2-43)
+			Camp(TEXT("aschekaefer"), FVector2D(-150.f, 180.f), 6, 2500.f);             // Asche westlich der Stadt, St. 1
+			Camp(TEXT("junger-glutling"), FVector2D(520.f, -250.f), 5, 2000.f);         // Schlackenfelder Süd, St. 2
+			Camp(TEXT("schlackenkriecher"), FVector2D(380.f, -430.f), 4, 1500.f);       // Obsidianbruch Rand, St. 3
+			Camp(TEXT("funkenhaeher"), FVector2D(-430.f, 320.f), 5, 2500.f);            // Obsidianhain Nord, St. 4
+			Camp(TEXT("rauchpirscher"), FVector2D(380.f, 540.f), 5, 2000.f);            // Ufer der Ahnen West, St. 6
 		}
 	}
 	else if (Map.EndsWith(TEXT("Frostkamm")))
@@ -366,6 +379,12 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			Camp(TEXT("kraehe"), FVector2D(-20.f, -120.f), 4, 2500.f);                      // vor Velmhir
 			Camp(TEXT("schneewolf"), FVector2D(350.f, -700.f), 4, 2500.f);                  // zweites Rudel am Pass, St. 3
 			Camp(TEXT("spaltenwurm"), FVector2D(-480.f, 520.f), 3, 2500.f);                 // Klippenschwingen an der Windschlucht, St. 7
+			// Mehr Gegner (P2-43)
+			Camp(TEXT("schneehuhn"), FVector2D(200.f, -520.f), 5, 2500.f);                  // Moränen Ost, St. 1
+			Camp(TEXT("schneewolf"), FVector2D(-300.f, -560.f), 4, 2000.f);                 // Frostwald Süd, St. 3
+			Camp(TEXT("erschrockener-reifling"), FVector2D(-520.f, 200.f), 4, 1800.f);      // unter dem Eisfall, St. 4
+			Camp(TEXT("seeschatten"), FVector2D(380.f, 160.f), 3, 2500.f);                  // Seeufer Nord, St. 6
+			Camp(TEXT("spaltenwurm"), FVector2D(-120.f, 640.f), 3, 3000.f);                 // Spaltenfeld West, St. 7
 		}
 	}
 	else if (Map.EndsWith(TEXT("KalteKammer")))
@@ -472,6 +491,12 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			Camp(TEXT("wildschwein"), FVector2D(650.f, -150.f), 4, 3000.f);                 // Moorrand, St. 3
 			Camp(TEXT("kraehe"), FVector2D(120.f, 320.f), 4, 2500.f);
 			Camp(TEXT("dornfuchs"), FVector2D(-200.f, -450.f), 3, 2000.f);                 // Füchse am Weg zum Pilzhain, St. 3
+			// Mehr Gegner (P2-43)
+			Camp(TEXT("rindenkaefer"), FVector2D(220.f, 220.f), 5, 2500.f);                // Kronenwald Ost, St. 1
+			Camp(TEXT("welkling"), FVector2D(-480.f, 90.f), 4, 1800.f);                    // Lichtung Nord, St. 4
+			Camp(TEXT("leuchtschnecke"), FVector2D(-300.f, -680.f), 5, 2500.f);            // Pilzhain Süd, St. 5
+			Camp(TEXT("erwachter-moorgeist"), FVector2D(640.f, -380.f), 4, 2500.f);        // Moor Nord, St. 6
+			Camp(TEXT("steinwurzel"), FVector2D(-520.f, 480.f), 3, 1800.f);                // vor der Pforte, St. 8
 		}
 	}
 
