@@ -153,7 +153,7 @@ namespace
 			M.AttackInterval = 1.9f; M.AggroRadius = 750.f; M.Roam = 9000.f;
 			M.Scale = 0.9f; M.WalkSpeed = 170.f; M.RunSpeed = 520.f;
 			M.MaterialPath = FrostSkin; M.Glow = 5.f; M.CrackColor = FLinearColor(0.3f, 0.62f, 1.f); M.SkinColor = FLinearColor(0.6f, 0.64f, 0.7f);
-			M.Animal = TEXT("Wolf"); M.AnimalSkin = TEXT("Arctic"); M.Scale = 1.05f;   // weißer Wolf (wird mit P2-23 zum grauen Bergwolf)
+			M.Animal = TEXT("Wolf"); M.Scale = 1.05f;   // grauer Bergwolf (P2-23 Windkamm; Kennung bleibt, bis die Daten auf bergwolf umgestellt sind)
 			T.Add(M);
 		}
 		{
@@ -161,8 +161,9 @@ namespace
 			FPortalisMonsterType M = ByRule(TEXT("erschrockener-reifling"), LOCTEXT("ErschrockenerReifling", "Erschrockener Reifling"), 4, 0.85f, 1.f);
 			M.AttackInterval = 1.8f; M.AggroRadius = 1000.f; M.Roam = 5000.f;
 			M.Scale = 0.7f; M.WalkSpeed = 170.f; M.RunSpeed = 480.f;
-			M.MaterialPath = FrostSkin; M.Glow = 12.f; M.CrackColor = FLinearColor(0.55f, 0.9f, 1.f); M.SkinColor = FLinearColor(0.36f, 0.52f, 0.68f);
-			M.LightIntensity = 1200.f;
+			// Windkamm (P2-23): helle Windwesen am Wasserfall (später erschrockener-windling), weiß-türkis statt eisblau
+			M.MaterialPath = FrostSkin; M.Glow = 9.f; M.CrackColor = FLinearColor(0.55f, 1.f, 0.9f); M.SkinColor = FLinearColor(0.78f, 0.82f, 0.82f);
+			M.LightIntensity = 1000.f;
 			T.Add(M);
 		}
 		{
@@ -170,7 +171,8 @@ namespace
 			FPortalisMonsterType M = ByRule(TEXT("seeschatten"), LOCTEXT("Seeschatten", "Seeschatten"), 6, 1.f, 1.05f);
 			M.AttackInterval = 2.1f; M.AggroRadius = 1100.f; M.Roam = 7000.f;
 			M.Scale = 1.1f;
-			M.MaterialPath = FrostSkin; M.Glow = 7.f; M.CrackColor = FLinearColor(0.1f, 0.25f, 1.f); M.SkinColor = FLinearColor(0.015f, 0.02f, 0.035f);
+			// Windkamm (P2-23): Nebelgestalten aus dem Bergsee (später nebelschatten) – grau wie Nebel, schwach türkis
+			M.MaterialPath = FrostSkin; M.Glow = 4.f; M.CrackColor = FLinearColor(0.5f, 0.85f, 0.8f); M.SkinColor = FLinearColor(0.3f, 0.32f, 0.34f);
 			T.Add(M);
 		}
 		{
@@ -178,7 +180,8 @@ namespace
 			FPortalisMonsterType M = ByRule(TEXT("spaltenwurm"), LOCTEXT("Spaltenwurm", "Spaltenwurm"), 7, 1.1f, 1.f);
 			M.AttackInterval = 2.4f; M.AggroRadius = 600.f; M.Roam = 4000.f;
 			M.Scale = 0.95f; M.WalkSpeed = 110.f; M.RunSpeed = 360.f;
-			M.MaterialPath = FrostSkin; M.Glow = 2.f; M.CrackColor = FLinearColor(1.f, 0.55f, 0.45f); M.SkinColor = FLinearColor(0.68f, 0.64f, 0.6f);
+			// Windkamm (P2-23): bis zur Klippenschwinge (Raubvogel, Greif aus „Quadruped Fantasy Creatures“) felsfarbene Gestalten am alten Gletscherhang
+			M.MaterialPath = FrostSkin; M.Glow = 2.f; M.CrackColor = FLinearColor(0.9f, 0.75f, 0.45f); M.SkinColor = FLinearColor(0.36f, 0.32f, 0.27f);
 			T.Add(M);
 		}
 		{
@@ -186,8 +189,9 @@ namespace
 			FPortalisMonsterType M = ByRule(TEXT("erwachter-raureifwaechter"), LOCTEXT("ErwachterRaureifwaechter", "Erwachter Raureifwächter"), 9, 1.6f, 1.1f);
 			M.AttackInterval = 3.0f; M.AggroRadius = 700.f; M.Roam = 3000.f;
 			M.Scale = 1.6f; M.WalkSpeed = 90.f; M.RunSpeed = 300.f;
-			M.MaterialPath = FrostSkin; M.Glow = 14.f; M.CrackColor = FLinearColor(0.5f, 0.85f, 1.f); M.SkinColor = FLinearColor(0.4f, 0.56f, 0.7f);
-			M.LightIntensity = 2500.f;
+			// Windkamm (P2-23): Sturmwächter (später erwachter-sturmwaechter) – helle Steinhaut mit leuchtenden türkis-weißen Linien
+			M.MaterialPath = FrostSkin; M.Glow = 12.f; M.CrackColor = FLinearColor(0.6f, 1.f, 0.95f); M.SkinColor = FLinearColor(0.62f, 0.64f, 0.66f);
+			M.LightIntensity = 2200.f;
 			T.Add(M);
 		}
 		// --- Die Kalte Kammer (erste Instanz, St. 8–10; P2-18, PC 2), Daten: content-data/dungeons/kalte-kammer.json ---

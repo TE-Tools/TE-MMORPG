@@ -193,9 +193,10 @@ void APortalisNpc::Tick(float DeltaSeconds)
 			}
 			else
 			{
-				MID->SetScalarParameterValue(TEXT("Glut"), bFrost ? 5.f : 1.5f);
-				MID->SetVectorParameterValue(TEXT("RissFarbe"), bFrost ? FLinearColor(0.7f, 0.92f, 1.f) : FLinearColor(0.5f, 0.95f, 0.35f));
-				MID->SetVectorParameterValue(TEXT("HautFarbe"), bFrost ? FLinearColor(0.46f, 0.6f, 0.74f) : FLinearColor(0.16f, 0.13f, 0.07f));
+				// Aeren (Luft, E51/E53; früher Rhimen-Eis): blasse Haut mit feinen, hellen Windlinien in Türkis-Weiß
+				MID->SetScalarParameterValue(TEXT("Glut"), bFrost ? 2.2f : 1.5f);
+				MID->SetVectorParameterValue(TEXT("RissFarbe"), bFrost ? FLinearColor(0.62f, 1.f, 0.92f) : FLinearColor(0.5f, 0.95f, 0.35f));
+				MID->SetVectorParameterValue(TEXT("HautFarbe"), bFrost ? FLinearColor(0.72f, 0.74f, 0.76f) : FLinearColor(0.16f, 0.13f, 0.07f));
 			}
 			TArray<USkeletalMeshComponent*> Meshes;
 			if (Look)
