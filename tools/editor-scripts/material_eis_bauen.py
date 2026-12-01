@@ -129,57 +129,15 @@ try:
     eal.save_loaded_asset(mat)
     log(f"Material gebaut: {path}")
 
-    # ---------- Gletscherwasser ----------
-    mat, path = new_material("M_Portalis_Gletscherwasser")
-    expr, link = helpers(mat)
-    wp = expr(unreal.MaterialExpressionWorldPosition, -1600, 0)
-    time = expr(unreal.MaterialExpressionTime, -1600, 250)
-    flow = expr(unreal.MaterialExpressionConstant3Vector, -1600, 400, constant=vec(60.0, -25.0, 0.0))  # cm/s
-    drift = expr(unreal.MaterialExpressionMultiply, -1350, 300)
-    link(time, "", drift, "A"); link(flow, "", drift, "B")
-    p = expr(unreal.MaterialExpressionAdd, -1150, 100)
-    link(wp, "", p, "A"); link(drift, "", p, "B")
-    ripple = expr(unreal.MaterialExpressionNoise, -950, 100, scale=0.02, levels=3, output_min=0.0, output_max=1.0, quality=1)
-    link(p, "", ripple, "")
-    dark = expr(unreal.MaterialExpressionConstant3Vector, -700, -200, constant=vec(0.012, 0.05, 0.065))
-    teal = expr(unreal.MaterialExpressionConstant3Vector, -700, -50, constant=vec(0.05, 0.16, 0.18))
-    col = expr(unreal.MaterialExpressionLinearInterpolate, -450, -100)
-    link(dark, "", col, "A"); link(teal, "", col, "B"); link(ripple, "", col, "Alpha")
-    rough = expr(unreal.MaterialExpressionLinearInterpolate, -450, 200, const_a=0.02, const_b=0.12)
-    link(ripple, "", rough, "Alpha")
-    spec = expr(unreal.MaterialExpressionConstant, -450, 350, r=0.9)
-    lib.connect_material_property(col, "", unreal.MaterialProperty.MP_BASE_COLOR)
-    lib.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
-    lib.connect_material_property(spec, "", unreal.MaterialProperty.MP_SPECULAR)
-    lib.recompile_material(mat)
-    eal.save_loaded_asset(mat)
-    log(f"Material gebaut: {path}")
-
-    # ---------- Quellwasser (heiße Quellen: hell türkis, leicht milchig, ruhig) ----------
-    mat, path = new_material("M_Portalis_Quellwasser")
-    expr, link = helpers(mat)
-    wp = expr(unreal.MaterialExpressionWorldPosition, -1200, 0)
-    time = expr(unreal.MaterialExpressionTime, -1200, 250)
-    flow = expr(unreal.MaterialExpressionConstant3Vector, -1200, 400, constant=vec(8.0, 5.0, 0.0))
-    drift = expr(unreal.MaterialExpressionMultiply, -1000, 300)
-    link(time, "", drift, "A"); link(flow, "", drift, "B")
-    p = expr(unreal.MaterialExpressionAdd, -850, 100)
-    link(wp, "", p, "A"); link(drift, "", p, "B")
-    ripple = expr(unreal.MaterialExpressionNoise, -650, 100, scale=0.03, levels=2, output_min=0.0, output_max=1.0, quality=1)
-    link(p, "", ripple, "")
-    a = expr(unreal.MaterialExpressionConstant3Vector, -450, -200, constant=vec(0.10, 0.36, 0.38))
-    b = expr(unreal.MaterialExpressionConstant3Vector, -450, -50, constant=vec(0.30, 0.58, 0.56))
-    col = expr(unreal.MaterialExpressionLinearInterpolate, -250, -100)
-    link(a, "", col, "A"); link(b, "", col, "B"); link(ripple, "", col, "Alpha")
-    glow = expr(unreal.MaterialExpressionMultiply, -250, 200, const_b=0.06)
-    link(col, "", glow, "A")
-    lib.connect_material_property(col, "", unreal.MaterialProperty.MP_BASE_COLOR)
-    lib.connect_material_property(glow, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
-    rough = expr(unreal.MaterialExpressionConstant, -250, 350, r=0.06)
-    lib.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
-    lib.recompile_material(mat)
-    eal.save_loaded_asset(mat)
-    log(f"Material gebaut: {path}")
+    # ---------- Wasser (Thomas 01.12.: bessere Qualität) – gemeinsamer Baustein wasser_material.py ----------
+    import sys
+    sys.path.insert(0, os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()), "..", "tools", "editor-scripts"))
+    from wasser_material import build_water
+    # Bergsee und Gletscherbach: klares, kaltes Bergwasser – am Ufer grünlich klar, in der Tiefe dunkel blaugrün
+    build_water(f"{MAT_DIR}/M_Portalis_Gletscherwasser", (0.06, 0.13, 0.12), (0.004, 0.022, 0.035), depth_cm=250.0, opacity=0.97, log=log)
+    # Heiße Quellen: milchig türkis, ruhig, leuchtet leicht
+    build_water(f"{MAT_DIR}/M_Portalis_Quellwasser", (0.20, 0.48, 0.45), (0.05, 0.24, 0.26), depth_cm=120.0, opacity=0.97,
+                tile_cm=500.0, speed=(4.0, 3.0), emissive=0.05, log=log)
     log("FERTIG")
 except Exception as e:
     log(f"FEHLER: {e}")

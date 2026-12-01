@@ -84,3 +84,4 @@ game/Content/Portalis/Materialien/M_Portalis_Windboden.uasset
 # Schwerthiebe (Fab-Paket Mega Spear Animation Pack) und daraus umgerechnete Animationen
 game/Content/SpearAnimationsV2/
 game/Content/Portalis/Animationen/Schwert/
+__pycache__/

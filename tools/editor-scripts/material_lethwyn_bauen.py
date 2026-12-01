@@ -180,7 +180,12 @@ try:
     two_tone("M_Portalis_Pilzlicht", (1.0, 0.8, 0.35), (0.7, 0.95, 0.4), 0.06, rough=0.4, emissive=4.0)
     two_tone("M_Portalis_Irrlicht", (0.4, 1.0, 0.75), (0.6, 0.9, 1.0), 0.1, rough=0.3, emissive=12.0)
     flow("M_Portalis_Wasserfall", (0.16, 0.28, 0.3), (0.9, 0.95, 0.97), (0.0, 0.0, 450.0), 0.012, 0.12, 0.15, stretch=(1.0, 1.0, 0.12))
-    flow("M_Portalis_Flusswasser", (0.012, 0.035, 0.028), (0.05, 0.1, 0.075), (40.0, -40.0, 0.0), 0.02, 0.0, 0.05)
+    # Fluss und Moor (Thomas 01.12.: bessere Qualität): dunkles, grünliches Waldwasser, fließt nach Südosten
+    import sys
+    sys.path.insert(0, os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()), "..", "tools", "editor-scripts"))
+    from wasser_material import build_water
+    build_water(f"{MAT_DIR}/M_Portalis_Flusswasser", (0.05, 0.09, 0.05), (0.004, 0.018, 0.014), depth_cm=180.0, opacity=0.97,
+                speed=(45.0, -45.0), log=log)
     log("FERTIG")
 except Exception as e:
     log(f"FEHLER: {e}")
