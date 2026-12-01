@@ -132,6 +132,8 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 			{TEXT("F16_schneewoelfe"), FVector(-24000, -38000, 0), FRotator(-6, -135, 0), false, 11.0f},
 			{TEXT("F17_eisweberin_neyla"), FVector(-1400, -650, 120), FRotator(-4, 133, 0), false, 11.0f},
 			{TEXT("F18_schneehuehner"), FVector(21500, -42500, -400), FRotator(-10, -135, 0), false, 11.0f},
+			{TEXT("F19_schwebefelsen"), FVector(20000, 15000, 3400), FRotator(-5, 146, 0), false, 11.0f},   // Windkamm (P2-23)
+			{TEXT("F20_haengebruecken"), FVector(-3800, 20500, 4100), FRotator(-4, 56, 0), false, 11.0f},
 		};
 	}
 	if (InWorld.GetMapName().Contains(TEXT("Gruenschleier")))

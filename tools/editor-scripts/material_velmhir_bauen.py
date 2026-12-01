@@ -127,6 +127,19 @@ def pine():
     link(s1, "", s2, "A")
     snow_a = expr(unreal.MaterialExpressionSaturate, -200, 450)
     link(s2, "", snow_a, "")
+    if os.environ.get("PORTALIS_BODEN_SET") == "wind":
+        # Windkamm (P2-23): Schnee auf den Zweigen nur oberhalb von ca. 250 m (wie der Boden)
+        wz = expr(unreal.MaterialExpressionComponentMask, -1150, 700, r=False, g=False, b=True, a=False)
+        link(wp, "", wz, "")
+        hz = expr(unreal.MaterialExpressionSubtract, -950, 700, const_b=24000.0)
+        link(wz, "", hz, "A")
+        hm = expr(unreal.MaterialExpressionMultiply, -800, 700, const_b=1.0 / 4000.0)
+        link(hz, "", hm, "A")
+        hs = expr(unreal.MaterialExpressionSaturate, -650, 700)
+        link(hm, "", hs, "")
+        snow_h = expr(unreal.MaterialExpressionMultiply, -150, 600)
+        link(snow_a, "", snow_h, "A"); link(hs, "", snow_h, "B")
+        snow_a = snow_h
     snow = expr(unreal.MaterialExpressionConstant3Vector, -450, 0, constant=unreal.LinearColor(0.82, 0.86, 0.92, 1.0))
     col = expr(unreal.MaterialExpressionLinearInterpolate, -100, -100)
     link(green, "", col, "A"); link(snow, "", col, "B"); link(snow_a, "", col, "Alpha")
@@ -141,6 +154,7 @@ def pine():
 try:
     pine()
     flat("M_Portalis_Rinde", (0.07, 0.045, 0.03), rough=0.95)
+    flat("M_Portalis_Bergwiese", (0.07, 0.11, 0.035), rough=0.95)   # Grasdecken der schwebenden Felsen (P2-23)
     flat("M_Portalis_Eisblume", (0.4, 0.7, 0.9), emissive=(0.6, 2.2, 4.0), rough=0.1)
     world_aligned("M_Portalis_Frostfels", "rock_face_04", (0.62, 0.67, 0.74), 320.0)
     world_aligned("M_Portalis_Schneedach", "snow_02", (0.95, 0.97, 1.0), 260.0)
