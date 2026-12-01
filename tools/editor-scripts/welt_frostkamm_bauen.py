@@ -344,11 +344,88 @@ try:
         part(CUBE, M_ICE, (xx, yy, H(xx, yy) + h * 0.3), (rnd.uniform(-10, 10), rnd.uniform(0, 360), rnd.uniform(-10, 10)), (rnd.uniform(3, 6), rnd.uniform(3, 6), h), f"Pforte_Eis_{i}")
     light((px0, py0 - 3, zp + 4), (120, 170, 255), 20000.0, 2500.0, "Pforte_Licht")
     log(f"Questorte: Seetor, Lager der Fremden, Expedition, Steinmänner, Eingeschlossene Pforte; insgesamt {count['teile']} Teile")
+    M_PINE = unreal.load_asset(MAT + "M_Portalis_Kiefer")
+    M_BARK = unreal.load_asset(MAT + "M_Portalis_Rinde")
+    M_MEADOW = unreal.load_asset(MAT + "M_Portalis_Bergwiese") or M_PINE
+
+    # ---------------------------------------------------------------------------------
+    # Luft sichtbar machen (P2-23, E51): schwebende Felsen – einzelne Brocken bis Inselchen 5–40 m über dem Boden,
+    # manche mit Gras und kleinen Kiefern, Ketten nach unten; drei Inseln über Hängebrücken mit der Galerie verbunden
+    # ---------------------------------------------------------------------------------
+    def beam(p0, p1, width, thick, mat, label):
+        """Quader von p0 nach p1 (Meter), z. B. Brückenbrett oder Seil."""
+        dx, dy, dz = p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]
+        L = math.sqrt(dx * dx + dy * dy + dz * dz)
+        yaw = math.degrees(math.atan2(dy, dx))
+        pitch = math.degrees(math.atan2(dz, math.hypot(dx, dy)))
+        return part(CUBE, mat, ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, (p0[2] + p1[2]) / 2), (pitch, yaw, 0), (L, width, thick), label)
+
+    def floating_rock(x, y, ztop, r, label, trees=0, chains=True):
+        """Felsinsel: Grasdecke oben (begehbar), umgedrehter Felskegel darunter, Felsbrocken am Rand, Ketten zum Boden."""
+        part(CYL, M_MEADOW if trees else M_STONE, (x, y, ztop - 0.3), (0, 0, 0), (r * 2, r * 2, 0.6), f"{label}_Decke")
+        part(CYL, M_STONE, (x, y, ztop - 1.6), (0, rnd.uniform(0, 360), 0), (r * 2.05, r * 1.9, 2.2), f"{label}_Rand")
+        part(CONE, M_STONE, (x, y, ztop - 2.6 - r * 0.75), (0, rnd.uniform(0, 360), 180), (r * 1.9, r * 1.7, r * 1.5), f"{label}_Kegel")
+        for k in range(rnd.randint(3, 6)):
+            a = rnd.uniform(0, 2 * math.pi)
+            s = r * rnd.uniform(0.3, 0.6)
+            part(CUBE, M_STONE, (x + math.cos(a) * r * 0.55, y + math.sin(a) * r * 0.55, ztop - 1.5 - s * 0.5),
+                 (rnd.uniform(-25, 25), rnd.uniform(0, 360), rnd.uniform(-25, 25)), (s, s * 0.8, s * 0.9), f"{label}_Brocken{k}")
+        for k in range(trees):
+            a, d = rnd.uniform(0, 2 * math.pi), rnd.uniform(0, r * 0.65)
+            tx, ty, h = x + math.cos(a) * d, y + math.sin(a) * d, rnd.uniform(3, 6)
+            part(CYL, M_BARK, (tx, ty, ztop + h * 0.2), (0, 0, 0), (h * 0.06, h * 0.06, h * 0.4), f"{label}_Baum{k}_Stamm")
+            for j, (zf, rf, hf) in enumerate(((0.25, 0.4, 0.45), (0.5, 0.3, 0.38), (0.72, 0.2, 0.32))):
+                part(CONE, M_PINE, (tx, ty, ztop + h * zf + h * hf * 0.5), (0, rnd.uniform(0, 360), 0), (h * rf * 2, h * rf * 2, h * hf), f"{label}_Baum{k}_Krone{j}")
+        ground = H(x, y)
+        if chains and ztop - ground < 32:
+            # Ketten (dunkle Stangen) halten die Insel – als ob der Wind sie sonst davontrüge
+            for k in range(rnd.randint(2, 3)):
+                a = rnd.uniform(0, 2 * math.pi)
+                bx, by = x + math.cos(a) * r * 0.4, y + math.sin(a) * r * 0.4
+                gx, gy = bx + math.cos(a) * rnd.uniform(4, 9), by + math.sin(a) * rnd.uniform(4, 9)
+                beam((bx, by, ztop - 2.5 - r * 0.5), (gx, gy, H(gx, gy) - 0.3), 0.22, 0.22, M_DARK, f"{label}_Kette{k}")
+                part(CUBE, M_STONE, (gx, gy, H(gx, gy) + 0.4), (0, rnd.uniform(0, 90), 0), (1.4, 1.4, 1.2), f"{label}_Anker{k}")
+
+    def bridge(p0, p1, label, sag=2.5, segs=10):
+        """Hängebrücke von p0 nach p1 (Meter): Bretter, Seile als Geländer, Pfosten."""
+        dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+        L = math.hypot(dx, dy)
+        ux, uy = dx / L, dy / L
+        pts = []
+        for k in range(segs + 1):
+            t = k / segs
+            pts.append((p0[0] + dx * t, p0[1] + dy * t, p0[2] + (p1[2] - p0[2]) * t - sag * 4 * t * (1 - t)))
+        for k in range(segs):
+            beam(pts[k], pts[k + 1], 2.4, 0.25, M_BARK, f"{label}_Brett{k}")
+            for side in (-1, 1):
+                ox, oy = -uy * side * 1.25, ux * side * 1.25
+                beam((pts[k][0] + ox, pts[k][1] + oy, pts[k][2] + 1.1), (pts[k + 1][0] + ox, pts[k + 1][1] + oy, pts[k + 1][2] + 1.1), 0.12, 0.12,
+                     M_BARK, f"{label}_Seil{k}_{side}")
+                part(CYL, M_BARK, (pts[k][0] + ox, pts[k][1] + oy, pts[k][2] + 0.55), (0, 0, 0), (0.12, 0.12, 1.1), f"{label}_Pfosten{k}_{side}")
+
+    zg = zr + 40   # Höhe der Galerie
+    islands = [(-150.0, 246.0, zg, 9.0, 3), (-98.0, 274.0, zg + 6, 12.0, 5), (-40.0, 252.0, zg - 2, 7.0, 2)]
+    for i, (x, y, z, r, t) in enumerate(islands):
+        floating_rock(x, y, z, r, f"Schwebefels_Galerie{i}", trees=t, chains=False)
+    # Brückenkette: Galerie-Nordende → Insel 0 → Insel 1 → Insel 2
+    stops = [(-181.0, 216.0, zg)] + [(x, y, z) for (x, y, z, r, t) in islands]
+    for i in range(len(stops) - 1):
+        (ax, ay, az), (bx, by, bz) = stops[i], stops[i + 1]
+        ra = 1.0 if i == 0 else islands[i - 1][3] - 0.8
+        rb = islands[i][3] - 0.8
+        L = math.hypot(bx - ax, by - ay)
+        ux, uy = (bx - ax) / L, (by - ay) / L
+        bridge((ax + ux * ra, ay + uy * ra, az - 0.1), (bx - ux * rb, by - uy * rb, bz - 0.1), f"Haengebruecke_{i}")
+    # Weitere Felsen über dem Tal (x, y, Höhe über Boden, Radius, Bäume)
+    loose = [(60, 130, 24, 6, 0), (150, -110, 16, 4, 0), (-300, -160, 30, 10, 4), (250, 320, 35, 14, 6), (-80, -260, 9, 3, 0),
+             (380, 210, 22, 5, 0), (-20, 470, 28, 8, 2), (-420, 120, 38, 11, 3), (200, -520, 14, 4, 0), (-560, 420, 26, 7, 2)]
+    for i, (x, y, hh, r, t) in enumerate(loose):
+        floating_rock(x, y, H(x, y) + hh, r, f"Schwebefels_{i}", trees=t)
+    log(f"Luft: {len(islands)} Felsinseln mit {len(islands)} Hängebrücken an der Galerie, {len(loose)} weitere schwebende Felsen")
+
     # ---------------------------------------------------------------------------------
     # Bewuchs (ca. 10 %): Zwergkiefern in windgeschützten Mulden, Eisblumen (Sammelpflanze), Gras an den warmen Quellen
     # ---------------------------------------------------------------------------------
-    M_PINE = unreal.load_asset(MAT + "M_Portalis_Kiefer")
-    M_BARK = unreal.load_asset(MAT + "M_Portalis_Rinde")
     M_FLOWER = unreal.load_asset(MAT + "M_Portalis_Eisblume")
 
     def slope_ok(x, y, max_step=1.6):
