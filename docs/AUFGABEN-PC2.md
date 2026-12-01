@@ -59,7 +59,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-16 | **Gebietskarten für die Taste M** (je Gebiet ein Bild + Orte) | fertig – PC2 (7380fb1) |
 | P2-18 | **Erste Instanz „Die Kalte Kammer“** (Wunsch Thomas, 30.11. nachts: „gerne auch schon die erste Instanz bauen“) – eigene Karte, Eingang an der Eingeschlossenen Pforte, Kammerfrost, Endgegner Der Eingefrorene | fertig – PC2 (e6cac04) |
 | P2-26 | **Quaternius-Tiere** (CC0, Thomas 01.12.: „weiter mit Quaternius Tiere“) – laden, einbinden, Puppen ersetzen | fertig – PC2 (siehe Rückmeldung) |
-| P2-23 | **Frostkamm wird Windkamm** (E51, Thomas 01.12.: Luft statt Frost) – Hochgebirge des Luftvolks: Wind, schwebende Felsen, Hängebrücken, Windräder | offen – nach P2-26 |
+| P2-23 | **Frostkamm wird Windkamm** (E51, Thomas 01.12.: Luft statt Frost) – Hochgebirge des Luftvolks: Wind, schwebende Felsen, Hängebrücken, Windräder | in Arbeit – PC2 |
 | P2-24 | **Wasserwelt „Gezeitenbucht“ mit Maelis** (E52, fünftes Volk Nerai) – Küste, Brandung, Pfahlstadt auf Riffen | offen – nach P2-23 |
 | P2-25 | **Backend: Vor- und Nachname** (Thomas, 01.12.) – `characters` mit `first_name`/`last_name` (je `^[A-ZÄÖÜ][a-zäöüß]{1,15}$`), ganzer Name eindeutig (ohne Groß/Klein), `POST /characters` nimmt beide; Völker `nerai` (vorbereitet) und `rhimen` = Aeren beachten. Das Spiel-Menü (PC 1, `PortalisCharacters.cpp`) prüft schon genauso | offen – klein, nebenbei |
 | P2-19 | **Questsystem im Spiel** – Figuren vergeben Quests aus `content-data/quests/`, Questbuch, Verfolger am Rand, Belohnung | offen – danach |
