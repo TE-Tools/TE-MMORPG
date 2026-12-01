@@ -69,6 +69,7 @@
 | 01.12.2026 | E61 | **Heiler-Werkzeuge:** Klickheilung im Gruppen-/Schlachtzugsfenster, Mouseover-Heilung, Dispellen, Heilkreise am Boden | Thomas über ChatGPT |
 | 01.12.2026 | E62 | **Element-Rätsel in Dungeons:** Zum Lösen braucht die Gruppe **mindestens 4 verschiedene Elemente** (Völker); im Dungeon sind trotzdem **5 Spieler** erlaubt. Versteckt und anspruchsvoll | Thomas („mindestens 4 verschiedene müssen um die Rätsel zu lösen, dürfen aber 5 in Dungeon“) |
 | 01.12.2026 | E63 | **Regeln für Gilden-Nachbarschaft und Gilden-Dungeon bestätigt** ([planung/VORSCHLAG-GILDEN-NACHBARSCHAFT-DUNGEON.md](planung/VORSCHLAG-GILDEN-NACHBARSCHAFT-DUNGEON.md)): Nachbarschaft ab Gildenstufe 3 mit 4–20 festen Bauplätzen, Gebäudekatalog ohne Kampfwerte, 80 Personen je Kopie, Gilden-Dungeon ab Stufe 10, Baukasten 6×6 Felder/2 Ebenen/8–30 Bausteine, vier Gildenbosse, Probelauf vor Veröffentlichung, freiwillige Abstimmung. **Beute: nur der Endboss, und zwar Baumaterial für die Gilden-Nachbarschaft** (einmal pro Woche je Dungeon, nichts für die eigene Gilde im eigenen Dungeon) | Thomas („passt so … nur Endboss soll Beute geben für die Gildennachbarschaft zum Bauen Materialien“) |
+| 01.12.2026 | E64 | **Name des Spiels: „Portalis – Way of Elements“** (ersetzt den Codenamen aus E4). Programm-Symbol: goldener Ring mit fünf Element-Farben und Portal (`tools/assets/icon_zeichnen.py`), Desktop-Verknüpfung „Portalis - Way of Elements“ (`tools/spiel/`) | Thomas („das Spiel soll Portalis - Way of Elements heißen“, Symbol auf dem Desktop) |
 | 28.11.2026 | E10 | **Alles auf `D:`**: Engine in `D:\MMORPG\UnrealEngine`, Projekt in `D:\MMORPG\TE-MMORPG` | Thomas schafft Platz auf D: (224 GB frei am 28.11.2026) |
 
 ## Was Thomas trotzdem einmalig selbst tun muss
@@ -87,6 +88,5 @@ Konto gefragt ist. Das darf und kann die KI nicht für ihn erledigen:
 
 | Nr. | Frage | Stand |
 |---|---|---|
-| – | Name des Spiels | später; Codename reicht vorerst |
 | – | **Idee für eine spätere Erweiterung (Thomas, 29.11.2026):** Feen als Volk – kleiner, können fliegen, spielen **nur Unterstützerklassen** | nur als Idee aufgenommen |
 | – | Weltgeschichte im Detail (Kapitel, Namen) | Grundlage bestätigt (E14), Ausarbeitung laufend in [design/STORY.md](design/STORY.md) |

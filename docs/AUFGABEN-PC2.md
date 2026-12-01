@@ -77,6 +77,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-16 | **Gebietskarten für die Taste M** (je Gebiet ein Bild + Orte) | fertig – PC2 (7380fb1) |
 | P2-18 | **Erste Instanz „Die Kalte Kammer“** (Wunsch Thomas, 30.11. nachts: „gerne auch schon die erste Instanz bauen“) – eigene Karte, Eingang an der Eingeschlossenen Pforte, Kammerfrost, Endgegner Der Eingefrorene | fertig – PC2 (e6cac04) |
 | P2-26 | **Quaternius-Tiere** (CC0, Thomas 01.12.: „weiter mit Quaternius Tiere“) – laden, einbinden, Puppen ersetzen | fertig – PC2 (siehe Rückmeldung) |
+| P2-28 | **Logo „Portalis – Way of Elements“** (E64): Untertitel ins Logo, Ring in **fünf** Farben (Erde, Feuer, Luft, Natur, Wasser) wie das neue Symbol `game/Content/Slate/Logo/portalis_icon.png` | offen – nebenbei |
 | T-2 | **Ausrüstung anlegen testen** (siehe „Zum Testen“ unten) | offen – nach T-1 |
 | T-1 | **Oberfläche von PC 1 testen** (siehe „Zum Testen“ unten) – Mikroleiste, Charakterfenster, Abenteuerführer, Gruppenfenster, Namensschilder | getestet – PC2 (2 Punkte, siehe Rückmeldungen) |
 | P2-23 | **Frostkamm wird Windkamm** (E51, Thomas 01.12.: Luft statt Frost) – Hochgebirge des Luftvolks: Wind, schwebende Felsen, Hängebrücken, Windräder | fertig – PC2 (siehe Rückmeldung) |
@@ -416,6 +417,12 @@ UnrealEditor.exe game/Portalis.uproject /Game/Portalis/Maps/Falkenrast -game -wi
 - **Für die Wurzelheilerin (P2-20):** Mouseover-Heilung über `UPortalisHUDSubsystem::GetMouseOverUnit()`, Klickheilung über das Ziel.
 
 **Bekannt:** In den Testbildern auf PC 1 steht „video memory has been exhausted“ (Grafikspeicher voll, Falkenrast mit Scalability 2). Bitte melden, ob das bei dir auch kommt. Thomas will lieber Grafik sparen.
+
+### P2-28 Logo mit neuem Namen (E64, Thomas 01.12.)
+Das Spiel heißt jetzt **„Portalis – Way of Elements“**. In deinem `tools/assets/logo_zeichnen.py` bitte:
+- Unter „PORTALIS“ den Untertitel **„WAY OF ELEMENTS“** (Cinzel, kleiner, zwischen die Zierlinien)
+- Das „O“ mit **fünf** Farbsegmenten wie im neuen Programm-Symbol (`tools/assets/icon_zeichnen.py`, PC 1): Feuer orange, Wasser blau, Natur grün, Erde ocker, Luft hell-türkis
+- Dann Logo, Ladebildschirm und `docs/bilder/` neu erzeugen. Die Homepage-KI nimmt das neue Logo aus `docs/HOMEPAGE-MATERIAL.md`.
 
 ### T-2 Ausrüstung anlegen (Commit b9ab266, 01.12.)
 **Tour:** `-PortalisTourNur=35` in Falkenrast mit Ilka (Stufe 3).

@@ -1,5 +1,7 @@
 # Material für die Homepage (für die Homepage-KI)
 
+> **Neu (01.12.2026, E64): Das Spiel heißt „Portalis – Way of Elements“.** Programm-Symbol: `game/Content/Slate/Logo/portalis_icon.png` (512 px, fünf Element-Farben). Fünf Völker (E52): Erde/Menschen, Feuer/Ezhari, Luft/Aeren, Natur/Velthari, Wasser/Nerai. Fernkampf-Klasse heißt Magier (E59). Das Logo mit Untertitel folgt (P2-28).
+
 Die Homepage baut eine eigene KI. Hier steht, welches Material es gibt und wo es liegt.
 
 | Material | Ort | Im Git? |

@@ -1,4 +1,4 @@
-# MMORPG-Projekt „Portalis“ (Codename)
+# MMORPG „Portalis – Way of Elements“ (E64)
 
 Auftraggeber: Thomas (kein Entwickler). Antworten nur auf Deutsch, ganze Sätze, wenig Fachjargon.
 

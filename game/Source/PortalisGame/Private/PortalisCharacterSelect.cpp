@@ -149,11 +149,33 @@ void UPortalisCharacterSelectSubsystem::Show(bool bCreatePage)
 		StartCreate();
 	}
 	SAssignNew(Page, SBox);
+	// Spielname mit Symbol über dem Menü (E64)
+	TSharedRef<SWidget> Icon = SNullWidget::NullWidget;
+	const FString IconFile = FPaths::ProjectContentDir() / TEXT("Slate/Logo/portalis_icon.png");
+	if (UTexture2D* Tex = FPaths::FileExists(IconFile) ? FImageUtils::ImportFileAsTexture2D(IconFile) : nullptr)
+	{
+		Images.Add(Tex);
+		TSharedPtr<FSlateBrush> B = MakeShared<FSlateBrush>();
+		B->SetResourceObject(Tex);
+		B->ImageSize = FVector2D(56, 56);
+		Brushes.Add(TEXT("__icon"), B);
+		Icon = SNew(SBox).WidthOverride(56.f).HeightOverride(56.f)[ SNew(SImage).Image(B.Get()) ];
+	}
 	Widget = SNew(SBorder)
 		.BorderImage(Box(FLinearColor(0.f, 0.f, 0.f, 0.78f), 0.f))
 		.HAlign(HAlign_Center)
 		.VAlign(VAlign_Center)
-		[ Page.ToSharedRef() ];
+		[
+			SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 0, 0, 14)
+			[
+				SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 12, 0)[ Icon ]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+				[ SNew(STextBlock).Font(SelFont(22)).ColorAndOpacity(Gold).Text(LOCTEXT("Spielname", "Portalis – Way of Elements")) ]
+			]
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[ Page.ToSharedRef() ]
+		];
 	Rebuild();
 	Viewport->AddViewportWidgetContent(Widget.ToSharedRef(), 200);
 	bOpen = true;

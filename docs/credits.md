@@ -1,6 +1,8 @@
 # Fremde Inhalte (Credits und Lizenzen)
 
 Jede fremde Datei bzw. jedes fremde Paket steht hier mit Quelle, Lizenz und Datum.
+
+- **Programm-Symbol** (`tools/assets/icon_zeichnen.py` → `game/Build/Windows/Application.ico`, `tools/spiel/portalis.ico`, `Slate/Logo/portalis_icon.png`): eigene Zeichnung (PC 1, 01.12.2026), keine Fremdgrafik.
 Fab-Pakete liegen **nicht** im Git-Repo; `tools/assets/fab-sync.ps1` kopiert sie aus den
 Launcher-Projekten nach `game/Content`.
 
