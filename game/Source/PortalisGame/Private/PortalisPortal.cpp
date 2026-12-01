@@ -91,7 +91,7 @@ namespace
 		}));
 
 	/** Testhilfe: Tor zu <Karte> bei der passenden Magierin öffnen und den Spieler nach 2 s hineinstellen – prüft den echten Durchgang. */
-	FAutoConsoleCommandWithWorldAndArgs CmdTorTest(TEXT("portalis.TorTest"), TEXT("Tor öffnen und hindurchgehen: portalis.TorTest Frostkamm"),
+	FAutoConsoleCommandWithWorldAndArgs CmdTorTest(TEXT("portalis.TorTest"), TEXT("Tor öffnen und hindurchgehen: portalis.TorTest Frostkamm  oder  portalis.TorTest Frostkamm|Pforte"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
 			APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
@@ -103,7 +103,12 @@ namespace
 			for (TActorIterator<APortalisPortalNpc> It(World); It; ++It)
 			{
 				const TArray<FPortalisPortalTarget>& T = It->GetTargets();
-				const int32 Index = T.IndexOfByPredicate([&](const FPortalisPortalTarget& X) { return X.Map.Equals(Args[0], ESearchCase::IgnoreCase); });
+				// „Karte“ = Hauptwächter, „Karte|Wächter“ = bestimmter Wächter (P2-41)
+				const int32 Index = T.IndexOfByPredicate([&](const FPortalisPortalTarget& X)
+				{
+					const FString Key = X.Spot.IsNone() ? X.Map : X.Map + TEXT("|") + X.Spot.ToString();
+					return Key.Equals(Args[0], ESearchCase::IgnoreCase);
+				});
 				if (Index == INDEX_NONE || !It->OpenPortal(Index, Player))
 				{
 					continue;
@@ -273,8 +278,10 @@ void APortalisPortal::Travel(APawn* Pawn)
 		return; // im Einzelspieler-Prototyp reist nur der eigene Spieler; später schickt der Server jeden einzeln
 	}
 	bTraveling = true;
-	UE_LOG(LogPortalis, Display, TEXT("[Portal] Reise nach %s"), *Target.Map);
-	GConfig->SetString(TravelSection, TEXT("Ankunft"), *Target.Map, GGameUserSettingsIni);
+	// „Karte|Wächter“: man kommt beim gewählten Wächter an (P2-41); nur „Karte“ = Hauptwächter in der Stadt
+	const FString Arrival = Target.Spot.IsNone() ? Target.Map : Target.Map + TEXT("|") + Target.Spot.ToString();
+	UE_LOG(LogPortalis, Display, TEXT("[Portal] Reise nach %s"), *Arrival);
+	GConfig->SetString(TravelSection, TEXT("Ankunft"), *Arrival, GGameUserSettingsIni);
 	GConfig->Flush(false, GGameUserSettingsIni);
 	UGameplayStatics::OpenLevel(this, FName(*Target.Map));
 }
@@ -393,11 +400,21 @@ void APortalisPortalNpc::Tick(float DeltaSeconds)
 	{
 		FString Arrival;
 		GConfig->GetString(TEXT("Portalis.Reise"), TEXT("Ankunft"), Arrival, GGameUserSettingsIni);
-		if (!Arrival.IsEmpty() && GetWorld()->GetMapName().EndsWith(Arrival))
+		FString ArrivalMap = Arrival, ArrivalSpot;
+		Arrival.Split(TEXT("|"), &ArrivalMap, &ArrivalSpot);
+		if (!Arrival.IsEmpty() && GetWorld()->GetMapName().EndsWith(ArrivalMap) && ArrivalSpot == (SpotId.IsNone() ? FString() : SpotId.ToString()))
 		{
 			GConfig->SetString(TEXT("Portalis.Reise"), TEXT("Ankunft"), TEXT(""), GGameUserSettingsIni);
 			GConfig->Flush(false, GGameUserSettingsIni);
-			const FVector Spot = GetActorLocation() + GetActorForwardVector() * 650.f + GetActorRightVector() * 250.f + FVector(0, 0, 20.f);
+			FVector Spot = GetActorLocation() + GetActorForwardVector() * 650.f + GetActorRightVector() * 250.f + FVector(0, 0, 20.f);
+			// Boden am Ankunftsort von oben suchen (am Hang lag der Punkt sonst unter dem Gelände, P2-41)
+			FHitResult GroundHit;
+			FCollisionQueryParams GQ(SCENE_QUERY_STAT(PortalisArrival), false, this);
+			GQ.AddIgnoredActor(Player);
+			if (GetWorld()->LineTraceSingleByChannel(GroundHit, Spot + FVector(0, 0, 3000.f), Spot - FVector(0, 0, 3000.f), ECC_WorldStatic, GQ))
+			{
+				Spot = GroundHit.Location + FVector(0, 0, 100.f);
+			}
 			const FRotator Face = (GetActorLocation() - Spot).GetSafeNormal2D().Rotation();
 			if (UMoverComponent* Mover = Player->FindComponentByClass<UMoverComponent>())
 			{
@@ -541,7 +558,7 @@ void APortalisPortalNpc::ShowChoice()
 	];
 	Choice = SNew(SBox).HAlign(HAlign_Left).VAlign(VAlign_Center).Padding(FMargin(60, 0, 0, 0))
 		[
-			SNew(SBox).WidthOverride(330.f)
+			SNew(SBox).WidthOverride(400.f)
 			[
 				SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(FLinearColor(0.227f, 0.173f, 0.118f, 0.92f)).Padding(18)
 				[

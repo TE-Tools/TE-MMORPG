@@ -21,6 +21,7 @@ struct FPortalisPortalTarget
 	FText Name;             // z. B. „Asharra“
 	FString Image;          // Bild der Zielwelt (Content/Slate/Portal/<Image>.jpg)
 	FLinearColor Rim = FLinearColor(1.f, 0.45f, 0.1f);
+	FName Spot;             // Ankunft bei diesem Wächter (leer = Hauptwächter in der Stadt), P2-41
 };
 
 /**
@@ -69,6 +70,10 @@ public:
 	void Setup(const FText& InName, const FText& InTitle, const TCHAR* InLookClass, bool bInFireSkin, const FPortalisPortalTarget& InTarget);
 	/** Weiteres Ziel – mit mehr als einem Ziel fragt die Magierin beim Ansprechen, wohin das Tor führen soll. */
 	void AddTarget(const FPortalisPortalTarget& InTarget) { Targets.Add(InTarget); }
+	/** Alle Ziele auf einmal setzen (Portalwächter-Netz, P2-41). */
+	void SetTargets(const TArray<FPortalisPortalTarget>& In) { Targets = In; if (In.Num() > 0) { Target = In[0]; } }
+	/** Name dieses Wächters im Netz (leer = Hauptwächter der Karte); dort kommt an, wer mit diesem Spot reist. */
+	FName SpotId;
 	/** Kennung aus content-data/npcs (z. B. elwine-sternhold): dann vergibt die Magierin auch Quests (P2-19, PC 2). */
 	FName QuestNpcId;
 	/** Tor zu einem Ziel öffnen (Index in der Zielliste); false, wenn schon eines offen ist. */

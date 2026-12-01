@@ -1167,3 +1167,21 @@ P2-8 und P2-9 kann ich jetzt angehen.
 - **Schema:** neue NPC-Rolle `bewohner` in `tools/content-check/src/schema.ts` (Prüfung und Tests grün).
 - **Bildrate:** 45 statt 72 FPS an der Spielerkamera (ca. 19 000 Teile). Kleine Teile werden nur aus der Nähe gezeichnet. Zusammenfassen steht in `IDEEN.md`.
 - Tour N14–N18 neu, Bilder `docs/bilder/p2-40-*.jpg`.
+
+**Portalwächter-Netz (P2-41):**
+- **Acht Wächter:** je Welt einer in der Stadt (Elwine, Zahra, Ylva, Lisan) und einer draußen:
+  - Bertolt Steinmark am Außenposten am Wald (Falkenrast)
+  - Ashkah Flammsaum an den Dampfquellen (Glutkessel)
+  - Haldor Sturmkreis an den Heißen Quellen (Windkamm)
+  - Ilwen Moosring auf der Händlerlichtung (Grünschleier)
+- **Ziele:** Jeder Wächter öffnet Tore zu **allen sieben anderen**. Zuerst kommen die anderen Welten, dann der zweite Wächter der eigenen Welt.
+- **Code:**
+  - Die Liste steht in `PortalisZoneSpawns.cpp` (`Gates()`, `Network()`).
+  - `FPortalisPortalTarget::Spot` und `APortalisPortalNpc::SpotId` sind neu, ebenso `SetTargets()`.
+  - Die Reise merkt sich „Karte|Wächter“, man kommt beim gewählten Wächter an. Nur „Karte“ wie bisher (`portalis.Reise`, Charakterauswahl) heißt: beim Hauptwächter.
+  - Die Ankunft sucht jetzt den Boden von oben, sonst lag man am Hang unter dem Gelände.
+- **Test:**
+  - Neuer Schalter `-PortalisTorTest=Karte|Wächter`: Er öffnet in der Startkarte das Tor, geht hindurch und macht am Ziel ein Bild (`Saved/Rundgang/Screenshots/tortest_<Karte>.png`).
+  - `portalis.TorTest` versteht jetzt auch „Karte|Wächter“.
+  - Geprüft sind Falkenrast → Dampfquellen, Glutkessel → Heiße Quellen, Windkamm → Händlerlichtung und Grünschleier → Außenposten. Bei allen vier steht man am Ziel beim richtigen Wächter.
+- **Auswahlfenster:** 400 px breit wegen der längeren Namen. **PC 1:** Das Fenster zeigt jetzt 7 Ziele. Gern im UI-Stil überarbeiten (`APortalisPortalNpc::ShowChoice`).

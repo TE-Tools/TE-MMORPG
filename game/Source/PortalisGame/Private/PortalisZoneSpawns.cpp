@@ -7,6 +7,10 @@
 
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "Engine/Engine.h"
+#include "Misc/CommandLine.h"
+#include "TimerManager.h"
+#include "UnrealClient.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
@@ -39,6 +43,36 @@ void UPortalisZoneSpawnSubsystem::Tick(float DeltaTime)
 	}
 	bDone = true;
 	Spawn(PC->GetPawn()->GetActorLocation());   // erster Stand der Figur = Startpunkt der Karte
+
+	// Test des Portalwächter-Netzes (P2-41): -PortalisTorTest=Karte|Wächter
+	// In der Startkarte: nach 4 s Tor öffnen und hindurchgehen. In der Zielkarte: nach 8 s Bild machen und beenden.
+	FString Dest;
+	if (FParse::Value(FCommandLine::Get(), TEXT("PortalisTorTest="), Dest))
+	{
+		FString DestMap = Dest, DestSpot;
+		Dest.Split(TEXT("|"), &DestMap, &DestSpot);
+		TWeakObjectPtr<UWorld> Weak = World;
+		FTimerHandle H;
+		if (World->GetMapName().EndsWith(DestMap))
+		{
+			World->GetTimerManager().SetTimer(H, [Weak, DestMap]()
+			{
+				if (!Weak.IsValid()) { return; }
+				const FString File = FPaths::ProjectSavedDir() / TEXT("Rundgang/Screenshots") / FString::Printf(TEXT("tortest_%s.png"), *DestMap);
+				FScreenshotRequest::RequestScreenshot(File, false, false);
+				UE_LOG(LogPortalis, Display, TEXT("[Portal] Test: angekommen in %s, Bild %s"), *DestMap, *File);
+				FTimerHandle H2;
+				Weak->GetTimerManager().SetTimer(H2, [Weak]() { if (Weak.IsValid() && GEngine) { GEngine->Exec(Weak.Get(), TEXT("quit")); } }, 3.f, false);
+			}, 8.f, false);
+		}
+		else
+		{
+			World->GetTimerManager().SetTimer(H, [Weak, Dest]()
+			{
+				if (Weak.IsValid() && GEngine) { GEngine->Exec(Weak.Get(), *(TEXT("portalis.TorTest ") + Dest)); }
+			}, 4.f, false);
+		}
+	}
 }
 
 FVector UPortalisZoneSpawnSubsystem::Ground(const FVector& Where, bool bLandscapeOnly) const
@@ -111,6 +145,64 @@ APortalisPortalNpc* UPortalisZoneSpawnSubsystem::PortalNpc(const FVector& Where,
 	return nullptr;
 }
 
+namespace
+{
+	// Portalwächter-Netz (P2-41, Thomas 01.12.: „in jedem Gebiet Portalwächter, die die Portale überall hin aufmachen können“):
+	// je Welt ein Wächter in der Stadt (Spot leer) und einer draußen. Jeder Wächter öffnet Tore zu allen anderen.
+	struct FGate
+	{
+		const TCHAR* Map;
+		const TCHAR* Spot;     // nullptr = Hauptwächter in der Stadt
+		FText Name;
+		const TCHAR* Image;
+		FLinearColor Rim;
+	};
+
+	const TArray<FGate>& Gates()
+	{
+		static const TArray<FGate> G = {
+			{TEXT("Falkenrast"), nullptr, LOCTEXT("GateFalkenrast", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.95f, 0.78f, 0.35f)},
+			{TEXT("Glutkessel"), nullptr, LOCTEXT("GateAsharra", "Asharra (Glutkessel)"), TEXT("glutkessel"), FLinearColor(1.f, 0.42f, 0.08f)},
+			{TEXT("Frostkamm"), nullptr, LOCTEXT("GateVelmhir", "Velmhir (Windkamm)"), TEXT("frostkamm"), FLinearColor(0.55f, 0.82f, 1.f)},
+			{TEXT("Gruenschleier"), nullptr, LOCTEXT("GateLethwyn", "Lethwyn (Grünschleier)"), TEXT("gruenschleier"), FLinearColor(0.5f, 0.95f, 0.45f)},
+			{TEXT("Falkenrast"), TEXT("Aussenposten"), LOCTEXT("GateFalkenrastAussen", "Falkenrast – Außenposten am Wald"), TEXT("falkenrast"), FLinearColor(0.8f, 0.66f, 0.3f)},
+			{TEXT("Glutkessel"), TEXT("Dampfquellen"), LOCTEXT("GateDampfquellen", "Glutkessel – Dampfquellen"), TEXT("glutkessel"), FLinearColor(0.9f, 0.3f, 0.1f)},
+			{TEXT("Frostkamm"), TEXT("HeisseQuellen"), LOCTEXT("GateHeisseQuellen", "Windkamm – Heiße Quellen"), TEXT("frostkamm"), FLinearColor(0.45f, 0.7f, 0.95f)},
+			{TEXT("Gruenschleier"), TEXT("Haendlerlichtung"), LOCTEXT("GateHaendler", "Grünschleier – Händlerlichtung"), TEXT("gruenschleier"), FLinearColor(0.4f, 0.85f, 0.35f)},
+		};
+		return G;
+	}
+
+	/** Gibt dem Wächter alle Ziele außer sich selbst: zuerst die anderen Welten, dann der zweite Wächter der eigenen Welt. */
+	void Network(APortalisPortalNpc* N, const FString& MapName, const TCHAR* OwnSpot)
+	{
+		if (!N)
+		{
+			return;
+		}
+		N->SpotId = OwnSpot ? FName(OwnSpot) : NAME_None;
+		TArray<FPortalisPortalTarget> Other, Same;
+		for (const FGate& G : Gates())
+		{
+			const bool bOwnMap = MapName.EndsWith(G.Map);
+			const bool bSelf = bOwnMap && FCString::Strcmp(G.Spot ? G.Spot : TEXT(""), OwnSpot ? OwnSpot : TEXT("")) == 0;
+			if (bSelf)
+			{
+				continue;
+			}
+			FPortalisPortalTarget T;
+			T.Map = G.Map;
+			T.Spot = G.Spot ? FName(G.Spot) : NAME_None;
+			T.Name = G.Name;
+			T.Image = G.Image;
+			T.Rim = G.Rim;
+			(bOwnMap ? Same : Other).Add(T);
+		}
+		Other.Append(Same);
+		N->SetTargets(Other);
+	}
+}
+
 void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 {
 	const FString Map = GetWorld()->GetMapName();
@@ -125,20 +217,14 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), false,
 			TEXT("Glutkessel"), LOCTEXT("Asharra", "Asharra"), TEXT("glutkessel"), FLinearColor(1.f, 0.42f, 0.08f)))
 		{
-			FPortalisPortalTarget Frost;
-			Frost.Map = TEXT("Frostkamm");
-			Frost.Name = LOCTEXT("Velmhir", "Velmhir");
-			Frost.Image = TEXT("frostkamm");
-			Frost.Rim = FLinearColor(0.55f, 0.82f, 1.f);
-			Elwine->AddTarget(Frost);
-			FPortalisPortalTarget Natur;
-			Natur.Map = TEXT("Gruenschleier");
-			Natur.Name = LOCTEXT("Lethwyn", "Lethwyn");
-			Natur.Image = TEXT("gruenschleier");
-			Natur.Rim = FLinearColor(0.5f, 0.95f, 0.45f);
-			Elwine->AddTarget(Natur);
+			Network(Elwine, Map, nullptr);
 			Elwine->QuestNpcId = TEXT("elwine-sternhold");   // vergibt Quests (Prolog Aldren)
 		}
+		// Zweiter Wächter am Außenposten am Wald (P2-41)
+		Network(PortalNpc(FVector(-312.f, 318.f, 0.f) * 100.f, 140.f,
+			LOCTEXT("Bertolt", "Bertolt Steinmark"), LOCTEXT("BertoltTitel", "Portalwächter der Sternwacht"),
+			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C"), false,
+			TEXT("Falkenrast"), LOCTEXT("FalkenrastB", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.95f, 0.78f, 0.35f)), Map, TEXT("Aussenposten"));
 		// Dorfbewohner und Leute vom Waldrand aus content-data/npcs, die Quests vergeben (Thomas 01.12.: „mehr verschiedene NPC“; PC 2)
 		{
 			const TCHAR* Quinn = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C");
@@ -171,10 +257,15 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 	else if (Map.EndsWith(TEXT("Glutkessel")))
 	{
 		// Zahra Glutkreis, Kreismagierin – öffnet das Tor nach Falkenrast (Ezhari: Aschehaut mit Glut)
-		PortalNpc(Start + FVector(420.f, -380.f, 0.f), 180.f,
+		Network(PortalNpc(Start + FVector(420.f, -380.f, 0.f), 180.f,
 			LOCTEXT("Zahra", "Zahra Glutkreis"), LOCTEXT("ZahraTitel", "Kreismagierin am Lavablick"),
 			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), true,
-			TEXT("Falkenrast"), LOCTEXT("Falkenrast", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.95f, 0.78f, 0.35f));
+			TEXT("Falkenrast"), LOCTEXT("Falkenrast", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.95f, 0.78f, 0.35f)), Map, nullptr);
+		// Zweiter Wächter an den Dampfquellen beim Lager der Fremden (P2-41)
+		Network(PortalNpc(FVector(-184.f, -560.f, 0.f) * 100.f, 60.f,
+			LOCTEXT("Ashkah", "Ashkah Flammsaum"), LOCTEXT("AshkahTitel", "Portalwächterin an den Dampfquellen"),
+			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), true,
+			TEXT("Falkenrast"), LOCTEXT("FalkenrastA", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.95f, 0.78f, 0.35f)), Map, TEXT("Dampfquellen"));
 		// Figuren aus content-data/npcs (Zone asharra/glutkessel) – Ezhari mit Aschehaut, Haldis ist Händlerin aus Aldren
 		{
 			const TCHAR* Quinn = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C");
@@ -203,10 +294,15 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 	else if (Map.EndsWith(TEXT("Frostkamm")))
 	{
 		// Ylva Frostkreis, Kreismagierin der Galerie (P2-14, PC 2) – öffnet das Tor nach Falkenrast; steht am Markt unter der Galerie
-		PortalNpc(Start + FVector(3200.f, 1600.f, 0.f), 200.f,
+		Network(PortalNpc(Start + FVector(3200.f, 1600.f, 0.f), 200.f,
 			LOCTEXT("Ylva", "Ylva Frostkreis"), LOCTEXT("YlvaTitel", "Kreismagierin der Galerie"),
 			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), false,
-			TEXT("Falkenrast"), LOCTEXT("FalkenrastF", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.55f, 0.82f, 1.f));
+			TEXT("Falkenrast"), LOCTEXT("FalkenrastF", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.55f, 0.82f, 1.f)), Map, nullptr);
+		// Zweiter Wächter an den Heißen Quellen beim Lager der Fremden (P2-41)
+		Network(PortalNpc(FVector(430.f, -452.f, 0.f) * 100.f, 120.f,
+			LOCTEXT("Haldor", "Haldor Sturmkreis"), LOCTEXT("HaldorTitel", "Portalwächter an den Heißen Quellen"),
+			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C"), false,
+			TEXT("Falkenrast"), LOCTEXT("FalkenrastH", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.55f, 0.82f, 1.f)), Map, TEXT("HeisseQuellen"));
 		// Figuren aus content-data/npcs (Zone velmhir/frostkamm) – sprechen ihre Begrüßung und Gerüchte (PortalisNpc.cpp)
 		{
 			const TCHAR* Quinn = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C");
@@ -257,10 +353,15 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 	else if (Map.EndsWith(TEXT("Gruenschleier")))
 	{
 		// Lisan Blattkreis, Kreismagier der oberen Ebene (P2-15, PC 2) – öffnet das Tor nach Falkenrast; steht am Platz bei der Quelle
-		PortalNpc(Start + FVector(1400.f, 1600.f, 0.f), 220.f,
+		Network(PortalNpc(Start + FVector(1400.f, 1600.f, 0.f), 220.f,
 			LOCTEXT("Lisan", "Lisan Blattkreis"), LOCTEXT("LisanTitel", "Kreismagier der oberen Ebene"),
 			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C"), false,
-			TEXT("Falkenrast"), LOCTEXT("FalkenrastN", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.5f, 0.95f, 0.45f));
+			TEXT("Falkenrast"), LOCTEXT("FalkenrastN", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.5f, 0.95f, 0.45f)), Map, nullptr);
+		// Zweite Wächterin auf der Händlerlichtung am Pass (P2-41)
+		Network(PortalNpc(FVector(788.f, 114.f, 0.f) * 100.f, 300.f,
+			LOCTEXT("Ilwen", "Ilwen Moosring"), LOCTEXT("IlwenTitel", "Portalwächterin der Händlerlichtung"),
+			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), false,
+			TEXT("Falkenrast"), LOCTEXT("FalkenrastI", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.5f, 0.95f, 0.45f)), Map, TEXT("Haendlerlichtung"));
 		// Figuren aus content-data/npcs (Zone lethwyn/gruenschleier)
 		{
 			const TCHAR* Quinn = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C");
