@@ -2,6 +2,7 @@
 #include "PortalisCombat.h"
 #include "PortalisInventory.h"
 #include "PortalisLog.h"
+#include "PortalisSettingsMenu.h"
 #include "PortalisUnit.h"
 
 #include "Brushes/SlateRoundedBoxBrush.h"
@@ -50,6 +51,35 @@ namespace
 	const FName IdPlayer(TEXT("Spieler"));
 	const FName IdTarget(TEXT("Ziel"));
 	const FName IdXp(TEXT("Erfahrung"));
+	const FName IdGroup(TEXT("Gruppe"));
+
+	TArray<TWeakObjectPtr<UPortalisUnitComponent>> GGroup;
+	int32 GGroupVersion = 0;
+	TWeakObjectPtr<UPortalisUnitComponent> GMouseOver;
+
+	FAutoConsoleCommandWithWorldAndArgs CmdTestGroup(TEXT("portalis.TestGruppe"), TEXT("Test: Gruppenfenster mit Spieler und bis zu 4 freundlichen Figuren in der Nähe füllen; portalis.TestGruppe 0 leert es"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			TArray<UPortalisUnitComponent*> Members;
+			UPortalisCombatSubsystem* Combat = World ? World->GetSubsystem<UPortalisCombatSubsystem>() : nullptr;
+			UPortalisUnitComponent* Me = Combat ? Combat->GetPlayerUnit() : nullptr;
+			if ((Args.Num() == 0 || Args[0] != TEXT("0")) && Me && Me->GetOwner())
+			{
+				Members.Add(Me);
+				TArray<TPair<float, UPortalisUnitComponent*>> Near;
+				for (TObjectIterator<UPortalisUnitComponent> It; It; ++It)
+				{
+					if (It->GetWorld() == World && *It != Me && !It->bHostile && It->GetOwner() && It->IsAlive())
+					{
+						Near.Add({ (float)FVector::Dist(It->GetOwner()->GetActorLocation(), Me->GetOwner()->GetActorLocation()), *It });
+					}
+				}
+				Near.Sort([](const auto& A, const auto& B) { return A.Key < B.Key; });
+				for (int32 i = 0; i < Near.Num() && Members.Num() < 5; ++i) { Members.Add(Near[i].Value); }
+			}
+			UPortalisHUDSubsystem::SetGroup(Members);
+			UE_LOG(LogPortalis, Display, TEXT("[Gruppe] %d Mitglieder"), Members.Num());
+		}));
 	const int32 BarColumns[] = {10, 5, 2, 1};
 	constexpr float ButtonSize = 54.f;
 
@@ -325,6 +355,13 @@ namespace
 					continue;
 				}
 				const bool bIsTarget = U == Target;
+				// Einstellung im Esc-Menü (E54): Notwendiges bleibt – das Ziel wird immer angezeigt
+				if (!bIsTarget)
+				{
+					const int32 Mode = FPortalisUserPrefs::Nameplates();
+					if (!U->bHostile && !FPortalisUserPrefs::FriendlyNames()) { continue; }
+					if (U->bHostile && (Mode == 2 || (Mode == 1 && !U->IsInCombat()))) { continue; }
+				}
 				const float Dist = FVector::Dist(Eye, U->GetOwner()->GetActorLocation());
 				if (!bIsTarget && Dist > 4000.f)
 				{
@@ -594,6 +631,7 @@ FPortalisFrameLayout& UPortalisHUDSubsystem::Layout(FName Id)
 	else if (Id == IdPlayer) { L.Center = FVector2D(0.13, 0.08); }
 	else if (Id == IdTarget) { L.Center = FVector2D(0.3, 0.08); }
 	else if (Id == IdXp) { L.Center = FVector2D(0.5, 0.878); }
+	else if (Id == IdGroup) { L.Center = FVector2D(0.07, 0.36); }
 	FString Saved;
 	if (GConfig->GetString(LayoutSection, *Id.ToString(), Saved, GGameUserSettingsIni))
 	{
@@ -685,6 +723,10 @@ void UPortalisHUDSubsystem::Tick(float DeltaTime)
 	if (!Root.IsValid() && World->GetGameViewport() && World->GetFirstPlayerController())
 	{
 		Build();
+	}
+	if (GroupBuilt != GGroupVersion)
+	{
+		RebuildGroup();
 	}
 }
 
@@ -975,6 +1017,83 @@ void UPortalisHUDSubsystem::RebuildBag()
 	}
 }
 
+void UPortalisHUDSubsystem::SetGroup(const TArray<UPortalisUnitComponent*>& Members)
+{
+	GGroup.Reset();
+	for (UPortalisUnitComponent* M : Members) { GGroup.Add(M); }
+	++GGroupVersion;
+}
+
+const TArray<TWeakObjectPtr<UPortalisUnitComponent>>& UPortalisHUDSubsystem::GetGroup()
+{
+	return GGroup;
+}
+
+UPortalisUnitComponent* UPortalisHUDSubsystem::GetMouseOverUnit()
+{
+	return GMouseOver.Get();
+}
+
+void UPortalisHUDSubsystem::RebuildGroup()
+{
+	if (!GroupHolder.IsValid())
+	{
+		return;
+	}
+	GroupBuilt = GGroupVersion;
+	TWeakObjectPtr<UPortalisHUDSubsystem> Weak(this);
+	TSharedRef<SVerticalBox> Box = SNew(SVerticalBox);
+	for (const TWeakObjectPtr<UPortalisUnitComponent>& WU : GGroup)
+	{
+		Box->AddSlot().AutoHeight().Padding(0, 2)
+		[
+			SNew(SButton).ButtonStyle(FCoreStyle::Get(), "NoBorder")
+			.OnHovered_Lambda([WU]() { GMouseOver = WU; })
+			.OnUnhovered_Lambda([WU]() { if (GMouseOver == WU) { GMouseOver = nullptr; } })
+			.OnClicked_Lambda([Weak, WU]()
+			{
+				// Klickheilung: Mitglied als Ziel wählen; die nächste Heilung wirkt auf es (E61)
+				if (UPortalisCombatSubsystem* C = Combat(Weak); C && WU.IsValid()) { C->SetTarget(WU.Get()); }
+				return FReply::Handled();
+			})
+			[
+				SNew(SBorder)
+				.BorderImage_Lambda([Weak, WU]()
+				{
+					UPortalisCombatSubsystem* C = Combat(Weak);
+					const bool bTarget = C && WU.IsValid() && C->GetTarget() == WU.Get();
+					return Round(PanelFill, 5.f, bTarget ? TextGold : (GMouseOver == WU ? FLinearColor(0.8f, 0.8f, 0.8f) : PanelEdge), bTarget ? 2.f : 1.f);
+				})
+				.Padding(4.f)
+				[
+					SNew(SVerticalBox)
+					+ SVerticalBox::Slot().AutoHeight()
+					[
+						SNew(SPortalisBar).Width(170.f).Height(18.f).FontSize(9)
+						.Fraction_Lambda([WU]() { return WU.IsValid() ? WU->Health / FMath::Max(WU->MaxHealth, 1.f) : 0.f; })
+						.Color_Lambda([WU]() { return WU.IsValid() && WU->IsAlive() ? HealthGreen : FLinearColor(0.3f, 0.3f, 0.3f); })
+						.Text_Lambda([WU]()
+						{
+							if (!WU.IsValid()) { return FString(); }
+							const float Missing = WU->MaxHealth - WU->Health;
+							// Heilungsanzeige: fehlendes Leben statt Vollwert, wie bei Heilern üblich
+							return Missing >= 1.f ? FString::Printf(TEXT("%s   -%.0f"), *WU->DisplayName.ToString(), Missing) : WU->DisplayName.ToString();
+						})
+					]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0, 1, 0, 0)
+					[
+						SNew(SPortalisBar).Width(170.f).Height(5.f).FontSize(1)
+						.Fraction_Lambda([WU]() { return WU.IsValid() && WU->MaxResource > 0.f ? WU->Resource / WU->MaxResource : 0.f; })
+						.Color(FLinearColor(0.2f, 0.4f, 0.95f))
+						.Text_Lambda([]() { return FString(); })
+					]
+				]
+			]
+		];
+	}
+	GroupHolder->SetContent(Box);
+}
+
 void UPortalisHUDSubsystem::Build()
 {
 	TWeakObjectPtr<UPortalisHUDSubsystem> Weak(this);
@@ -1021,6 +1140,11 @@ void UPortalisHUDSubsystem::Build()
 	AddFrame(IdTarget, LOCTEXT("TitelZiel", "Ziel"), false,
 		TAttribute<bool>::CreateLambda([Weak]() { UPortalisCombatSubsystem* C = Combat(Weak); return C && C->GetTarget() != nullptr; }),
 		MakeUnitFrame(Weak, true));
+	SAssignNew(GroupHolder, SBox);
+	RebuildGroup();
+	AddFrame(IdGroup, LOCTEXT("TitelGruppe", "Gruppe"), true,
+		TAttribute<bool>::CreateLambda([]() { return GGroup.Num() > 0; }),
+		GroupHolder.ToSharedRef());
 
 	Root = SNew(SOverlay)
 		.Visibility(EVisibility::SelfHitTestInvisible)

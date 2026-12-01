@@ -3,6 +3,7 @@
 #include "PortalisCombat.h"
 #include "PortalisHUD.h"
 #include "PortalisInventory.h"
+#include "PortalisWindows.h"
 
 #include "AudioDevice.h"
 #include "Engine/Engine.h"
@@ -88,6 +89,35 @@ float FPortalisUserPrefs::MasterVolume()
 void FPortalisUserPrefs::SetMasterVolume(float V)
 {
 	GConfig->SetFloat(Section, TEXT("Lautstaerke"), FMath::Clamp(V, 0.f, 1.f), GGameUserSettingsIni);
+	GConfig->Flush(false, GGameUserSettingsIni);
+}
+
+static FAutoConsoleCommand CmdNameplates(TEXT("portalis.Namensschilder"), TEXT("Namensschilder: 0 alle, 1 nur im Kampf, 2 nur Ziel"),
+	FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& Args) { if (Args.Num() > 0) { FPortalisUserPrefs::SetNameplates(FCString::Atoi(*Args[0])); } }));
+
+int32 FPortalisUserPrefs::Nameplates()
+{
+	int32 V = 0;
+	GConfig->GetInt(Section, TEXT("Namensschilder"), V, GGameUserSettingsIni);
+	return FMath::Clamp(V, 0, 2);
+}
+
+void FPortalisUserPrefs::SetNameplates(int32 Mode)
+{
+	GConfig->SetInt(Section, TEXT("Namensschilder"), FMath::Clamp(Mode, 0, 2), GGameUserSettingsIni);
+	GConfig->Flush(false, GGameUserSettingsIni);
+}
+
+bool FPortalisUserPrefs::FriendlyNames()
+{
+	bool b = true;
+	GConfig->GetBool(Section, TEXT("FreundlicheNamen"), b, GGameUserSettingsIni);
+	return b;
+}
+
+void FPortalisUserPrefs::SetFriendlyNames(bool b)
+{
+	GConfig->SetBool(Section, TEXT("FreundlicheNamen"), b, GGameUserSettingsIni);
 	GConfig->Flush(false, GGameUserSettingsIni);
 }
 
@@ -210,6 +240,25 @@ static TSharedRef<SWidget> BuildMenu(UPortalisSettingsMenuSubsystem* Owner)
 				.Value_Lambda([]() { return FPortalisUserPrefs::MasterVolume(); })
 				.OnValueChanged_Lambda([Weak](float V) { FPortalisUserPrefs::SetMasterVolume(V); if (Weak.IsValid()) { FPortalisUserPrefs::ApplyAudio(Weak->GetWorld()); } }))
 		]
+		+ SVerticalBox::Slot().AutoHeight()
+		[
+			Row(LOCTEXT("Schilder", "Namensschilder (Gegner)"), CycleButton(
+				[]() {
+					switch (FPortalisUserPrefs::Nameplates())
+					{
+					case 1: return LOCTEXT("SchildKampf", "Nur im Kampf");
+					case 2: return LOCTEXT("SchildZiel", "Nur das Ziel");
+					default: return LOCTEXT("SchildAlle", "Alle (bis 40 m)");
+					}
+				},
+				[]() { FPortalisUserPrefs::SetNameplates((FPortalisUserPrefs::Nameplates() + 1) % 3); }))
+		]
+		+ SVerticalBox::Slot().AutoHeight()
+		[
+			Row(LOCTEXT("Freunde", "Namen freundlicher Figuren"), CycleButton(
+				[]() { return FPortalisUserPrefs::FriendlyNames() ? LOCTEXT("An", "An") : LOCTEXT("Aus", "Aus"); },
+				[]() { FPortalisUserPrefs::SetFriendlyNames(!FPortalisUserPrefs::FriendlyNames()); }))
+		]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 18, 0, 0)
 		[
 			SNew(SButton).HAlign(HAlign_Center)
@@ -296,6 +345,10 @@ void UPortalisSettingsMenuSubsystem::Tick(float DeltaTime)
 		else if (!IsOpen() && UPortalisInventorySubsystem::IsOpen())
 		{
 			UPortalisInventorySubsystem::SetOpen(false);
+		}
+		else if (!IsOpen() && UPortalisWindowsSubsystem::CloseAny())
+		{
+			// Abenteuerführer oder Charakterfenster geschlossen
 		}
 		else if (!IsOpen() && UPortalisHUDSubsystem::IsEditing() && Hud)
 		{

@@ -62,6 +62,16 @@ public:
 		FLinearColor Color = FLinearColor::White;
 	};
 	void AddFloatingText(UPortalisUnitComponent* Unit, const FString& Text, const FLinearColor& Color);
+
+	/**
+	 * Gruppenfenster (E54, E61, Leitplanke 12): Mitglieder setzt später das Gruppensystem (Server);
+	 * zum Testen: portalis.TestGruppe (Spieler + freundliche Figuren in der Nähe).
+	 * Klick auf ein Mitglied = als Ziel wählen (Klickheilung), Maus darüber = Mouseover-Ziel für Heilungen.
+	 */
+	static void SetGroup(const TArray<UPortalisUnitComponent*>& Members);
+	static const TArray<TWeakObjectPtr<UPortalisUnitComponent>>& GetGroup();
+	/** Gruppenmitglied unter der Maus (Gruppenfenster) – für Mouseover-Heilung; sonst nullptr. */
+	static UPortalisUnitComponent* GetMouseOverUnit();
 	const TArray<FCombatNumber>& GetCombatNumbers() const { return CombatNumbers; }
 
 private:
@@ -89,6 +99,9 @@ private:
 	TSharedPtr<SWidget> Root;
 	TSharedPtr<SCanvas> Canvas;
 	TSharedPtr<SBox> ActionBarHolder;
+	TSharedPtr<SBox> GroupHolder;
+	int32 GroupBuilt = -1;
+	void RebuildGroup();
 	TMap<FName, FPortalisFrameLayout> Layouts;
 	TArray<FCombatNumber> CombatNumbers;
 	FDelegateHandle DamageHandle;

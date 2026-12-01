@@ -14,6 +14,12 @@ struct PORTALISGAME_API FPortalisUserPrefs
 	static float MasterVolume();              // 0 – 1
 	static void SetMasterVolume(float V);
 	static void ApplyAudio(UWorld* World);
+	/** Namensschilder über Gegnern (E54, Leitplanke 5): 0 = alle bis 40 m, 1 = nur Gegner im Kampf, 2 = nur das Ziel. Das Ziel ist immer sichtbar. */
+	static int32 Nameplates();
+	static void SetNameplates(int32 Mode);
+	/** Namen freundlicher Figuren anzeigen. */
+	static bool FriendlyNames();
+	static void SetFriendlyNames(bool b);
 };
 
 /**

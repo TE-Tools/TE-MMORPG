@@ -1,0 +1,549 @@
+#include "PortalisWindows.h"
+#include "PortalisCharacters.h"
+#include "PortalisCombat.h"
+#include "PortalisHUD.h"
+#include "PortalisInventory.h"
+#include "PortalisLog.h"
+#include "PortalisSettingsMenu.h"
+#include "PortalisUnit.h"
+
+#include "Brushes/SlateRoundedBoxBrush.h"
+#include "Dom/JsonObject.h"
+#include "Engine/GameInstance.h"
+#include "Engine/GameViewportClient.h"
+#include "Engine/Texture2D.h"
+#include "Engine/World.h"
+#include "HAL/FileManager.h"
+#include "HAL/IConsoleManager.h"
+#include "ImageUtils.h"
+#include "Misc/ConfigCacheIni.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
+#include "Styling/CoreStyle.h"
+#include "Widgets/Images/SImage.h"
+#include "Widgets/Input/SButton.h"
+#include "Widgets/Layout/SBorder.h"
+#include "Widgets/Layout/SBox.h"
+#include "Widgets/Layout/SScrollBox.h"
+#include "Widgets/SBoxPanel.h"
+#include "Widgets/SOverlay.h"
+#include "Widgets/Text/STextBlock.h"
+
+#define LOCTEXT_NAMESPACE "PortalisWindows"
+
+bool UPortalisWindowsSubsystem::bCharacterOpen = false;
+bool UPortalisWindowsSubsystem::bGuideOpen = false;
+TFunction<void()> UPortalisWindowsSubsystem::QuestLogToggle;
+TFunction<bool()> UPortalisWindowsSubsystem::QuestLogIsOpen;
+
+namespace
+{
+	const FLinearColor Fill(0.018f, 0.014f, 0.011f, 0.9f);
+	const FLinearColor Edge(0.55f, 0.42f, 0.2f, 0.9f);
+	const FLinearColor Gold(1.f, 0.84f, 0.5f);
+	const FLinearColor Light(0.93f, 0.9f, 0.82f);
+	const FLinearColor Dim(0.62f, 0.58f, 0.52f);
+
+	const FSlateBrush* Round(const FLinearColor& F, float R, const FLinearColor& O = FLinearColor::Transparent, float W = 0.f)
+	{
+		static TArray<TSharedPtr<FSlateRoundedBoxBrush>> Keep;
+		Keep.Add(MakeShared<FSlateRoundedBoxBrush>(F, R, O, W));
+		return Keep.Last().Get();
+	}
+
+	FSlateFontInfo Font(int32 Size, bool bBold = true)
+	{
+		FSlateFontInfo Fo = FCoreStyle::GetDefaultFontStyle(bBold ? "Bold" : "Regular", Size);
+		Fo.OutlineSettings.OutlineSize = 1;
+		Fo.OutlineSettings.OutlineColor = FLinearColor(0, 0, 0, 0.85f);
+		return Fo;
+	}
+
+	TSharedRef<SWidget> Txt(const FText& T, int32 Size, const FLinearColor& C, bool bBold = true)
+	{
+		return SNew(STextBlock).Font(Font(Size, bBold)).ColorAndOpacity(C).Text(T).AutoWrapText(true);
+	}
+
+	TSharedRef<SWidget> Txt(const FString& T, int32 Size, const FLinearColor& C, bool bBold = true)
+	{
+		return Txt(FText::FromString(T), Size, C, bBold);
+	}
+
+	TSharedRef<SWidget> Window(const FText& Title, const FText& Key, TFunction<void()> Close, TSharedRef<SWidget> Body)
+	{
+		return SNew(SBorder).BorderImage(Round(Fill, 10.f, Edge, 2.f)).Padding(12.f)
+			[
+				SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight().Padding(2, 0, 2, 10)
+				[
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center)[ Txt(Title, 17, Gold) ]
+					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 10, 0)[ Txt(Key, 10, Dim, false) ]
+					+ SHorizontalBox::Slot().AutoWidth()
+					[
+						SNew(SButton).ContentPadding(FMargin(8, 2))
+						.OnClicked_Lambda([Close]() { Close(); return FReply::Handled(); })
+						[ Txt(FText::FromString(TEXT("×")), 13, Light) ]
+					]
+				]
+				+ SVerticalBox::Slot().FillHeight(1.f)[ Body ]
+			];
+	}
+
+	TSharedPtr<FJsonObject> LoadJson(const FString& File)
+	{
+		FString Text;
+		TSharedPtr<FJsonObject> Obj;
+		if (FFileHelper::LoadFileToString(Text, *File))
+		{
+			FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Obj);
+		}
+		return Obj;
+	}
+
+	FString ContentDir(const TCHAR* Sub)
+	{
+		return FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../content-data") / Sub);
+	}
+
+	FAutoConsoleCommand CmdChar(TEXT("portalis.Charakterfenster"), TEXT("Charakterfenster öffnen/schließen (wie Taste C)"),
+		FConsoleCommandDelegate::CreateLambda([]() { UPortalisWindowsSubsystem::SetCharacterOpen(!UPortalisWindowsSubsystem::IsCharacterOpen()); }));
+	FAutoConsoleCommandWithWorldAndArgs CmdGuide(TEXT("portalis.Fuehrer"), TEXT("Abenteuerführer öffnen/schließen (wie Taste J); portalis.Fuehrer 0|1|2 öffnet Dungeons|Geschichte|Begleiter"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			if (Args.Num() > 0)
+			{
+				UPortalisWindowsSubsystem::SetGuideOpen(true);
+				if (UPortalisWindowsSubsystem* W = World ? World->GetSubsystem<UPortalisWindowsSubsystem>() : nullptr) { W->OpenTab(FCString::Atoi(*Args[0])); }
+				return;
+			}
+			UPortalisWindowsSubsystem::SetGuideOpen(!UPortalisWindowsSubsystem::IsGuideOpen());
+		}));
+}
+
+bool UPortalisWindowsSubsystem::ShouldCreateSubsystem(UObject* Outer) const
+{
+	const UWorld* World = Cast<UWorld>(Outer);
+	return World && World->IsGameWorld() && Super::ShouldCreateSubsystem(Outer);
+}
+
+bool UPortalisWindowsSubsystem::CloseAny()
+{
+	if (bGuideOpen) { bGuideOpen = false; return true; }
+	if (bCharacterOpen) { bCharacterOpen = false; return true; }
+	return false;
+}
+
+void UPortalisWindowsSubsystem::OnWorldBeginPlay(UWorld& InWorld)
+{
+	Super::OnWorldBeginPlay(InWorld);
+	UGameViewportClient* Viewport = InWorld.GetGameViewport();
+	if (!Viewport || InWorld.GetNetMode() == NM_DedicatedServer)
+	{
+		return;
+	}
+	LoadDungeons();
+	LoadChapters();
+	Root = SNew(SOverlay)
+		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(0, 0, 18, 16)[ BuildMicroBar() ]
+		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(30, 150, 0, 0)[ BuildCharacter() ]
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)[ BuildGuide() ];
+	Viewport->AddViewportWidgetContent(Root.ToSharedRef(), 20);
+}
+
+void UPortalisWindowsSubsystem::Deinitialize()
+{
+	if (Root.IsValid() && GetWorld() && GetWorld()->GetGameViewport())
+	{
+		GetWorld()->GetGameViewport()->RemoveViewportWidgetContent(Root.ToSharedRef());
+	}
+	Root.Reset();
+	Super::Deinitialize();
+}
+
+// ---------------------------------------------------------------------------------------------
+// Mikroleiste
+// ---------------------------------------------------------------------------------------------
+
+TSharedRef<SWidget> UPortalisWindowsSubsystem::BuildMicroBar()
+{
+	TWeakObjectPtr<UPortalisWindowsSubsystem> Weak(this);
+	TSharedRef<SHorizontalBox> Bar = SNew(SHorizontalBox);
+	struct FEntry { FText Glyph; FText Tip; TFunction<void()> Do; TFunction<bool()> On; bool bEnabled; };
+	const TArray<FEntry> Entries = {
+		{ LOCTEXT("GC", "C"), LOCTEXT("TC", "Charakter (C)"), []() { bCharacterOpen = !bCharacterOpen; }, []() { return bCharacterOpen; }, true },
+		{ LOCTEXT("GB", "B"), LOCTEXT("TB", "Taschen (B)"), []() { UPortalisInventorySubsystem::SetOpen(!UPortalisInventorySubsystem::IsOpen()); }, []() { return UPortalisInventorySubsystem::IsOpen(); }, true },
+		{ LOCTEXT("GL", "L"), LOCTEXT("TL", "Questlog (L)"), []() { if (QuestLogToggle) { QuestLogToggle(); } }, []() { return QuestLogIsOpen && QuestLogIsOpen(); }, true },
+		{ LOCTEXT("GJ", "J"), LOCTEXT("TJ", "Abenteuerführer (J)"), []() { bGuideOpen = !bGuideOpen; }, []() { return bGuideOpen; }, true },
+		{ LOCTEXT("GM", "M"), LOCTEXT("TM", "Karte (M)"), []() { UPortalisHUDSubsystem::SetMapOpen(!UPortalisHUDSubsystem::IsMapOpen()); }, []() { return UPortalisHUDSubsystem::IsMapOpen(); }, true },
+		{ LOCTEXT("GE", "≡"), LOCTEXT("TE", "Menü (Esc)"), [Weak]()
+			{
+				if (Weak.IsValid())
+				{
+					if (UPortalisSettingsMenuSubsystem* S = Weak->GetWorld()->GetSubsystem<UPortalisSettingsMenuSubsystem>()) { S->SetOpen(!S->IsOpen()); }
+				}
+			}, []() { return false; }, true },
+	};
+	for (const FEntry& E : Entries)
+	{
+		TFunction<void()> Do = E.Do;
+		TFunction<bool()> On = E.On;
+		Bar->AddSlot().AutoWidth().Padding(2.f)
+		[
+			SNew(SBox).WidthOverride(38.f).HeightOverride(38.f).ToolTipText(E.Tip)
+			[
+				SNew(SButton).IsEnabled_Lambda([bEnabled = E.bEnabled, bQuest = E.Glyph.ToString() == TEXT("L")]() { return bQuest ? (bool)QuestLogToggle : bEnabled; }).ButtonStyle(FCoreStyle::Get(), "NoBorder").HAlign(HAlign_Fill).VAlign(VAlign_Fill)
+				.OnClicked_Lambda([Do]() { Do(); return FReply::Handled(); })
+				[
+					SNew(SBorder)
+					.BorderImage_Lambda([On]() { return On() ? Round(FLinearColor(0.28f, 0.2f, 0.07f, 0.95f), 6.f, Gold, 2.f) : Round(FLinearColor(0.06f, 0.05f, 0.04f, 0.9f), 6.f, Edge, 1.f); })
+					.HAlign(HAlign_Center).VAlign(VAlign_Center)
+					[ SNew(STextBlock).Font(Font(15)).ColorAndOpacity(E.bEnabled ? Light : Dim).Text(E.Glyph) ]
+				]
+			]
+		];
+	}
+	return SNew(SBorder).BorderImage(Round(Fill, 8.f, Edge, 1.f)).Padding(4.f)[ Bar ];
+}
+
+// ---------------------------------------------------------------------------------------------
+// Charakterfenster
+// ---------------------------------------------------------------------------------------------
+
+TSharedRef<SWidget> UPortalisWindowsSubsystem::BuildCharacter()
+{
+	TWeakObjectPtr<UPortalisWindowsSubsystem> Weak(this);
+	const FPortalisCharacterDef& C = PortalisCharacters::Active();
+	auto Unit = [Weak]() -> UPortalisUnitComponent*
+	{
+		UPortalisCombatSubsystem* Combat = Weak.IsValid() ? Weak->GetWorld()->GetSubsystem<UPortalisCombatSubsystem>() : nullptr;
+		return Combat ? Combat->GetPlayerUnit() : nullptr;
+	};
+	auto Row = [](const FText& Label, TAttribute<FText> Value)
+	{
+		return SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().FillWidth(0.45f)[ Txt(Label, 12, Dim, false) ]
+			+ SHorizontalBox::Slot().FillWidth(0.55f)[ SNew(STextBlock).Font(Font(12)).ColorAndOpacity(Light).Text(Value) ];
+	};
+
+	// Ausrüstungsplätze (noch leer – Ausrüstung anlegen folgt; Transmog über `appearance`, Leitplanke 4)
+	const FText Slots[] = { LOCTEXT("Kopf", "Kopf"), LOCTEXT("Schultern", "Schultern"), LOCTEXT("Brust", "Brust"), LOCTEXT("Haende", "Hände"),
+		LOCTEXT("Beine", "Beine"), LOCTEXT("Fuesse", "Füße"), LOCTEXT("Waffe", "Waffe"), LOCTEXT("Nebenhand", "Nebenhand") };
+	TSharedRef<SVerticalBox> Gear = SNew(SVerticalBox);
+	for (int32 i = 0; i < 8; i += 2)
+	{
+		Gear->AddSlot().AutoHeight().Padding(0, 2)
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().FillWidth(1.f).Padding(0, 0, 3, 0)
+			[ SNew(SBorder).BorderImage(Round(FLinearColor(0.06f, 0.05f, 0.04f, 0.95f), 4.f, FLinearColor(0.3f, 0.26f, 0.2f), 1.f)).Padding(FMargin(8, 5))[ Txt(Slots[i], 11, Dim, false) ] ]
+			+ SHorizontalBox::Slot().FillWidth(1.f).Padding(3, 0, 0, 0)
+			[ SNew(SBorder).BorderImage(Round(FLinearColor(0.06f, 0.05f, 0.04f, 0.95f), 4.f, FLinearColor(0.3f, 0.26f, 0.2f), 1.f)).Padding(FMargin(8, 5))[ Txt(Slots[i + 1], 11, Dim, false) ] ]
+		];
+	}
+
+	// Fünf Elementarrufe (E55) – nur Kosmetik; Werte folgen mit dem Rufsystem
+	struct FRep { FText Name; FLinearColor Color; };
+	const FRep Reps[] = {
+		{ LOCTEXT("RErde", "Erde"), FLinearColor(0.72f, 0.55f, 0.28f) }, { LOCTEXT("RFeuer", "Feuer"), FLinearColor(1.f, 0.42f, 0.1f) },
+		{ LOCTEXT("RLuft", "Luft"), FLinearColor(0.62f, 0.86f, 0.9f) }, { LOCTEXT("RNatur", "Natur"), FLinearColor(0.45f, 0.85f, 0.35f) },
+		{ LOCTEXT("RWasser", "Wasser"), FLinearColor(0.2f, 0.55f, 0.95f) } };
+	TSharedRef<SVerticalBox> RepBox = SNew(SVerticalBox);
+	for (const FRep& R : Reps)
+	{
+		RepBox->AddSlot().AutoHeight().Padding(0, 2)
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().FillWidth(0.35f)[ Txt(R.Name, 11, R.Color) ]
+			+ SHorizontalBox::Slot().FillWidth(0.65f)
+			[
+				SNew(SBorder).BorderImage(Round(FLinearColor(0.05f, 0.04f, 0.03f, 1.f), 3.f, R.Color * 0.5f, 1.f)).Padding(FMargin(6, 1))
+				[ Txt(LOCTEXT("Neutral", "Neutral  ·  0 / 3000"), 10, Dim, false) ]
+			]
+		];
+	}
+
+	const FText Title = C.Name;
+	TSharedRef<SWidget> Body = SNew(SBox).WidthOverride(340.f)
+		[
+			SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight()[ Txt(FText::Format(LOCTEXT("VolkKlasse", "{0}  ·  {1}"), C.People, C.Element), 12, C.Color) ]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)[ Txt(FText::Format(LOCTEXT("KlasseRolle", "{0}  ·  {1}"), C.ClassName, C.Role), 13, Light) ]
+			+ SVerticalBox::Slot().AutoHeight()[ Row(LOCTEXT("Stufe", "Stufe"), TAttribute<FText>::CreateLambda([Id = C.Id]() { return FText::AsNumber(PortalisCharacters::LevelOf(Id)); })) ]
+			+ SVerticalBox::Slot().AutoHeight()[ Row(LOCTEXT("Leben", "Leben"), TAttribute<FText>::CreateLambda([Unit]() { UPortalisUnitComponent* U = Unit(); return U ? FText::FromString(FString::Printf(TEXT("%.0f / %.0f"), U->Health, U->MaxHealth)) : FText::GetEmpty(); })) ]
+			+ SVerticalBox::Slot().AutoHeight()[ Row(LOCTEXT("Ressource", "Ressource"), TAttribute<FText>::CreateLambda([Unit]() { UPortalisUnitComponent* U = Unit(); return U && U->MaxResource > 0.f ? FText::FromString(FString::Printf(TEXT("%s %.0f / %.0f"), *U->ResourceName.ToString(), U->Resource, U->MaxResource)) : FText::GetEmpty(); })) ]
+			+ SVerticalBox::Slot().AutoHeight()[ Row(LOCTEXT("Heimat", "Heimat"), C.Home) ]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 4)[ Txt(LOCTEXT("Ausruestung", "Ausrüstung"), 13, Gold) ]
+			+ SVerticalBox::Slot().AutoHeight()[ Gear ]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 2, 0, 0)[ Txt(LOCTEXT("AusruestungBald", "Ausrüstung anlegen und Transmog folgen."), 10, Dim, false) ]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 4)[ Txt(LOCTEXT("Rufe", "Elementarrufe (nur Kosmetik)"), 13, Gold) ]
+			+ SVerticalBox::Slot().AutoHeight()[ RepBox ]
+		];
+	return SNew(SBox)
+		.Visibility_Lambda([]() { return bCharacterOpen ? EVisibility::Visible : EVisibility::Collapsed; })
+		[ Window(Title, LOCTEXT("TasteC", "C: schließen"), []() { bCharacterOpen = false; }, Body) ];
+}
+
+// ---------------------------------------------------------------------------------------------
+// Abenteuerführer
+// ---------------------------------------------------------------------------------------------
+
+void UPortalisWindowsSubsystem::LoadDungeons()
+{
+	Dungeons.Reset();
+	TArray<FString> Files;
+	IFileManager::Get().FindFiles(Files, *(ContentDir(TEXT("dungeons")) / TEXT("*.json")), true, false);
+	for (const FString& F : Files)
+	{
+		TSharedPtr<FJsonObject> J = LoadJson(ContentDir(TEXT("dungeons")) / F);
+		if (!J) { continue; }
+		FDungeonEntry D;
+		D.Id = J->GetStringField(TEXT("id"));
+		D.Name = J->GetStringField(TEXT("name"));
+		const TSharedPtr<FJsonObject>* Group = nullptr;
+		if (J->TryGetObjectField(TEXT("groupSize"), Group)) { (*Group)->TryGetNumberField(TEXT("max"), D.GroupSize); }
+		J->TryGetStringArrayField(TEXT("difficulties"), D.Difficulties);
+		FString Zone;
+		if (J->TryGetStringField(TEXT("zone"), Zone))
+		{
+			if (TSharedPtr<FJsonObject> Z = LoadJson(ContentDir(TEXT("zones")) / (Zone + TEXT(".json"))))
+			{
+				Z->TryGetStringField(TEXT("description"), D.Description);
+				const TArray<TSharedPtr<FJsonValue>>* Range = nullptr;
+				if (Z->TryGetArrayField(TEXT("levelRange"), Range) && Range->Num() == 2)
+				{
+					D.MinLevel = (int32)(*Range)[0]->AsNumber();
+					D.MaxLevel = (int32)(*Range)[1]->AsNumber();
+				}
+			}
+		}
+		const TArray<TSharedPtr<FJsonValue>>* Bosses = nullptr;
+		if (J->TryGetArrayField(TEXT("bosses"), Bosses))
+		{
+			for (const TSharedPtr<FJsonValue>& BV : *Bosses)
+			{
+				const TSharedPtr<FJsonObject> B = BV->AsObject();
+				if (!B) { continue; }
+				FDungeonEntry::FBoss Boss;
+				Boss.Name = B->GetStringField(TEXT("name"));
+				B->TryGetStringField(TEXT("story"), Boss.Story);
+				const TArray<TSharedPtr<FJsonValue>>* Mech = nullptr;
+				if (B->TryGetArrayField(TEXT("mechanics"), Mech))
+				{
+					for (const TSharedPtr<FJsonValue>& MV : *Mech)
+					{
+						const TSharedPtr<FJsonObject> M = MV->AsObject();
+						if (!M) { continue; }
+						FDungeonEntry::FMechanic X;
+						X.Name = M->GetStringField(TEXT("name"));
+						M->TryGetStringField(TEXT("from"), X.From);
+						M->TryGetStringField(TEXT("description"), X.Description);
+						M->TryGetBoolField(TEXT("telegraph"), X.bTelegraph);
+						Boss.Mechanics.Add(X);
+					}
+				}
+				const TSharedPtr<FJsonObject>* Loot = nullptr;
+				TArray<FString> Normal;
+				if (B->TryGetObjectField(TEXT("loot"), Loot) && (*Loot)->TryGetStringArrayField(TEXT("normal"), Normal))
+				{
+					for (const FString& L : Normal) { Boss.Loot.Add(FName(*L)); }
+				}
+				D.Bosses.Add(Boss);
+			}
+		}
+		Dungeons.Add(D);
+	}
+	Dungeons.Sort([](const FDungeonEntry& A, const FDungeonEntry& B) { return A.MinLevel != B.MinLevel ? A.MinLevel < B.MinLevel : A.Name < B.Name; });
+	UE_LOG(LogPortalis, Display, TEXT("[Abenteuerführer] %d Dungeons geladen"), Dungeons.Num());
+}
+
+void UPortalisWindowsSubsystem::LoadChapters()
+{
+	// Kapitel der Geschichte (content-data/story): Name, Stufen, Zusammenfassung, Höhepunkt-Dungeon
+	Chapters.Reset();
+	TArray<FString> Files;
+	IFileManager::Get().FindFiles(Files, *(ContentDir(TEXT("story")) / TEXT("*.json")), true, false);
+	for (const FString& F : Files)
+	{
+		TSharedPtr<FJsonObject> J = LoadJson(ContentDir(TEXT("story")) / F);
+		if (!J) { continue; }
+		FChapterEntry C;
+		J->TryGetStringField(TEXT("name"), C.Name);
+		J->TryGetStringField(TEXT("summary"), C.Summary);
+		J->TryGetStringField(TEXT("act"), C.Act);
+		J->TryGetStringField(TEXT("climaxDungeon"), C.Dungeon);
+		const TArray<TSharedPtr<FJsonValue>>* Range = nullptr;
+		if (J->TryGetArrayField(TEXT("levelRange"), Range) && Range->Num() == 2)
+		{
+			C.MinLevel = (int32)(*Range)[0]->AsNumber();
+			C.MaxLevel = (int32)(*Range)[1]->AsNumber();
+		}
+		Chapters.Add(C);
+	}
+	Chapters.Sort([](const FChapterEntry& A, const FChapterEntry& B) { return A.MinLevel != B.MinLevel ? A.MinLevel < B.MinLevel : A.Name < B.Name; });
+}
+
+TSharedRef<SWidget> UPortalisWindowsSubsystem::BuildGuide()
+{
+	TWeakObjectPtr<UPortalisWindowsSubsystem> Weak(this);
+	SAssignNew(GuideTabBody, SBox);
+	ShowTab(GuideTab);
+	TSharedRef<SHorizontalBox> Tabs = SNew(SHorizontalBox);
+	const FText Names[] = { LOCTEXT("TabDungeons", "Dungeons"), LOCTEXT("TabGeschichte", "Geschichte"), LOCTEXT("TabBegleiter", "Begleiter") };
+	for (int32 t = 0; t < 3; ++t)
+	{
+		Tabs->AddSlot().AutoWidth().Padding(0, 0, 6, 8)
+		[
+			SNew(SButton).ButtonStyle(FCoreStyle::Get(), "NoBorder")
+			.OnClicked_Lambda([Weak, t]() { if (Weak.IsValid()) { Weak->ShowTab(t); } return FReply::Handled(); })
+			[
+				SNew(SBorder)
+				.BorderImage_Lambda([Weak, t]() { return Weak.IsValid() && Weak->GuideTab == t ? Round(FLinearColor(0.28f, 0.2f, 0.07f, 0.95f), 5.f, Gold, 1.5f) : Round(FLinearColor(0.06f, 0.05f, 0.04f, 0.9f), 5.f, Edge, 1.f); })
+				.Padding(FMargin(14, 5))
+				[ Txt(Names[t], 13, Light) ]
+			]
+		];
+	}
+	TSharedRef<SWidget> Body = SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight()[ Tabs ]
+		+ SVerticalBox::Slot().FillHeight(1.f)[ GuideTabBody.ToSharedRef() ];
+	return SNew(SBox)
+		.Visibility_Lambda([]() { return bGuideOpen ? EVisibility::Visible : EVisibility::Collapsed; })
+		.WidthOverride(1080.f).HeightOverride(680.f)
+		[ Window(LOCTEXT("Fuehrer", "Abenteuerführer"), LOCTEXT("TasteJ", "J: schließen"), []() { bGuideOpen = false; }, Body) ];
+}
+
+void UPortalisWindowsSubsystem::ShowTab(int32 Tab)
+{
+	GuideTab = Tab;
+	if (!GuideTabBody.IsValid())
+	{
+		return;
+	}
+	GuideTabBody->SetContent(Tab == 1 ? BuildStoryTab() : Tab == 2 ? BuildPetTab() : BuildDungeonTab());
+}
+
+TSharedRef<SWidget> UPortalisWindowsSubsystem::BuildDungeonTab()
+{
+	TWeakObjectPtr<UPortalisWindowsSubsystem> Weak(this);
+	TSharedRef<SScrollBox> List = SNew(SScrollBox);
+	for (int32 i = 0; i < Dungeons.Num(); ++i)
+	{
+		const FDungeonEntry& D = Dungeons[i];
+		List->AddSlot().Padding(0, 2)
+		[
+			SNew(SButton).ButtonStyle(FCoreStyle::Get(), "NoBorder")
+			.OnClicked_Lambda([Weak, i]() { if (Weak.IsValid()) { Weak->ShowDungeon(i); } return FReply::Handled(); })
+			[
+				SNew(SBorder)
+				.BorderImage_Lambda([Weak, i]() { const bool bSel = Weak.IsValid() && Weak->GuideSelected == i; return bSel ? Round(FLinearColor(0.2f, 0.15f, 0.06f, 0.95f), 5.f, Gold, 1.5f) : Round(FLinearColor(0.06f, 0.05f, 0.04f, 0.9f), 5.f, FLinearColor(0.3f, 0.26f, 0.2f), 1.f); })
+				.Padding(FMargin(10, 6))
+				[
+					SNew(SVerticalBox)
+					+ SVerticalBox::Slot().AutoHeight()[ Txt(D.Name, 13, Light) ]
+					+ SVerticalBox::Slot().AutoHeight()[ Txt(FString::Printf(TEXT("Stufe %d–%d  ·  %d Bosse"), D.MinLevel, D.MaxLevel, D.Bosses.Num()), 10, Dim, false) ]
+				]
+			]
+		];
+	}
+	SAssignNew(GuidePage, SBox);
+	ShowDungeon(GuideSelected);
+	return SNew(SHorizontalBox)
+		+ SHorizontalBox::Slot().AutoWidth()[ SNew(SBox).WidthOverride(280.f)[ List ] ]
+		+ SHorizontalBox::Slot().FillWidth(1.f).Padding(14, 0, 0, 0)[ GuidePage.ToSharedRef() ];
+}
+
+TSharedRef<SWidget> UPortalisWindowsSubsystem::BuildStoryTab()
+{
+	// Geschichte: Kapitel mit Stufen; das eigene Startgebiet steht zuerst (Prolog des Volkes). Fortschritt kommt mit dem Questsystem (story_progress).
+	const int32 Level = PortalisCharacters::LevelOf(PortalisCharacters::Active().Id);
+	TSharedRef<SVerticalBox> Box = SNew(SVerticalBox);
+	Box->AddSlot().AutoHeight().Padding(0, 0, 0, 8)
+	[ Txt(FText::Format(LOCTEXT("GeschichteKopf", "Deine Reise – Stufe {0}. Erledigte Kapitel werden markiert, sobald es das Questsystem gibt."), FText::AsNumber(Level)), 12, Dim, false) ];
+	for (const FChapterEntry& C : Chapters)
+	{
+		const bool bNow = Level >= C.MinLevel && Level <= C.MaxLevel;
+		const bool bLater = Level < C.MinLevel;
+		Box->AddSlot().AutoHeight().Padding(0, 3)
+		[
+			SNew(SBorder)
+			.BorderImage(Round(bNow ? FLinearColor(0.2f, 0.15f, 0.06f, 0.95f) : FLinearColor(0.06f, 0.05f, 0.04f, 0.9f), 5.f, bNow ? Gold : FLinearColor(0.3f, 0.26f, 0.2f), bNow ? 1.5f : 1.f))
+			.Padding(FMargin(12, 7))
+			[
+				SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight()
+				[ Txt(FString::Printf(TEXT("%s   ·   Stufe %d–%d%s"), *C.Name, C.MinLevel, C.MaxLevel, bNow ? TEXT("   ·   jetzt") : TEXT("")), 13, bLater ? Dim : Light) ]
+				+ SVerticalBox::Slot().AutoHeight()[ Txt(C.Summary, 11, Dim, false) ]
+			]
+		];
+	}
+	return SNew(SScrollBox) + SScrollBox::Slot()[ Box ];
+}
+
+TSharedRef<SWidget> UPortalisWindowsSubsystem::BuildPetTab()
+{
+	// Begleiter (Pets, Leitplanke 6): eigene Daten content-data/pets/, gesammelt in pet_collection – noch keine vorhanden
+	return SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight()[ Txt(LOCTEXT("BegleiterTitel", "Begleiter"), 18, Gold) ]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)
+		[ Txt(LOCTEXT("BegleiterText", "Hier erscheinen deine gesammelten Begleiter: ansehen, benennen, einen zum Mitlaufen auswählen. Die ersten Begleiter kommen mit den Tiermodellen und den Daten der Daten-KI (D-4)."), 12, Dim, false) ];
+}
+
+void UPortalisWindowsSubsystem::ShowDungeon(int32 Index)
+{
+	if (!GuidePage.IsValid() || !Dungeons.IsValidIndex(Index))
+	{
+		return;
+	}
+	GuideSelected = Index;
+	const FDungeonEntry& D = Dungeons[Index];
+	UGameInstance* GI = GetWorld() ? GetWorld()->GetGameInstance() : nullptr;
+	UPortalisInventorySubsystem* Inv = GI ? GI->GetSubsystem<UPortalisInventorySubsystem>() : nullptr;
+
+	TSharedRef<SVerticalBox> Page = SNew(SVerticalBox);
+	// Bild (Content/Slate/Fuehrer/<id>.jpg, z. B. Tour-Bild), falls vorhanden
+	const FString ImgFile = FPaths::ProjectContentDir() / TEXT("Slate/Fuehrer") / (D.Id + TEXT(".jpg"));
+	if (UTexture2D* Tex = FPaths::FileExists(ImgFile) ? FImageUtils::ImportFileAsTexture2D(ImgFile) : nullptr)
+	{
+		Images.Add(Tex);
+		TSharedPtr<FSlateBrush> Brush = MakeShared<FSlateBrush>();
+		Brush->SetResourceObject(Tex);
+		Brush->ImageSize = FVector2D(Tex->GetSizeX(), Tex->GetSizeY());
+		Brushes.Add(Brush);
+		Page->AddSlot().AutoHeight().Padding(0, 0, 0, 8)[ SNew(SBox).HeightOverride(200.f)[ SNew(SImage).Image(Brush.Get()) ] ];
+	}
+	FString Diffs;
+	for (const FString& Df : D.Difficulties) { Diffs += (Diffs.IsEmpty() ? TEXT("") : TEXT(", ")) + Df.Left(1).ToUpper() + Df.Mid(1); }
+	Page->AddSlot().AutoHeight()[ Txt(D.Name, 22, Gold) ];
+	Page->AddSlot().AutoHeight()[ Txt(FString::Printf(TEXT("Stufe %d–%d  ·  %d Spieler  ·  %s"), D.MinLevel, D.MaxLevel, D.GroupSize, *Diffs), 12, Light, false) ];
+	if (!D.Description.IsEmpty()) { Page->AddSlot().AutoHeight().Padding(0, 6, 0, 4)[ Txt(D.Description, 12, Dim, false) ]; }
+
+	for (const FDungeonEntry::FBoss& B : D.Bosses)
+	{
+		Page->AddSlot().AutoHeight().Padding(0, 12, 0, 2)[ Txt(B.Name, 16, Light) ];
+		if (!B.Story.IsEmpty()) { Page->AddSlot().AutoHeight().Padding(0, 0, 0, 4)[ Txt(B.Story, 11, Dim, false) ]; }
+		for (const FDungeonEntry::FMechanic& M : B.Mechanics)
+		{
+			const bool bHero = M.From != TEXT("normal") && !M.From.IsEmpty();
+			const FString Head = FString::Printf(TEXT("•  %s%s%s"), *M.Name, bHero ? *FString::Printf(TEXT("  (ab %s)"), *M.From) : TEXT(""), M.bTelegraph ? TEXT("  – wird angekündigt") : TEXT(""));
+			Page->AddSlot().AutoHeight().Padding(8, 1)[ Txt(Head, 11, bHero ? FLinearColor(1.f, 0.6f, 0.3f) : Light) ];
+			Page->AddSlot().AutoHeight().Padding(22, 0, 0, 2)[ Txt(M.Description, 10, Dim, false) ];
+		}
+		if (B.Loot.Num() && Inv)
+		{
+			TSharedRef<SHorizontalBox> LootRow = SNew(SHorizontalBox);
+			LootRow->AddSlot().AutoWidth().Padding(8, 0, 6, 0)[ Txt(LOCTEXT("Beute", "Beute:"), 11, Dim, false) ];
+			for (const FName& L : B.Loot)
+			{
+				const FPortalisItemDef& It = Inv->GetItem(L);
+				LootRow->AddSlot().AutoWidth().Padding(0, 0, 10, 0)[ SNew(STextBlock).Font(Font(11)).ColorAndOpacity(It.QualityColor()).Text(It.Name).ToolTipText(It.Description) ];
+			}
+			Page->AddSlot().AutoHeight().Padding(0, 3, 0, 0)[ LootRow ];
+		}
+	}
+	GuidePage->SetContent(SNew(SScrollBox) + SScrollBox::Slot()[ Page ]);
+}
+
+#undef LOCTEXT_NAMESPACE

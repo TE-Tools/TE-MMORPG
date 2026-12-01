@@ -7,6 +7,7 @@
 #include "PortalisSettingsMenu.h"
 #include "PortalisHUD.h"
 #include "PortalisInventory.h"
+#include "PortalisWindows.h"
 
 #include "DefaultMovementSet/InstantMovementEffects/BasicInstantMovementEffects.h"
 #include "Brushes/SlateDynamicImageBrush.h"
@@ -710,6 +711,14 @@ void UPortalisCombatSubsystem::Tick(float DeltaTime)
 	if (PC->WasInputKeyJustPressed(EKeys::B) || PC->WasInputKeyJustPressed(EKeys::I))
 	{
 		UPortalisInventorySubsystem::SetOpen(!UPortalisInventorySubsystem::IsOpen());
+	}
+	if (PC->WasInputKeyJustPressed(EKeys::C))
+	{
+		UPortalisWindowsSubsystem::SetCharacterOpen(!UPortalisWindowsSubsystem::IsCharacterOpen());
+	}
+	if (PC->WasInputKeyJustPressed(EKeys::J))
+	{
+		UPortalisWindowsSubsystem::SetGuideOpen(!UPortalisWindowsSubsystem::IsGuideOpen());
 	}
 	HandleMouse(PC);
 	UpdateCursor(PC);

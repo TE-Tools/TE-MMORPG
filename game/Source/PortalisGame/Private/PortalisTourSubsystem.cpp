@@ -1,6 +1,7 @@
 #include "PortalisTourSubsystem.h"
 #include "PortalisHUD.h"
 #include "PortalisInventory.h"
+#include "PortalisWindows.h"
 #include "PortalisLog.h"
 #include "PortalisDayNightSubsystem.h"
 #include "PortalisMMOCamera.h"
@@ -76,6 +77,11 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		{TEXT("26_karte_gebiet"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 		{TEXT("27_torwahl"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 		{TEXT("29_taschen"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
+		{TEXT("30_charakterfenster"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
+		{TEXT("31_abenteuerfuehrer"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
+		{TEXT("32_gruppe"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
+		{TEXT("33_fuehrer_geschichte"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
+		{TEXT("34_namensschilder_ziel"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 		{TEXT("28_tor_frostkamm"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 	};
 	if (InWorld.GetMapName().Contains(TEXT("Glutkessel")))
@@ -234,6 +240,11 @@ void UPortalisTourSubsystem::BeginShot()
 		GEngine->Exec(World, TEXT("portalis.Teleport -180 -522"));  // Dampfquellen, Lager der Fremden
 	}
 	UPortalisInventorySubsystem::SetOpen(Shot.Name.StartsWith(TEXT("29_")));
+	UPortalisWindowsSubsystem::SetCharacterOpen(Shot.Name.StartsWith(TEXT("30_")));
+	UPortalisWindowsSubsystem::SetGuideOpen(Shot.Name.StartsWith(TEXT("31_")));
+	GEngine->Exec(World, Shot.Name.StartsWith(TEXT("32_")) ? TEXT("portalis.TestGruppe") : TEXT("portalis.TestGruppe 0"));
+	if (Shot.Name.StartsWith(TEXT("33_"))) { GEngine->Exec(World, TEXT("portalis.Fuehrer 1")); }
+	GEngine->Exec(World, Shot.Name.StartsWith(TEXT("34_")) ? TEXT("portalis.Namensschilder 2") : TEXT("portalis.Namensschilder 0"));
 	if (Shot.Name.StartsWith(TEXT("29_")))
 	{
 		// Beute von je 8 Strauchdieben, Wildererinnen und Felslingen würfeln, dann Taschen zeigen
@@ -326,7 +337,7 @@ void UPortalisTourSubsystem::BeginShot()
 		return;
 	}
 	if (Shot.Name.StartsWith(TEXT("12_")) || Shot.Name.StartsWith(TEXT("GG_")) || Shot.Name.StartsWith(TEXT("GH_")) || Shot.Name.StartsWith(TEXT("GI_"))
-		|| Shot.Name.StartsWith(TEXT("26_")) || Shot.Name.StartsWith(TEXT("27_")) || Shot.Name.StartsWith(TEXT("28_")) || Shot.Name.StartsWith(TEXT("29_")))
+		|| Shot.Name.StartsWith(TEXT("26_")) || Shot.Name.StartsWith(TEXT("27_")) || Shot.Name.StartsWith(TEXT("28_")) || Shot.Name.StartsWith(TEXT("29_")) || Shot.Name.StartsWith(TEXT("30_")) || Shot.Name.StartsWith(TEXT("31_")) || Shot.Name.StartsWith(TEXT("32_")) || Shot.Name.StartsWith(TEXT("33_")) || Shot.Name.StartsWith(TEXT("34_")))
 	{
 		// MMO-Kamera wie im Spiel
 		APortalisMMOCamera::bSuspended = false;
@@ -480,7 +491,7 @@ bool UPortalisTourSubsystem::Tick(float DeltaSeconds)
 		{
 			const FString File = FPaths::ProjectSavedDir() / TEXT("Rundgang/Screenshots") / (Shots[ShotIndex].Name + TEXT(".png"));
 			FScreenshotRequest::RequestScreenshot(File, Shots[ShotIndex].Name.StartsWith(TEXT("17_")) || Shots[ShotIndex].Name.StartsWith(TEXT("G8_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GA_")) || Shots[ShotIndex].Name.StartsWith(TEXT("G0_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GK_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GD_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GE_")) || Shots[ShotIndex].Name.StartsWith(TEXT("19_")) || Shots[ShotIndex].Name.StartsWith(TEXT("20_"))
-				|| Shots[ShotIndex].Name.StartsWith(TEXT("23_")) || Shots[ShotIndex].Name.StartsWith(TEXT("24_")) || Shots[ShotIndex].Name.StartsWith(TEXT("25_")) || Shots[ShotIndex].Name.StartsWith(TEXT("26_")) || Shots[ShotIndex].Name.StartsWith(TEXT("27_")) || Shots[ShotIndex].Name.StartsWith(TEXT("29_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GI_")), false);
+				|| Shots[ShotIndex].Name.StartsWith(TEXT("23_")) || Shots[ShotIndex].Name.StartsWith(TEXT("24_")) || Shots[ShotIndex].Name.StartsWith(TEXT("25_")) || Shots[ShotIndex].Name.StartsWith(TEXT("26_")) || Shots[ShotIndex].Name.StartsWith(TEXT("27_")) || Shots[ShotIndex].Name.StartsWith(TEXT("29_")) || Shots[ShotIndex].Name.StartsWith(TEXT("30_")) || Shots[ShotIndex].Name.StartsWith(TEXT("31_")) || Shots[ShotIndex].Name.StartsWith(TEXT("32_")) || Shots[ShotIndex].Name.StartsWith(TEXT("33_")) || Shots[ShotIndex].Name.StartsWith(TEXT("34_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GI_")), false);
 			Report(FString::Printf(TEXT("Screenshot %s"), *File));
 			if (Shots[ShotIndex].Name.StartsWith(TEXT("18_")))
 			{

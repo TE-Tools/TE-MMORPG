@@ -1,0 +1,87 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Subsystems/WorldSubsystem.h"
+#include "PortalisWindows.generated.h"
+
+class SWidget;
+class SBox;
+class UTexture2D;
+
+/**
+ * Fenster-Bausteine aus der Planung vom 01.12. (E54, Leitplanke 5):
+ *  - Mikroleiste unten rechts: öffnet nur Fenster (Charakter C, Taschen B, Questlog L, Abenteuerführer J, Karte M, Menü Esc)
+ *  - Charakterfenster (C): Volk, Klasse, Stufe, Leben/Ressource, Ausrüstungsplätze, fünf Elementarrufe (E55)
+ *  - Abenteuerführer (J): Dungeons aus content-data/dungeons mit Stufen, Bossen, Mechaniken und Beute (Leitplanke 6)
+ * Esc schließt zuerst diese Fenster (PortalisSettingsMenu.cpp).
+ */
+UCLASS()
+class PORTALISGAME_API UPortalisWindowsSubsystem : public UWorldSubsystem
+{
+	GENERATED_BODY()
+
+public:
+	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
+	virtual void OnWorldBeginPlay(UWorld& InWorld) override;
+	virtual void Deinitialize() override;
+
+	static bool IsCharacterOpen() { return bCharacterOpen; }
+	static void SetCharacterOpen(bool b) { bCharacterOpen = b; }
+	static bool IsGuideOpen() { return bGuideOpen; }
+	static void SetGuideOpen(bool b) { bGuideOpen = b; }
+	/** Schließt das oberste offene Fenster dieser Gruppe; true, wenn eines zu war. */
+	static bool CloseAny();
+	/** Reiter im Führer wählen (0 Dungeons, 1 Geschichte, 2 Begleiter). */
+	void OpenTab(int32 Tab) { ShowTab(Tab); }
+
+	/**
+	 * Anschluss für das Questlog (P2-19, PC 2): Das Questsystem setzt diese beiden Funktionen,
+	 * dann wird der L-Knopf der Mikroleiste aktiv. Taste L selbst behandelt das Questsystem.
+	 *   UPortalisWindowsSubsystem::QuestLogToggle = [](){ … };  QuestLogIsOpen = [](){ return …; };
+	 */
+	static TFunction<void()> QuestLogToggle;
+	static TFunction<bool()> QuestLogIsOpen;
+
+	struct FChapterEntry
+	{
+		FString Name, Summary, Act, Dungeon;
+		int32 MinLevel = 0, MaxLevel = 0;
+	};
+
+	struct FDungeonEntry
+	{
+		FString Id;
+		FString Name;
+		FString Description;
+		int32 MinLevel = 0, MaxLevel = 0;
+		int32 GroupSize = 5;
+		TArray<FString> Difficulties;
+		struct FMechanic { FString Name, From, Description; bool bTelegraph = false; };
+		struct FBoss { FString Name, Story; TArray<FMechanic> Mechanics; TArray<FName> Loot; };
+		TArray<FBoss> Bosses;
+	};
+
+private:
+	TSharedRef<SWidget> BuildMicroBar();
+	TSharedRef<SWidget> BuildCharacter();
+	TSharedRef<SWidget> BuildGuide();
+	void LoadDungeons();
+	void LoadChapters();
+	void ShowDungeon(int32 Index);
+	void ShowTab(int32 Tab);
+	TSharedRef<SWidget> BuildDungeonTab();
+	TSharedRef<SWidget> BuildStoryTab();
+	TSharedRef<SWidget> BuildPetTab();
+
+	static bool bCharacterOpen;
+	static bool bGuideOpen;
+	TSharedPtr<SWidget> Root;
+	TSharedPtr<SBox> GuidePage;
+	TSharedPtr<SBox> GuideTabBody;
+	int32 GuideTab = 0;
+	TArray<FChapterEntry> Chapters;
+	TArray<FDungeonEntry> Dungeons;
+	int32 GuideSelected = 0;
+	UPROPERTY() TArray<TObjectPtr<UTexture2D>> Images;
+	TArray<TSharedPtr<struct FSlateBrush>> Brushes;
+};
