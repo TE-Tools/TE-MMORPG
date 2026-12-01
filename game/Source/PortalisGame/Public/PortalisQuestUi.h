@@ -38,6 +38,16 @@ public:
 	/** Spielerstufe für die Angebote (aus dem Kampfsystem). */
 	int32 PlayerLevel() const;
 
+	/**
+	 * Aktive Quest (Thomas, 01.12.: „rechts nur eine aktiv machen können“, Ziel auf der Minikarte mit Pfeil am Charakter):
+	 * Klick im Verfolger macht eine Quest aktiv, immer nur eine. Ohne Wahl gilt die erste verfolgte Quest.
+	 * Zielpunkt: nächstes offenes Ziel (Ort, Figur, nächster lebender Gegner der Art) bzw. die Abgabe-Figur, wenn fertig.
+	 */
+	FName GetFocusQuest() const;
+	void SetFocus(FName Quest);
+	/** Weltposition des Ziels der aktiven Quest; false = keins auf dieser Karte (z. B. sammeln, andere Zone). */
+	bool GetFocusTarget(FVector& Out) const { Out = FocusWorld; return bHasFocusTarget; }
+
 	/** Test-Schritte für die Tour (portalis.QuestTest). */
 	void RunTest(int32 Step);
 
@@ -53,6 +63,7 @@ private:
 	void CheckPlaces();
 	void LoadPlaces();
 	void Toast(const FText& Text);
+	void UpdateFocusTarget();
 
 	static bool bBookOpen;
 	static bool bTalkOpen;
@@ -65,6 +76,10 @@ private:
 	TArray<FName> Zones;                                 // Zonen-Kennungen dieser Karte (z. B. frostkamm, velmhir)
 	struct FPlace { FName Zone; FString Name; FVector2D Meters; float Radius = 40.f; };
 	TArray<FPlace> Places;
+	FName FocusQuest;
+	FVector FocusWorld = FVector::ZeroVector;
+	bool bHasFocusTarget = false;
+	double NextFocusUpdate = 0.0;
 	FText ToastText;
 	double ToastUntil = 0.0;
 };

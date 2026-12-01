@@ -29,6 +29,7 @@ public:
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
 	virtual void Tick(float DeltaSeconds) override;
+	FName GetId() const { return Id; }
 
 	/** Stellt eine Figur an (x, y) in Metern auf den Boden (Strahl von oben), Blick nach Yaw. */
 	static APortalisNpc* SpawnAt(UWorld* World, FName Id, const FVector2D& Meters, float Yaw, const TCHAR* LookClass, EPortalisNpcSkin Skin);

@@ -58,7 +58,7 @@ namespace
 	const FLinearColor Gold(0.95f, 0.8f, 0.45f);
 	const FLinearColor TextCol(0.92f, 0.88f, 0.8f);
 	const FLinearColor Dim(0.784f, 0.725f, 0.627f);
-	const FLinearColor PanelCol(0.227f, 0.173f, 0.118f, 0.88f);   // UI-STIL.md
+	const FLinearColor PanelCol(0.31f, 0.235f, 0.155f, 0.9f);   // UI-STIL.md
 
 	// Gestalten je Geschlecht (Figuren des Game Animation Sample, portalis.Figur-Namen)
 	const TCHAR* FemaleLooks[] = { TEXT("Echo"), TEXT("Quinn") };

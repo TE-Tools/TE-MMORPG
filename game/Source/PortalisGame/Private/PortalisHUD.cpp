@@ -4,6 +4,7 @@
 #include "PortalisInventory.h"
 #include "PortalisWindows.h"
 #include "PortalisLog.h"
+#include "PortalisQuestUi.h"
 #include "PortalisSettingsMenu.h"
 #include "PortalisUnit.h"
 
@@ -22,6 +23,7 @@
 #include "Widgets/Images/SImage.h"
 #include "Widgets/Input/SButton.h"
 #include "ImageUtils.h"
+#include "UObject/StrongObjectPtr.h"
 #include "Dom/JsonObject.h"
 #include "GameFramework/Pawn.h"
 #include "Misc/FileHelper.h"
@@ -54,6 +56,7 @@ namespace
 	const FName IdTarget(TEXT("Ziel"));
 	const FName IdXp(TEXT("Erfahrung"));
 	const FName IdGroup(TEXT("Gruppe"));
+	const FName IdMinimap(TEXT("Minikarte"));
 
 	TArray<TWeakObjectPtr<UPortalisUnitComponent>> GGroup;
 	int32 GGroupVersion = 0;
@@ -86,7 +89,7 @@ namespace
 	constexpr float ButtonSize = 54.f;
 
 	// Farben der Oberfläche (docs/planung/UI-STIL.md, Thomas 01.12.: „bunter, heller, nicht schwarz“): warme Bronze, Gold
-	const FLinearColor PanelFill(0.227f, 0.173f, 0.118f, 0.80f);
+	const FLinearColor PanelFill(0.31f, 0.235f, 0.155f, 0.82f);
 	const FLinearColor PanelEdge(0.94f, 0.77f, 0.39f, 1.f);
 	const FLinearColor TextGold(1.f, 0.863f, 0.51f);
 	const FLinearColor TextLight(0.96f, 0.933f, 0.87f);
@@ -112,6 +115,26 @@ namespace
 			return Found->Get();
 		}
 		return Cache.Add(Key, MakeUnique<FSlateRoundedBoxBrush>(Fill, Radius, Outline, OutlineWidth)).Get();
+	}
+
+	/** Bilder aus Content/Slate/Rahmen (Portalring), einmal geladen und gehalten. */
+	const FSlateBrush* FrameBrush(const TCHAR* Name, float Size)
+	{
+		static TMap<FString, TSharedPtr<FSlateBrush>> Brushes;
+		static TArray<TStrongObjectPtr<UTexture2D>> Keep;
+		const FString Key = FString::Printf(TEXT("%s|%.0f"), Name, Size);
+		if (TSharedPtr<FSlateBrush>* Found = Brushes.Find(Key)) { return Found->Get(); }
+		TSharedPtr<FSlateBrush> B;
+		const FString File = FPaths::ProjectContentDir() / TEXT("Slate/Rahmen") / (FString(Name) + TEXT(".png"));
+		if (UTexture2D* Tex = FPaths::FileExists(File) ? FImageUtils::ImportFileAsTexture2D(File) : nullptr)
+		{
+			Keep.Add(TStrongObjectPtr<UTexture2D>(Tex));
+			B = MakeShared<FSlateBrush>();
+			B->SetResourceObject(Tex);
+			B->ImageSize = FVector2D(Size, Size);
+		}
+		Brushes.Add(Key, B);
+		return B.Get();
 	}
 
 	/** Titelschrift Cinzel (OFL, Content/Slate/Schrift/Cinzel.ttf, UI-STIL.md); ohne Datei die Standardschrift. */
@@ -453,10 +476,11 @@ namespace
 			if (U->bHostile) { return FLinearColor(0.6f, 0.16f, 0.12f); }
 			return bTarget ? FLinearColor(0.55f, 0.45f, 0.2f) : PortalisCharacters::Active().Color * 0.75f;
 		};
-		TSharedRef<SWidget> Portrait = SNew(SBox).WidthOverride(64.f).HeightOverride(64.f)
+		const FSlateBrush* Ring = FrameBrush(TEXT("portalring_portraet"), 84.f);
+		TSharedRef<SWidget> Portrait = SNew(SBox).WidthOverride(84.f).HeightOverride(84.f)
 			[
 				SNew(SOverlay)
-				+ SOverlay::Slot()
+				+ SOverlay::Slot().Padding(10.f)
 				[
 					SNew(SBorder).BorderImage_Lambda([PortraitColor]() { return Round(PortraitColor(), 32.f, PanelEdge, 3.f); })
 					.HAlign(HAlign_Center).VAlign(VAlign_Center)
@@ -465,6 +489,7 @@ namespace
 						.Text_Lambda([Unit]() { const UPortalisUnitComponent* U = Unit(); return U ? FText::FromString(U->DisplayName.ToString().Left(1)) : FText::GetEmpty(); })
 					]
 				]
+				+ SOverlay::Slot()[ Ring ? StaticCastSharedRef<SWidget>(SNew(SImage).Image(Ring)) : SNullWidget::NullWidget ]
 				+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Bottom)
 				[
 					SNew(SBox).WidthOverride(26.f).HeightOverride(26.f)
@@ -479,7 +504,7 @@ namespace
 				]
 			];
 		return SNew(SHorizontalBox)
-			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, -8, 0)[ Portrait ]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, -14, 0)[ Portrait ]
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
 			[
 		SNew(SBorder)
@@ -682,6 +707,7 @@ FPortalisFrameLayout& UPortalisHUDSubsystem::Layout(FName Id)
 	else if (Id == IdTarget) { L.Center = FVector2D(0.3, 0.08); }
 	else if (Id == IdXp) { L.Center = FVector2D(0.5, 0.878); }
 	else if (Id == IdGroup) { L.Center = FVector2D(0.07, 0.36); }
+	else if (Id == IdMinimap) { L.Center = FVector2D(0.93, 0.14); }
 	FString Saved;
 	if (GConfig->GetString(LayoutSection, *Id.ToString(), Saved, GGameUserSettingsIni))
 	{
@@ -1173,6 +1199,119 @@ void UPortalisHUDSubsystem::RebuildGroup()
 	GroupHolder->SetContent(Box);
 }
 
+bool UPortalisHUDSubsystem::QuestOffset(FVector2D& OutMeters, bool& bOutEdge) const
+{
+	UWorld* World = GetWorld();
+	const UPortalisQuestUiSubsystem* Ui = World ? World->GetSubsystem<UPortalisQuestUiSubsystem>() : nullptr;
+	const APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+	const APawn* P = PC ? PC->GetPawn() : nullptr;
+	FVector Target;
+	if (!Ui || !P || !Ui->GetFocusTarget(Target))
+	{
+		return false;
+	}
+	// Karte: Norden oben, +X nach links, +Y nach oben (wie ZoneMarker) → Bildschirm: (−dX, −dY)
+	const FVector D = (Target - P->GetActorLocation()) / 100.0;
+	OutMeters = FVector2D(-D.X, -D.Y);
+	bOutEdge = OutMeters.Size() > 130.f;
+	return true;
+}
+
+TSharedRef<SWidget> UPortalisHUDSubsystem::MakeMinimap()
+{
+	TWeakObjectPtr<UPortalisHUDSubsystem> Weak(this);
+	constexpr float Size = 210.f;
+	constexpr float MetersShown = 260.f;   // Ausschnitt um die Figur
+	const FSlateBrush* Ring = FrameBrush(TEXT("portalring_minikarte"), Size);
+	// Der Ring lässt innen einen Kreis frei (Radius 405/1024 der Bildbreite); die Karte liegt als Quadrat dahinter, die Platte verdeckt die Ecken
+	const float Inner = Size * 2.f * 405.f / 1024.f;
+	return SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight()
+		[
+			SNew(SBox).WidthOverride(Size).HeightOverride(Size)
+			[
+				SNew(SOverlay)
+				+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
+				[
+					SNew(SBox).WidthOverride(Inner).HeightOverride(Inner)
+					[
+						SNew(SImage).Image_Lambda([Weak, MetersShown]() -> const FSlateBrush*
+						{
+							if (!Weak.IsValid() || !Weak->ZoneTexture) { return nullptr; }
+							if (!Weak->MiniBrush.IsValid())
+							{
+								Weak->MiniBrush = MakeShared<FSlateBrush>();
+								Weak->MiniBrush->SetResourceObject(Weak->ZoneTexture);
+								Weak->MiniBrush->ImageSize = FVector2D(256, 256);
+							}
+							const FVector2D M = Weak->ZoneMarker();
+							const float Half = 0.5f * MetersShown * Weak->ZonePixelsPerMeter / FMath::Max(Weak->ZoneImageSize, 1.0);
+							Weak->MiniBrush->SetUVRegion(FBox2f(FVector2f(M.X - Half, M.Y - Half), FVector2f(M.X + Half, M.Y + Half)));
+							return Weak->MiniBrush.Get();
+						})
+					]
+				]
+				// Pfeil der Figur in der Mitte, gedreht nach der Blickrichtung (Karte: Norden oben, +X nach links)
+				+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
+				[
+					SNew(STextBlock).Font(Font(16)).ColorAndOpacity(FLinearColor(1.f, 0.9f, 0.3f)).Text(FText::FromString(TEXT("▲")))
+					.RenderTransformPivot(FVector2D(0.5f, 0.5f))
+					.RenderTransform_Lambda([Weak]() -> TOptional<FSlateRenderTransform>
+					{
+						const APlayerController* PC = Weak.IsValid() && Weak->GetWorld() ? Weak->GetWorld()->GetFirstPlayerController() : nullptr;
+						const APawn* P = PC ? PC->GetPawn() : nullptr;
+						const float Yaw = FMath::DegreesToRadians(P ? P->GetActorRotation().Yaw : 90.f);
+						return FSlateRenderTransform(FQuat2D(FMath::Atan2(-FMath::Cos(Yaw), FMath::Sin(Yaw))));
+					})
+				]
+				// Ziel der aktiven Quest (Thomas, 01.12.): Raute auf der Karte bzw. am Rand, dazu ein kleiner Pfeil am Charakter
+				+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
+				[
+					SNew(SBox).WidthOverride(11.f).HeightOverride(11.f)
+					.Visibility_Lambda([Weak]() { FVector2D O; bool bEdge; return Weak.IsValid() && Weak->QuestOffset(O, bEdge) ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+					.RenderTransformPivot(FVector2D(0.5f, 0.5f))
+					.RenderTransform_Lambda([Weak, Inner, MetersShown]() -> TOptional<FSlateRenderTransform>
+					{
+						FVector2D O; bool bEdge = false;
+						if (!Weak.IsValid() || !Weak->QuestOffset(O, bEdge)) { return TOptional<FSlateRenderTransform>(); }
+						FVector2D Px = O * (Inner / MetersShown);
+						const float Max = Inner * 0.5f - 9.f;
+						if (Px.Size() > Max) { Px = Px.GetSafeNormal() * Max; }
+						return FSlateRenderTransform(FQuat2D(FMath::DegreesToRadians(45.f)), Px);
+					})
+					[
+						SNew(SBorder).BorderImage(Round(FLinearColor(1.f, 0.82f, 0.2f), 2.f, FLinearColor(0.25f, 0.12f, 0.02f), 1.5f))
+					]
+				]
+				+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
+				[
+					SNew(STextBlock).Font(Font(10)).ColorAndOpacity(FLinearColor(1.f, 0.82f, 0.2f)).Text(FText::FromString(TEXT("▲")))
+					.Visibility_Lambda([Weak]() { FVector2D O; bool bEdge; return Weak.IsValid() && Weak->QuestOffset(O, bEdge) && O.Size() > 12.f ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+					.RenderTransformPivot(FVector2D(0.5f, 0.5f))
+					.RenderTransform_Lambda([Weak]() -> TOptional<FSlateRenderTransform>
+					{
+						FVector2D O; bool bEdge = false;
+						if (!Weak.IsValid() || !Weak->QuestOffset(O, bEdge)) { return TOptional<FSlateRenderTransform>(); }
+						const FVector2D Dir = O.GetSafeNormal();
+						// ▲ zeigt nach oben; im Uhrzeigersinn drehen bis zur Richtung des Ziels, 22 px vom Charakter weg
+						return FSlateRenderTransform(FQuat2D(FMath::Atan2(Dir.X, -Dir.Y)), Dir * 22.f);
+					})
+				]
+				+ SOverlay::Slot()[ Ring ? StaticCastSharedRef<SWidget>(SNew(SImage).Image(Ring)) : SNullWidget::NullWidget ]
+			]
+		]
+		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 2, 0, 0)
+		[
+			SNew(STextBlock).Font(TitleFont(13)).ColorAndOpacity(TextGold)
+			.Text_Lambda([Weak]()
+			{
+				const FString Map = Weak.IsValid() && Weak->GetWorld() ? Weak->GetWorld()->GetMapName() : FString();
+				const FPortalisZoneInfo* Z = FindZone(Map);
+				return Z ? FText::FromString(Z->Title) : FText::GetEmpty();
+			})
+		];
+}
+
 void UPortalisHUDSubsystem::Build()
 {
 	TWeakObjectPtr<UPortalisHUDSubsystem> Weak(this);
@@ -1221,6 +1360,7 @@ void UPortalisHUDSubsystem::Build()
 		MakeUnitFrame(Weak, true));
 	SAssignNew(GroupHolder, SBox);
 	RebuildGroup();
+	AddFrame(IdMinimap, LOCTEXT("TitelMinikarte", "Minikarte"), false, true, MakeMinimap());
 	AddFrame(IdGroup, LOCTEXT("TitelGruppe", "Gruppe"), true,
 		TAttribute<bool>::CreateLambda([]() { return GGroup.Num() > 0; }),
 		GroupHolder.ToSharedRef());

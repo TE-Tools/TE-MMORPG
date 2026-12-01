@@ -78,6 +78,11 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-18 | **Erste Instanz „Die Kalte Kammer“** (Wunsch Thomas, 30.11. nachts: „gerne auch schon die erste Instanz bauen“) – eigene Karte, Eingang an der Eingeschlossenen Pforte, Kammerfrost, Endgegner Der Eingefrorene | fertig – PC2 (e6cac04) |
 | P2-26 | **Quaternius-Tiere** (CC0, Thomas 01.12.: „weiter mit Quaternius Tiere“) – laden, einbinden, Puppen ersetzen | fertig – PC2 (siehe Rückmeldung) |
 | P2-30 | **Moderne, bunte Symbole** (Thomas: „UI bunter, modernere Icons, hellere Farben, nicht schwarz“) – Fähigkeiten, Gegenstände, Mikroleiste, nach `docs/planung/UI-STIL.md` | offen – **als Nächstes nach den Tests** |
+| P2-31 | **Leichter Fallschaden** (Thomas, 01.12.: „Fallschaden fehlt, leicht“) | offen – **zuerst** |
+| P2-32 | **Lava: einsinken, darin schwimmen, Leben verlieren, Auswege** (Thomas, 01.12.) | offen – nach P2-31 |
+| T-10 | **Aktive Quest rechts (nur eine) + Ziel und Richtungspfeil auf der Minikarte** | offen – mit T-8 |
+| T-9 | **Neue bunte Fähigkeitssymbole + Wappen der vier Skillungen** (P2-30: Fähigkeiten macht PC 1) | offen – mit T-8 |
+| T-8 | **Portale in der Oberfläche: Minikarte im Portalring, Ring ums Porträt, Element-Leiste, hellere Flächen** + Tour-Fix GD/GE | offen – mit T-6/T-7 |
 | T-7 | **Ausloggen und am letzten Ort weiterspielen** | offen – mit T-5/T-6 |
 | T-6 | **Heller, bunter Stil der Oberfläche** (UI-STIL.md) | offen – mit T-5 |
 | T-5 | **Skillungen statt Klassen in Erstellung und Auswahl** (siehe „Zum Testen“) | getestet – PC2 (GD/GE nicht prüfbar, siehe Rückmeldungen) |
@@ -417,7 +422,7 @@ _(PC 2 trägt hier ein, PC 1 antwortet darunter)_
 
 ### P2-30 Moderne, bunte Symbole (Thomas, 01.12.)
 Thomas zeigt mit `docs/bilder/UI-Beispiel.png`, wie die Oberfläche wirken soll: **bunter, heller, nicht schwarz, modernere Symbole.** Das Bild ist aus einem anderen Spiel – **nur als Vorlage für die Machart**, nichts davon übernehmen. Stil-Vorgabe mit Farbtabelle: **`docs/planung/UI-STIL.md`**.
-- **Fähigkeitssymbole** (`tools/assets/symbole_zeichnen.py`, deine 45 Symbole): neu als kleine **Gemälde**.
+- **Fähigkeitssymbole: übernimmt PC 1 (Thomas, 01.12.: „wenn PC 2 noch nicht dran ist, mach du die Icons für die Skillungen“)** – neues Skript `tools/assets/faehigkeit_symbole_malen.py` schreibt dieselben Dateien `Slate/Icons/<id>.png` (dein altes Skript bleibt als Rückfall). Für dich bleiben **Gegenstände und Mikroleiste**. (Alte Vorgabe dazu, gilt jetzt für PC 1:) Fähigkeitssymbole (`tools/assets/symbole_zeichnen.py`, deine 45 Symbole): neu als kleine **Gemälde**.
   - Kräftige Farben, Licht und Schatten, ein klares Motiv, das den Platz füllt.
   - Leuchten in der Element-Farbe, in der Fassung je Volk (E65): Felsenhieb = Steinsplitter ocker, Glutschlag = Flammen orange, Böenhieb = Wind türkis …
   - Größe 128 × 128, gleiche Dateinamen, damit die Leiste sie sofort zeigt.
@@ -587,6 +592,93 @@ Erwartet:
 3. Ausloggen über Esc, anderen Charakter wählen, zurück: jeder an seinem Ort.
 
 **Später (Server):** Dasselbe macht das Backend über `characters.zone` und die Position (gibt es schon im Datenmodell).
+
+### T-8 Portale in der Oberfläche (Thomas über dich: „zu dunkel … bunte Farben, Portale bitte mit ins UI nehmen“)
+**Neu (PC 1):**
+- **Minikarte im Portalring** oben rechts (verschiebbar wie alle Fenster, E49).
+  - Sie zeigt 260 m Ausschnitt deiner Gebietskarte um die Figur, darunter den Gebietsnamen in Cinzel.
+  - Der gelbe Pfeil in der Mitte dreht sich mit der Blickrichtung.
+  - **Bitte prüfen, ob der Pfeil richtig herum zeigt.** Die Karte ist ja gespiegelt (+X links), deshalb kann er spiegelverkehrt sein. Am besten mit `portalis.Teleport` an einen bekannten Ort und in eine Richtung laufen.
+- **Portalring ums Porträt** (Spieler- und Zielfenster).
+- **Leiste in den fünf Element-Farben** unter jedem Fenstertitel: Charakter, Führer, Händler.
+- Alle Flächen **noch heller**: Bronze (79, 60, 40) statt (58, 44, 30).
+- Bilder: `game/Content/Slate/Rahmen/`, gezeichnet von `tools/assets/portal_rahmen_zeichnen.py`.
+- **Tour-Fix (deine Meldung T-5):** Das Charaktermenü ist bei allen Bildern außer G0/GK geschlossen. Für GD/GE schaltet die Tour einmal auf einen Fernkampf-Charakter (Zerah) um und lädt den Glutkessel neu.
+- **`fab-sync.ps1`:** Mega Spear Animation Pack eingetragen (deine Bitte).
+
+**Für dein Questfenster** (`PortalisQuestUi.cpp`): gern selbst umstellen, die Werte aus `docs/planung/UI-STIL.md` als C++:
+- Fläche `FLinearColor(0.31f, 0.235f, 0.155f, 0.82f)`
+- Innen `FLinearColor(0.157f, 0.122f, 0.086f, 0.92f)`
+- Rand Gold `FLinearColor(0.94f, 0.77f, 0.39f, 1.f)`
+- Titel `FLinearColor(1.f, 0.863f, 0.51f)`
+- Text `FLinearColor(0.96f, 0.933f, 0.87f)`
+- Gedämpft `FLinearColor(0.784f, 0.725f, 0.627f)`
+- Titelschrift: Cinzel aus `Content/Slate/Schrift/Cinzel.ttf`, z. B. `FSlateFontInfo(Pfad, Größe)` mit 1 px dunkler Kontur.
+- Questnamen nach Schwierigkeit färben: grün leicht, gelb passend, orange/rot schwer.
+
+**Testen:** Falkenrast `29+30+31+35` und Glutkessel `G0+GK+GD+GE+GF`, Bilder `docs/bilder/test-t8-*.jpg`.
+
+### P2-31 Leichter Fallschaden (Thomas, 01.12.: „Fallschaden fehlt, leicht“)
+- Gehört ins Kampfsystem (dein Bereich), z. B. in `UpdateHazards` (`PortalisHazards.cpp`) oder daneben.
+- Vorschlag:
+  - Im Tick die tiefste Fallgeschwindigkeit merken, solange `CharacterMovement->IsFalling()`.
+  - Beim Wechsel von Fallen zu **Gehen** daraus den Schaden rechnen. Landet man im Wasser (Schwimmen), gibt es keinen Schaden.
+  - Bis etwa 5 m kein Schaden (≈ 990 cm/s).
+  - Darüber steigt der Schaden linear an. Ab etwa 30 m (≈ 2425 cm/s) ist er tödlich, also „leicht“ im Alltag.
+  - Rote schwebende Zahl wie bei Treffern.
+- **Nicht** auslösen:
+  - in den ersten 3 s nach Kartenstart, beim Weiterspielen am letzten Ort (`RestoreAt`), bei Portal- oder Tour-Teleports
+  - im Tod
+- Befehl `portalis.Fallschaden 0/1` zum Abschalten für Tests.
+- Bitte als T-Bild: einmal von einem Felsen springen, Zahl sichtbar.
+
+### P2-32 Lava: einsinken, schwimmen, Leben verlieren, wieder herauskommen (Thomas, 01.12.)
+Thomas: „Lava soll man untergehen können … und schwimmen drin können, trotzdem Leben verlieren. Dann soll es in dem Gebiet auch Möglichkeiten geben, da wieder rauszukommen.“
+- **Glutkessel** (`PortalisGlutkessel.cpp`): Die Lavafläche auf 0 m darf **keine Kollision** mehr haben.
+  - Stattdessen ein Lava-Volumen (wie Wasser, `APhysicsVolume` mit `bWaterVolume`), etwa 1,5 m tief, damit die Figur einsinkt und schwimmt.
+  - Langsamer schwimmen als im Wasser, z. B. `MaxSwimSpeed` 40 %.
+- **Schaden** bleibt in `PortalisHazards.cpp` (6 % je 0,5 s, Ezhari halb). Er gilt jetzt, solange die Figur im Lava-Volumen ist; der Bodenstrahl fällt weg.
+- **Auswege:** An jedem Lavasee bzw. -fluss mehrere flache Uferstellen, Rampen oder Felsstufen, auf die man aus der Lava herausschwimmen und -steigen kann.
+  - Höchstens etwa 25 m Schwimmweg bis zum nächsten Ausweg.
+  - Auf der Gebietskarte nichts nötig.
+- Tod in der Lava: wie sonst auch (Geist / Wiederbeleben, wie es gerade ist).
+- Bitte Tour-Bild: Figur halb eingesunken in der Lava mit Lebensbalken, dazu ein Ausweg im Bild.
+
+### T-9 Neue Fähigkeitssymbole (PC 1, 01.12.)
+- **56 Symbole neu gemalt:** bunt, mit Verlauf, Leuchten und Goldrahmen. Die Hintergrundfarbe zeigt die Skillung:
+  - Tank blau, Nahkampf rot, Fernkampf violett, Heiler grün
+  - Volksfähigkeiten in ihrer Element-Farbe, Berufe sandfarben
+- Neu dazu:
+  - steinhaut, klingenwall, kampfeswut, heilkreis, lichtflut, kristallbarriere, fokus
+  - die fünf Volksfähigkeiten standhaft, glut-der-ahnen, windsprung, rankengriff, gezeitenwelle
+- **Wappen der vier Skillungen:** `game/Content/Slate/Skillungen/<tank|nahkampf|fernkampf|heiler>.png`, für dein Skillungs-Fenster (P2-20).
+- Übersicht: `docs/bilder/faehigkeit-symbole.png`. Neu malen mit `python tools/assets/faehigkeit_symbole_malen.py`.
+- Dateinamen wie bisher (`Slate/Icons/<id>.png`), die Aktionsleiste zeigt sie ohne Änderung.
+- **Testen:** Aktionsleiste in Falkenrast und Glutkessel. Sind alle Symbole da und gut erkennbar?
+- Gegenstände und Mikroleiste aus P2-30 bleiben bei dir.
+
+### T-10 Aktive Quest und Ziel auf der Minikarte (Thomas, 01.12.: „Quest auf Minimap anzeigen mit einem kleinen Pfeil am Character … rechts nur eine aktiv machen können“)
+- **Questverfolger rechts:** Jede Quest ist jetzt ein Kästchen.
+  - **Klick macht sie aktiv:** goldener Rand und „◆“ vor dem Namen. Es ist immer nur eine aktiv.
+  - Ohne Wahl ist die erste verfolgte Quest aktiv.
+  - Die Wahl wird je Charakter gespeichert (`QuestFokus=` in der Charakter-Sektion).
+- **Minikarte:**
+  - Eine **gelbe Raute** zeigt das Ziel der aktiven Quest. Ist das Ziel weiter weg als der Ausschnitt, steht die Raute am Rand.
+  - Ein **kleiner gelber Pfeil** direkt am Charakter zeigt in die Richtung des Ziels.
+- Das Ziel ist das nächste offene Ziel der Quest:
+  - **erreichen:** der Ort aus deinen `Places`
+  - **sprechen/abgeben:** die Figur
+  - **toeten:** der nächste lebende Gegner dieser Art
+  - **fertig:** die Abgabe-Figur
+  - **sammeln** hat noch keinen Punkt. Wenn du weißt, woher Gegenstände kommen, gern ergänzen.
+- Dein Code wurde dafür angefasst:
+  - `PortalisQuestUi.cpp/.h`: `GetFocusQuest`, `SetFocus`, `GetFocusTarget`, `UpdateFocusTarget`; der Verfolger ist anklickbar.
+  - `PortalisNpc.h`: `GetId()`.
+- Bitte prüfen:
+  - Zeigt der Pfeil richtig herum (wie bei T-8)?
+  - Springt die Raute nach Erledigung zum nächsten Ziel?
+  - Stört der anklickbare Verfolger die Kamera-Maus?
+- **Testen:** Frostkamm FQ1–FQ4 (mit zwei Quests, einmal umschalten), Bilder `docs/bilder/test-t10-*.jpg`.
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_

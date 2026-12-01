@@ -1,5 +1,8 @@
 #include "PortalisQuestUi.h"
+#include "PortalisCharacters.h"
 #include "PortalisCombat.h"
+#include "PortalisMonster.h"
+#include "PortalisNpc.h"
 #include "PortalisLog.h"
 #include "PortalisQuests.h"
 #include "PortalisUnit.h"
@@ -13,7 +16,9 @@
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "InputCoreTypes.h"
+#include "EngineUtils.h"
 #include "Misc/CommandLine.h"
+#include "Misc/ConfigCacheIni.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Serialization/JsonReader.h"
@@ -169,6 +174,9 @@ void UPortalisQuestUiSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		return;
 	}
 	Q->LoadState();
+	FString Fokus;
+	GConfig->GetString(*PortalisCharacters::Section(), TEXT("QuestFokus"), Fokus, GGameUserSettingsIni);
+	FocusQuest = Fokus.IsEmpty() ? NAME_None : FName(*Fokus);
 	TWeakObjectPtr<UPortalisQuestUiSubsystem> Weak(this);
 	Q->Notify = [Weak](const FText& T) { if (Weak.IsValid()) { Weak->Toast(T); } };
 	ChangedHandle = Q->OnChanged.AddWeakLambda(this, [this]() { RebuildAll(); });
@@ -237,6 +245,11 @@ void UPortalisQuestUiSubsystem::Tick(float DeltaSeconds)
 	{
 		NextPlaceCheck = World->GetTimeSeconds() + 0.5;
 		CheckPlaces();
+	}
+	if (World && World->GetTimeSeconds() >= NextFocusUpdate)
+	{
+		NextFocusUpdate = World->GetTimeSeconds() + 0.5;
+		UpdateFocusTarget();
 	}
 }
 
@@ -346,12 +359,132 @@ void UPortalisQuestUiSubsystem::CheckPlaces()
 }
 
 // ---------------------------------------------------------------------------------------------
+// Aktive Quest und ihr Ziel (Minikarte)
+// ---------------------------------------------------------------------------------------------
+
+FName UPortalisQuestUiSubsystem::GetFocusQuest() const
+{
+	const UPortalisQuestSubsystem* Q = Quests();
+	if (!Q)
+	{
+		return NAME_None;
+	}
+	if (const FPortalisQuestState* S = Q->GetActive().Find(FocusQuest))
+	{
+		if (S->bTracked)
+		{
+			return FocusQuest;
+		}
+	}
+	for (const TPair<FName, FPortalisQuestState>& A : Q->GetActive())
+	{
+		if (A.Value.bTracked)
+		{
+			return A.Key;
+		}
+	}
+	return NAME_None;
+}
+
+void UPortalisQuestUiSubsystem::SetFocus(FName Quest)
+{
+	FocusQuest = Quest;
+	GConfig->SetString(*PortalisCharacters::Section(), TEXT("QuestFokus"), *Quest.ToString(), GGameUserSettingsIni);
+	NextFocusUpdate = 0.0;
+	RebuildTracker();
+}
+
+void UPortalisQuestUiSubsystem::UpdateFocusTarget()
+{
+	bHasFocusTarget = false;
+	UWorld* World = GetWorld();
+	const UPortalisQuestSubsystem* Q = Quests();
+	const FName Id = GetFocusQuest();
+	const FPortalisQuestDef* D = Q ? Q->Find(Id) : nullptr;
+	const APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+	const APawn* Me = PC ? PC->GetPawn() : nullptr;
+	if (!D || !Me)
+	{
+		return;
+	}
+	auto FindNpc = [World, this](FName Npc) -> bool
+	{
+		for (TActorIterator<APortalisNpc> It(World); It; ++It)
+		{
+			if (It->GetId() == Npc)
+			{
+				FocusWorld = It->GetActorLocation();
+				return bHasFocusTarget = true;
+			}
+		}
+		return false;
+	};
+	if (Q->IsComplete(Id))
+	{
+		FindNpc(D->TurnIn);
+		return;
+	}
+	for (int32 i = 0; i < D->Objectives.Num(); ++i)
+	{
+		const FPortalisQuestObjective& Ob = D->Objectives[i];
+		if (Q->IsObjectiveDone(Id, i))
+		{
+			continue;
+		}
+		if (Ob.Type == TEXT("erreichen"))
+		{
+			for (const FPlace& Pl : Places)
+			{
+				if (Zones.Contains(Ob.Target) && Simplify(Pl.Name) == Simplify(Ob.Place))
+				{
+					FocusWorld = FVector(Pl.Meters.X * 100.0, Pl.Meters.Y * 100.0, Me->GetActorLocation().Z);
+					bHasFocusTarget = true;
+					return;
+				}
+			}
+		}
+		else if (Ob.Type == TEXT("sprechen") && FindNpc(Ob.Target))
+		{
+			return;
+		}
+		else if (Ob.Type == TEXT("abgeben") && FindNpc(Ob.Npc))
+		{
+			return;
+		}
+		else if (Ob.Type == TEXT("toeten"))
+		{
+			// nächster lebender Gegner dieser Art („soeldner“ heißt im Spiel noch graufichtenwolf, wie in PortalisQuests.cpp)
+			const FName Want = Ob.Target == TEXT("soeldner") ? FName(TEXT("graufichtenwolf")) : Ob.Target;
+			double Best = TNumericLimits<double>::Max();
+			for (TActorIterator<APortalisMonster> It(World); It; ++It)
+			{
+				if (It->GetType() && It->GetType()->Id == Want && It->Unit && It->Unit->IsAlive())
+				{
+					const double Dist = FVector::DistSquared2D(It->GetActorLocation(), Me->GetActorLocation());
+					if (Dist < Best)
+					{
+						Best = Dist;
+						FocusWorld = It->GetActorLocation();
+						bHasFocusTarget = true;
+					}
+				}
+			}
+			if (bHasFocusTarget)
+			{
+				return;
+			}
+		}
+		// sammeln und Ziele auf anderen Karten: kein Punkt – nächstes Ziel versuchen
+	}
+}
+
+// ---------------------------------------------------------------------------------------------
 // Bausteine
 // ---------------------------------------------------------------------------------------------
 
 TSharedRef<SWidget> UPortalisQuestUiSubsystem::BuildTracker()
 {
-	return SNew(SBox).WidthOverride(300.f).Visibility(EVisibility::HitTestInvisible)[ SAssignNew(TrackerBox, SBox) ];
+	return SNew(SBox).WidthOverride(300.f).Visibility(EVisibility::SelfHitTestInvisible)[ SAssignNew(TrackerBox, SBox) ];
 }
 
 TSharedRef<SWidget> UPortalisQuestUiSubsystem::BuildBook()
@@ -410,6 +543,7 @@ void UPortalisQuestUiSubsystem::RebuildTracker()
 	}
 	TSharedRef<SVerticalBox> Box = SNew(SVerticalBox);
 	int32 Shown = 0;
+	const FName Focus = GetFocusQuest();
 	for (const TPair<FName, FPortalisQuestState>& A : Q->GetActive())
 	{
 		const FPortalisQuestDef* D = Q->Find(A.Key);
@@ -418,19 +552,31 @@ void UPortalisQuestUiSubsystem::RebuildTracker()
 			continue;
 		}
 		++Shown;
-		Box->AddSlot().AutoHeight().Padding(0, 6, 0, 2)[ Txt(D->Name, 13, Gold) ];
-		if (Q->IsComplete(A.Key))
+		const FName Id = A.Key;
+		const bool bFocus = Id == Focus;
+		TSharedRef<SVerticalBox> Entry = SNew(SVerticalBox);
+		Entry->AddSlot().AutoHeight().Padding(0, 0, 0, 2)[ Txt(bFocus ? FText::Format(LOCTEXT("AktivName", "◆ {0}"), D->Name) : D->Name, 13, bFocus ? Gold : Light) ];
+		if (Q->IsComplete(Id))
 		{
-			Box->AddSlot().AutoHeight()[ Txt(FText::Format(LOCTEXT("Abgeben", "• Zurück zu {0}"), Q->DisplayName(TEXT("sprechen"), D->TurnIn)), 11, Green, false) ];
+			Entry->AddSlot().AutoHeight()[ Txt(FText::Format(LOCTEXT("Abgeben", "• Zurück zu {0}"), Q->DisplayName(TEXT("sprechen"), D->TurnIn)), 11, Green, false) ];
 		}
 		else
 		{
-			Box->AddSlot().AutoHeight()[ ObjectiveLines(Q, *D, true, 11) ];
+			Entry->AddSlot().AutoHeight()[ ObjectiveLines(Q, *D, true, 11) ];
 		}
+		Box->AddSlot().AutoHeight().Padding(0, 3)
+		[
+			SNew(SButton).ButtonStyle(FCoreStyle::Get(), "NoBorder").Cursor(EMouseCursor::Hand)
+			.ToolTipText(bFocus ? LOCTEXT("IstAktiv", "Aktive Quest – ihr Ziel steht auf der Minikarte") : LOCTEXT("AktivMachen", "Klick: diese Quest aktiv machen (Ziel auf der Minikarte)"))
+			.OnClicked_Lambda([this, Id]() { SetFocus(Id); return FReply::Handled(); })
+			[
+				SNew(SBorder).Padding(FMargin(8, 4))
+				.BorderImage(bFocus ? Round(FLinearColor(0.42f, 0.31f, 0.14f, 0.75f), 6.f, Gold, 1.5f) : Round(FLinearColor(0.31f, 0.235f, 0.155f, 0.45f), 6.f))
+				[ Entry ]
+			]
+		];
 	}
-	TrackerBox->SetContent(Shown > 0
-		? StaticCastSharedRef<SWidget>(SNew(SBorder).BorderImage(Round(FLinearColor(0, 0, 0, 0.35f), 6.f)).Padding(FMargin(10, 4, 10, 8))[ Box ])
-		: SNullWidget::NullWidget);
+	TrackerBox->SetContent(Shown > 0 ? StaticCastSharedRef<SWidget>(Box) : SNullWidget::NullWidget);
 }
 
 void UPortalisQuestUiSubsystem::RebuildBook()

@@ -2,6 +2,8 @@
 #include "PortalisHUD.h"
 #include "PortalisCharacters.h"
 #include "PortalisInventory.h"
+#include "Kismet/GameplayStatics.h"
+#include "PortalisCharacterSelect.h"
 #include "PortalisWindows.h"
 #include "PortalisLog.h"
 #include "PortalisDayNightSubsystem.h"
@@ -88,6 +90,21 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 	};
 	if (InWorld.GetMapName().Contains(TEXT("Glutkessel")))
 	{
+		// Zauber-Bilder GD/GE brauchen eine Fernkampf-Figur (Zerah): sonst einmal umschalten und die Karte neu laden (Test T-5, PC 2)
+		static bool bSwitchedForCaster = false;
+		FString Only;
+		FParse::Value(FCommandLine::Get(), TEXT("PortalisTourNur="), Only);
+		if (!bSwitchedForCaster && (Only.IsEmpty() || Only.Contains(TEXT("GD")) || Only.Contains(TEXT("GE"))) && PortalisCharacters::Active().ClassId != TEXT("fernkampf"))
+		{
+			if (const FPortalisCharacterDef* Caster = PortalisCharacters::All().FindByPredicate([](const FPortalisCharacterDef& C) { return C.ClassId == TEXT("fernkampf") && C.bPlayable; }))
+			{
+				bSwitchedForCaster = true;
+				PortalisCharacters::SetActive(Caster->Id);
+				UE_LOG(LogPortalis, Display, TEXT("[Tour] für GD/GE auf %s umgeschaltet, lade neu"), *Caster->Name.ToString());
+				UGameplayStatics::OpenLevel(&InWorld, FName(TEXT("Glutkessel")), true, TEXT("?PortalisTour"));
+				return;
+			}
+		}
 		// Feuer-Startgebiet: Start auf Asharra (10, −20 m); Versätze relativ dazu
 		Shots = {
 			{TEXT("G0_charakterwahl"), FVector::ZeroVector, FRotator::ZeroRotator, false, 14.0f},
@@ -284,13 +301,12 @@ void UPortalisTourSubsystem::BeginShot()
 	{
 		GEngine->Exec(World, TEXT("portalis.TorTest Frostkamm"));      // Tor öffnen und wirklich hindurchgehen
 	}
-	if (Shot.Name.StartsWith(TEXT("GK_")))
+	// Charaktermenü: G0 Auswahl, GK Erstellen, bei allen anderen Bildern geschlossen (Test T-5, PC 2: GK blieb offen)
+	if (UPortalisCharacterSelectSubsystem* Sel = World->GetSubsystem<UPortalisCharacterSelectSubsystem>())
 	{
-		GEngine->Exec(World, TEXT("portalis.Charakterwahl erstellen"));   // Seite „Neuen Charakter erstellen“
-	}
-	if (Shot.Name.StartsWith(TEXT("G0_")) || Shot.Name.StartsWith(TEXT("G1_")))
-	{
-		GEngine->Exec(World, TEXT("portalis.Charakterwahl"));   // öffnen (G0) bzw. wieder schließen (G1)
+		Sel->Hide();
+		if (Shot.Name.StartsWith(TEXT("G0_"))) { Sel->Show(false); }
+		else if (Shot.Name.StartsWith(TEXT("GK_"))) { Sel->Show(true); }
 	}
 	if (Shot.Name.StartsWith(TEXT("GD_")))
 	{

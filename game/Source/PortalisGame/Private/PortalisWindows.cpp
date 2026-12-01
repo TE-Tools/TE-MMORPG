@@ -41,7 +41,7 @@ TFunction<bool()> UPortalisWindowsSubsystem::QuestLogIsOpen;
 
 namespace
 {
-	const FLinearColor Fill(0.227f, 0.173f, 0.118f, 0.85f);   // UI-STIL.md
+	const FLinearColor Fill(0.31f, 0.235f, 0.155f, 0.86f);   // UI-STIL.md
 	const FLinearColor Edge(0.94f, 0.77f, 0.39f, 1.f);
 	const FLinearColor Gold(1.f, 0.863f, 0.51f);
 	const FLinearColor Light(0.96f, 0.933f, 0.87f);
@@ -82,6 +82,18 @@ namespace
 		return Txt(FText::FromString(T), Size, C, bBold);
 	}
 
+	/** Dünne Leiste in den fünf Element-Farben (Feuer, Wasser, Natur, Erde, Luft) – das Portal-Motiv in jedem Fenster. */
+	TSharedRef<SWidget> ElementBar()
+	{
+		const FLinearColor Cols[] = { FLinearColor(1.f, 0.47f, 0.157f), FLinearColor(0.235f, 0.55f, 0.92f), FLinearColor(0.43f, 0.745f, 0.314f), FLinearColor(0.77f, 0.59f, 0.314f), FLinearColor(0.667f, 0.882f, 0.92f) };
+		TSharedRef<SHorizontalBox> Bar = SNew(SHorizontalBox);
+		for (const FLinearColor& Col : Cols)
+		{
+			Bar->AddSlot().FillWidth(1.f).Padding(1.f, 0.f)[ SNew(SBox).HeightOverride(4.f)[ SNew(SBorder).BorderImage(Round(Col, 2.f)) ] ];
+		}
+		return Bar;
+	}
+
 	TSharedRef<SWidget> Window(const FText& Title, const FText& Key, TFunction<void()> Close, TSharedRef<SWidget> Body)
 	{
 		return SNew(SBorder).BorderImage(Round(Fill, 10.f, Edge, 2.f)).Padding(12.f)
@@ -99,6 +111,7 @@ namespace
 						[ Txt(FText::FromString(TEXT("×")), 13, Light) ]
 					]
 				]
+				+ SVerticalBox::Slot().AutoHeight().Padding(2, 0, 2, 10)[ ElementBar() ]
 				+ SVerticalBox::Slot().FillHeight(1.f)[ Body ]
 			];
 	}
