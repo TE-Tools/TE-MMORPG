@@ -152,13 +152,14 @@ try:
     # ---------------------------------------------------------------------------------
     RING = 125.0
     LEVELS = (12.0, 25.0, 40.0)
-    PLAT_R = 11.0
-    STAIR_R, STAIR_W = 13.4, 2.6          # Mitte und Breite der Treppe (innen 12,1 m, außen 14,7 m)
+    PLAT_R = 16.0                         # größer, damit begehbare Häuser (Ø 8 m) Platz haben
+    STAIR_R, STAIR_W = 18.4, 2.6          # Mitte und Breite der Treppe (innen 17,1 m, außen 19,7 m)
     RISE = 0.2                            # Stufenhöhe
     TURN = 12.0                           # Höhengewinn je Umdrehung
     KK = TURN / (2 * math.pi)             # Meter je Bogenmaß
-    VINE_R = 16.0                         # Kletterranken außerhalb der Treppe
-    RAIL_R = 10.75
+    VINE_R = 21.0                         # Kletterranken außerhalb der Treppe
+    RAIL_R = 15.75
+    HOUSE_AT = 10.6                       # Abstand Hausmitte – Stamm
     z0 = H(0, 0)
     centers = []
 
@@ -166,56 +167,92 @@ try:
         return abs((x - y + math.pi) % (2 * math.pi) - math.pi)
 
     def house(x, y, z, face, two, label):
-        """Rundes Holzhaus (Vorbild 3): Wand mit Fachwerk, Fenster mit Licht, Tür nach außen, Schindeldach mit Spitze."""
-        R, WH = 2.4, 3.0
-        part(CYL, M["Moosholz"], (x, y, z + WH / 2), (0, 0, 0), (R * 2, R * 2, WH), f"{label}_Wand")
-        for zz in (0.12, WH - 0.1):
-            part(CYL, M["Weidenrinde"], (x, y, z + zz), (0, 0, 0), (R * 2 + 0.2, R * 2 + 0.2, 0.22), f"{label}_Band")
-        for k in range(8):
-            pa = face + math.pi / 8 + k * math.pi / 4
-            part(CYL, M["Weidenrinde"], (x + math.cos(pa) * (R + 0.02), y + math.sin(pa) * (R + 0.02), z + WH / 2), (0, 0, 0), (0.22, 0.22, WH), f"{label}_Pfosten{k}")
+        """Begehbares rundes Holzhaus (Vorbild 3; Thomas 01.12.: „größer, man soll rein können“):
+        Wand aus 16 Bohlen mit Türöffnung und drei offenen Fenstern, Fachwerk, Schindeldach mit Spitze,
+        innen Dielenboden, Tisch, Bett, Bank, Fass und eine Lampe. Ø 8 m, Wandhöhe 3,6 m."""
+        R, WH, N = 4.0, 3.6, 16
+        seg = 2 * math.pi * R / N + 0.1
+        windows = {4, 8, 12}
 
-        def window(wa, zc, w=0.9, h=1.0, tag="Fenster"):
-            wx, wy = x + math.cos(wa) * (R + 0.04), y + math.sin(wa) * (R + 0.04)
-            yaw = math.degrees(wa)
-            part(CUBE, M["Pilzlicht"], (wx, wy, zc), (0, yaw, 0), (0.08, w, h), f"{label}_{tag}")
-            fx, fy = x + math.cos(wa) * (R + 0.1), y + math.sin(wa) * (R + 0.1)
-            for dz in (-h / 2, h / 2):
-                part(CUBE, M["Weidenrinde"], (fx, fy, zc + dz), (0, yaw, 0), (0.14, w + 0.25, 0.14), f"{label}_{tag}_Rahmen")
-            for side in (-1, 1):
-                ox, oy = -math.sin(wa) * side * (w / 2), math.cos(wa) * side * (w / 2)
-                part(CUBE, M["Weidenrinde"], (fx + ox, fy + oy, zc), (0, yaw, 0), (0.14, 0.14, h + 0.25), f"{label}_{tag}_Rahmen")
-            part(CUBE, M["Weidenrinde"], (fx, fy, zc), (0, yaw, 0), (0.1, 0.08, h), f"{label}_{tag}_Sprosse")
+        def at(ang, r):
+            return x + math.cos(ang) * r, y + math.sin(ang) * r
 
-        for k in (1, 2, 3):
-            window(face + k * math.pi / 2, z + 1.75)
-        # Tür nach außen mit Rahmen, Stufe und Laterne
-        dx, dy = x + math.cos(face) * (R + 0.04), y + math.sin(face) * (R + 0.04)
-        yaw = math.degrees(face)
-        part(CUBE, M["Dunkel"], (dx, dy, z + 1.05), (0, yaw, 0), (0.1, 1.15, 2.1), f"{label}_Tuer")
+        def wall(ang, z0, z1, tag):
+            px, py = at(ang, R)
+            part(CUBE, M["Moosholz"], (px, py, z + (z0 + z1) / 2), (0, math.degrees(ang), 0), (0.25, seg, z1 - z0), f"{label}_{tag}")
+
+        for k in range(N):
+            ang = face + k * 2 * math.pi / N
+            if k == 0:
+                wall(ang, 2.5, WH, "Tuer_Oben")                 # Türöffnung 1,6 m breit, 2,5 m hoch
+            elif k in windows:
+                wall(ang, 0.0, 1.1, f"Wand{k}_Unten")           # Fenster offen von 1,1 bis 2,3 m
+                wall(ang, 2.3, WH, f"Wand{k}_Oben")
+                fx, fy = at(ang, R + 0.14)
+                yaw = math.degrees(ang)
+                for dz in (1.1, 2.3):
+                    part(CUBE, M["Weidenrinde"], (fx, fy, z + dz), (0, yaw, 0), (0.16, seg, 0.14), f"{label}_Fenster{k}_Rahmen")
+                part(CUBE, M["Weidenrinde"], (fx, fy, z + 1.7), (0, yaw, 0), (0.1, 0.08, 1.2), f"{label}_Fenster{k}_Sprosse")
+                part(CUBE, M["Weidenrinde"], (fx, fy, z + 1.7), (0, yaw, 0), (0.1, seg, 0.08), f"{label}_Fenster{k}_Sprosse2")
+                bx, by = at(ang, R + 0.45)
+                part(CUBE, M["Moosholz"], (bx, by, z + 1.02), (0, yaw, 0), (0.6, seg, 0.12), f"{label}_Fenster{k}_Bank")
+            else:
+                wall(ang, 0.0, WH, f"Wand{k}")
+            # Fachwerk: Pfosten an jeder zweiten Fuge, Bänder unten (nicht vor der Tür) und oben
+            fa = ang + math.pi / N
+            if k % 2 == 0:
+                px, py = at(fa, R + 0.1)
+                part(CYL, M["Weidenrinde"], (px, py, z + WH / 2), (0, 0, 0), (0.3, 0.3, WH), f"{label}_Pfosten{k}")
+            bx, by = at(ang, R + 0.16)
+            if k != 0:
+                part(CUBE, M["Weidenrinde"], (bx, by, z + 0.2), (0, math.degrees(ang), 0), (0.14, seg, 0.24), f"{label}_BandUnten{k}")
+            part(CUBE, M["Weidenrinde"], (bx, by, z + WH - 0.15), (0, math.degrees(ang), 0), (0.14, seg, 0.24), f"{label}_BandOben{k}")
+        # Türrahmen, Schwelle (flach), Laterne
+        dyaw = math.degrees(face)
         for side in (-1, 1):
-            ox, oy = -math.sin(face) * side * 0.66, math.cos(face) * side * 0.66
-            part(CUBE, M["Weidenrinde"], (dx + ox, dy + oy, z + 1.1), (0, yaw, 0), (0.2, 0.18, 2.3), f"{label}_Tuer_Pfosten")
-        part(CUBE, M["Weidenrinde"], (dx, dy, z + 2.3), (0, yaw, 0), (0.25, 1.6, 0.22), f"{label}_Tuer_Sturz")
-        part(SPHERE, M["Pilzlicht"], (dx - math.sin(face) * 1.05, dy + math.cos(face) * 1.05, z + 2.0), (0, 0, 0), (0.35, 0.35, 0.45), f"{label}_Laterne")
+            ang = face + side * math.pi / N
+            px, py = at(ang, R + 0.05)
+            part(CUBE, M["Weidenrinde"], (px, py, z + 1.3), (0, dyaw, 0), (0.35, 0.22, 2.6), f"{label}_Tuer_Pfosten")
+        tx, ty = at(face, R + 0.1)
+        part(CUBE, M["Weidenrinde"], (tx, ty, z + 2.55), (0, dyaw, 0), (0.35, 2.0, 0.25), f"{label}_Tuer_Sturz")
+        lx, ly = at(face + 0.42, R + 0.35)
+        part(SPHERE, M["Pilzlicht"], (lx, ly, z + 2.3), (0, 0, 0), (0.4, 0.4, 0.5), f"{label}_Laterne")
+        # Innen: Dielen, Decke, Möbel, Lampe
+        part(CYL, M["Moosholz"], (x, y, z + 0.02), (0, rnd.uniform(0, 360), 0), ((R - 0.15) * 2, (R - 0.15) * 2, 0.04), f"{label}_Dielen")
+        part(CYL, M["Moosholz"], (x, y, z + WH - 0.05), (0, 0, 0), (R * 2, R * 2, 0.1), f"{label}_Decke")
+        back = face + math.pi
+        tx, ty = at(back, 1.2)
+        part(CYL, M["Moosholz"], (tx, ty, z + 0.85), (0, 0, 0), (1.5, 1.5, 0.08), f"{label}_Tisch")
+        part(CYL, M["Weidenrinde"], (tx, ty, z + 0.42), (0, 0, 0), (0.25, 0.25, 0.84), f"{label}_Tischbein")
+        ex, ey = at(back + 1.1, R - 1.3)
+        part(CUBE, M["Moosholz"], (ex, ey, z + 0.25), (0, math.degrees(back + 1.1) + 90, 0), (2.1, 1.1, 0.5), f"{label}_Bett")
+        part(CUBE, M["Tuch"], (ex, ey, z + 0.56), (0, math.degrees(back + 1.1) + 90, 0), (1.9, 0.95, 0.14), f"{label}_Decke_Bett")
+        bx, by = at(back - 1.1, R - 1.0)
+        prop("SM_Old_Wooden_Bench_udlufetqx_lod3", (bx, by, z), math.degrees(back - 1.1) + 90, 1.0, f"{label}_Bank")
+        bx, by = at(face + 1.6, R - 0.9)
+        prop("SM_Wooden_Barrel_uc2ichvqx_lod3", (bx, by, z), rnd.uniform(0, 360), 1.0, f"{label}_Fass")
+        part(SPHERE, M["Pilzlicht"], (x, y, z + WH - 0.6), (0, 0, 0), (0.5, 0.5, 0.6), f"{label}_Lampe")
+        light((x, y, z + WH - 0.9), (255, 205, 140), 2500.0, 700.0, f"{label}_Licht")
         top = z + WH
         if two:
-            # Obergeschoss: schmaler Turm, unten ein flaches Ringdach
-            part(CONE, M["Weidenrinde"], (x, y, top + 0.55), (0, rnd.uniform(0, 360), 0), (R * 2 + 1.4, R * 2 + 1.4, 1.2), f"{label}_Ringdach")
-            R2, H2 = 1.8, 2.4
+            # Obergeschoss als Turm (von außen), unten ein breites Ringdach
+            part(CONE, M["Weidenrinde"], (x, y, top + 0.75), (0, rnd.uniform(0, 360), 0), (R * 2 + 2.0, R * 2 + 2.0, 1.6), f"{label}_Ringdach")
+            R2, H2 = 2.7, 3.0
             part(CYL, M["Moosholz"], (x, y, top + H2 / 2), (0, 0, 0), (R2 * 2, R2 * 2, H2), f"{label}_Turm")
-            part(CYL, M["Weidenrinde"], (x, y, top + H2 - 0.1), (0, 0, 0), (R2 * 2 + 0.2, R2 * 2 + 0.2, 0.2), f"{label}_Turm_Band")
-            for k in (0, 2):
+            part(CYL, M["Weidenrinde"], (x, y, top + H2 - 0.1), (0, 0, 0), (R2 * 2 + 0.25, R2 * 2 + 0.25, 0.22), f"{label}_Turm_Band")
+            for k in range(4):
                 wa = face + math.pi / 4 + k * math.pi / 2
-                wx, wy = x + math.cos(wa) * (R2 + 0.04), y + math.sin(wa) * (R2 + 0.04)
-                part(CUBE, M["Pilzlicht"], (wx, wy, top + 1.3), (0, math.degrees(wa), 0), (0.08, 0.6, 0.8), f"{label}_Turmfenster")
+                wx, wy = at(wa, R2 + 0.04)
+                part(CUBE, M["Pilzlicht"], (wx, wy, top + 1.6), (0, math.degrees(wa), 0), (0.08, 0.7, 0.9), f"{label}_Turmfenster")
+                fx, fy = at(wa, R2 + 0.1)
+                part(CUBE, M["Weidenrinde"], (fx, fy, top + 1.6), (0, math.degrees(wa), 0), (0.1, 0.9, 0.1), f"{label}_Turmfenster_Rahmen")
             top += H2
             R = R2
         # Schindeldach: steiler Kegel mit Überstand, kleiner Aufsatz und Spitze
-        part(CONE, M["Weidenrinde"], (x, y, top + 1.25), (0, rnd.uniform(0, 360), 0), (R * 2 + 1.6, R * 2 + 1.6, 2.6), f"{label}_Dach")
-        part(CYL, M["Moosholz"], (x, y, top + 2.5), (0, 0, 0), (0.7, 0.7, 0.5), f"{label}_Aufsatz")
-        part(CONE, M["Weidenrinde"], (x, y, top + 3.2), (0, 0, 0), (1.2, 1.2, 1.0), f"{label}_Spitze")
-        part(CYL, M["Weidenrinde"], (x, y, top + 3.9), (0, 0, 0), (0.08, 0.08, 0.8), f"{label}_Stab")
+        part(CONE, M["Weidenrinde"], (x, y, top + 1.9), (0, rnd.uniform(0, 360), 0), (R * 2 + 2.2, R * 2 + 2.2, 4.0), f"{label}_Dach")
+        part(CYL, M["Moosholz"], (x, y, top + 3.8), (0, 0, 0), (0.9, 0.9, 0.6), f"{label}_Aufsatz")
+        part(CONE, M["Weidenrinde"], (x, y, top + 4.6), (0, 0, 0), (1.5, 1.5, 1.2), f"{label}_Spitze")
+        part(CYL, M["Weidenrinde"], (x, y, top + 5.5), (0, 0, 0), (0.1, 0.1, 1.0), f"{label}_Stab")
 
     stats = {"stufen": 0, "haeuser": 0, "ranken": 0}
     for i in range(7):
@@ -261,11 +298,11 @@ try:
             part(CYL, M["Weidenrinde"], (cx, cy, pz - 1.6), (0, rnd.uniform(0, 360), 0), (PLAT_R * 1.4, PLAT_R * 1.4, 0.7), f"Kronenbaum{i}_Schwamm{lv}b")
             for k in range(5):   # unregelmäßiger Rand: flache Wülste unter der Kante
                 la = rnd.uniform(0, 2 * math.pi)
-                part(SPHERE, M["Weidenrinde"], (cx + math.cos(la) * 9.3, cy + math.sin(la) * 9.3, pz - 0.9), (0, math.degrees(la), 0),
-                     (rnd.uniform(3.5, 5), rnd.uniform(3, 4), 1.2), f"Kronenbaum{i}_Wulst{lv}_{k}")
+                part(SPHERE, M["Weidenrinde"], (cx + math.cos(la) * 13.5, cy + math.sin(la) * 13.5, pz - 0.9), (0, math.degrees(la), 0),
+                     (rnd.uniform(5, 7), rnd.uniform(4, 5.5), 1.4), f"Kronenbaum{i}_Wulst{lv}_{k}")
             for k in range(6):   # Streben vom Stamm unter die Kante
                 sa = ang + k * math.pi / 3 + 0.3
-                beam((cx + math.cos(sa) * 5.4, cy + math.sin(sa) * 5.4, pz - 6.5), (cx + math.cos(sa) * 9.6, cy + math.sin(sa) * 9.6, pz - 0.9),
+                beam((cx + math.cos(sa) * 5.4, cy + math.sin(sa) * 5.4, pz - 6.5), (cx + math.cos(sa) * 14.0, cy + math.sin(sa) * 14.0, pz - 0.9),
                      0.45, 0.45, M["Weidenrinde"], f"Kronenbaum{i}_Strebe{lv}_{k}")
             # Geländer: Pfosten und zwei Handläufe, offen an Treppe, Ranken-Steg und Brücken
             posts = 28
@@ -284,10 +321,10 @@ try:
             # Moos an der Kante und hängende Ranken (innerhalb der Treppe, kürzer als bis zur Ebene darunter)
             for k in range(10):
                 ma = rnd.uniform(0, 2 * math.pi)
-                part(SPHERE, M["Laub"], (cx + math.cos(ma) * 11.0, cy + math.sin(ma) * 11.0, pz - 0.3), (0, math.degrees(ma), 0),
+                part(SPHERE, M["Laub"], (cx + math.cos(ma) * 16.0, cy + math.sin(ma) * 16.0, pz - 0.3), (0, math.degrees(ma), 0),
                      (rnd.uniform(1.4, 2.6), rnd.uniform(1.0, 1.6), 0.6), f"Kronenbaum{i}_Moos{lv}_{k}")
                 ln = rnd.uniform(2.0, 5.0)
-                part(CYL, M["Laub"], (cx + math.cos(ma) * 10.9, cy + math.sin(ma) * 10.9, pz - 0.6 - ln / 2), (rnd.uniform(-4, 4), 0, rnd.uniform(-4, 4)),
+                part(CYL, M["Laub"], (cx + math.cos(ma) * 15.9, cy + math.sin(ma) * 15.9, pz - 0.6 - ln / 2), (rnd.uniform(-4, 4), 0, rnd.uniform(-4, 4)),
                      (0.12, 0.12, ln), f"Kronenbaum{i}_Haengeranke{lv}_{k}")
             # Häuser: Winkel mit größtem Abstand zu allen Öffnungen (Treppe, Ranken-Steg, Brücken)
             n_houses = 1 if lv == 2 else 2
@@ -296,15 +333,15 @@ try:
                 best, best_d = None, -1.0
                 for step in range(36):
                     ha = step * math.pi / 18
-                    dmin = min([adiff(ha, g) for g in gaps] + [adiff(ha, q) + (0 if True else 0) for q in placed] or [math.pi])
+                    dmin = min([adiff(ha, g) for g in gaps] + [adiff(ha, q) * 0.8 for q in placed])
                     if dmin > best_d:
                         best, best_d = ha, dmin
                 placed.append(best)
-                hx, hy = cx + math.cos(best) * 8.2, cy + math.sin(best) * 8.2
-                house(hx, hy, pz, best, lv == 2 or (lv == 1 and h == 0), f"Kronenbaum{i}_Haus{lv}_{h}")
+                hx, hy = cx + math.cos(best) * HOUSE_AT, cy + math.sin(best) * HOUSE_AT
+                house(hx, hy, pz, best, lv == 2, f"Kronenbaum{i}_Haus{lv}_{h}")
                 stats["haeuser"] += 1
             # Steg von der Treppe auf die Plattform
-            beam((cx + math.cos(land) * 10.4, cy + math.sin(land) * 10.4, pz - 0.15), (cx + math.cos(land) * 12.6, cy + math.sin(land) * 12.6, pz - 0.15),
+            beam((cx + math.cos(land) * (PLAT_R - 0.6), cy + math.sin(land) * (PLAT_R - 0.6), pz - 0.15), (cx + math.cos(land) * (STAIR_R - 0.8), cy + math.sin(land) * (STAIR_R - 0.8), pz - 0.15),
                  2.4, 0.3, M["Moosholz"], f"Kronenbaum{i}_Treppensteg{lv}")
             # Kletterranke vom Boden bis zu dieser Ebene, oben ein Steg über die Treppenbahn zur Plattform
             vx, vy = cx + math.cos(vine) * VINE_R, cy + math.sin(vine) * VINE_R
@@ -320,7 +357,7 @@ try:
                 part(SPHERE, M["Laub"], (vx + side * 0.35 * math.sin(vine), vy - side * 0.35 * math.cos(vine), vz + 0.8 + k * 1.2),
                      (0, math.degrees(vine) + side * 40, 0), (0.7, 0.45, 0.25), f"Kronenbaum{i}_Kletterranke{lv}_Blatt{k}")
             part(SPHERE, M["Weidenrinde"], (vx, vy, pz - 0.1), (0, 0, 0), (0.8, 0.8, 0.6), f"Kronenbaum{i}_Kletterranke{lv}_Knoten")
-            beam((cx + math.cos(vine) * 10.4, cy + math.sin(vine) * 10.4, pz - 0.15), (cx + math.cos(vine) * 16.4, cy + math.sin(vine) * 16.4, pz - 0.15),
+            beam((cx + math.cos(vine) * (PLAT_R - 0.6), cy + math.sin(vine) * (PLAT_R - 0.6), pz - 0.15), (cx + math.cos(vine) * (VINE_R + 0.4), cy + math.sin(vine) * (VINE_R + 0.4), pz - 0.15),
                  1.8, 0.3, M["Moosholz"], f"Kronenbaum{i}_Rankensteg{lv}")
             stats["ranken"] += 1
 
@@ -345,7 +382,7 @@ try:
                     part(CYL, M["Weidenrinde"], (p0[0], p0[1], p0[2] + 0.5), (0, 0, 0), (0.14, 0.14, 1.0), f"Kronenbaum{i}_Treppenpfosten{k}_{int(inner)}")
                     beam((p0[0], p0[1], p0[2] + 1.0), (p1[0], p1[1], p1[2] + 1.0), 0.1, 0.1, M["Weidenrinde"], f"Kronenbaum{i}_Treppenlauf{k}_{int(inner)}")
             if k % 10 == 5 and not any(h - 9.0 < L < h + 0.6 for L in LEVELS):
-                beam((cx + math.cos(a) * 5.6, cy + math.sin(a) * 5.6, zb + h - 3.5), (cx + math.cos(a) * 12.3, cy + math.sin(a) * 12.3, zb + h - 0.3),
+                beam((cx + math.cos(a) * 5.6, cy + math.sin(a) * 5.6, zb + h - 3.5), (cx + math.cos(a) * (STAIR_R - 1.1), cy + math.sin(a) * (STAIR_R - 1.1), zb + h - 0.3),
                      0.35, 0.35, M["Weidenrinde"], f"Kronenbaum{i}_Treppenstrebe{k}")
         light((cx, cy, zb + 26), (255, 210, 130), 6000.0, 2600.0, f"Kronenbaum{i}_Licht")
     log(f"Lethwyn: 7 Kronenbäume mit je 3 Plattformen, {stats['haeuser']} Baumhäuser, {stats['stufen']} Stufen (20 cm), {stats['ranken']} Kletterranken")
@@ -385,7 +422,7 @@ try:
     for i in (0, 3):
         cx, cy, ang = centers[i]
         aa = ang + math.radians(40)
-        bx, by = cx + math.cos(aa) * 18.0, cy + math.sin(aa) * 18.0
+        bx, by = cx + math.cos(aa) * 24.0, cy + math.sin(aa) * 24.0
         zb = H(bx, by)
         part(CYL, M["Weidenrinde"], (bx, by, zb + 13), (0, 0, 0), (0.12, 0.12, 26), f"Aufzug{i}_Seil")
         part(CYL, M["Moosholz"], (bx, by, zb + 0.6), (0, 0, 0), (2.2, 2.2, 1.2), f"Aufzug{i}_Korb")

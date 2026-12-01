@@ -828,6 +828,15 @@ Thomas: „Die Stufen im Wald gehen nicht so, dass man hochlaufen kann. Bitte ä
   - Bilder `docs/bilder/test-t12-*.jpg`.
 
 ### T-13 Lethwyn neu (P2-34, gebaut von PC 1 am 01.12.)
+**Nachtrag (Thomas: „Treppen gehen, Häuser sehen noch nicht gut aus, man kann nicht rein, größer machen“):**
+- Plattformen jetzt 16 m Radius. Treppe außen bei 17,1–19,7 m, Ranken bei 21 m.
+- **Häuser Ø 8 m, begehbar:**
+  - Wand aus 16 Bohlen mit Türöffnung (1,6 × 2,5 m) und drei offenen Fenstern mit Rahmen, Sprossen und Fensterbank.
+  - Fachwerk-Pfosten und -Bänder, Schindeldach mit Aufsatz und Spitze.
+  - **Innen:** Dielen, Decke, Tisch, Bett, Bank, Fass, Lampe mit Licht.
+  - Auf 40 m mit Turm (Turm nur von außen).
+- **Bitte prüfen:** in jedes Haus hineingehen, Türschwelle ohne Hängenbleiben, Kamera innen ok?
+
 **Was neu ist** (`tools/editor-scripts/welt_gruenschleier_bauen.py`; auf PC 1 gebaut, **bei dir bitte einmal `tools/editor-scripts/gruenschleier_bauen.ps1 -OhneTour` laufen lassen**, Karten sind nicht im Repo):
 - **Wendeltreppe:** Stufen 20 cm hoch, überlappend, ohne Lücken, 2,6 m breit, 12 m Höhe je Umdrehung.
   - Geländer innen und außen, Stützstreben zum Stamm.
