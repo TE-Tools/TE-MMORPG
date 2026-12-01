@@ -176,6 +176,7 @@ private:
 	UPROPERTY() TObjectPtr<class UNiagaraComponent> FireHandR;
 	// Volksgestalt für alle Völker (Thomas, 01.12.): Haut, Leuchtfarbe, Stärke, Größe aus der Charaktererstellung
 	UPROPERTY() TObjectPtr<class UMaterialInstanceDynamic> PeopleSkin;
+	UPROPERTY() TObjectPtr<class UNiagaraComponent> PeopleAura;   // NS_Portalis_<Element>_Aura (P2-33)
 	TWeakObjectPtr<class USkeletalMeshComponent> ScaledMesh;
 	double ReviveAt = 0.0;
 	FVector PlayerStart = FVector::ZeroVector;

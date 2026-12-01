@@ -1,0 +1,21 @@
+{
+  "id": "novizenschuhe",
+  "contentVersion": 1,
+  "name": "Novizenschuhe",
+  "kind": "ausruestung",
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 2,
+  "description": "Leise auf jedem Boden.",
+  "equipment": {
+    "requiredLevel": 1,
+    "classes": [],
+    "armor": 7,
+    "stats": {
+      "intellekt": 1
+    },
+    "slot": "fuesse",
+    "itemLevel": 1,
+    "armorType": "stoff"
+  }
+}

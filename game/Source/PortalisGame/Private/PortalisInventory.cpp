@@ -504,6 +504,59 @@ void UPortalisInventorySubsystem::EnsureLoaded()
 			Equipped.Add(FName(*SlotKey), FName(*Item));
 		}
 	}
+	GiveStarterGear();
+}
+
+void UPortalisInventorySubsystem::GiveStarterGear()
+{
+	// Startausrüstung Stufe 1, einmal je Charakter (Thomas, 01.12.: „Kopf, Brust, Beine, Füße und Waffe sollte jeder am Anfang haben;
+	// Nahkampf und Tank mit Schwert, Tank mit Schwert und Schild, Fernkampf mit Zauberstab bzw. großem Stab, genau wie Heiler“).
+	// Füllt nur leere Plätze – schon Angelegtes bleibt.
+	const FString Section = PortalisCharacters::Section();
+	bool bDone = false;
+	GConfig->GetBool(*Section, TEXT("Startausruestung"), bDone, GGameUserSettingsIni);
+	if (bDone || PortalisCharacters::Active().Id.IsNone())
+	{
+		return;
+	}
+	const FName Spec = PortalisCharacters::Active().ClassId;
+	const bool bPlate = Spec == TEXT("tank") || Spec == TEXT("nahkampf");
+	TArray<TPair<FName, FName>> Gear;
+	auto Put = [&Gear](const TCHAR* Slot, const TCHAR* Item) { Gear.Add(TPair<FName, FName>(FName(Slot), FName(Item))); };
+	if (bPlate)
+	{
+		Put(TEXT("kopf"), TEXT("rekrutenhelm"));
+		Put(TEXT("brust"), TEXT("rekrutenpanzer"));
+		Put(TEXT("beine"), TEXT("rekrutenbeinschienen"));
+		Put(TEXT("fuesse"), TEXT("rekrutenstiefel"));
+		if (Spec == TEXT("tank"))
+		{
+			Put(TEXT("haupthand"), TEXT("rekrutenschwert"));
+			Put(TEXT("nebenhand"), TEXT("rekrutenschild"));
+		}
+		else
+		{
+			Put(TEXT("haupthand"), TEXT("rekrutenzweihaender"));
+		}
+	}
+	else
+	{
+		Put(TEXT("kopf"), TEXT("novizenkapuze"));
+		Put(TEXT("brust"), TEXT("novizenrobe"));
+		Put(TEXT("beine"), TEXT("novizenhose"));
+		Put(TEXT("fuesse"), TEXT("novizenschuhe"));
+		Put(TEXT("haupthand"), Spec == TEXT("heiler") ? TEXT("novizenstab") : TEXT("lehrlingsstab"));
+	}
+	for (const TPair<FName, FName>& G : Gear)
+	{
+		if (!Equipped.Contains(G.Key) && GetItem(G.Value).IsEquipment())
+		{
+			Equipped.Add(G.Key, G.Value);
+		}
+	}
+	GConfig->SetBool(*Section, TEXT("Startausruestung"), true, GGameUserSettingsIni);
+	UE_LOG(LogPortalis, Display, TEXT("[Ausrüstung] Startausrüstung (%s) angelegt"), *Spec.ToString());
+	Save();
 }
 
 void UPortalisInventorySubsystem::Save()

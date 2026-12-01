@@ -131,9 +131,18 @@ void UPortalisCombatSubsystem::UpdateFireForm(APawn* Pawn)
 
 	// E53 (Vorbild „Bund der vier Elemente“): kleine, dauerhaft brennende Flammen in beiden Händen – nur Ezhari
 	// NS_Fire_Small_Simple (ElderboomVillage) brennt in einer Schleife – anders als die einmaligen Free-Magic-Ausbrüche
-	auto HandFire = [Visible](TObjectPtr<UNiagaraComponent>& Comp, const TCHAR* Bone)
+	// Eigene Element-Effekte (P2-33, Bilder: tools/assets/effekt_bilder_malen.py): /Game/Portalis/Effekte/NS_Portalis_<Element>_Hand
+	// und _Aura. Gibt es sie (PC 2 baut sie), werden sie angehängt und mit der Leuchtfarbe gefärbt (Niagara-Benutzerparameter „Farbe“).
+	const TCHAR* Element = bFire ? TEXT("Feuer") : People == FName(TEXT("rhimen")) ? TEXT("Luft") : People == FName(TEXT("velthari")) ? TEXT("Natur")
+		: People == FName(TEXT("nerai")) ? TEXT("Wasser") : TEXT("Erde");
+	auto LoadEffect = [Element](const TCHAR* Part) -> UNiagaraSystem*
 	{
-		if (Comp && Comp->GetAttachParent() == Visible)
+		const FString Path = FString::Printf(TEXT("/Game/Portalis/Effekte/NS_Portalis_%s_%s.NS_Portalis_%s_%s"), Element, Part, Element, Part);
+		return LoadObject<UNiagaraSystem>(nullptr, *Path, nullptr, LOAD_NoWarn | LOAD_Quiet);
+	};
+	auto Attach = [Visible, GlowCol](TObjectPtr<UNiagaraComponent>& Comp, UNiagaraSystem* Sys, const TCHAR* Bone, float Scale, bool bUpright)
+	{
+		if (!Sys || (Comp && Comp->GetAttachParent() == Visible))
 		{
 			return;
 		}
@@ -143,20 +152,30 @@ void UPortalisCombatSubsystem::UpdateFireForm(APawn* Pawn)
 		{
 			return;
 		}
-		if (UNiagaraSystem* Sys = LoadObject<UNiagaraSystem>(nullptr, TEXT("/Game/ElderboomVillage/Particles/NS_Fire_Small_Simple.NS_Fire_Small_Simple")))
+		Comp = UNiagaraFunctionLibrary::SpawnSystemAttached(Sys, Visible, Socket, FVector(0, 0, 0), FRotator::ZeroRotator, FVector(Scale),
+			EAttachLocation::KeepRelativeOffset, false, ENCPoolMethod::None, true, true);
+		if (Comp)
 		{
-			Comp = UNiagaraFunctionLibrary::SpawnSystemAttached(Sys, Visible, Socket, FVector(0, 0, 0), FRotator::ZeroRotator, FVector(0.055f),
-				EAttachLocation::KeepRelativeOffset, false, ENCPoolMethod::None, true, true);
-			if (Comp)
-			{
-				Comp->SetUsingAbsoluteRotation(true);   // Flammen brennen immer nach oben, egal wie die Hand steht
-			}
+			Comp->SetUsingAbsoluteRotation(bUpright);   // z. B. Flammen brennen immer nach oben, egal wie die Hand steht
+			Comp->SetVariableLinearColor(TEXT("Farbe"), GlowCol);
 		}
 	};
-	if (bFire && Look.bEffects)
+	if (Look.bEffects)
 	{
-		HandFire(FireHandL, TEXT("hand_l"));
-		HandFire(FireHandR, TEXT("hand_r"));
+		UNiagaraSystem* Hand = LoadEffect(TEXT("Hand"));
+		if (Hand)
+		{
+			Attach(FireHandL, Hand, TEXT("hand_l"), 1.f, true);
+			Attach(FireHandR, Hand, TEXT("hand_r"), 1.f, true);
+		}
+		else if (bFire)
+		{
+			// E53 (Vorbild „Bund der vier Elemente“): kleine, dauerhaft brennende Flammen – NS_Fire_Small_Simple (ElderboomVillage) läuft in einer Schleife
+			UNiagaraSystem* Flame = LoadObject<UNiagaraSystem>(nullptr, TEXT("/Game/ElderboomVillage/Particles/NS_Fire_Small_Simple.NS_Fire_Small_Simple"));
+			Attach(FireHandL, Flame, TEXT("hand_l"), 0.055f, true);
+			Attach(FireHandR, Flame, TEXT("hand_r"), 0.055f, true);
+		}
+		Attach(PeopleAura, LoadEffect(TEXT("Aura")), Visible->DoesSocketExist(TEXT("spine_03")) ? TEXT("spine_03") : TEXT("pelvis"), 1.f, true);
 	}
 
 	// Licht in der Brust (bei Menschen: das Amulett) in der gewählten Farbe

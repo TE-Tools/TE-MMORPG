@@ -1,0 +1,21 @@
+{
+  "id": "rekrutenstiefel",
+  "contentVersion": 1,
+  "name": "Rekrutenstiefel",
+  "kind": "ausruestung",
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 2,
+  "description": "Schwer, aber trocken.",
+  "equipment": {
+    "requiredLevel": 1,
+    "classes": [],
+    "armor": 27,
+    "stats": {
+      "ausdauer": 1
+    },
+    "slot": "fuesse",
+    "itemLevel": 1,
+    "armorType": "platte"
+  }
+}

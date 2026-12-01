@@ -107,6 +107,8 @@ public:
 
 private:
 	void EnsureLoaded();
+	/** Startausrüstung Stufe 1 je Skillung, einmal je Charakter (Kopf, Brust, Beine, Füße, Waffe; Tank mit Schild). */
+	void GiveStarterGear();
 	void Save();
 
 	static bool bOpen;

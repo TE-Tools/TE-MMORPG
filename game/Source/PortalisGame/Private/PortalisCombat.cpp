@@ -293,30 +293,68 @@ void UPortalisCombatSubsystem::ApplyPlayerFigure()
 	UE_LOG(LogPortalis, Display, TEXT("[Figur] %s (%d)"), *Name, FigureIndex(Name));
 }
 
+namespace
+{
+	/**
+	 * Leiste je Skillung (SKILLUNGEN-FAEHIGKEITEN.md, E65; Thomas, 01.12.: „Skill-Icons für die verschiedenen Klassen einbauen –
+	 * ich hatte als Heiler die DD-Sachen drin“): 1–4 Angriff/Heilung, 5–6 Abwehr, 7–8 Macht, 9 Werkzeug, 0 Volksfähigkeit.
+	 */
+	const TCHAR* SpecBar(FName Spec)
+	{
+		if (Spec == TEXT("tank")) { return TEXT("felsenhieb,schildschlag,donnerstampfer,rache,schildblock,letztes-bollwerk,steinhaut,schlachtruf,ansturm"); }
+		if (Spec == TEXT("fernkampf")) { return TEXT("lichtschlag,splitterwort,lichtlanze,strahl-des-urteils,kristallbarriere,steinschwere,sternenzorn,fokus,lichtschritt"); }
+		if (Spec == TEXT("heiler")) { return TEXT("linderndes-licht,rasches-licht,erneuerung,heilkreis,lichtschild,laeuterung,lichtflut,segen-des-steins,lichtschlag"); }
+		return TEXT("felsenhieb,toedlicher-stoss,wirbelwind,hinrichten,klingenwall,zweiter-atem,schlachtrausch,kampfeswut,ansturm");
+	}
+
+	const TCHAR* PeopleSkill(FName People)
+	{
+		if (People == TEXT("ezhari")) { return TEXT("glut-der-ahnen"); }
+		if (People == TEXT("rhimen")) { return TEXT("windsprung"); }
+		if (People == TEXT("velthari")) { return TEXT("rankengriff"); }
+		if (People == TEXT("nerai")) { return TEXT("gezeitenwelle"); }
+		return TEXT("standhaft");
+	}
+
+	/** Neue Fähigkeiten ohne Datei in content-data/abilities (noch): Name und Wirkung aus SKILLUNGEN-FAEHIGKEITEN.md. */
+	struct FNewAbility { const TCHAR* Id; const TCHAR* Name; const TCHAR* Effect; float Cooldown; };
+	const FNewAbility NewAbilities[] = {
+		{ TEXT("steinhaut"), TEXT("Steinhaut"), TEXT("10 s: −15 % erlittener Schaden, Schildschlag und Rache +30 % Schaden."), 60.f },
+		{ TEXT("klingenwall"), TEXT("Klingenwall"), TEXT("6 s: 50 % Parieren, −20 % erlittener Schaden."), 90.f },
+		{ TEXT("kampfeswut"), TEXT("Kampfeswut"), TEXT("Die nächsten 3 Angriffe sind sicher kritisch."), 45.f },
+		{ TEXT("heilkreis"), TEXT("Heilkreis"), TEXT("Kreis 8 m am Boden, 8 s: jeder darin wird geheilt."), 10.f },
+		{ TEXT("lichtflut"), TEXT("Lichtflut"), TEXT("15 s: Heilungen +25 %, Kosten −25 %."), 120.f },
+		{ TEXT("kristallbarriere"), TEXT("Kristallbarriere"), TEXT("Fängt Schaden ab (nur selbst)."), 20.f },
+		{ TEXT("fokus"), TEXT("Fokus"), TEXT("Nächster Zauber sofort und +30 %."), 45.f },
+		{ TEXT("standhaft"), TEXT("Standhaft"), TEXT("Löst Betäubung und Verlangsamung, 4 s nicht umzuwerfen."), 120.f },
+		{ TEXT("glut-der-ahnen"), TEXT("Glut der Ahnen"), TEXT("8 s glühende Haut: Nahkampf-Angreifer erleiden Feuerschaden."), 120.f },
+		{ TEXT("windsprung"), TEXT("Windsprung"), TEXT("Sprung 12 m nach vorn, kein Fallschaden."), 120.f },
+		{ TEXT("rankengriff"), TEXT("Rankengriff"), TEXT("Gegner in 6 m werden 2 s festgehalten."), 120.f },
+		{ TEXT("gezeitenwelle"), TEXT("Gezeitenwelle"), TEXT("Welle stößt Gegner 5 m zurück und löscht Feuer."), 120.f },
+	};
+}
+
 void UPortalisCombatSubsystem::LoadAbilities()
 {
-	struct FDefault { const TCHAR* Id; const TCHAR* Glyph; FLinearColor Color; };
-	const FDefault Defaults[] = {
-		{TEXT("felsenhieb"), TEXT("◆"), FLinearColor(0.62f, 0.42f, 0.2f)},
-		{TEXT("ansturm"), TEXT("»"), FLinearColor(0.75f, 0.5f, 0.18f)},
-		{TEXT("erdstoss"), TEXT("●"), FLinearColor(0.45f, 0.35f, 0.2f)},
-		// Glutrufer (Feuer-Fernkampf = Priester „Zorn des Lichts“ in Feuer-Fassung, KLASSEN.md)
-		{TEXT("lichtschlag"), TEXT("✦"), FLinearColor(0.9f, 0.4f, 0.1f)},
-		{TEXT("splitterwort"), TEXT("~"), FLinearColor(0.8f, 0.3f, 0.08f)},
-		{TEXT("lichtlanze"), TEXT("|"), FLinearColor(1.f, 0.55f, 0.15f)},
-		{TEXT("strahl-des-urteils"), TEXT("*"), FLinearColor(1.f, 0.7f, 0.2f)},
-	};
-	const bool bFire = PortalisCharacters::Active().ClassId == TEXT("fernkampf");
+	// Alle Fähigkeiten der aktiven Skillung + Werkzeug + Volksfähigkeit (+ die alten Krieger-Fähigkeiten für gespeicherte Leisten)
+	const FPortalisCharacterDef& Char = PortalisCharacters::Active();
+	TArray<FString> Ids;
+	FString(SpecBar(Char.ClassId)).ParseIntoArray(Ids, TEXT(","));
+	Ids.Add(PeopleSkill(Char.PeopleId));
+	for (const TCHAR* Old : { TEXT("felsenhieb"), TEXT("ansturm"), TEXT("erdstoss"), TEXT("lichtschlag"), TEXT("splitterwort"), TEXT("lichtlanze"), TEXT("strahl-des-urteils") })
+	{
+		Ids.AddUnique(Old);
+	}
+	const bool bFire = Char.ClassId == TEXT("fernkampf");
 	const FString Dir = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../content-data/abilities"));
-	for (const FDefault& D : Defaults)
+	for (const FString& Id : Ids)
 	{
 		FPortalisAbility A;
-		A.Id = D.Id;
-		A.Name = FText::FromString(D.Id);
-		A.Glyph = D.Glyph;
-		A.Color = D.Color;
+		A.Id = FName(*Id);
+		A.Name = FText::FromString(Id);
+		A.Glyph = TEXT("◆");
 		FString Json;
-		if (FFileHelper::LoadFileToString(Json, *(Dir / FString(D.Id) + TEXT(".json"))))
+		if (FFileHelper::LoadFileToString(Json, *(Dir / Id + TEXT(".json"))))
 		{
 			TSharedPtr<FJsonObject> Obj;
 			if (FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json), Obj) && Obj.IsValid())
@@ -334,24 +372,32 @@ void UPortalisCombatSubsystem::LoadAbilities()
 		}
 		else
 		{
-			UE_LOG(LogPortalis, Warning, TEXT("Fähigkeit %s: Datei fehlt in %s"), D.Id, *Dir);
+			bool bFound = false;
+			for (const FNewAbility& N : NewAbilities)
+			{
+				if (Id == N.Id)
+				{
+					A.Name = FText::FromString(N.Name);
+					A.Effects = FText::FromString(N.Effect);
+					A.Cooldown = N.Cooldown;
+					bFound = true;
+				}
+			}
+			if (!bFound)
+			{
+				UE_LOG(LogPortalis, Warning, TEXT("Fähigkeit %s: Datei fehlt in %s"), *Id, *Dir);
+			}
 		}
-		// Symbolbild (P2-8): einmal laden, Slate hält die Textur danach im Speicher
-		const FString IconPath = FPaths::ConvertRelativePathToFull(FPaths::ProjectContentDir() / TEXT("Slate/Icons") / FString(D.Id) + TEXT(".png"));
+		// Symbolbild (tools/assets/faehigkeit_symbole_malen.py): Slate lädt die Datei beim ersten Zeichnen
+		// (ein normaler FSlateImageBrush würde nur geladen, wenn er beim Start in einem Style registriert ist → sonst weiße Fläche)
+		const FString IconPath = FPaths::ConvertRelativePathToFull(FPaths::ProjectContentDir() / TEXT("Slate/Icons") / Id + TEXT(".png"));
 		if (FPaths::FileExists(IconPath))
 		{
-			// Dynamischer Pinsel: Slate lädt die Datei beim ersten Zeichnen (ein normaler FSlateImageBrush
-			// würde nur geladen, wenn er beim Start in einem Style registriert ist → sonst weiße Fläche)
 			A.Icon = MakeShared<FSlateDynamicImageBrush>(FName(*IconPath), FVector2D(128.f, 128.f));
 		}
-		else
+		if (bFire && A.Id == TEXT("splitterwort"))
 		{
-			UE_LOG(LogPortalis, Display, TEXT("Fähigkeit %s: kein Symbol (%s), zeige Zeichen"), D.Id, *IconPath);
-		}
-		if (bFire)
-		{
-			// Feuer-Fassungen (KLASSEN.md „Fähigkeiten mit Element-Fassung“)
-			if (A.Id == TEXT("splitterwort")) { A.Name = NSLOCTEXT("PortalisCombat", "Glutwort", "Glutwort"); }
+			A.Name = NSLOCTEXT("PortalisCombat", "Glutwort", "Glutwort");   // Feuer-Fassung (KLASSEN.md)
 		}
 		Abilities.Add(A.Id, A);
 	}
@@ -359,21 +405,23 @@ void UPortalisCombatSubsystem::LoadAbilities()
 
 void UPortalisCombatSubsystem::LoadBar()
 {
-	FString Saved;
-	TArray<FString> Ids;
-	// Leiste je Charakter; die alte gemeinsame Leiste gilt weiter für die Menschen-Kriegerin
+	// Leiste je Charakter UND Skillung (Leiste_<skillung>); beim Wechsel der Skillung kommt deren eigene Leiste
 	const FPortalisCharacterDef& Char = PortalisCharacters::Active();
 	const FString CharSection = PortalisCharacters::Section();
-	const FString Default = Char.ClassId == TEXT("fernkampf") ? TEXT("lichtschlag,splitterwort,lichtlanze,strahl-des-urteils") : TEXT("felsenhieb,ansturm,erdstoss");
-	if (GConfig->GetString(*CharSection, TEXT("Leiste1"), Saved, GGameUserSettingsIni)
-		|| (Char.Id == TEXT("mensch") && GConfig->GetString(BarSection, TEXT("Leiste1"), Saved, GGameUserSettingsIni)))
+	const FString Key = TEXT("Leiste_") + Char.ClassId.ToString();
+	FString Saved;
+	TArray<FString> Ids;
+	if (GConfig->GetString(*CharSection, *Key, Saved, GGameUserSettingsIni) && !Saved.IsEmpty())
 	{
 		Saved.ParseIntoArray(Ids, TEXT(","), false);
 	}
 	else
 	{
-		Default.ParseIntoArray(Ids, TEXT(","), false);
-		GConfig->SetString(*CharSection, TEXT("Leiste1"), *Default, GGameUserSettingsIni);
+		FString(SpecBar(Char.ClassId)).ParseIntoArray(Ids, TEXT(","), false);
+		while (Ids.Num() < NumSlots - 1) { Ids.Add(FString()); }
+		Ids.SetNum(NumSlots - 1);
+		Ids.Add(PeopleSkill(Char.PeopleId));
+		GConfig->SetString(*CharSection, *Key, *FString::Join(Ids, TEXT(",")), GGameUserSettingsIni);
 	}
 	for (int32 i = 0; i < NumSlots; ++i)
 	{
@@ -496,7 +544,7 @@ void UPortalisCombatSubsystem::EnsurePlayerUnit(APawn* Pawn)
 	{
 		return;
 	}
-	bCaster = PortalisCharacters::Active().ClassId == TEXT("fernkampf");
+	bCaster = PortalisCharacters::Active().ClassId == TEXT("fernkampf") || PortalisCharacters::Active().ClassId == TEXT("heiler");   // Heiler: Mana
 	UPortalisUnitComponent* U = UPortalisUnitComponent::Find(Pawn);
 	if (!U)
 	{
@@ -1077,6 +1125,11 @@ void UPortalisCombatSubsystem::UseSlot(int32 Slot)
 		FaceTarget();
 		DoErdstoss();
 		bDone = true;
+	}
+	else if (A->Id != TEXT("felsenhieb") && A->Id != TEXT("ansturm"))
+	{
+		// Symbol und Name sind da, die Wirkung kommt mit den Skillungen (P2-20)
+		Error(FText::Format(LOCTEXT("NochInArbeit", "„{0}“ ist noch in Arbeit"), A->Name));
 	}
 	if (bDone)
 	{

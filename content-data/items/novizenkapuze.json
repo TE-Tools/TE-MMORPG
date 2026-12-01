@@ -1,0 +1,21 @@
+{
+  "id": "novizenkapuze",
+  "contentVersion": 1,
+  "name": "Novizenkapuze",
+  "kind": "ausruestung",
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 2,
+  "description": "Hält Regen und neugierige Blicke ab.",
+  "equipment": {
+    "requiredLevel": 1,
+    "classes": [],
+    "armor": 8,
+    "stats": {
+      "intellekt": 1
+    },
+    "slot": "kopf",
+    "itemLevel": 1,
+    "armorType": "stoff"
+  }
+}

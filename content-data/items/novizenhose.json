@@ -1,0 +1,21 @@
+{
+  "id": "novizenhose",
+  "contentVersion": 1,
+  "name": "Novizenhose",
+  "kind": "ausruestung",
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 2,
+  "description": "Weiches Leinen, oft geflickt.",
+  "equipment": {
+    "requiredLevel": 1,
+    "classes": [],
+    "armor": 11,
+    "stats": {
+      "intellekt": 1
+    },
+    "slot": "beine",
+    "itemLevel": 1,
+    "armorType": "stoff"
+  }
+}

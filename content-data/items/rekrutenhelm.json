@@ -1,0 +1,21 @@
+{
+  "id": "rekrutenhelm",
+  "contentVersion": 1,
+  "name": "Rekrutenhelm",
+  "kind": "ausruestung",
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 2,
+  "description": "Drückt an der Stirn, schützt den Rest.",
+  "equipment": {
+    "requiredLevel": 1,
+    "classes": [],
+    "armor": 30,
+    "stats": {
+      "ausdauer": 1
+    },
+    "slot": "kopf",
+    "itemLevel": 1,
+    "armorType": "platte"
+  }
+}

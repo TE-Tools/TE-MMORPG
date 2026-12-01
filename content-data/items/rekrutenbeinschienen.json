@@ -1,0 +1,21 @@
+{
+  "id": "rekrutenbeinschienen",
+  "contentVersion": 1,
+  "name": "Rekrutenbeinschienen",
+  "kind": "ausruestung",
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 2,
+  "description": "Scheppern beim Laufen. Man gewöhnt sich daran.",
+  "equipment": {
+    "requiredLevel": 1,
+    "classes": [],
+    "armor": 42,
+    "stats": {
+      "ausdauer": 1
+    },
+    "slot": "beine",
+    "itemLevel": 1,
+    "armorType": "platte"
+  }
+}

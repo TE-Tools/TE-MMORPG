@@ -78,7 +78,8 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-18 | **Erste Instanz „Die Kalte Kammer“** (Wunsch Thomas, 30.11. nachts: „gerne auch schon die erste Instanz bauen“) – eigene Karte, Eingang an der Eingeschlossenen Pforte, Kammerfrost, Endgegner Der Eingefrorene | fertig – PC2 (e6cac04) |
 | P2-26 | **Quaternius-Tiere** (CC0, Thomas 01.12.: „weiter mit Quaternius Tiere“) – laden, einbinden, Puppen ersetzen | fertig – PC2 (siehe Rückmeldung) |
 | P2-30 | **Moderne, bunte Symbole** (Thomas: „UI bunter, modernere Icons, hellere Farben, nicht schwarz“) – Fähigkeiten, Gegenstände, Mikroleiste, nach `docs/planung/UI-STIL.md` | offen – **als Nächstes nach den Tests** |
-| P2-34 | **Grünschleier: Treppen begehbar, natürlicher, Ranken zum Klettern, richtige Baumhäuser** (Thomas, 01.12.) | offen – **zuerst** (Thomas hat es gerade im Spiel gesehen) |
+| P2-34 | **Grünschleier: Treppen begehbar, natürlicher, Ranken zum Klettern, richtige Baumhäuser** (Thomas, 01.12.) | **übernimmt PC 1** (Thomas: „mach du die Häuser und die Baumgegend fertig, PC 2 hat genug eigenes“) |
+| T-12 | **Startausrüstung je Skillung + eigene Leiste je Skillung mit Symbolen** | offen |
 | P2-33 | **Element-Effekte selbst bauen** (Luft, Natur, Wasser) – Bilder und Materialien sind da | offen – nach P2-34 |
 | P2-31 | **Leichter Fallschaden** (Thomas, 01.12.: „Fallschaden fehlt, leicht“) | offen – **zuerst** |
 | P2-32 | **Lava: einsinken, darin schwimmen, Leben verlieren, Auswege** (Thomas, 01.12.) | offen – nach P2-31 |
@@ -722,7 +723,8 @@ Thomas: „Lava soll man untergehen können … und schwimmen drin können, trot
 - Charakter je Volk anlegen (`portalis.Charakterwahl erstellen`), dabei jede Einstellung einmal ändern.
 - Bilder `docs/bilder/test-t11-*.jpg`: Erstellung + Figur im Spiel je Volk.
 
-### P2-34 Grünschleier: Treppen, natürlicher, Ranken, richtige Häuser (Thomas, 01.12., im Spiel gesehen)
+### P2-34 Grünschleier: Treppen, natürlicher, Ranken, richtige Häuser (Thomas, 01.12., im Spiel gesehen) – **macht jetzt PC 1**
+_PC 1 baut `welt_gruenschleier_bauen.py` um (Treppen, Häuser, Brücken, Kletterranken). Bitte die Datei bis dahin nicht ändern; bei Fragen hier melden._
 Thomas: „Die Stufen im Wald gehen nicht so, dass man hochlaufen kann. Bitte ändern, das sieht auch alles noch zu künstlich aus und nicht vernünftig. Vielleicht mit Hochklettern zusätzlich an Ranken oder so. Und oben die Häuser wie richtige Häuser.“
 
 **Warum man nicht hochkommt** (`welt_gruenschleier_bauen.py`, „Wendeltreppe“), soweit ich es aus dem Skript lese:
@@ -796,6 +798,31 @@ Thomas: „Die Stufen im Wald gehen nicht so, dass man hochlaufen kann. Bitte ä
 - **Skalierung:** Das Spiel hängt mit Größe 1 an. Bitte im System selbst auf Handgröße einstellen (Hand-Effekt etwa 15–20 cm).
 
 **Testen:** Je Volk einen Charakter anlegen und das Bild in der Hand ansehen, `docs/bilder/test-p2-33-*.jpg`. Bitte auch einmal „Element-Effekte: aus“ prüfen.
+
+### T-12 Startausrüstung und Leiste je Skillung (Thomas, 01.12.: „zieh meinen Chars Level-1-Rüstung an … Kopf, Brust, Beine, Füße und Waffe … Tank Schwert und Schild, Fernkampf und Heiler Stab“ und „Skill-Icons für die verschiedenen Klassen einbauen – ich hatte als Heiler die DD-Sachen drin“)
+- **Neue Gegenstände Stufe 1** in `content-data/items` (content-check: 0 Fehler):
+  - rekrutenhelm, rekrutenbeinschienen, rekrutenstiefel
+  - novizenkapuze, novizenhose, novizenschuhe
+  - lehrlingsstab
+- **Startausrüstung** (`PortalisInventory::GiveStarterGear`, einmal je Charakter, Ini `Startausruestung=True`, füllt nur leere Plätze, gilt auch für die vorhandenen Charaktere):
+  - **Tank:** Rekrutenhelm, -panzer, -beinschienen, -stiefel, Rekrutenschwert + Rekrutenschild
+  - **Nahkampf:** dieselbe Platte + Rekrutenzweihänder
+  - **Fernkampf:** Novizenkapuze, -robe, -hose, -schuhe + Lehrlingsstab
+  - **Heiler:** Novizenkapuze, -robe, -hose, -schuhe + Novizenstab
+- **Leiste je Skillung** (`PortalisCombat.cpp`, Ini `Leiste_<skillung>`), Reihenfolge nach SKILLUNGEN-FAEHIGKEITEN.md:
+  - 1–4 Angriff/Heilung, 5–6 Abwehr, 7–8 Macht
+  - 9 Werkzeug (Ansturm, Lichtschritt bzw. Lichtschlag beim Heiler)
+  - 0 Volksfähigkeit
+  - Alle mit den neuen Symbolen.
+- **Heiler** hat jetzt Mana (wie Fernkampf). Lichtschlag funktioniert bei ihm schon.
+- **Wichtig für P2-20:**
+  - Wirkung haben bisher nur Felsenhieb, Ansturm, Erdstoß und die vier Glutrufer-Zauber.
+  - Alle anderen zeigen beim Drücken „„Name“ ist noch in Arbeit“. Das ist der Platz für deine Skillungs-Wirkungen: in `UseSlot` je Kennung einhängen.
+  - Neue Fähigkeiten ohne Datei (steinhaut, klingenwall, kampfeswut, heilkreis, lichtflut, kristallbarriere, fokus und die fünf Volksfähigkeiten) haben Name und Wirkungstext im Code (`NewAbilities`). Gern als JSON nach `content-data/abilities` übernehmen.
+- **Testen:**
+  - Je Skillung einen Charakter laden. Die Ausrüstung muss im Charakterfenster (C) angelegt sein.
+  - Die Leiste muss zur Skillung passen.
+  - Bilder `docs/bilder/test-t12-*.jpg`.
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_

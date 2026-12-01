@@ -1,0 +1,26 @@
+{
+  "id": "lehrlingsstab",
+  "contentVersion": 1,
+  "name": "Lehrlingsstab",
+  "kind": "ausruestung",
+  "quality": "normal",
+  "stack": 1,
+  "vendorPrice": 2,
+  "description": "Ein Stab für die ersten Zauber. Die Spitze knistert leise.",
+  "equipment": {
+    "requiredLevel": 1,
+    "classes": [],
+    "armor": 0,
+    "stats": {
+      "intellekt": 1
+    },
+    "slot": "zweihand",
+    "itemLevel": 1,
+    "weapon": {
+      "min": 6,
+      "max": 11,
+      "speed": 3,
+      "kind": "stab"
+    }
+  }
+}
