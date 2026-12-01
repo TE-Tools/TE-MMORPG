@@ -1,5 +1,6 @@
 #include "PortalisPortal.h"
 #include "PortalisHUD.h"
+#include "PortalisQuestUi.h"
 #include "PortalisLog.h"
 #include "PortalisUnit.h"
 
@@ -425,6 +426,14 @@ void APortalisPortalNpc::OnInteract(UPortalisUnitComponent* Who, APawn* Player)
 	if (Who != Unit)
 	{
 		return;
+	}
+	// Questsystem (P2-19, PC 2): hat die Magierin eine Quest (anbieten/abgeben), zuerst das Questgespräch, sonst das Tor
+	if (!QuestNpcId.IsNone())
+	{
+		if (UPortalisQuestUiSubsystem* Ui = GetWorld()->GetSubsystem<UPortalisQuestUiSubsystem>(); Ui && Ui->OpenTalk(QuestNpcId, Unit->DisplayName))
+		{
+			return;
+		}
 	}
 	UPortalisHUDSubsystem* Hud = GetWorld()->GetSubsystem<UPortalisHUDSubsystem>();
 	if (Portal.IsValid())

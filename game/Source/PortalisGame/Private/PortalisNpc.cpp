@@ -7,6 +7,7 @@
 
 #include "Camera/PlayerCameraManager.h"
 #include "Components/TextRenderComponent.h"
+#include "Components/InstancedStaticMeshComponent.h"
 
 #include "Animation/AnimSequenceBase.h"
 #include "Components/CapsuleComponent.h"
@@ -90,10 +91,40 @@ APortalisNpc* APortalisNpc::SpawnAt(UWorld* World, FName InId, const FVector2D& 
 		return nullptr;
 	}
 	FVector L(Meters.X * 100.f, Meters.Y * 100.f, 0.f);
-	FHitResult Hit;
-	if (World->LineTraceSingleByChannel(Hit, L + FVector(0, 0, 60000.f), L - FVector(0, 0, 60000.f), ECC_WorldStatic))   // hohe Orte (Gletscher) mit abdecken
+	// Strahl von oben (hohe Orte mit abdecken); Baumkronen und andere Pflanzen-Instanzen überspringen, sonst steht die Figur im Baum
+	// Alle Flächen von oben nach unten sammeln, bis das Gelände kommt. Genommen wird das Gelände – außer es liegt knapp
+	// darüber (≤ 1,5 m) ein begehbarer Boden (Platz, Stufe, Plattform). Dächer, Baumkronen, Mauerkronen fallen so weg.
+	FCollisionQueryParams Q(SCENE_QUERY_STAT(PortalisNpcGround), false);
+	TArray<FVector> Above;
+	bool bTerrain = false;
+	for (int32 Try = 0; Try < 10; ++Try)
 	{
-		L = Hit.Location;
+		FHitResult Hit;
+		if (!World->LineTraceSingleByChannel(Hit, L + FVector(0, 0, 60000.f), L - FVector(0, 0, 60000.f), ECC_WorldStatic, Q) || !Hit.GetActor())
+		{
+			break;
+		}
+		static UClass* LandscapeClass = FindObject<UClass>(nullptr, TEXT("/Script/Landscape.LandscapeProxy"));   // ohne Modul-Abhängigkeit
+		if (LandscapeClass && Hit.GetActor()->IsA(LandscapeClass))
+		{
+			float Z = Hit.Location.Z;
+			for (const FVector& A : Above)
+			{
+				if (A.Z > Z && A.Z - Hit.Location.Z <= 60.f)
+				{
+					Z = A.Z;
+				}
+			}
+			L = FVector(L.X, L.Y, Z);
+			bTerrain = true;
+			break;
+		}
+		Above.Add(Hit.Location);
+		Q.AddIgnoredActor(Hit.GetActor());
+	}
+	if (!bTerrain && Above.Num() > 0)
+	{
+		L = Above[0];   // kein Gelände (z. B. Instanz): oberste Fläche wie bisher
 	}
 	const FTransform Xf(FRotator(0.f, Yaw, 0.f), L + FVector(0, 0, 92.f));
 	FActorSpawnParameters P;
@@ -223,11 +254,34 @@ void APortalisNpc::Tick(float DeltaSeconds)
 			{
 				Meshes.Add(Driver);
 			}
+			// Nur Haut färben, Kleidung bleibt (Thomas 01.12.: „keine Figuren als Cyborg, alle sollen etwas anhaben“).
+			// Erkannt am Namen des Materialplatzes bzw. Materials; ohne eigenes Aussehen (Puppe) wie bisher alles.
+			// („body“/„hand“ bewusst nicht: „lowerbody“ ist bei Twinblast die Hose, „teethandtongue“ enthält „hand“)
+			static const TCHAR* SkinWords[] = { TEXT("skin"), TEXT("head"), TEXT("face"), TEXT("haut"), TEXT("_arms") };
 			for (USkeletalMeshComponent* M : Meshes)
 			{
+				const TArray<FName> Slots = M->GetMaterialSlotNames();
 				for (int32 i = 0; i < M->GetNumMaterials(); ++i)
 				{
-					M->SetMaterial(i, MID);
+					FString Key = Slots.IsValidIndex(i) ? Slots[i].ToString() : FString();
+					if (const UMaterialInterface* Old = M->GetMaterial(i))
+					{
+						Key += TEXT(" ") + Old->GetName();
+					}
+					Key = Key.ToLower();
+					bool bSkin = !Look;
+					for (const TCHAR* W : SkinWords)
+					{
+						bSkin |= Key.Contains(W);
+					}
+					if (SkinChecks == 1)
+					{
+						UE_LOG(LogPortalis, Display, TEXT("[Figur] %s Platz %d: %s → %s"), *Id.ToString(), i, *Key, bSkin ? TEXT("Haut") : TEXT("Kleidung"));
+					}
+					if (bSkin)
+					{
+						M->SetMaterial(i, MID);
+					}
 				}
 			}
 		}

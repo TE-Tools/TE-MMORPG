@@ -67,11 +67,12 @@ public:
 	void OnMonsterKilled(APortalisMonster* Monster);
 	void GoToCamp(int32 Index);
 	FVector GetCampLocation(int32 Index) const { return CampLocation(Index); }
-	FText GetBannerText() const { return BannerText; }
+	/** Leer, sobald ausgeblendet – sonst bliebe der schwarze Schriftrand stehen (Thomas 01.12.: Meldungen verschwinden nicht). */
+	FText GetBannerText() const { return GetBannerAlpha() > 0.01f ? BannerText : FText::GetEmpty(); }
 	float GetBannerAlpha() const;
 
 	/** Rote Meldung oben in der Mitte (z. B. „Zu weit entfernt“). */
-	FText GetErrorText() const { return ErrorText; }
+	FText GetErrorText() const { return GetErrorAlpha() > 0.01f ? ErrorText : FText::GetEmpty(); }
 	float GetErrorAlpha() const;
 
 private:

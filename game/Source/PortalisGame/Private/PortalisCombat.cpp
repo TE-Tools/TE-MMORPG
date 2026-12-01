@@ -177,7 +177,7 @@ namespace
 			}
 		}));
 
-	TAutoConsoleVariable<bool> CVarDummies(TEXT("portalis.Uebungspuppen"), true, TEXT("Übungspuppen vor dem Spieler aufstellen"));
+	TAutoConsoleVariable<bool> CVarDummies(TEXT("portalis.Uebungspuppen"), false, TEXT("Übungspuppen und Banditen vor dem Spieler aufstellen (Thomas 01.12.: nicht in der Stadt – nur für Tests und die Tour)"));
 	const TCHAR* BarSection = TEXT("Portalis.Leiste");
 	// Effekte schon beim Start laden, damit sie beim ersten Einsatz sofort fertig sind
 	const TCHAR* PreloadEffects[] = {
@@ -667,7 +667,7 @@ float UPortalisCombatSubsystem::PlayMontage(AActor* Actor, const TCHAR* Path, fl
 void UPortalisCombatSubsystem::SpawnDummies(APawn* Pawn)
 {
 	bDummiesSpawned = true;
-	if (!CVarDummies.GetValueOnGameThread())
+	if (!CVarDummies.GetValueOnGameThread() && !FParse::Param(FCommandLine::Get(), TEXT("PortalisTour")))
 	{
 		return;
 	}

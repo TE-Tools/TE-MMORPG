@@ -87,6 +87,7 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		{TEXT("34_namensschilder_ziel"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 		{TEXT("35_ausruestung"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 		{TEXT("28_tor_frostkamm"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
+		{TEXT("37_dorfbewohner"), FVector(500, 300, 350), FRotator(-14, -115, 0), false, 10.0f},   // neue Figuren am Platz (PC 2)
 		{TEXT("36_hieb_a"), FVector(40, 260, 110), FRotator::ZeroRotator, true, 10.0f},   // Schwerthieb von der Seite (PC 2)
 		{TEXT("36_hieb_b"), FVector(40, 260, 110), FRotator::ZeroRotator, true, 10.0f},
 		{TEXT("36_hieb_c"), FVector(40, 260, 110), FRotator::ZeroRotator, true, 10.0f},

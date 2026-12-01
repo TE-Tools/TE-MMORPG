@@ -69,6 +69,8 @@ public:
 	void Setup(const FText& InName, const FText& InTitle, const TCHAR* InLookClass, bool bInFireSkin, const FPortalisPortalTarget& InTarget);
 	/** Weiteres Ziel – mit mehr als einem Ziel fragt die Magierin beim Ansprechen, wohin das Tor führen soll. */
 	void AddTarget(const FPortalisPortalTarget& InTarget) { Targets.Add(InTarget); }
+	/** Kennung aus content-data/npcs (z. B. elwine-sternhold): dann vergibt die Magierin auch Quests (P2-19, PC 2). */
+	FName QuestNpcId;
 	/** Tor zu einem Ziel öffnen (Index in der Zielliste); false, wenn schon eines offen ist. */
 	bool OpenPortal(int32 Index, APawn* Player);
 	const TArray<FPortalisPortalTarget>& GetTargets() const { return Targets; }

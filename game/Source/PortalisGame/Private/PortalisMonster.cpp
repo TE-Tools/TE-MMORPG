@@ -107,7 +107,7 @@ namespace
 		{
 			FPortalisMonsterType M = ByRule(TEXT("wildererin"), LOCTEXT("Wildererin", "Wildererin"), 2, 1.f, 1.f);
 			M.AttackInterval = 2.0f; M.AggroRadius = 1100.f; M.Roam = 13000.f;
-			M.LookClass = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Quinn.BP_Quinn_C"); // Echo ist die Spielfigur
+			M.LookClass = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C");   // bekleidet (Quinn ist die silberne Grundpuppe)
 			T.Add(M);
 		}
 		{
@@ -284,6 +284,33 @@ namespace
 			M.AttackInterval = 2.8f; M.AggroRadius = 650.f; M.Roam = 3500.f;
 			M.Scale = 1.4f; M.WalkSpeed = 90.f; M.RunSpeed = 300.f;
 			M.MaterialPath = FrostSkin; M.Glow = 3.f; M.CrackColor = FLinearColor(0.6f, 0.9f, 0.3f); M.SkinColor = FLinearColor(0.17f, 0.15f, 0.11f);
+			T.Add(M);
+		}
+		// --- Glutkessel: fehlende Quest-Gegner (Prolog Ezhari, Daten content-data/creatures; PC 2) ---
+		{
+			// funkenhaeher: krähengroße Vögel mit glühenden Federspitzen
+			FPortalisMonsterType M = ByRule(TEXT("funkenhaeher"), LOCTEXT("Funkenhaeher", "Funkenhäher"), 4, 0.8f, 0.9f);
+			M.AttackInterval = 1.7f; M.AggroRadius = 600.f; M.Roam = 5000.f; M.WalkSpeed = 100.f; M.RunSpeed = 360.f;
+			M.Animal = TEXT("Crow"); M.Scale = 1.4f;
+			M.LightIntensity = 500.f; M.CrackColor = FLinearColor(1.f, 0.45f, 0.08f);
+			T.Add(M);
+		}
+		{
+			// rauchpirscher: Schatten aus kaltem Rauch vom Riss am Lavasee – wo sie gehen, brennt das Feuer blau
+			FPortalisMonsterType M = ByRule(TEXT("rauchpirscher"), LOCTEXT("Rauchpirscher", "Rauchpirscher"), 6, 1.f, 1.05f);
+			M.AttackInterval = 1.9f; M.AggroRadius = 1100.f; M.Roam = 5000.f; M.Scale = 1.1f;
+			M.MaterialPath = TEXT("/Game/Portalis/Materialien/M_Portalis_Ezhari_Haut.M_Portalis_Ezhari_Haut");
+			M.Glow = 8.f; M.CrackColor = FLinearColor(0.25f, 0.45f, 1.f); M.SkinColor = FLinearColor(0.03f, 0.03f, 0.035f);
+			M.LightIntensity = 1200.f;
+			T.Add(M);
+		}
+		{
+			// erwachter-glutwaechter: große, uralte Glutwesen mit steinernen Bannringen vor der Erloschenen Pforte
+			FPortalisMonsterType M = ByRule(TEXT("erwachter-glutwaechter"), LOCTEXT("ErwGlutwaechter", "Erwachter Glutwächter"), 9, 1.6f, 1.1f);
+			M.AttackInterval = 3.0f; M.AggroRadius = 700.f; M.Roam = 3000.f; M.Scale = 1.6f; M.WalkSpeed = 90.f; M.RunSpeed = 300.f;
+			M.MaterialPath = TEXT("/Game/Portalis/Materialien/M_Portalis_Ezhari_Haut.M_Portalis_Ezhari_Haut");
+			M.Glow = 14.f; M.CrackColor = FLinearColor(1.f, 0.5f, 0.1f); M.SkinColor = FLinearColor(0.08f, 0.06f, 0.05f);
+			M.LightIntensity = 2500.f;
 			T.Add(M);
 		}
 		// --- Falkenrast/Graufichtenwald: weitere Arten aus content-data/creatures (Thomas 01.12.: „mehr Monster“) ---
@@ -626,6 +653,18 @@ bool APortalisMonster::MoveTowards(const FVector& Goal, float Speed, float Delta
 	const float Half = Capsule->GetScaledCapsuleHalfHeight();
 	if (GetWorld()->LineTraceSingleByChannel(Ground, Next + FVector(0, 0, Half + 60.f), Next - FVector(0, 0, Half + 300.f), ECC_WorldStatic, Q))
 	{
+		// Höchstens eine Stufe (≈ 55 cm × Größe) hinauf – höher ist eine Wand, Kiste oder ein Zaun: nicht hinauf- oder hindurchlaufen
+		const float Rise = (Ground.Location.Z + Half + 2.f) - Pos.Z;
+		if (Rise > 55.f * FMath::Max(1.f, Type->Scale))
+		{
+			if (State == EState::Roam)
+			{
+				SetState(EState::Wait);   // anderes Ziel suchen
+			}
+			const FRotator Face(0.f, Dir.Rotation().Yaw, 0.f);
+			SetActorRotation(FMath::RInterpTo(GetActorRotation(), Face, DeltaSeconds, 8.f));
+			return false;
+		}
 		Next.Z = Ground.Location.Z + Half + 2.f;
 	}
 	FHitResult Block;

@@ -124,6 +124,23 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			Natur.Image = TEXT("gruenschleier");
 			Natur.Rim = FLinearColor(0.5f, 0.95f, 0.45f);
 			Elwine->AddTarget(Natur);
+			Elwine->QuestNpcId = TEXT("elwine-sternhold");   // vergibt Quests (Prolog Aldren)
+		}
+		// Dorfbewohner und Leute vom Waldrand aus content-data/npcs, die Quests vergeben (Thomas 01.12.: „mehr verschiedene NPC“; PC 2)
+		{
+			const TCHAR* Quinn = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C");
+			const TCHAR* Echo = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C");
+			const TCHAR* Twinblast = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C");
+			const TCHAR* Kellan = TEXT("/Game/MetaHumans/Kellan/BP_Kellan.BP_Kellan_C");
+			UWorld* W = GetWorld();
+			const FVector2D S(Start.X / 100.f, Start.Y / 100.f);   // Dorfmitte am Startpunkt
+			APortalisNpc::SpawnAt(W, TEXT("rudger-falk"), S + FVector2D(3.f, -7.f), 120.f, Twinblast, EPortalisNpcSkin::Normal);     // Wache am Platz
+			APortalisNpc::SpawnAt(W, TEXT("hanne-grauhut"), S + FVector2D(-5.f, -8.f), 70.f, Echo, EPortalisNpcSkin::Normal);        // vor dem Gasthaus
+			APortalisNpc::SpawnAt(W, TEXT("fenna-lautwind"), S + FVector2D(-7.5f, -5.f), 30.f, Quinn, EPortalisNpcSkin::Normal);     // Spielfrau am Gasthaus
+			APortalisNpc::SpawnAt(W, TEXT("mira-holler"), S + FVector2D(5.5f, -10.f), 150.f, Quinn, EPortalisNpcSkin::Normal);          // Kräuterstand am Markt
+			APortalisNpc::SpawnAt(W, TEXT("merten-kolb"), FVector2D(300.f, -90.f), 120.f, Kellan, EPortalisNpcSkin::Normal);          // Kolbhof am Waldrand (Keiler)
+			APortalisNpc::SpawnAt(W, TEXT("ottmar-rehbein"), FVector2D(200.f, 60.f), 260.f, Twinblast, EPortalisNpcSkin::Normal);     // Fuhrhändler an der Straße
+			APortalisNpc::SpawnAt(W, TEXT("jorik-baumann"), FVector2D(-320.f, 330.f), 90.f, Echo, EPortalisNpcSkin::Normal);          // Außenposten am Wald
 		}
 		// Weitere Arten rund um Falkenrast (Thomas 01.12.: „mehr Monster“; PC 2) – Stufen steigen mit der Entfernung vom Dorf.
 		// Die Lager aus content-data/spawns (Zone graufichtenwald) liegen in einem größeren Plan als die gebaute Karte,
@@ -143,11 +160,11 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 		// Zahra Glutkreis, Kreismagierin – öffnet das Tor nach Falkenrast (Ezhari: Aschehaut mit Glut)
 		PortalNpc(Start + FVector(420.f, -380.f, 0.f), 180.f,
 			LOCTEXT("Zahra", "Zahra Glutkreis"), LOCTEXT("ZahraTitel", "Kreismagierin am Lavablick"),
-			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Quinn.BP_Quinn_C"), true,
+			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), true,
 			TEXT("Falkenrast"), LOCTEXT("Falkenrast", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.95f, 0.78f, 0.35f));
 		// Figuren aus content-data/npcs (Zone asharra/glutkessel) – Ezhari mit Aschehaut, Haldis ist Händlerin aus Aldren
 		{
-			const TCHAR* Quinn = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Quinn.BP_Quinn_C");
+			const TCHAR* Quinn = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C");
 			const TCHAR* Twinblast = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C");
 			UWorld* W = GetWorld();
 			APortalisNpc::SpawnAt(W, TEXT("herdmutter-sarekh"), FVector2D(0.f, 8.5f), -90.f, Quinn, EPortalisNpcSkin::Ezhari);        // am Herdstein
@@ -164,6 +181,10 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			Camp(TEXT("junger-glutling"), FVector2D(600.f, -100.f), 5, 1500.f);    // Schlackenfelder
 			Camp(TEXT("junger-glutling"), FVector2D(250.f, 200.f), 3, 900.f);      // Ascheebene vor der Ostrampe
 			Camp(TEXT("schlackenkriecher"), FVector2D(450.f, -500.f), 3, 1000.f);  // Obsidianbruch
+			// Quest-Gegner aus content-data/spawns (PC 2, Thomas 01.12.: „Quest-Monster in der Nähe der Quest“)
+			Camp(TEXT("funkenhaeher"), FVector2D(-550.f, 200.f), 7, 2500.f);             // Obsidianhain, St. 4
+			Camp(TEXT("rauchpirscher"), FVector2D(500.f, 450.f), 8, 2500.f);             // Ufer der Ahnen am Lavasee, St. 6
+			Camp(TEXT("erwachter-glutwaechter"), FVector2D(-500.f, 650.f), 5, 2000.f);   // vor der Erloschenen Pforte, St. 9
 		}
 	}
 	else if (Map.EndsWith(TEXT("Frostkamm")))
@@ -171,11 +192,11 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 		// Ylva Frostkreis, Kreismagierin der Galerie (P2-14, PC 2) – öffnet das Tor nach Falkenrast; steht am Markt unter der Galerie
 		PortalNpc(Start + FVector(3200.f, 1600.f, 0.f), 200.f,
 			LOCTEXT("Ylva", "Ylva Frostkreis"), LOCTEXT("YlvaTitel", "Kreismagierin der Galerie"),
-			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Quinn.BP_Quinn_C"), false,
+			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), false,
 			TEXT("Falkenrast"), LOCTEXT("FalkenrastF", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.55f, 0.82f, 1.f));
 		// Figuren aus content-data/npcs (Zone velmhir/frostkamm) – sprechen ihre Begrüßung und Gerüchte (PortalisNpc.cpp)
 		{
-			const TCHAR* Quinn = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Quinn.BP_Quinn_C");
+			const TCHAR* Quinn = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C");
 			const TCHAR* Twinblast = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C");
 			const TCHAR* Kellan = TEXT("/Game/MetaHumans/Kellan/BP_Kellan.BP_Kellan_C");
 			UWorld* W = GetWorld();
@@ -221,7 +242,7 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			TEXT("Falkenrast"), LOCTEXT("FalkenrastN", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.5f, 0.95f, 0.45f));
 		// Figuren aus content-data/npcs (Zone lethwyn/gruenschleier)
 		{
-			const TCHAR* Quinn = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Quinn.BP_Quinn_C");
+			const TCHAR* Quinn = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C");
 			const TCHAR* Twinblast = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C");
 			const TCHAR* Kellan = TEXT("/Game/MetaHumans/Kellan/BP_Kellan.BP_Kellan_C");
 			UWorld* W = GetWorld();
@@ -229,6 +250,8 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			APortalisNpc::SpawnAt(W, TEXT("kerron-pilzhand"), FVector2D(-22.f, 24.f), -60.f, Twinblast, EPortalisNpcSkin::Velthari);      // Heiler am Platz
 			APortalisNpc::SpawnAt(W, TEXT("aelin-moosweg"), FVector2D(-468.f, 12.f), 0.f, Quinn, EPortalisNpcSkin::Velthari);            // Lichtung der Blüten
 			APortalisNpc::SpawnAt(W, TEXT("brom-hollerbach"), FVector2D(806.f, 94.f), 180.f, Kellan, EPortalisNpcSkin::Normal);          // Händlerlichtung
+			APortalisNpc::SpawnAt(W, TEXT("faela-wasserlied"), FVector2D(285.f, 330.f), 60.f, Quinn, EPortalisNpcSkin::Velthari);        // unten am Wasserfall
+			APortalisNpc::SpawnAt(W, TEXT("sirwen-rankengang"), FVector2D(470.f, -440.f), 220.f, Quinn, EPortalisNpcSkin::Velthari);     // Rand des Moors
 		}
 		if (bMonsters)
 		{
