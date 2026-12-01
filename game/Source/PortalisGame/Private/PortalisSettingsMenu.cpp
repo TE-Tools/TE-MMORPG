@@ -1,4 +1,5 @@
 #include "PortalisSettingsMenu.h"
+#include "PortalisQuestUi.h"
 #include "PortalisLog.h"
 #include "PortalisCombat.h"
 #include "PortalisHUD.h"
@@ -346,6 +347,7 @@ void UPortalisSettingsMenuSubsystem::Tick(float DeltaTime)
 		{
 			UPortalisInventorySubsystem::SetOpen(false);
 		}
+		else if (!IsOpen() && UPortalisQuestUiSubsystem::CloseAny()) {}   // Questgespräch / Questbuch (P2-19, PC 2)
 		else if (!IsOpen() && UPortalisWindowsSubsystem::CloseAny())
 		{
 			// Abenteuerführer oder Charakterfenster geschlossen

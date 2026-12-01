@@ -7,6 +7,7 @@
 class UCapsuleComponent;
 class USkeletalMeshComponent;
 class UPortalisUnitComponent;
+class UTextRenderComponent;
 class APawn;
 
 /** Aussehen der Haut über der Figur: keines (Mensch), Rhimen (Eis mit leuchtenden Silberlinien), Velthari (Rinde und Moos). */
@@ -35,10 +36,14 @@ public:
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UCapsuleComponent> Capsule;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<USkeletalMeshComponent> Driver;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UPortalisUnitComponent> Unit;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UTextRenderComponent> Marker;   // „!“ / „?“ über dem Kopf (Questsystem)
 
 private:
 	void LoadTexts();
 	void OnInteract(UPortalisUnitComponent* Who, APawn* Player);
+	void UpdateMarker();
+	float MarkerTimer = 0.f;
+	int32 LastMarker = -1;
 
 	FName Id;
 	const TCHAR* LookClass = nullptr;

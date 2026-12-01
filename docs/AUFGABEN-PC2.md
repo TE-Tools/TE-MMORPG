@@ -87,7 +87,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-23 | **Frostkamm wird Windkamm** (E51, Thomas 01.12.: Luft statt Frost) – Hochgebirge des Luftvolks: Wind, schwebende Felsen, Hängebrücken, Windräder | fertig – PC2 (siehe Rückmeldung) |
 | P2-24 | **Wasserwelt „Gezeitenbucht“ mit Maelis** (E52, fünftes Volk Nerai) – Küste, Brandung, Pfahlstadt auf Riffen | offen – nach P2-23 |
 | P2-25 | **Backend: Vor- und Nachname** (Thomas, 01.12.) – `characters` mit `first_name`/`last_name` (je `^[A-ZÄÖÜ][a-zäöüß]{1,15}$`), ganzer Name eindeutig (ohne Groß/Klein), `POST /characters` nimmt beide; Völker `nerai` (vorbereitet) und `rhimen` = Aeren beachten. Das Spiel-Menü (PC 1, `PortalisCharacters.cpp`) prüft schon genauso | offen – klein, nebenbei |
-| P2-19 | **Questsystem im Spiel** – Figuren vergeben Quests aus `content-data/quests/`, Questbuch, Verfolger am Rand, Belohnung | offen – danach |
+| P2-19 | **Questsystem im Spiel** – Figuren vergeben Quests aus `content-data/quests/`, Questbuch, Verfolger am Rand, Belohnung | erster Stand fertig – PC2 (siehe Rückmeldung) |
 | P2-20 | **NEU: Vier Skillungen für jeden Charakter** (E65/E66) – Tank, Nahkampf, Fernkampf, Heiler mit je 8 Fähigkeiten, Wechsel, Volks-Effekte, Animationen | offen – nach P2-19 |
 | P2-21 | **Tiermodelle und Figuren-Teile suchen** (Tiere, dazu Rüstungen/Haare/Gewänder für die fünf Völker nach E53) – nur kostenlos, Vorschlagsliste für Thomas | in Arbeit – PC2 (Tiere eingebaut, siehe Fragen an PC 1) |
 | P2-22 | Kleinkram: Tour-Kamera G1/F1/N1 steckt in der Figur, `engine-finden.ps1` ohne Laufwerk D: | offen – nebenbei |
@@ -544,6 +544,15 @@ Erwartet:
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
+
+**P2-19 (Questsystem, erster spielbarer Stand, 01.12.):** Neue Dateien `PortalisQuests.h/.cpp` (Daten/Zustand, GameInstance) und `PortalisQuestUi.h/.cpp` (Oberfläche, Welt). Bilder `docs/bilder/p2-19-*.jpg`, Tour `-PortalisTourNur=FQ` im Frostkamm (FQ0 Zeichen, FQ1 Angebot, FQ2 Verfolger, FQ3 Questbuch, FQ4 Abgabe, FQ5 Abschluss).
+- **Für viele Quests gebaut (E54):** einmal laden, Index nach Geber, Abgabe, Gegnerart, Gegenstand, Gesprächspartner – Ereignisse suchen nie alle 278 Quests durch. Zielarten sind eine offene Liste; `herstellen`, `dungeon-betreten`, `teleportieren` halten eine Quest vorerst nicht auf (Systeme fehlen noch).
+- **Ablauf:** Figur ansprechen → Fenster mit ihren Quests („!“ verfügbar, „?“ abgeben) → Text + Ziele + Belohnung → „Annehmen“/„Abschließen“. Über dem Kopf gelbes „!“ bzw. „?“ (`APortalisNpc`). Angeboten wird bis 2 Stufen über der eigenen, Voraussetzungen (`prerequisites`, `prerequisitesAny`, `exclusiveWith`) werden geprüft.
+- **Ziele:** `toeten` über eine Zeile in `OnMonsterKilled` (Kennung `soeldner` zählt als `graufichtenwolf`), `sprechen` beim Ansprechen, `erreichen` alle 0,5 s gegen die Orte der Gebietskarten-JSONs + ein paar Questorte im Code (Halle, Galerie, Lager der Fremden, Furten …), `sammeln`/`abgeben` zählt live die Taschen und nimmt beim Abschluss die Gegenstände. Questbeute läuft über dein `IsQuestActive`.
+- **Anzeige:** Verfolger rechts (unter der Minikarten-Stelle, 300 px von oben), Questbuch auf **L** (und L-Knopf der Mikroleiste über `QuestLogToggle`), Verfolgen an/aus (Höchstzahl `portalis.QuestsVerfolgen`, Standard 5), Abbrechen. Kurze Meldungen oben („Schneewolf besiegt: 3/6“). **Esc**: eine Zeile in `PortalisSettingsMenu.cpp` (vor `UPortalisWindowsSubsystem::CloseAny`).
+- **Speichern** je Charakter in `GameUserSettings.ini` unter `Section()`: `Quests=id:verfolgt:fortschritt;…`, `QuestsFertig=id,…`.
+- **Testbefehle:** `portalis.Quest annehmen|fertig|abbrechen <id>`, `portalis.Quest toeten <art> [n]`, `portalis.Quest sprechen <figur>`, `portalis.Quest liste`, `portalis.QuestTest 1–5`.
+- **Noch offen:** Ziele in der Welt hervorheben (Umriss, „3/8“) und Kreise auf der Gebietskarte – dafür brauche ich einen Anschluss in deiner Karte (`PortalisHUD.cpp`), z. B. eine Liste von Punkten, die du zeichnest. Die Oberfläche ist in den Farben deiner Fenster gebaut; wenn du sie umgestaltest (Thomas: „zu dunkel, Portalis bunt“), gern auch meine drei Bausteine.
 
 **Test T-2 (Commit b9ab266, getestet auf PC 2 am 01.12.):** Gebaut ohne Fehler, Tour 35.
 - ok: 14 Plätze, **Rekrutenpanzer (Brust)** und **Beschlagene Hofstiefel (Füße)** angelegt, Werte-Summe „Rüstung 93 · Ausdauer 3 · Stärke 1“, Taschen mit Qualitätsrahmen.
