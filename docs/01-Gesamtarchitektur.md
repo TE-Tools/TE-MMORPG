@@ -195,7 +195,7 @@ Das Spiel erzählt vom ersten bis zum letzten Level eine durchgehende Geschichte
 
 ## Leitplanken aus der Planung vom 01.12.2026
 
-Quelle: [planung/PLANUNG-2026-12-01.md](planung/PLANUNG-2026-12-01.md), dazu die Entscheidungen E54 und E55.
+Quelle: [planung/PLANUNG-2026-12-01.md](planung/PLANUNG-2026-12-01.md) und [planung/PLANUNG-2026-12-01-TEIL2.md](planung/PLANUNG-2026-12-01-TEIL2.md), dazu die Entscheidungen E54–E61.
 Diese Punkte gelten **ab sofort für jede neue Technik**, auch wenn das Spielsystem selbst erst später gebaut wird.
 Wer etwas baut, das einen dieser Punkte berührt, richtet es gleich so aus, damit später nichts umgebaut werden muss.
 
@@ -247,6 +247,32 @@ Wer etwas baut, das einen dieser Punkte berührt, richtet es gleich so aus, dami
 ### 8. Homepage-Aufnahmen
 - Bilder und kurze Videos für die Homepage gibt es **nur auf Anfrage von Thomas**. Dafür gibt es die Werkzeuge in `tools/film/`. Es gibt keine automatische oder wiederkehrende Aufnahme.
 
+### 9. Gilden-Nachbarschaft und Gilden-Dungeon (E56, E57)
+- **Zwei eigene Instanz-Arten** je Gilde: `zones.kind = guild_neighborhood` (dauerhaft, eine je Gilde) und `guild_dungeon` (aus einem Entwurf erzeugt, Gruppe betritt eine frische Kopie). Beide startet der Zonenserver nur bei Bedarf und beendet sie, wenn niemand mehr drin ist.
+- **Nachbarschaft:** Gelände und Gebäude kommen aus **festen Bauplätzen** mit vorgefertigten Gebäuden (kein freies Bauen, damit Leistung und Kollision beherrschbar bleiben). Das Thema (fünf Höfe) ist ein Satz Materialien und Gebäude-Varianten, deshalb ist ein Wechsel einfach.
+- **Gilden-Dungeon als Daten:** Der Entwurf ist ein Raster aus Bausteinen (Raum, Gang, Treppe, Tor) mit Thema, Gegnergruppen aus der Monsterbibliothek (`content-data/creatures/`) und einem Boss aus der Liste der 3–4 Gildenbosse. Er wird als JSON gespeichert.
+  - **Der Server prüft jeden Entwurf:** Größe, Anzahl Gegner, Wege vom Eingang zum Boss, Schwierigkeit.
+  - Nur vorhandene Mechaniken lassen sich auswählen und einstellen.
+- **Vorschläge und Freigabe:** Mitglieder reichen Entwürfe ein (`guild_dungeon_drafts`). Rang mit Recht „Dungeon verwalten“ setzt einen aktiv (Grenze 1, als Einstellung erweiterbar).
+- **Öffentlich/privat** je Ziel getrennt. **Suche über Gildennamen** über einen Index im Backend.
+- **Schutz:** Namen und Texte durchlaufen denselben Filter wie Charakternamen. Gemeldete Entwürfe können Spielleiter sperren (`audit_log`).
+
+### 10. Stufenanpassung und Stufen-Raids (E58)
+- **Nur nach unten:** Beim Betreten einer Instanz mit Stufengrenze rechnet der Server Werte und Gegenstandsstufe auf die Grenze herunter. Fähigkeiten über der Grenze werden gesperrt.
+- Die echten Werte bleiben gespeichert, die Anpassung ist nur ein Zustand der Instanz.
+- Die Stufengrenze ist ein **Datenfeld der Zone/des Dungeons** (`levelCap`, `minLevel`). Die beiden Stufen-Raids sind damit reine Daten.
+
+### 11. Launcher und Updates (E60)
+- **Eigenes kleines Programm.** Login gegen das Backend (`/auth`), danach startet es das Spiel mit einem **kurzlebigen Spiel-Ticket** (kein Passwort an das Spiel). Das Spiel öffnet direkt das Charaktermenü.
+- **Updates über ein Verzeichnis (Manifest)** aller Dateien mit Prüfsumme. Geladen werden nur Dateien mit anderer Prüfsumme, also nur geänderte Dateien. Spielinhalte in mehrere kleine Pakete (Chunks) aufteilen, damit ein kleines Update auch klein bleibt.
+- **Ablage bei 0 € Budget:** zuerst GitHub Releases. Vor dem ersten Einsatz mit Thomas klären.
+- **News** als Daten (JSON), gepflegt von den Entwicklern, angezeigt in Launcher und Homepage.
+
+### 12. Heilen und Gruppenfenster (E61)
+- **Fähigkeiten haben ein Zielverhalten:** aktuelles Ziel, Maus-Ziel (Mouseover), Ziel per Klick ins Gruppenfenster, Bodenfläche (Heilkreis).
+- **Gruppenfenster sind klickbar.** Ein Klick wirkt die eingestellte Fähigkeit auf das Mitglied.
+- **Schwächungen tragen eine Art** (Gift, Fluch, Magie …). Dispellen entfernt passende Arten, das Gruppenfenster zeigt sie farbig.
+
 ## Grobes Datenbankmodell (erster Entwurf)
 
 | Tabelle | Inhalt |
@@ -273,3 +299,6 @@ Wer etwas baut, das einen dieser Punkte berührt, richtet es gleich so aus, dami
 | `daily_quest_state` | angenommene/erledigte Alltagsaufträge mit Zeitfenster |
 | `pet_collection` | gesammelte Pets |
 | `ui_layout` | Fensterlage und Anzeige-Einstellungen je Spieler (E49) |
+| `guild_neighborhoods`, `guild_buildings` | Nachbarschaft je Gilde: Thema, öffentlich/privat, Gebäude auf Bauplätzen (E56) |
+| `guild_dungeons`, `guild_dungeon_drafts` | Gilden-Dungeon-Entwürfe (JSON), Vorschläge der Mitglieder, aktiver Dungeon, öffentlich/privat (E57) |
+| `launcher_news` | News, Patchnotes, Wartungen, Events für Launcher und Homepage (E60) |

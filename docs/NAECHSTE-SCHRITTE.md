@@ -17,6 +17,11 @@ die Glutkessel-Häuser sind noch einfache Formen; Dampf über den Quellen fehlt 
 **Weltkarte auf M**, **Charakterauswahl beim Start** (Erde-Kriegerin Ilka, Feuer-Glutruferin Zerah; Frost/Natur vorbereitet; `PortalisCharacters.cpp`, `PortalisCharacterSelect.cpp`),
 **Glutruferin** (Fernkampf: Lichtschlag, Glutwort, Lichtlanze, Strahl des Urteils, Zauberleiste, Funken, Mana; `PortalisFireCombat.cpp`).
 
+**Offen für PC 1 (Planung Teil 2, E56–E61):**
+- **Regelvorschlag für Gilden-Nachbarschaft und Gilden-Dungeon** an Thomas: Bauplätze/Gebäude, Baukasten-Größe, Grenzen, Rechte, Veröffentlichung, Schutz, Belohnungen.
+- **Launcher** (Login, Updates nur geänderter Dateien, News): Ort für Updates bei 0 € mit Thomas klären.
+- **Gruppengröße der Element-Rätsel klären:** ChatGPT sagt vier, unsere Dungeons sind für fünf.
+
 **Für später vorgemerkt (Thomas, 01.12.: „festhalten“):**
 - **Türen und betretbare Häuser (E25):**
   - **Bedienung:** Türen öffnen sich mit **Rechtsklick**, wie das Ansprechen von Figuren. Keine eigene Taste, denn E und Q sind seitliches Laufen (E38).

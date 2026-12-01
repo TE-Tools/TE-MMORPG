@@ -72,6 +72,15 @@ Wortlaut: `docs/planung/PLANUNG-2026-12-01.md`, technische Leitplanken: `docs/01
 - **Ausrüstung:** Feld `appearance` (Aussehen-Kennung) für Transmog vorsehen; **Pets** als eigene Daten (`content-data/pets/`).
 - Langfristig **tausende Quests**: Nebenquests je Gebiet ausbauen, die Hauptquestreihe durchgängig halten.
 
+## D-5 Planung Teil 2 (E56–E61, Thomas 01.12.)
+
+Wortlaut und Sortierung: `docs/planung/PLANUNG-2026-12-01-TEIL2.md`.
+- **KLASSEN.md / `classes/`:** **Magier** als eigene Fernkampf-Klasse. Die bisherigen Priester-Fernkampf-Fähigkeiten (Lichtschlag, Splitterwort, Lichtlanze, Strahl des Urteils) wandern zum Magier, der Priester bleibt Heiler. Je Element vier Rollen: Tank, Heiler, Nahkampf, Magier (E47, E59). Feuer-Magier = Glutrufer.
+- **Heiler (E61):** Fähigkeiten mit Zielverhalten (Ziel, Mouseover, Gruppenfenster, Heilkreis am Boden), Schwächungen mit Art (Gift, Fluch, Magie …) und Dispell-Fähigkeiten.
+- **GILDE.md:** Gildenstufe 3 schaltet die **Nachbarschaft mit Gildenhalle** frei (statt Halle in einer Stadt). Die Gildenpforte ist das Portal mit den Zielen Nachbarschaft und Gilden-Dungeon. Dazu fünf Themen, Besuch und Suche nach Gildennamen sowie der Abschnitt Gilden-Dungeon (E56, E57). Die genauen Regeln schlägt PC 1 vor, bitte nicht selbst festlegen.
+- **Stufen-Raids (E58):** Raid Stufe 20 (Teilnahme 10–20) und Raid Stufe 30 (10–30) in `dungeons/` mit `levelCap`/`minLevel`, Stufenanpassung nur nach unten.
+- **STORY.md:** Hohe Mark ist das erste **gemeinsame** Gebiet nach den fünf Prologen. ChatGPT hielt sie für ein Startgebiet, das bitte klar formulieren.
+
 ## Rückmeldungen
 
 _(Daten-KI: je erledigter Aufgabe zwei, drei Sätze und der Commit)_

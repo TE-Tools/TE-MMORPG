@@ -172,7 +172,7 @@ namespace PortalisCharacters
 		static const TArray<FPortalisClassDef> List = {
 			Class(TEXT("krieger"), LOCTEXT("KriegerinF", "Kriegerin"), LOCTEXT("KriegerM", "Krieger"), LOCTEXT("Nahkampf", "Nahkampf"),
 				LOCTEXT("DescKrieger", "Kämpft mit Schwert und Schild in vorderster Reihe. Baut im Kampf Wut auf und stürmt auf Gegner zu.")),
-			Class(TEXT("glutrufer"), LOCTEXT("GlutruferinF", "Glutruferin"), LOCTEXT("GlutruferM", "Glutrufer"), LOCTEXT("Fernkampf", "Fernkampf"),
+			Class(TEXT("glutrufer"), LOCTEXT("GlutruferinF", "Glutruferin"), LOCTEXT("GlutruferM", "Glutrufer"), LOCTEXT("Fernkampf", "Magier · Fernkampf"),   // E59: Feuer-Magier
 				LOCTEXT("DescGlutrufer", "Schleudert Feuer aus der Ferne. Sammelt Funken und entlädt sie im Strahl des Urteils.")),
 			Class(TEXT("frostklinge"), LOCTEXT("SturmklingeF", "Sturmklinge"), LOCTEXT("SturmklingeM", "Sturmklinge"), LOCTEXT("NahkampfS", "Nahkampf"),
 				LOCTEXT("DescSturm", "Schnell und beweglich, mit Windstößen, die Gegner zurückwerfen. (Eigene Fähigkeiten in Arbeit)")),

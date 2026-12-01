@@ -186,6 +186,13 @@ Die Daten sind fertig (278 Quests in `content-data/quests/`, Ziele `toeten`, `er
 - Prüfen per Tour/Testschalter (z. B. `-PortalisQuestTest`: Quest annehmen, Ziele per Konsole erfüllen, abgeben), Bilder `docs/bilder/p2-19-*.png`. In kleinen Schritten pushen.
 
 ### P2-20 Klassen für Rhuna (Sturmklinge, E51) und Lyth (Wurzelheilerin)
+**Neu (E59, E61, Leitplanke 12):**
+- Fernkampf ist jetzt die eigene Klasse **Magier**, der Priester ist nur noch Heiler. Für die Wurzelheilerin bitte gleich die Heiler-Werkzeuge vorsehen:
+  - Klickheilung über das Spielerfenster (später Gruppenfenster)
+  - Mouseover-Heilung
+  - ein Dispell gegen eine Schwächung
+  - ein Heilkreis am Boden
+- Im Einzelspieler-Prototyp reicht: Heilen wirkt auf das Maus-Ziel, sonst auf das gewählte freundliche Ziel, sonst auf sich selbst.
 Vorbild ist die Glutruferin (`PortalisFireCombat.cpp`, PC 1): eigene Datei je Klasse, Aufruf aus `UseSlot`/`Tick`. Es gibt in den Daten nur `classes/krieger.json` und `priester.json` – die Elemente sind Spielarten davon:
 - **Sturmklinge** (statt Frostklinge, E51) = Krieger-Fähigkeiten **in Windgestalt**: schnell und beweglich, Windstöße statt Steinsplitter (hell, weiß-türkis, Staub und Blätter wirbeln). Dazu **Rückstoß** (Windstoß wirft Gegner 3 m zurück) und ein **Sprung nach vorn** statt Ansturm. Neue Datei `PortalisAirCombat.cpp`; Kennung bleibt vorerst `frostklinge`/`rhimen`, bis die Daten umgestellt sind (siehe P2-23).
 - **Wurzelheilerin** = Priester **in Naturgestalt**: ein Heilzauber (`linderndes-licht` → „Wurzelgabe“), eine Heilung über Zeit (`erneuerung`), ein Schutz (`lichtschild` → „Rindenhaut“), ein Schadenszauber zum Questen (`lichtschlag` → „Dornenschuss“). Heilt sich selbst, wenn kein freundliches Ziel gewählt ist. Neue Datei `PortalisNatureCombat.cpp`.
