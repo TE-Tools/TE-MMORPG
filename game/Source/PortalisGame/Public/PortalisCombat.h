@@ -139,7 +139,39 @@ public:
 	int32 GetSparks() const { return Sparks; }
 	bool IsCaster() const { return bCaster; }
 	void SetSparksForTest(int32 V) { Sparks = FMath::Clamp(V, 0, 5); }   // portalis.Funken
+
+	// Heiler (PortalisHealing.cpp; Thomas, 01.12.: „Heilzauber einbauen, Heilring, Klickzauber über das Interface“)
+	/** Fähigkeit direkt auf eine Einheit wirken (Klickzauber im Gruppenfenster). */
+	bool CastOn(FName AbilityId, UPortalisUnitComponent* On);
+	static bool IsHealAbility(FName Id);
+	const FPortalisAbility* FindAbility(FName Id) const { return Abilities.Find(Id); }
+	/** Heilfähigkeiten der aktiven Skillung (für das Klickzauber-Fenster). */
+	TArray<FName> GetHealAbilities() const;
+	/** Klickzauber: Maus-Kombination („Links“, „Umschalt+Rechts“ …) → Fähigkeit; „ziel“ = nur anvisieren, leer = nichts. */
+	static const TArray<FString>& ClickCombos();
+	static FText ClickComboName(const FString& Combo);
+	FName GetClickBinding(const FString& Combo) const;
+	void SetClickBinding(const FString& Combo, FName Ability);
+	/** Klick auf eine Einheit im Gruppenfenster: zugewiesenen Zauber wirken oder anvisieren. */
+	void HandleUnitClick(UPortalisUnitComponent* Unit, const FKey& Button, bool bShift, bool bCtrl);
+	static FString ComboOf(const FKey& Button, bool bShift, bool bCtrl);
 private:
+	bool UseHealAbility(const FPortalisAbility& A, UPortalisUnitComponent* Explicit);
+	void FinishHealCast();
+	void UpdateHealing(float DeltaTime);
+	void Heal(UPortalisUnitComponent* U, float Amount);
+	UPortalisUnitComponent* HealTarget(UPortalisUnitComponent* Explicit) const;
+	void LoadClickBindings();
+	void SaveClickBindings();
+	struct FHot { TWeakObjectPtr<UPortalisUnitComponent> Target; double NextTick = 0.0; int32 TicksLeft = 0; float Amount = 0.f; };
+	struct FHealZone { FVector Center; double Until = 0.0; double NextTick = 0.0; float Amount = 0.f; TWeakObjectPtr<AActor> Visual; };
+	struct FBlessing { TWeakObjectPtr<UPortalisUnitComponent> Unit; double Until = 0.0; };
+	TArray<FHot> Hots;
+	TArray<FHealZone> HealZones;
+	TArray<FBlessing> Blessings;
+	double FloodUntil = 0.0;          // Lichtflut: Heilungen +25 %, Kosten −25 %
+	TMap<FString, FName> ClickBindings;
+	bool bClickBindingsLoaded = false;
 
 	void DoFelsenhieb();
 	void DoAnsturm();

@@ -63,6 +63,20 @@ void UPortalisUnitComponent::ApplyDamage(float Amount, bool bCritical)
 	{
 		return;
 	}
+	if (Amount > 0.f && Absorb > 0.f)
+	{
+		// Lichtschild fängt Schaden ab, solange er hält
+		if (UnitNow(this) < AbsorbUntil)
+		{
+			const float Taken = FMath::Min(Absorb, Amount);
+			Absorb -= Taken;
+			Amount -= Taken;
+		}
+		else
+		{
+			Absorb = 0.f;
+		}
+	}
 	Health = FMath::Clamp(Health - Amount, bTrainingDummy ? 1.f : 0.f, MaxHealth);
 	LastCombatTime = UnitNow(this);
 	OnDamage.Broadcast(this, Amount, bCritical);

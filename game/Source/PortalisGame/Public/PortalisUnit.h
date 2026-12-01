@@ -46,6 +46,8 @@ public:
 	float HeightCm = 190.f;           // für Namensschild und Kampfzahlen
 
 	double StunnedUntil = 0.0;
+	float Absorb = 0.f;               // Schild (Lichtschild): fängt so viel Schaden ab
+	double AbsorbUntil = 0.0;
 	double SlowedUntil = 0.0;
 	double LastCombatTime = -1000.0;
 

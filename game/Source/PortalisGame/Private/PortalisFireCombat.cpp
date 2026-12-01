@@ -177,6 +177,11 @@ bool UPortalisCombatSubsystem::UseFireAbility(const FPortalisAbility& A)
 
 void UPortalisCombatSubsystem::FinishCast()
 {
+	if (IsHealAbility(CastId))
+	{
+		FinishHealCast();   // PortalisHealing.cpp
+		return;
+	}
 	bCasting = false;
 	UPortalisUnitComponent* P = PlayerUnit.Get();
 	UPortalisUnitComponent* Tgt = CastTarget.Get();

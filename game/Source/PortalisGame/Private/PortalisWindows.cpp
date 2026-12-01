@@ -132,6 +132,8 @@ namespace
 		return FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../content-data") / Sub);
 	}
 
+	FAutoConsoleCommandWithWorldAndArgs CmdClickCast(TEXT("portalis.Klickzauber"), TEXT("Fenster Klickzauber öffnen/schließen (Maustasten → Heilzauber im Gruppenfenster)"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>&, UWorld* World) { UPortalisWindowsSubsystem::ToggleClickCast(World); }));
 	FAutoConsoleCommand CmdChar(TEXT("portalis.Charakterfenster"), TEXT("Charakterfenster öffnen/schließen (wie Taste C)"),
 		FConsoleCommandDelegate::CreateLambda([]() { UPortalisWindowsSubsystem::SetCharacterOpen(!UPortalisWindowsSubsystem::IsCharacterOpen()); }));
 	FAutoConsoleCommandWithWorldAndArgs CmdGuide(TEXT("portalis.Fuehrer"), TEXT("Abenteuerführer öffnen/schließen (wie Taste J); portalis.Fuehrer 0|1|2 öffnet Dungeons|Geschichte|Begleiter"),
@@ -153,8 +155,11 @@ bool UPortalisWindowsSubsystem::ShouldCreateSubsystem(UObject* Outer) const
 	return World && World->IsGameWorld() && Super::ShouldCreateSubsystem(Outer);
 }
 
+bool UPortalisWindowsSubsystem::bClickCastOpen = false;
+
 bool UPortalisWindowsSubsystem::CloseAny()
 {
+	if (bClickCastOpen) { bClickCastOpen = false; return true; }
 	if (bVendorOpen) { bVendorOpen = false; return true; }
 	if (bGuideOpen) { bGuideOpen = false; return true; }
 	if (bCharacterOpen) { bCharacterOpen = false; return true; }
@@ -178,7 +183,9 @@ void UPortalisWindowsSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Center).Padding(0, 0, 300, 60)[ BuildVendor() ]
 		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(0, 0, 18, 16)[ BuildMicroBar() ]
 		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(30, 150, 0, 0)[ BuildCharacter() ]
-		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)[ BuildGuide() ];
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)[ BuildGuide() ]
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)[ BuildClickCast() ];
+	bClickCastOpen = false;
 	Viewport->AddViewportWidgetContent(Root.ToSharedRef(), 20);
 }
 
@@ -196,6 +203,108 @@ void UPortalisWindowsSubsystem::Deinitialize()
 	}
 	Root.Reset();
 	Super::Deinitialize();
+}
+
+// ---------------------------------------------------------------------------------------------
+// Klickzauber
+// ---------------------------------------------------------------------------------------------
+
+void UPortalisWindowsSubsystem::ToggleClickCast(UWorld* World)
+{
+	UPortalisWindowsSubsystem* S = World ? World->GetSubsystem<UPortalisWindowsSubsystem>() : nullptr;
+	bClickCastOpen = !bClickCastOpen;
+	if (bClickCastOpen && S)
+	{
+		S->RebuildClickCast();
+	}
+}
+
+TSharedRef<SWidget> UPortalisWindowsSubsystem::BuildClickCast()
+{
+	return SNew(SBox).WidthOverride(760.f)
+		.Visibility_Lambda([]() { return bClickCastOpen ? EVisibility::Visible : EVisibility::Collapsed; })
+		[
+			Window(LOCTEXT("KlickTitel", "Klickzauber"), LOCTEXT("KlickTaste", "Esc: schließen"), []() { bClickCastOpen = false; },
+				SAssignNew(ClickCastBody, SBox))
+		];
+}
+
+void UPortalisWindowsSubsystem::RebuildClickCast()
+{
+	UPortalisCombatSubsystem* C = GetWorld() ? GetWorld()->GetSubsystem<UPortalisCombatSubsystem>() : nullptr;
+	if (!ClickCastBody.IsValid() || !C)
+	{
+		return;
+	}
+	TWeakObjectPtr<UPortalisWindowsSubsystem> Weak(this);
+	const TArray<FName> Heals = C->GetHealAbilities();
+	TSharedRef<SVerticalBox> Box = SNew(SVerticalBox);
+	Box->AddSlot().AutoHeight().Padding(0, 0, 0, 10)
+	[
+		Txt(LOCTEXT("KlickInfo", "Klicke im Gruppenfenster mit der Maus auf ein Mitglied – der Zauber wirkt sofort auf es, ohne es erst anzuvisieren. "
+			"Hier legst du fest, welcher Zauber auf welcher Maustaste liegt. Ohne Gruppe zeigt das Gruppenfenster dich selbst."), 11, Light, false)
+	];
+	if (Heals.Num() == 0)
+	{
+		Box->AddSlot().AutoHeight()[ Txt(LOCTEXT("KlickNurHeiler", "Klickzauber gibt es für die Heiler-Skillung. Wechsle zu einem Heiler, um sie zu belegen."), 12, Dim, false) ];
+	}
+	for (const FString& Combo : UPortalisCombatSubsystem::ClickCombos())
+	{
+		const FName Bound = C->GetClickBinding(Combo);
+		TSharedRef<SHorizontalBox> Options = SNew(SHorizontalBox);
+		auto Choice = [Weak, Combo](FName Id, TSharedRef<SWidget> Face, const FText& Tip, bool bSel)
+		{
+			return SNew(SBox).WidthOverride(42.f).HeightOverride(42.f).ToolTipText(Tip)
+				[
+					SNew(SButton).ButtonStyle(FCoreStyle::Get(), "NoBorder").ContentPadding(0.f)
+					.OnClicked_Lambda([Weak, Combo, Id]()
+					{
+						if (Weak.IsValid())
+						{
+							if (UPortalisCombatSubsystem* CC = Weak->GetWorld()->GetSubsystem<UPortalisCombatSubsystem>()) { CC->SetClickBinding(Combo, Id); }
+							Weak->RebuildClickCast();
+						}
+						return FReply::Handled();
+					})
+					[
+						SNew(SBorder).Padding(2.f)
+						.BorderImage(bSel ? Round(FLinearColor(1.f, 0.82f, 0.35f, 0.6f), 7.f, Gold, 2.5f) : Round(FLinearColor(0.157f, 0.122f, 0.086f, 0.7f), 7.f, Edge, 1.f))
+						[ Face ]
+					]
+				];
+		};
+		Options->AddSlot().AutoWidth().Padding(0, 0, 4, 0)
+		[ Choice(NAME_None, SNew(SBox).HAlign(HAlign_Center).VAlign(VAlign_Center)[ Txt(FText::FromString(TEXT("–")), 16, Dim) ], LOCTEXT("KlickNichts", "Nichts"), Bound.IsNone()) ];
+		Options->AddSlot().AutoWidth().Padding(0, 0, 10, 0)
+		[ Choice(TEXT("ziel"), SNew(SBox).HAlign(HAlign_Center).VAlign(VAlign_Center)[ Txt(FText::FromString(TEXT("◎")), 18, Light) ], LOCTEXT("KlickZiel", "Als Ziel wählen"), Bound == TEXT("ziel")) ];
+		for (const FName& Id : Heals)
+		{
+			const FPortalisAbility* A = C->FindAbility(Id);
+			if (!A) { continue; }
+			TSharedRef<SWidget> Face = A->Icon.IsValid()
+				? StaticCastSharedRef<SWidget>(SNew(SImage).Image(A->Icon.Get()))
+				: StaticCastSharedRef<SWidget>(SNew(SBox).HAlign(HAlign_Center).VAlign(VAlign_Center)[ Txt(FText::FromString(A->Glyph), 14, Light) ]);
+			const FText Tip = A->Effects.IsEmpty() ? A->Name : FText::Format(LOCTEXT("KlickTip", "{0}\n{1}"), A->Name, A->Effects);
+			Options->AddSlot().AutoWidth().Padding(0, 0, 4, 0)[ Choice(Id, Face, Tip, Bound == Id) ];
+		}
+		const FPortalisAbility* BoundA = C->FindAbility(Bound);
+		const FText Current = Bound == TEXT("ziel") ? LOCTEXT("KlickZielKurz", "Ziel wählen") : (BoundA ? BoundA->Name : LOCTEXT("KlickLeer", "–"));
+		Box->AddSlot().AutoHeight().Padding(0, 4)
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+			[
+				SNew(SBox).WidthOverride(200.f)
+				[
+					SNew(SVerticalBox)
+					+ SVerticalBox::Slot().AutoHeight()[ Txt(UPortalisCombatSubsystem::ClickComboName(Combo), 13, Gold) ]
+					+ SVerticalBox::Slot().AutoHeight()[ Txt(Current, 11, Light, false) ]
+				]
+			]
+			+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center)[ Options ]
+		];
+	}
+	ClickCastBody->SetContent(Box);
 }
 
 // ---------------------------------------------------------------------------------------------

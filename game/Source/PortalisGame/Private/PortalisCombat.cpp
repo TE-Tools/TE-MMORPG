@@ -701,6 +701,7 @@ void UPortalisCombatSubsystem::Tick(float DeltaTime)
 	}
 	UpdateCharge(DeltaTime);
 	UpdateFireCombat(DeltaTime);
+	UpdateHealing(DeltaTime);
 	UpdateSelectionRing();
 	if (UStaticMeshComponent* W = Weapon.Get())
 	{
@@ -1100,6 +1101,10 @@ void UPortalisCombatSubsystem::UseSlot(int32 Slot)
 	if (UseFireAbility(*A))
 	{
 		return;   // Glutrufer-Fähigkeiten (PortalisFireCombat.cpp) rechnen Kosten und Abklingzeit selbst
+	}
+	if (UseHealAbility(*A, nullptr))
+	{
+		return;   // Heilzauber (PortalisHealing.cpp)
 	}
 	bool bDone = false;
 	if (A->Id == TEXT("felsenhieb") && CheckTarget(0.f, 400.f))

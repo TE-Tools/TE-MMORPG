@@ -286,6 +286,14 @@ static TSharedRef<SWidget> BuildMenu(UPortalisSettingsMenuSubsystem* Owner)
 			[
 				SNew(SButton).HAlign(HAlign_Center)
 				.OnClicked_Lambda([Weak]() {
+					if (Weak.IsValid()) { Weak->SetOpen(false); UPortalisWindowsSubsystem::ToggleClickCast(Weak->GetWorld()); }
+					return FReply::Handled(); })
+				[ SNew(STextBlock).Text(LOCTEXT("Klickzauber", "Klickzauber")) ]
+			]
+			+ SHorizontalBox::Slot().FillWidth(1.f).Padding(6, 0, 6, 0)
+			[
+				SNew(SButton).HAlign(HAlign_Center)
+				.OnClicked_Lambda([Weak]() {
 					// Ausloggen: Ort speichern, zurück zur Charakterauswahl (Thomas, 01.12.)
 					if (Weak.IsValid())
 					{

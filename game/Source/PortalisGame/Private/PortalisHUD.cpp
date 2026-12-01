@@ -60,6 +60,12 @@ namespace
 
 	TArray<TWeakObjectPtr<UPortalisUnitComponent>> GGroup;
 	int32 GGroupVersion = 0;
+	bool GBuiltSolo = false;   // Gruppenfenster zeigt den Heiler allein (für Klickzauber ohne Gruppe)
+
+	bool SoloHealerFrame(const UPortalisCombatSubsystem* C)
+	{
+		return GGroup.Num() == 0 && C && C->GetPlayerUnit() && PortalisCharacters::Active().ClassId == FName(TEXT("heiler"));
+	}
 	TWeakObjectPtr<UPortalisUnitComponent> GMouseOver;
 
 	FAutoConsoleCommandWithWorldAndArgs CmdTestGroup(TEXT("portalis.TestGruppe"), TEXT("Test: Gruppenfenster mit Spieler und bis zu 4 freundlichen Figuren in der Nähe füllen; portalis.TestGruppe 0 leert es"),
@@ -445,11 +451,11 @@ namespace
 					continue;
 				}
 				const bool bPlayerHit = N.Unit.Get() == C->GetPlayerUnit();
-				const FString S = !N.Text.IsEmpty() ? N.Text : (N.Amount > 0.f ? Number(N.Amount) : TEXT("Betäubt!"));
+				const FString S = !N.Text.IsEmpty() ? N.Text : (N.Amount > 0.f ? Number(N.Amount) : (N.Amount < 0.f ? TEXT("+") + Number(-N.Amount) : TEXT("Betäubt!")));
 				const FSlateFontInfo F = Font(N.bCritical || !N.Text.IsEmpty() ? 20 : 16);
 				const FVector2D M = Measure(S, F);
 				const FVector2D P = Px / Scale + FVector2D(N.Drift, -70.f * Age);
-				FLinearColor Col = !N.Text.IsEmpty() ? N.Color : (bPlayerHit ? FLinearColor(1.f, 0.25f, 0.2f) : (N.bCritical ? FLinearColor(1.f, 0.6f, 0.15f) : FLinearColor(1.f, 0.95f, 0.4f)));
+				FLinearColor Col = !N.Text.IsEmpty() ? N.Color : (N.Amount < 0.f ? FLinearColor(0.35f, 1.f, 0.4f) : (bPlayerHit ? FLinearColor(1.f, 0.25f, 0.2f) : (N.bCritical ? FLinearColor(1.f, 0.6f, 0.15f) : FLinearColor(1.f, 0.95f, 0.4f))));
 				Col.A = FMath::Clamp(1.f - (Age - 0.8f) / 0.5f, 0.f, 1.f);
 				FSlateDrawElement::MakeText(Out, Layer + 4, G.ToPaintGeometry(FVector2f(M), FSlateLayoutTransform(FVector2f(P - M * 0.5))), S, F, ESlateDrawEffect::None, Col);
 			}
@@ -764,7 +770,7 @@ void UPortalisHUDSubsystem::OnDamage(UPortalisUnitComponent* Unit, float Amount,
 	N.bCritical = bCritical;
 	N.Time = GetWorld()->GetTimeSeconds();
 	N.Drift = FMath::FRandRange(-25.f, 25.f);
-	if (Amount <= 0.f && !Unit->IsStunned())
+	if (Amount == 0.f && !Unit->IsStunned())
 	{
 		return; // nur Betäubung ohne Schaden zeigen
 	}
@@ -800,7 +806,7 @@ void UPortalisHUDSubsystem::Tick(float DeltaTime)
 	{
 		Build();
 	}
-	if (GroupBuilt != GGroupVersion)
+	if (GroupBuilt != GGroupVersion || GBuiltSolo != SoloHealerFrame(World->GetSubsystem<UPortalisCombatSubsystem>()))
 	{
 		RebuildGroup();
 	}
@@ -1147,20 +1153,28 @@ void UPortalisHUDSubsystem::RebuildGroup()
 	}
 	GroupBuilt = GGroupVersion;
 	TWeakObjectPtr<UPortalisHUDSubsystem> Weak(this);
+	UPortalisCombatSubsystem* Cmb = GetWorld() ? GetWorld()->GetSubsystem<UPortalisCombatSubsystem>() : nullptr;
+	GBuiltSolo = SoloHealerFrame(Cmb);
+	TArray<TWeakObjectPtr<UPortalisUnitComponent>> Members = GGroup;
+	if (GBuiltSolo) { Members.Add(Cmb->GetPlayerUnit()); }   // Heiler ohne Gruppe: sich selbst per Klickzauber heilen
 	TSharedRef<SVerticalBox> Box = SNew(SVerticalBox);
-	for (const TWeakObjectPtr<UPortalisUnitComponent>& WU : GGroup)
+	for (const TWeakObjectPtr<UPortalisUnitComponent>& WU : Members)
 	{
+		TSharedPtr<SBorder> RowPtr;
 		Box->AddSlot().AutoHeight().Padding(0, 2)
 		[
-			SNew(SButton).ButtonStyle(FCoreStyle::Get(), "NoBorder")
-			.OnHovered_Lambda([WU]() { GMouseOver = WU; })
-			.OnUnhovered_Lambda([WU]() { if (GMouseOver == WU) { GMouseOver = nullptr; } })
-			.OnClicked_Lambda([Weak, WU]()
+			// Klickzauber (Thomas, 01.12.): Mausknopf + Umschalt/Strg wirkt den zugewiesenen Zauber auf dieses Mitglied,
+			// Linksklick ohne Zuweisung wählt es als Ziel. Zuweisen im Fenster „Klickzauber“ (Esc-Menü, portalis.Klickzauber).
+			SAssignNew(RowPtr, SBorder).BorderImage(FCoreStyle::Get().GetBrush("NoBorder")).Padding(0.f)
+			.OnMouseButtonDown_Lambda([Weak, WU](const FGeometry&, const FPointerEvent& E)
 			{
-				// Klickheilung: Mitglied als Ziel wählen; die nächste Heilung wirkt auf es (E61)
-				if (UPortalisCombatSubsystem* C = Combat(Weak); C && WU.IsValid()) { C->SetTarget(WU.Get()); }
+				if (UPortalisCombatSubsystem* C = Combat(Weak); C && WU.IsValid())
+				{
+					C->HandleUnitClick(WU.Get(), E.GetEffectingButton(), E.IsShiftDown(), E.IsControlDown());
+				}
 				return FReply::Handled();
 			})
+			.OnMouseMove_Lambda([WU](const FGeometry&, const FPointerEvent&) { GMouseOver = WU; return FReply::Unhandled(); })
 			[
 				SNew(SBorder)
 				.BorderImage_Lambda([Weak, WU]()
@@ -1195,6 +1209,7 @@ void UPortalisHUDSubsystem::RebuildGroup()
 				]
 			]
 		];
+		RowPtr->SetOnMouseLeave(FSimpleNoReplyPointerEventHandler::CreateLambda([WU](const FPointerEvent&) { if (GMouseOver == WU) { GMouseOver = nullptr; } }));
 	}
 	GroupHolder->SetContent(Box);
 }
@@ -1362,7 +1377,7 @@ void UPortalisHUDSubsystem::Build()
 	RebuildGroup();
 	AddFrame(IdMinimap, LOCTEXT("TitelMinikarte", "Minikarte"), false, true, MakeMinimap());
 	AddFrame(IdGroup, LOCTEXT("TitelGruppe", "Gruppe"), true,
-		TAttribute<bool>::CreateLambda([]() { return GGroup.Num() > 0; }),
+		TAttribute<bool>::CreateLambda([]() { return GGroup.Num() > 0 || GBuiltSolo; }),
 		GroupHolder.ToSharedRef());
 
 	Root = SNew(SOverlay)

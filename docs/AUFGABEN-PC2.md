@@ -79,6 +79,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-26 | **Quaternius-Tiere** (CC0, Thomas 01.12.: „weiter mit Quaternius Tiere“) – laden, einbinden, Puppen ersetzen | fertig – PC2 (siehe Rückmeldung) |
 | P2-30 | **Moderne, bunte Symbole** (Thomas: „UI bunter, modernere Icons, hellere Farben, nicht schwarz“) – Fähigkeiten, Gegenstände, Mikroleiste, nach `docs/planung/UI-STIL.md` | offen – **als Nächstes nach den Tests** |
 | P2-34 | **Grünschleier: Treppen begehbar, natürlicher, Ranken zum Klettern, richtige Baumhäuser** (Thomas, 01.12.) | **übernimmt PC 1** (Thomas: „mach du die Häuser und die Baumgegend fertig, PC 2 hat genug eigenes“) |
+| T-15 | **Heilzauber, Heilring und Klickzauber** (PC 1 übernimmt die Heiler-Wirkungen aus P2-20) | offen – **zuerst** |
 | T-14 | **Mikroleiste modern** (gemalte Symbole, Leuchten, offener Zustand) | offen |
 | T-13 | **Lethwyn neu: begehbare Treppen, Kletterranken, runde Baumhäuser, Netzbrücken** (P2-34 von PC 1) | offen – **zuerst** |
 | T-12 | **Startausrüstung je Skillung + eigene Leiste je Skillung mit Symbolen** | offen |
@@ -857,6 +858,46 @@ Thomas: „Die Stufen im Wald gehen nicht so, dass man hochlaufen kann. Bitte ä
 - Sechs gemalte Symbole (`tools/assets/mikroleiste_malen.py` → `Content/Slate/Mikroleiste/`), Knöpfe 44 px.
 - Beim Darüberfahren werden sie größer und heller. Ist ein Fenster offen, hat sein Knopf einen goldenen Schein. Die Taste steht klein unten rechts.
 - **Testen:** Bild der Leiste mit offenem Charakterfenster, `docs/bilder/test-t14.jpg`.
+
+### T-15 Heilzauber, Heilring, Klickzauber (Thomas, 01.12.: „Heilzauber einbauen, dann den Heilring und dass man Klickzauber pflegen kann, dass die Heilungen über das Interface gestartet werden können“)
+**Neu (PC 1, `PortalisHealing.cpp`; die Heiler-Wirkungen aus P2-20 sind damit erledigt, Tank/Nahkampf bleiben bei dir):**
+
+| Taste | Zauber | Zauberzeit, Kosten, Abklingzeit | Wirkung |
+|---|---|---|---|
+| 1 | Linderndes Licht | 2,5 s, 4 % Mana | heilt 220 % Zaubermacht |
+| 2 | Rasches Licht | 1,5 s, 9 % | heilt 200 % |
+| 3 | Erneuerung | sofort, 5 % | 180 % über 12 s |
+| 4 | **Heilkreis = Heilring** | 1,5 s, 12 %, 10 s Abkl. | **grün leuchtender Ring, 8 m**, 8 s lang heilt er jeden darin |
+| 5 | Lichtschild | sofort, 6 %, 6 s Abkl. | fängt 250 % Schaden ab, 15 s (`Absorb` in PortalisUnit) |
+| 6 | Läuterung | sofort, 4 %, 8 s Abkl. | löst Betäubung und Verlangsamung |
+| 7 | Lichtflut | sofort, 2 min Abkl. | 15 s Heilungen +25 %, Kosten −25 % |
+| 8 | Segen des Steins | sofort, 8 % | Gruppe 1 h +8 % Leben |
+
+- Heilungen erscheinen als **grüne „+Zahl“**, 10 % kritisch (×1,5).
+- **Ziel einer Heilung:** Klickzauber-Ziel, sonst Gruppenmitglied unter der Maus, sonst freundliches Ziel, sonst man selbst.
+- Laufen unterbricht Zauber mit Zauberzeit, wie bei den Feuer-Zaubern.
+- **Klickzauber:**
+  - Im **Gruppenfenster** wirkt jeder Mausklick (Links, Rechts, Mitte, auch mit Umschalt oder Strg) den zugewiesenen Zauber **direkt** auf das Mitglied.
+  - Ein Linksklick ohne Zuweisung wählt das Mitglied als Ziel.
+  - **Ohne Gruppe** zeigt das Gruppenfenster beim Heiler ihn selbst.
+- **Fenster „Klickzauber“** (Esc-Menü → „Klickzauber“ oder `portalis.Klickzauber`):
+  - Je Maustaste eine Reihe mit „–“ (nichts), „◎“ (Ziel wählen) und den acht Heiler-Symbolen. Ein Klick weist zu.
+  - Gespeichert je Charakter und Skillung (`Klickzauber_heiler=`).
+  - **Vorgabe:**
+    - Links = Ziel wählen
+    - Rechts = Linderndes Licht
+    - Umschalt+Links = Rasches Licht
+    - Strg+Links = Erneuerung
+    - Mitte = Lichtschild
+    - Umschalt+Rechts = Läuterung
+    - Strg+Rechts = Heilkreis
+- **Bitte prüfen:**
+  - Heilen über die Leiste und per Klick im Gruppenfenster (`portalis.TestGruppe` bei freundlichen Figuren).
+  - Ist der Heilring sichtbar und in der richtigen Größe?
+  - Lichtschild: Schaden an der Übungspuppe bzw. durch Monster wird abgefangen.
+  - Klickzauber-Fenster bedienbar?
+  - Funktioniert der Rechtsklick im Gruppenfenster, ohne dass sich die Kamera dreht?
+- **Testen:** Heiler-Charakter, `docs/bilder/test-t15-*.jpg` (Ring, grüne Zahlen, Klickzauber-Fenster).
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_

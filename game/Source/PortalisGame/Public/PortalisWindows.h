@@ -28,6 +28,9 @@ public:
 	static bool IsCharacterOpen() { return bCharacterOpen; }
 	static void SetCharacterOpen(bool b) { bCharacterOpen = b; }
 	static bool IsGuideOpen() { return bGuideOpen; }
+	/** Klickzauber-Fenster (Thomas, 01.12.: „Klickzauber pflegen“): Maustaste → Heilzauber fürs Gruppenfenster. */
+	static bool IsClickCastOpen() { return bClickCastOpen; }
+	static void ToggleClickCast(UWorld* World);
 	static void SetGuideOpen(bool b) { bGuideOpen = b; }
 	/** Schließt das oberste offene Fenster dieser Gruppe; true, wenn eines zu war. */
 	static bool CloseAny();
@@ -94,6 +97,10 @@ private:
 	TArray<FName> VendorStock;
 	FDelegateHandle InteractHandle;
 	static bool bGuideOpen;
+	static bool bClickCastOpen;
+	TSharedRef<SWidget> BuildClickCast();
+	void RebuildClickCast();
+	TSharedPtr<SBox> ClickCastBody;
 	TSharedPtr<SWidget> Root;
 	TSharedPtr<SBox> GearHolder;
 	FDelegateHandle InventoryHandle;
