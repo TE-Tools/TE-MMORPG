@@ -75,3 +75,8 @@ game/Content/Portalis/Materialien/M_Portalis_Schneedach.uasset
 game/Content/Portalis/Materialien/M_Portalis_Weidenrinde.uasset
 game/Content/Portalis/Materialien/M_Portalis_Moosholz.uasset
 game/Content/Portalis/Maps/KalteKammer.umap
+
+# Fab-Pakete von PC 2 (P2-21): Tiere, Fichte und die daraus umgewandelten Modelle
+game/Content/AnimalVarietyPack/
+game/Content/Megaplant_Library/
+game/Content/Portalis/Pflanzen/

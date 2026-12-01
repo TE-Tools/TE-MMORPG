@@ -124,6 +124,7 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 			{TEXT("F15_raureifwaechter_pforte"), FVector(39000, 72500, 7200), FRotator(-9, 90, 0), false, 11.0f},
 			{TEXT("F16_schneewoelfe"), FVector(-24000, -38000, 0), FRotator(-6, -135, 0), false, 11.0f},
 			{TEXT("F17_eisweberin_neyla"), FVector(-1400, -650, 120), FRotator(-4, 133, 0), false, 11.0f},
+			{TEXT("F18_schneehuehner"), FVector(21500, -42500, -400), FRotator(-10, -135, 0), false, 11.0f},
 		};
 	}
 	if (InWorld.GetMapName().Contains(TEXT("Gruenschleier")))
@@ -142,6 +143,7 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 			{TEXT("N10_lichtung"), FVector(-43000, 5000, 1300), FRotator(-12, 196, 0), false, 10.0f},
 			{TEXT("N11_verwurzelte_pforte"), FVector(-60000, 57000, 3800), FRotator(-6, 90, 0), false, 10.0f},
 			{TEXT("N12_wurzelsprecher_tahren"), FVector(-300, 3300, 120), FRotator(-4, 70, 0), false, 10.0f},
+			{TEXT("N13_dornfuechse"), FVector(-42500, 10000, 1000), FRotator(-10, 135, 0), false, 10.0f},
 		};
 	}
 	if (InWorld.GetMapName().Contains(TEXT("KalteKammer")))
