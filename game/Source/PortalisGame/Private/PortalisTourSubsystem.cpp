@@ -87,6 +87,7 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		{TEXT("34_namensschilder_ziel"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 		{TEXT("35_ausruestung"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 		{TEXT("28_tor_frostkamm"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
+		{TEXT("38_sturz"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},   // Fallschaden (P2-31, PC 2)
 		{TEXT("37_dorfbewohner"), FVector(500, 300, 350), FRotator(-14, -115, 0), false, 10.0f},   // neue Figuren am Platz (PC 2)
 		{TEXT("36_hieb_a"), FVector(40, 260, 110), FRotator::ZeroRotator, true, 10.0f},   // Schwerthieb von der Seite (PC 2)
 		{TEXT("36_hieb_b"), FVector(40, 260, 110), FRotator::ZeroRotator, true, 10.0f},
@@ -278,6 +279,10 @@ void UPortalisTourSubsystem::BeginShot()
 	UPortalisWindowsSubsystem::SetGuideOpen(Shot.Name.StartsWith(TEXT("31_")));
 	GEngine->Exec(World, Shot.Name.StartsWith(TEXT("32_")) ? TEXT("portalis.TestGruppe") : TEXT("portalis.TestGruppe 0"));
 	if (Shot.Name.StartsWith(TEXT("33_"))) { GEngine->Exec(World, TEXT("portalis.Fuehrer 1")); }
+	if (Shot.Name.StartsWith(TEXT("38_")))
+	{
+		GEngine->Exec(World, TEXT("portalis.Sturz 14"));   // aus 14 m fallen: rote Zahl „Sturz -…“
+	}
 	if (Shot.Name.StartsWith(TEXT("36_hieb_")))
 	{
 		// Schwerthieb von der Seite in fünf Stellungen (a = 10 % … e = 90 %), Thomas 01.12.: „Schwertangriff sieht schlecht aus“
@@ -394,7 +399,7 @@ void UPortalisTourSubsystem::BeginShot()
 	}
 	if (Shot.Name.StartsWith(TEXT("12_")) || Shot.Name.StartsWith(TEXT("GG_")) || Shot.Name.StartsWith(TEXT("GH_")) || Shot.Name.StartsWith(TEXT("GI_"))
 		|| Shot.Name.StartsWith(TEXT("26_")) || Shot.Name.StartsWith(TEXT("27_")) || Shot.Name.StartsWith(TEXT("28_")) || Shot.Name.StartsWith(TEXT("29_")) || Shot.Name.StartsWith(TEXT("30_")) || Shot.Name.StartsWith(TEXT("31_")) || Shot.Name.StartsWith(TEXT("32_")) || Shot.Name.StartsWith(TEXT("33_")) || Shot.Name.StartsWith(TEXT("34_")) || Shot.Name.StartsWith(TEXT("35_"))
-		|| (Shot.Name.StartsWith(TEXT("FQ")) && !Shot.Name.StartsWith(TEXT("FQ0"))))
+		|| (Shot.Name.StartsWith(TEXT("FQ")) && !Shot.Name.StartsWith(TEXT("FQ0"))) || Shot.Name.StartsWith(TEXT("38_")))
 	{
 		// MMO-Kamera wie im Spiel
 		APortalisMMOCamera::bSuspended = false;
@@ -549,7 +554,7 @@ bool UPortalisTourSubsystem::Tick(float DeltaSeconds)
 			const FString File = FPaths::ProjectSavedDir() / TEXT("Rundgang/Screenshots") / (Shots[ShotIndex].Name + TEXT(".png"));
 			FScreenshotRequest::RequestScreenshot(File, Shots[ShotIndex].Name.StartsWith(TEXT("17_")) || Shots[ShotIndex].Name.StartsWith(TEXT("G8_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GA_")) || Shots[ShotIndex].Name.StartsWith(TEXT("G0_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GK_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GD_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GE_")) || Shots[ShotIndex].Name.StartsWith(TEXT("19_")) || Shots[ShotIndex].Name.StartsWith(TEXT("20_"))
 				|| Shots[ShotIndex].Name.StartsWith(TEXT("23_")) || Shots[ShotIndex].Name.StartsWith(TEXT("24_")) || Shots[ShotIndex].Name.StartsWith(TEXT("25_")) || Shots[ShotIndex].Name.StartsWith(TEXT("26_")) || Shots[ShotIndex].Name.StartsWith(TEXT("27_")) || Shots[ShotIndex].Name.StartsWith(TEXT("29_")) || Shots[ShotIndex].Name.StartsWith(TEXT("30_")) || Shots[ShotIndex].Name.StartsWith(TEXT("31_")) || Shots[ShotIndex].Name.StartsWith(TEXT("32_")) || Shots[ShotIndex].Name.StartsWith(TEXT("33_")) || Shots[ShotIndex].Name.StartsWith(TEXT("34_")) || Shots[ShotIndex].Name.StartsWith(TEXT("35_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GI_"))
-				|| Shots[ShotIndex].Name.StartsWith(TEXT("FQ")), false);   // Questsystem (P2-19): mit Oberfläche
+				|| Shots[ShotIndex].Name.StartsWith(TEXT("FQ")) || Shots[ShotIndex].Name.StartsWith(TEXT("38_")), false);   // Questsystem (P2-19): mit Oberfläche
 			Report(FString::Printf(TEXT("Screenshot %s"), *File));
 			if (Shots[ShotIndex].Name.StartsWith(TEXT("18_")))
 			{

@@ -217,6 +217,17 @@ private:
 	void UpdateHazards(APawn* Pawn, float DeltaTime);
 	double HazardNextTick = 0.0;
 	double HazardWarnedAt = -100.0;
+	// Fallschaden (P2-31, PC 2): tiefste Fallgeschwindigkeit während des Falls, Schonfrist nach Start/Teleport
+	void UpdateFall(APawn* Pawn, float DeltaTime);
+public:
+	/** Test (portalis.Sturz): Figur hochsetzen und fallen lassen. */
+	void TestFall(float Meters);
+private:
+	float FallMinVz = 0.f;
+	double FallGraceUntil = 0.0;
+	FVector FallLastPos = FVector::ZeroVector;
+	bool bFallInit = false;
+	double FallDebugUntil = 0.0, FallDebugNext = 0.0, FallIgnoreJumpUntil = 0.0;
 	// Feuergestalt (Ezhari): Aschehaut mit Glutrissen, Flammenkamm, Glutlicht – siehe PortalisFireForm.cpp
 	void UpdateFireForm(APawn* Pawn);
 	bool bFireForm = false;

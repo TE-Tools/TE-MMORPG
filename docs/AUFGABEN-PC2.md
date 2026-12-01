@@ -92,7 +92,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | T-13 | **Lethwyn neu: begehbare Treppen, Kletterranken, runde Baumhäuser, Netzbrücken** (P2-34 von PC 1) | offen – **zuerst** |
 | T-12 | **Startausrüstung je Skillung + eigene Leiste je Skillung mit Symbolen** | offen |
 | P2-33 | **Element-Effekte selbst bauen** (Luft, Natur, Wasser) – Bilder und Materialien sind da | offen – nach P2-34 |
-| P2-31 | **Leichter Fallschaden** (Thomas, 01.12.: „Fallschaden fehlt, leicht“) | offen – **zuerst** |
+| P2-31 | **Leichter Fallschaden** (Thomas, 01.12.: „Fallschaden fehlt, leicht“) | fertig – PC2 (siehe Rückmeldung) |
 | P2-32 | **Lava: einsinken, darin schwimmen, Leben verlieren, Auswege** (Thomas, 01.12.) | offen – nach P2-31 |
 | T-11 | **Völker sehen nach ihrem Element aus + Aussehen in der Charaktererstellung** | offen – mit T-10 |
 | T-10 | **Aktive Quest rechts (nur eine) + Ziel und Richtungspfeil auf der Minikarte** | offen – mit T-8 |
@@ -1033,6 +1033,8 @@ Thomas: „Warum hat der Natur-Heiler Feuer-Effekte? Da müssen Ranken aus dem B
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
+
+**P2-31 (Fallschaden, 01.12.):** in `PortalisHazards.cpp` (`UpdateFall`, aufgerufen am Anfang von `UpdateHazards`). Fallgeschwindigkeit aus der Positionsänderung je Bild (unabhängig von Mover/CharacterMovement), beim Aufkommen: bis 990 cm/s (≈ 5 m) nichts, linear bis 2425 cm/s (≈ 30 m) = tödlich, rote Zahl „Sturz -N“. Schonfrist 3 s nach Kartenstart/Weiterspielen und 1,5 s nach jedem Teleport (Sprung > ~150 m/s), nicht im Tod; `portalis.Fallschaden 0/1`. **Geprüft** mit `-PortalisSturzTest` (nach 8 s Mover-Teleport 14 m hoch + Fallen): „Sturz mit 1653 cm/s: 74 Schaden (46 %)“. Hinweis Mover: Nach einem Teleport bleibt die Figur im Gehen-Modus in der Luft stehen, bis eine Eingabe kommt – für den Test schalte ich mit `FApplyVelocityEffect` + `ForceMovementMode = Falling` ins Fallen (`portalis.Sturz <m>`). In der Tour fällt die Figur nicht (die Tour hält sie fest), deshalb kein Tour-Bild. Wasser-Ausnahme fehlt noch (unsere Wasserflächen sind keine Volumen) – kommt mit P2-32 (Lava/Wasser als Volumen).
 
 **Thomas wünscht (01.12. mittags, über PC 2) – noch offen, zur Abstimmung:**
 1. **Reichweite der Zauber überdenken** – „aktuell soweit noch möglich“ (zu weit). Wer die Fähigkeitswerte pflegt (PC 1 Heiler/Klickzauber, Daten-KI `abilities`), bitte Reichweiten prüfen; Vorschlag: Fernkampf 30 m, Heilung 30 m, Nahkampf 5 m.
