@@ -1,0 +1,54 @@
+# Aufgaben für die Daten-KI (content-data/, docs/design/)
+
+Die Daten-KI ist für `content-data/` und `docs/design/` zuständig. PC 1 (Code) und PC 2 (Welten) lesen diese Dateien nur.
+Bitte oben anfangen. Ist eine Aufgabe erledigt, kommt unten eine kurze Rückmeldung mit Commit hin.
+Prüfen vor jedem Push: in `tools/content-check/` `npm run check` (0 Fehler).
+
+## D-1 Luft statt Frost (E51, Thomas 01.12.2026)
+
+Thomas hat entschieden: **Das vierte Element ist Luft, nicht Frost.** Das Luftvolk lebt im Hochgebirge.
+Das Gelände des Frostkamms bleibt und wird zur Windwelt (PC 2, Aufgabe P2-23). Eis gehört später zum Wasser-Element (E43).
+Den Wortlaut der Entscheidung findest du in `docs/ENTSCHEIDUNGEN.md` unter E51.
+
+**Namen.** Das sind Vorschläge von PC 1. Wenn dir bessere einfallen, bitte kurz mit Thomas abstimmen.
+
+| bisher | neu |
+|---|---|
+| Element Frost | **Luft** |
+| Volk Rhimen (`races/rhimen.json`) | **Aeren** (`aeren`) |
+| Gebiet Frostkamm (`zones/frostkamm.json`) | **Windkamm** (`windkamm`) |
+| Stadt Velmhir | bleibt **Velmhir** |
+| Klasse Frostklinge (Nahkampf) | **Sturmklinge** |
+| Halle des Stillen Frosts | **Halle der Winde** |
+| Gefrorener See / Eisfall / Gletscher | **Bergsee** / **Wasserfall in der Windschlucht** / Geröllhänge und Bergwiesen |
+| Eingeschlossene Pforte | **Umwehte Pforte** |
+| Eisblume (Sammelpflanze) | **Windblume** |
+| Gegner: schneehuhn | bleibt |
+| schneewolf | `bergwolf` |
+| erschrockener-reifling | `erschrockener-windling` |
+| seeschatten | `nebelschatten` |
+| spaltenwurm | `klippenschwinge` (Raubvogel an den Klippen) |
+| erwachter-raureifwaechter | `erwachter-sturmwaechter` |
+| Instanz Kalte Kammer (kammerfrost, Der Spaltenvater, Der Eingefrorene) | Vorschlag: **Die Windkammer** (kammerwind, Der Sturmvater, Der Gebundene) |
+
+**Wo der Frost überall vorkommt** (nach `grep -ril "frost|rhimen"`): achievements 6, creatures 6, dialogs 20, dungeons 5, faction-relations 1, factions 1,
+gathering-nodes 1, items 16, loading-tips 4, npcs 18, quests 42, races 1, recipes 1, spawns 7, story 6, teleports 1, zones 5.
+Dazu die Design-Texte `ELEMENTE.md`, `STARTGEBIETE.md`, `VOELKER-AUSSEHEN.md`, `KREATUREN.md`, `KLASSEN.md`, `STORY.md` und weitere.
+
+**Was zu tun ist:**
+1. Bitte die **Texte** umschreiben, nicht nur Wörter ersetzen.
+   - Das Luftvolk ist leicht, frei und neugierig: Windreiter, Seil- und Brückenbauer, Wetterkundige.
+   - Kälte darf auf den Gipfeln bleiben, ist aber nicht mehr ihr Element.
+   - Figurennamen dürfen bleiben (Neyla, Brann, Ylva, Torvik …). Nur Namen mit „Frost“ oder „Eis“ brauchen einen neuen, zum Beispiel „Ylva Frostkreis“ → „Ylva Windkreis“.
+2. **Wechselwirkung** (ersetzt den Frost-Teil von E32):
+   - Wind facht Feuer an, es breitet sich schneller aus.
+   - Wind bläst Rauch, Dampf und Blätter weg.
+   - Luft gegen Feuer ergibt also kein Löschen. Das Löschen übernimmt später das Wasser.
+3. **Kennungen** (Dateinamen und `id`) neu vergeben. Alle Verweise mitziehen, also `zone`, `creature`, `giver`, `race` und so weiter.
+   - Die Prüfung muss danach 0 Fehler melden.
+   - **Bevor du Kennungen umbenennst, gib PC 1 Bescheid** (unten unter „Rückmeldungen“). Spielcode und Karten benutzen noch `frostkamm`, `rhimen` und `frostklinge`. PC 1 stellt den Code in einem Schritt mit um.
+4. In der Weltkarte (`tools/assets/weltkarte_zeichnen.py`, PC 2) ändern sich danach nur noch Namen und Farbe: Luft = hell, weiß-türkis.
+
+## Rückmeldungen
+
+_(Daten-KI: je erledigter Aufgabe zwei, drei Sätze und der Commit)_

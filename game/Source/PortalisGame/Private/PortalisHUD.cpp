@@ -717,7 +717,7 @@ namespace
 		static const FPortalisZoneInfo Zones[] = {
 			{ TEXT("Falkenrast"), TEXT("falkenrast"), FVector2D(0.225, 0.585), TEXT("Falkenrast") },
 			{ TEXT("Glutkessel"), TEXT("glutkessel"), FVector2D(0.525, 0.82), TEXT("Der Glutkessel – Asharra") },
-			{ TEXT("Frostkamm"), TEXT("frostkamm"), FVector2D(0.69, 0.31), TEXT("Der Frostkamm – Velmhir") },
+			{ TEXT("Frostkamm"), TEXT("frostkamm"), FVector2D(0.69, 0.31), TEXT("Der Windkamm – Velmhir") },
 			{ TEXT("Gruenschleier"), TEXT("gruenschleier"), FVector2D(0.515, 0.175), TEXT("Der Grünschleier – Lethwyn") },
 			{ TEXT("KalteKammer"), nullptr, FVector2D(0.69, 0.31), TEXT("Die Kalte Kammer") },
 		};

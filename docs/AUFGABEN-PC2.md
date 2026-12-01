@@ -58,14 +58,27 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-15 | **Natur-Welt „Der Grünschleier“ mit Lethwyn** – wie P2-14 | fertig – PC2 (64c1248) |
 | P2-16 | **Gebietskarten für die Taste M** (je Gebiet ein Bild + Orte) | fertig – PC2 (7380fb1) |
 | P2-18 | **Erste Instanz „Die Kalte Kammer“** (Wunsch Thomas, 30.11. nachts: „gerne auch schon die erste Instanz bauen“) – eigene Karte, Eingang an der Eingeschlossenen Pforte, Kammerfrost, Endgegner Der Eingefrorene | fertig – PC2 (e6cac04) |
-| P2-19 | **Questsystem im Spiel** – Figuren vergeben Quests aus `content-data/quests/`, Questbuch, Verfolger am Rand, Belohnung | offen – **zuerst** |
-| P2-20 | **Klassen für Rhuna und Lyth** – Frostklinge (Krieger in Frostgestalt) und Wurzelheilerin (Priester in Naturgestalt, heilt) | offen – danach |
+| P2-23 | **Frostkamm wird Windkamm** (E51, Thomas 01.12.: Luft statt Frost) – Hochgebirge des Luftvolks: Wind, schwebende Felsen, Hängebrücken, Windräder | offen – **zuerst** |
+| P2-19 | **Questsystem im Spiel** – Figuren vergeben Quests aus `content-data/quests/`, Questbuch, Verfolger am Rand, Belohnung | offen – danach |
+| P2-20 | **Klassen für Rhuna und Lyth** – **Sturmklinge** (Krieger in Windgestalt, E51) und Wurzelheilerin (Priester in Naturgestalt, heilt) | offen – danach |
 | P2-21 | **Tiermodelle suchen** (Wolf, Fuchs, Huhn, Käfer, Schnecke …) – nur kostenlos, Vorschlagsliste für Thomas | offen – nebenbei |
 | P2-22 | Kleinkram: Tour-Kamera G1/F1/N1 steckt in der Figur, `engine-finden.ps1` ohne Laufwerk D: | offen – nebenbei |
 
 **PC 1 macht gleichzeitig (Dateien bitte nicht anfassen):** Gebietskarten in die Taste M mit Spielerpunkt (`PortalisHUD.cpp`), Zielauswahl bei den Portalmagierinnen – Falkenrast bekommt Tore zu allen drei Welten (`PortalisPortal.h/.cpp`), Glutkessel weiter ausbauen (Pflanzen, Dampfquellen, Lava macht Schaden, Figuren in Asharra – dafür nutze ich deine `APortalisNpc`, nur Aufruf in `PortalisZoneSpawns.cpp` im Glutkessel-Block).
 **Kleine Änderung in deiner `PortalisNpc.h/.cpp` (PC 1, 01.12.):** neue Haut `EPortalisNpcSkin::Ezhari` (Aschehaut mit Glut) für die sieben Figuren in Asharra – bitte vor deinem nächsten Schritt `git pull`.
 **Antwort zur Spiegelung (P2-14, Punkt 1):** So lassen, nichts neu bauen. Die Karten zeigen es wie im Spiel – das zählt.
+
+### P2-23 Frostkamm wird Windkamm (E51, Thomas 01.12.: „statt Eis eher Luft“)
+Thomas hat entschieden: Das vierte Element ist **Luft**, nicht Frost. Das Luftvolk lebt im **Hochgebirge** – dein Frostkamm-Gelände bleibt, die Welt wird umgebaut. Bitte **vor P2-19**:
+- **Gelände** (`PortalisFrostkamm.cpp`): Tal und Gipfel bleiben. Den **Gletscher** in Fels, Geröll und Bergwiesen umwandeln (Schnee nur oberhalb von ca. 250 m und an den Gipfeln). Gefrorener See → **Bergsee mit Wasser** (dein Gletscherwasser-Material), Eisfall → **Wasserfall in einer Windschlucht**. Die heißen Quellen bleiben.
+- **Luft sichtbar machen:** **schwebende Felsen** (einzelne Brocken bis Inselchen 5–40 m über dem Boden, einige mit Gras und kleinen Bäumen, Ketten/Seile nach unten), **Hängebrücken** zwischen Felsen und Galerie, **Windräder** und Windfänger auf den Dächern von Velmhir, **Fahnen und Wimpel** (Stoff – `M_Portalis_Tuch`), Adlerhorste an den Klippen. Wenn möglich Gras und Fahnen mit Wind-Bewegung (World Position Offset im Material).
+- **Velmhir:** Steinhäuser bleiben, aber **keine Eisblöcke/Eisfenster/Eiskuppel** mehr – stattdessen Holzaufbauten, Windräder, Tuchdächer; die Halle in der Wand wird **Halle der Winde** (offene Bögen statt Eis).
+- **Pflanzen:** Zwergkiefern bleiben (Gebirge), Eisblumen → **Windblumen** (helle, zarte Blüten, leuchten schwach weiß-türkis).
+- **Gegner (Vorschlag – die Daten stellt die Daten-KI um, Liste unten):** schneehuhn bleibt, schneewolf → `bergwolf`, erschrockener-reifling → `erschrockener-windling`, seeschatten → `nebelschatten`, spaltenwurm → `klippenschwinge` (Raubvogel), erwachter-raureifwaechter → `erwachter-sturmwaechter`. Bis die Daten da sind, die alten Kennungen weiter benutzen und nur Aussehen/Farbe ändern (hell, türkis-weiß statt eisblau).
+- **Volkshaut:** Rhimen-Eis → **Aeren**: helle Haut mit feinen, hellen Windlinien (türkis-weiß), kein Eis. In `PortalisNpc.cpp` die Rhimen-Haut entsprechend umfärben.
+- **Kalte Kammer:** vorerst so lassen (später Umbau zur Windkammer, eigene Aufgabe).
+- **Namen:** Karte und Dateien dürfen erst einmal `Frostkamm` heißen (Kartenname steckt im Code, in der Charakterwahl und bei den Toren). Umbenennen auf `Windkamm` machen wir gemeinsam, wenn die Daten umgestellt sind – bitte vorher unter „Fragen“ melden.
+- Tour-Bilder `docs/bilder/p2-23-*.png`, in kleinen Schritten pushen (erst Gelände, dann schwebende Felsen und Brücken, dann Stadt, dann Gegner).
 
 ### P2-19 Questsystem im Spiel (Thomas, 01.12.: „Grund weiter bauen“)
 Die Daten sind fertig (278 Quests in `content-data/quests/`, Ziele `toeten`, `erreichen`, `sammeln`, `sprechen` …, Geber `giver`, Abgabe `turnIn`, Texte `intro`/`done`). Bitte daraus den ersten spielbaren Questablauf bauen:
@@ -77,9 +90,9 @@ Die Daten sind fertig (278 Quests in `content-data/quests/`, Ziele `toeten`, `er
 - **Zuerst Frostkamm und Grünschleier** (deine Figuren stehen schon), dann Falkenrast. Im Glutkessel stelle ich gerade die Figuren auf – sobald sie stehen, gehen dort die Quests automatisch mit.
 - Prüfen per Tour/Testschalter (z. B. `-PortalisQuestTest`: Quest annehmen, Ziele per Konsole erfüllen, abgeben), Bilder `docs/bilder/p2-19-*.png`. In kleinen Schritten pushen.
 
-### P2-20 Klassen für Rhuna (Frostklinge) und Lyth (Wurzelheilerin)
+### P2-20 Klassen für Rhuna (Sturmklinge, E51) und Lyth (Wurzelheilerin)
 Vorbild ist die Glutruferin (`PortalisFireCombat.cpp`, PC 1): eigene Datei je Klasse, Aufruf aus `UseSlot`/`Tick`. Es gibt in den Daten nur `classes/krieger.json` und `priester.json` – die Elemente sind Spielarten davon:
-- **Frostklinge** = Krieger-Fähigkeiten (Felsenhieb, Ansturm, Erdstoß …) **in Frostgestalt**: andere Namen/Farben, dazu Verlangsamen (Frost: Gegner laufen 30 % langsamer, 4 s). Neue Datei `PortalisFrostCombat.cpp`.
+- **Sturmklinge** (statt Frostklinge, E51) = Krieger-Fähigkeiten **in Windgestalt**: schnell und beweglich, Windstöße statt Steinsplitter (hell, weiß-türkis, Staub und Blätter wirbeln). Dazu **Rückstoß** (Windstoß wirft Gegner 3 m zurück) und ein **Sprung nach vorn** statt Ansturm. Neue Datei `PortalisAirCombat.cpp`; Kennung bleibt vorerst `frostklinge`/`rhimen`, bis die Daten umgestellt sind (siehe P2-23).
 - **Wurzelheilerin** = Priester **in Naturgestalt**: ein Heilzauber (`linderndes-licht` → „Wurzelgabe“), eine Heilung über Zeit (`erneuerung`), ein Schutz (`lichtschild` → „Rindenhaut“), ein Schadenszauber zum Questen (`lichtschlag` → „Dornenschuss“). Heilt sich selbst, wenn kein freundliches Ziel gewählt ist. Neue Datei `PortalisNatureCombat.cpp`.
 - In `PortalisCombat.cpp` darfst du **nur** die Stellen ergänzen, an denen heute `glutrufer` steht (`LoadAbilities`, `LoadBar`-Vorgabe, `UseSlot`, `Tick`, Mana in `EnsurePlayerUnit`) – je ein `else if` für `frostklinge` / `wurzelheiler`. Symbole: deine `symbole_zeichnen.py` um Frost-/Natur-Fassungen ergänzen.
 - Optional: Rhuna/Lyth mit Volkshaut wie deine NPCs (Rhimen-Eis, Velthari-Rinde) – über die Charakter-Figur in `PortalisCharacters.cpp` und eine Funktion wie `UpdateFireForm` in neuer Datei.

@@ -32,11 +32,11 @@ namespace PortalisCharacters
 			{
 				FPortalisCharacterDef C;
 				C.Id = TEXT("rhimen"); C.Name = LOCTEXT("NameRhimen", "Rhuna");
-				C.People = LOCTEXT("Rhimen", "Rhimen"); C.Element = LOCTEXT("Frost", "Frost");
-				C.ClassName = LOCTEXT("Frostklinge", "Frostklinge"); C.Role = LOCTEXT("NahkampfF", "Nahkampf");
+				C.People = LOCTEXT("Aeren", "Aeren"); C.Element = LOCTEXT("Luft", "Luft");   // E51: Luft statt Frost (Kennung rhimen bleibt bis zur Datenumstellung)
+				C.ClassName = LOCTEXT("Sturmklinge", "Sturmklinge"); C.Role = LOCTEXT("NahkampfF", "Nahkampf");
 				C.ClassId = TEXT("frostklinge"); C.Map = TEXT("Frostkamm"); C.Figure = TEXT("Quinn"); C.Image = TEXT("frostkamm");
-				C.Color = FLinearColor(0.45f, 0.75f, 1.f); C.bPlayable = true;   // Frostkamm steht (P2-14); bis zur Frostklinge mit Krieger-Fähigkeiten
-				C.NotYet = LOCTEXT("FrostBald", "In Vorbereitung – der Frostkamm wird gerade gebaut");
+				C.Color = FLinearColor(0.62f, 0.86f, 0.9f); C.bPlayable = true;   // Frostkamm steht (P2-14); bis zur Frostklinge mit Krieger-Fähigkeiten
+				C.NotYet = LOCTEXT("FrostBald", "In Vorbereitung – der Windkamm wird gerade gebaut");
 				L.Add(C);
 			}
 			{

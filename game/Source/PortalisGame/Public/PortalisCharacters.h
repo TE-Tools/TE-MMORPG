@@ -6,7 +6,7 @@
  * Die Spielfiguren zur Auswahl beim Start (Thomas, 30.11.): je Element ein Charakter, Start im eigenen Startgebiet.
  *   Erde  – Mensch,   Krieger (Felsklinge, Nahkampf)      → Falkenrast
  *   Feuer – Ezhari,   Glutrufer (Fernkampf)               → Glutkessel
- *   Frost – Rhimen,   Frostklinge (Nahkampf)   [vorbereitet, Welt baut PC 2]
+ *   Luft  – Aeren (Kennung rhimen), Sturmklinge (Nahkampf) → Windkamm (bisher Frostkamm), E51
  *   Natur – Velthari, Wurzelheiler (Heiler)    [vorbereitet, Welt baut PC 2]
  * Fortschritt (Stufe, EP, Leiste, Figur) liegt je Charakter in GameUserSettings.ini [Portalis.Char.<id>].
  */
