@@ -748,7 +748,24 @@ Thomas: „Die Stufen im Wald gehen nicht so, dass man hochlaufen kann. Bitte ä
   - Gern mehreckig oder rund, mit Vordach oder Balkon, um den Stamm gebaut.
   - Quaternius hat CC0-Häuserpakete (z. B. Fantasy- bzw. Mittelalter-Häuser), die man mit Rinde, Moos und Laub umfärben kann.
   - Innen fürs Erste leer (Türen bzw. Häuser betreten sind für später notiert, NAECHSTE-SCHRITTE.md).
-- Thomas bietet **Beispielbilder** an. Wenn sie kommen, liegen sie unter `docs/bilder/vorbild-wald-*.jpg`. Bitte danach richten.
+- **Vorbilder von Thomas** (`docs/bilder/vorbild-wald-1..3.jpg`). Nur als Richtung, nichts davon abmalen oder übernehmen; Bild 3 ist ein Agenturbild mit Wasserzeichen:
+  - **Bild 1 – Hängebrücke zum Baumhaus:**
+    - Brücke aus Holzplanken mit **Netz-Seitenwänden**; die Pfosten sind Baumstämme mit hellen Schnittflächen.
+    - Das Haus hat Holzverschalung, Blechdach mit Schornstein, Fenster, eine Tür mit Rahmen und **umlaufende Balkone mit Geländer**.
+    - Ein zweites, kleineres Turmhaus sitzt darüber.
+  - **Bild 2 – Stelzenhaus am Stamm:**
+    - Zwei Geschosse auf schrägen **Stützbalken**, große Glasfront im Giebel, Balkon ringsum.
+    - **Außentreppe mit Geländer** in flachen Stufen vom Boden hoch; so soll unsere Treppe begehbar werden.
+  - **Bild 3 – Fantasy-Baumstadt (die Richtung für Lethwyn):**
+    - Ein riesiger Stamm mit **runden, mehrstöckigen Holzhäusern** mit spitzen Schindel- bzw. Strohdächern.
+    - Die Häuser sitzen auf Plattformen, die von **schrägen Streben** gestützt werden.
+    - **Lange Holztreppen mit Geländer** führen außen am Stamm entlang. Stege, Brücken und eine **Leiter** verbinden alles.
+    - Häuser auch unten am Boden um den Baum herum, ein Bach mit Steg, Ranken hängen herab.
+- Kurz gesagt:
+  - **Treppen** wie Bild 2/3 (Geländer, flache Stufen, durchgehend).
+  - **Häuser** wie Bild 3, rund, Holz und Schindeln, mit Balkon und Fenstern.
+  - **Brücken** wie Bild 1 mit Netzseiten.
+  - **Ranken und Leitern** zum Klettern.
 - **Testen:** Tour-Bilder vom Hochlaufen (Treppe Ebene 1 → 3) und Klettern, `docs/bilder/test-p2-34-*.jpg`.
 
 ### P2-33 Element-Effekte selbst bauen (Thomas, 01.12.: „dann selber bauen bitte“)
