@@ -32,6 +32,31 @@ namespace
 		return LoadObject<UAnimSequenceBase>(nullptr, *(FString(AnimRoot) + R + TEXT(".") + FPaths::GetBaseFilename(R)));
 	}
 
+	// Tiere aus dem Fab-Paket „Animal Variety Pack“ (P2-21): Ordner, Dateikürzel und die Namen der Bewegungen
+	struct FAnimalSet
+	{
+		const TCHAR* Key; const TCHAR* Folder; const TCHAR* Prefix;
+		const TCHAR* Idle; const TCHAR* Walk; const TCHAR* Run; const TCHAR* Attack; const TCHAR* Hit; const TCHAR* Death;
+	};
+	const FAnimalSet AnimalSets[] = {
+		{ TEXT("Wolf"), TEXT("Wolf"), TEXT("Wolf"), TEXT("IdleBreathe"), TEXT("Walk"), TEXT("Run"), TEXT("Bite"), TEXT("GetHitFront"), TEXT("Death") },
+		{ TEXT("Fox"), TEXT("Fox"), TEXT("Fox"), TEXT("IdleBreathe"), TEXT("Walk"), TEXT("Run"), TEXT("Bite"), TEXT("GetHitFront"), TEXT("Death") },
+		{ TEXT("Crow"), TEXT("Crow"), TEXT("Crow"), TEXT("IdleLookAround"), TEXT("Walk"), TEXT("Hop"), TEXT("FlyingAttack"), nullptr, TEXT("DeathHitTheGround") },
+		{ TEXT("Stag"), TEXT("DeerStagAndDoe"), TEXT("DeerStag"), TEXT("IdleBreathe"), TEXT("Walk"), TEXT("Run"), TEXT("AntlersAttack"), TEXT("GetHit"), TEXT("Death") },
+		{ TEXT("Doe"), TEXT("DeerStagAndDoe"), TEXT("DeerDoe"), TEXT("IdleBreathe"), TEXT("Walk"), TEXT("Run"), nullptr, TEXT("GetHit"), TEXT("Death") },
+		{ TEXT("Pig"), TEXT("Pig"), TEXT("Pig"), TEXT("IdleBreathe"), TEXT("Walk"), TEXT("Run"), TEXT("attack"), TEXT("GetHit"), TEXT("Death") },
+	};
+
+	UAnimSequenceBase* AnimalAnim(const FAnimalSet& S, const TCHAR* Name)
+	{
+		if (!Name)
+		{
+			return nullptr;
+		}
+		const FString N = FString::Printf(TEXT("ANIM_%s_%s"), S.Prefix, Name);
+		return LoadObject<UAnimSequenceBase>(nullptr, *FString::Printf(TEXT("/Game/AnimalVarietyPack/%s/Animations/%s.%s"), S.Folder, *N, *N));
+	}
+
 	// Werte nach den Regeln aus docs/technik/FALKENRAST-MONSTER.md (PC 2, P2-5):
 	//   Leben 60 + 30 × Stufe, Schaden (3 + 2 × Stufe) – (5 + 3 × Stufe), EP 40 + 10 × Stufe; Abweichungen als Faktor je Art.
 	FPortalisMonsterType ByRule(const TCHAR* Id, const FText& Name, int32 Level, float HealthFactor, float DamageFactor)
@@ -104,6 +129,7 @@ namespace
 			M.AttackInterval = 2.0f; M.AggroRadius = 0.f; M.Roam = 6000.f;
 			M.Scale = 0.45f; M.WalkSpeed = 160.f; M.RunSpeed = 520.f;
 			M.MaterialPath = FrostSkin; M.Glow = 0.3f; M.CrackColor = FLinearColor(0.9f, 0.8f, 0.6f); M.SkinColor = FLinearColor(0.72f, 0.73f, 0.76f);
+			M.Animal = TEXT("Crow"); M.Scale = 1.5f; M.WalkSpeed = 90.f; M.RunSpeed = 300.f;   // Vogel-Platzhalter (Krähe), bis es ein Huhn gibt
 			T.Add(M);
 		}
 		{
@@ -112,6 +138,7 @@ namespace
 			M.AttackInterval = 1.9f; M.AggroRadius = 750.f; M.Roam = 9000.f;
 			M.Scale = 0.9f; M.WalkSpeed = 170.f; M.RunSpeed = 520.f;
 			M.MaterialPath = FrostSkin; M.Glow = 5.f; M.CrackColor = FLinearColor(0.3f, 0.62f, 1.f); M.SkinColor = FLinearColor(0.6f, 0.64f, 0.7f);
+			M.Animal = TEXT("Wolf"); M.AnimalSkin = TEXT("Arctic"); M.Scale = 1.05f;   // weißer Wolf (wird mit P2-23 zum grauen Bergwolf)
 			T.Add(M);
 		}
 		{
@@ -191,6 +218,7 @@ namespace
 			M.AttackInterval = 1.8f; M.AggroRadius = 700.f; M.Roam = 7000.f;
 			M.Scale = 0.62f; M.WalkSpeed = 180.f; M.RunSpeed = 540.f;
 			M.MaterialPath = FrostSkin; M.Glow = 1.5f; M.CrackColor = FLinearColor(0.95f, 0.5f, 0.15f); M.SkinColor = FLinearColor(0.24f, 0.09f, 0.04f);
+			M.Animal = TEXT("Fox"); M.Scale = 1.25f;
 			T.Add(M);
 		}
 		{
@@ -291,7 +319,11 @@ void APortalisMonster::BeginPlay()
 	DeathAnim = Anim(TEXT("Interactions/Takedowns/M_relaxed_takedown_stand_F_V_"));
 
 	UClass* LookClass = Type->LookClass ? LoadClass<AActor>(nullptr, Type->LookClass) : nullptr;
-	if (LookClass)
+	if (Type->Animal && SetupAnimal())
+	{
+		// Tiermodell gesetzt (Modell, Fell, Bewegungen, kleinere Kapsel)
+	}
+	else if (LookClass)
 	{
 		Driver->SetHiddenInGame(true); // Bewegungsquelle; sichtbar ist die Figur, die daran hängt
 		FActorSpawnParameters P;
@@ -343,6 +375,59 @@ void APortalisMonster::BeginPlay()
 	}
 	DamageHandle = UPortalisUnitComponent::OnDamage.AddUObject(this, &APortalisMonster::OnDamage);
 	SetState(EState::Wait);
+}
+
+bool APortalisMonster::SetupAnimal()
+{
+	const FAnimalSet* S = nullptr;
+	for (const FAnimalSet& A : AnimalSets)
+	{
+		if (FCString::Stricmp(A.Key, Type->Animal) == 0)
+		{
+			S = &A;
+		}
+	}
+	USkeletalMesh* Mesh = S ? LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/AnimalVarietyPack/%s/Meshes/SK_%s.SK_%s"), S->Folder, S->Prefix, S->Prefix)) : nullptr;
+	if (!Mesh)
+	{
+		UE_LOG(LogPortalis, Warning, TEXT("[Monster] Tiermodell %s fehlt (Fab-Paket nicht kopiert?) – %s bleibt Puppe"), Type->Animal, *Type->Id.ToString());
+		return false;
+	}
+	Driver->SetSkeletalMesh(Mesh);
+	Driver->SetHiddenInGame(false);
+	// Fellvariante: M_Wolf → M_WolfArctic, M_WolfFur → M_WolfFurArctic
+	if (Type->AnimalSkin)
+	{
+		for (int32 i = 0; i < Driver->GetNumMaterials(); ++i)
+		{
+			if (const UMaterialInterface* M = Driver->GetMaterial(i))
+			{
+				const FString Name = M->GetName() + Type->AnimalSkin;
+				if (UMaterialInterface* V = LoadObject<UMaterialInterface>(nullptr, *FString::Printf(TEXT("/Game/AnimalVarietyPack/%s/Materials/%s.%s"), S->Folder, *Name, *Name)))
+				{
+					Driver->SetMaterial(i, V);
+				}
+			}
+		}
+	}
+	// Kapsel an die Tiergröße anpassen (Füße am Kapselboden), Namensschild knapp über dem Rücken
+	const float MeshHeight = Mesh->GetBounds().BoxExtent.Z * 2.f;
+	const float Half = FMath::Max(30.f, MeshHeight * 0.5f);
+	Capsule->SetCapsuleSize(FMath::Min(Half, 45.f), Half);
+	Driver->SetRelativeLocation(FVector(0, 0, -Half));
+	Unit->HeightCm = MeshHeight * Type->Scale;
+	// Lager setzen Monster für eine Puppenkapsel (halbe Höhe 90) auf den Boden – um den Unterschied absenken
+	const FVector Drop(0, 0, (90.f - Half) * Type->Scale);
+	SetActorLocation(GetActorLocation() - Drop);
+	HomeLocation -= Drop;
+
+	IdleAnim = AnimalAnim(*S, S->Idle);
+	WalkAnim = AnimalAnim(*S, S->Walk);
+	RunAnim = AnimalAnim(*S, S->Run);
+	AttackAnim = AnimalAnim(*S, S->Attack);
+	HitAnim = AnimalAnim(*S, S->Hit);
+	DeathAnim = AnimalAnim(*S, S->Death);
+	return true;
 }
 
 void APortalisMonster::EndPlay(const EEndPlayReason::Type Reason)

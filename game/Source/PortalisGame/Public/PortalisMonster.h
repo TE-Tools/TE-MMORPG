@@ -32,6 +32,10 @@ struct FPortalisMonsterType
 	FLinearColor CrackColor = FLinearColor(1.f, 0.32f, 0.04f);
 	FLinearColor SkinColor = FLinearColor(0.035f, 0.03f, 0.028f);
 	float LightIntensity = 0.f;   // > 0: eigenes Glutlicht
+	// Tiermodell aus game/Content/AnimalVarietyPack (Fab, nicht im Repo): "Wolf", "Fox", "Crow", "Stag", "Doe", "Pig".
+	// Ersetzt Puppe, LookClass und Haut. Fehlt das Paket, bleibt es bei der Puppe.
+	const TCHAR* Animal = nullptr;
+	const TCHAR* AnimalSkin = nullptr;   // Fellvariante, z. B. "Arctic" (M_Wolf → M_WolfArctic)
 
 	static const FPortalisMonsterType* Find(FName Id);
 };
@@ -74,6 +78,7 @@ private:
 	FVector PickRoamPoint() const;
 	APawn* GetPlayerPawn() const;
 	void Respawn();
+	bool SetupAnimal();
 
 	const FPortalisMonsterType* Type = nullptr;
 	FVector HomeLocation = FVector::ZeroVector;

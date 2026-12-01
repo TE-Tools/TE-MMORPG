@@ -365,8 +365,27 @@ try:
                 return True
         return False
 
+    # Echte Fichten aus dem Fab-Paket (fichte_umwandeln.py), sonst Kegel-Kiefern als Ersatz.
+    # Vorerst AUS: Die Megaplants-Fichte hängt ihre Nadelzweige erst über Nanite-Baugruppen an – umgewandelt
+    # bleibt nur das kahle Gerüst, und die volle Fassung ist zu schwer für schwache Rechner (Thomas, 01.12.: Grafik sparen).
+    # Einschalten mit Umgebungsvariable PORTALIS_FICHTEN=1, sobald ein leichteres Nadelbaum-Modell da ist.
+    FICHTEN = [(m, m.get_bounds().box_extent.z * 2 / 100) for m in
+               (unreal.load_asset(f"/Game/Portalis/Pflanzen/SM_Fichte_{v}") for v in "ABCD") if m] \
+        if os.environ.get("PORTALIS_FICHTEN") == "1" else []
+    log(f"{len(FICHTEN)} Fichten-Modelle gefunden" if FICHTEN else "WARNUNG: keine Fichten-Modelle – Kegel-Kiefern als Ersatz")
+
     def kiefer(x, y, h, label):
         z = H(x, y) - 0.3
+        if FICHTEN:
+            # Modell mit passender Größe wählen (große Bäume nicht auf winzig stauchen), Stamm als unsichtbare Kollision
+            fits = [f for f in FICHTEN if 0.45 <= h / f[1] <= 1.3] or FICHTEN
+            mesh, mh = rnd.choice(fits)
+            s = h / mh
+            part(mesh, None, (x, y, z), (rnd.uniform(-2, 2), rnd.uniform(0, 360), rnd.uniform(-2, 2)), (s, s, s), f"{label}_Fichte")
+            st = part(CYL, None, (x, y, z + 1.5), (0, 0, 0), (h * 0.03 + 0.25, h * 0.03 + 0.25, 3), f"{label}_Stamm")
+            st.set_actor_hidden_in_game(True)
+            st.static_mesh_component.set_visibility(False)
+            return
         part(CYL, M_BARK, (x, y, z + h * 0.2), (0, 0, 0), (h * 0.06, h * 0.06, h * 0.4), f"{label}_Stamm")
         for k, (zf, rf, hf) in enumerate(((0.22, 0.42, 0.42), (0.45, 0.32, 0.36), (0.66, 0.22, 0.32))):
             r = h * rf * rnd.uniform(0.9, 1.1)
@@ -382,7 +401,7 @@ try:
         x, y = -450 + math.cos(a) * d, -450 + math.sin(a) * d * 0.85
         if near_road_or_town(x, y) or not slope_ok(x, y):
             continue
-        kiefer(x, y, rnd.uniform(4.5, 9.5) * (1.15 - d / 340), f"Frostwald_{trees}")
+        kiefer(x, y, (rnd.uniform(9, 20) if FICHTEN else rnd.uniform(4.5, 9.5)) * (1.15 - d / 340), f"Frostwald_{trees}")
         trees += 1
     # Kleine Gruppen in Mulden am Talrand
     groups = 0
@@ -391,7 +410,7 @@ try:
             x, y = gx + rnd.uniform(-35, 35), gy + rnd.uniform(-35, 35)
             if near_road_or_town(x, y) or not slope_ok(x, y) or H(x, y) < 2.6:
                 continue
-            kiefer(x, y, rnd.uniform(3.5, 7.0), f"Kiefern_{groups}_{i}")
+            kiefer(x, y, rnd.uniform(5, 13) if FICHTEN else rnd.uniform(3.5, 7.0), f"Kiefern_{groups}_{i}")
             trees += 1
         groups += 1
     log(f"{trees} Zwergkiefern (Frostwald und {groups} Gruppen)")
