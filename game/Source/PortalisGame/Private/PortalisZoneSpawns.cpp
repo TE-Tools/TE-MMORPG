@@ -7,6 +7,10 @@
 
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "Components/PointLightComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/StaticMeshActor.h"
 #include "Engine/Engine.h"
 #include "Misc/CommandLine.h"
 #include "TimerManager.h"
@@ -252,6 +256,7 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			Camp(TEXT("schimmerwolf"), FVector2D(520.f, 150.f), 4, 2200.f);        // weiter draußen, St. 5
 			Camp(TEXT("wegelagerer"), FVector2D(-430.f, -60.f), 4, 1800.f);        // Hohlweg im Westen, St. 5
 			Camp(TEXT("risskriecher"), FVector2D(620.f, -480.f), 4, 2000.f);       // Risse am Ruinenrand, St. 7
+			Camp(TEXT("rissranke"), FVector2D(180.f, 320.f), 5, 1500.f);           // Welke Lichtung, St. 4 („Was die Rehe meiden“, P2-43)
 		}
 	}
 	else if (Map.EndsWith(TEXT("Glutkessel")))
@@ -279,6 +284,30 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			APortalisNpc::SpawnAt(W, TEXT("mirun-aschenstimme"), FVector2D(330.f, 380.f), 30.f, Twinblast, EPortalisNpcSkin::Ezhari); // Ufer der Ahnen
 			APortalisNpc::SpawnAt(W, TEXT("haldis-wegemann"), FVector2D(-200.f, -540.f), 90.f, TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), EPortalisNpcSkin::Normal);     // Lager der Fremden an den Dampfquellen
 		}
+		// Drei Ahnenfeuer am Ufer der Ahnen (Quest „Die Namen der Ahnen“, P2-43): Feuerstelle mit Glutlicht
+		{
+			UStaticMesh* Fire = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/ElderboomVillage/Meshes/SM_Campfire_uenpfeifa_lod3_Var1.SM_Campfire_uenpfeifa_lod3_Var1"));
+			for (const FVector2D& M : { FVector2D(470.f, 420.f), FVector2D(565.f, 505.f), FVector2D(430.f, 520.f) })
+			{
+				const FVector G = Ground(FVector(M.X * 100.f, M.Y * 100.f, 0.f));
+				FActorSpawnParameters SP;
+				SP.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+				if (AStaticMeshActor* A = GetWorld()->SpawnActor<AStaticMeshActor>(G, FRotator::ZeroRotator, SP))
+				{
+					A->GetStaticMeshComponent()->SetMobility(EComponentMobility::Movable);
+					A->GetStaticMeshComponent()->SetStaticMesh(Fire);
+					A->SetActorScale3D(FVector(1.6f));
+					UPointLightComponent* L = NewObject<UPointLightComponent>(A);
+					L->SetupAttachment(A->GetRootComponent());
+					L->SetRelativeLocation(FVector(0, 0, 80.f));
+					L->SetIntensity(9000.f);
+					L->SetAttenuationRadius(1400.f);
+					L->SetLightColor(FLinearColor(1.f, 0.5f, 0.15f));
+					L->SetCastShadows(false);
+					L->RegisterComponent();
+				}
+			}
+		}
 		if (bMonsters)
 		{
 			// Questorte aus docs/design/STARTGEBIETE.md (Meter, Mitte = Asharra)
@@ -289,6 +318,7 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			Camp(TEXT("funkenhaeher"), FVector2D(-550.f, 200.f), 7, 2500.f);             // Obsidianhain, St. 4
 			Camp(TEXT("rauchpirscher"), FVector2D(500.f, 450.f), 8, 2500.f);             // Ufer der Ahnen am Lavasee, St. 6
 			Camp(TEXT("erwachter-glutwaechter"), FVector2D(-500.f, 650.f), 5, 2000.f);   // vor der Erloschenen Pforte, St. 9
+			Camp(TEXT("aschekaefer"), FVector2D(180.f, 140.f), 7, 2500.f);              // Ascheebene, St. 1 („Käfer für den Kessel“, P2-43)
 		}
 	}
 	else if (Map.EndsWith(TEXT("Frostkamm")))

@@ -1205,4 +1205,23 @@ P2-8 und P2-9 kann ich jetzt angehen.
   - Talentbäume, Spott und Kehlschlag
   - Gebot des Schweigens (Unterbrechen)
   - passive Volksfähigkeiten (Federleicht, Waldkind, Kiemen)
-  - eigene Animationen je Fähigkeit (jetzt Schwerthiebe und Stoß-Bewegung) **PC 1:** Das Fenster zeigt jetzt 7 Ziele. Gern im UI-Stil überarbeiten (`APortalisPortalNpc::ShowChoice`).
+  - eigene Animationen je Fähigkeit (jetzt Schwerthiebe und Stoß-Bewegung)
+
+**Erste Quests spielbar (P2-43, erster Teil):**
+- **Prüfskript:** `tools/quest_pruefen.py` prüft je Startgebiet jede Quest:
+  - Questgeber und Abgabe stehen in der Welt.
+  - Die Gegnerart hat ein Lager.
+  - Der Ort für „erreichen“ ist bekannt.
+  - „Sammeln“ hat eine Quelle (Beute oder Sammelstelle).
+- **Behoben:**
+  - **Neue Gegnerarten:** Aschekäfer (Glutkessel, Ascheebene, St. 1) und Rissranke (Falkenrast, Welke Lichtung, St. 4, lässt bleiche Blüten fallen).
+  - **Neue Orte** in `PortalisQuestUi.cpp`:
+    - Falkenrast: Welke Lichtung, Ruinentor
+    - Glutkessel: Herdstein, Lager der Fremden und die drei Ahnenfeuer. Die Feuer stehen jetzt sichtbar mit Glutlicht am Ufer der Ahnen.
+  - **Sammelstellen** (`PortalisGather.h/.cpp`, neu):
+    - Kiefernholz im Frostwald (Windkamm), Moospilze im Kronenwald (Grünschleier)
+    - Man hebt sie im Vorbeilaufen auf, wenn eine Quest sie braucht. Nach 45 s wachsen sie nach.
+    - Test: `-PortalisSammelTest=<quest>`, geprüft mit „Pilze für Kerron“.
+- **Ergebnis:** Alle Quests der vier Startgebiete bis Stufe 9 haben jetzt Geber, Gegner, Orte und Quellen.
+  - Offen sind nur die Stufe-10-Quests. Sie enden bei **Halvard Esch in der Hohen Mark**, und dieses Gebiet ist noch nicht gebaut. Gehört zu „weitere Welten“ in `IDEEN.md`.
+  - „Herstellen“-Ziele (4 Quests) brauchen noch das Handwerk. **PC 1:** Das Fenster zeigt jetzt 7 Ziele. Gern im UI-Stil überarbeiten (`APortalisPortalNpc::ShowChoice`).

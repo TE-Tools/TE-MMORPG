@@ -322,6 +322,14 @@ void UPortalisQuestUiSubsystem::LoadPlaces()
 		{ TEXT("Gruenschleier"), TEXT("Tiefer Tümpel"), FVector2D(500, -560), 35.f },
 		{ TEXT("Gruenschleier"), TEXT("Obere Furt"), FVector2D(304, 760), 25.f },
 		{ TEXT("Gruenschleier"), TEXT("Untere Furt"), FVector2D(545, 68), 25.f },
+		// P2-43 (PC 2): Orte der ersten Quests, die noch fehlten
+		{ TEXT("Falkenrast"), TEXT("Welke Lichtung"), FVector2D(180, 320), 40.f },
+		{ TEXT("Falkenrast"), TEXT("Ruinentor"), FVector2D(585, -445), 35.f },
+		{ TEXT("Glutkessel"), TEXT("Herdstein"), FVector2D(0, 6), 20.f },
+		{ TEXT("Glutkessel"), TEXT("Lager der Fremden"), FVector2D(-200, -550), 35.f },
+		{ TEXT("Glutkessel"), TEXT("Altes Ahnenfeuer"), FVector2D(470, 420), 20.f },
+		{ TEXT("Glutkessel"), TEXT("Ahnenfeuer am Kraterrand"), FVector2D(565, 505), 20.f },
+		{ TEXT("Glutkessel"), TEXT("Ahnenfeuer der Ersten"), FVector2D(430, 520), 20.f },
 	};
 	for (const auto& E : Extra)
 	{

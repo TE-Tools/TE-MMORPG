@@ -308,6 +308,23 @@ namespace
 			M.AggroRadius = 0.f; M.Roam = 5000.f; M.WalkSpeed = 80.f; M.RunSpeed = 280.f; M.Animal = TEXT("Crow"); M.Scale = 1.2f;
 			T.Add(M);
 		}
+		// --- Fehlende Quest-Gegner der Startgebiete (P2-43, PC 2; content-data/creatures) ---
+		{
+			// aschekaefer (St. 1, Glutkessel): Käfer im Aschefeld, Panzer für den Kessel (Quest „Käfer für den Kessel“)
+			FPortalisMonsterType M = ByRule(TEXT("aschekaefer"), LOCTEXT("Aschekaefer", "Aschekäfer"), 1, 0.85f, 0.7f);
+			M.AttackInterval = 2.4f; M.AggroRadius = 0.f; M.Roam = 5000.f;
+			M.Scale = 0.55f; M.WalkSpeed = 90.f; M.RunSpeed = 300.f;
+			M.MaterialPath = FrostSkin; M.Glow = 2.f; M.CrackColor = FLinearColor(1.f, 0.4f, 0.08f); M.SkinColor = FLinearColor(0.05f, 0.045f, 0.04f);
+			T.Add(M);
+		}
+		{
+			// rissranke (St. 4–5, Graufichtenwald, revierhaft): Ranke aus einem Riss, bleiche Blüten (Quest „Was die Rehe meiden“)
+			FPortalisMonsterType M = ByRule(TEXT("rissranke"), LOCTEXT("Rissranke", "Rissranke"), 4, 1.f, 0.9f);
+			M.AttackInterval = 2.2f; M.AggroRadius = 600.f; M.Roam = 1500.f;
+			M.Scale = 0.95f; M.WalkSpeed = 60.f; M.RunSpeed = 220.f;
+			M.MaterialPath = FrostSkin; M.Glow = 6.f; M.CrackColor = FLinearColor(0.75f, 0.45f, 1.f); M.SkinColor = FLinearColor(0.06f, 0.08f, 0.05f);
+			T.Add(M);
+		}
 		// --- Lebendige Waldstadt Lethwyn (P2-40, Thomas 01.12.: „Leute laufen rum, Kinder spielen, liebe Kreaturen“) ---
 		// friedlich: nicht angreifbar, kein Ziel, laufen nur in ihrem kleinen Bereich umher
 		auto Friendly = [&T](const TCHAR* Id, const FText& Name, float Roam, float Walk, float Scale, const TCHAR* Look, const TCHAR* Animal)
