@@ -62,6 +62,28 @@ struct FPortalisCharacterDef
 	FText NotYet;
 };
 
+/** Aussehen eines Charakters (Thomas, 01.12.: „Feuer-Menschen mehr wie Feuer, Wasser mehr Wasser … mehr Details in der Erstellung“). */
+struct FPortalisLook
+{
+	int32 Skin = 0;        // Hautton (Liste je Volk)
+	int32 Glow = 0;        // Farbe der Risse/Adern/Linien bzw. bei Menschen des Kristall-Amuletts
+	int32 Strength = 1;    // Leuchtstärke 0 schwach, 1 mittel, 2 stark
+	int32 Height = 1;      // Größe 0 klein, 1 mittel, 2 groß
+	bool bEffects = true;  // Element-Effekte (Flammen in den Händen, Leuchten …)
+};
+
+/** Wahlmöglichkeiten je Volk (VOELKER-AUSSEHEN.md) und die Merkmale für die Erstellung. */
+struct FPortalisLookOptions
+{
+	bool bSkinMaterial = true;                     // false: Menschen behalten ihre Haut, nur das Amulett leuchtet
+	TArray<TPair<FText, FLinearColor>> Skins;      // Hauttöne
+	TArray<TPair<FText, FLinearColor>> Glows;      // Leuchtfarben
+	FText GlowLabel;                               // „Glutrisse“, „Windlinien“ …
+	float GlowLevels[3] = { 3.f, 7.f, 11.f };      // Material-Parameter Glut je Stärke
+	TArray<TPair<FText, FText>> Traits;            // Merkmal → Beschreibung (Körper, Haare, Licht, Zeichen)
+	FText EffectsLabel;                            // „Flammen in den Händen“ …
+};
+
 namespace PortalisCharacters
 {
 	constexpr int32 MaxCharacters = 10;
@@ -86,6 +108,13 @@ namespace PortalisCharacters
 	PORTALISGAME_API FText ValidateName(const FString& First, const FString& Last);
 	/** Legt einen Charakter an; Rückgabe NAME_None bei Fehler (OutError gefüllt). Name = „Vorname Nachname“. */
 	PORTALISGAME_API FName Create(const FString& First, const FString& Last, FName People, FName Class, const FString& Figure, bool bFemale, FText& OutError);
+	/** Aussehen-Optionen eines Volkes (unbekannte Völker: die der Menschen). */
+	PORTALISGAME_API const FPortalisLookOptions& LookOptions(FName People);
+	PORTALISGAME_API FPortalisLook GetLook(FName CharId);
+	PORTALISGAME_API void SetLook(FName CharId, const FPortalisLook& Look);
+	/** Größe als Faktor für die Figur (0,94 / 1 / 1,06). */
+	PORTALISGAME_API float HeightScale(int32 Height);
+
 	/** Löscht Charakter und Fortschritt (nur nach Rückfrage im Menü). */
 	PORTALISGAME_API void Delete(FName Id);
 	PORTALISGAME_API FString RandomFirstName(FName People, bool bFemale);

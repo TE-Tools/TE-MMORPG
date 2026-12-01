@@ -573,6 +573,7 @@ void UPortalisCharacterSelectSubsystem::StartCreate()
 void UPortalisCharacterSelectSubsystem::ChoosePeople(FName People)
 {
 	NewPeople = People;
+	NewAppearance = FPortalisLook();
 	const FPortalisPeopleDef* P = PortalisCharacters::FindPeople(People);
 	NewClass = P && P->Classes.Num() ? P->Classes[0] : FName(TEXT("nahkampf"));
 	RandomizeName();
@@ -599,7 +600,9 @@ void UPortalisCharacterSelectSubsystem::DoCreate()
 		Rebuild();
 		return;
 	}
-	UE_LOG(LogPortalis, Display, TEXT("[Charaktermenü] erstellt: %s %s (%s, %s, %s)"), *NewFirst, *NewLast, *NewPeople.ToString(), *NewClass.ToString(), *Look);
+	PortalisCharacters::SetLook(Id, NewAppearance);
+	UE_LOG(LogPortalis, Display, TEXT("[Charaktermenü] erstellt: %s %s (%s, %s, %s, Haut %d, Leuchten %d/%d, Größe %d)"), *NewFirst, *NewLast, *NewPeople.ToString(), *NewClass.ToString(), *Look,
+		NewAppearance.Skin, NewAppearance.Glow, NewAppearance.Strength, NewAppearance.Height);
 	Selected = Id;
 	Current = EPage::Select;
 	Rebuild();
@@ -703,6 +706,98 @@ TSharedRef<SWidget> UPortalisCharacterSelectSubsystem::BuildCreate()
 			[ Toggle(LOCTEXT("Gestalt2", "Gestalt 2"), NewLook == 1, [](UPortalisCharacterSelectSubsystem* S) { S->NewLook = 1; }) ]
 		];
 
+	// Aussehen (Thomas, 01.12.: „Feuer mehr wie Feuer, Wasser mehr Wasser … mehr Details in der Charaktererstellung“)
+	const FPortalisLookOptions& Opt = PortalisCharacters::LookOptions(NewPeople);
+	const FPortalisLook& A = NewAppearance;
+	auto Swatches = [Weak](const TArray<TPair<FText, FLinearColor>>& List, int32 Current, bool bGlow)
+	{
+		TSharedRef<SHorizontalBox> Row = SNew(SHorizontalBox);
+		for (int32 i = 0; i < List.Num(); ++i)
+		{
+			const bool bSel = i == Current;
+			const FLinearColor Col = List[i].Value;
+			Row->AddSlot().AutoWidth().Padding(0, 0, 6, 0)
+			[
+				SNew(SButton).ButtonStyle(FCoreStyle::Get(), "NoBorder").ToolTipText(List[i].Key)
+				.OnClicked_Lambda([Weak, i, bGlow]() { if (Weak.IsValid()) { (bGlow ? Weak->NewAppearance.Glow : Weak->NewAppearance.Skin) = i; Weak->Rebuild(); } return FReply::Handled(); })
+				[
+					SNew(SBox).WidthOverride(34.f).HeightOverride(34.f)
+					[ SNew(SBorder).BorderImage(Box(Col, 17.f, bSel ? Gold : FLinearColor(0.1f, 0.07f, 0.04f), bSel ? 3.f : 1.5f)) ]
+				]
+			];
+		}
+		return Row;
+	};
+	auto Steps = [Weak, &Toggle](const FText& A0, const FText& A1, const FText& A2, int32 Current, bool bHeight)
+	{
+		TSharedRef<SHorizontalBox> Row = SNew(SHorizontalBox);
+		const FText Names[] = { A0, A1, A2 };
+		for (int32 i = 0; i < 3; ++i)
+		{
+			Row->AddSlot().AutoWidth().Padding(0, 0, 5, 0)
+			[ Toggle(Names[i], i == Current, [i, bHeight](UPortalisCharacterSelectSubsystem* S) { (bHeight ? S->NewAppearance.Height : S->NewAppearance.Strength) = i; }) ];
+		}
+		return Row;
+	};
+	const FLinearColor SkinCol = Opt.Skins.Num() ? Opt.Skins[FMath::Clamp(A.Skin, 0, Opt.Skins.Num() - 1)].Value : FLinearColor(0.75f, 0.58f, 0.45f);
+	const FLinearColor GlowCol = Opt.Glows.Num() ? Opt.Glows[FMath::Clamp(A.Glow, 0, Opt.Glows.Num() - 1)].Value : Gold;
+	const FText SkinName = Opt.Skins.Num() ? Opt.Skins[FMath::Clamp(A.Skin, 0, Opt.Skins.Num() - 1)].Key : FText::GetEmpty();
+	const FText GlowName = Opt.Glows.Num() ? Opt.Glows[FMath::Clamp(A.Glow, 0, Opt.Glows.Num() - 1)].Key : FText::GetEmpty();
+	// Vorschau: Kreis in der Hautfarbe, Ring und Schein in der Leuchtfarbe (Stärke = Breite und Schein), Größe = Kreisgröße
+	const float PreviewSize = 78.f * PortalisCharacters::HeightScale(A.Height) * PortalisCharacters::HeightScale(A.Height);
+	const float GlowAlpha = A.bEffects ? 0.18f + 0.14f * A.Strength : 0.f;
+	TSharedRef<SWidget> Preview = SNew(SBox).WidthOverride(120.f).HeightOverride(120.f)
+		[
+			SNew(SOverlay)
+			+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
+			[ SNew(SBox).WidthOverride(PreviewSize + 34.f).HeightOverride(PreviewSize + 34.f)[ SNew(SBorder).BorderImage(Box(GlowCol.CopyWithNewOpacity(GlowAlpha), (PreviewSize + 34.f) * 0.5f)) ] ]
+			+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
+			[ SNew(SBox).WidthOverride(PreviewSize).HeightOverride(PreviewSize)[ SNew(SBorder).BorderImage(Box(Opt.bSkinMaterial ? SkinCol : FLinearColor(0.75f, 0.58f, 0.45f), PreviewSize * 0.5f, GlowCol, Opt.bSkinMaterial ? 2.f + 2.f * A.Strength : 2.f)) ] ]
+			+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
+			[ Opt.bSkinMaterial ? SNullWidget::NullWidget : StaticCastSharedRef<SWidget>(SNew(SBox).WidthOverride(16.f).HeightOverride(16.f)[ SNew(SBorder).BorderImage(Box(GlowCol, 8.f, FLinearColor::White, 1.f)) ]) ]
+		];
+	TSharedRef<SVerticalBox> Appearance = SNew(SVerticalBox);
+	Appearance->AddSlot().AutoHeight()
+	[
+		SNew(SHorizontalBox)
+		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Top)[ Preview ]
+		+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center).Padding(10, 0, 0, 0)
+		[
+			SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight()[ Label(Opt.bSkinMaterial ? FText::Format(LOCTEXT("VorschauHaut", "Haut: {0}"), SkinName) : LOCTEXT("VorschauMensch", "Haut wie bei Menschen"), 12, TextCol) ]
+			+ SVerticalBox::Slot().AutoHeight()[ Label(FText::Format(LOCTEXT("VorschauLeuchten", "{0}: {1}"), Opt.GlowLabel, GlowName), 12, GlowCol) ]
+		]
+	];
+	if (Opt.bSkinMaterial)
+	{
+		Appearance->AddSlot().AutoHeight().Padding(0, 6, 0, 2)[ Label(LOCTEXT("Hautton", "Hautton"), 12, Dim, false) ];
+		Appearance->AddSlot().AutoHeight()[ Swatches(Opt.Skins, A.Skin, false) ];
+	}
+	Appearance->AddSlot().AutoHeight().Padding(0, 8, 0, 2)[ Label(FText::Format(LOCTEXT("LeuchtFarbe", "Farbe: {0}"), Opt.GlowLabel), 12, Dim, false) ];
+	Appearance->AddSlot().AutoHeight()[ Swatches(Opt.Glows, A.Glow, true) ];
+	Appearance->AddSlot().AutoHeight().Padding(0, 8, 0, 2)[ Label(LOCTEXT("Staerke", "Leuchtstärke"), 12, Dim, false) ];
+	Appearance->AddSlot().AutoHeight()[ Steps(LOCTEXT("Schwach", "Schwach"), LOCTEXT("Mittel", "Mittel"), LOCTEXT("Stark", "Stark"), A.Strength, false) ];
+	Appearance->AddSlot().AutoHeight().Padding(0, 8, 0, 2)[ Label(LOCTEXT("Groesse", "Größe"), 12, Dim, false) ];
+	Appearance->AddSlot().AutoHeight()[ Steps(LOCTEXT("Klein", "Klein"), LOCTEXT("MittelG", "Mittel"), LOCTEXT("Gross", "Groß"), A.Height, true) ];
+	Appearance->AddSlot().AutoHeight().Padding(0, 8, 0, 0)
+	[ Toggle(FText::Format(LOCTEXT("Effekte", "{0}: {1}"), Opt.EffectsLabel, A.bEffects ? LOCTEXT("An", "an") : LOCTEXT("Aus", "aus")), A.bEffects,
+		[](UPortalisCharacterSelectSubsystem* S) { S->NewAppearance.bEffects = !S->NewAppearance.bEffects; }) ];
+
+	// Merkmale des Volkes (VOELKER-AUSSEHEN.md) als vier Kärtchen
+	TSharedRef<SHorizontalBox> Traits = SNew(SHorizontalBox);
+	for (const TPair<FText, FText>& T : Opt.Traits)
+	{
+		Traits->AddSlot().FillWidth(1.f).Padding(0, 0, 8, 0)
+		[
+			SNew(SBorder).BorderImage(Box(FLinearColor(0.157f, 0.122f, 0.086f, 0.92f), 6.f, P ? P->Color * 0.7f : Gold, 1.f)).Padding(FMargin(10, 6))
+			[
+				SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight()[ Label(T.Key, 12, P ? P->Color : Gold) ]
+				+ SVerticalBox::Slot().AutoHeight()[ Label(T.Value, 10, TextCol, false) ]
+			]
+		];
+	}
+
 	// 4. Name
 	const bool bCanCreate = P && P->bPlayable && Cl && Cl->bPlayable;
 	TSharedRef<SWidget> NameRow = SNew(SVerticalBox)
@@ -751,7 +846,7 @@ TSharedRef<SWidget> UPortalisCharacterSelectSubsystem::BuildCreate()
 	const bool bHasChars = PortalisCharacters::All().Num() > 0;
 	return SNew(SBorder).BorderImage(Box(PanelCol, 10.f, Gold, 1.5f)).Padding(22.f)
 		[
-			SNew(SBox).WidthOverride(1100.f)
+			SNew(SBox).WidthOverride(1240.f)
 			[
 				SNew(SVerticalBox)
 				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
@@ -760,6 +855,7 @@ TSharedRef<SWidget> UPortalisCharacterSelectSubsystem::BuildCreate()
 				+ SVerticalBox::Slot().AutoHeight()[ PeopleRow ]
 				+ SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)
 				[ Label(P ? (P->bPlayable ? P->Description : P->NotYet) : FText::GetEmpty(), 12, P ? P->Color : TextCol, false) ]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)[ Traits ]
 				+ SVerticalBox::Slot().AutoHeight()
 				[
 					SNew(SHorizontalBox)
@@ -769,12 +865,21 @@ TSharedRef<SWidget> UPortalisCharacterSelectSubsystem::BuildCreate()
 						+ SVerticalBox::Slot().AutoHeight()[ Heading(LOCTEXT("Schritt2", "2.  Erste Skillung  (die anderen spielst du beim Lehrer frei – wechseln jederzeit)")) ]
 						+ SVerticalBox::Slot().AutoHeight()[ ClassList ]
 					]
+					+ SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 20, 0)
+					[
+						SNew(SBox).WidthOverride(300.f)
+						[
+							SNew(SVerticalBox)
+							+ SVerticalBox::Slot().AutoHeight()[ Heading(LOCTEXT("SchrittAussehen", "3.  Aussehen")) ]
+							+ SVerticalBox::Slot().AutoHeight()[ Appearance ]
+						]
+					]
 					+ SHorizontalBox::Slot().AutoWidth()
 					[
 						SNew(SVerticalBox)
-						+ SVerticalBox::Slot().AutoHeight()[ Heading(LOCTEXT("Schritt3", "3.  Gestalt")) ]
+						+ SVerticalBox::Slot().AutoHeight()[ Heading(LOCTEXT("Schritt3", "4.  Gestalt")) ]
 						+ SVerticalBox::Slot().AutoHeight()[ Looks ]
-						+ SVerticalBox::Slot().AutoHeight()[ Heading(LOCTEXT("Schritt4", "4.  Name")) ]
+						+ SVerticalBox::Slot().AutoHeight()[ Heading(LOCTEXT("Schritt4", "5.  Name")) ]
 						+ SVerticalBox::Slot().AutoHeight()[ NameRow ]
 					]
 				]

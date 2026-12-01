@@ -80,6 +80,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-30 | **Moderne, bunte Symbole** (Thomas: „UI bunter, modernere Icons, hellere Farben, nicht schwarz“) – Fähigkeiten, Gegenstände, Mikroleiste, nach `docs/planung/UI-STIL.md` | offen – **als Nächstes nach den Tests** |
 | P2-31 | **Leichter Fallschaden** (Thomas, 01.12.: „Fallschaden fehlt, leicht“) | offen – **zuerst** |
 | P2-32 | **Lava: einsinken, darin schwimmen, Leben verlieren, Auswege** (Thomas, 01.12.) | offen – nach P2-31 |
+| T-11 | **Völker sehen nach ihrem Element aus + Aussehen in der Charaktererstellung** | offen – mit T-10 |
 | T-10 | **Aktive Quest rechts (nur eine) + Ziel und Richtungspfeil auf der Minikarte** | offen – mit T-8 |
 | T-9 | **Neue bunte Fähigkeitssymbole + Wappen der vier Skillungen** (P2-30: Fähigkeiten macht PC 1) | offen – mit T-8 |
 | T-8 | **Portale in der Oberfläche: Minikarte im Portalring, Ring ums Porträt, Element-Leiste, hellere Flächen** + Tour-Fix GD/GE | offen – mit T-6/T-7 |
@@ -679,6 +680,45 @@ Thomas: „Lava soll man untergehen können … und schwimmen drin können, trot
   - Springt die Raute nach Erledigung zum nächsten Ziel?
   - Stört der anklickbare Verfolger die Kamera-Maus?
 - **Testen:** Frostkamm FQ1–FQ4 (mit zwei Quests, einmal umschalten), Bilder `docs/bilder/test-t10-*.jpg`.
+
+### T-11 Völker nach ihrem Element und Aussehen in der Erstellung (Thomas, 01.12.: „die Feuer-Menschen mehr wie Feuer, die Wasser mehr Wasser usw. … und in der Charaktererstellung mehr Details“)
+**Erstellung (PC 1, `PortalisCharacterSelect.cpp`):**
+- Unter der Volksbeschreibung stehen jetzt **vier Merkmal-Kärtchen** (Körper, Haare, Licht, Zeichen) aus `VOELKER-AUSSEHEN.md`. Für Aeren steht dort Luft, für Nerai Wasser.
+- Neue Spalte **„3. Aussehen“**:
+  - Vorschau-Kreis
+  - **Hautton** (4 je Volk)
+  - **Leuchtfarbe** (Glutrisse, Windlinien, Leuchtadern, Strömungslinien; bei Menschen das Kristall-Amulett)
+  - **Leuchtstärke** schwach/mittel/stark
+  - **Größe** klein/mittel/groß
+  - **Element-Effekte** an/aus
+- Danach kommen „4. Gestalt“ und „5. Name“. Das Fenster ist jetzt 1240 px breit.
+- Gespeichert je Charakter: `Haut=`, `Leuchtfarbe=`, `Leuchtstaerke=`, `Groesse=`, `Effekte=`. Alte Charaktere bekommen die Vorgaben (erste Farbe, mittel).
+
+**Im Spiel (`PortalisFireForm.cpp`, jetzt „Volksgestalt“ für alle Völker):**
+- Alle Völker außer Menschen bekommen das Material `M_Portalis_Ezhari_Haut` mit ihren Farben (`HautFarbe`, `RissFarbe`, `Glut`):
+  - **Ezhari** wie bisher, mit Flammen in den Händen
+  - **Aeren** blasse Wolkenhaut mit türkisen Windlinien
+  - **Velthari** Rindenhaut mit grünen Adern
+  - **Nerai** Seehaut mit Aqua-Linien
+- Ein Licht in der Brust leuchtet in der Leuchtfarbe.
+- **Menschen:** eigene Haut bleibt, nur ein schwaches Amulett-Licht leuchtet (Erde = Kultur, E53).
+- **Größe:** Die sichtbare Figur wird mit 0,94, 1 oder 1,06 skaliert.
+
+**Bitte prüfen:**
+- Passt das Erstellungsfenster bei 1920×1080 ganz auf den Bildschirm? Sonst bitte melden, dann mache ich zwei Spalten oder einen Bildlauf.
+- Sieht jedes Volk im Spiel nach seinem Element aus?
+- Stehen die Füße bei „klein/groß“ noch auf dem Boden?
+
+**Für dich (wenn du Zeit hast, deine Welt-Seite):**
+- Für Aeren, Velthari und Nerai fehlt noch ein dauerhaft laufender Partikel-Effekt wie die Hand-Flammen der Ezhari:
+  - Aeren: Windwirbel oder Federn
+  - Velthari: fallende Blätter
+  - Nerai: Tropfen oder Wasserschleier
+- Eigene Niagara-Systeme (CC0 / selbst gebaut) gern unter `/Game/Portalis/Effekte/`. Sag mir die Namen, dann hänge ich sie an die Hände wie bei Ezhari.
+
+**Testen:**
+- Charakter je Volk anlegen (`portalis.Charakterwahl erstellen`), dabei jede Einstellung einmal ändern.
+- Bilder `docs/bilder/test-t11-*.jpg`: Erstellung + Figur im Spiel je Volk.
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_

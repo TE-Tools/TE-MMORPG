@@ -289,7 +289,7 @@ void UPortalisCombatSubsystem::ApplyPlayerFigure()
 	FString Name = PortalisCharacters::Active().Figure;
 	GConfig->GetString(*PortalisCharacters::Section(), TEXT("Figur"), Name, GGameUserSettingsIni);
 	SetFigureCVar(FigureIndex(Name));
-	bFireForm = Name.Equals(TEXT("Ezhari"), ESearchCase::IgnoreCase) || PortalisCharacters::Active().PeopleId == FName(TEXT("ezhari"));   // Feuerhaut kommt vom Volk
+	bFireForm = true;   // Volksgestalt für alle Völker (PortalisFireForm.cpp): Haut, Leuchten, Größe aus der Charaktererstellung
 	UE_LOG(LogPortalis, Display, TEXT("[Figur] %s (%d)"), *Name, FigureIndex(Name));
 }
 

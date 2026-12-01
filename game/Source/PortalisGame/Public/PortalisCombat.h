@@ -174,6 +174,9 @@ private:
 	UPROPERTY() TObjectPtr<class UPointLightComponent> FireLight;
 	UPROPERTY() TObjectPtr<class UNiagaraComponent> FireHandL;   // E53: kleine Flammen in den Händen (dauerhaft)
 	UPROPERTY() TObjectPtr<class UNiagaraComponent> FireHandR;
+	// Volksgestalt für alle Völker (Thomas, 01.12.): Haut, Leuchtfarbe, Stärke, Größe aus der Charaktererstellung
+	UPROPERTY() TObjectPtr<class UMaterialInstanceDynamic> PeopleSkin;
+	TWeakObjectPtr<class USkeletalMeshComponent> ScaledMesh;
 	double ReviveAt = 0.0;
 	FVector PlayerStart = FVector::ZeroVector;
 	FText BannerText;

@@ -1,12 +1,20 @@
-// Erste Feuergestalt (Ezhari, docs/design/VOELKER-AUSSEHEN.md):
-// „Glut unter einer Haut aus dunkler, rissiger Asche“, Flammenkamm statt Haaren, Glut leuchtet.
-// Einschalten: portalis.Figur Ezhari (gilt ab dem nächsten Start), zurück: portalis.Figur Echo
+// Volksgestalt der Spielfigur (docs/design/VOELKER-AUSSEHEN.md; Thomas, 01.12.: „Feuer-Menschen mehr wie Feuer, Wasser mehr Wasser“):
+//  Ezhari  – Aschehaut mit Glutrissen, Flammen in den Händen, warmes Glutlicht
+//  Aeren   – blasse Wolkenhaut mit Windlinien, kühles Licht
+//  Velthari – Rindenhaut mit Leuchtadern, grünes Licht
+//  Nerai   – Perlmutt-/Seehaut mit Strömungslinien, Wasserlicht
+//  Menschen – eigene Haut, Kristall-Amulett leuchtet (Erde zeigt sich in der Kultur, E53)
+// Farben, Stärke, Größe und Effekte wählt man bei der Charaktererstellung (PortalisCharacters::GetLook).
+// Alle Völker nutzen das Material M_Portalis_Ezhari_Haut mit seinen Parametern HautFarbe, RissFarbe, Glut.
+#include "PortalisCharacters.h"
 #include "PortalisCombat.h"
 #include "PortalisLog.h"
 
 #include "Components/PointLightComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/Pawn.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Misc/ConfigCacheIni.h"
 #include "Materials/MaterialInterface.h"
 #include "NiagaraComponent.h"
 #include "NiagaraFunctionLibrary.h"
@@ -30,27 +38,6 @@ namespace
 			CollectMeshes(A, Out, Depth + 1);
 		}
 	}
-
-	void FireColors(UNiagaraComponent* C, UNiagaraSystem* System)
-	{
-		TArray<FNiagaraVariable> Params;
-		System->GetExposedParameters().GetUserParameters(Params);
-		for (const FNiagaraVariable& V : Params)
-		{
-			FString Name = V.GetName().ToString();
-			Name.RemoveFromStart(TEXT("User."));
-			if (!Name.StartsWith(TEXT("Color")))
-			{
-				continue;
-			}
-			FLinearColor Col(4.f, 1.1f, 0.15f);                                                 // Flammen: kräftiges Orange
-			if (Name.Contains(TEXT("Smoke"))) { Col = FLinearColor(0.15f, 0.08f, 0.05f, 0.6f); }  // Rauch
-			else if (Name.Contains(TEXT("Flash"))) { Col = FLinearColor(5.f, 2.2f, 0.5f); }       // helle Spitzen
-			if (V.GetType() == FNiagaraTypeDefinition::GetColorDef()) { C->SetVariableLinearColor(FName(*Name), Col); }
-			else if (V.GetType() == FNiagaraTypeDefinition::GetVec3Def()) { C->SetVariableVec3(FName(*Name), FVector(Col.R, Col.G, Col.B)); }
-			else if (V.GetType() == FNiagaraTypeDefinition::GetVec4Def()) { C->SetVariableVec4(FName(*Name), FVector4(Col.R, Col.G, Col.B, Col.A)); }
-		}
-	}
 }
 
 void UPortalisCombatSubsystem::UpdateFireForm(APawn* Pawn)
@@ -68,13 +55,35 @@ void UPortalisCombatSubsystem::UpdateFireForm(APawn* Pawn)
 	FireFormNextCheck = Time + 1.0;
 	++FireFormChecks;
 
-	UMaterialInterface* Skin = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Portalis/Materialien/M_Portalis_Ezhari_Haut.M_Portalis_Ezhari_Haut"));
-	if (!Skin)
+	const FPortalisCharacterDef& Char = PortalisCharacters::Active();
+	FName People = Char.PeopleId;
+	FString FigureName = Char.Figure;
+	GConfig->GetString(*PortalisCharacters::Section(), TEXT("Figur"), FigureName, GGameUserSettingsIni);
+	if (FigureName.Equals(TEXT("Ezhari"), ESearchCase::IgnoreCase)) { People = TEXT("ezhari"); }   // alter Test-Schalter portalis.Figur Ezhari
+	const FPortalisLookOptions& Opt = PortalisCharacters::LookOptions(People);
+	const FPortalisLook Look = PortalisCharacters::GetLook(Char.Id);
+	const bool bFire = People == FName(TEXT("ezhari"));
+	const FLinearColor GlowCol = Opt.Glows.Num() ? Opt.Glows[FMath::Clamp(Look.Glow, 0, Opt.Glows.Num() - 1)].Value : FLinearColor(1.f, 0.6f, 0.2f);
+
+	// Haut (nicht bei Menschen): eine Material-Instanz mit den gewählten Farben
+	if (Opt.bSkinMaterial && !PeopleSkin)
 	{
-		UE_LOG(LogPortalis, Warning, TEXT("[Feuergestalt] Material fehlt – tools/editor-scripts/material_ezhari_bauen.py ausführen"));
-		bFireForm = false;
-		return;
+		UMaterialInterface* Base = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Portalis/Materialien/M_Portalis_Ezhari_Haut.M_Portalis_Ezhari_Haut"));
+		if (!Base)
+		{
+			UE_LOG(LogPortalis, Warning, TEXT("[Volksgestalt] Material fehlt – tools/editor-scripts/material_ezhari_bauen.py ausführen"));
+			bFireForm = false;
+			return;
+		}
+		PeopleSkin = UMaterialInstanceDynamic::Create(Base, this);
+		PeopleSkin->SetScalarParameterValue(TEXT("Glut"), Opt.GlowLevels[FMath::Clamp(Look.Strength, 0, 2)]);
+		PeopleSkin->SetVectorParameterValue(TEXT("RissFarbe"), GlowCol);
+		if (Opt.Skins.Num())
+		{
+			PeopleSkin->SetVectorParameterValue(TEXT("HautFarbe"), Opt.Skins[FMath::Clamp(Look.Skin, 0, Opt.Skins.Num() - 1)].Value);
+		}
 	}
+
 	TArray<USkeletalMeshComponent*> Meshes;
 	CollectMeshes(Pawn, Meshes);
 	const bool bLogDetails = Meshes.Num() != FireFormLastCount;
@@ -86,16 +95,16 @@ void UPortalisCombatSubsystem::UpdateFireForm(APawn* Pawn)
 		{
 			continue;
 		}
-		for (int32 i = 0; i < M->GetNumMaterials(); ++i)
+		for (int32 i = 0; PeopleSkin && i < M->GetNumMaterials(); ++i)
 		{
-			if (M->GetMaterial(i) != Skin)
+			if (M->GetMaterial(i) != PeopleSkin)
 			{
-				M->SetMaterial(i, Skin);
+				M->SetMaterial(i, PeopleSkin);
 			}
 		}
 		if (bLogDetails)
 		{
-			UE_LOG(LogPortalis, Display, TEXT("[Feuergestalt]   %s.%s Netz=%s sichtbar=%d versteckt=%d Materialien=%d erstes=%s"),
+			UE_LOG(LogPortalis, Display, TEXT("[Volksgestalt]   %s.%s Netz=%s sichtbar=%d versteckt=%d Materialien=%d erstes=%s"),
 				*GetNameSafe(M->GetOwner()), *M->GetName(), *GetNameSafe(M->GetSkeletalMeshAsset()), M->IsVisible(), M->bHiddenInGame,
 				M->GetNumMaterials(), *GetNameSafe(M->GetMaterial(0)));
 		}
@@ -108,25 +117,19 @@ void UPortalisCombatSubsystem::UpdateFireForm(APawn* Pawn)
 	{
 		return;
 	}
-	// Flammenkamm am Kopf
-	const FName Head = Visible->DoesSocketExist(TEXT("head")) ? FName(TEXT("head")) : NAME_None;
-	// Vorerst aus: NS_Free_Magic_Aura ist ein einmaliger Ausbruch (Thomas sah beim Einloggen viel Feuer zur Seite, dann weg).
-	// Ein dauerhaft brennender Flammenkamm braucht einen eigenen, schleifenden Effekt.
-	static const bool bFlameCrest = false;
-	if (bFlameCrest && (!FireFlame || FireFlame->GetAttachParent() != Visible))
+
+	// Größe (klein/mittel/groß) einmal je sichtbarer Figur
+	if (ScaledMesh.Get() != Visible)
 	{
-		if (FireFlame) { FireFlame->DestroyComponent(); }
-		if (UNiagaraSystem* Sys = LoadObject<UNiagaraSystem>(nullptr, TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Aura.NS_Free_Magic_Aura")))
+		ScaledMesh = Visible;
+		const float Scale = PortalisCharacters::HeightScale(Look.Height);
+		if (!FMath::IsNearlyEqual(Scale, 1.f))
 		{
-			FireFlame = UNiagaraFunctionLibrary::SpawnSystemAttached(Sys, Visible, Head, FVector(0, 0, 12), FRotator::ZeroRotator, FVector(0.22f),
-				EAttachLocation::KeepRelativeOffset, false, ENCPoolMethod::None, true, true);
-			if (FireFlame)
-			{
-				FireColors(FireFlame, Sys);
-			}
+			Visible->SetRelativeScale3D(Visible->GetRelativeScale3D() * Scale);
 		}
 	}
-	// E53 (Vorbild „Bund der vier Elemente“): kleine, dauerhaft brennende Flammen in beiden Händen
+
+	// E53 (Vorbild „Bund der vier Elemente“): kleine, dauerhaft brennende Flammen in beiden Händen – nur Ezhari
 	// NS_Fire_Small_Simple (ElderboomVillage) brennt in einer Schleife – anders als die einmaligen Free-Magic-Ausbrüche
 	auto HandFire = [Visible](TObjectPtr<UNiagaraComponent>& Comp, const TCHAR* Bone)
 	{
@@ -150,21 +153,28 @@ void UPortalisCombatSubsystem::UpdateFireForm(APawn* Pawn)
 			}
 		}
 	};
-	HandFire(FireHandL, TEXT("hand_l"));
-	HandFire(FireHandR, TEXT("hand_r"));
-
-	// Glutlicht in der Brust: die Figur leuchtet ihre Umgebung warm an
-	if (!FireLight)
+	if (bFire && Look.bEffects)
 	{
+		HandFire(FireHandL, TEXT("hand_l"));
+		HandFire(FireHandR, TEXT("hand_r"));
+	}
+
+	// Licht in der Brust (bei Menschen: das Amulett) in der gewählten Farbe
+	if (!FireLight && Look.bEffects)
+	{
+		const float Strength = Look.Strength == 0 ? 0.5f : (Look.Strength == 2 ? 1.6f : 1.f);
+		float Intensity = 1200.f, Radius = 350.f;
+		if (bFire) { Intensity = 2500.f; Radius = 450.f; }
+		else if (!Opt.bSkinMaterial) { Intensity = 500.f; Radius = 220.f; }
 		FireLight = NewObject<UPointLightComponent>(Visible->GetOwner());
 		FireLight->SetupAttachment(Visible, Visible->DoesSocketExist(TEXT("spine_05")) ? FName(TEXT("spine_05")) : NAME_None);
-		FireLight->SetIntensity(2500.f);
-		FireLight->SetAttenuationRadius(450.f);
-		FireLight->SetLightColor(FLinearColor(1.f, 0.38f, 0.08f));
+		FireLight->SetIntensity(Intensity * Strength);
+		FireLight->SetAttenuationRadius(Radius);
+		FireLight->SetLightColor(GlowCol);
 		FireLight->SetCastShadows(false);
 		FireLight->RegisterComponent();
 	}
-	UE_LOG(LogPortalis, Display, TEXT("[Feuergestalt] angewendet auf %s (%d Körperteile)"), *GetNameSafe(Visible->GetOwner()), Meshes.Num());
+	UE_LOG(LogPortalis, Display, TEXT("[Volksgestalt] %s angewendet auf %s (%d Körperteile)"), *People.ToString(), *GetNameSafe(Visible->GetOwner()), Meshes.Num());
 	if (Visible->GetOwner() != Pawn && FireFormChecks < 10)
 	{
 		FireFormChecks = 10; // nachgeladene Figur gefunden: noch ein paar Nachkontrollen, dann Schluss

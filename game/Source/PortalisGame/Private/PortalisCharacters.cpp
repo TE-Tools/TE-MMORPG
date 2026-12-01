@@ -373,6 +373,113 @@ namespace PortalisCharacters
 		return FName(*Id);
 	}
 
+	const FPortalisLookOptions& LookOptions(FName People)
+	{
+		static TMap<FName, FPortalisLookOptions> All;
+		if (All.Num() == 0)
+		{
+			auto C = [](float R, float G, float B) { return FLinearColor(R, G, B); };
+			auto T = [](const TCHAR* K, const TCHAR* V) { return TPair<FText, FText>(FText::FromString(K), FText::FromString(V)); };
+			auto O = [](const TCHAR* N, FLinearColor Col) { return TPair<FText, FLinearColor>(FText::FromString(N), Col); };
+			{
+				FPortalisLookOptions L;   // Menschen: Erde zeigt sich in Kultur und Ausrüstung (E53)
+				L.bSkinMaterial = false;
+				L.GlowLabel = LOCTEXT("GlowMensch", "Kristall-Amulett");
+				L.Glows = { O(TEXT("Bernstein"), C(1.f, 0.62f, 0.2f)), O(TEXT("Bergkristall"), C(0.9f, 0.95f, 1.f)), O(TEXT("Sternblau"), C(0.35f, 0.55f, 1.f)), O(TEXT("Rosenquarz"), C(1.f, 0.55f, 0.65f)) };
+				L.Traits = { T(TEXT("Körper"), TEXT("Fleisch und Blut, große Vielfalt, 1,55–1,90 m.")),
+					T(TEXT("Erde"), TEXT("Stein, Metall und Kristall statt Element am Körper: Rüstung, Burgen, Bergbau.")),
+					T(TEXT("Licht"), TEXT("Ein Kristall-Amulett der Sternwacht leuchtet sanft in der Farbe deiner Wahl.")),
+					T(TEXT("Zeichen"), TEXT("Ordenszeichen auf Hand oder Hals: Stern, Schild oder Sonne.")) };
+				L.EffectsLabel = LOCTEXT("EffMensch", "Amulett leuchtet");
+				All.Add(TEXT("mensch"), L);
+			}
+			{
+				FPortalisLookOptions L;   // Ezhari: Glut unter rissiger Aschehaut
+				L.Skins = { O(TEXT("Ruß"), C(0.05f, 0.045f, 0.04f)), O(TEXT("Schiefer"), C(0.16f, 0.16f, 0.17f)), O(TEXT("Ocker"), C(0.32f, 0.2f, 0.08f)), O(TEXT("Rotbraun"), C(0.28f, 0.09f, 0.05f)) };
+				L.Glows = { O(TEXT("Orange"), C(1.f, 0.42f, 0.06f)), O(TEXT("Rot"), C(1.f, 0.12f, 0.04f)), O(TEXT("Gold"), C(1.f, 0.75f, 0.2f)), O(TEXT("Weißblau (sehr heiß)"), C(0.45f, 0.7f, 1.f)) };
+				L.GlowLabel = LOCTEXT("GlowEzhari", "Glutrisse");
+				L.GlowLevels[0] = 3.f; L.GlowLevels[1] = 7.f; L.GlowLevels[2] = 12.f;
+				L.Traits = { T(TEXT("Körper"), TEXT("Glut unter einer Haut aus dunkler, rissiger Asche – durch die Risse scheint Licht.")),
+					T(TEXT("Haare"), TEXT("Keine Haare: Flammenkamm oder glimmende Strähnen.")),
+					T(TEXT("Licht"), TEXT("Augen wie glühende Kohlen, die Glut wird im Kampf heller.")),
+					T(TEXT("Zeichen"), TEXT("Herdzeichen: helle Linien an Armen und Brust zeigen die Sippe.")) };
+				L.EffectsLabel = LOCTEXT("EffEzhari", "Flammen in den Händen");
+				All.Add(TEXT("ezhari"), L);
+			}
+			{
+				FPortalisLookOptions L;   // Aeren (Kennung rhimen): Luft, Windlinien
+				L.Skins = { O(TEXT("Wolkenweiß"), C(0.8f, 0.82f, 0.85f)), O(TEXT("Silbergrau"), C(0.6f, 0.62f, 0.65f)), O(TEXT("Himmelblau"), C(0.5f, 0.62f, 0.78f)), O(TEXT("Sturmgrau"), C(0.3f, 0.32f, 0.38f)) };
+				L.Glows = { O(TEXT("Türkis"), C(0.62f, 1.f, 0.92f)), O(TEXT("Silber"), C(0.9f, 0.92f, 1.f)), O(TEXT("Blitzblau"), C(0.45f, 0.7f, 1.f)), O(TEXT("Dämmerviolett"), C(0.8f, 0.6f, 1.f)) };
+				L.GlowLabel = LOCTEXT("GlowAeren", "Windlinien");
+				L.GlowLevels[0] = 1.2f; L.GlowLevels[1] = 2.4f; L.GlowLevels[2] = 4.f;
+				L.Traits = { T(TEXT("Körper"), TEXT("Leicht und hochgewachsen, Haut blass wie Wolken, durchzogen von feinen Windlinien.")),
+					T(TEXT("Haare"), TEXT("Haar wie Federn oder wehende Nebelfäden, die nie still liegen.")),
+					T(TEXT("Licht"), TEXT("Die Linien schimmern kühl, wenn Wind aufkommt oder sie Luftmagie wirken.")),
+					T(TEXT("Zeichen"), TEXT("Sturmzeichen: helle Bögen auf Schultern und Rücken.")) };
+				L.EffectsLabel = LOCTEXT("EffAeren", "Kühles Windleuchten");
+				All.Add(TEXT("rhimen"), L);
+			}
+			{
+				FPortalisLookOptions L;   // Velthari: Rinde, Ranken, Leuchtadern
+				L.Skins = { O(TEXT("Birkenweiß"), C(0.62f, 0.6f, 0.52f)), O(TEXT("Buchengrau"), C(0.35f, 0.33f, 0.3f)), O(TEXT("Eichenbraun"), C(0.2f, 0.13f, 0.07f)), O(TEXT("Kirschrot"), C(0.32f, 0.12f, 0.09f)) };
+				L.Glows = { O(TEXT("Moosgrün"), C(0.5f, 0.95f, 0.35f)), O(TEXT("Bernstein"), C(1.f, 0.7f, 0.25f)), O(TEXT("Frühlingsgrün"), C(0.75f, 1.f, 0.4f)), O(TEXT("Blütenrosa"), C(1.f, 0.55f, 0.75f)) };
+				L.GlowLabel = LOCTEXT("GlowVelthari", "Leuchtadern");
+				L.GlowLevels[0] = 0.8f; L.GlowLevels[1] = 1.6f; L.GlowLevels[2] = 3.f;
+				L.Traits = { T(TEXT("Körper"), TEXT("Gewachsen, nicht geboren: Haut aus junger Rinde, Borke an Schultern und Armen wie Rüstung.")),
+					T(TEXT("Haare"), TEXT("Laub, Ranken oder Moos statt Haaren, mit Blüten und Beeren – ändert sich mit der Jahreszeit.")),
+					T(TEXT("Licht"), TEXT("Feine Leuchtadern, nachts und beim Wirken von Naturmagie sichtbar.")),
+					T(TEXT("Zeichen"), TEXT("Saftmalerei über Augen und Wangen zeigt den Kronenbaum der Herkunft.")) };
+				L.EffectsLabel = LOCTEXT("EffVelthari", "Grünes Waldleuchten");
+				All.Add(TEXT("velthari"), L);
+			}
+			{
+				FPortalisLookOptions L;   // Nerai: Wasser, Perlmutt und Strömungslinien
+				L.Skins = { O(TEXT("Seegrün"), C(0.14f, 0.38f, 0.42f)), O(TEXT("Perlmutt"), C(0.7f, 0.75f, 0.8f)), O(TEXT("Tiefseeblau"), C(0.07f, 0.14f, 0.32f)), O(TEXT("Korallengrau"), C(0.45f, 0.36f, 0.38f)) };
+				L.Glows = { O(TEXT("Aqua"), C(0.3f, 0.9f, 1.f)), O(TEXT("Gischtweiß"), C(0.92f, 0.97f, 1.f)), O(TEXT("Lagunentürkis"), C(0.2f, 1.f, 0.75f)), O(TEXT("Tiefseeviolett"), C(0.55f, 0.45f, 1.f)) };
+				L.GlowLabel = LOCTEXT("GlowNerai", "Strömungslinien");
+				L.GlowLevels[0] = 1.5f; L.GlowLevels[1] = 3.f; L.GlowLevels[2] = 5.f;
+				L.Traits = { T(TEXT("Körper"), TEXT("Geschmeidig, Haut mit feinem Schuppenschimmer wie Perlmutt, immer leicht feucht.")),
+					T(TEXT("Haare"), TEXT("Lange Strähnen wie Seetang oder fließendes Wasser, mit Muscheln geschmückt.")),
+					T(TEXT("Licht"), TEXT("Strömungslinien leuchten wie Wasser im Mondlicht, heller bei Gezeitenmagie.")),
+					T(TEXT("Zeichen"), TEXT("Gezeitenringe: Kreise auf Armen und Stirn, je einer für eine große Reise.")) };
+				L.EffectsLabel = LOCTEXT("EffNerai", "Wasserschimmer");
+				All.Add(TEXT("nerai"), L);
+			}
+		}
+		const FPortalisLookOptions* L = All.Find(People);
+		return L ? *L : All[TEXT("mensch")];
+	}
+
+	FPortalisLook GetLook(FName CharId)
+	{
+		FPortalisLook L;
+		const FString S = SectionOf(CharId);
+		GConfig->GetInt(*S, TEXT("Haut"), L.Skin, GGameUserSettingsIni);
+		GConfig->GetInt(*S, TEXT("Leuchtfarbe"), L.Glow, GGameUserSettingsIni);
+		GConfig->GetInt(*S, TEXT("Leuchtstaerke"), L.Strength, GGameUserSettingsIni);
+		GConfig->GetInt(*S, TEXT("Groesse"), L.Height, GGameUserSettingsIni);
+		GConfig->GetBool(*S, TEXT("Effekte"), L.bEffects, GGameUserSettingsIni);
+		L.Strength = FMath::Clamp(L.Strength, 0, 2);
+		L.Height = FMath::Clamp(L.Height, 0, 2);
+		return L;
+	}
+
+	void SetLook(FName CharId, const FPortalisLook& L)
+	{
+		const FString S = SectionOf(CharId);
+		GConfig->SetInt(*S, TEXT("Haut"), L.Skin, GGameUserSettingsIni);
+		GConfig->SetInt(*S, TEXT("Leuchtfarbe"), L.Glow, GGameUserSettingsIni);
+		GConfig->SetInt(*S, TEXT("Leuchtstaerke"), L.Strength, GGameUserSettingsIni);
+		GConfig->SetInt(*S, TEXT("Groesse"), L.Height, GGameUserSettingsIni);
+		GConfig->SetBool(*S, TEXT("Effekte"), L.bEffects, GGameUserSettingsIni);
+		GConfig->Flush(false, GGameUserSettingsIni);
+	}
+
+	float HeightScale(int32 Height)
+	{
+		return Height <= 0 ? 0.94f : (Height >= 2 ? 1.06f : 1.f);
+	}
+
 	void Delete(FName Id)
 	{
 		TArray<FString> Ids = IdList();

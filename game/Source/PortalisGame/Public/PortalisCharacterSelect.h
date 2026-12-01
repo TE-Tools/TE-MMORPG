@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "PortalisCharacters.h"
 #include "Subsystems/WorldSubsystem.h"
 #include "PortalisCharacterSelect.generated.h"
 
@@ -67,6 +68,7 @@ private:
 	FName NewClass;
 	bool bNewFemale = true;
 	int32 NewLook = 0;
+	FPortalisLook NewAppearance;   // Haut, Leuchten, Stärke, Größe, Effekte (Thomas, 01.12.: „mehr Details“)
 	FString NewFirst;
 	FString NewLast;
 	void RandomizeName();
