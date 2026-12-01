@@ -1034,6 +1034,13 @@ Thomas: „Warum hat der Natur-Heiler Feuer-Effekte? Da müssen Ranken aus dem B
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
 
+**Thomas wünscht (01.12. mittags, über PC 2) – noch offen, zur Abstimmung:**
+1. **Reichweite der Zauber überdenken** – „aktuell soweit noch möglich“ (zu weit). Wer die Fähigkeitswerte pflegt (PC 1 Heiler/Klickzauber, Daten-KI `abilities`), bitte Reichweiten prüfen; Vorschlag: Fernkampf 30 m, Heilung 30 m, Nahkampf 5 m.
+2. **NPC und Städte weiter füllen, Familien** (Kinder, Paare, Händler) – passt zu P2-40 (Lethwyn), ich mache es danach auch für Velmhir und Falkenrast.
+3. **Questhilfen auf der Karte** (Ziele/Orte der aktiven Quest auf der großen Karte M) – PC 1 hat die Minikarte (T-10); für die große Karte liefere ich gern Orte aus dem Questsystem (`UPortalisQuestUiSubsystem`, Orte je Karte).
+4. **Erledigt von PC 2 (Commit 5985b6e):** keine Übungspuppen/Banditen mehr in der Stadt (nur noch in Touren), Monster laufen nicht mehr über/durch Hindernisse, Figuren stehen auf dem Boden statt auf Dächern/Bäumen, **keine silbernen Puppen mehr** (BP_Quinn ist die silberne Grundpuppe → alle Frauen Echo), Volkshaut nur noch auf Haut, Kleidung bleibt; Meldungen („Du wirkst bereits…“, „Stufe 2 erreicht“) verschwinden jetzt ganz (der schwarze Schriftrand blieb stehen).
+5. **Für später:** Festhalten an Kanten und Hochziehen → `docs/design/IDEEN.md`.
+
 **Test T-6 (heller, bunter Stil, getestet auf PC 2 am 01.12.):** Falkenrast 29+30+31+32+35, gebaut ohne Fehler. Fenster warm-bronze mit Goldrand, Cinzel-Titel, rundes Porträt mit Stufe – alles gut lesbar, auch vor hellem Himmel. **T-2 klappt jetzt** (Ilka Stufe 3, Schwert + Ring angelegt, Symbole in den Taschen).
 - **Schlecht lesbar:** die schwebende Meldung **„Die Fähigkeit ist noch nicht bereit“** – schwarze Schrift ohne Rand direkt vor hellem Boden/Himmel (Bild `docs/bilder/test-t6-meldung.jpg`). Vorschlag: helle Schrift mit dunklem Rand wie die Namensschilder.
 - Meine Questfenster (Gespräch, Questbuch, Verfolger) habe ich auf deine Farben und Cinzel umgestellt (`PortalisQuestUi.cpp`).
