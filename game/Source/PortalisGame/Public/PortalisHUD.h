@@ -71,6 +71,11 @@ private:
 	static bool bEditing;
 	static bool bMapOpen;
 	TSharedRef<SWidget> MakeMapWindow();
+	// Taschen (Taste B): 16 Plätze aus UPortalisInventorySubsystem, neu aufgebaut bei jeder Änderung
+	TSharedRef<SWidget> MakeBagWindow();
+	void RebuildBag();
+	TSharedPtr<class SUniformGridPanel> BagGrid;
+	FDelegateHandle BagHandle;
 	TSharedPtr<struct FSlateBrush> MapBrush;
 	UPROPERTY() TObjectPtr<class UTexture2D> MapTexture;
 	// Gebietskarte (P2-16): Content/Slate/Karte/<gebiet>.png + .json; Spielerpunkt live aus der Figur

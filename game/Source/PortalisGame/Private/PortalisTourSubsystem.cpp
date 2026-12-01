@@ -1,5 +1,6 @@
 #include "PortalisTourSubsystem.h"
 #include "PortalisHUD.h"
+#include "PortalisInventory.h"
 #include "PortalisLog.h"
 #include "PortalisDayNightSubsystem.h"
 #include "PortalisMMOCamera.h"
@@ -74,6 +75,7 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		{TEXT("25_stufenaufstieg"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 		{TEXT("26_karte_gebiet"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 		{TEXT("27_torwahl"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
+		{TEXT("29_taschen"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 		{TEXT("28_tor_frostkamm"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 	};
 	if (InWorld.GetMapName().Contains(TEXT("Glutkessel")))
@@ -227,6 +229,14 @@ void UPortalisTourSubsystem::BeginShot()
 	{
 		GEngine->Exec(World, TEXT("portalis.Teleport -180 -522"));  // Dampfquellen, Lager der Fremden
 	}
+	UPortalisInventorySubsystem::SetOpen(Shot.Name.StartsWith(TEXT("29_")));
+	if (Shot.Name.StartsWith(TEXT("29_")))
+	{
+		// Beute von je 8 Strauchdieben, Wildererinnen und Felslingen würfeln, dann Taschen zeigen
+		GEngine->Exec(World, TEXT("portalis.Beute strauchdieb 8"));
+		GEngine->Exec(World, TEXT("portalis.Beute wildererin 8"));
+		GEngine->Exec(World, TEXT("portalis.Beute felsling 8"));
+	}
 	if (Shot.Name.StartsWith(TEXT("28_")))
 	{
 		GEngine->Exec(World, TEXT("portalis.TorTest Frostkamm"));      // Tor öffnen und wirklich hindurchgehen
@@ -308,7 +318,7 @@ void UPortalisTourSubsystem::BeginShot()
 		return;
 	}
 	if (Shot.Name.StartsWith(TEXT("12_")) || Shot.Name.StartsWith(TEXT("GG_")) || Shot.Name.StartsWith(TEXT("GH_")) || Shot.Name.StartsWith(TEXT("GI_"))
-		|| Shot.Name.StartsWith(TEXT("26_")) || Shot.Name.StartsWith(TEXT("27_")) || Shot.Name.StartsWith(TEXT("28_")))
+		|| Shot.Name.StartsWith(TEXT("26_")) || Shot.Name.StartsWith(TEXT("27_")) || Shot.Name.StartsWith(TEXT("28_")) || Shot.Name.StartsWith(TEXT("29_")))
 	{
 		// MMO-Kamera wie im Spiel
 		APortalisMMOCamera::bSuspended = false;
@@ -462,7 +472,7 @@ bool UPortalisTourSubsystem::Tick(float DeltaSeconds)
 		{
 			const FString File = FPaths::ProjectSavedDir() / TEXT("Rundgang/Screenshots") / (Shots[ShotIndex].Name + TEXT(".png"));
 			FScreenshotRequest::RequestScreenshot(File, Shots[ShotIndex].Name.StartsWith(TEXT("17_")) || Shots[ShotIndex].Name.StartsWith(TEXT("G8_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GA_")) || Shots[ShotIndex].Name.StartsWith(TEXT("G0_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GD_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GE_")) || Shots[ShotIndex].Name.StartsWith(TEXT("19_")) || Shots[ShotIndex].Name.StartsWith(TEXT("20_"))
-				|| Shots[ShotIndex].Name.StartsWith(TEXT("23_")) || Shots[ShotIndex].Name.StartsWith(TEXT("24_")) || Shots[ShotIndex].Name.StartsWith(TEXT("25_")) || Shots[ShotIndex].Name.StartsWith(TEXT("26_")) || Shots[ShotIndex].Name.StartsWith(TEXT("27_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GI_")), false);
+				|| Shots[ShotIndex].Name.StartsWith(TEXT("23_")) || Shots[ShotIndex].Name.StartsWith(TEXT("24_")) || Shots[ShotIndex].Name.StartsWith(TEXT("25_")) || Shots[ShotIndex].Name.StartsWith(TEXT("26_")) || Shots[ShotIndex].Name.StartsWith(TEXT("27_")) || Shots[ShotIndex].Name.StartsWith(TEXT("29_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GI_")), false);
 			Report(FString::Printf(TEXT("Screenshot %s"), *File));
 			if (Shots[ShotIndex].Name.StartsWith(TEXT("18_")))
 			{

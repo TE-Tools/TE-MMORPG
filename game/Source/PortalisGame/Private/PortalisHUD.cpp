@@ -1,10 +1,12 @@
 #include "PortalisHUD.h"
 #include "PortalisCombat.h"
+#include "PortalisInventory.h"
 #include "PortalisLog.h"
 #include "PortalisUnit.h"
 
 #include "Brushes/SlateRoundedBoxBrush.h"
 #include "Engine/Engine.h"
+#include "Engine/GameInstance.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
 #include "Fonts/FontMeasure.h"
@@ -568,6 +570,10 @@ void UPortalisHUDSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 void UPortalisHUDSubsystem::Deinitialize()
 {
 	UPortalisUnitComponent::OnDamage.Remove(DamageHandle);
+	if (UGameInstance* GI = GetWorld() ? GetWorld()->GetGameInstance() : nullptr)
+	{
+		if (UPortalisInventorySubsystem* Inv = GI->GetSubsystem<UPortalisInventorySubsystem>()) { Inv->OnChanged.Remove(BagHandle); }
+	}
 	if (Root.IsValid() && GetWorld() && GetWorld()->GetGameViewport())
 	{
 		GetWorld()->GetGameViewport()->RemoveViewportWidgetContent(Root.ToSharedRef());
@@ -886,6 +892,89 @@ TSharedRef<SWidget> UPortalisHUDSubsystem::MakeMapWindow()
 		];
 }
 
+// Taschen (Taste B oder I): 4 × 4 Plätze, Rahmen in der Farbe der Qualität, Anzahl unten rechts, Tooltip mit Beschreibung
+TSharedRef<SWidget> UPortalisHUDSubsystem::MakeBagWindow()
+{
+	SAssignNew(BagGrid, SUniformGridPanel).SlotPadding(FMargin(3.f));
+	if (UGameInstance* GI = GetWorld()->GetGameInstance())
+	{
+		if (UPortalisInventorySubsystem* Inv = GI->GetSubsystem<UPortalisInventorySubsystem>())
+		{
+			Inv->OnChanged.Remove(BagHandle);
+			BagHandle = Inv->OnChanged.AddUObject(this, &UPortalisHUDSubsystem::RebuildBag);
+		}
+	}
+	RebuildBag();
+	return SNew(SBorder)
+		.Visibility_Lambda([]() { return UPortalisInventorySubsystem::IsOpen() ? EVisibility::Visible : EVisibility::Collapsed; })
+		.BorderImage(Round(PanelFill, 8.f, PanelEdge, 2.f))
+		.Padding(10.f)
+		[
+			SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight().Padding(2, 0, 2, 8)
+			[
+				SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().FillWidth(1.f)
+				[ SNew(STextBlock).Font(Font(14)).ColorAndOpacity(TextGold).Text(LOCTEXT("Taschen", "Taschen")) ]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+				[ SNew(STextBlock).Font(Font(10, false)).ColorAndOpacity(TextLight).Text(LOCTEXT("TaschenHilfe", "B: schließen")) ]
+			]
+			+ SVerticalBox::Slot().AutoHeight()[ BagGrid.ToSharedRef() ]
+		];
+}
+
+void UPortalisHUDSubsystem::RebuildBag()
+{
+	if (!BagGrid.IsValid())
+	{
+		return;
+	}
+	BagGrid->ClearChildren();
+	UGameInstance* GI = GetWorld() ? GetWorld()->GetGameInstance() : nullptr;
+	UPortalisInventorySubsystem* Inv = GI ? GI->GetSubsystem<UPortalisInventorySubsystem>() : nullptr;
+	if (!Inv)
+	{
+		return;
+	}
+	const TArray<FPortalisItemStack>& Slots = Inv->GetSlots();
+	for (int32 i = 0; i < Slots.Num(); ++i)
+	{
+		const FPortalisItemStack& S = Slots[i];
+		TSharedRef<SWidget> Content = SNullWidget::NullWidget;
+		FLinearColor Edge(0.3f, 0.26f, 0.2f, 0.9f);
+		FText Tip;
+		if (!S.Id.IsNone())
+		{
+			const FPortalisItemDef& D = Inv->GetItem(S.Id);
+			Edge = D.QualityColor();
+			// Kurzname: Anfangsbuchstaben der ersten zwei Wörter (bis es Symbole für Gegenstände gibt)
+			TArray<FString> Words;
+			D.Name.ToString().ParseIntoArray(Words, TEXT(" "));
+			Words.RemoveAll([](const FString& W) { return W.IsEmpty() || !FChar::IsAlpha(W[0]); });   // „(Splitter)“ usw. überspringen
+			FString Short;
+			for (int32 w = 0; w < Words.Num() && Short.Len() < 2; ++w) { Short += Words[w].Left(Words.Num() == 1 ? 2 : 1); }
+			const FString Nl = FString::Chr(TEXT('\n'));
+			FString TipText = D.Name.ToString() + Nl + D.QualityName().ToString();
+			if (!D.Description.IsEmpty()) { TipText += Nl + Nl + D.Description.ToString(); }
+			if (D.VendorPrice > 0) { TipText += Nl + Nl + FString::Printf(TEXT("Verkaufswert: %d Kupfer"), D.VendorPrice); }
+			Tip = FText::FromString(TipText);
+			Content = SNew(SOverlay)
+				+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
+				[ SNew(STextBlock).Font(Font(15)).ColorAndOpacity(Edge).Text(FText::FromString(Short)) ]
+				+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(0, 0, 3, 1)
+				[ SNew(STextBlock).Font(Font(11)).ColorAndOpacity(TextLight).Text(S.Count > 1 ? FText::AsNumber(S.Count) : FText::GetEmpty()) ];
+		}
+		BagGrid->AddSlot(i % 4, i / 4)
+		[
+			SNew(SBox).WidthOverride(52.f).HeightOverride(52.f).ToolTipText(Tip)
+			[
+				SNew(SBorder).BorderImage(Round(FLinearColor(0.06f, 0.05f, 0.04f, 0.95f), 5.f, Edge, S.Id.IsNone() ? 1.f : 2.f)).Padding(2.f)
+				[ Content ]
+			]
+		];
+	}
+}
+
 void UPortalisHUDSubsystem::Build()
 {
 	TWeakObjectPtr<UPortalisHUDSubsystem> Weak(this);
@@ -978,6 +1067,9 @@ void UPortalisHUDSubsystem::Build()
 		// Weltkarte (M)
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
 		[ MakeMapWindow() ]
+		// Taschen (B)
+		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(0, 0, 40, 150)
+		[ MakeBagWindow() ]
 		// Leiste für den Bearbeitungsmodus
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(0, 24, 0, 0)
 		[

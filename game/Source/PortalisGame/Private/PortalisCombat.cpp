@@ -6,6 +6,7 @@
 #include "PortalisMonster.h"
 #include "PortalisSettingsMenu.h"
 #include "PortalisHUD.h"
+#include "PortalisInventory.h"
 
 #include "DefaultMovementSet/InstantMovementEffects/BasicInstantMovementEffects.h"
 #include "Brushes/SlateDynamicImageBrush.h"
@@ -706,6 +707,10 @@ void UPortalisCombatSubsystem::Tick(float DeltaTime)
 	{
 		UPortalisHUDSubsystem::SetMapOpen(!UPortalisHUDSubsystem::IsMapOpen());
 	}
+	if (PC->WasInputKeyJustPressed(EKeys::B) || PC->WasInputKeyJustPressed(EKeys::I))
+	{
+		UPortalisInventorySubsystem::SetOpen(!UPortalisInventorySubsystem::IsOpen());
+	}
 	HandleMouse(PC);
 	UpdateCursor(PC);
 }
@@ -1393,6 +1398,29 @@ void UPortalisCombatSubsystem::OnMonsterKilled(APortalisMonster* Monster)
 	const int32 Diff = T->Level - PlayerLevel;
 	const float Factor = Diff <= -5 ? 0.f : FMath::Clamp(1.f + 0.1f * Diff, 0.2f, 1.4f);
 	GrantXp(FMath::RoundToInt(T->Xp * Factor));
+
+	// Beute (content-data/creatures/<art>.json → loot) direkt in die Taschen, Anzeige über der Figur
+	UPortalisInventorySubsystem* Inv = GetWorld()->GetGameInstance() ? GetWorld()->GetGameInstance()->GetSubsystem<UPortalisInventorySubsystem>() : nullptr;
+	if (Inv && PlayerUnit.IsValid())
+	{
+		TArray<FPortalisItemStack> Got;
+		bool bFull = false;
+		Inv->RollLoot(T->Id, Got, bFull);
+		UPortalisHUDSubsystem* Hud = GetWorld()->GetSubsystem<UPortalisHUDSubsystem>();
+		for (const FPortalisItemStack& S : Got)
+		{
+			const FPortalisItemDef& D = Inv->GetItem(S.Id);
+			if (Hud)
+			{
+				Hud->AddFloatingText(PlayerUnit.Get(), S.Count > 1 ? FString::Printf(TEXT("+ %s × %d"), *D.Name.ToString(), S.Count) : FString::Printf(TEXT("+ %s"), *D.Name.ToString()), D.QualityColor());
+			}
+			UE_LOG(LogPortalis, Display, TEXT("[Beute] %s: %s × %d"), *T->Id.ToString(), *S.Id.ToString(), S.Count);
+		}
+		if (bFull)
+		{
+			Banner(LOCTEXT("TaschenVoll", "Deine Taschen sind voll."));
+		}
+	}
 }
 
 void UPortalisCombatSubsystem::UpdatePlayerLife(float DeltaTime)

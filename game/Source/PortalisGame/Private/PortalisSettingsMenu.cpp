@@ -2,6 +2,7 @@
 #include "PortalisLog.h"
 #include "PortalisCombat.h"
 #include "PortalisHUD.h"
+#include "PortalisInventory.h"
 
 #include "AudioDevice.h"
 #include "Engine/Engine.h"
@@ -291,6 +292,10 @@ void UPortalisSettingsMenuSubsystem::Tick(float DeltaTime)
 		if (!IsOpen() && UPortalisHUDSubsystem::IsMapOpen())
 		{
 			UPortalisHUDSubsystem::SetMapOpen(false);
+		}
+		else if (!IsOpen() && UPortalisInventorySubsystem::IsOpen())
+		{
+			UPortalisInventorySubsystem::SetOpen(false);
 		}
 		else if (!IsOpen() && UPortalisHUDSubsystem::IsEditing() && Hud)
 		{
