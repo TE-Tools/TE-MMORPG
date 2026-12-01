@@ -172,6 +172,8 @@ private:
 	int32 FireFormLastCount = -1;
 	UPROPERTY() TObjectPtr<class UNiagaraComponent> FireFlame;
 	UPROPERTY() TObjectPtr<class UPointLightComponent> FireLight;
+	UPROPERTY() TObjectPtr<class UNiagaraComponent> FireHandL;   // E53: kleine Flammen in den Händen (dauerhaft)
+	UPROPERTY() TObjectPtr<class UNiagaraComponent> FireHandR;
 	double ReviveAt = 0.0;
 	FVector PlayerStart = FVector::ZeroVector;
 	FText BannerText;

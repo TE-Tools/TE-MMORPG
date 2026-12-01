@@ -8,6 +8,7 @@
  *   Feuer – Ezhari,   Glutrufer (Fernkampf)               → Glutkessel
  *   Luft  – Aeren (Kennung rhimen), Sturmklinge (Nahkampf) → Windkamm (bisher Frostkamm), E51
  *   Natur – Velthari, Wurzelheiler (Heiler)    [vorbereitet, Welt baut PC 2]
+ *   Wasser – Nerai,   Gezeitenwächterin (Verteidigerin) → Gezeitenbucht [vorbereitet, E52]
  * Fortschritt (Stufe, EP, Leiste, Figur) liegt je Charakter in GameUserSettings.ini [Portalis.Char.<id>].
  */
 struct FPortalisCharacterDef

@@ -49,6 +49,17 @@ namespace PortalisCharacters
 				C.NotYet = LOCTEXT("NaturBald", "In Vorbereitung – der Grünschleier wird gerade gebaut");
 				L.Add(C);
 			}
+			{
+				// E52: Wasser als fünftes Volk (Thomas, 01.12.) – Tank mit Dreizack und Wasserschild; Welt baut PC 2 (P2-24)
+				FPortalisCharacterDef C;
+				C.Id = TEXT("nerai"); C.Name = LOCTEXT("NameNerai", "Maren");
+				C.People = LOCTEXT("Nerai", "Nerai"); C.Element = LOCTEXT("Wasser", "Wasser");
+				C.ClassName = LOCTEXT("Gezeitenwaechter", "Gezeitenwächterin"); C.Role = LOCTEXT("Tank", "Verteidigerin");
+				C.ClassId = TEXT("gezeitenwaechter"); C.Map = TEXT("Gezeitenbucht"); C.Figure = TEXT("Quinn"); C.Image = TEXT("gezeitenbucht");
+				C.Color = FLinearColor(0.2f, 0.55f, 0.95f); C.bPlayable = false;
+				C.NotYet = LOCTEXT("WasserBald", "In Vorbereitung – die Gezeitenbucht wird gerade gebaut");
+				L.Add(C);
+			}
 			return L;
 		}();
 		return List;

@@ -49,6 +49,20 @@ Dazu die Design-Texte `ELEMENTE.md`, `STARTGEBIETE.md`, `VOELKER-AUSSEHEN.md`, `
    - **Bevor du Kennungen umbenennst, gib PC 1 Bescheid** (unten unter „Rückmeldungen“). Spielcode und Karten benutzen noch `frostkamm`, `rhimen` und `frostklinge`. PC 1 stellt den Code in einem Schritt mit um.
 4. In der Weltkarte (`tools/assets/weltkarte_zeichnen.py`, PC 2) ändern sich danach nur noch Namen und Farbe: Luft = hell, weiß-türkis.
 
+## D-2 Wasser als fünftes Volk (E52, Thomas 01.12.2026)
+
+Thomas: „Fünf Völker sofort“. Neu anlegen (Vorschläge PC 1, gern verbessern): Volk **Nerai** (`races/nerai.json`), Gebiet **Gezeitenbucht** (`zones/gezeitenbucht.json`),
+Stadt **Maelis** (`zones/maelis.json`), erste Klasse **Gezeitenwächterin** (Verteidigerin/Tank: Dreizack, Wasserschild, Flutwelle, Strudel zieht Gegner heran),
+Figur **Maren**. Bitte wie bei den anderen Völkern: Prolog-Kapitel und Hauptquests, Figuren mit Dialogen, Gegner (Vorschlag in `docs/AUFGABEN-PC2.md`, P2-24),
+Sammelpflanzen/-stellen, Ladebildschirm-Zitate, Platz in `STORY.md` und auf der Weltkarte (Küste – Vorschlag: im Südwesten zwischen Erde und Feuer).
+In `ELEMENTE.md`: Wasser ist jetzt ein Volk; **Eis gehört zum Wasser** (Wasser gefriert); Wechselwirkungen Wasser löscht Feuer (Dampf), macht nass, Wind + Wasser = Sturm/Regen.
+
+## D-3 Aussehen der Völker (E53)
+
+`docs/design/VOELKER-AUSSEHEN.md` nach E53 überarbeiten (Vorbild `docs/bilder/vorbild-charactere.jpeg`, nur interne Vorlage): Erde/Menschen mit Stein-, Holz-, Moos-Rüstung und leuchtenden Runen;
+Feuer/Ezhari mit glühenden Lavanähten und Flammen an den Händen; Luft/Aeren blass, weiße wehende Haare, Schleiergewänder, schwebend; Natur/Velthari mit Rinde, Ranken, Blättern, grün leuchtenden Adern;
+Wasser/Nerai mit blauer Haut, Flossenkamm, Schuppenrüstung, Dreizack.
+
 ## Rückmeldungen
 
 _(Daten-KI: je erledigter Aufgabe zwei, drei Sätze und der Commit)_

@@ -180,9 +180,9 @@ TSharedRef<SWidget> UPortalisCharacterSelectSubsystem::Build()
 			? StaticCastSharedRef<SWidget>(SNew(SImage).Image(Brush.Get()).ColorAndOpacity(C.bPlayable ? FLinearColor::White : FLinearColor(0.45f, 0.45f, 0.45f)))
 			: StaticCastSharedRef<SWidget>(SNew(SBorder).BorderImage(Box(C.Color * 0.35f, 6.f)));
 
-		Cards->AddSlot().AutoWidth().Padding(12.f, 0.f)
+		Cards->AddSlot().AutoWidth().Padding(8.f, 0.f)
 		[
-			SNew(SBox).WidthOverride(300.f)
+			SNew(SBox).WidthOverride(270.f)
 			[
 				SNew(SBorder)
 				.BorderImage(Box(FLinearColor(0.05f, 0.045f, 0.04f, 0.94f), 10.f, bActive ? Gold : C.Color * 0.7f, bActive ? 3.f : 1.5f))
@@ -207,7 +207,7 @@ TSharedRef<SWidget> UPortalisCharacterSelectSubsystem::Build()
 					+ SVerticalBox::Slot().AutoHeight().Padding(2, 2)
 					[ SNew(STextBlock).Font(SelFont(12, false)).ColorAndOpacity(Text).Text(C.People) ]
 					+ SVerticalBox::Slot().AutoHeight().Padding(2, 2)
-					[ SNew(STextBlock).Font(SelFont(13)).ColorAndOpacity(C.Color).Text(FText::Format(LOCTEXT("KlasseRolle", "{0}  ·  {1}"), C.ClassName, C.Role)) ]
+					[ SNew(STextBlock).AutoWrapText(true).Font(SelFont(13)).ColorAndOpacity(C.Color).Text(FText::Format(LOCTEXT("KlasseRolle", "{0}  ·  {1}"), C.ClassName, C.Role)) ]
 					+ SVerticalBox::Slot().AutoHeight().Padding(2, 2, 2, 10)
 					[
 						SNew(STextBlock).Font(SelFont(11, false)).ColorAndOpacity(Text).AutoWrapText(true)

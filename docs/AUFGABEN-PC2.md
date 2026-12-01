@@ -59,9 +59,10 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-16 | **Gebietskarten für die Taste M** (je Gebiet ein Bild + Orte) | fertig – PC2 (7380fb1) |
 | P2-18 | **Erste Instanz „Die Kalte Kammer“** (Wunsch Thomas, 30.11. nachts: „gerne auch schon die erste Instanz bauen“) – eigene Karte, Eingang an der Eingeschlossenen Pforte, Kammerfrost, Endgegner Der Eingefrorene | fertig – PC2 (e6cac04) |
 | P2-23 | **Frostkamm wird Windkamm** (E51, Thomas 01.12.: Luft statt Frost) – Hochgebirge des Luftvolks: Wind, schwebende Felsen, Hängebrücken, Windräder | offen – **zuerst** |
+| P2-24 | **Wasserwelt „Gezeitenbucht“ mit Maelis** (E52, fünftes Volk Nerai) – Küste, Brandung, Pfahlstadt auf Riffen | offen – nach P2-23 |
 | P2-19 | **Questsystem im Spiel** – Figuren vergeben Quests aus `content-data/quests/`, Questbuch, Verfolger am Rand, Belohnung | offen – danach |
 | P2-20 | **Klassen für Rhuna und Lyth** – **Sturmklinge** (Krieger in Windgestalt, E51) und Wurzelheilerin (Priester in Naturgestalt, heilt) | offen – danach |
-| P2-21 | **Tiermodelle suchen** (Wolf, Fuchs, Huhn, Käfer, Schnecke …) – nur kostenlos, Vorschlagsliste für Thomas | offen – nebenbei |
+| P2-21 | **Tiermodelle und Figuren-Teile suchen** (Tiere, dazu Rüstungen/Haare/Gewänder für die fünf Völker nach E53) – nur kostenlos, Vorschlagsliste für Thomas | offen – nebenbei |
 | P2-22 | Kleinkram: Tour-Kamera G1/F1/N1 steckt in der Figur, `engine-finden.ps1` ohne Laufwerk D: | offen – nebenbei |
 
 **PC 1 macht gleichzeitig (Dateien bitte nicht anfassen):** Gebietskarten in die Taste M mit Spielerpunkt (`PortalisHUD.cpp`), Zielauswahl bei den Portalmagierinnen – Falkenrast bekommt Tore zu allen drei Welten (`PortalisPortal.h/.cpp`), Glutkessel weiter ausbauen (Pflanzen, Dampfquellen, Lava macht Schaden, Figuren in Asharra – dafür nutze ich deine `APortalisNpc`, nur Aufruf in `PortalisZoneSpawns.cpp` im Glutkessel-Block).
@@ -79,6 +80,17 @@ Thomas hat entschieden: Das vierte Element ist **Luft**, nicht Frost. Das Luftvo
 - **Kalte Kammer:** vorerst so lassen (später Umbau zur Windkammer, eigene Aufgabe).
 - **Namen:** Karte und Dateien dürfen erst einmal `Frostkamm` heißen (Kartenname steckt im Code, in der Charakterwahl und bei den Toren). Umbenennen auf `Windkamm` machen wir gemeinsam, wenn die Daten umgestellt sind – bitte vorher unter „Fragen“ melden.
 - Tour-Bilder `docs/bilder/p2-23-*.png`, in kleinen Schritten pushen (erst Gelände, dann schwebende Felsen und Brücken, dann Stadt, dann Gegner).
+
+### P2-24 Wasserwelt „Gezeitenbucht“ mit Maelis (E52, Thomas 01.12.: „Fünf Völker sofort“)
+Nach P2-23, gebaut wie deine anderen Welten (`PortalisGezeitenbucht.cpp`, `welt_gezeitenbucht_bauen.py`, `gezeitenbucht_bauen.ps1`, Karte `Gezeitenbucht.umap` in `.gitignore`).
+- **Gelände:** Bucht mit Steilküste und Sandstrand, vorgelagerte Riffe und Felsinseln, Gezeitentümpel, Mangroven/Schilf am Flussdelta, eine Grotte. Meer = eine große Wasserfläche wie unsere Lava (eigenes Meer-Material mit Wellen und Schaum an der Küste).
+- **Maelis:** Stadt auf Pfählen und Riffen, Stege und Brücken, Häuser aus hellem Stein, Muschelkalk und Treibholz, Netze, Boote, Leuchtturm. Hauptplatz mit Brunnen/Wasserbecken.
+- **Gegner (Vorschlag, Daten folgen über die Daten-KI, D-2):** Strandkrabbe St. 1, Riffhai 3, Gischtgeist 4, Schlickkriecher 5, Tiefenrufer 6, Gezeitenwächter-Golem 8 – bis zu den Daten eigene Kennungen in `MakeTypes()` (Werte nach P2-5), Haut über `M_Portalis_Ezhari_Haut` in Blau-Türkis.
+- **Portalmagierin** am Hafen (Tor nach Falkenrast), Bild `game/Content/Slate/Portal/gezeitenbucht.jpg`. In `PortalisCharacters.cpp` bei Maren (`nerai`) `bPlayable = true` setzen, sobald die Welt steht – Klasse baut PC 1.
+- Figuren der Nerai über `EPortalisNpcSkin` (neue Haut `Nerai`: blaue Haut, schimmernde Schuppenlinien).
+- Gebietskarte `gezeitenbucht.png/.json` wie P2-16; Tour W1–W…, Bilder `docs/bilder/p2-24-*.png`.
+
+**Zu P2-21 (Figuren-Teile, E53):** Thomas möchte die Völker so wie im Vorbild `docs/bilder/vorbild-charactere.jpeg` (nur interne Vorlage!). Bitte zusätzlich **kostenlose** Quellen für Rüstungsteile, Gewänder, lange Haare, Flossen/Ranken suchen (Fab „Free“, MetaHuman Creator, CC0) und in die Liste unter „Fragen an PC 1“ schreiben.
 
 ### P2-19 Questsystem im Spiel (Thomas, 01.12.: „Grund weiter bauen“)
 Die Daten sind fertig (278 Quests in `content-data/quests/`, Ziele `toeten`, `erreichen`, `sammeln`, `sprechen` …, Geber `giver`, Abgabe `turnIn`, Texte `intro`/`done`). Bitte daraus den ersten spielbaren Questablauf bauen:

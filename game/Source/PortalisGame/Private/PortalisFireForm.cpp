@@ -126,6 +126,33 @@ void UPortalisCombatSubsystem::UpdateFireForm(APawn* Pawn)
 			}
 		}
 	}
+	// E53 (Vorbild „Bund der vier Elemente“): kleine, dauerhaft brennende Flammen in beiden Händen
+	// NS_Fire_Small_Simple (ElderboomVillage) brennt in einer Schleife – anders als die einmaligen Free-Magic-Ausbrüche
+	auto HandFire = [Visible](TObjectPtr<UNiagaraComponent>& Comp, const TCHAR* Bone)
+	{
+		if (Comp && Comp->GetAttachParent() == Visible)
+		{
+			return;
+		}
+		if (Comp) { Comp->DestroyComponent(); }
+		const FName Socket(Bone);
+		if (!Visible->DoesSocketExist(Socket))
+		{
+			return;
+		}
+		if (UNiagaraSystem* Sys = LoadObject<UNiagaraSystem>(nullptr, TEXT("/Game/ElderboomVillage/Particles/NS_Fire_Small_Simple.NS_Fire_Small_Simple")))
+		{
+			Comp = UNiagaraFunctionLibrary::SpawnSystemAttached(Sys, Visible, Socket, FVector(0, 0, 0), FRotator::ZeroRotator, FVector(0.055f),
+				EAttachLocation::KeepRelativeOffset, false, ENCPoolMethod::None, true, true);
+			if (Comp)
+			{
+				Comp->SetUsingAbsoluteRotation(true);   // Flammen brennen immer nach oben, egal wie die Hand steht
+			}
+		}
+	};
+	HandFire(FireHandL, TEXT("hand_l"));
+	HandFire(FireHandR, TEXT("hand_r"));
+
 	// Glutlicht in der Brust: die Figur leuchtet ihre Umgebung warm an
 	if (!FireLight)
 	{
