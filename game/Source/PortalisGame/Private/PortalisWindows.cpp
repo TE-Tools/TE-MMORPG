@@ -940,7 +940,7 @@ void UPortalisWindowsSubsystem::ShowDungeon(int32 Index)
 			LootRow->AddSlot().AutoWidth().Padding(8, 0, 6, 0)[ Txt(LOCTEXT("Beute", "Beute:"), 11, Dim, false) ];
 			for (const FName& L : B.Loot)
 			{
-				const FPortalisItemDef& It = Inv->GetItem(L);
+				const FPortalisItemDef It = Inv->GetItem(L);
 				LootRow->AddSlot().AutoWidth().Padding(0, 0, 10, 0)[ SNew(STextBlock).Font(Font(11)).ColorAndOpacity(It.QualityColor()).Text(It.Name).ToolTipText(It.Description) ];
 			}
 			Page->AddSlot().AutoHeight().Padding(0, 3, 0, 0)[ LootRow ];
@@ -1051,7 +1051,7 @@ void UPortalisWindowsSubsystem::RebuildVendor()
 	};
 
 	TSharedRef<SVerticalBox> List = SNew(SVerticalBox);
-	auto Row = [&](const FPortalisItemDef& D, int32 Count, int64 Price, TFunction<void()> OnClick)
+	auto Row = [&](const FPortalisItemDef D, int32 Count, int64 Price, TFunction<void()> OnClick)   // Kopie: GetItem/GetMoney können die Liste umbauen (Absturz beim ersten Öffnen, PC 2)
 	{
 		const bool bAfford = Inv->GetMoney() >= Price;
 		List->AddSlot().AutoHeight().Padding(0, 2)
@@ -1079,7 +1079,7 @@ void UPortalisWindowsSubsystem::RebuildVendor()
 	{
 		for (const FName& Id : VendorStock)
 		{
-			const FPortalisItemDef& D = Inv->GetItem(Id);
+			const FPortalisItemDef D = Inv->GetItem(Id);
 			if (!D.bValid) { continue; }
 			Row(D, 1, UPortalisInventorySubsystem::BuyPrice(D), [Weak, Id, Feedback]()
 			{

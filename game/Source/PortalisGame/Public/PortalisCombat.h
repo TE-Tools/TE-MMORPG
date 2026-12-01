@@ -198,6 +198,30 @@ private:
 	void DoAnsturm();
 	void DoErdstoss();
 
+	// Skillungen (P2-42) – PortalisSpecCombat.cpp: Tank, Nahkampf, Macht-/Abwehrfähigkeiten des Magiers, Volksfähigkeiten
+	bool UseSpecAbility(const FPortalisAbility& A);
+	void UpdateSpecCombat(float DeltaTime);
+	/** Schadensfaktor aus Schlachtrausch, Schlachtruf usw. */
+	float OutgoingDamageMult() const;
+	/** Kampfeswut: true, solange noch sichere kritische Treffer übrig sind (verbraucht einen). */
+	bool ConsumeSureCrit();
+	void MeleeStrike(UPortalisUnitComponent* T, float Pct, const TCHAR* Hieb, float Rate, float Rage);
+	TArray<UPortalisUnitComponent*> EnemiesAround(const FVector& Center, float Radius) const;
+	void Knockback(UPortalisUnitComponent* U, const FVector& From, float Dist);
+	void MovePlayer(const FVector& To, bool bJump);
+	void SpecFloat(const FText& Text, const FLinearColor& Color);
+	double SteinhautUntil = 0.0, SchlachtrufUntil = 0.0, SchlachtrauschUntil = 0.0, BollwerkUntil = 0.0;
+	double SternenzornUntil = 0.0, KlingenwallUntil = 0.0, StandhaftUntil = 0.0;
+	float BollwerkBonus = 0.f;
+	int32 SureCrits = 0;
+	bool bFocusReady = false;
+	float FocusBoost = 1.f;
+	double NextRageTick = 0.0;
+	int32 AtemTicks = 0;
+	double AtemNextTick = 0.0;
+	float AtemPerTick = 0.f;
+	double LastAvoidShown = -100.0;
+
 	TMap<FName, FPortalisAbility> Abilities;
 	UPROPERTY(Transient)
 	TArray<TObjectPtr<UObject>> Preloaded;

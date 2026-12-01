@@ -737,6 +737,7 @@ void UPortalisCombatSubsystem::Tick(float DeltaTime)
 	UpdateCharge(DeltaTime);
 	UpdateFireCombat(DeltaTime);
 	UpdateHealing(DeltaTime);
+	UpdateSpecCombat(DeltaTime);
 	UpdateElementFx(DeltaTime);
 	UpdateSelectionRing();
 	if (UStaticMeshComponent* W = Weapon.Get())
@@ -1142,6 +1143,10 @@ void UPortalisCombatSubsystem::UseSlot(int32 Slot)
 	{
 		return;   // Heilzauber (PortalisHealing.cpp)
 	}
+	if (UseSpecAbility(*A))
+	{
+		return;   // Tank, Nahkampf, Magier-Abwehr/-Macht, Volksfähigkeiten (PortalisSpecCombat.cpp, P2-42)
+	}
 	bool bDone = false;
 	if (A->Id == TEXT("felsenhieb") && CheckTarget(0.f, 400.f))
 	{
@@ -1273,8 +1278,8 @@ void UPortalisCombatSubsystem::DoFelsenhieb()
 	{
 		PlayMontage(Me, TEXT("/Game/Characters/UEFN_Mannequin/Animations/Interactions/Takedowns/AM_M_relaxed_takedown_stand_F_A.AM_M_relaxed_takedown_stand_F_A"), 1.3f);
 	}
-	const bool bCrit = FMath::FRand() < 0.1f;
-	T->ApplyDamage((WeaponDamage() + 3.f) * (bCrit ? 2.f : 1.f), bCrit);
+	const bool bCrit = ConsumeSureCrit() || FMath::FRand() < 0.1f;   // Kampfeswut (P2-42)
+	T->ApplyDamage((WeaponDamage() + 3.f) * OutgoingDamageMult() * (bCrit ? 2.f : 1.f), bCrit);
 	PlayerUnit->AddResource(10.f);
 	const FVector From = Me->GetActorLocation();
 	const FVector To = T->GetOwner()->GetActorLocation();

@@ -673,6 +673,12 @@ bool APortalisMonster::MoveTowards(const FVector& Goal, float Speed, float Delta
 		return true;
 	}
 	Dir /= Dist;
+	if (Unit->IsRooted())
+	{
+		// festgehalten (Rankengriff): nur zum Ziel drehen
+		SetActorRotation(FMath::RInterpTo(GetActorRotation(), FRotator(0.f, Dir.Rotation().Yaw, 0.f), DeltaSeconds, 8.f));
+		return false;
+	}
 	if (Unit->IsSlowed())
 	{
 		Speed *= 0.7f;
@@ -755,7 +761,7 @@ void APortalisMonster::Respawn()
 {
 	SetActorLocation(HomeLocation);
 	Unit->Health = Unit->MaxHealth;
-	Unit->StunnedUntil = Unit->SlowedUntil = 0.0;
+	Unit->StunnedUntil = Unit->SlowedUntil = Unit->RootedUntil = Unit->AttackSlowUntil = 0.0;
 	Capsule->SetCollisionResponseToChannel(ECC_Pawn, ECR_Block);
 	ActionUntil = 0.0;
 	CurrentLoop = nullptr;
@@ -786,7 +792,7 @@ void APortalisMonster::Tick(float DeltaSeconds)
 		PendingHitAt = 0.0;
 		if (bPlayerAlive && PlayerDist < 320.f && !Unit->IsStunned())
 		{
-			PlayerUnit->ApplyDamage(FMath::FRandRange(Type->DamageMin, Type->DamageMax));
+			PlayerUnit->ApplyMeleeDamage(FMath::FRandRange(Type->DamageMin, Type->DamageMax), Unit);   // Blocken/Parieren/Dornen (P2-42)
 		}
 	}
 	if (Unit->IsStunned() || Now < ActionUntil)
@@ -842,7 +848,7 @@ void APortalisMonster::Tick(float DeltaSeconds)
 		SetActorRotation(FMath::RInterpTo(GetActorRotation(), Face, DeltaSeconds, 10.f));
 		if (Now >= NextAttack)
 		{
-			NextAttack = Now + Type->AttackInterval;
+			NextAttack = Now + Type->AttackInterval * (Now < Unit->AttackSlowUntil ? 1.25f : 1.f);   // Donnerstampfer: −20 % Angriffstempo
 			PlayOnce(AttackAnim, 1.0f);
 			PendingHitAt = Now + 0.45;
 			Unit->LastCombatTime = Now;

@@ -51,11 +51,26 @@ public:
 	double SlowedUntil = 0.0;
 	double LastCombatTime = -1000.0;
 
+	// Skillungen (P2-42): Abwehr gegen Nahkampftreffer und Zustände von Gegnern
+	float BlockChance = 0.f;          // dauerhaft (Tank)
+	float ParryChance = 0.f;          // dauerhaft (Tank/Nahkampf)
+	double BlockAllUntil = 0.0;       // Schildblock: jeder Treffer geblockt
+	double ParryBoostUntil = 0.0;     // Klingenwall: +50 % Parieren
+	float DamageTakenMult = 1.f;      // Steinhaut, Klingenwall, Schlachtruf (setzt der Kampf jedes Bild)
+	double LastAvoidTime = -100.0;    // zuletzt geblockt/pariert (für Rache)
+	double RootedUntil = 0.0;         // festgehalten: kann nicht laufen, aber zuschlagen
+	double AttackSlowUntil = 0.0;     // Donnerstampfer: greift 20 % langsamer an
+	double ThornsUntil = 0.0;         // Glut der Ahnen: Nahkampf-Angreifer erleiden Feuerschaden
+	float ThornsDamage = 0.f;
+
 	bool IsAlive() const { return Health > 0.f; }
 	bool IsStunned() const;
 	bool IsSlowed() const;
+	bool IsRooted() const;
 	bool IsInCombat() const;
 	void ApplyDamage(float Amount, bool bCritical = false);
+	/** Nahkampftreffer eines Gegners: Blocken (−40 %), Parieren (kein Schaden), Schadensminderung, Dornen. */
+	void ApplyMeleeDamage(float Amount, UPortalisUnitComponent* Attacker);
 	void AddResource(float Amount);
 	FVector GetHeadLocation() const;
 

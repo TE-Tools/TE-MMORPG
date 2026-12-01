@@ -82,6 +82,38 @@ void UPortalisUnitComponent::ApplyDamage(float Amount, bool bCritical)
 	OnDamage.Broadcast(this, Amount, bCritical);
 }
 
+bool UPortalisUnitComponent::IsRooted() const
+{
+	return UnitNow(this) < RootedUntil;
+}
+
+void UPortalisUnitComponent::ApplyMeleeDamage(float Amount, UPortalisUnitComponent* Attacker)
+{
+	if (!IsAlive())
+	{
+		return;
+	}
+	const double T = UnitNow(this);
+	const float Parry = ParryChance + (T < ParryBoostUntil ? 0.5f : 0.f);
+	if (FMath::FRand() < Parry)
+	{
+		LastAvoidTime = T;
+		LastCombatTime = T;
+		OnDamage.Broadcast(this, 0.f, false);   // „0“ = pariert
+		return;
+	}
+	if (T < BlockAllUntil || FMath::FRand() < BlockChance)
+	{
+		Amount *= 0.6f;
+		LastAvoidTime = T;
+	}
+	ApplyDamage(Amount * DamageTakenMult, false);
+	if (Attacker && Attacker->IsAlive() && T < ThornsUntil && ThornsDamage > 0.f)
+	{
+		Attacker->ApplyDamage(ThornsDamage, false);
+	}
+}
+
 void UPortalisUnitComponent::AddResource(float Amount)
 {
 	Resource = FMath::Clamp(Resource + Amount, 0.f, MaxResource);

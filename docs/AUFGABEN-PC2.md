@@ -82,7 +82,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-39 | **Baumhäuser IN den Baum: ein Ringhaus um den Stamm je Ebene, Eingang dort, wo Treppe bzw. Ranke ankommt** (Thomas, 01.12.) | fertig – PC2 (siehe Rückmeldung „Lethwyn lebt“) |
 | P2-40 | **Lebendige Elfen-Waldstadt Lethwyn:** Bewohner laufen umher, Kinder spielen, friedliche Tiere, große Halle als Ruhepunkt in der Mitte, kleine Häuser drumherum, Betten (Thomas, 01.12.) | erste Stufe fertig – PC2 (siehe Rückmeldung „Lethwyn lebt“) |
 | P2-41 | **Portalwächter in jedem Gebiet**, die Tore **überall hin** öffnen (Thomas, 01.12.: „in jedem Gebiet Portalwächter, die Portale überall hin aufmachen können“) | fertig – PC2 (siehe Rückmeldung „Portalwächter-Netz“) |
-| P2-42 | **Alle Fähigkeiten aller Skillungen fertig** (Thomas, 01.12.: „dass alle Skills für Chars fertig sind“) – Abgleich mit T-15 (Heiler von PC 1) | offen – **als Nächstes** |
+| P2-42 | **Alle Fähigkeiten aller Skillungen fertig** (Thomas, 01.12.: „dass alle Skills für Chars fertig sind“) – Abgleich mit T-15 (Heiler von PC 1) | fertig – PC2 (siehe Rückmeldung „Alle Fähigkeiten“) |
 | P2-43 | **Viele Gegner, Welt und erste Quests spielbar** in allen Startgebieten (Thomas, 01.12.) | offen – **als Nächstes** |
 | T-17 | **Element-Effekte beim Zaubern je Volk + Klickzauber zum Ziehen** | offen |
 | P2-35 | **Porträt mit echtem Kopf** im Spieler- und Zielfenster statt Buchstabe (Thomas, 01.12.) | offen |
@@ -1184,4 +1184,25 @@ P2-8 und P2-9 kann ich jetzt angehen.
   - Neuer Schalter `-PortalisTorTest=Karte|Wächter`: Er öffnet in der Startkarte das Tor, geht hindurch und macht am Ziel ein Bild (`Saved/Rundgang/Screenshots/tortest_<Karte>.png`).
   - `portalis.TorTest` versteht jetzt auch „Karte|Wächter“.
   - Geprüft sind Falkenrast → Dampfquellen, Glutkessel → Heiße Quellen, Windkamm → Händlerlichtung und Grünschleier → Außenposten. Bei allen vier steht man am Ziel beim richtigen Wächter.
-- **Auswahlfenster:** 400 px breit wegen der längeren Namen. **PC 1:** Das Fenster zeigt jetzt 7 Ziele. Gern im UI-Stil überarbeiten (`APortalisPortalNpc::ShowChoice`).
+- **Auswahlfenster:** 400 px breit wegen der längeren Namen.
+
+**Alle Fähigkeiten (P2-42):**
+- **Neue Datei:** `PortalisSpecCombat.cpp` mit allen 24 Fähigkeiten, die bisher nur Symbol und „noch in Arbeit“ waren:
+  - **Tank:** Schildschlag, Donnerstampfer (alle in 8 m, Angriffstempo −20 %), Rache (nur kurz nach Block/Parieren), Schildblock (6 s alles −40 %), Letztes Bollwerk (+30 % Leben, 15 s), Steinhaut, Schlachtruf
+  - **Nahkampf:** Tödlicher Stoß, Wirbelwind, Hinrichten (nur unter 20 %, Wut 20–50 → 150–300 %), Klingenwall, Zweiter Atem, Schlachtrausch (+5 Wut/s), Kampfeswut (3 sichere Volltreffer)
+  - **Fernkampf:** Kristallbarriere, Steinschwere, Sternenzorn (doppelte Funken), Fokus (nächster Zauber sofort und +30 %), Lichtschritt (10 m, nicht durch Wände)
+  - **Volk:** Standhaft, Glut der Ahnen (Dornen), Windsprung (12 m, kein Fallschaden), Rankengriff (festhalten), Gezeitenwelle (5 m Rückstoß)
+- **Dauerhaft:** Der Tank blockt 15 % der Nahkampftreffer, Tank und Nahkampf parieren 5 %. Darüber erscheint „Abgewehrt“.
+- **Neu in der Einheit (`PortalisUnit`):**
+  - `ApplyMeleeDamage` (Blocken, Parieren, Schadensminderung, Dornen)
+  - `RootedUntil`, `AttackSlowUntil`
+  - Monster schlagen jetzt über `ApplyMeleeDamage` zu, bleiben festgehalten stehen und greifen verlangsamt an.
+- **Test:**
+  - Neuer Schalter `-PortalisSkillTest` (mit `-dpcvars=portalis.Uebungspuppen=1`) drückt die Plätze 1–10 gegen Übungspuppen und schreibt `[SkillTest]` ins Protokoll.
+  - Geprüft: Tank, Nahkampf, Fernkampf und Heiler (Mensch) sowie die Volksfähigkeiten von Ezhari, Aeren und Velthari. Alle wirken. Rache, Hinrichten und Ansturm melden richtig, wenn ihre Bedingung fehlt.
+- **Absturz behoben (Händlerfenster, `PortalisWindows.cpp`):** Beim ersten Aufbau lud `GetMoney()` das Inventar nach. Das baute die Gegenstandsliste um, und `GetItem()`-Verweise zeigten ins Leere (Absturz in `FPortalisItemDef::Tooltip`). Jetzt werden die Einträge kopiert. Achtung, gleiche Gefahr überall, wo man sich `const FPortalisItemDef&` aus `GetItem` merkt und danach etwas lädt.
+- **Offen:**
+  - Talentbäume, Spott und Kehlschlag
+  - Gebot des Schweigens (Unterbrechen)
+  - passive Volksfähigkeiten (Federleicht, Waldkind, Kiemen)
+  - eigene Animationen je Fähigkeit (jetzt Schwerthiebe und Stoß-Bewegung) **PC 1:** Das Fenster zeigt jetzt 7 Ziele. Gern im UI-Stil überarbeiten (`APortalisPortalNpc::ShowChoice`).

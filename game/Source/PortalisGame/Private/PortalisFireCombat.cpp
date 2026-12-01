@@ -133,6 +133,17 @@ bool UPortalisCombatSubsystem::UseFireAbility(const FPortalisAbility& A)
 	const double T = FireNow(this);
 	GlobalReadyAt = T + 1.0;
 	const float Cast = CastTimeOf(A.Id);
+	if (Cast > 0.f && bFocusReady)
+	{
+		// Fokus (P2-42): dieser Zauber wirkt sofort und mit +30 %
+		bFocusReady = false;
+		FocusBoost = 1.3f;
+		CastId = A.Id;
+		CastTarget = Target;
+		FinishCast();
+		FocusBoost = 1.f;
+		return true;
+	}
 	if (Cast > 0.f)
 	{
 		bCasting = true;
@@ -170,7 +181,7 @@ bool UPortalisCombatSubsystem::UseFireAbility(const FPortalisAbility& A)
 		SpawnFireEffect(BeamFx, Hand, (To - Hand).Rotation(), 0.9f);
 		SpawnFireEffect(BigHitFx, To + FVector(0, 0, 30), FRotator::ZeroRotator, 0.8f);
 		const bool bCrit = FMath::FRand() < 0.1f;
-		Tgt->ApplyDamage(SpellPower() * 3.2f * (bCrit ? 2.f : 1.f), bCrit);
+		Tgt->ApplyDamage(SpellPower() * 3.2f * OutgoingDamageMult() * (bCrit ? 2.f : 1.f), bCrit);
 	}
 	ReadyAt.Add(A.Id, T + A.Cooldown);
 	UE_LOG(LogPortalis, Display, TEXT("Fähigkeit: %s"), *A.Name.ToString());
@@ -202,8 +213,9 @@ void UPortalisCombatSubsystem::FinishCast()
 	AActor* Me = P->GetOwner();
 	PlayMontage(Me, PushMontage, 1.6f);
 	const bool bLance = CastId == TEXT("lichtlanze");
-	LaunchFireBolt(Tgt, SpellPower() * (bLance ? 2.5f : 1.f), bLance ? 0.9f : 0.5f);
-	SetSparks(Sparks + (bLance ? 2 : 1));
+	LaunchFireBolt(Tgt, SpellPower() * (bLance ? 2.5f : 1.f) * FocusBoost * OutgoingDamageMult(), bLance ? 0.9f : 0.5f);
+	const int32 Gain = (bLance ? 2 : 1) * (FireNow(this) < SternenzornUntil ? 2 : 1);   // Sternenzorn: doppelte Funken
+	SetSparks(Sparks + Gain);
 	UE_LOG(LogPortalis, Display, TEXT("Fähigkeit: %s"), *A->Name.ToString());
 }
 
@@ -303,7 +315,7 @@ void UPortalisCombatSubsystem::UpdateFireCombat(float DeltaTime)
 			}
 			if (FMath::FRand() < 0.1f)
 			{
-				SetSparks(Sparks + 1);
+				SetSparks(Sparks + (T < SternenzornUntil ? 2 : 1));
 			}
 		}
 	}
