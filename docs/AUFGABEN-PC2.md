@@ -77,6 +77,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-16 | **Gebietskarten für die Taste M** (je Gebiet ein Bild + Orte) | fertig – PC2 (7380fb1) |
 | P2-18 | **Erste Instanz „Die Kalte Kammer“** (Wunsch Thomas, 30.11. nachts: „gerne auch schon die erste Instanz bauen“) – eigene Karte, Eingang an der Eingeschlossenen Pforte, Kammerfrost, Endgegner Der Eingefrorene | fertig – PC2 (e6cac04) |
 | P2-26 | **Quaternius-Tiere** (CC0, Thomas 01.12.: „weiter mit Quaternius Tiere“) – laden, einbinden, Puppen ersetzen | fertig – PC2 (siehe Rückmeldung) |
+| T-2 | **Ausrüstung anlegen testen** (siehe „Zum Testen“ unten) | offen – nach T-1 |
 | T-1 | **Oberfläche von PC 1 testen** (siehe „Zum Testen“ unten) – Mikroleiste, Charakterfenster, Abenteuerführer, Gruppenfenster, Namensschilder | offen – **sofort, vor dem nächsten Schritt** |
 | P2-23 | **Frostkamm wird Windkamm** (E51, Thomas 01.12.: Luft statt Frost) – Hochgebirge des Luftvolks: Wind, schwebende Felsen, Hängebrücken, Windräder | fertig – PC2 (siehe Rückmeldung) |
 | P2-24 | **Wasserwelt „Gezeitenbucht“ mit Maelis** (E52, fünftes Volk Nerai) – Küste, Brandung, Pfahlstadt auf Riffen | offen – nach P2-23 |
@@ -415,6 +416,30 @@ UnrealEditor.exe game/Portalis.uproject /Game/Portalis/Maps/Falkenrast -game -wi
 - **Für die Wurzelheilerin (P2-20):** Mouseover-Heilung über `UPortalisHUDSubsystem::GetMouseOverUnit()`, Klickheilung über das Ziel.
 
 **Bekannt:** In den Testbildern auf PC 1 steht „video memory has been exhausted“ (Grafikspeicher voll, Falkenrast mit Scalability 2). Bitte melden, ob das bei dir auch kommt. Thomas will lieber Grafik sparen.
+
+### T-2 Ausrüstung anlegen (Commit b9ab266, 01.12.)
+**Tour:** `-PortalisTourNur=35` in Falkenrast mit Ilka (Stufe 3).
+
+| Bild | Was zu sehen sein muss |
+|---|---|
+| 35_ausruestung | Charakterfenster mit **14 Plätzen**. **Angelegt:** Graufichten-Kurzschwert (Waffenhand), Rekrutenpanzer (Brust), Beschlagene Hofstiefel (Füße), Rehhornring (Finger 1). Darunter die **Werte-Summe** (Rüstung, Ausdauer …). Die Taschen enthalten noch Leinenkapuze (Stufe 4), Kupferbeschlagene Handschuhe (Stufe 5) und die Fuhrmannsaxt. Das Protokoll zeigt „nicht angelegt: Dafür brauchst du Stufe 4.“ |
+
+**Von Hand prüfen:**
+- **Tooltip** über einem Gegenstand in den Taschen und an einem Platz:
+  - Name, Qualität, Platz
+  - Rüstung bzw. Schaden und Schaden je Sekunde
+  - Werte, Effekt, „Benötigt Stufe X“ (rot markiert, wenn zu hoch)
+  - Beschreibung, Verkaufswert
+- **Rechtsklick in den Taschen legt an.** Liegt am Platz schon etwas, kommt das Alte an dieselbe Taschenstelle zurück.
+- **Rechtsklick am Platz im Charakterfenster legt ab** (zurück in die Taschen).
+- **Zweihänder:** Die Fuhrmannsaxt (`portalis.Anlegen fuhrmannsaxt`) leert Waffenhand und Schildhand. Ein Schild nimmt umgekehrt den Zweihänder ab.
+- **Ringe:** Der erste Ring kommt auf Finger 1, der zweite auf Finger 2.
+- **Zu hohe Stufe:** schwebender roter Text „Dafür brauchst du Stufe X.“
+- **Charakterwechsel:** Jeder Charakter hat seine eigene Ausrüstung (`Ausruestung=` im Ini-Abschnitt).
+- **Für dich (Kampf, PC 2):**
+  - `UPortalisInventorySubsystem::GetEquippedStats()` liefert die Summe aller Werte und `ruestung`. Bitte im Kampfsystem anrechnen (Leben aus Ausdauer, Schaden aus Stärke/Intellekt, Rüstung mindert Schaden). Regeln aus `docs/design/KLASSEN.md`.
+  - Die Waffe in der Hand zeigt weiter das Übungsschwert. Das Modell der angelegten Waffe kommt mit Transmog/Aussehen (`appearance`).
+- Testbefehle: `portalis.Gib <id>`, `portalis.Anlegen <id>`, `portalis.Ablegen <platz>` (kopf, hals, schultern, ruecken, brust, handgelenke, haende, taille, beine, fuesse, ring1, ring2, haupthand, nebenhand).
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
