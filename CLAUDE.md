@@ -3,6 +3,7 @@
 Auftraggeber: Thomas (kein Entwickler). Antworten nur auf Deutsch, ganze Sätze, wenig Fachjargon.
 
 Zuerst lesen: `README.md`, dann `docs/01` bis `docs/08` und `docs/ENTSCHEIDUNGEN.md`.
+**Planung (Projektleitung):** `docs/planung/` – vor jeder neuen Technik die **Leitplanken** in `docs/01-Gesamtarchitektur.md` beachten (Quests in großer Menge, Ruf nur Kosmetik, Transmog getrennt von Werten, Fenster als Bausteine, NPC-Tagespläne als Daten).
 
 **Zweiter PC (seit 30.11.2026):** Wer auf **PC 2** arbeitet, holt seine Aufgaben aus **`docs/AUFGABEN-PC2.md`**
 (Ablauf, erlaubte Bereiche, Rückmeldungen und Fragen stehen dort). Die Engine-KI auf PC 1 verteilt die Aufgaben dort.

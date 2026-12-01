@@ -63,6 +63,15 @@ In `ELEMENTE.md`: Wasser ist jetzt ein Volk; **Eis gehört zum Wasser** (Wasser 
 Feuer/Ezhari mit glühenden Lavanähten und Flammen an den Händen; Luft/Aeren blass, weiße wehende Haare, Schleiergewänder, schwebend; Natur/Velthari mit Rinde, Ranken, Blättern, grün leuchtenden Adern;
 Wasser/Nerai mit blauer Haut, Flossenkamm, Schuppenrüstung, Dreizack.
 
+## D-4 Daten für die Planung vom 01.12. (E54, E55)
+
+Wortlaut: `docs/planung/PLANUNG-2026-12-01.md`, technische Leitplanken: `docs/01-Gesamtarchitektur.md`. Bitte vorher prüfen, was es schon gibt – nichts doppelt anlegen.
+- **Fünf Elementarrufe** (Feuer, Luft, Natur, Erde, Wasser) als Daten; Belohnungen **nur** Transmog, Housing, Deko, Titel, Wappen (nie Werte). Höfe: Feuerhof, Windhof, Naturhof, Erdhof, Wasserhof – Wappenbilder liefert Thomas.
+- **Alltagsaufträge** je Region (Vorschlag `content-data/daily/`): Pool, Zeitfenster (z. B. 3 h), Minispiel-Kennung, Belohnung EP + Ruf. Je Startgebiet zuerst eine Handvoll.
+- **Tagespläne der NPCs** (Uhrzeit → Ort/Tätigkeit) und Begegnungen zwischen NPCs, zuerst für die Figuren der fünf Hauptstädte.
+- **Ausrüstung:** Feld `appearance` (Aussehen-Kennung) für Transmog vorsehen; **Pets** als eigene Daten (`content-data/pets/`).
+- Langfristig **tausende Quests**: Nebenquests je Gebiet ausbauen, die Hauptquestreihe durchgängig halten.
+
 ## Rückmeldungen
 
 _(Daten-KI: je erledigter Aufgabe zwei, drei Sätze und der Commit)_

@@ -193,6 +193,60 @@ Das Spiel erzählt vom ersten bis zum letzten Level eine durchgehende Geschichte
   (z. B. „Heroisch: zusätzliche Fähigkeit X“ oder „ab 20 Spielern ist ein zweiter Tankwechsel
   nötig“), statt nur Zahlen zu erhöhen.
 
+## Leitplanken aus der Planung vom 01.12.2026
+
+Quelle: [planung/PLANUNG-2026-12-01.md](planung/PLANUNG-2026-12-01.md), dazu die Entscheidungen E54 und E55.
+Diese Punkte gelten **ab sofort für jede neue Technik**, auch wenn das Spielsystem selbst erst später gebaut wird.
+Wer etwas baut, das einen dieser Punkte berührt, richtet es gleich so aus, damit später nichts umgebaut werden muss.
+
+### 1. Quests in großer Menge (tausende)
+- **Eine Datei je Quest** bleibt (`content-data/quests/`). Beim Laden entsteht ein **Index**: Quests nach Geber, Abgabe, Gebiet, Kapitel und nach Zielen (Gegnerart, Gegenstand, Ort). Das Spiel sucht nie alle Quests der Reihe nach durch.
+- Der Client lädt nur die Quests des aktuellen Gebiets und die eigenen aktiven Quests. Der **Server** entscheidet über Annahme, Fortschritt und Abschluss.
+- **Zielarten sind erweiterbar.** Eine Liste mit einer Funktion je Art: `toeten`, `sammeln`, `erreichen`, `sprechen`, `benutzen`, `minispiel`. Neue Arten kommen ohne Umbau hinzu.
+- Der Fortschritt liegt **je Ziel** (Zähler) in `quest_progress`.
+- **Verfolgen und Abwählen** gehören zum Zustand jeder Quest (`tracked`). Eine Obergrenze verfolgter Quests ist eine Einstellung.
+- **Hervorheben in der Welt:** Nur Ziele **verfolgter** Quests leuchten, als Umriss an Gegner und Gegenstand. Dazu kommt die Anzeige „3/8“.
+- **Kartenhinweise** stammen aus den Daten: Ort des Ziels oder Lager aus `spawns/`, als Kreis auf der Gebietskarte (Taste M). Es gibt keine fest gesetzten Marker.
+
+### 2. Zeitabhängige Alltagsaufträge
+- Sie sind **eigene Daten** (Vorschlag `content-data/daily/`): Pool je Region, Zeitfenster (z. B. 3 h), Gewicht für die Zufallsauswahl.
+- **Auswahl und Zeitfenster rechnet der Server** aus Serverzeit und Region. Für alle Spieler einer Region ist das Angebot also gleich. Verpasste Aufträge laufen ohne Strafe ab.
+- Minispiele (Kochen in der richtigen Reihenfolge, Vorlesen …) sind **eigene kleine Oberflächen-Bausteine**. Sie hängen an der Zielart `minispiel` mit einer Kennung. Der Server prüft nur das Ergebnis.
+- Belohnung: Erfahrung und **Ruf**.
+
+### 3. Ruf (fünf Elementarrufe, E55) – nur Kosmetik
+- Es gibt fünf Werte je Charakter: Feuer, Luft, Natur, Erde, Wasser (Tabelle `character_reputation`). Jeder wird unabhängig gesteigert.
+- **Harte Regel, vom Prüfwerkzeug erzwungen:** Rufbelohnungen dürfen nur Transmog-Aussehen, Housing, Deko, Titel, Wappen und Flaggen sein. Sie dürfen nie Werte, Fähigkeiten oder stärkere Ausrüstung bringen. `content-check` meldet jeden Verstoß als Fehler.
+- **Wappen/Flaggen der fünf Höfe** (Feuerhof, Windhof, Naturhof, Erdhof, Wasserhof): Das sind Bilddateien. **Vorlagen liefert Thomas.** Nichts selbst erfinden.
+
+### 4. Transmog: Aussehen getrennt von Werten
+- **Jeder Ausrüstungsgegenstand bekommt eine Aussehen-Kennung** (`appearance`), getrennt von seinen Werten. Die Figur zeigt das Aussehen, die Werte kommen immer vom echten Gegenstand.
+- Freigeschaltete Aussehen sammeln sich in `appearance_collection`. Die gewählte Darstellung je Platz steht in `character_appearance`.
+- Das Prototyp-Inventar (PC 1, `PortalisInventory`, nur `id:anzahl`) ist ein Zwischenstand. Endgültig zählt `item_instances` im Backend (P2-10). Dort braucht jeder Gegenstand eine eigene ID, damit Verbesserung und Transmog ihn auseinanderhalten.
+
+### 5. Oberfläche: Fenster als Bausteine, Mikroleiste
+- **Jedes Fenster ist ein eigener Baustein mit Kennung**: Questlog, Charakter, Taschen, Karte, Abenteuerführer, Gruppe/Schlachtzug, Pets.
+- Die Bausteine lassen sich verschieben und ein- oder ausblenden (E49). Die Einstellungen werden je Spieler gespeichert.
+- Die **Mikroleiste** öffnet nur Bausteine. Sie enthält keine eigene Logik.
+- **Gegneranzeigen sind einstellbar.** Wichtiges bleibt aber immer sichtbar: Zauber des Ziels, Questmarkierung, Gefahr.
+- **Gruppen- und Schlachtzugsfenster** bekommen ihre Daten vom Server (Leben, Mana, Schwächungen, eingehende Heilung). Daraus entsteht die Heilungsanzeige.
+
+### 6. Abenteuerführer und Pets: aus vorhandenen Daten
+- Der Abenteuerführer **erzeugt seine Seiten aus `content-data/`**:
+  - Dungeons und Bosse mit Mechaniken (schon Daten, siehe „Kampf und Fähigkeiten“)
+  - Beutetabellen der Gegner
+  - Story-Fortschritt aus `story_progress`
+- Es gibt keine doppelt gepflegten Texte. Bilder entstehen per Tour-Screenshot.
+- **Pets** sind eigene Daten (`content-data/pets/`), gesammelt in `pet_collection`. Die Pet-Seite ist ein Baustein des Führers.
+
+### 7. Belebte Regionen: Tagesabläufe als Daten
+- **NPCs bekommen einen Tagesplan in ihren Daten**: Uhrzeit, Ort und Tätigkeit, z. B. Markt, Schmiede, Gasthaus, Schlafen. Gesteuert wird er über die Tageszeit (Tag-Nacht-System) und das Wetter.
+- Begegnungen zwischen NPCs werden als Paare oder Gruppen mit Ort und Zeit beschrieben, etwa Gespräch oder gemeinsame Arbeit.
+- Eine erste einfache Fassung darf es im Client geben. Später rechnet das der Zonenserver und schickt nur Position und Tätigkeit.
+
+### 8. Homepage-Aufnahmen
+- Bilder und kurze Videos für die Homepage gibt es **nur auf Anfrage von Thomas**. Dafür gibt es die Werkzeuge in `tools/film/`. Es gibt keine automatische oder wiederkehrende Aufnahme.
+
 ## Grobes Datenbankmodell (erster Entwurf)
 
 | Tabelle | Inhalt |
@@ -214,3 +268,8 @@ Das Spiel erzählt vom ersten bis zum letzten Level eine durchgehende Geschichte
 | `instance_lockouts` | Wer hat welchen Boss diese Woche schon besiegt |
 | `castles`, `castle_challenges`, `castle_battles` | Burgen, welches Volk sie hält, Herausforderungen, Schlachten und Ergebnisse |
 | `audit_log` | Aktionen von Spielleitern, Sperren |
+| `character_reputation` | fünf Elementarrufe je Charakter (nur Kosmetik, E55) |
+| `appearance_collection`, `character_appearance` | Transmog: freigeschaltete Aussehen und gewählte Darstellung je Platz |
+| `daily_quest_state` | angenommene/erledigte Alltagsaufträge mit Zeitfenster |
+| `pet_collection` | gesammelte Pets |
+| `ui_layout` | Fensterlage und Anzeige-Einstellungen je Spieler (E49) |
