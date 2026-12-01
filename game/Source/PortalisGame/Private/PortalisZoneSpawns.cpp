@@ -232,6 +232,18 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			Camp(TEXT("steinwurzel"), FVector2D(-600.f, 600.f), 5, 2000.f);                // Verwurzelte Pforte, St. 8
 		}
 	}
+
+	// Stilvergleich der Tiermodelle (P2-26): -PortalisTierVergleich stellt je Modell ein Tier in eine Reihe 15 m vor den Start
+	// (realistisch = Animal Variety Pack, Q… = Quaternius); Bild mit Tour-Aufnahme „V1_tiervergleich“
+	if (FParse::Param(FCommandLine::Get(), TEXT("PortalisTierVergleich")))
+	{
+		const TCHAR* Keys[] = { TEXT("wolf"), TEXT("qwolf"), TEXT("fox"), TEXT("qfox"), TEXT("stag"), TEXT("qstag"), TEXT("doe"), TEXT("qdeer"), TEXT("pig"), TEXT("qbull"), TEXT("qhusky") };
+		for (int32 i = 0; i < UE_ARRAY_COUNT(Keys); ++i)
+		{
+			const FVector P = Start + FVector((i - 5) * 320.f, 1500.f, 0.f);
+			Camp(FName(FString(TEXT("tier-")) + Keys[i]), FVector2D(P.X / 100.f, P.Y / 100.f), 1, 0.f);
+		}
+	}
 }
 
 #undef LOCTEXT_NAMESPACE

@@ -32,29 +32,43 @@ namespace
 		return LoadObject<UAnimSequenceBase>(nullptr, *(FString(AnimRoot) + R + TEXT(".") + FPaths::GetBaseFilename(R)));
 	}
 
-	// Tiere aus dem Fab-Paket „Animal Variety Pack“ (P2-21): Ordner, Dateikürzel und die Namen der Bewegungen
+	// Tiermodelle (P2-21/P2-26): Modell, Vorsilbe der Bewegungen (+ Name), Namen der Bewegungen, Maßstab des Modells.
+	//  - „Animal Variety Pack“ (Fab, realistisch, nicht im Repo): Wolf, Fox, Crow, Stag, Doe, Pig
+	//  - Quaternius „Ultimate Animated Animals“ (CC0, Low-Poly, im Repo unter Content/Quaternius): Q…
 	struct FAnimalSet
 	{
-		const TCHAR* Key; const TCHAR* Folder; const TCHAR* Prefix;
+		const TCHAR* Key; const TCHAR* Mesh; const TCHAR* AnimPrefix;
 		const TCHAR* Idle; const TCHAR* Walk; const TCHAR* Run; const TCHAR* Attack; const TCHAR* Hit; const TCHAR* Death;
+		float MeshScale;
 	};
+#define PORTALIS_AVP(Folder, Name) TEXT("/Game/AnimalVarietyPack/" Folder "/Meshes/SK_" Name), TEXT("/Game/AnimalVarietyPack/" Folder "/Animations/ANIM_" Name "_")
+#define PORTALIS_QUAT(Name) TEXT("/Game/Quaternius/ultimateanimatedanimals/" Name "/" Name), TEXT("/Game/Quaternius/ultimateanimatedanimals/" Name "/" Name "AnimalArmature_")
 	const FAnimalSet AnimalSets[] = {
-		{ TEXT("Wolf"), TEXT("Wolf"), TEXT("Wolf"), TEXT("IdleBreathe"), TEXT("Walk"), TEXT("Run"), TEXT("Bite"), TEXT("GetHitFront"), TEXT("Death") },
-		{ TEXT("Fox"), TEXT("Fox"), TEXT("Fox"), TEXT("IdleBreathe"), TEXT("Walk"), TEXT("Run"), TEXT("Bite"), TEXT("GetHitFront"), TEXT("Death") },
-		{ TEXT("Crow"), TEXT("Crow"), TEXT("Crow"), TEXT("IdleLookAround"), TEXT("Walk"), TEXT("Hop"), TEXT("FlyingAttack"), nullptr, TEXT("DeathHitTheGround") },
-		{ TEXT("Stag"), TEXT("DeerStagAndDoe"), TEXT("DeerStag"), TEXT("IdleBreathe"), TEXT("Walk"), TEXT("Run"), TEXT("AntlersAttack"), TEXT("GetHit"), TEXT("Death") },
-		{ TEXT("Doe"), TEXT("DeerStagAndDoe"), TEXT("DeerDoe"), TEXT("IdleBreathe"), TEXT("Walk"), TEXT("Run"), nullptr, TEXT("GetHit"), TEXT("Death") },
-		{ TEXT("Pig"), TEXT("Pig"), TEXT("Pig"), TEXT("IdleBreathe"), TEXT("Walk"), TEXT("Run"), TEXT("attack"), TEXT("GetHit"), TEXT("Death") },
+		{ TEXT("Wolf"), PORTALIS_AVP("Wolf", "Wolf"), TEXT("IdleBreathe"), TEXT("Walk"), TEXT("Run"), TEXT("Bite"), TEXT("GetHitFront"), TEXT("Death"), 1.f },
+		{ TEXT("Fox"), PORTALIS_AVP("Fox", "Fox"), TEXT("IdleBreathe"), TEXT("Walk"), TEXT("Run"), TEXT("Bite"), TEXT("GetHitFront"), TEXT("Death"), 1.f },
+		{ TEXT("Crow"), PORTALIS_AVP("Crow", "Crow"), TEXT("IdleLookAround"), TEXT("Walk"), TEXT("Hop"), TEXT("FlyingAttack"), nullptr, TEXT("DeathHitTheGround"), 1.f },
+		{ TEXT("Stag"), PORTALIS_AVP("DeerStagAndDoe", "DeerStag"), TEXT("IdleBreathe"), TEXT("Walk"), TEXT("Run"), TEXT("AntlersAttack"), TEXT("GetHit"), TEXT("Death"), 1.f },
+		{ TEXT("Doe"), PORTALIS_AVP("DeerStagAndDoe", "DeerDoe"), TEXT("IdleBreathe"), TEXT("Walk"), TEXT("Run"), nullptr, TEXT("GetHit"), TEXT("Death"), 1.f },
+		{ TEXT("Pig"), PORTALIS_AVP("Pig", "Pig"), TEXT("IdleBreathe"), TEXT("Walk"), TEXT("Run"), TEXT("attack"), TEXT("GetHit"), TEXT("Death"), 1.f },
+		{ TEXT("QWolf"), PORTALIS_QUAT("Wolf"), TEXT("Idle"), TEXT("Walk"), TEXT("Gallop"), TEXT("Attack"), TEXT("Idle_HitReact_Left"), TEXT("Death"), 0.32f },
+		{ TEXT("QFox"), PORTALIS_QUAT("Fox"), TEXT("Idle"), TEXT("Walk"), TEXT("Gallop"), TEXT("Attack"), TEXT("Idle_HitReact_Left"), TEXT("Death"), 0.2f },
+		{ TEXT("QHusky"), PORTALIS_QUAT("Husky"), TEXT("Idle"), TEXT("Walk"), TEXT("Gallop"), TEXT("Attack"), TEXT("Idle_HitReact_Left"), TEXT("Death"), 0.27f },
+		{ TEXT("QDeer"), PORTALIS_QUAT("Deer"), TEXT("Idle"), TEXT("Walk"), TEXT("Gallop"), TEXT("Attack_Headbutt"), TEXT("Idle_HitReact_Left"), TEXT("Death"), 0.3f },
+		{ TEXT("QStag"), PORTALIS_QUAT("Stag"), TEXT("Idle"), TEXT("Walk"), TEXT("Gallop"), TEXT("Attack_Headbutt"), TEXT("Idle_HitReact_Left"), TEXT("Death"), 0.35f },
+		{ TEXT("QBull"), PORTALIS_QUAT("Bull"), TEXT("Idle"), TEXT("Walk"), TEXT("Gallop"), TEXT("Attack_Headbutt"), TEXT("Idle_HitReact_Left"), TEXT("Death"), 0.35f },
 	};
+#undef PORTALIS_AVP
+#undef PORTALIS_QUAT
+
+	template <class T>
+	T* LoadByPath(const FString& Path)
+	{
+		return LoadObject<T>(nullptr, *(Path + TEXT(".") + FPaths::GetBaseFilename(Path)));
+	}
 
 	UAnimSequenceBase* AnimalAnim(const FAnimalSet& S, const TCHAR* Name)
 	{
-		if (!Name)
-		{
-			return nullptr;
-		}
-		const FString N = FString::Printf(TEXT("ANIM_%s_%s"), S.Prefix, Name);
-		return LoadObject<UAnimSequenceBase>(nullptr, *FString::Printf(TEXT("/Game/AnimalVarietyPack/%s/Animations/%s.%s"), S.Folder, *N, *N));
+		return Name ? LoadByPath<UAnimSequenceBase>(FString(S.AnimPrefix) + Name) : nullptr;
 	}
 
 	// Werte nach den Regeln aus docs/technik/FALKENRAST-MONSTER.md (PC 2, P2-5):
@@ -89,9 +103,10 @@ namespace
 		}
 		{
 			// Platzhalter für den Graufichtenwolf (Rudel), bis es ein Wolfsmodell gibt
-			FPortalisMonsterType M = ByRule(TEXT("soeldner"), LOCTEXT("Soeldner", "Söldner"), 3, 1.f, 1.f);
+			FPortalisMonsterType M = ByRule(TEXT("soeldner"), LOCTEXT("Graufichtenwolf", "Graufichtenwolf"), 3, 1.f, 1.f);
 			M.AttackInterval = 2.2f; M.AggroRadius = 1200.f; M.Roam = 12500.f;
-			M.LookClass = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C");
+			M.LookClass = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C");   // Ersatz, falls das Tierpaket fehlt
+			M.Animal = TEXT("Wolf"); M.WalkSpeed = 170.f; M.RunSpeed = 520.f;   // grauer Wolf (P2-26, Freigabe PC 1); Kennung bleibt vorerst soeldner
 			T.Add(M);
 		}
 		{
@@ -255,6 +270,13 @@ namespace
 			M.MaterialPath = FrostSkin; M.Glow = 3.f; M.CrackColor = FLinearColor(0.6f, 0.9f, 0.3f); M.SkinColor = FLinearColor(0.17f, 0.15f, 0.11f);
 			T.Add(M);
 		}
+		// Test-Arten für den Stilvergleich (-PortalisTierVergleich): je Tiermodell ein friedliches Tier „tier-<Kürzel>“
+		for (const FAnimalSet& A : AnimalSets)
+		{
+			FPortalisMonsterType M = ByRule(*FString::Printf(TEXT("tier-%s"), A.Key).ToLower(), FText::FromString(A.Key), 1, 1.f, 1.f);
+			M.AggroRadius = 0.f; M.Roam = 300.f; M.Animal = A.Key;
+			T.Add(M);
+		}
 		return T;
 	}
 }
@@ -387,7 +409,7 @@ bool APortalisMonster::SetupAnimal()
 			S = &A;
 		}
 	}
-	USkeletalMesh* Mesh = S ? LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/AnimalVarietyPack/%s/Meshes/SK_%s.SK_%s"), S->Folder, S->Prefix, S->Prefix)) : nullptr;
+	USkeletalMesh* Mesh = S ? LoadByPath<USkeletalMesh>(S->Mesh) : nullptr;
 	if (!Mesh)
 	{
 		UE_LOG(LogPortalis, Warning, TEXT("[Monster] Tiermodell %s fehlt (Fab-Paket nicht kopiert?) – %s bleibt Puppe"), Type->Animal, *Type->Id.ToString());
@@ -402,8 +424,8 @@ bool APortalisMonster::SetupAnimal()
 		{
 			if (const UMaterialInterface* M = Driver->GetMaterial(i))
 			{
-				const FString Name = M->GetName() + Type->AnimalSkin;
-				if (UMaterialInterface* V = LoadObject<UMaterialInterface>(nullptr, *FString::Printf(TEXT("/Game/AnimalVarietyPack/%s/Materials/%s.%s"), S->Folder, *Name, *Name)))
+				const FString Variant = FPaths::GetPath(M->GetPathName()) / (M->GetName() + Type->AnimalSkin);
+				if (UMaterialInterface* V = LoadByPath<UMaterialInterface>(Variant))
 				{
 					Driver->SetMaterial(i, V);
 				}
@@ -411,7 +433,8 @@ bool APortalisMonster::SetupAnimal()
 		}
 	}
 	// Kapsel an die Tiergröße anpassen (Füße am Kapselboden), Namensschild knapp über dem Rücken
-	const float MeshHeight = Mesh->GetBounds().BoxExtent.Z * 2.f;
+	Driver->SetRelativeScale3D(FVector(S->MeshScale));
+	const float MeshHeight = Mesh->GetBounds().BoxExtent.Z * 2.f * S->MeshScale;
 	const float Half = FMath::Max(30.f, MeshHeight * 0.5f);
 	Capsule->SetCapsuleSize(FMath::Min(Half, 45.f), Half);
 	Driver->SetRelativeLocation(FVector(0, 0, -Half));

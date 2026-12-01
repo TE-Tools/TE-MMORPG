@@ -145,6 +145,7 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 			{TEXT("N11_verwurzelte_pforte"), FVector(-60000, 57000, 3800), FRotator(-6, 90, 0), false, 10.0f},
 			{TEXT("N12_wurzelsprecher_tahren"), FVector(-300, 3300, 120), FRotator(-4, 70, 0), false, 10.0f},
 			{TEXT("N13_dornfuechse"), FVector(-42500, 10000, 1000), FRotator(-10, 135, 0), false, 10.0f},
+			{TEXT("V1_tiervergleich"), FVector(0, 250, 220), FRotator(-6, 90, 0), false, 10.0f},   // nur mit -PortalisTierVergleich
 		};
 	}
 	if (InWorld.GetMapName().Contains(TEXT("KalteKammer")))
