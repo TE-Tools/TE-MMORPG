@@ -78,6 +78,8 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-18 | **Erste Instanz „Die Kalte Kammer“** (Wunsch Thomas, 30.11. nachts: „gerne auch schon die erste Instanz bauen“) – eigene Karte, Eingang an der Eingeschlossenen Pforte, Kammerfrost, Endgegner Der Eingefrorene | fertig – PC2 (e6cac04) |
 | P2-26 | **Quaternius-Tiere** (CC0, Thomas 01.12.: „weiter mit Quaternius Tiere“) – laden, einbinden, Puppen ersetzen | fertig – PC2 (siehe Rückmeldung) |
 | P2-30 | **Moderne, bunte Symbole** (Thomas: „UI bunter, modernere Icons, hellere Farben, nicht schwarz“) – Fähigkeiten, Gegenstände, Mikroleiste, nach `docs/planung/UI-STIL.md` | offen – **als Nächstes nach den Tests** |
+| P2-34 | **Grünschleier: Treppen begehbar, natürlicher, Ranken zum Klettern, richtige Baumhäuser** (Thomas, 01.12.) | offen – **zuerst** (Thomas hat es gerade im Spiel gesehen) |
+| P2-33 | **Element-Effekte selbst bauen** (Luft, Natur, Wasser) – Bilder und Materialien sind da | offen – nach P2-34 |
 | P2-31 | **Leichter Fallschaden** (Thomas, 01.12.: „Fallschaden fehlt, leicht“) | offen – **zuerst** |
 | P2-32 | **Lava: einsinken, darin schwimmen, Leben verlieren, Auswege** (Thomas, 01.12.) | offen – nach P2-31 |
 | T-11 | **Völker sehen nach ihrem Element aus + Aussehen in der Charaktererstellung** | offen – mit T-10 |
@@ -719,6 +721,64 @@ Thomas: „Lava soll man untergehen können … und schwimmen drin können, trot
 **Testen:**
 - Charakter je Volk anlegen (`portalis.Charakterwahl erstellen`), dabei jede Einstellung einmal ändern.
 - Bilder `docs/bilder/test-t11-*.jpg`: Erstellung + Figur im Spiel je Volk.
+
+### P2-34 Grünschleier: Treppen, natürlicher, Ranken, richtige Häuser (Thomas, 01.12., im Spiel gesehen)
+Thomas: „Die Stufen im Wald gehen nicht so, dass man hochlaufen kann. Bitte ändern, das sieht auch alles noch zu künstlich aus und nicht vernünftig. Vielleicht mit Hochklettern zusätzlich an Ranken oder so. Und oben die Häuser wie richtige Häuser.“
+
+**Warum man nicht hochkommt** (`welt_gruenschleier_bauen.py`, „Wendeltreppe“), soweit ich es aus dem Skript lese:
+- Stufen 34 cm hoch, einzelne schwebende Würfel mit 12° Abstand. Je nach Radius entstehen Lücken zwischen den Stufen. Die Figur steigt nur bis etwa 45 cm (`MaxStepHeight`), an den Kanten bleibt sie hängen.
+- Der Plattformrand (60 cm hoch, ringsum) hat **keine Lücke** an der Stelle, wo die Treppe ankommt.
+
+**Vorschlag:**
+- **Treppen:**
+  - Stufen etwa 20 cm hoch, überlappend, ohne Lücken. Besser noch: eine gewundene **Rampe aus Ästen bzw. Wurzeln**, die um den Stamm wächst; die Stufen sind dann nur Optik darauf.
+  - Am Ende jeder Ebene eine Öffnung im Rand.
+  - Geländer aus gebogenen Ranken statt gerader Pfosten.
+- **Natürlicher:**
+  - Keine glatten Zylinder und Würfel mehr. Plattformen als unregelmäßige Pilz- bzw. Baumschwamm-Scheiben oder aus Ästen geflochten.
+  - Moos und Ranken an den Kanten, leichte Neigung und Zufall in den Größen.
+  - Gern Quaternius- oder Fab-CC0-Teile (Äste, Wurzeln, Pflanzen) statt Grundformen.
+- **Ranken zum Klettern (neu, zusätzlich zur Treppe):**
+  - An einigen Stämmen hängen Kletterranken von Ebene zu Ebene.
+  - Wer davor steht und **W** drückt, klettert hoch (oder `F`/Leertaste, wie du es für sinnvoll hältst), mit Kletter-Animation, falls eine da ist, sonst einfach hochgleiten.
+  - Oben an der Plattformkante absteigen; **S** klettert runter.
+  - Eigener kleiner Baustein, z. B. `APortalisClimbVine` mit Kollisionsbox.
+- **Häuser wie richtige Häuser:**
+  - Statt Zylinder mit Kegel: Wände aus Holz bzw. Flechtwerk, Fenster mit Licht, Tür mit Rahmen, Dach aus Laub, Schindeln oder Rinde.
+  - Gern mehreckig oder rund, mit Vordach oder Balkon, um den Stamm gebaut.
+  - Quaternius hat CC0-Häuserpakete (z. B. Fantasy- bzw. Mittelalter-Häuser), die man mit Rinde, Moos und Laub umfärben kann.
+  - Innen fürs Erste leer (Türen bzw. Häuser betreten sind für später notiert, NAECHSTE-SCHRITTE.md).
+- Thomas bietet **Beispielbilder** an. Wenn sie kommen, liegen sie unter `docs/bilder/vorbild-wald-*.jpg`. Bitte danach richten.
+- **Testen:** Tour-Bilder vom Hochlaufen (Treppe Ebene 1 → 3) und Klettern, `docs/bilder/test-p2-34-*.jpg`.
+
+### P2-33 Element-Effekte selbst bauen (Thomas, 01.12.: „dann selber bauen bitte“)
+**Schon da (PC 1):**
+- **12 selbst gemalte Bilder** in `tools/assets/effekt_bilder/`, Übersicht `docs/bilder/effekt-bilder.png`:
+  - blatt_gruen, blatt_hell, blatt_gold, bluete
+  - feder, windschliere, wirbel
+  - tropfen, blase, schaum
+  - glanz, funke
+- **`tools/editor-scripts/effekte_bauen.py`** (bitte einmal im Editor ausführen) importiert sie nach `/Game/Portalis/Effekte/Bilder/` und legt an:
+  - `M_Portalis_Effekt` (durchscheinend) und `M_Portalis_Effekt_Leuchten` (additiv). Farbe = Bild × Partikelfarbe, Parameter „Leuchten“.
+  - je Bild `MI_Effekt_<name>`.
+- **Spiel (PortalisFireForm.cpp):**
+  - Gibt es `/Game/Portalis/Effekte/NS_Portalis_<Element>_Hand`, hängt das Spiel es an **beide Hände**, aufrecht.
+  - Gibt es `…_Aura`, hängt es das an die **Körpermitte** (`spine_03`).
+  - Element: Feuer (Ezhari), Luft (Aeren), Natur (Velthari), Wasser (Nerai), Erde (Menschen).
+  - Der Niagara-Benutzerparameter **`Farbe`** (Linear Color) bekommt die Leuchtfarbe aus der Charaktererstellung. Bitte in den Systemen als Partikelfarbe verwenden.
+  - Ohne eigene Feuer-Datei bleiben die bisherigen Ezhari-Flammen.
+
+**Bitte bauen** (Niagara-Editor, aus Unreals eigenen Vorlagen wie „Fountain“, „Simple Sprite Burst“ bzw. leerem Emitter; alles **dauerhaft in Schleife**, sparsam, höchstens etwa 30 Teilchen je System):
+- **NS_Portalis_Luft_Hand:** 2–3 `MI_Effekt_wirbel` bzw. `windschliere`, kreisen langsam um die Hand (Radius 12 cm). Dazu ab und zu eine kleine `feder`, die nach oben wegweht.
+- **NS_Portalis_Luft_Aura:** sehr dezente Windschlieren, die um den Körper ziehen.
+- **NS_Portalis_Natur_Hand:** kleine Blätter (`blatt_gruen`/`hell`) und ein `glanz`-Pünktchen, die langsam aus der Hand steigen und sich drehen.
+- **NS_Portalis_Natur_Aura:** ab und zu ein Blatt, das vom Körper fällt (taumeln). Gern Jahreszeit: `blatt_gold` im Herbst (E45), später.
+- **NS_Portalis_Wasser_Hand:** kleine `blase`n steigen auf, ein paar `tropfen` fallen herab, dazu `schaum` als Schleier.
+- **NS_Portalis_Wasser_Aura:** feiner Wasserschimmer (`glanz` in Farbe, langsam pulsierend).
+- Optional **NS_Portalis_Erde_Aura:** ein paar Steinsplitter bzw. Staub `funke` in Bernstein um das Amulett.
+- **Skalierung:** Das Spiel hängt mit Größe 1 an. Bitte im System selbst auf Handgröße einstellen (Hand-Effekt etwa 15–20 cm).
+
+**Testen:** Je Volk einen Charakter anlegen und das Bild in der Hand ansehen, `docs/bilder/test-p2-33-*.jpg`. Bitte auch einmal „Element-Effekte: aus“ prüfen.
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
