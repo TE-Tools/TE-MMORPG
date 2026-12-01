@@ -83,6 +83,8 @@ Wortlaut und Sortierung: `docs/planung/PLANUNG-2026-12-01-TEIL2.md`.
 
 - **Element-Rätsel (E62):** Rätsel in Dungeons brauchen mindestens 4 verschiedene Elemente in der Gruppe, die Gruppe darf 5 Spieler haben. Bitte in ELEMENTE.md und bei den Dungeons eintragen.
 
+- **Gilden-Regeln (E63):** `docs/planung/VORSCHLAG-GILDEN-NACHBARSCHAFT-DUNGEON.md` ist bestätigt → bitte in GILDE.md übernehmen. Dazu kommen als Daten: Gebäudekatalog, Bausteine, vier Gildenbosse und **Baumaterial-Gegenstände** (Steinquader, Bauholz, Tuchballen, fünf Elementkristalle, Deko-Baupläne) als Endboss-Beute.
+
 ## Rückmeldungen
 
 _(Daten-KI: je erledigter Aufgabe zwei, drei Sätze und der Commit)_

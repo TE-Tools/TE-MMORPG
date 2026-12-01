@@ -1,6 +1,6 @@
 # Regelvorschlag: Gilden-Nachbarschaft und Gilden-Dungeon
 
-**Von PC 1 für Thomas, 01.12.2026. Status: Vorschlag, wartet auf Bestätigung.**
+**Von PC 1 für Thomas, 01.12.2026. Status: von Thomas bestätigt (01.12., „passt so“) als E63, mit einer Änderung bei den Belohnungen (2.7).**
 Grundlage: E56 und E57 (`docs/ENTSCHEIDUNGEN.md`), [PLANUNG-2026-12-01-TEIL2.md](PLANUNG-2026-12-01-TEIL2.md), Gildenplan [design/GILDE.md](../design/GILDE.md), Technik in Leitplanke 9 ([01-Gesamtarchitektur.md](../01-Gesamtarchitektur.md)).
 Alle Zahlen sind Startwerte. Sie stehen später als Daten in `content-data/` und lassen sich ohne Umbau ändern.
 
@@ -142,15 +142,20 @@ Jeder Boss hat feste Mechaniken. Die Gilde wählt nur **Boss, Thema und die Scha
 4. **Probelauf:** Bevor ein Entwurf **öffentlich** werden kann, muss eine Gruppe der eigenen Gilde ihn **einmal schaffen**. So gibt es keine unschaffbaren Dungeons.
 5. **Aktiv schalten:** Der aktive Dungeon lässt sich höchstens **einmal pro Woche** wechseln. Mit dem Wechsel beginnt eine neue Bestenliste.
 
-### 2.7 Belohnungen (fair, nicht ausnutzbar)
+### 2.7 Belohnungen – nur der Endboss, Baumaterial für die Nachbarschaft (Thomas, 01.12.)
+
+**Thomas: „nur Endboss soll Beute geben für die Gildennachbarschaft zum Bauen Materialien“.**
 
 | Wer | Was |
 |---|---|
-| **Besucher** (andere Gilden, Gildenlose) | Gegnerbeute wie im Story-Dungeon gleicher Stufe, aber **ohne** Set- und Boss-Sonderbeute. **Einmal pro Woche** je Gilden-Dungeon eine Abschlusstruhe (Gold, Material, Splitter). Kosmetik: Titel, Erfolge, Gildenbanner der Erbauer als Deko für die eigene Nachbarschaft (Sammelobjekt). |
-| **Erbauer-Gilde** | **Gildenruf**, wenn fremde Gruppen ihren Dungeon schaffen, höchstens **2.000 pro Woche** (Grenze wie GILDE.md). Erfolge („100 Gruppen haben unseren Dungeon bezwungen“). Platz in den Bestenlisten. |
-| **Eigene Gilde im eigenen Dungeon** | **Keine Beute** außer beim ersten Probelauf, damit niemand Beute im selbstgebauten leichten Dungeon sammelt. |
+| **Gegner im Gilden-Dungeon** | **keine Beute** (auch kein Gold), nur Erfahrung wie üblich |
+| **Endboss** | **Baumaterial für die Gilden-Nachbarschaft**: Steinquader, Bauholz, Tuchballen, Elementkristalle des Dungeon-Themas, selten ein Deko-Bauplan. Es geht **direkt an die Gilde des Spielers** (Gildenlager für den Nachbarschaftsbau), nicht in die eigenen Taschen. Menge nach Dungeonstufe und Schwierigkeit (Heroisch mehr) |
+| **Spieler ohne Gilde** | bekommen das Material als handelbaren Gegenstand, z. B. zum Verschenken an eine Gilde. Sie können auch für eine Gilde sammeln, der sie später beitreten |
+| **Grenze** | Endboss-Material **einmal pro Woche je Gilden-Dungeon** und Spieler |
+| **Erbauer-Gilde** | **Gildenruf**, wenn fremde Gruppen ihren Dungeon schaffen (höchstens 2.000 pro Woche, wie GILDE.md), Erfolge, Bestenliste |
+| **Eigene Gilde im eigenen Dungeon** | **kein Material** (außer einmal beim ersten Probelauf). Sonst würde man einen leichten Dungeon bauen und darin Material sammeln |
 
-**Nie** bessere Ausrüstung als in Story-Dungeons gleicher Stufe.
+**Nie** Ausrüstung oder Kampfwerte aus Gilden-Dungeons.
 
 ### 2.8 Bestenlisten und Entdecken
 
@@ -178,5 +183,5 @@ Jeder Boss hat feste Mechaniken. Die Gilde wählt nur **Boss, Thema und die Scha
 5. **Baukasten 6 × 6 Felder, 2 Ebenen, 8–30 Bausteine.** Gegner nur aus Gebieten, die die Gilde kennt.
 6. **Vier Gildenbosse** aus 2.4 (Namen sind Arbeitsnamen).
 7. **Probelauf** durch die eigene Gilde, bevor ein Dungeon öffentlich wird.
-8. **Belohnungen** aus 2.7. Vor allem: keine Beute für die eigene Gilde im eigenen Dungeon.
+8. **Belohnungen** aus 2.7 → **geändert von Thomas:** nur der Endboss gibt Beute, und zwar Baumaterial für die Gilden-Nachbarschaft.
 9. **Abstimmung** in der Gilde freiwillig (Umfrage 48 Stunden) statt Pflicht.
