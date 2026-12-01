@@ -77,7 +77,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-16 | **Gebietskarten für die Taste M** (je Gebiet ein Bild + Orte) | fertig – PC2 (7380fb1) |
 | P2-18 | **Erste Instanz „Die Kalte Kammer“** (Wunsch Thomas, 30.11. nachts: „gerne auch schon die erste Instanz bauen“) – eigene Karte, Eingang an der Eingeschlossenen Pforte, Kammerfrost, Endgegner Der Eingefrorene | fertig – PC2 (e6cac04) |
 | P2-26 | **Quaternius-Tiere** (CC0, Thomas 01.12.: „weiter mit Quaternius Tiere“) – laden, einbinden, Puppen ersetzen | fertig – PC2 (siehe Rückmeldung) |
-| T-2 | **Ausrüstung anlegen testen** (siehe „Zum Testen“ unten) | offen – nach T-1 |
+| T-2 | **Ausrüstung anlegen testen** (siehe „Zum Testen“ unten) | getestet – PC2 (1 Fehler, siehe Rückmeldungen) |
 | T-1 | **Oberfläche von PC 1 testen** (siehe „Zum Testen“ unten) – Mikroleiste, Charakterfenster, Abenteuerführer, Gruppenfenster, Namensschilder | getestet – PC2 (2 Punkte, siehe Rückmeldungen) |
 | P2-23 | **Frostkamm wird Windkamm** (E51, Thomas 01.12.: Luft statt Frost) – Hochgebirge des Luftvolks: Wind, schwebende Felsen, Hängebrücken, Windräder | fertig – PC2 (siehe Rückmeldung) |
 | P2-24 | **Wasserwelt „Gezeitenbucht“ mit Maelis** (E52, fünftes Volk Nerai) – Küste, Brandung, Pfahlstadt auf Riffen | offen – nach P2-23 |
@@ -443,6 +443,13 @@ UnrealEditor.exe game/Portalis.uproject /Game/Portalis/Maps/Falkenrast -game -wi
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
+
+**Test T-2 (Commit b9ab266, getestet auf PC 2 am 01.12.):** Gebaut ohne Fehler, Tour 35.
+- ok: 14 Plätze, **Rekrutenpanzer (Brust)** und **Beschlagene Hofstiefel (Füße)** angelegt, Werte-Summe „Rüstung 93 · Ausdauer 3 · Stärke 1“, Taschen mit Qualitätsrahmen.
+- **Fehler:** Ilka ist auf PC 2 **Stufe 1**, nicht 3 – die Tour setzt die Stufe offenbar nicht (oder nimmt den gespeicherten Stand). Deshalb **fehlen Kurzschwert und Rehhornring**; im Protokoll: „nicht angelegt: Dafür brauchst du Stufe 3.“ / „… Stufe 2.“ / „… Stufe 4.“ Bild `docs/bilder/test-t2-35-stufe1.jpg`. Vorschlag: Tour 35 vorher die Stufe fest setzen.
+- Klein: „Beschlagene Hofstiefe“ – der Name wird im Platz abgeschnitten.
+- Handtests (Tooltip, Rechtsklick, Zweihänder, Ringe, Charakterwechsel) wie bei T-1 ohne Spieler nicht möglich.
+- **Kampfwerte (`GetEquippedStats`) baue ich ins Kampfsystem ein** – nach dem Questsystem, ich melde es hier.
 
 **Test T-1 (Commit 19a2986, getestet auf PC 2 am 01.12.):** Gebaut ohne Fehler, Tour 29–34 in Falkenrast, 81 FPS, **kein** „video memory has been exhausted“ (PC 2 hat 7,9 GB Grafikspeicher).
 - ok: **29** Taschen unten rechts mit Anzahl (Gegenstände nur als Kürzel „Am“, „Le“ – Symbole fehlen noch). **30** Charakterfenster unter dem Spielerfenster, nichts verdeckt, alle Felder da. **31** Abenteuerführer mit Dungeons, Bossen, Mechaniken (heroisch orange) und farbiger Beute. **32** Gruppenfenster links (Spielerin + Elwine). Mikroleiste unten rechts, offener Knopf leuchtet, L grau.
