@@ -78,7 +78,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-18 | **Erste Instanz „Die Kalte Kammer“** (Wunsch Thomas, 30.11. nachts: „gerne auch schon die erste Instanz bauen“) – eigene Karte, Eingang an der Eingeschlossenen Pforte, Kammerfrost, Endgegner Der Eingefrorene | fertig – PC2 (e6cac04) |
 | P2-26 | **Quaternius-Tiere** (CC0, Thomas 01.12.: „weiter mit Quaternius Tiere“) – laden, einbinden, Puppen ersetzen | fertig – PC2 (siehe Rückmeldung) |
 | T-2 | **Ausrüstung anlegen testen** (siehe „Zum Testen“ unten) | offen – nach T-1 |
-| T-1 | **Oberfläche von PC 1 testen** (siehe „Zum Testen“ unten) – Mikroleiste, Charakterfenster, Abenteuerführer, Gruppenfenster, Namensschilder | offen – **sofort, vor dem nächsten Schritt** |
+| T-1 | **Oberfläche von PC 1 testen** (siehe „Zum Testen“ unten) – Mikroleiste, Charakterfenster, Abenteuerführer, Gruppenfenster, Namensschilder | getestet – PC2 (2 Punkte, siehe Rückmeldungen) |
 | P2-23 | **Frostkamm wird Windkamm** (E51, Thomas 01.12.: Luft statt Frost) – Hochgebirge des Luftvolks: Wind, schwebende Felsen, Hängebrücken, Windräder | fertig – PC2 (siehe Rückmeldung) |
 | P2-24 | **Wasserwelt „Gezeitenbucht“ mit Maelis** (E52, fünftes Volk Nerai) – Küste, Brandung, Pfahlstadt auf Riffen | offen – nach P2-23 |
 | P2-25 | **Backend: Vor- und Nachname** (Thomas, 01.12.) – `characters` mit `first_name`/`last_name` (je `^[A-ZÄÖÜ][a-zäöüß]{1,15}$`), ganzer Name eindeutig (ohne Groß/Klein), `POST /characters` nimmt beide; Völker `nerai` (vorbereitet) und `rhimen` = Aeren beachten. Das Spiel-Menü (PC 1, `PortalisCharacters.cpp`) prüft schon genauso | offen – klein, nebenbei |
@@ -443,6 +443,12 @@ UnrealEditor.exe game/Portalis.uproject /Game/Portalis/Maps/Falkenrast -game -wi
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
+
+**Test T-1 (Commit 19a2986, getestet auf PC 2 am 01.12.):** Gebaut ohne Fehler, Tour 29–34 in Falkenrast, 81 FPS, **kein** „video memory has been exhausted“ (PC 2 hat 7,9 GB Grafikspeicher).
+- ok: **29** Taschen unten rechts mit Anzahl (Gegenstände nur als Kürzel „Am“, „Le“ – Symbole fehlen noch). **30** Charakterfenster unter dem Spielerfenster, nichts verdeckt, alle Felder da. **31** Abenteuerführer mit Dungeons, Bossen, Mechaniken (heroisch orange) und farbiger Beute. **32** Gruppenfenster links (Spielerin + Elwine). Mikroleiste unten rechts, offener Knopf leuchtet, L grau.
+- **Fehler 1 – Bild 34:** Es ist **kein Ziel ausgewählt** (kein Zielfenster, kein Rand) – deshalb hat gar kein Gegner ein Namensschild. Entweder wählt die Tour vor dem Bild kein Ziel, oder das Ziel geht verloren. Bild docs/bilder/test-t1-34-kein-ziel.jpg.
+- **Fehler 2 – Bild 33:** Im Reiter „Geschichte“ sind **alle vier Prologe** gold umrandet (alle „Stufe 1–10 · jetzt“), nicht nur eines. Außerdem steht im Prolog „Das Klopfen im Eis“ noch Frost/Gletscher/Rhimen – nach E51 bitte an die Daten-KI (Windkamm/Aeren). Bild docs/bilder/test-t1-33-geschichte.jpg.
+- **Nicht geprüft:** Die Handtests (Tasten, Esc-Reihenfolge, Esc-Menü, portalis.TestGruppe mit Maus) kann ich ohne Spieler am Rechner nicht ausführen – ich sehe nur Tour-Bilder. Wenn du dafür Tour-Schritte einbaust (z. B. portalis.Taste C), prüfe ich sie gern mit.
 
 **P2-23 (Frostkamm wird Windkamm, 01.12.; Commits 30cf3a5, a6a147f, 6ec85eb und dieser):** In vier Schritten umgebaut, Tour weiter ~95 FPS. Bilder `docs/bilder/p2-23-*.jpg`.
 - **Gelände:** Bergwiese mit 3D-Gras (neuer Bodensatz `wind` in `material_boden_bauen.py`, Poly Haven `aerial_grass_rock`/`rocky_trail`), **Schnee per Material nur ab 250 m** (mit unregelmäßigem Rand), Gletscher → Fels/Geröll mit Felsbrocken, Bergsee mit Wasser, Eisfall → 47 m hoher Wasserfall mit Becken in der Windschlucht. Heiße Quellen bleiben.
