@@ -2,6 +2,11 @@
 #include "PortalisHUD.h"
 #include "PortalisLog.h"
 #include "PortalisUnit.h"
+#include "PortalisQuests.h"
+#include "PortalisQuestUi.h"
+
+#include "Camera/PlayerCameraManager.h"
+#include "Components/TextRenderComponent.h"
 
 #include "Animation/AnimSequenceBase.h"
 #include "Components/CapsuleComponent.h"
@@ -58,6 +63,17 @@ APortalisNpc::APortalisNpc()
 	Unit = CreateDefaultSubobject<UPortalisUnitComponent>(TEXT("Einheit"));
 	Unit->bHostile = false;
 	Unit->bInteractable = true;
+
+	// Questzeichen über dem Kopf (P2-19): großes gelbes „!“ oder „?“
+	Marker = CreateDefaultSubobject<UTextRenderComponent>(TEXT("Questzeichen"));
+	Marker->SetupAttachment(Capsule);
+	Marker->SetRelativeLocation(FVector(0, 0, 215.f));   // über dem Namensschild
+	Marker->SetHorizontalAlignment(EHTA_Center);
+	Marker->SetVerticalAlignment(EVRTA_TextCenter);
+	Marker->SetWorldSize(110.f);
+	Marker->SetTextRenderColor(FColor(255, 215, 40));
+	Marker->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Marker->SetText(FText::GetEmpty());
 }
 
 void APortalisNpc::Setup(FName InId, const TCHAR* InLookClass, EPortalisNpcSkin InSkin)
@@ -217,6 +233,13 @@ void APortalisNpc::Tick(float DeltaSeconds)
 		}
 	}
 
+	MarkerTimer -= DeltaSeconds;
+	if (MarkerTimer <= 0.f)
+	{
+		MarkerTimer = 0.5f;
+		UpdateMarker();
+	}
+
 	// Zum Spieler drehen, wenn er nah ist; sonst zurück in die Ausgangsrichtung
 	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
 	const APawn* Player = PC ? PC->GetPawn() : nullptr;
@@ -235,11 +258,40 @@ void APortalisNpc::OnInteract(UPortalisUnitComponent* Who, APawn* Player)
 	{
 		return;
 	}
+	// Questsystem (P2-19): Hat die Figur Quests (anbieten oder abgeben), öffnet sich das Gespräch statt der Sprechblase
+	if (UPortalisQuestUiSubsystem* Ui = GetWorld()->GetSubsystem<UPortalisQuestUiSubsystem>())
+	{
+		if (Ui->OpenTalk(Id, Unit->DisplayName))
+		{
+			UpdateMarker();
+			return;
+		}
+	}
 	if (UPortalisHUDSubsystem* Hud = GetWorld()->GetSubsystem<UPortalisHUDSubsystem>())
 	{
 		Hud->AddFloatingText(Unit, Lines[NextLine % Lines.Num()], FLinearColor(1.f, 0.93f, 0.75f));
 	}
 	++NextLine;
+}
+
+void APortalisNpc::UpdateMarker()
+{
+	// Gelbes „!“ = Quest verfügbar, „?“ = Quest abgeben (wie gewohnt), sonst nichts
+	const UPortalisQuestSubsystem* Q = GetGameInstance() ? GetGameInstance()->GetSubsystem<UPortalisQuestSubsystem>() : nullptr;
+	const UPortalisQuestUiSubsystem* Ui = GetWorld()->GetSubsystem<UPortalisQuestUiSubsystem>();
+	const int32 M = Q && Ui ? Q->MarkerFor(Id, Ui->PlayerLevel()) : 0;
+	if (M != LastMarker)
+	{
+		LastMarker = M;
+		UE_LOG(LogPortalis, Display, TEXT("[Figur] %s: Questzeichen %s"), *Id.ToString(), M == 2 ? TEXT("?") : M == 1 ? TEXT("!") : TEXT("keins"));
+	}
+	Marker->SetText(FText::FromString(M == 2 ? TEXT("?") : M == 1 ? TEXT("!") : TEXT("")));
+	// Immer zur Kamera drehen
+	if (const APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC && PC->PlayerCameraManager)
+	{
+		const FVector ToCam = PC->PlayerCameraManager->GetCameraLocation() - Marker->GetComponentLocation();
+		Marker->SetWorldRotation(FRotator(0.f, ToCam.Rotation().Yaw, 0.f));
+	}
 }
 
 #undef LOCTEXT_NAMESPACE

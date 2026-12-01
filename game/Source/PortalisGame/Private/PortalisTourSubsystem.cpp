@@ -136,6 +136,13 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 			{TEXT("F18_schneehuehner"), FVector(21500, -42500, -400), FRotator(-10, -135, 0), false, 11.0f},
 			{TEXT("F19_schwebefelsen"), FVector(20000, 15000, 3400), FRotator(-5, 146, 0), false, 11.0f},   // Windkamm (P2-23)
 			{TEXT("F20_haengebruecken"), FVector(-3800, 20500, 4100), FRotator(-4, 56, 0), false, 11.0f},
+			// Questsystem (P2-19): „!“ über Neyla, dann Gespräch, Verfolger, Questbuch, Abgabe, Abschluss (portalis.QuestTest 1–5)
+			{TEXT("FQ0_questzeichen"), FVector(-1900, -300, 200), FRotator(-2, 150, 0), false, 11.0f},
+			{TEXT("FQ1_quest_angebot"), FVector::ZeroVector, FRotator::ZeroRotator, false, 11.0f},
+			{TEXT("FQ2_quest_verfolger"), FVector::ZeroVector, FRotator::ZeroRotator, false, 11.0f},
+			{TEXT("FQ3_questbuch"), FVector::ZeroVector, FRotator::ZeroRotator, false, 11.0f},
+			{TEXT("FQ4_quest_abgabe"), FVector::ZeroVector, FRotator::ZeroRotator, false, 11.0f},
+			{TEXT("FQ5_quest_fertig"), FVector::ZeroVector, FRotator::ZeroRotator, false, 11.0f},
 		};
 	}
 	if (InWorld.GetMapName().Contains(TEXT("Gruenschleier")))
@@ -248,6 +255,10 @@ void UPortalisTourSubsystem::BeginShot()
 	UPortalisWindowsSubsystem::SetGuideOpen(Shot.Name.StartsWith(TEXT("31_")));
 	GEngine->Exec(World, Shot.Name.StartsWith(TEXT("32_")) ? TEXT("portalis.TestGruppe") : TEXT("portalis.TestGruppe 0"));
 	if (Shot.Name.StartsWith(TEXT("33_"))) { GEngine->Exec(World, TEXT("portalis.Fuehrer 1")); }
+	if (Shot.Name.StartsWith(TEXT("FQ")) && Shot.Name.Len() > 2 && FChar::IsDigit(Shot.Name[2]) && Shot.Name[2] != TEXT('0'))
+	{
+		GEngine->Exec(World, *FString::Printf(TEXT("portalis.QuestTest %c"), Shot.Name[2]));   // Questsystem-Test (P2-19)
+	}
 	if (Shot.Name.StartsWith(TEXT("35_")))
 	{
 		// Startausrüstung geben, einen Teil anlegen (Stufe 3): Schwert, Panzer, Stiefel, Ring; Kapuze (Stufe 4) und Handschuhe (5) bleiben in den Taschen
@@ -354,7 +365,8 @@ void UPortalisTourSubsystem::BeginShot()
 		return;
 	}
 	if (Shot.Name.StartsWith(TEXT("12_")) || Shot.Name.StartsWith(TEXT("GG_")) || Shot.Name.StartsWith(TEXT("GH_")) || Shot.Name.StartsWith(TEXT("GI_"))
-		|| Shot.Name.StartsWith(TEXT("26_")) || Shot.Name.StartsWith(TEXT("27_")) || Shot.Name.StartsWith(TEXT("28_")) || Shot.Name.StartsWith(TEXT("29_")) || Shot.Name.StartsWith(TEXT("30_")) || Shot.Name.StartsWith(TEXT("31_")) || Shot.Name.StartsWith(TEXT("32_")) || Shot.Name.StartsWith(TEXT("33_")) || Shot.Name.StartsWith(TEXT("34_")) || Shot.Name.StartsWith(TEXT("35_")))
+		|| Shot.Name.StartsWith(TEXT("26_")) || Shot.Name.StartsWith(TEXT("27_")) || Shot.Name.StartsWith(TEXT("28_")) || Shot.Name.StartsWith(TEXT("29_")) || Shot.Name.StartsWith(TEXT("30_")) || Shot.Name.StartsWith(TEXT("31_")) || Shot.Name.StartsWith(TEXT("32_")) || Shot.Name.StartsWith(TEXT("33_")) || Shot.Name.StartsWith(TEXT("34_")) || Shot.Name.StartsWith(TEXT("35_"))
+		|| (Shot.Name.StartsWith(TEXT("FQ")) && !Shot.Name.StartsWith(TEXT("FQ0"))))
 	{
 		// MMO-Kamera wie im Spiel
 		APortalisMMOCamera::bSuspended = false;
@@ -508,7 +520,8 @@ bool UPortalisTourSubsystem::Tick(float DeltaSeconds)
 		{
 			const FString File = FPaths::ProjectSavedDir() / TEXT("Rundgang/Screenshots") / (Shots[ShotIndex].Name + TEXT(".png"));
 			FScreenshotRequest::RequestScreenshot(File, Shots[ShotIndex].Name.StartsWith(TEXT("17_")) || Shots[ShotIndex].Name.StartsWith(TEXT("G8_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GA_")) || Shots[ShotIndex].Name.StartsWith(TEXT("G0_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GK_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GD_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GE_")) || Shots[ShotIndex].Name.StartsWith(TEXT("19_")) || Shots[ShotIndex].Name.StartsWith(TEXT("20_"))
-				|| Shots[ShotIndex].Name.StartsWith(TEXT("23_")) || Shots[ShotIndex].Name.StartsWith(TEXT("24_")) || Shots[ShotIndex].Name.StartsWith(TEXT("25_")) || Shots[ShotIndex].Name.StartsWith(TEXT("26_")) || Shots[ShotIndex].Name.StartsWith(TEXT("27_")) || Shots[ShotIndex].Name.StartsWith(TEXT("29_")) || Shots[ShotIndex].Name.StartsWith(TEXT("30_")) || Shots[ShotIndex].Name.StartsWith(TEXT("31_")) || Shots[ShotIndex].Name.StartsWith(TEXT("32_")) || Shots[ShotIndex].Name.StartsWith(TEXT("33_")) || Shots[ShotIndex].Name.StartsWith(TEXT("34_")) || Shots[ShotIndex].Name.StartsWith(TEXT("35_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GI_")), false);
+				|| Shots[ShotIndex].Name.StartsWith(TEXT("23_")) || Shots[ShotIndex].Name.StartsWith(TEXT("24_")) || Shots[ShotIndex].Name.StartsWith(TEXT("25_")) || Shots[ShotIndex].Name.StartsWith(TEXT("26_")) || Shots[ShotIndex].Name.StartsWith(TEXT("27_")) || Shots[ShotIndex].Name.StartsWith(TEXT("29_")) || Shots[ShotIndex].Name.StartsWith(TEXT("30_")) || Shots[ShotIndex].Name.StartsWith(TEXT("31_")) || Shots[ShotIndex].Name.StartsWith(TEXT("32_")) || Shots[ShotIndex].Name.StartsWith(TEXT("33_")) || Shots[ShotIndex].Name.StartsWith(TEXT("34_")) || Shots[ShotIndex].Name.StartsWith(TEXT("35_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GI_"))
+				|| Shots[ShotIndex].Name.StartsWith(TEXT("FQ")), false);   // Questsystem (P2-19): mit Oberfläche
 			Report(FString::Printf(TEXT("Screenshot %s"), *File));
 			if (Shots[ShotIndex].Name.StartsWith(TEXT("18_")))
 			{

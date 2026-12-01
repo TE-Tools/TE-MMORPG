@@ -1,6 +1,7 @@
 #include "PortalisCombat.h"
 #include "PortalisCharacters.h"
 #include "PortalisCharacterSelect.h"
+#include "PortalisQuests.h"
 #include "PortalisLog.h"
 #include "PortalisUnit.h"
 #include "PortalisMonster.h"
@@ -1403,6 +1404,7 @@ void UPortalisCombatSubsystem::OnMonsterKilled(APortalisMonster* Monster)
 	{
 		Target = nullptr;
 	}
+	if (UPortalisQuestSubsystem* Q = GetWorld()->GetGameInstance()->GetSubsystem<UPortalisQuestSubsystem>()) { Q->OnKill(T->Id); }   // Questziel „toeten“ (P2-19, PC 2)
 	// Wie WoW: höhere Gegner geben mehr, viel niedrigere (5+ Stufen) nichts
 	const int32 Diff = T->Level - PlayerLevel;
 	const float Factor = Diff <= -5 ? 0.f : FMath::Clamp(1.f + 0.1f * Diff, 0.2f, 1.4f);
