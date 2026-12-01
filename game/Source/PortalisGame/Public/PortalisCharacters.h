@@ -27,7 +27,7 @@ struct FPortalisPeopleDef
 	FLinearColor Color;
 	bool bPlayable = false;
 	FText NotYet;
-	TArray<FName> Classes;   // erste = Hauptklasse
+	TArray<FName> Classes;   // Skillungen (E65: alle vier); erste = Vorschlag bei der Erstellung
 	TArray<FString> NamesFemale, NamesMale;   // Vornamen für „Zufälliger Name“
 	TArray<FString> Surnames;                 // Nachnamen
 };
@@ -51,7 +51,7 @@ struct FPortalisCharacterDef
 	FText Element;
 	FText ClassName;    // z. B. „Kriegerin“
 	FText Role;
-	FName ClassId;      // krieger | glutrufer | frostklinge | wurzelheiler | gezeitenwaechter
+	FName ClassId;      // aktive Skillung (E65): tank | nahkampf | fernkampf | heiler
 	FString Map;
 	FText Home;
 	FString Figure;     // Echo, Quinn, Twinblast, Kellan (Ezhari: Feuerhaut kommt vom Volk)
@@ -70,6 +70,8 @@ namespace PortalisCharacters
 	PORTALISGAME_API const TArray<FPortalisClassDef>& Classes();
 	PORTALISGAME_API const FPortalisPeopleDef* FindPeople(FName Id);
 	PORTALISGAME_API const FPortalisClassDef* FindClass(FName Id);
+	/** Beiname einer Skillung im Volk, z. B. ezhari + fernkampf = „Glutrufer“ (E47/E65). */
+	PORTALISGAME_API FText SpecName(FName People, FName Spec);
 
 	/** Alle Charaktere des Spielers (neu gelesen nach Erstellen/Löschen). */
 	PORTALISGAME_API const TArray<FPortalisCharacterDef>& All();

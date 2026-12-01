@@ -118,7 +118,7 @@ namespace
 		D.People = P.Name;
 		D.Element = P.Element;
 		D.ClassId = C.Id;
-		D.ClassName = bFemale ? C.NameFemale : C.NameMale;
+		D.ClassName = PortalisCharacters::SpecName(P.Id, C.Id);   // Beiname je Volk (E65)
 		D.Role = C.Role;
 		D.Map = P.Map;
 		D.Home = P.Home;
@@ -127,7 +127,7 @@ namespace
 		D.Image = P.Image;
 		D.Color = P.Color;
 		D.bPlayable = P.bPlayable && C.bPlayable;
-		D.NotYet = P.bPlayable ? LOCTEXT("KlasseBald", "Diese Klasse ist noch in Arbeit") : P.NotYet;
+		D.NotYet = P.bPlayable ? LOCTEXT("SkillungBald", "Diese Skillung ist noch in Arbeit") : P.NotYet;
 		return D;
 	}
 }
@@ -140,27 +140,27 @@ namespace PortalisCharacters
 			People(TEXT("mensch"), LOCTEXT("Mensch", "Mensch von Aldren"), LOCTEXT("Erde", "Erde"), LOCTEXT("HeimMensch", "Falkenrast"),
 				TEXT("Falkenrast"), TEXT("falkenrast"), FLinearColor(0.72f, 0.55f, 0.28f), true,
 				LOCTEXT("DescMensch", "Ausdauernd und erfinderisch. Ihre Rüstungen tragen Stein, Holz und Runen der Erde."),
-				{ TEXT("krieger") }, { TEXT("Ilka"), TEXT("Maren"), TEXT("Hedda"), TEXT("Liesel"), TEXT("Brida") }, { TEXT("Halvard"), TEXT("Jorik"), TEXT("Rudger"), TEXT("Bastian"), TEXT("Tobin") },
+				{ TEXT("nahkampf"), TEXT("tank"), TEXT("fernkampf"), TEXT("heiler") }, { TEXT("Ilka"), TEXT("Maren"), TEXT("Hedda"), TEXT("Liesel"), TEXT("Brida") }, { TEXT("Halvard"), TEXT("Jorik"), TEXT("Rudger"), TEXT("Bastian"), TEXT("Tobin") },
 				{ TEXT("Falkner"), TEXT("Rebholz"), TEXT("Hallmann"), TEXT("Steinbach"), TEXT("Grauhut"), TEXT("Brückner"), TEXT("Esch"), TEXT("Ried"), TEXT("Holm"), TEXT("Fenn") }),
 			People(TEXT("ezhari"), LOCTEXT("Ezhari", "Ezhari"), LOCTEXT("Feuer", "Feuer"), LOCTEXT("HeimEzhari", "Asharra im Glutkessel"),
 				TEXT("Glutkessel"), TEXT("glutkessel"), FLinearColor(1.f, 0.42f, 0.1f), true,
 				LOCTEXT("DescEzhari", "Glut unter einer Haut aus Asche. Leidenschaftlich, stolz und unbeugsam."),
-				{ TEXT("glutrufer"), TEXT("krieger") }, { TEXT("Zerah"), TEXT("Ishka"), TEXT("Kessa"), TEXT("Sela"), TEXT("Oyun") }, { TEXT("Bakhar"), TEXT("Kesh"), TEXT("Tavor"), TEXT("Qorin"), TEXT("Mirun") },
+				{ TEXT("fernkampf"), TEXT("tank"), TEXT("nahkampf"), TEXT("heiler") }, { TEXT("Zerah"), TEXT("Ishka"), TEXT("Kessa"), TEXT("Sela"), TEXT("Oyun") }, { TEXT("Bakhar"), TEXT("Kesh"), TEXT("Tavor"), TEXT("Qorin"), TEXT("Mirun") },
 				{ TEXT("Aschenglut"), TEXT("Glutfaden"), TEXT("Aschenhand"), TEXT("Rußwind"), TEXT("Kesselglut"), TEXT("Funkenschlag"), TEXT("Lavaschritt"), TEXT("Salzfeuer") }),
 			People(TEXT("rhimen"), LOCTEXT("Aeren", "Aeren"), LOCTEXT("Luft", "Luft"), LOCTEXT("HeimAeren", "Velmhir im Windkamm"),
 				TEXT("Frostkamm"), TEXT("frostkamm"), FLinearColor(0.62f, 0.86f, 0.9f), true,
 				LOCTEXT("DescAeren", "Leicht, frei und neugierig. Sie bauen Brücken zwischen den Gipfeln und lesen das Wetter."),
-				{ TEXT("frostklinge"), TEXT("krieger") }, { TEXT("Rhuna"), TEXT("Ylva"), TEXT("Neyla"), TEXT("Silja"), TEXT("Aelis") }, { TEXT("Torvik"), TEXT("Brann"), TEXT("Joren"), TEXT("Halvi"), TEXT("Eskil") },
+				{ TEXT("nahkampf"), TEXT("tank"), TEXT("fernkampf"), TEXT("heiler") }, { TEXT("Rhuna"), TEXT("Ylva"), TEXT("Neyla"), TEXT("Silja"), TEXT("Aelis") }, { TEXT("Torvik"), TEXT("Brann"), TEXT("Joren"), TEXT("Halvi"), TEXT("Eskil") },
 				{ TEXT("Windfeder"), TEXT("Wolkengang"), TEXT("Sturmmähne"), TEXT("Himmelsgrat"), TEXT("Böenruf"), TEXT("Lautwind"), TEXT("Hochflug"), TEXT("Wolkenreiter") }),
 			People(TEXT("velthari"), LOCTEXT("Velthari", "Velthari"), LOCTEXT("Natur", "Natur"), LOCTEXT("HeimVelthari", "Lethwyn im Grünschleier"),
 				TEXT("Gruenschleier"), TEXT("gruenschleier"), FLinearColor(0.45f, 0.85f, 0.35f), true,
 				LOCTEXT("DescVelthari", "Rinde, Ranken und Blätter. Sie leben in Baumhäusern und hören, was der Wald erzählt."),
-				{ TEXT("wurzelheiler"), TEXT("krieger") }, { TEXT("Lyth"), TEXT("Aelin"), TEXT("Lisan"), TEXT("Faela"), TEXT("Sirwen") }, { TEXT("Tahren"), TEXT("Kerron"), TEXT("Orinth"), TEXT("Lioren"), TEXT("Saevin") },
+				{ TEXT("heiler"), TEXT("tank"), TEXT("nahkampf"), TEXT("fernkampf") }, { TEXT("Lyth"), TEXT("Aelin"), TEXT("Lisan"), TEXT("Faela"), TEXT("Sirwen") }, { TEXT("Tahren"), TEXT("Kerron"), TEXT("Orinth"), TEXT("Lioren"), TEXT("Saevin") },
 				{ TEXT("Blattgrund"), TEXT("Moosweg"), TEXT("Rankengang"), TEXT("Silberrinde"), TEXT("Wurzelruf"), TEXT("Tauwind"), TEXT("Farnlicht"), TEXT("Hainhüter") }),
 			People(TEXT("nerai"), LOCTEXT("Nerai", "Nerai"), LOCTEXT("Wasser", "Wasser"), LOCTEXT("HeimNerai", "Maelis in der Gezeitenbucht"),
 				TEXT("Gezeitenbucht"), TEXT("gezeitenbucht"), FLinearColor(0.2f, 0.55f, 0.95f), false,
 				LOCTEXT("DescNerai", "Blaue Haut, Flossenkamm und Schuppen. Sie reiten die Wellen und hüten die Küsten."),
-				{ TEXT("gezeitenwaechter"), TEXT("krieger") }, { TEXT("Maren"), TEXT("Nerys"), TEXT("Thalia"), TEXT("Ondra"), TEXT("Coralie") }, { TEXT("Kai"), TEXT("Thaleon"), TEXT("Morven"), TEXT("Ruan"), TEXT("Daelin") },
+				{ TEXT("tank"), TEXT("nahkampf"), TEXT("fernkampf"), TEXT("heiler") }, { TEXT("Maren"), TEXT("Nerys"), TEXT("Thalia"), TEXT("Ondra"), TEXT("Coralie") }, { TEXT("Kai"), TEXT("Thaleon"), TEXT("Morven"), TEXT("Ruan"), TEXT("Daelin") },
 				{ TEXT("Wellenlied"), TEXT("Gischtfeder"), TEXT("Tiefenruf"), TEXT("Muschelglanz"), TEXT("Flutwind"), TEXT("Korallgrund"), TEXT("Perlmutt"), TEXT("Gezeitensang") },
 				LOCTEXT("WasserBald", "In Vorbereitung – die Gezeitenbucht wird gerade gebaut")),
 		};
@@ -169,19 +169,48 @@ namespace PortalisCharacters
 
 	const TArray<FPortalisClassDef>& Classes()
 	{
+		// E65: keine festen Klassen – vier Skillungen für jeden Charakter (Namen je Volk über SpecName)
 		static const TArray<FPortalisClassDef> List = {
-			Class(TEXT("krieger"), LOCTEXT("KriegerinF", "Kriegerin"), LOCTEXT("KriegerM", "Krieger"), LOCTEXT("Nahkampf", "Nahkampf"),
-				LOCTEXT("DescKrieger", "Kämpft mit Schwert und Schild in vorderster Reihe. Baut im Kampf Wut auf und stürmt auf Gegner zu.")),
-			Class(TEXT("glutrufer"), LOCTEXT("GlutruferinF", "Glutruferin"), LOCTEXT("GlutruferM", "Glutrufer"), LOCTEXT("Fernkampf", "Magier · Fernkampf"),   // E59: Feuer-Magier
-				LOCTEXT("DescGlutrufer", "Schleudert Feuer aus der Ferne. Sammelt Funken und entlädt sie im Strahl des Urteils.")),
-			Class(TEXT("frostklinge"), LOCTEXT("SturmklingeF", "Sturmklinge"), LOCTEXT("SturmklingeM", "Sturmklinge"), LOCTEXT("NahkampfS", "Nahkampf"),
-				LOCTEXT("DescSturm", "Schnell und beweglich, mit Windstößen, die Gegner zurückwerfen. (Eigene Fähigkeiten in Arbeit)")),
-			Class(TEXT("wurzelheiler"), LOCTEXT("WurzelheilerinF", "Wurzelheilerin"), LOCTEXT("WurzelheilerM", "Wurzelheiler"), LOCTEXT("Heiler", "Heiler"),
-				LOCTEXT("DescWurzel", "Heilt Verbündete mit der Kraft der Wurzeln und schützt sie mit Rindenhaut. (Eigene Fähigkeiten in Arbeit)")),
-			Class(TEXT("gezeitenwaechter"), LOCTEXT("GezeitenF", "Gezeitenwächterin"), LOCTEXT("GezeitenM", "Gezeitenwächter"), LOCTEXT("Tank", "Verteidiger"),
-				LOCTEXT("DescGezeiten", "Hält mit Dreizack und Wasserschild die Gegner von der Gruppe fern."), false),
+			Class(TEXT("tank"), LOCTEXT("TankN", "Tank"), LOCTEXT("TankN2", "Tank"), LOCTEXT("TankRolle", "Tank"),
+				LOCTEXT("DescTank", "Hält mit Schild und Einhandwaffe die Gegner von der Gruppe fern. Wut kommt aus eingesteckten Treffern. (Eigene Fähigkeiten folgen)")),
+			Class(TEXT("nahkampf"), LOCTEXT("NahN", "Nahkampf"), LOCTEXT("NahN2", "Nahkampf"), LOCTEXT("NahRolle", "Nahkampf"),
+				LOCTEXT("DescNah", "Wenige, schwere Schläge mit dem Zweihänder. Baut im Kampf Wut auf und stürmt auf Gegner zu.")),
+			Class(TEXT("fernkampf"), LOCTEXT("FernN", "Fernkampf"), LOCTEXT("FernN2", "Fernkampf"), LOCTEXT("FernRolle", "Magier · Fernkampf"),
+				LOCTEXT("DescFern", "Zaubert aus der Ferne, sammelt Funken und entlädt sie im Strahl des Urteils.")),
+			Class(TEXT("heiler"), LOCTEXT("HeilN", "Heiler"), LOCTEXT("HeilN2", "Heiler"), LOCTEXT("HeilRolle", "Heiler"),
+				LOCTEXT("DescHeil", "Heilt die Gruppe, schützt mit Schilden und entfernt Schwächungen. (Eigene Fähigkeiten folgen)")),
 		};
 		return List;
+	}
+
+	FText SpecName(FName People, FName Spec)
+	{
+		// Beinamen je Volk und Skillung (E47/E65, docs/planung/SKILLUNGEN-FAEHIGKEITEN.md Teil 1)
+		static const TMap<FName, TArray<FText>> Names = {
+			{ TEXT("mensch"),   { LOCTEXT("S_m_t", "Steinwall"), LOCTEXT("S_m_n", "Felsklinge"), LOCTEXT("S_m_f", "Kristallrufer"), LOCTEXT("S_m_h", "Kristallheiler") } },
+			{ TEXT("ezhari"),   { LOCTEXT("S_e_t", "Glutwall"), LOCTEXT("S_e_n", "Flammenklinge"), LOCTEXT("S_e_f", "Glutrufer"), LOCTEXT("S_e_h", "Herdheiler") } },
+			{ TEXT("rhimen"),   { LOCTEXT("S_r_t", "Sturmwall"), LOCTEXT("S_r_n", "Sturmklinge"), LOCTEXT("S_r_f", "Sturmrufer"), LOCTEXT("S_r_h", "Hauchheiler") } },
+			{ TEXT("velthari"), { LOCTEXT("S_v_t", "Borkenwall"), LOCTEXT("S_v_n", "Dornenklinge"), LOCTEXT("S_v_f", "Rankenrufer"), LOCTEXT("S_v_h", "Wurzelheiler") } },
+			{ TEXT("nerai"),    { LOCTEXT("S_w_t", "Gezeitenwächter"), LOCTEXT("S_w_n", "Wellenklinge"), LOCTEXT("S_w_f", "Flutrufer"), LOCTEXT("S_w_h", "Quellheiler") } },
+		};
+		const int32 Index = Spec == TEXT("tank") ? 0 : Spec == TEXT("nahkampf") ? 1 : Spec == TEXT("fernkampf") ? 2 : Spec == TEXT("heiler") ? 3 : -1;
+		const TArray<FText>* Row = Names.Find(People);
+		if (Row && Index >= 0)
+		{
+			return (*Row)[Index];
+		}
+		const FPortalisClassDef* C = FindClass(Spec);
+		return C ? C->NameFemale : FText::FromName(Spec);
+	}
+
+	FName MigrateClass(const FString& Old)
+	{
+		// Alte Klassen-Kennungen (bis 01.12.) → Skillung (E65)
+		if (Old == TEXT("krieger") || Old == TEXT("frostklinge")) { return TEXT("nahkampf"); }
+		if (Old == TEXT("glutrufer")) { return TEXT("fernkampf"); }
+		if (Old == TEXT("wurzelheiler")) { return TEXT("heiler"); }
+		if (Old == TEXT("gezeitenwaechter")) { return TEXT("tank"); }
+		return FName(*Old);
 	}
 
 	const FPortalisPeopleDef* FindPeople(FName Id)
@@ -210,7 +239,12 @@ namespace PortalisCharacters
 			bool bFemale = true;
 			GConfig->GetString(*S, TEXT("Name"), Name, GGameUserSettingsIni);
 			GConfig->GetString(*S, TEXT("Volk"), PeopleId, GGameUserSettingsIni);
-			GConfig->GetString(*S, TEXT("Klasse"), ClassId, GGameUserSettingsIni);
+			// E65: Skillung statt Klasse (alte Einträge „Klasse=…“ werden übersetzt)
+			if (!GConfig->GetString(*S, TEXT("Skillung"), ClassId, GGameUserSettingsIni) || ClassId.IsEmpty())
+			{
+				GConfig->GetString(*S, TEXT("Klasse"), ClassId, GGameUserSettingsIni);
+				ClassId = MigrateClass(ClassId).ToString();
+			}
 			GConfig->GetString(*S, TEXT("Figur"), Figure, GGameUserSettingsIni);
 			GConfig->GetBool(*S, TEXT("Weiblich"), bFemale, GGameUserSettingsIni);
 			const FPortalisPeopleDef* P = FindPeople(FName(*PeopleId));
@@ -317,8 +351,8 @@ namespace PortalisCharacters
 		OutError = ValidateName(First, Last);
 		if (!OutError.IsEmpty()) { return NAME_None; }
 		const FString Name = First + TEXT(" ") + Last;
-		if (!P || !C || !P->Classes.Contains(ClassId)) { OutError = LOCTEXT("KlasseFalsch", "Diese Klasse passt nicht zu diesem Volk."); return NAME_None; }
-		if (!P->bPlayable || !C->bPlayable) { OutError = LOCTEXT("NochNicht", "Dieses Volk oder diese Klasse ist noch nicht spielbar."); return NAME_None; }
+		if (!P || !C || !P->Classes.Contains(ClassId)) { OutError = LOCTEXT("SkillungFalsch", "Diese Skillung gibt es nicht."); return NAME_None; }
+		if (!P->bPlayable || !C->bPlayable) { OutError = LOCTEXT("NochNicht", "Dieses Volk ist noch nicht spielbar."); return NAME_None; }
 		TArray<FString> Ids = IdList();
 		if (Ids.Num() >= MaxCharacters) { OutError = LOCTEXT("ZuViele", "Du hast schon 10 Charaktere."); return NAME_None; }
 		const FString Id = FString::Printf(TEXT("c%llx"), FDateTime::UtcNow().GetTicks() / 10000);
@@ -328,7 +362,8 @@ namespace PortalisCharacters
 		GConfig->SetString(*S, TEXT("Vorname"), *First, GGameUserSettingsIni);
 		GConfig->SetString(*S, TEXT("Nachname"), *Last, GGameUserSettingsIni);
 		GConfig->SetString(*S, TEXT("Volk"), *PeopleId.ToString(), GGameUserSettingsIni);
-		GConfig->SetString(*S, TEXT("Klasse"), *ClassId.ToString(), GGameUserSettingsIni);
+		GConfig->SetString(*S, TEXT("Skillung"), *ClassId.ToString(), GGameUserSettingsIni);
+		GConfig->SetString(*S, TEXT("FreieSkillungen"), *ClassId.ToString(), GGameUserSettingsIni);   // E66: weitere per Lehrer-Questreihe
 		GConfig->SetString(*S, TEXT("Figur"), *Figure, GGameUserSettingsIni);
 		GConfig->SetBool(*S, TEXT("Weiblich"), bFemale, GGameUserSettingsIni);
 		GConfig->SetInt(*S, TEXT("Stufe"), 1, GGameUserSettingsIni);

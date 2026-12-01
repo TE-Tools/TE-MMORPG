@@ -457,7 +457,7 @@ void UPortalisCharacterSelectSubsystem::ChoosePeople(FName People)
 {
 	NewPeople = People;
 	const FPortalisPeopleDef* P = PortalisCharacters::FindPeople(People);
-	NewClass = P && P->Classes.Num() ? P->Classes[0] : FName(TEXT("krieger"));
+	NewClass = P && P->Classes.Num() ? P->Classes[0] : FName(TEXT("nahkampf"));
 	RandomizeName();
 }
 
@@ -552,7 +552,7 @@ TSharedRef<SWidget> UPortalisCharacterSelectSubsystem::BuildCreate()
 					.Padding(FMargin(12, 7))
 					[
 						SNew(SVerticalBox)
-						+ SVerticalBox::Slot().AutoHeight()[ Label(FText::Format(LOCTEXT("KlasseRolle", "{0}  ·  {1}"), bNewFemale ? C->NameFemale : C->NameMale, C->Role), 14, bSel ? Gold : TextCol) ]
+						+ SVerticalBox::Slot().AutoHeight()[ Label(FText::Format(LOCTEXT("KlasseRolle", "{0}  ·  {1}"), PortalisCharacters::SpecName(NewPeople, CId), C->Role), 14, bSel ? Gold : TextCol) ]
 						+ SVerticalBox::Slot().AutoHeight()[ Label(C->bPlayable ? C->Description : LOCTEXT("KlasseNochNicht", "Noch in Arbeit"), 10, Dim, false) ]
 					]
 				]
@@ -649,7 +649,7 @@ TSharedRef<SWidget> UPortalisCharacterSelectSubsystem::BuildCreate()
 					+ SHorizontalBox::Slot().FillWidth(1.f).Padding(0, 0, 20, 0)
 					[
 						SNew(SVerticalBox)
-						+ SVerticalBox::Slot().AutoHeight()[ Heading(LOCTEXT("Schritt2", "2.  Klasse")) ]
+						+ SVerticalBox::Slot().AutoHeight()[ Heading(LOCTEXT("Schritt2", "2.  Erste Skillung  (die anderen spielst du beim Lehrer frei – wechseln jederzeit)")) ]
 						+ SVerticalBox::Slot().AutoHeight()[ ClassList ]
 					]
 					+ SHorizontalBox::Slot().AutoWidth()

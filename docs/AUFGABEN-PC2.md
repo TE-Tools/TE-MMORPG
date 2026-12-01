@@ -77,6 +77,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-16 | **Gebietskarten für die Taste M** (je Gebiet ein Bild + Orte) | fertig – PC2 (7380fb1) |
 | P2-18 | **Erste Instanz „Die Kalte Kammer“** (Wunsch Thomas, 30.11. nachts: „gerne auch schon die erste Instanz bauen“) – eigene Karte, Eingang an der Eingeschlossenen Pforte, Kammerfrost, Endgegner Der Eingefrorene | fertig – PC2 (e6cac04) |
 | P2-26 | **Quaternius-Tiere** (CC0, Thomas 01.12.: „weiter mit Quaternius Tiere“) – laden, einbinden, Puppen ersetzen | fertig – PC2 (siehe Rückmeldung) |
+| T-5 | **Skillungen statt Klassen in Erstellung und Auswahl** (siehe „Zum Testen“) | offen – nach T-4 |
 | T-4 | **Händler und Geld testen** (siehe „Zum Testen“) | offen – nach T-3 |
 | T-3 | **Nachtest T-1/T-2 + Spielname** (siehe „Zum Testen“) | offen – sofort |
 | P2-29 | **Frostkamm → Windkamm umbenennen** (Karte, Tour, Tor, Gebietskarte, Charakter-Heimat) und **Reh, Keiler, Nebelhirsch** in Falkenrast | offen – nach T-3 |
@@ -523,6 +524,23 @@ Erwartet:
 - Sie erscheinen in den Taschen (statt der Kürzel „Le“/„Am“), an den Ausrüstungsplätzen und beim Händler.
 - Zuordnung nach Platz, Art und Name in `UPortalisInventorySubsystem::IconOf`.
 - Bitte in Tour 29, 35 und im Händler-Bild prüfen, ob jeder Gegenstand ein **passendes** Bild hat. Fehlgriffe bitte melden (z. B. Wildbret als Erz).
+
+### T-5 Skillungen statt Klassen (E65, 01.12.)
+**Umgestellt (PC 1):**
+- `PortalisCharacters`: Die „Klassen“ sind jetzt die **vier Skillungen** `tank`, `nahkampf`, `fernkampf`, `heiler` (`ClassId` = aktive Skillung).
+- Jedes Volk hat alle vier. Die Namen kommen je Volk aus `PortalisCharacters::SpecName`, zum Beispiel ezhari + fernkampf = „Glutrufer“, mensch + tank = „Steinwall“.
+- **Alte Charaktere werden übersetzt** (Ini `Klasse=` → `Skillung=`):
+  - Ilka: Felsklinge (Nahkampf)
+  - Zerah: Glutrufer (Fernkampf)
+  - Rhuna: Sturmklinge (Nahkampf)
+  - Lyth: Wurzelheiler (Heiler)
+- Neu angelegte Charaktere bekommen `Skillung=` und `FreieSkillungen=` (E66, weitere Skillungen per Lehrer-Quest).
+- **Kampfcode:** Die drei Stellen mit `ClassId == "glutrufer"` heißen jetzt `"fernkampf"`. Zerah zaubert also weiter. Tank und Heiler nutzen vorerst die Nahkampf-Leiste, bis deine P2-20 kommt.
+
+**Testen:** Tour Glutkessel `G0+GK`.
+- Auswahl: Zerah zeigt „Glutrufer · Magier · Fernkampf“.
+- Erstellen: Abschnitt **„2. Erste Skillung“** mit vier Einträgen, deren Namen beim Wechsel des Volkes mitwechseln (Erde: Steinwall, Felsklinge, Kristallrufer, Kristallheiler).
+- In Tour GD/GE muss Zerah weiter zaubern.
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_

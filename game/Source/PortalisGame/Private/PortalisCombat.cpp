@@ -299,7 +299,7 @@ void UPortalisCombatSubsystem::LoadAbilities()
 		{TEXT("lichtlanze"), TEXT("|"), FLinearColor(1.f, 0.55f, 0.15f)},
 		{TEXT("strahl-des-urteils"), TEXT("*"), FLinearColor(1.f, 0.7f, 0.2f)},
 	};
-	const bool bFire = PortalisCharacters::Active().ClassId == TEXT("glutrufer");
+	const bool bFire = PortalisCharacters::Active().ClassId == TEXT("fernkampf");
 	const FString Dir = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../content-data/abilities"));
 	for (const FDefault& D : Defaults)
 	{
@@ -357,7 +357,7 @@ void UPortalisCombatSubsystem::LoadBar()
 	// Leiste je Charakter; die alte gemeinsame Leiste gilt weiter für die Menschen-Kriegerin
 	const FPortalisCharacterDef& Char = PortalisCharacters::Active();
 	const FString CharSection = PortalisCharacters::Section();
-	const FString Default = Char.ClassId == TEXT("glutrufer") ? TEXT("lichtschlag,splitterwort,lichtlanze,strahl-des-urteils") : TEXT("felsenhieb,ansturm,erdstoss");
+	const FString Default = Char.ClassId == TEXT("fernkampf") ? TEXT("lichtschlag,splitterwort,lichtlanze,strahl-des-urteils") : TEXT("felsenhieb,ansturm,erdstoss");
 	if (GConfig->GetString(*CharSection, TEXT("Leiste1"), Saved, GGameUserSettingsIni)
 		|| (Char.Id == TEXT("mensch") && GConfig->GetString(BarSection, TEXT("Leiste1"), Saved, GGameUserSettingsIni)))
 	{
@@ -489,7 +489,7 @@ void UPortalisCombatSubsystem::EnsurePlayerUnit(APawn* Pawn)
 	{
 		return;
 	}
-	bCaster = PortalisCharacters::Active().ClassId == TEXT("glutrufer");
+	bCaster = PortalisCharacters::Active().ClassId == TEXT("fernkampf");
 	UPortalisUnitComponent* U = UPortalisUnitComponent::Find(Pawn);
 	if (!U)
 	{
