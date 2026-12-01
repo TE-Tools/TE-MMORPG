@@ -17,6 +17,8 @@ die Glutkessel-Häuser sind noch einfache Formen; Dampf über den Quellen fehlt 
 **Weltkarte auf M**, **Charakterauswahl beim Start** (Erde-Kriegerin Ilka, Feuer-Glutruferin Zerah; Frost/Natur vorbereitet; `PortalisCharacters.cpp`, `PortalisCharacterSelect.cpp`),
 **Glutruferin** (Fernkampf: Lichtschlag, Glutwort, Lichtlanze, Strahl des Urteils, Zauberleiste, Funken, Mana; `PortalisFireCombat.cpp`).
 
+**Wartet auf Thomas:** Vorschlag Klassen-Fähigkeiten, Volksfähigkeiten, Talentbaum, Ausrüstung, Animationen → `docs/planung/VORSCHLAG-KLASSEN-FAEHIGKEITEN.md` (5 Punkte in Teil 8).
+
 **Offen für PC 1 (Planung Teil 2, E56–E61):**
 - **Gilden-Nachbarschaft und Gilden-Dungeon:** Regeln bestätigt (E63), Endboss gibt nur Baumaterial. Gebaut wird später (nach Questsystem und Gruppen-/Servertechnik).
 - **Launcher** (Login, Updates nur geänderter Dateien, News): Ort für Updates bei 0 € mit Thomas klären.
