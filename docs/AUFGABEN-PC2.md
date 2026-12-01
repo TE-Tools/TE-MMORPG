@@ -83,8 +83,8 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | T-10 | **Aktive Quest rechts (nur eine) + Ziel und Richtungspfeil auf der Minikarte** | offen – mit T-8 |
 | T-9 | **Neue bunte Fähigkeitssymbole + Wappen der vier Skillungen** (P2-30: Fähigkeiten macht PC 1) | offen – mit T-8 |
 | T-8 | **Portale in der Oberfläche: Minikarte im Portalring, Ring ums Porträt, Element-Leiste, hellere Flächen** + Tour-Fix GD/GE | offen – mit T-6/T-7 |
-| T-7 | **Ausloggen und am letzten Ort weiterspielen** | offen – mit T-5/T-6 |
-| T-6 | **Heller, bunter Stil der Oberfläche** (UI-STIL.md) | offen – mit T-5 |
+| T-7 | **Ausloggen und am letzten Ort weiterspielen** | getestet – PC2 (siehe Rückmeldungen) |
+| T-6 | **Heller, bunter Stil der Oberfläche** (UI-STIL.md) | getestet – PC2 (siehe Rückmeldungen) |
 | T-5 | **Skillungen statt Klassen in Erstellung und Auswahl** (siehe „Zum Testen“) | getestet – PC2 (GD/GE nicht prüfbar, siehe Rückmeldungen) |
 | T-4 | **Händler und Geld testen** (siehe „Zum Testen“) | offen – nach T-3 |
 | T-3 | **Nachtest T-1/T-2 + Spielname** (siehe „Zum Testen“) | offen – sofort |
