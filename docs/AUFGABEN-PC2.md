@@ -58,6 +58,37 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-15 | **Natur-Welt „Der Grünschleier“ mit Lethwyn** – wie P2-14 | fertig – PC2 (64c1248) |
 | P2-16 | **Gebietskarten für die Taste M** (je Gebiet ein Bild + Orte) | fertig – PC2 (7380fb1) |
 | P2-18 | **Erste Instanz „Die Kalte Kammer“** (Wunsch Thomas, 30.11. nachts: „gerne auch schon die erste Instanz bauen“) – eigene Karte, Eingang an der Eingeschlossenen Pforte, Kammerfrost, Endgegner Der Eingefrorene | fertig – PC2 (e6cac04) |
+| P2-19 | **Questsystem im Spiel** – Figuren vergeben Quests aus `content-data/quests/`, Questbuch, Verfolger am Rand, Belohnung | offen – **zuerst** |
+| P2-20 | **Klassen für Rhuna und Lyth** – Frostklinge (Krieger in Frostgestalt) und Wurzelheilerin (Priester in Naturgestalt, heilt) | offen – danach |
+| P2-21 | **Tiermodelle suchen** (Wolf, Fuchs, Huhn, Käfer, Schnecke …) – nur kostenlos, Vorschlagsliste für Thomas | offen – nebenbei |
+| P2-22 | Kleinkram: Tour-Kamera G1/F1/N1 steckt in der Figur, `engine-finden.ps1` ohne Laufwerk D: | offen – nebenbei |
+
+**PC 1 macht gleichzeitig (Dateien bitte nicht anfassen):** Gebietskarten in die Taste M mit Spielerpunkt (`PortalisHUD.cpp`), Zielauswahl bei den Portalmagierinnen – Falkenrast bekommt Tore zu allen drei Welten (`PortalisPortal.h/.cpp`), Glutkessel weiter ausbauen (Pflanzen, Dampfquellen, Lava macht Schaden, Figuren in Asharra – dafür nutze ich deine `APortalisNpc`, nur Aufruf in `PortalisZoneSpawns.cpp` im Glutkessel-Block).
+**Antwort zur Spiegelung (P2-14, Punkt 1):** So lassen, nichts neu bauen. Die Karten zeigen es wie im Spiel – das zählt.
+
+### P2-19 Questsystem im Spiel (Thomas, 01.12.: „Grund weiter bauen“)
+Die Daten sind fertig (278 Quests in `content-data/quests/`, Ziele `toeten`, `erreichen`, `sammeln`, `sprechen` …, Geber `giver`, Abgabe `turnIn`, Texte `intro`/`done`). Bitte daraus den ersten spielbaren Questablauf bauen:
+- **Neue Dateien** `PortalisQuests.h/.cpp` (z. B. `UPortalisQuestSubsystem`, GameInstance): Quests laden, Zustand je Charakter in `GameUserSettings.ini` unter `PortalisCharacters::Section()` speichern (wie Stufe/EP – Charakterwechsel muss gehen).
+- **Figuren:** In deiner `PortalisNpc.cpp` beim Ansprechen: Quest verfügbar → Fenster mit `intro` und „Annehmen“; fertig → `done` und „Abschließen“. Über dem Kopf **gelbes „!“** (verfügbar) bzw. **„?“** (abgeben). Voraussetzungen `prerequisites`/`prerequisitesAny` und `level` beachten.
+- **Ziele:** `toeten` – in `PortalisCombat.cpp` darfst du in `OnMonsterKilled` **eine Zeile** ergänzen, die dein Subsystem benachrichtigt (Art-ID steht im Monster). `erreichen` – Ort aus deinen Gebietskarten-JSONs (`<gebiet>.json`), Radius ca. 40 m. `sammeln` erst einmal als „Gegenstand fällt beim Töten“ mit Chance aus `creatures/<art>.json` → `loot` (nur Questbeute).
+- **Anzeige:** Questverfolger rechts unter der Minikarte-Stelle (Name + „Junge Glutlinge 3/6“), Questbuch auf Taste **L** (Liste links, Text rechts, „Abbrechen“). Eigene Slate-Datei, z. B. `PortalisQuestUi.cpp`. Esc schließt das Fenster (eine Zeile in `PortalisSettingsMenu.cpp` wie bei der Karte erlaubt).
+- **Belohnung:** EP aus der Quest (`rewards`), über `UPortalisCombatSubsystem::GrantXp` (ist schon öffentlich).
+- **Zuerst Frostkamm und Grünschleier** (deine Figuren stehen schon), dann Falkenrast. Im Glutkessel stelle ich gerade die Figuren auf – sobald sie stehen, gehen dort die Quests automatisch mit.
+- Prüfen per Tour/Testschalter (z. B. `-PortalisQuestTest`: Quest annehmen, Ziele per Konsole erfüllen, abgeben), Bilder `docs/bilder/p2-19-*.png`. In kleinen Schritten pushen.
+
+### P2-20 Klassen für Rhuna (Frostklinge) und Lyth (Wurzelheilerin)
+Vorbild ist die Glutruferin (`PortalisFireCombat.cpp`, PC 1): eigene Datei je Klasse, Aufruf aus `UseSlot`/`Tick`. Es gibt in den Daten nur `classes/krieger.json` und `priester.json` – die Elemente sind Spielarten davon:
+- **Frostklinge** = Krieger-Fähigkeiten (Felsenhieb, Ansturm, Erdstoß …) **in Frostgestalt**: andere Namen/Farben, dazu Verlangsamen (Frost: Gegner laufen 30 % langsamer, 4 s). Neue Datei `PortalisFrostCombat.cpp`.
+- **Wurzelheilerin** = Priester **in Naturgestalt**: ein Heilzauber (`linderndes-licht` → „Wurzelgabe“), eine Heilung über Zeit (`erneuerung`), ein Schutz (`lichtschild` → „Rindenhaut“), ein Schadenszauber zum Questen (`lichtschlag` → „Dornenschuss“). Heilt sich selbst, wenn kein freundliches Ziel gewählt ist. Neue Datei `PortalisNatureCombat.cpp`.
+- In `PortalisCombat.cpp` darfst du **nur** die Stellen ergänzen, an denen heute `glutrufer` steht (`LoadAbilities`, `LoadBar`-Vorgabe, `UseSlot`, `Tick`, Mana in `EnsurePlayerUnit`) – je ein `else if` für `frostklinge` / `wurzelheiler`. Symbole: deine `symbole_zeichnen.py` um Frost-/Natur-Fassungen ergänzen.
+- Optional: Rhuna/Lyth mit Volkshaut wie deine NPCs (Rhimen-Eis, Velthari-Rinde) – über die Charakter-Figur in `PortalisCharacters.cpp` und eine Funktion wie `UpdateFireForm` in neuer Datei.
+
+### P2-21 Tiermodelle (nebenbei)
+Schneehuhn, Wölfe, Fuchs, Käfer, Schnecke sind heute Menschenpuppen. Bitte **kostenlose** Tiermodelle mit Animationen suchen (Fab „Free“, CC0-Seiten wie Quaternius/Kenney/Poly Pizza) und **unter „Fragen an PC 1“ als Liste** eintragen: Name, Link, Lizenz, welche unserer Arten es ersetzt. Thomas klickt sie an, dann bindest du sie ein. Nichts kaufen.
+
+### P2-22 Kleinkram (nebenbei)
+- Tour-Bild 1 je Gebiet (G1/F1/N1): Kamera steckt in der Figur – in `PortalisTourSubsystem.cpp` den Abstand prüfen.
+- `tools/engine-finden.ps1`: ohne Laufwerk D: abbrechen verhindern (Test-Path vor Join-Path). Diese Datei darfst du dafür ändern.
 
 ### P2-14 / P2-15 Frost- und Natur-Welt (Thomas, 30.11. abends)
 **Vorlage ist der Glutkessel (Feuer), den PC 1 heute gebaut hat – bitte genau so aufbauen** (Commit 08cbc3e):
