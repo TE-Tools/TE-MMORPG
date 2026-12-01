@@ -228,33 +228,63 @@ TSharedRef<SWidget> UPortalisWindowsSubsystem::BuildMicroBar()
 	{
 		TFunction<void()> Do = E.Do;
 		TFunction<bool()> On = E.On;
-		TSharedRef<SWidget> Face = SNew(STextBlock).Font(Font(15)).ColorAndOpacity(E.bEnabled ? Light : Dim).Text(E.Glyph);
+		// Modern (Thomas, 01.12.: „Minibutton-Menü auch moderner“): gemalte Symbole (tools/assets/mikroleiste_malen.py) füllen den Knopf,
+		// beim Darüberfahren heller und etwas größer, offenes Fenster mit goldenem Schein, Taste klein in der Ecke
+		constexpr float Size = 44.f;
+		TSharedRef<SWidget> Face = SNew(SBorder).BorderImage(Round(FLinearColor(0.31f, 0.235f, 0.155f, 0.95f), 8.f, Gold, 1.5f))
+			.HAlign(HAlign_Center).VAlign(VAlign_Center)[ SNew(STextBlock).Font(Font(17)).ColorAndOpacity(E.bEnabled ? Light : Dim).Text(E.Glyph) ];
 		const FString IconFile = FPaths::ProjectContentDir() / TEXT("Slate/Mikroleiste") / (FString(IconNames[FMath::Min(EntryIndex++, 5)]) + TEXT(".png"));
 		if (UTexture2D* Tex = FPaths::FileExists(IconFile) ? FImageUtils::ImportFileAsTexture2D(IconFile) : nullptr)
 		{
 			Images.Add(Tex);
 			TSharedPtr<FSlateBrush> B = MakeShared<FSlateBrush>();
 			B->SetResourceObject(Tex);
-			B->ImageSize = FVector2D(32, 32);
+			B->ImageSize = FVector2D(Size, Size);
 			Brushes.Add(B);
-			Face = SNew(SBox).WidthOverride(32.f).HeightOverride(32.f)[ SNew(SImage).Image(B.Get()) ];
+			Face = SNew(SImage).Image(B.Get());
 		}
-		Bar->AddSlot().AutoWidth().Padding(2.f)
+		const FText Key = E.Glyph.ToString() == TEXT("≡") ? LOCTEXT("KeyEsc", "Esc") : E.Glyph;
+		TSharedPtr<SButton> Button;
+		Bar->AddSlot().AutoWidth().Padding(3.f, 2.f)
 		[
-			SNew(SBox).WidthOverride(38.f).HeightOverride(38.f).ToolTipText(E.Tip)
+			SNew(SBox).WidthOverride(Size + 8.f).HeightOverride(Size + 8.f).ToolTipText(E.Tip)
 			[
-				SNew(SButton).IsEnabled_Lambda([bEnabled = E.bEnabled, bQuest = E.Glyph.ToString() == TEXT("L")]() { return bQuest ? (bool)QuestLogToggle : bEnabled; }).ButtonStyle(FCoreStyle::Get(), "NoBorder").HAlign(HAlign_Fill).VAlign(VAlign_Fill)
-				.OnClicked_Lambda([Do]() { Do(); return FReply::Handled(); })
+				SNew(SOverlay)
+				// goldener Schein hinter dem Knopf, wenn sein Fenster offen ist
+				+ SOverlay::Slot()
 				[
-					SNew(SBorder)
-					.BorderImage_Lambda([On]() { return On() ? Round(FLinearColor(0.42f, 0.30f, 0.13f, 0.95f), 6.f, Gold, 2.f) : Round(FLinearColor(0.157f, 0.122f, 0.086f, 0.92f), 6.f, Edge, 1.f); })
-					.HAlign(HAlign_Center).VAlign(VAlign_Center)
+					SNew(SBorder).Visibility_Lambda([On]() { return On() ? EVisibility::HitTestInvisible : EVisibility::Hidden; })
+					.BorderImage(Round(FLinearColor(1.f, 0.82f, 0.35f, 0.55f), 12.f, FLinearColor(1.f, 0.9f, 0.55f, 1.f), 2.f))
+				]
+				+ SOverlay::Slot().Padding(4.f)
+				[
+					SAssignNew(Button, SButton).IsEnabled_Lambda([bEnabled = E.bEnabled, bQuest = E.Glyph.ToString() == TEXT("L")]() { return bQuest ? (bool)QuestLogToggle : bEnabled; })
+					.ButtonStyle(FCoreStyle::Get(), "NoBorder").ContentPadding(0.f).HAlign(HAlign_Fill).VAlign(VAlign_Fill)
+					.OnClicked_Lambda([Do]() { Do(); return FReply::Handled(); })
 					[ Face ]
+				]
+				+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(0.f, 0.f, 1.f, 0.f)
+				[
+					SNew(SBorder).Visibility(EVisibility::HitTestInvisible).BorderImage(Round(FLinearColor(0.12f, 0.09f, 0.06f, 0.9f), 4.f, Gold, 1.f)).Padding(FMargin(4, 0))
+					[ SNew(STextBlock).Font(Font(8)).ColorAndOpacity(Light).Text(Key) ]
 				]
 			]
 		];
+		// Darüberfahren: etwas größer und heller
+		TWeakPtr<SButton> WeakButton = Button;
+		Button->SetRenderTransformPivot(FVector2D(0.5f, 0.5f));
+		Button->SetRenderTransform(TAttribute<TOptional<FSlateRenderTransform>>::CreateLambda([WeakButton]() -> TOptional<FSlateRenderTransform>
+		{
+			const TSharedPtr<SButton> B = WeakButton.Pin();
+			return FSlateRenderTransform(B.IsValid() && B->IsHovered() ? 1.1f : 1.f);
+		}));
+		Button->SetColorAndOpacity(TAttribute<FLinearColor>::CreateLambda([WeakButton]()
+		{
+			const TSharedPtr<SButton> B = WeakButton.Pin();
+			return B.IsValid() && B->IsHovered() ? FLinearColor(1.25f, 1.2f, 1.1f) : FLinearColor::White;
+		}));
 	}
-	return SNew(SBorder).BorderImage(Round(Fill, 8.f, Edge, 1.f)).Padding(4.f)[ Bar ];
+	return SNew(SBorder).BorderImage(Round(Fill, 12.f, Gold, 1.5f)).Padding(FMargin(6.f, 4.f))[ Bar ];
 }
 
 // ---------------------------------------------------------------------------------------------

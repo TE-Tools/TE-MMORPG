@@ -426,7 +426,7 @@ _(PC 2 trägt hier ein, PC 1 antwortet darunter)_
 
 ### P2-30 Moderne, bunte Symbole (Thomas, 01.12.)
 Thomas zeigt mit `docs/bilder/UI-Beispiel.png`, wie die Oberfläche wirken soll: **bunter, heller, nicht schwarz, modernere Symbole.** Das Bild ist aus einem anderen Spiel – **nur als Vorlage für die Machart**, nichts davon übernehmen. Stil-Vorgabe mit Farbtabelle: **`docs/planung/UI-STIL.md`**.
-- **Fähigkeitssymbole: übernimmt PC 1 (Thomas, 01.12.: „wenn PC 2 noch nicht dran ist, mach du die Icons für die Skillungen“)** – neues Skript `tools/assets/faehigkeit_symbole_malen.py` schreibt dieselben Dateien `Slate/Icons/<id>.png` (dein altes Skript bleibt als Rückfall). Für dich bleiben **Gegenstände und Mikroleiste**. (Alte Vorgabe dazu, gilt jetzt für PC 1:) Fähigkeitssymbole (`tools/assets/symbole_zeichnen.py`, deine 45 Symbole): neu als kleine **Gemälde**.
+- **Fähigkeitssymbole: übernimmt PC 1 (Thomas, 01.12.: „wenn PC 2 noch nicht dran ist, mach du die Icons für die Skillungen“)** – neues Skript `tools/assets/faehigkeit_symbole_malen.py` schreibt dieselben Dateien `Slate/Icons/<id>.png` (dein altes Skript bleibt als Rückfall). Für dich bleiben **Gegenstände**. Die Mikroleiste hat PC 1 am 01.12. gemacht (`tools/assets/mikroleiste_malen.py`, Thomas: „Minibutton-Menü moderner“). (Alte Vorgabe dazu, gilt jetzt für PC 1:) Fähigkeitssymbole (`tools/assets/symbole_zeichnen.py`, deine 45 Symbole): neu als kleine **Gemälde**.
   - Kräftige Farben, Licht und Schatten, ein klares Motiv, das den Platz füllt.
   - Leuchten in der Element-Farbe, in der Fassung je Volk (E65): Felsenhieb = Steinsplitter ocker, Glutschlag = Flammen orange, Böenhieb = Wind türkis …
   - Größe 128 × 128, gleiche Dateinamen, damit die Leiste sie sofort zeigt.
