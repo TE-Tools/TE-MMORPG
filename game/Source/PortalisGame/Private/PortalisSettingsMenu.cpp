@@ -2,6 +2,7 @@
 #include "PortalisQuestUi.h"
 #include "PortalisLog.h"
 #include "PortalisCombat.h"
+#include "PortalisCharacterSelect.h"
 #include "PortalisHUD.h"
 #include "PortalisInventory.h"
 #include "PortalisWindows.h"
@@ -280,6 +281,19 @@ static TSharedRef<SWidget> BuildMenu(UPortalisSettingsMenuSubsystem* Owner)
 				SNew(SButton).HAlign(HAlign_Center)
 				.OnClicked_Lambda([Weak]() { if (Weak.IsValid()) { Weak->SetOpen(false); } return FReply::Handled(); })
 				[ SNew(STextBlock).Text(LOCTEXT("Weiter", "Zurück zum Spiel")) ]
+			]
+			+ SHorizontalBox::Slot().FillWidth(1.f).Padding(6, 0, 6, 0)
+			[
+				SNew(SButton).HAlign(HAlign_Center)
+				.OnClicked_Lambda([Weak]() {
+					// Ausloggen: Ort speichern, zurück zur Charakterauswahl (Thomas, 01.12.)
+					if (Weak.IsValid())
+					{
+						Weak->SetOpen(false);
+						if (UPortalisCharacterSelectSubsystem* Sel = Weak->GetWorld()->GetSubsystem<UPortalisCharacterSelectSubsystem>()) { Sel->Logout(); }
+					}
+					return FReply::Handled(); })
+				[ SNew(STextBlock).Text(LOCTEXT("Ausloggen", "Ausloggen")) ]
 			]
 			+ SHorizontalBox::Slot().FillWidth(1.f).Padding(6, 0, 0, 0)
 			[

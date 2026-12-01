@@ -2,6 +2,10 @@
 #include "PortalisCharacters.h"
 #include "PortalisLog.h"
 #include "PortalisMMOCamera.h"
+#include "GameFramework/Pawn.h"
+#include "Misc/PackageName.h"
+#include "DefaultMovementSet/InstantMovementEffects/BasicInstantMovementEffects.h"
+#include "MoverComponent.h"
 
 #include "Brushes/SlateRoundedBoxBrush.h"
 #include "Engine/GameViewportClient.h"
@@ -30,6 +34,24 @@
 #define LOCTEXT_NAMESPACE "PortalisCharacterSelect"
 
 bool UPortalisCharacterSelectSubsystem::bOpen = false;
+bool UPortalisCharacterSelectSubsystem::bRestorePending = false;
+FTransform UPortalisCharacterSelectSubsystem::RestoreAt;
+
+namespace
+{
+	// Karten, in denen nicht gespeichert wird (Instanzen): man kommt beim nächsten Einloggen am letzten Ort draußen heraus
+	bool IsInstanceMap(const FString& Map) { return Map.Equals(TEXT("KalteKammer"), ESearchCase::IgnoreCase); }
+
+	bool ParseLocation(const FString& Saved, FString& OutMap, FTransform& OutXf)
+	{
+		TArray<FString> P;
+		Saved.ParseIntoArray(P, TEXT("|"));
+		if (P.Num() < 5 || P[0].IsEmpty()) { return false; }
+		OutMap = P[0];
+		OutXf = FTransform(FRotator(0.f, FCString::Atof(*P[4]), 0.f), FVector(FCString::Atod(*P[1]), FCString::Atod(*P[2]), FCString::Atod(*P[3])));
+		return true;
+	}
+}
 
 namespace
 {
@@ -120,6 +142,7 @@ TStatId UPortalisCharacterSelectSubsystem::GetStatId() const
 
 void UPortalisCharacterSelectSubsystem::Deinitialize()
 {
+	SaveLocation();   // Kartenwechsel oder Beenden: letzten Ort festhalten
 	Hide();
 	Super::Deinitialize();
 }
@@ -128,7 +151,39 @@ void UPortalisCharacterSelectSubsystem::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 	UWorld* World = GetWorld();
-	if (!World || !World->HasBegunPlay() || Widget.IsValid() || PortalisCharacters::ChosenThisSession())
+	if (!World || !World->HasBegunPlay())
+	{
+		return;
+	}
+	APlayerController* PC = World->GetFirstPlayerController();
+	APawn* Pawn = PC ? PC->GetPawn() : nullptr;
+	const double Now = World->GetTimeSeconds();
+	if (Pawn && PawnSeenAt < 0.0) { PawnSeenAt = Now; }
+	// Nach dem Einloggen an den gespeicherten Ort stellen – erst nach 1,5 s, damit die Gebietsfiguren am Kartenstart stehen
+	if (bRestorePending && Pawn && Now - PawnSeenAt > 1.5)
+	{
+		bRestorePending = false;
+		if (UMoverComponent* Mover = Pawn->FindComponentByClass<UMoverComponent>())
+		{
+			TSharedPtr<FTeleportEffect> T = MakeShared<FTeleportEffect>();
+			T->TargetLocation = RestoreAt.GetLocation();
+			T->bUseActorRotation = false;
+			T->TargetRotation = RestoreAt.Rotator();
+			Mover->QueueInstantMovementEffect(T);
+		}
+		else
+		{
+			Pawn->SetActorLocationAndRotation(RestoreAt.GetLocation(), RestoreAt.Rotator());
+		}
+		UE_LOG(LogPortalis, Display, TEXT("[Charaktermenü] weitergespielt am letzten Ort %s"), *RestoreAt.GetLocation().ToCompactString());
+	}
+	// Regelmäßig speichern, solange gespielt wird
+	if (PortalisCharacters::ChosenThisSession() && !Widget.IsValid() && !bRestorePending && Now >= NextSave)
+	{
+		NextSave = Now + 5.0;
+		SaveLocation();
+	}
+	if (Widget.IsValid() || PortalisCharacters::ChosenThisSession())
 	{
 		return;
 	}
@@ -215,6 +270,43 @@ void UPortalisCharacterSelectSubsystem::Hide()
 	}
 }
 
+void UPortalisCharacterSelectSubsystem::SaveLocation()
+{
+	UWorld* World = GetWorld();
+	APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+	APawn* Pawn = PC ? PC->GetPawn() : nullptr;
+	if (!Pawn || !PortalisCharacters::ChosenThisSession() || bRestorePending || FParse::Param(FCommandLine::Get(), TEXT("PortalisTour")))
+	{
+		return;
+	}
+	const FString Map = UGameplayStatics::GetCurrentLevelName(World, true);
+	if (Map.IsEmpty() || IsInstanceMap(Map))
+	{
+		return;
+	}
+	const FVector L = Pawn->GetActorLocation();
+	const FString Value = FString::Printf(TEXT("%s|%.0f|%.0f|%.0f|%.0f"), *Map, L.X, L.Y, L.Z + 20.f, Pawn->GetActorRotation().Yaw);
+	GConfig->SetString(*PortalisCharacters::Section(), TEXT("Ort"), *Value, GGameUserSettingsIni);
+	GConfig->Flush(false, GGameUserSettingsIni);
+}
+
+void UPortalisCharacterSelectSubsystem::Logout()
+{
+	SaveLocation();
+	UE_LOG(LogPortalis, Display, TEXT("[Charaktermenü] ausgeloggt: %s"), *PortalisCharacters::Active().Name.ToString());
+	PortalisCharacters::ChosenThisSession() = false;
+	Hide();
+	Show();
+}
+
+FString UPortalisCharacterSelectSubsystem::LastMap(FName CharId)
+{
+	FString Saved, Map;
+	FTransform Xf;
+	GConfig->GetString(*PortalisCharacters::SectionOf(CharId), TEXT("Ort"), Saved, GGameUserSettingsIni);
+	return ParseLocation(Saved, Map, Xf) ? Map : FString();
+}
+
 void UPortalisCharacterSelectSubsystem::Play(FName Id)
 {
 	const FPortalisCharacterDef* Def = PortalisCharacters::All().FindByPredicate([Id](const FPortalisCharacterDef& C) { return C.Id == Id; });
@@ -225,10 +317,25 @@ void UPortalisCharacterSelectSubsystem::Play(FName Id)
 	PortalisCharacters::SetActive(Id);
 	PortalisCharacters::ChosenThisSession() = true;
 	GConfig->SetString(TEXT("Portalis.Reise"), TEXT("Ankunft"), TEXT(""), GGameUserSettingsIni);
-	UE_LOG(LogPortalis, Display, TEXT("[Charaktermenü] spielen: %s → %s"), *Def->Name.ToString(), *Def->Map);
+	// Weiterspielen, wo man ausgeloggt hat – sonst in der Heimat beginnen
+	FString Map = Def->Map, Saved;
+	FTransform Xf;
+	GConfig->GetString(*PortalisCharacters::SectionOf(Id), TEXT("Ort"), Saved, GGameUserSettingsIni);
+	FString SavedMap;
+	if (ParseLocation(Saved, SavedMap, Xf) && !IsInstanceMap(SavedMap) && FPackageName::DoesPackageExist(TEXT("/Game/Portalis/Maps/") + SavedMap))
+	{
+		Map = SavedMap;
+		RestoreAt = Xf;
+		bRestorePending = true;
+	}
+	else
+	{
+		bRestorePending = false;
+	}
+	UE_LOG(LogPortalis, Display, TEXT("[Charaktermenü] spielen: %s → %s%s"), *Def->Name.ToString(), *Map, bRestorePending ? TEXT(" (letzter Ort)") : TEXT(" (Heimat)"));
 	Hide();
 	// Immer neu laden: Figur, Fähigkeiten und Fortschritt gehören zum Charakter
-	UGameplayStatics::OpenLevel(GetWorld(), FName(*Def->Map));
+	UGameplayStatics::OpenLevel(GetWorld(), FName(*Map));
 }
 
 void UPortalisCharacterSelectSubsystem::Rebuild()
@@ -308,7 +415,7 @@ TSharedRef<SWidget> UPortalisCharacterSelectSubsystem::BuildSelect()
 						+ SVerticalBox::Slot().AutoHeight()
 						[ Label(FText::Format(LOCTEXT("Zeile", "Stufe {0}  ·  {1}  ·  {2}"), FText::AsNumber(PortalisCharacters::LevelOf(Id)), C.ClassName, C.People), 11, C.Color, false) ]
 						+ SVerticalBox::Slot().AutoHeight()
-						[ Label(C.bPlayable ? C.Home : C.NotYet, 10, Dim, false) ]
+						[ Label(!C.bPlayable ? C.NotYet : (LastMap(C.Id).IsEmpty() ? C.Home : FText::Format(LOCTEXT("ZuletztIn", "Zuletzt in: {0}"), FText::FromString(LastMap(C.Id)))), 10, Dim, false) ]
 					]
 				]
 			]

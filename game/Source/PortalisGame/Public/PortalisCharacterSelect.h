@@ -29,6 +29,16 @@ public:
 	void Show(bool bCreatePage = false);
 	void Play(FName Id);
 	void Hide();
+	/**
+	 * Weiterspielen, wo man ausgeloggt hat (Thomas, 01.12.): Der Ort des aktiven Charakters wird alle 5 s und beim
+	 * Kartenwechsel/Beenden gespeichert ([Portalis.Char.<id>] Ort=Karte|x|y|z|Blickrichtung). „Spielen“ lädt diese Karte
+	 * und stellt die Figur dorthin. In Instanzen (Kalte Kammer) wird nicht gespeichert – man kommt am letzten Ort draußen heraus.
+	 */
+	void SaveLocation();
+	/** Esc-Menü „Ausloggen“: Ort speichern, Charakterauswahl zeigen. */
+	void Logout();
+	/** Zuletzt gespeicherte Karte eines Charakters (leer = noch nie gespielt). */
+	static FString LastMap(FName CharId);
 
 private:
 	enum class EPage : uint8 { Select, Create };
@@ -47,6 +57,10 @@ private:
 	EPage Current = EPage::Select;
 	FName Selected;
 	bool bConfirmDelete = false;
+	double NextSave = 0.0;
+	double PawnSeenAt = -1.0;
+	static bool bRestorePending;
+	static FTransform RestoreAt;
 
 	// Charakter erstellen
 	FName NewPeople;

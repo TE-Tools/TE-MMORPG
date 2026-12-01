@@ -78,6 +78,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-18 | **Erste Instanz „Die Kalte Kammer“** (Wunsch Thomas, 30.11. nachts: „gerne auch schon die erste Instanz bauen“) – eigene Karte, Eingang an der Eingeschlossenen Pforte, Kammerfrost, Endgegner Der Eingefrorene | fertig – PC2 (e6cac04) |
 | P2-26 | **Quaternius-Tiere** (CC0, Thomas 01.12.: „weiter mit Quaternius Tiere“) – laden, einbinden, Puppen ersetzen | fertig – PC2 (siehe Rückmeldung) |
 | P2-30 | **Moderne, bunte Symbole** (Thomas: „UI bunter, modernere Icons, hellere Farben, nicht schwarz“) – Fähigkeiten, Gegenstände, Mikroleiste, nach `docs/planung/UI-STIL.md` | offen – **als Nächstes nach den Tests** |
+| T-7 | **Ausloggen und am letzten Ort weiterspielen** | offen – mit T-5/T-6 |
 | T-6 | **Heller, bunter Stil der Oberfläche** (UI-STIL.md) | offen – mit T-5 |
 | T-5 | **Skillungen statt Klassen in Erstellung und Auswahl** (siehe „Zum Testen“) | offen – nach T-4 |
 | T-4 | **Händler und Geld testen** (siehe „Zum Testen“) | offen – nach T-3 |
@@ -570,6 +571,22 @@ Erwartet:
 - **Mikroleiste** zeigt deine Symbole aus `game/Content/Slate/Mikroleiste/<charakter|taschen|questlog|fuehrer|karte|menue>.png`, sobald es sie gibt (P2-30).
 
 **Testen:** Falkenrast Tour `29+30+31+32+35` und Glutkessel `G0+GK`, Bilder unter `docs/bilder/test-t6-*.jpg`. Bitte ehrlich sagen, wo es **zu hell** wird oder Text schlecht lesbar ist, besonders vor hellem Himmel oder Schnee. Dann passe ich die Deckkraft an.
+
+### T-7 Ausloggen und weiterspielen (Thomas, 01.12.: „wo man ausloggt, soll man wieder einloggen können“)
+**Neu (PC 1, `PortalisCharacterSelect.cpp`):**
+- Der Ort des aktiven Charakters wird **alle 5 s** und beim Kartenwechsel oder Beenden gespeichert. Ini: `Ort=Karte|x|y|z|Blick` im Abschnitt des Charakters.
+- **„Spielen“** lädt diese Karte und stellt die Figur **1,5 s nach dem Laden** dorthin. Die Verzögerung braucht es, damit deine Gebietsfiguren noch am Kartenstart aufgestellt werden (`PortalisZoneSpawns` nimmt den ersten Spielerort als Start).
+- In **Instanzen** (Kalte Kammer) wird nicht gespeichert, man kommt am letzten Ort draußen heraus.
+- Gibt es die gespeicherte Karte nicht mehr, beginnt der Charakter in der Heimat. Das passt zu deinem Umbenennen Frostkamm → Windkamm (P2-29): Wer im Frostkamm ausgeloggt hat, startet dann in Velmhir.
+- **Esc-Menü:** neuer Knopf **„Ausloggen“**. Er speichert und zeigt die Charakterauswahl. In der Liste steht jetzt „Zuletzt in: <Karte>“.
+- Bei Touren (`-PortalisTour`) wird nie gespeichert.
+
+**Testen (von Hand oder per Konsole):**
+1. Mit `-PortalisOhneAuswahl` starten, `portalis.Teleport 300 300`, 6 s warten, Spiel beenden.
+2. Neu starten mit Charakterauswahl, „Spielen“: Die Figur steht wieder bei (300, 300).
+3. Ausloggen über Esc, anderen Charakter wählen, zurück: jeder an seinem Ort.
+
+**Später (Server):** Dasselbe macht das Backend über `characters.zone` und die Position (gibt es schon im Datenmodell).
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
