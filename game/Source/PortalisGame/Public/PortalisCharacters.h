@@ -3,33 +3,75 @@
 #include "CoreMinimal.h"
 
 /**
- * Die Spielfiguren zur Auswahl beim Start (Thomas, 30.11.): je Element ein Charakter, Start im eigenen Startgebiet.
- *   Erde  – Mensch,   Krieger (Felsklinge, Nahkampf)      → Falkenrast
- *   Feuer – Ezhari,   Glutrufer (Fernkampf)               → Glutkessel
- *   Luft  – Aeren (Kennung rhimen), Sturmklinge (Nahkampf) → Windkamm (bisher Frostkamm), E51
- *   Natur – Velthari, Wurzelheiler (Heiler)    [vorbereitet, Welt baut PC 2]
- *   Wasser – Nerai,   Gezeitenwächterin (Verteidigerin) → Gezeitenbucht [vorbereitet, E52]
- * Fortschritt (Stufe, EP, Leiste, Figur) liegt je Charakter in GameUserSettings.ini [Portalis.Char.<id>].
+ * Völker, Klassen und die Charaktere des Spielers (Thomas, 01.12.: „Menü nach Login mit Charakter erstellen und Charakterauswahl“).
+ *
+ * Völker (E31, E51, E52): Erde – Mensch (Falkenrast), Feuer – Ezhari (Glutkessel), Luft – Aeren (Kennung rhimen, Windkamm/Frostkamm),
+ * Natur – Velthari (Grünschleier), Wasser – Nerai (Gezeitenbucht, vorbereitet).
+ * Klassen: jedes Volk hat seine Hauptklasse; Krieger kann jedes Volk spielen (E40). Weitere Rollen je Volk folgen (E47).
+ *
+ * Charaktere sind Prototyp-Daten auf diesem Rechner (wie Stufe/EP): GameUserSettings.ini
+ *   [Portalis.Konto] Charaktere=<id>,<id>,…      Reihenfolge der Liste
+ *   [Portalis.Char.<id>] Name („Vorname Nachname“), Vorname, Nachname, Volk, Klasse, Figur, Weiblich, Stufe, EP, Leiste1, Inventar …
+ * Regeln wie im Backend (backend/src/modules/characters): höchstens 10 Charaktere; Vor- und Nachname je 2–16 Buchstaben,
+ * großer Anfangsbuchstabe, ganzer Name nicht doppelt (Backend auf Vor-/Nachname umstellen: P2-25). Später ersetzt die Server-Liste (GET/POST/DELETE /characters) diese Datei.
  */
+struct FPortalisPeopleDef
+{
+	FName Id;
+	FText Name;          // „Mensch von Aldren“
+	FText Element;
+	FText Description;
+	FText Home;          // „Falkenrast“
+	FString Map;         // Startgebiet (Kartenname)
+	FString Image;       // Content/Slate/Portal/<Image>.jpg
+	FLinearColor Color;
+	bool bPlayable = false;
+	FText NotYet;
+	TArray<FName> Classes;   // erste = Hauptklasse
+	TArray<FString> NamesFemale, NamesMale;   // Vornamen für „Zufälliger Name“
+	TArray<FString> Surnames;                 // Nachnamen
+};
+
+struct FPortalisClassDef
+{
+	FName Id;
+	FText NameFemale, NameMale;
+	FText Role;
+	FText Description;
+	bool bPlayable = true;
+};
+
+/** Ein Charakter des Spielers (Volk + Klasse + gespeicherte Angaben). */
 struct FPortalisCharacterDef
 {
 	FName Id;
 	FText Name;
-	FText People;       // Volk
+	FName PeopleId;
+	FText People;
 	FText Element;
-	FText ClassName;    // z. B. „Krieger – Felsklinge“
-	FText Role;         // Nahkampf / Fernkampf / Heiler
-	FName ClassId;      // krieger | glutrufer | frostklinge | wurzelheiler
-	FString Map;        // Startgebiet (Kartenname)
-	FString Figure;     // portalis.Figur-Name (Echo, Ezhari …)
-	FString Image;      // Kartenbild aus Content/Slate/Portal/<Image>.jpg
+	FText ClassName;    // z. B. „Kriegerin“
+	FText Role;
+	FName ClassId;      // krieger | glutrufer | frostklinge | wurzelheiler | gezeitenwaechter
+	FString Map;
+	FText Home;
+	FString Figure;     // Echo, Quinn, Twinblast, Kellan (Ezhari: Feuerhaut kommt vom Volk)
+	bool bFemale = true;
+	FString Image;
 	FLinearColor Color;
 	bool bPlayable = false;
-	FText NotYet;       // Hinweis, solange nicht spielbar
+	FText NotYet;
 };
 
 namespace PortalisCharacters
 {
+	constexpr int32 MaxCharacters = 10;
+
+	PORTALISGAME_API const TArray<FPortalisPeopleDef>& Peoples();
+	PORTALISGAME_API const TArray<FPortalisClassDef>& Classes();
+	PORTALISGAME_API const FPortalisPeopleDef* FindPeople(FName Id);
+	PORTALISGAME_API const FPortalisClassDef* FindClass(FName Id);
+
+	/** Alle Charaktere des Spielers (neu gelesen nach Erstellen/Löschen). */
 	PORTALISGAME_API const TArray<FPortalisCharacterDef>& All();
 	PORTALISGAME_API const FPortalisCharacterDef& Active();
 	PORTALISGAME_API void SetActive(FName Id);
@@ -37,6 +79,16 @@ namespace PortalisCharacters
 	PORTALISGAME_API FString Section();
 	PORTALISGAME_API FString SectionOf(FName Id);
 	PORTALISGAME_API int32 LevelOf(FName Id);
+
+	/** Leerer Text = Vor- und Nachname sind erlaubt, sonst der Grund (Thomas, 01.12.: Vor- und Nachname). */
+	PORTALISGAME_API FText ValidateName(const FString& First, const FString& Last);
+	/** Legt einen Charakter an; Rückgabe NAME_None bei Fehler (OutError gefüllt). Name = „Vorname Nachname“. */
+	PORTALISGAME_API FName Create(const FString& First, const FString& Last, FName People, FName Class, const FString& Figure, bool bFemale, FText& OutError);
+	/** Löscht Charakter und Fortschritt (nur nach Rückfrage im Menü). */
+	PORTALISGAME_API void Delete(FName Id);
+	PORTALISGAME_API FString RandomFirstName(FName People, bool bFemale);
+	PORTALISGAME_API FString RandomSurname(FName People);
+
 	/** Auswahl wurde in diesem Programmlauf schon getroffen (nach dem Laden der Startkarte nicht noch einmal fragen). */
 	PORTALISGAME_API bool& ChosenThisSession();
 }

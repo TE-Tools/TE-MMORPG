@@ -83,6 +83,7 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		// Feuer-Startgebiet: Start auf Asharra (10, −20 m); Versätze relativ dazu
 		Shots = {
 			{TEXT("G0_charakterwahl"), FVector::ZeroVector, FRotator::ZeroRotator, false, 14.0f},
+			{TEXT("GK_charakter_erstellen"), FVector::ZeroVector, FRotator::ZeroRotator, false, 14.0f},
 			{TEXT("G1_spielerkamera"), FVector::ZeroVector, FRotator::ZeroRotator, false, 14.0f},
 			{TEXT("G2_hinter_dem_spieler"), FVector(-450, 0, 180), FRotator::ZeroRotator, true, 14.0f},
 			{TEXT("G3_asharra_von_oben"), FVector(-14000, 14000, 9000), FRotator::ZeroRotator, true, 14.0f},
@@ -240,6 +241,10 @@ void UPortalisTourSubsystem::BeginShot()
 	if (Shot.Name.StartsWith(TEXT("28_")))
 	{
 		GEngine->Exec(World, TEXT("portalis.TorTest Frostkamm"));      // Tor öffnen und wirklich hindurchgehen
+	}
+	if (Shot.Name.StartsWith(TEXT("GK_")))
+	{
+		GEngine->Exec(World, TEXT("portalis.Charakterwahl erstellen"));   // Seite „Neuen Charakter erstellen“
 	}
 	if (Shot.Name.StartsWith(TEXT("G0_")) || Shot.Name.StartsWith(TEXT("G1_")))
 	{
@@ -471,7 +476,7 @@ bool UPortalisTourSubsystem::Tick(float DeltaSeconds)
 		if (PhaseTime > PositionSeconds)
 		{
 			const FString File = FPaths::ProjectSavedDir() / TEXT("Rundgang/Screenshots") / (Shots[ShotIndex].Name + TEXT(".png"));
-			FScreenshotRequest::RequestScreenshot(File, Shots[ShotIndex].Name.StartsWith(TEXT("17_")) || Shots[ShotIndex].Name.StartsWith(TEXT("G8_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GA_")) || Shots[ShotIndex].Name.StartsWith(TEXT("G0_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GD_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GE_")) || Shots[ShotIndex].Name.StartsWith(TEXT("19_")) || Shots[ShotIndex].Name.StartsWith(TEXT("20_"))
+			FScreenshotRequest::RequestScreenshot(File, Shots[ShotIndex].Name.StartsWith(TEXT("17_")) || Shots[ShotIndex].Name.StartsWith(TEXT("G8_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GA_")) || Shots[ShotIndex].Name.StartsWith(TEXT("G0_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GK_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GD_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GE_")) || Shots[ShotIndex].Name.StartsWith(TEXT("19_")) || Shots[ShotIndex].Name.StartsWith(TEXT("20_"))
 				|| Shots[ShotIndex].Name.StartsWith(TEXT("23_")) || Shots[ShotIndex].Name.StartsWith(TEXT("24_")) || Shots[ShotIndex].Name.StartsWith(TEXT("25_")) || Shots[ShotIndex].Name.StartsWith(TEXT("26_")) || Shots[ShotIndex].Name.StartsWith(TEXT("27_")) || Shots[ShotIndex].Name.StartsWith(TEXT("29_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GI_")), false);
 			Report(FString::Printf(TEXT("Screenshot %s"), *File));
 			if (Shots[ShotIndex].Name.StartsWith(TEXT("18_")))

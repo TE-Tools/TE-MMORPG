@@ -44,7 +44,7 @@ void UPortalisCombatSubsystem::UpdateHazards(APawn* Pawn, float DeltaTime)
 		return;
 	}
 	HazardNextTick = T + LavaTickSeconds;
-	const bool bEzhari = PortalisCharacters::Active().Id == FName(TEXT("ezhari"));
+	const bool bEzhari = PortalisCharacters::Active().PeopleId == FName(TEXT("ezhari"));
 	const float Damage = FMath::Max(1.f, P->MaxHealth * LavaDamageShare * (bEzhari ? 0.5f : 1.f));
 	P->ApplyDamage(Damage);
 	if (T - HazardWarnedAt > 4.0)

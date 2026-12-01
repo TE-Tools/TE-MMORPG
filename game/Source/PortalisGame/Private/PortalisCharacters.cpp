@@ -1,82 +1,248 @@
 #include "PortalisCharacters.h"
 
 #include "Misc/ConfigCacheIni.h"
+#include "Misc/DateTime.h"
 
 #define LOCTEXT_NAMESPACE "PortalisCharacters"
 
+namespace
+{
+	const TCHAR* AccountSection = TEXT("Portalis.Konto");
+
+	FPortalisPeopleDef People(const TCHAR* Id, FText Name, FText Element, FText Home, const TCHAR* Map, const TCHAR* Image, FLinearColor Color,
+		bool bPlayable, FText Description, TArray<FName> Classes, TArray<FString> Female, TArray<FString> Male, TArray<FString> Surnames, FText NotYet = FText())
+	{
+		FPortalisPeopleDef P;
+		P.Id = Id; P.Name = Name; P.Element = Element; P.Home = Home; P.Map = Map; P.Image = Image; P.Color = Color;
+		P.bPlayable = bPlayable; P.Description = Description; P.Classes = MoveTemp(Classes);
+		P.NamesFemale = MoveTemp(Female); P.NamesMale = MoveTemp(Male); P.Surnames = MoveTemp(Surnames); P.NotYet = NotYet;
+		return P;
+	}
+
+	FPortalisClassDef Class(const TCHAR* Id, FText Female, FText Male, FText Role, FText Description, bool bPlayable = true)
+	{
+		FPortalisClassDef C;
+		C.Id = Id; C.NameFemale = Female; C.NameMale = Male; C.Role = Role; C.Description = Description; C.bPlayable = bPlayable;
+		return C;
+	}
+
+	TArray<FPortalisCharacterDef>& Cache()
+	{
+		static TArray<FPortalisCharacterDef> List;
+		return List;
+	}
+	bool& CacheValid()
+	{
+		static bool bValid = false;
+		return bValid;
+	}
+
+	TArray<FString> IdList()
+	{
+		FString Saved;
+		TArray<FString> Ids;
+		if (GConfig->GetString(AccountSection, TEXT("Charaktere"), Saved, GGameUserSettingsIni))
+		{
+			Saved.ParseIntoArray(Ids, TEXT(","));
+		}
+		return Ids;
+	}
+
+	void SaveIdList(const TArray<FString>& Ids)
+	{
+		GConfig->SetString(AccountSection, TEXT("Charaktere"), *FString::Join(Ids, TEXT(",")), GGameUserSettingsIni);
+		GConfig->Flush(false, GGameUserSettingsIni);
+		CacheValid() = false;
+	}
+
+	void SetIfMissing(const FString& Section, const TCHAR* Key, const FString& Value)
+	{
+		FString Old;
+		if (!GConfig->GetString(*Section, Key, Old, GGameUserSettingsIni) || Old.IsEmpty())
+		{
+			GConfig->SetString(*Section, Key, *Value, GGameUserSettingsIni);
+		}
+	}
+
+	/** Erster Start mit dem neuen Menü: die vier bisherigen festen Charaktere (mit ihrem Fortschritt) übernehmen.
+	 *  Seit Vor- und Nachname (Thomas, 01.12.) bekommen sie auch einen Nachnamen. */
+	void MigrateOnce()
+	{
+		struct FOld { const TCHAR* Id; const TCHAR* First; const TCHAR* Last; const TCHAR* Class; const TCHAR* Figure; };
+		const FOld Old[] = {
+			{TEXT("mensch"), TEXT("Ilka"), TEXT("Falkner"), TEXT("krieger"), TEXT("Echo")},
+			{TEXT("ezhari"), TEXT("Zerah"), TEXT("Aschenglut"), TEXT("glutrufer"), TEXT("Quinn")},
+			{TEXT("rhimen"), TEXT("Rhuna"), TEXT("Windfeder"), TEXT("frostklinge"), TEXT("Quinn")},
+			{TEXT("velthari"), TEXT("Lyth"), TEXT("Blattgrund"), TEXT("wurzelheiler"), TEXT("Quinn")},
+		};
+		FString Dummy;
+		if (GConfig->GetString(AccountSection, TEXT("Charaktere"), Dummy, GGameUserSettingsIni))
+		{
+			// Liste gibt es schon: alten Charakteren ohne Nachnamen einen geben
+			for (const FOld& O : Old)
+			{
+				const FString S = PortalisCharacters::SectionOf(O.Id);
+				FString First, Last;
+				if (Dummy.Contains(O.Id) && !GConfig->GetString(*S, TEXT("Nachname"), Last, GGameUserSettingsIni)
+					&& GConfig->GetString(*S, TEXT("Name"), First, GGameUserSettingsIni) && !First.Contains(TEXT(" ")))
+				{
+					GConfig->SetString(*S, TEXT("Vorname"), *First, GGameUserSettingsIni);
+					GConfig->SetString(*S, TEXT("Nachname"), O.Last, GGameUserSettingsIni);
+					GConfig->SetString(*S, TEXT("Name"), *(First + TEXT(" ") + O.Last), GGameUserSettingsIni);
+				}
+			}
+			return;
+		}
+		TArray<FString> Ids;
+		for (const FOld& O : Old)
+		{
+			const FString S = PortalisCharacters::SectionOf(O.Id);
+			SetIfMissing(S, TEXT("Name"), FString(O.First) + TEXT(" ") + O.Last);
+			SetIfMissing(S, TEXT("Vorname"), O.First);
+			SetIfMissing(S, TEXT("Nachname"), O.Last);
+			SetIfMissing(S, TEXT("Volk"), O.Id);
+			SetIfMissing(S, TEXT("Klasse"), O.Class);
+			SetIfMissing(S, TEXT("Figur"), O.Figure);
+			SetIfMissing(S, TEXT("Weiblich"), TEXT("True"));
+			Ids.Add(O.Id);
+		}
+		SaveIdList(Ids);
+	}
+
+	FPortalisCharacterDef MakeDef(FName Id, const FString& Name, const FPortalisPeopleDef& P, const FPortalisClassDef& C, const FString& Figure, bool bFemale)
+	{
+		FPortalisCharacterDef D;
+		D.Id = Id;
+		D.Name = FText::FromString(Name);
+		D.PeopleId = P.Id;
+		D.People = P.Name;
+		D.Element = P.Element;
+		D.ClassId = C.Id;
+		D.ClassName = bFemale ? C.NameFemale : C.NameMale;
+		D.Role = C.Role;
+		D.Map = P.Map;
+		D.Home = P.Home;
+		D.Figure = Figure;
+		D.bFemale = bFemale;
+		D.Image = P.Image;
+		D.Color = P.Color;
+		D.bPlayable = P.bPlayable && C.bPlayable;
+		D.NotYet = P.bPlayable ? LOCTEXT("KlasseBald", "Diese Klasse ist noch in Arbeit") : P.NotYet;
+		return D;
+	}
+}
+
 namespace PortalisCharacters
 {
+	const TArray<FPortalisPeopleDef>& Peoples()
+	{
+		static const TArray<FPortalisPeopleDef> List = {
+			People(TEXT("mensch"), LOCTEXT("Mensch", "Mensch von Aldren"), LOCTEXT("Erde", "Erde"), LOCTEXT("HeimMensch", "Falkenrast"),
+				TEXT("Falkenrast"), TEXT("falkenrast"), FLinearColor(0.72f, 0.55f, 0.28f), true,
+				LOCTEXT("DescMensch", "Ausdauernd und erfinderisch. Ihre Rüstungen tragen Stein, Holz und Runen der Erde."),
+				{ TEXT("krieger") }, { TEXT("Ilka"), TEXT("Maren"), TEXT("Hedda"), TEXT("Liesel"), TEXT("Brida") }, { TEXT("Halvard"), TEXT("Jorik"), TEXT("Rudger"), TEXT("Bastian"), TEXT("Tobin") },
+				{ TEXT("Falkner"), TEXT("Rebholz"), TEXT("Hallmann"), TEXT("Steinbach"), TEXT("Grauhut"), TEXT("Brückner"), TEXT("Esch"), TEXT("Ried"), TEXT("Holm"), TEXT("Fenn") }),
+			People(TEXT("ezhari"), LOCTEXT("Ezhari", "Ezhari"), LOCTEXT("Feuer", "Feuer"), LOCTEXT("HeimEzhari", "Asharra im Glutkessel"),
+				TEXT("Glutkessel"), TEXT("glutkessel"), FLinearColor(1.f, 0.42f, 0.1f), true,
+				LOCTEXT("DescEzhari", "Glut unter einer Haut aus Asche. Leidenschaftlich, stolz und unbeugsam."),
+				{ TEXT("glutrufer"), TEXT("krieger") }, { TEXT("Zerah"), TEXT("Ishka"), TEXT("Kessa"), TEXT("Sela"), TEXT("Oyun") }, { TEXT("Bakhar"), TEXT("Kesh"), TEXT("Tavor"), TEXT("Qorin"), TEXT("Mirun") },
+				{ TEXT("Aschenglut"), TEXT("Glutfaden"), TEXT("Aschenhand"), TEXT("Rußwind"), TEXT("Kesselglut"), TEXT("Funkenschlag"), TEXT("Lavaschritt"), TEXT("Salzfeuer") }),
+			People(TEXT("rhimen"), LOCTEXT("Aeren", "Aeren"), LOCTEXT("Luft", "Luft"), LOCTEXT("HeimAeren", "Velmhir im Windkamm"),
+				TEXT("Frostkamm"), TEXT("frostkamm"), FLinearColor(0.62f, 0.86f, 0.9f), true,
+				LOCTEXT("DescAeren", "Leicht, frei und neugierig. Sie bauen Brücken zwischen den Gipfeln und lesen das Wetter."),
+				{ TEXT("frostklinge"), TEXT("krieger") }, { TEXT("Rhuna"), TEXT("Ylva"), TEXT("Neyla"), TEXT("Silja"), TEXT("Aelis") }, { TEXT("Torvik"), TEXT("Brann"), TEXT("Joren"), TEXT("Halvi"), TEXT("Eskil") },
+				{ TEXT("Windfeder"), TEXT("Wolkengang"), TEXT("Sturmmähne"), TEXT("Himmelsgrat"), TEXT("Böenruf"), TEXT("Lautwind"), TEXT("Hochflug"), TEXT("Wolkenreiter") }),
+			People(TEXT("velthari"), LOCTEXT("Velthari", "Velthari"), LOCTEXT("Natur", "Natur"), LOCTEXT("HeimVelthari", "Lethwyn im Grünschleier"),
+				TEXT("Gruenschleier"), TEXT("gruenschleier"), FLinearColor(0.45f, 0.85f, 0.35f), true,
+				LOCTEXT("DescVelthari", "Rinde, Ranken und Blätter. Sie leben in Baumhäusern und hören, was der Wald erzählt."),
+				{ TEXT("wurzelheiler"), TEXT("krieger") }, { TEXT("Lyth"), TEXT("Aelin"), TEXT("Lisan"), TEXT("Faela"), TEXT("Sirwen") }, { TEXT("Tahren"), TEXT("Kerron"), TEXT("Orinth"), TEXT("Lioren"), TEXT("Saevin") },
+				{ TEXT("Blattgrund"), TEXT("Moosweg"), TEXT("Rankengang"), TEXT("Silberrinde"), TEXT("Wurzelruf"), TEXT("Tauwind"), TEXT("Farnlicht"), TEXT("Hainhüter") }),
+			People(TEXT("nerai"), LOCTEXT("Nerai", "Nerai"), LOCTEXT("Wasser", "Wasser"), LOCTEXT("HeimNerai", "Maelis in der Gezeitenbucht"),
+				TEXT("Gezeitenbucht"), TEXT("gezeitenbucht"), FLinearColor(0.2f, 0.55f, 0.95f), false,
+				LOCTEXT("DescNerai", "Blaue Haut, Flossenkamm und Schuppen. Sie reiten die Wellen und hüten die Küsten."),
+				{ TEXT("gezeitenwaechter"), TEXT("krieger") }, { TEXT("Maren"), TEXT("Nerys"), TEXT("Thalia"), TEXT("Ondra"), TEXT("Coralie") }, { TEXT("Kai"), TEXT("Thaleon"), TEXT("Morven"), TEXT("Ruan"), TEXT("Daelin") },
+				{ TEXT("Wellenlied"), TEXT("Gischtfeder"), TEXT("Tiefenruf"), TEXT("Muschelglanz"), TEXT("Flutwind"), TEXT("Korallgrund"), TEXT("Perlmutt"), TEXT("Gezeitensang") },
+				LOCTEXT("WasserBald", "In Vorbereitung – die Gezeitenbucht wird gerade gebaut")),
+		};
+		return List;
+	}
+
+	const TArray<FPortalisClassDef>& Classes()
+	{
+		static const TArray<FPortalisClassDef> List = {
+			Class(TEXT("krieger"), LOCTEXT("KriegerinF", "Kriegerin"), LOCTEXT("KriegerM", "Krieger"), LOCTEXT("Nahkampf", "Nahkampf"),
+				LOCTEXT("DescKrieger", "Kämpft mit Schwert und Schild in vorderster Reihe. Baut im Kampf Wut auf und stürmt auf Gegner zu.")),
+			Class(TEXT("glutrufer"), LOCTEXT("GlutruferinF", "Glutruferin"), LOCTEXT("GlutruferM", "Glutrufer"), LOCTEXT("Fernkampf", "Fernkampf"),
+				LOCTEXT("DescGlutrufer", "Schleudert Feuer aus der Ferne. Sammelt Funken und entlädt sie im Strahl des Urteils.")),
+			Class(TEXT("frostklinge"), LOCTEXT("SturmklingeF", "Sturmklinge"), LOCTEXT("SturmklingeM", "Sturmklinge"), LOCTEXT("NahkampfS", "Nahkampf"),
+				LOCTEXT("DescSturm", "Schnell und beweglich, mit Windstößen, die Gegner zurückwerfen. (Eigene Fähigkeiten in Arbeit)")),
+			Class(TEXT("wurzelheiler"), LOCTEXT("WurzelheilerinF", "Wurzelheilerin"), LOCTEXT("WurzelheilerM", "Wurzelheiler"), LOCTEXT("Heiler", "Heiler"),
+				LOCTEXT("DescWurzel", "Heilt Verbündete mit der Kraft der Wurzeln und schützt sie mit Rindenhaut. (Eigene Fähigkeiten in Arbeit)")),
+			Class(TEXT("gezeitenwaechter"), LOCTEXT("GezeitenF", "Gezeitenwächterin"), LOCTEXT("GezeitenM", "Gezeitenwächter"), LOCTEXT("Tank", "Verteidiger"),
+				LOCTEXT("DescGezeiten", "Hält mit Dreizack und Wasserschild die Gegner von der Gruppe fern."), false),
+		};
+		return List;
+	}
+
+	const FPortalisPeopleDef* FindPeople(FName Id)
+	{
+		return Peoples().FindByPredicate([Id](const FPortalisPeopleDef& P) { return P.Id == Id; });
+	}
+
+	const FPortalisClassDef* FindClass(FName Id)
+	{
+		return Classes().FindByPredicate([Id](const FPortalisClassDef& C) { return C.Id == Id; });
+	}
+
 	const TArray<FPortalisCharacterDef>& All()
 	{
-		static const TArray<FPortalisCharacterDef> List = []()
+		TArray<FPortalisCharacterDef>& List = Cache();
+		if (CacheValid())
 		{
-			TArray<FPortalisCharacterDef> L;
+			return List;
+		}
+		MigrateOnce();
+		List.Reset();
+		for (const FString& IdStr : IdList())
+		{
+			const FString S = SectionOf(FName(*IdStr));
+			FString Name, PeopleId, ClassId, Figure = TEXT("Echo");
+			bool bFemale = true;
+			GConfig->GetString(*S, TEXT("Name"), Name, GGameUserSettingsIni);
+			GConfig->GetString(*S, TEXT("Volk"), PeopleId, GGameUserSettingsIni);
+			GConfig->GetString(*S, TEXT("Klasse"), ClassId, GGameUserSettingsIni);
+			GConfig->GetString(*S, TEXT("Figur"), Figure, GGameUserSettingsIni);
+			GConfig->GetBool(*S, TEXT("Weiblich"), bFemale, GGameUserSettingsIni);
+			const FPortalisPeopleDef* P = FindPeople(FName(*PeopleId));
+			const FPortalisClassDef* C = FindClass(FName(*ClassId));
+			if (P && C && !Name.IsEmpty())
 			{
-				FPortalisCharacterDef C;
-				C.Id = TEXT("mensch"); C.Name = LOCTEXT("NameMensch", "Ilka");
-				C.People = LOCTEXT("Mensch", "Mensch von Aldren"); C.Element = LOCTEXT("Erde", "Erde");
-				C.ClassName = LOCTEXT("Krieger", "Kriegerin – Felsklinge"); C.Role = LOCTEXT("Nahkampf", "Nahkampf");
-				C.ClassId = TEXT("krieger"); C.Map = TEXT("Falkenrast"); C.Figure = TEXT("Echo"); C.Image = TEXT("falkenrast");
-				C.Color = FLinearColor(0.72f, 0.55f, 0.28f); C.bPlayable = true;
-				L.Add(C);
+				List.Add(MakeDef(FName(*IdStr), Name, *P, *C, Figure, bFemale));
 			}
-			{
-				FPortalisCharacterDef C;
-				C.Id = TEXT("ezhari"); C.Name = LOCTEXT("NameEzhari", "Zerah");
-				C.People = LOCTEXT("Ezhari", "Ezhari"); C.Element = LOCTEXT("Feuer", "Feuer");
-				C.ClassName = LOCTEXT("Glutrufer", "Glutruferin"); C.Role = LOCTEXT("Fernkampf", "Fernkampf");
-				C.ClassId = TEXT("glutrufer"); C.Map = TEXT("Glutkessel"); C.Figure = TEXT("Ezhari"); C.Image = TEXT("glutkessel");
-				C.Color = FLinearColor(1.f, 0.42f, 0.1f); C.bPlayable = true;
-				L.Add(C);
-			}
-			{
-				FPortalisCharacterDef C;
-				C.Id = TEXT("rhimen"); C.Name = LOCTEXT("NameRhimen", "Rhuna");
-				C.People = LOCTEXT("Aeren", "Aeren"); C.Element = LOCTEXT("Luft", "Luft");   // E51: Luft statt Frost (Kennung rhimen bleibt bis zur Datenumstellung)
-				C.ClassName = LOCTEXT("Sturmklinge", "Sturmklinge"); C.Role = LOCTEXT("NahkampfF", "Nahkampf");
-				C.ClassId = TEXT("frostklinge"); C.Map = TEXT("Frostkamm"); C.Figure = TEXT("Quinn"); C.Image = TEXT("frostkamm");
-				C.Color = FLinearColor(0.62f, 0.86f, 0.9f); C.bPlayable = true;   // Frostkamm steht (P2-14); bis zur Frostklinge mit Krieger-Fähigkeiten
-				C.NotYet = LOCTEXT("FrostBald", "In Vorbereitung – der Windkamm wird gerade gebaut");
-				L.Add(C);
-			}
-			{
-				FPortalisCharacterDef C;
-				C.Id = TEXT("velthari"); C.Name = LOCTEXT("NameVelthari", "Lyth");
-				C.People = LOCTEXT("Velthari", "Velthari"); C.Element = LOCTEXT("Natur", "Natur");
-				C.ClassName = LOCTEXT("Wurzelheiler", "Wurzelheilerin"); C.Role = LOCTEXT("Heiler", "Heilerin");
-				C.ClassId = TEXT("wurzelheiler"); C.Map = TEXT("Gruenschleier"); C.Figure = TEXT("Quinn"); C.Image = TEXT("gruenschleier");
-				C.Color = FLinearColor(0.45f, 0.85f, 0.35f); C.bPlayable = true;   // Grünschleier steht (P2-15); bis zur Wurzelheilerin mit Krieger-Fähigkeiten
-				C.NotYet = LOCTEXT("NaturBald", "In Vorbereitung – der Grünschleier wird gerade gebaut");
-				L.Add(C);
-			}
-			{
-				// E52: Wasser als fünftes Volk (Thomas, 01.12.) – Tank mit Dreizack und Wasserschild; Welt baut PC 2 (P2-24)
-				FPortalisCharacterDef C;
-				C.Id = TEXT("nerai"); C.Name = LOCTEXT("NameNerai", "Maren");
-				C.People = LOCTEXT("Nerai", "Nerai"); C.Element = LOCTEXT("Wasser", "Wasser");
-				C.ClassName = LOCTEXT("Gezeitenwaechter", "Gezeitenwächterin"); C.Role = LOCTEXT("Tank", "Verteidigerin");
-				C.ClassId = TEXT("gezeitenwaechter"); C.Map = TEXT("Gezeitenbucht"); C.Figure = TEXT("Quinn"); C.Image = TEXT("gezeitenbucht");
-				C.Color = FLinearColor(0.2f, 0.55f, 0.95f); C.bPlayable = false;
-				C.NotYet = LOCTEXT("WasserBald", "In Vorbereitung – die Gezeitenbucht wird gerade gebaut");
-				L.Add(C);
-			}
-			return L;
-		}();
+		}
+		CacheValid() = true;
 		return List;
 	}
 
 	const FPortalisCharacterDef& Active()
 	{
-		FString Id = TEXT("mensch");
+		FString Id;
 		GConfig->GetString(TEXT("Portalis.Spieler"), TEXT("Aktiv"), Id, GGameUserSettingsIni);
-		for (const FPortalisCharacterDef& C : All())
+		const TArray<FPortalisCharacterDef>& L = All();
+		for (const FPortalisCharacterDef& C : L)
 		{
 			if (C.Id == FName(*Id) && C.bPlayable)
 			{
 				return C;
 			}
 		}
-		return All()[0];
+		for (const FPortalisCharacterDef& C : L)
+		{
+			if (C.bPlayable) { return C; }
+		}
+		// Noch kein Charakter (alle gelöscht): neutraler Platzhalter, bis im Menü einer erstellt ist
+		static const FPortalisCharacterDef Fallback = MakeDef(TEXT("gast"), TEXT("Abenteurerin"), Peoples()[0], Classes()[0], TEXT("Echo"), true);
+		return Fallback;
 	}
 
 	void SetActive(FName Id)
@@ -113,6 +279,84 @@ namespace PortalisCharacters
 		int32 Level = 1;
 		GConfig->GetInt(*SectionOf(Id), TEXT("Stufe"), Level, GGameUserSettingsIni);
 		return Level;
+	}
+
+	/** Ein Namensteil wie im Backend: /^[A-ZÄÖÜ][a-zäöüß]{1,15}$/ */
+	FText ValidatePart(const FString& Part, const FText& What)
+	{
+		if (Part.Len() < 2) { return FText::Format(LOCTEXT("NameKurz", "Der {0} braucht mindestens 2 Buchstaben."), What); }
+		if (Part.Len() > 16) { return FText::Format(LOCTEXT("NameLang", "Der {0} darf höchstens 16 Buchstaben haben."), What); }
+		const FString Upper = TEXT("ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ");
+		const FString Lower = TEXT("abcdefghijklmnopqrstuvwxyzäöüß");
+		int32 Idx = 0;
+		if (!Upper.FindChar(Part[0], Idx)) { return FText::Format(LOCTEXT("NameGross", "Der {0} beginnt mit einem Großbuchstaben."), What); }
+		for (int32 i = 1; i < Part.Len(); ++i)
+		{
+			if (!Lower.FindChar(Part[i], Idx)) { return FText::Format(LOCTEXT("NameZeichen", "Im {0} nach dem ersten Buchstaben nur kleine Buchstaben – keine Ziffern, Leerzeichen oder Zeichen."), What); }
+		}
+		return FText::GetEmpty();
+	}
+
+	FText ValidateName(const FString& First, const FString& Last)
+	{
+		FText E = ValidatePart(First, LOCTEXT("Vorname", "Vorname"));
+		if (E.IsEmpty()) { E = ValidatePart(Last, LOCTEXT("Nachname", "Nachname")); }
+		if (!E.IsEmpty()) { return E; }
+		const FString Full = First + TEXT(" ") + Last;
+		for (const FPortalisCharacterDef& C : All())
+		{
+			if (C.Name.ToString().Equals(Full, ESearchCase::IgnoreCase)) { return LOCTEXT("NameVergeben", "Diesen Namen trägt schon einer deiner Charaktere."); }
+		}
+		return FText::GetEmpty();
+	}
+
+	FName Create(const FString& First, const FString& Last, FName PeopleId, FName ClassId, const FString& Figure, bool bFemale, FText& OutError)
+	{
+		const FPortalisPeopleDef* P = FindPeople(PeopleId);
+		const FPortalisClassDef* C = FindClass(ClassId);
+		OutError = ValidateName(First, Last);
+		if (!OutError.IsEmpty()) { return NAME_None; }
+		const FString Name = First + TEXT(" ") + Last;
+		if (!P || !C || !P->Classes.Contains(ClassId)) { OutError = LOCTEXT("KlasseFalsch", "Diese Klasse passt nicht zu diesem Volk."); return NAME_None; }
+		if (!P->bPlayable || !C->bPlayable) { OutError = LOCTEXT("NochNicht", "Dieses Volk oder diese Klasse ist noch nicht spielbar."); return NAME_None; }
+		TArray<FString> Ids = IdList();
+		if (Ids.Num() >= MaxCharacters) { OutError = LOCTEXT("ZuViele", "Du hast schon 10 Charaktere."); return NAME_None; }
+		const FString Id = FString::Printf(TEXT("c%llx"), FDateTime::UtcNow().GetTicks() / 10000);
+		const FString S = SectionOf(FName(*Id));
+		GConfig->EmptySection(*S, GGameUserSettingsIni);
+		GConfig->SetString(*S, TEXT("Name"), *Name, GGameUserSettingsIni);
+		GConfig->SetString(*S, TEXT("Vorname"), *First, GGameUserSettingsIni);
+		GConfig->SetString(*S, TEXT("Nachname"), *Last, GGameUserSettingsIni);
+		GConfig->SetString(*S, TEXT("Volk"), *PeopleId.ToString(), GGameUserSettingsIni);
+		GConfig->SetString(*S, TEXT("Klasse"), *ClassId.ToString(), GGameUserSettingsIni);
+		GConfig->SetString(*S, TEXT("Figur"), *Figure, GGameUserSettingsIni);
+		GConfig->SetBool(*S, TEXT("Weiblich"), bFemale, GGameUserSettingsIni);
+		GConfig->SetInt(*S, TEXT("Stufe"), 1, GGameUserSettingsIni);
+		GConfig->SetInt(*S, TEXT("EP"), 0, GGameUserSettingsIni);
+		Ids.Add(Id);
+		SaveIdList(Ids);
+		return FName(*Id);
+	}
+
+	void Delete(FName Id)
+	{
+		TArray<FString> Ids = IdList();
+		Ids.Remove(Id.ToString());
+		GConfig->EmptySection(*SectionOf(Id), GGameUserSettingsIni);
+		SaveIdList(Ids);
+	}
+
+	FString RandomFirstName(FName PeopleId, bool bFemale)
+	{
+		const FPortalisPeopleDef* P = FindPeople(PeopleId);
+		const TArray<FString>* Names = P ? (bFemale ? &P->NamesFemale : &P->NamesMale) : nullptr;
+		return Names && Names->Num() ? (*Names)[FMath::RandRange(0, Names->Num() - 1)] : FString();
+	}
+
+	FString RandomSurname(FName PeopleId)
+	{
+		const FPortalisPeopleDef* P = FindPeople(PeopleId);
+		return P && P->Surnames.Num() ? P->Surnames[FMath::RandRange(0, P->Surnames.Num() - 1)] : FString();
 	}
 
 	bool& ChosenThisSession()

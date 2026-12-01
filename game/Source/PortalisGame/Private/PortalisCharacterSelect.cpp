@@ -12,13 +12,17 @@
 #include "HAL/IConsoleManager.h"
 #include "ImageUtils.h"
 #include "Kismet/GameplayStatics.h"
+#include "Kismet/KismetSystemLibrary.h"
 #include "Misc/CommandLine.h"
+#include "Misc/ConfigCacheIni.h"
 #include "Misc/Paths.h"
 #include "Styling/CoreStyle.h"
 #include "Widgets/Images/SImage.h"
 #include "Widgets/Input/SButton.h"
+#include "Widgets/Input/SEditableTextBox.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SBox.h"
+#include "Widgets/Layout/SScrollBox.h"
 #include "Widgets/SBoxPanel.h"
 #include "Widgets/SOverlay.h"
 #include "Widgets/Text/STextBlock.h"
@@ -29,6 +33,15 @@ bool UPortalisCharacterSelectSubsystem::bOpen = false;
 
 namespace
 {
+	const FLinearColor Gold(0.95f, 0.8f, 0.45f);
+	const FLinearColor TextCol(0.92f, 0.88f, 0.8f);
+	const FLinearColor Dim(0.6f, 0.57f, 0.52f);
+	const FLinearColor PanelCol(0.05f, 0.045f, 0.04f, 0.94f);
+
+	// Gestalten je Geschlecht (Figuren des Game Animation Sample, portalis.Figur-Namen)
+	const TCHAR* FemaleLooks[] = { TEXT("Echo"), TEXT("Quinn") };
+	const TCHAR* MaleLooks[] = { TEXT("Twinblast"), TEXT("Kellan") };
+
 	FSlateFontInfo SelFont(int32 Size, bool bBold = true)
 	{
 		FSlateFontInfo F = FCoreStyle::GetDefaultFontStyle(bBold ? "Bold" : "Regular", Size);
@@ -44,19 +57,40 @@ namespace
 		return Keep.Last().Get();
 	}
 
-	FAutoConsoleCommandWithWorld CmdSelect(TEXT("portalis.Charakterwahl"), TEXT("Charakterauswahl öffnen/schließen"),
-		FConsoleCommandWithWorldDelegate::CreateLambda([](UWorld* World)
+	TSharedRef<SWidget> Label(const FText& Text, int32 Size, const FLinearColor& Color, bool bBold = true)
+	{
+		return SNew(STextBlock).Font(SelFont(Size, bBold)).ColorAndOpacity(Color).Text(Text).AutoWrapText(true);
+	}
+
+	UPortalisCharacterSelectSubsystem* Menu(UWorld* World)
+	{
+		return World ? World->GetSubsystem<UPortalisCharacterSelectSubsystem>() : nullptr;
+	}
+
+	FAutoConsoleCommandWithWorldAndArgs CmdSelect(TEXT("portalis.Charakterwahl"), TEXT("Charaktermenü öffnen/schließen; „portalis.Charakterwahl erstellen“ öffnet gleich das Erstellen"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
-			if (UPortalisCharacterSelectSubsystem* S = World ? World->GetSubsystem<UPortalisCharacterSelectSubsystem>() : nullptr)
+			if (UPortalisCharacterSelectSubsystem* S = Menu(World))
 			{
-				if (UPortalisCharacterSelectSubsystem::IsOpen()) { S->Hide(); } else { S->Show(); }
+				const bool bCreate = Args.Num() > 0 && Args[0].Equals(TEXT("erstellen"), ESearchCase::IgnoreCase);
+				if (UPortalisCharacterSelectSubsystem::IsOpen() && !bCreate) { S->Hide(); } else { S->Hide(); S->Show(bCreate); }
 			}
 		}));
 
-	FAutoConsoleCommandWithWorldAndArgs CmdPlay(TEXT("portalis.Spielen"), TEXT("Test: Charakter wählen und starten (mensch | ezhari)"),
+	FAutoConsoleCommandWithWorldAndArgs CmdNew(TEXT("portalis.NeuerCharakter"), TEXT("Test: Charakter anlegen – portalis.NeuerCharakter Vorname Nachname volk klasse [Frau|Mann]"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+		{
+			if (Args.Num() < 4) { return; }
+			const bool bFemale = Args.Num() < 5 || !Args[4].Equals(TEXT("Mann"), ESearchCase::IgnoreCase);
+			FText Error;
+			const FName Id = PortalisCharacters::Create(Args[0], Args[1], FName(*Args[2]), FName(*Args[3]), bFemale ? TEXT("Quinn") : TEXT("Twinblast"), bFemale, Error);
+			UE_LOG(LogPortalis, Display, TEXT("[Charaktermenü] Test-Anlage %s %s: %s"), *Args[0], *Args[1], Id.IsNone() ? *Error.ToString() : *Id.ToString());
+		}));
+
+	FAutoConsoleCommandWithWorldAndArgs CmdPlay(TEXT("portalis.Spielen"), TEXT("Test: Charakter wählen und starten (Kennung, z. B. mensch)"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
-			if (UPortalisCharacterSelectSubsystem* S = World ? World->GetSubsystem<UPortalisCharacterSelectSubsystem>() : nullptr)
+			if (UPortalisCharacterSelectSubsystem* S = Menu(World))
 			{
 				S->Play(FName(Args.Num() > 0 ? *Args[0] : TEXT("mensch")));
 			}
@@ -100,14 +134,27 @@ void UPortalisCharacterSelectSubsystem::Tick(float DeltaTime)
 	}
 }
 
-void UPortalisCharacterSelectSubsystem::Show()
+void UPortalisCharacterSelectSubsystem::Show(bool bCreatePage)
 {
 	UGameViewportClient* Viewport = GetWorld() ? GetWorld()->GetGameViewport() : nullptr;
 	if (!Viewport || Widget.IsValid())
 	{
 		return;
 	}
-	Widget = Build();
+	bConfirmDelete = false;
+	Selected = PortalisCharacters::Active().Id;
+	Current = EPage::Select;
+	if (bCreatePage || PortalisCharacters::All().Num() == 0)
+	{
+		StartCreate();
+	}
+	SAssignNew(Page, SBox);
+	Widget = SNew(SBorder)
+		.BorderImage(Box(FLinearColor(0.f, 0.f, 0.f, 0.78f), 0.f))
+		.HAlign(HAlign_Center)
+		.VAlign(VAlign_Center)
+		[ Page.ToSharedRef() ];
+	Rebuild();
 	Viewport->AddViewportWidgetContent(Widget.ToSharedRef(), 200);
 	bOpen = true;
 	APortalisMMOCamera::bSuspended = true;
@@ -115,7 +162,7 @@ void UPortalisCharacterSelectSubsystem::Show()
 	{
 		PC->SetShowMouseCursor(true);
 	}
-	UE_LOG(LogPortalis, Display, TEXT("[Charakterwahl] geöffnet (aktiv: %s)"), *PortalisCharacters::Active().Id.ToString());
+	UE_LOG(LogPortalis, Display, TEXT("[Charaktermenü] geöffnet (%d Charaktere, aktiv: %s)"), PortalisCharacters::All().Num(), *PortalisCharacters::Active().Id.ToString());
 }
 
 void UPortalisCharacterSelectSubsystem::Hide()
@@ -127,6 +174,7 @@ void UPortalisCharacterSelectSubsystem::Hide()
 			Viewport->RemoveViewportWidgetContent(Widget.ToSharedRef());
 		}
 		Widget.Reset();
+		Page.Reset();
 	}
 	if (bOpen)
 	{
@@ -145,100 +193,471 @@ void UPortalisCharacterSelectSubsystem::Play(FName Id)
 	PortalisCharacters::SetActive(Id);
 	PortalisCharacters::ChosenThisSession() = true;
 	GConfig->SetString(TEXT("Portalis.Reise"), TEXT("Ankunft"), TEXT(""), GGameUserSettingsIni);
-	UE_LOG(LogPortalis, Display, TEXT("[Charakterwahl] %s → %s"), *Def->Name.ToString(), *Def->Map);
+	UE_LOG(LogPortalis, Display, TEXT("[Charaktermenü] spielen: %s → %s"), *Def->Name.ToString(), *Def->Map);
 	Hide();
 	// Immer neu laden: Figur, Fähigkeiten und Fortschritt gehören zum Charakter
 	UGameplayStatics::OpenLevel(GetWorld(), FName(*Def->Map));
 }
 
-TSharedRef<SWidget> UPortalisCharacterSelectSubsystem::Build()
+void UPortalisCharacterSelectSubsystem::Rebuild()
+{
+	if (Page.IsValid())
+	{
+		Page->SetContent(Current == EPage::Select ? BuildSelect() : BuildCreate());
+	}
+}
+
+const FSlateBrush* UPortalisCharacterSelectSubsystem::ImageBrush(const FString& Image)
+{
+	if (TSharedPtr<FSlateBrush>* Found = Brushes.Find(Image))
+	{
+		return Found->IsValid() ? Found->Get() : nullptr;
+	}
+	TSharedPtr<FSlateBrush> Brush;
+	const FString File = FPaths::ProjectContentDir() / TEXT("Slate/Portal") / (Image + TEXT(".jpg"));
+	if (UTexture2D* Tex = FPaths::FileExists(File) ? FImageUtils::ImportFileAsTexture2D(File) : nullptr)
+	{
+		Images.Add(Tex);
+		Brush = MakeShared<FSlateBrush>();
+		Brush->SetResourceObject(Tex);
+		Brush->ImageSize = FVector2D(Tex->GetSizeX(), Tex->GetSizeY());
+	}
+	Brushes.Add(Image, Brush);
+	return Brush.Get();
+}
+
+// ---------------------------------------------------------------------------------------------
+// Charakterauswahl
+// ---------------------------------------------------------------------------------------------
+
+TSharedRef<SWidget> UPortalisCharacterSelectSubsystem::BuildSelect()
 {
 	TWeakObjectPtr<UPortalisCharacterSelectSubsystem> Weak(this);
-	const FLinearColor Gold(0.95f, 0.8f, 0.45f);
-	const FLinearColor Text(0.92f, 0.88f, 0.8f);
-	TSharedRef<SHorizontalBox> Cards = SNew(SHorizontalBox);
-	Images.Reset();
-	Brushes.Reset();
-
-	for (const FPortalisCharacterDef& C : PortalisCharacters::All())
+	const TArray<FPortalisCharacterDef>& Chars = PortalisCharacters::All();
+	const FPortalisCharacterDef* Sel = Chars.FindByPredicate([this](const FPortalisCharacterDef& C) { return C.Id == Selected; });
+	if (!Sel && Chars.Num() > 0)
 	{
-		// Bild des Startgebiets (falls vorhanden), sonst Farbfläche des Elements
-		TSharedPtr<FSlateBrush> Brush;
-		const FString File = FPaths::ProjectContentDir() / TEXT("Slate/Portal") / (C.Image + TEXT(".jpg"));
-		if (UTexture2D* Tex = FPaths::FileExists(File) ? FImageUtils::ImportFileAsTexture2D(File) : nullptr)
-		{
-			Images.Add(Tex);
-			Brush = MakeShared<FSlateBrush>();
-			Brush->SetResourceObject(Tex);
-			Brush->ImageSize = FVector2D(300, 300);
-			Brushes.Add(Brush);
-		}
-		const FName Id = C.Id;
-		const int32 Level = PortalisCharacters::LevelOf(C.Id);
-		const bool bActive = PortalisCharacters::Active().Id == C.Id;
-		TSharedRef<SWidget> Picture = Brush.IsValid()
-			? StaticCastSharedRef<SWidget>(SNew(SImage).Image(Brush.Get()).ColorAndOpacity(C.bPlayable ? FLinearColor::White : FLinearColor(0.45f, 0.45f, 0.45f)))
-			: StaticCastSharedRef<SWidget>(SNew(SBorder).BorderImage(Box(C.Color * 0.35f, 6.f)));
+		Sel = &Chars[0];
+		Selected = Sel->Id;
+	}
 
-		Cards->AddSlot().AutoWidth().Padding(8.f, 0.f)
+	// --- Liste links ---
+	TSharedRef<SScrollBox> List = SNew(SScrollBox);
+	for (const FPortalisCharacterDef& C : Chars)
+	{
+		const FName Id = C.Id;
+		const bool bSel = Sel && Sel->Id == Id;
+		List->AddSlot().Padding(0, 3)
 		[
-			SNew(SBox).WidthOverride(270.f)
+			SNew(SButton)
+			.ButtonStyle(FCoreStyle::Get(), "NoBorder")
+			.OnClicked_Lambda([Weak, Id]()
+			{
+				if (Weak.IsValid())
+				{
+					// zweiter Klick auf den schon gewählten Charakter = spielen
+					if (Weak->Selected == Id) { Weak->Play(Id); return FReply::Handled(); }
+					Weak->Selected = Id; Weak->bConfirmDelete = false; Weak->Rebuild();
+				}
+				return FReply::Handled();
+			})
 			[
 				SNew(SBorder)
-				.BorderImage(Box(FLinearColor(0.05f, 0.045f, 0.04f, 0.94f), 10.f, bActive ? Gold : C.Color * 0.7f, bActive ? 3.f : 1.5f))
-				.Padding(10.f)
+				.BorderImage(Box(bSel ? FLinearColor(0.16f, 0.12f, 0.06f, 0.95f) : FLinearColor(0.08f, 0.07f, 0.06f, 0.9f), 6.f, bSel ? Gold : C.Color * 0.6f, bSel ? 2.f : 1.f))
+				.Padding(FMargin(12, 8))
 				[
-					SNew(SVerticalBox)
-					+ SVerticalBox::Slot().AutoHeight()
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 10, 0)
+					[ SNew(SBox).WidthOverride(6.f)[ SNew(SBorder).BorderImage(Box(C.Color, 3.f)) ] ]
+					+ SHorizontalBox::Slot().FillWidth(1.f)
 					[
-						SNew(SBox).HeightOverride(220.f)
+						SNew(SVerticalBox)
+						+ SVerticalBox::Slot().AutoHeight()[ Label(C.Name, 18, bSel ? Gold : TextCol) ]
+						+ SVerticalBox::Slot().AutoHeight()
+						[ Label(FText::Format(LOCTEXT("Zeile", "Stufe {0}  ·  {1}  ·  {2}"), FText::AsNumber(PortalisCharacters::LevelOf(Id)), C.ClassName, C.People), 11, C.Color, false) ]
+						+ SVerticalBox::Slot().AutoHeight()
+						[ Label(C.bPlayable ? C.Home : C.NotYet, 10, Dim, false) ]
+					]
+				]
+			]
+		];
+	}
+	const bool bRoom = Chars.Num() < PortalisCharacters::MaxCharacters;
+
+	TSharedRef<SVerticalBox> Left = SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
+		[ Label(FText::Format(LOCTEXT("Liste", "Deine Charaktere  ({0}/{1})"), FText::AsNumber(Chars.Num()), FText::AsNumber(PortalisCharacters::MaxCharacters)), 15, Gold) ]
+		+ SVerticalBox::Slot().FillHeight(1.f)[ List ]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 10, 0, 0)
+		[
+			SNew(SButton).IsEnabled(bRoom).HAlign(HAlign_Center).ContentPadding(FMargin(10, 10))
+			.ButtonColorAndOpacity(FLinearColor(1.f, 0.78f, 0.3f))
+			.OnClicked_Lambda([Weak]() { if (Weak.IsValid()) { Weak->StartCreate(); Weak->Rebuild(); } return FReply::Handled(); })
+			[ Label(bRoom ? LOCTEXT("Neu", "+  Neuen Charakter erstellen") : LOCTEXT("Voll", "Höchstens 10 Charaktere"), 14, FLinearColor::White) ]
+		]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 6, 0, 0)
+		[
+			SNew(SButton).HAlign(HAlign_Center).ContentPadding(FMargin(10, 6))
+			.OnClicked_Lambda([Weak]() { if (Weak.IsValid()) { UKismetSystemLibrary::QuitGame(Weak.Get(), Weak->GetWorld()->GetFirstPlayerController(), EQuitPreference::Quit, false); } return FReply::Handled(); })
+			[ Label(LOCTEXT("Beenden", "Spiel beenden"), 12, TextCol, false) ]
+		];
+
+	// --- Ansicht rechts ---
+	TSharedRef<SWidget> Right = SNullWidget::NullWidget;
+	if (Sel)
+	{
+		const FName Id = Sel->Id;
+		const FSlateBrush* Img = ImageBrush(Sel->Image);
+		const FPortalisPeopleDef* P = PortalisCharacters::FindPeople(Sel->PeopleId);
+		const FPortalisClassDef* Cl = PortalisCharacters::FindClass(Sel->ClassId);
+		TSharedRef<SWidget> Picture = Img
+			? StaticCastSharedRef<SWidget>(SNew(SImage).Image(Img))
+			: StaticCastSharedRef<SWidget>(SNew(SBorder).BorderImage(Box(Sel->Color * 0.35f, 6.f)));
+		const FText Name = Sel->Name;
+		Right = SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight()
+			[
+				SNew(SBox).WidthOverride(700.f).HeightOverride(394.f)
+				[
+					SNew(SOverlay)
+					+ SOverlay::Slot()[ Picture ]
+					+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(10.f)
+					[ SNew(SBorder).BorderImage(Box(Sel->Color * 0.85f, 4.f)).Padding(FMargin(10, 3))[ Label(Sel->Element, 13, FLinearColor::Black) ] ]
+				]
+			]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 0)[ Label(Sel->Name, 32, Gold) ]
+			+ SVerticalBox::Slot().AutoHeight()
+			[ Label(FText::Format(LOCTEXT("KlasseVolk", "{0}  ·  {1}  ·  {2}  ·  Stufe {3}"), Sel->ClassName, Sel->Role, Sel->People, FText::AsNumber(PortalisCharacters::LevelOf(Id))), 15, Sel->Color) ]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 4, 0, 0)
+			[ Label(FText::Format(LOCTEXT("Heimat", "Heimat: {0}"), Sel->Home), 12, TextCol, false) ]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)
+			[ Label(P ? P->Description : FText::GetEmpty(), 12, Dim, false) ]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 2, 0, 0)
+			[ Label(Cl ? Cl->Description : FText::GetEmpty(), 12, Dim, false) ]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 16, 0, 0)
+			[
+				SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().FillWidth(1.f)
+				[
+					SNew(SButton).IsEnabled(Sel->bPlayable).HAlign(HAlign_Center).ContentPadding(FMargin(10, 12))
+					.ButtonColorAndOpacity(FLinearColor(1.5f, 1.1f, 0.35f))
+					.OnClicked_Lambda([Weak, Id]() { if (Weak.IsValid()) { Weak->Play(Id); } return FReply::Handled(); })
+					[ Label(Sel->bPlayable ? LOCTEXT("Spielen", "Spielen") : Sel->NotYet, 18, FLinearColor::White) ]
+				]
+				+ SHorizontalBox::Slot().AutoWidth().Padding(12, 0, 0, 0)
+				[
+					SNew(SButton).HAlign(HAlign_Center).VAlign(VAlign_Center).ContentPadding(FMargin(16, 12))
+					.ButtonColorAndOpacity(FLinearColor(0.35f, 0.1f, 0.08f))
+					.OnClicked_Lambda([Weak]() { if (Weak.IsValid()) { Weak->bConfirmDelete = true; Weak->Rebuild(); } return FReply::Handled(); })
+					[ Label(LOCTEXT("Loeschen", "Löschen"), 13, FLinearColor::White, false) ]
+				]
+			];
+		if (bConfirmDelete)
+		{
+			Right = SNew(SOverlay)
+				+ SOverlay::Slot()[ Right ]
+				+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
+				[
+					SNew(SBorder).BorderImage(Box(FLinearColor(0.08f, 0.03f, 0.02f, 0.97f), 10.f, FLinearColor(0.8f, 0.2f, 0.15f), 2.f)).Padding(24.f)
+					[
+						SNew(SBox).WidthOverride(460.f)
 						[
-							SNew(SOverlay)
-							+ SOverlay::Slot()[ Picture ]
-							+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(8.f)
+							SNew(SVerticalBox)
+							+ SVerticalBox::Slot().AutoHeight()[ Label(FText::Format(LOCTEXT("FrageLoeschen", "{0} wirklich löschen?"), Name), 22, Gold) ]
+							+ SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 16)
+							[ Label(LOCTEXT("FrageText", "Stufe, Erfahrung, Aktionsleiste und Taschen gehen verloren. Das lässt sich nicht rückgängig machen."), 13, TextCol, false) ]
+							+ SVerticalBox::Slot().AutoHeight()
 							[
-								SNew(SBorder).BorderImage(Box(C.Color * 0.85f, 4.f)).Padding(FMargin(8, 2))
-								[ SNew(STextBlock).Font(SelFont(11)).ColorAndOpacity(FLinearColor::Black).Text(C.Element) ]
+								SNew(SHorizontalBox)
+								+ SHorizontalBox::Slot().FillWidth(1.f).Padding(0, 0, 6, 0)
+								[
+									SNew(SButton).HAlign(HAlign_Center).ContentPadding(FMargin(10, 10)).ButtonColorAndOpacity(FLinearColor(0.6f, 0.12f, 0.08f))
+									.OnClicked_Lambda([Weak, Id]()
+									{
+										if (Weak.IsValid())
+										{
+											UE_LOG(LogPortalis, Display, TEXT("[Charaktermenü] gelöscht: %s"), *Id.ToString());
+											PortalisCharacters::Delete(Id);
+											Weak->bConfirmDelete = false;
+											Weak->Selected = NAME_None;
+											if (PortalisCharacters::All().Num() == 0) { Weak->StartCreate(); }
+											Weak->Rebuild();
+										}
+										return FReply::Handled();
+									})
+									[ Label(LOCTEXT("JaLoeschen", "Ja, löschen"), 14, FLinearColor::White) ]
+								]
+								+ SHorizontalBox::Slot().FillWidth(1.f).Padding(6, 0, 0, 0)
+								[
+									SNew(SButton).HAlign(HAlign_Center).ContentPadding(FMargin(10, 10))
+									.OnClicked_Lambda([Weak]() { if (Weak.IsValid()) { Weak->bConfirmDelete = false; Weak->Rebuild(); } return FReply::Handled(); })
+									[ Label(LOCTEXT("Abbrechen", "Abbrechen"), 14, TextCol) ]
+								]
 							]
 						]
 					]
-					+ SVerticalBox::Slot().AutoHeight().Padding(2, 10, 2, 0)
-					[ SNew(STextBlock).Font(SelFont(22)).ColorAndOpacity(Gold).Text(C.Name) ]
-					+ SVerticalBox::Slot().AutoHeight().Padding(2, 2)
-					[ SNew(STextBlock).Font(SelFont(12, false)).ColorAndOpacity(Text).Text(C.People) ]
-					+ SVerticalBox::Slot().AutoHeight().Padding(2, 2)
-					[ SNew(STextBlock).AutoWrapText(true).Font(SelFont(13)).ColorAndOpacity(C.Color).Text(FText::Format(LOCTEXT("KlasseRolle", "{0}  ·  {1}"), C.ClassName, C.Role)) ]
-					+ SVerticalBox::Slot().AutoHeight().Padding(2, 2, 2, 10)
+				];
+		}
+	}
+
+	return SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 0, 0, 20)
+		[ SNew(STextBlock).Font(SelFont(34)).ColorAndOpacity(Gold).Text(LOCTEXT("TitelAuswahl", "Charakterauswahl")) ]
+		+ SVerticalBox::Slot().AutoHeight()
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth()
+			[
+				SNew(SBorder).BorderImage(Box(PanelCol, 10.f, Gold * 0.5f, 1.f)).Padding(14.f)
+				[ SNew(SBox).WidthOverride(380.f).HeightOverride(640.f)[ Left ] ]
+			]
+			+ SHorizontalBox::Slot().AutoWidth().Padding(20, 0, 0, 0)
+			[
+				SNew(SBorder).BorderImage(Box(PanelCol, 10.f, Gold * 0.5f, 1.f)).Padding(14.f)
+				[ SNew(SBox).WidthOverride(700.f).HeightOverride(640.f)[ Right ] ]
+			]
+		];
+}
+
+// ---------------------------------------------------------------------------------------------
+// Charakter erstellen
+// ---------------------------------------------------------------------------------------------
+
+void UPortalisCharacterSelectSubsystem::StartCreate()
+{
+	Current = EPage::Create;
+	bConfirmDelete = false;
+	CreateError = FText::GetEmpty();
+	ChoosePeople(PortalisCharacters::Peoples()[0].Id);
+}
+
+void UPortalisCharacterSelectSubsystem::ChoosePeople(FName People)
+{
+	NewPeople = People;
+	const FPortalisPeopleDef* P = PortalisCharacters::FindPeople(People);
+	NewClass = P && P->Classes.Num() ? P->Classes[0] : FName(TEXT("krieger"));
+	RandomizeName();
+}
+
+void UPortalisCharacterSelectSubsystem::RandomizeName()
+{
+	// Zufälligen freien Namen aus Vor- und Nachnamen des Volkes wählen (einige Versuche gegen Doppelte)
+	for (int32 i = 0; i < 20; ++i)
+	{
+		NewFirst = PortalisCharacters::RandomFirstName(NewPeople, bNewFemale);
+		NewLast = PortalisCharacters::RandomSurname(NewPeople);
+		if (PortalisCharacters::ValidateName(NewFirst, NewLast).IsEmpty()) { break; }
+	}
+	CreateError = FText::GetEmpty();
+}
+
+void UPortalisCharacterSelectSubsystem::DoCreate()
+{
+	const FString Look = bNewFemale ? FemaleLooks[NewLook % 2] : MaleLooks[NewLook % 2];
+	const FName Id = PortalisCharacters::Create(NewFirst.TrimStartAndEnd(), NewLast.TrimStartAndEnd(), NewPeople, NewClass, Look, bNewFemale, CreateError);
+	if (Id.IsNone())
+	{
+		Rebuild();
+		return;
+	}
+	UE_LOG(LogPortalis, Display, TEXT("[Charaktermenü] erstellt: %s %s (%s, %s, %s)"), *NewFirst, *NewLast, *NewPeople.ToString(), *NewClass.ToString(), *Look);
+	Selected = Id;
+	Current = EPage::Select;
+	Rebuild();
+}
+
+TSharedRef<SWidget> UPortalisCharacterSelectSubsystem::BuildCreate()
+{
+	TWeakObjectPtr<UPortalisCharacterSelectSubsystem> Weak(this);
+	const FPortalisPeopleDef* P = PortalisCharacters::FindPeople(NewPeople);
+	const FPortalisClassDef* Cl = PortalisCharacters::FindClass(NewClass);
+
+	auto Heading = [](const FText& T) { return SNew(SBox).Padding(FMargin(0, 14, 0, 6))[ Label(T, 15, Gold) ]; };
+
+	// 1. Volk
+	TSharedRef<SHorizontalBox> PeopleRow = SNew(SHorizontalBox);
+	for (const FPortalisPeopleDef& Q : PortalisCharacters::Peoples())
+	{
+		const FName Id = Q.Id;
+		const bool bSel = Id == NewPeople;
+		const FSlateBrush* Img = ImageBrush(Q.Image);
+		TSharedRef<SWidget> Picture = Img
+			? StaticCastSharedRef<SWidget>(SNew(SImage).Image(Img).ColorAndOpacity(Q.bPlayable ? FLinearColor::White : FLinearColor(0.4f, 0.4f, 0.4f)))
+			: StaticCastSharedRef<SWidget>(SNew(SBorder).BorderImage(Box(Q.Color * 0.3f, 4.f)));
+		PeopleRow->AddSlot().AutoWidth().Padding(0, 0, 10, 0)
+		[
+			SNew(SButton).ButtonStyle(FCoreStyle::Get(), "NoBorder")
+			.OnClicked_Lambda([Weak, Id]() { if (Weak.IsValid()) { Weak->ChoosePeople(Id); Weak->Rebuild(); } return FReply::Handled(); })
+			[
+				SNew(SBorder).BorderImage(Box(FLinearColor(0.08f, 0.07f, 0.06f, 0.95f), 8.f, bSel ? Gold : Q.Color * 0.6f, bSel ? 3.f : 1.f)).Padding(6.f)
+				[
+					SNew(SBox).WidthOverride(196.f)
 					[
-						SNew(STextBlock).Font(SelFont(11, false)).ColorAndOpacity(Text).AutoWrapText(true)
-						.Text(C.bPlayable ? FText::Format(LOCTEXT("StufeOrt", "Stufe {0}  ·  Start: {1}"), FText::AsNumber(Level), FText::FromString(C.Map)) : C.NotYet)
-					]
-					+ SVerticalBox::Slot().AutoHeight()
-					[
-						SNew(SButton)
-						.IsEnabled(C.bPlayable)
-						.HAlign(HAlign_Center)
-						.ContentPadding(FMargin(10, 8))
-						.OnClicked_Lambda([Weak, Id]() { if (Weak.IsValid()) { Weak->Play(Id); } return FReply::Handled(); })
-						[ SNew(STextBlock).Font(SelFont(14)).Text(C.bPlayable ? LOCTEXT("Spielen", "Spielen") : LOCTEXT("Bald", "Bald verfügbar")) ]
+						SNew(SVerticalBox)
+						+ SVerticalBox::Slot().AutoHeight()
+						[
+							SNew(SBox).HeightOverride(110.f)
+							[
+								SNew(SOverlay)
+								+ SOverlay::Slot()[ Picture ]
+								+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(5.f)
+								[ SNew(SBorder).BorderImage(Box(Q.Color * 0.85f, 4.f)).Padding(FMargin(7, 1))[ Label(Q.Element, 11, FLinearColor::Black) ] ]
+							]
+						]
+						+ SVerticalBox::Slot().AutoHeight().Padding(2, 6, 2, 0)[ Label(Q.Name, 15, bSel ? Gold : TextCol) ]
+						+ SVerticalBox::Slot().AutoHeight().Padding(2, 0, 2, 2)[ Label(Q.bPlayable ? Q.Home : LOCTEXT("BaldVolk", "bald spielbar"), 10, Dim, false) ]
 					]
 				]
 			]
 		];
 	}
 
-	return SNew(SBorder)
-		.BorderImage(Box(FLinearColor(0.f, 0.f, 0.f, 0.72f), 0.f))
-		.HAlign(HAlign_Center)
-		.VAlign(VAlign_Center)
+	// 2. Klasse
+	TSharedRef<SVerticalBox> ClassList = SNew(SVerticalBox);
+	if (P)
+	{
+		for (const FName& CId : P->Classes)
+		{
+			const FPortalisClassDef* C = PortalisCharacters::FindClass(CId);
+			if (!C) { continue; }
+			const bool bSel = CId == NewClass;
+			ClassList->AddSlot().AutoHeight().Padding(0, 3)
+			[
+				SNew(SButton).ButtonStyle(FCoreStyle::Get(), "NoBorder")
+				.OnClicked_Lambda([Weak, CId]() { if (Weak.IsValid()) { Weak->NewClass = CId; Weak->CreateError = FText::GetEmpty(); Weak->Rebuild(); } return FReply::Handled(); })
+				[
+					SNew(SBorder).BorderImage(Box(bSel ? FLinearColor(0.16f, 0.12f, 0.06f, 0.95f) : FLinearColor(0.08f, 0.07f, 0.06f, 0.9f), 6.f, bSel ? Gold : FLinearColor(0.3f, 0.26f, 0.2f), bSel ? 2.f : 1.f))
+					.Padding(FMargin(12, 7))
+					[
+						SNew(SVerticalBox)
+						+ SVerticalBox::Slot().AutoHeight()[ Label(FText::Format(LOCTEXT("KlasseRolle", "{0}  ·  {1}"), bNewFemale ? C->NameFemale : C->NameMale, C->Role), 14, bSel ? Gold : TextCol) ]
+						+ SVerticalBox::Slot().AutoHeight()[ Label(C->bPlayable ? C->Description : LOCTEXT("KlasseNochNicht", "Noch in Arbeit"), 10, Dim, false) ]
+					]
+				]
+			];
+		}
+	}
+
+	// 3. Gestalt
+	auto Toggle = [Weak](const FText& T, bool bOn, TFunction<void(UPortalisCharacterSelectSubsystem*)> Do)
+	{
+		return SNew(SButton).HAlign(HAlign_Center).ContentPadding(FMargin(14, 7))
+			.ButtonColorAndOpacity(bOn ? FLinearColor(1.7f, 1.25f, 0.45f) : FLinearColor(0.35f, 0.32f, 0.28f))
+			.OnClicked_Lambda([Weak, Do]() { if (Weak.IsValid()) { Do(Weak.Get()); Weak->Rebuild(); } return FReply::Handled(); })
+			[ Label(T, 13, FLinearColor::White) ];
+	};
+	TSharedRef<SWidget> Looks = SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight()
 		[
-			SNew(SVerticalBox)
-			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 0, 0, 6)
-			[ SNew(STextBlock).Font(SelFont(34)).ColorAndOpacity(Gold).Text(LOCTEXT("Titel", "Wähle deinen Charakter")) ]
-			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 0, 0, 24)
-			[ SNew(STextBlock).Font(SelFont(13, false)).ColorAndOpacity(Text).Text(LOCTEXT("Unter", "Jedes Volk beginnt in seiner Heimat. Fortschritt und Aktionsleiste gehören zum Charakter.")) ]
-			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
-			[ Cards ]
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 6, 0)
+			[ Toggle(LOCTEXT("Frau", "Frau"), bNewFemale, [](UPortalisCharacterSelectSubsystem* S) { if (!S->bNewFemale) { S->bNewFemale = true; S->RandomizeName(); } }) ]
+			+ SHorizontalBox::Slot().AutoWidth()
+			[ Toggle(LOCTEXT("Mann", "Mann"), !bNewFemale, [](UPortalisCharacterSelectSubsystem* S) { if (S->bNewFemale) { S->bNewFemale = false; S->RandomizeName(); } }) ]
+		]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 6, 0, 0)
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 6, 0)
+			[ Toggle(LOCTEXT("Gestalt1", "Gestalt 1"), NewLook == 0, [](UPortalisCharacterSelectSubsystem* S) { S->NewLook = 0; }) ]
+			+ SHorizontalBox::Slot().AutoWidth()
+			[ Toggle(LOCTEXT("Gestalt2", "Gestalt 2"), NewLook == 1, [](UPortalisCharacterSelectSubsystem* S) { S->NewLook = 1; }) ]
+		];
+
+	// 4. Name
+	const bool bCanCreate = P && P->bPlayable && Cl && Cl->bPlayable;
+	TSharedRef<SWidget> NameRow = SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight()
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth()
+			[
+				SNew(SBox).WidthOverride(190.f)
+				[
+					SNew(SEditableTextBox)
+					.Font(SelFont(16, false))
+					.Text(FText::FromString(NewFirst))
+					.HintText(LOCTEXT("VornameHinweis", "Vorname"))
+					.OnTextChanged_Lambda([Weak](const FText& T) { if (Weak.IsValid()) { Weak->NewFirst = T.ToString(); Weak->CreateError = FText::GetEmpty(); } })
+				]
+			]
+			+ SHorizontalBox::Slot().AutoWidth().Padding(6, 0, 0, 0)
+			[
+				SNew(SBox).WidthOverride(210.f)
+				[
+					SNew(SEditableTextBox)
+					.Font(SelFont(16, false))
+					.Text(FText::FromString(NewLast))
+					.HintText(LOCTEXT("NachnameHinweis", "Nachname"))
+					.OnTextChanged_Lambda([Weak](const FText& T) { if (Weak.IsValid()) { Weak->NewLast = T.ToString(); Weak->CreateError = FText::GetEmpty(); } })
+					.OnTextCommitted_Lambda([Weak](const FText& T, ETextCommit::Type How) { if (Weak.IsValid() && How == ETextCommit::OnEnter) { Weak->NewLast = T.ToString(); Weak->DoCreate(); } })
+				]
+			]
+		]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 6, 0, 0)
+		[ Toggle(LOCTEXT("Zufall", "Zufälliger Name"), false, [](UPortalisCharacterSelectSubsystem* S) { S->RandomizeName(); }) ]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 6, 0, 0)
+		[
+			SNew(STextBlock).Font(SelFont(12, false)).AutoWrapText(true)
+			.ColorAndOpacity(FLinearColor(1.f, 0.45f, 0.35f))
+			.Text_Lambda([Weak]()
+			{
+				if (!Weak.IsValid()) { return FText::GetEmpty(); }
+				if (!Weak->CreateError.IsEmpty()) { return Weak->CreateError; }
+				return Weak->NewFirst.IsEmpty() && Weak->NewLast.IsEmpty() ? FText::GetEmpty()
+					: PortalisCharacters::ValidateName(Weak->NewFirst.TrimStartAndEnd(), Weak->NewLast.TrimStartAndEnd());
+			})
+		];
+
+	const bool bHasChars = PortalisCharacters::All().Num() > 0;
+	return SNew(SBorder).BorderImage(Box(PanelCol, 10.f, Gold * 0.5f, 1.f)).Padding(22.f)
+		[
+			SNew(SBox).WidthOverride(1100.f)
+			[
+				SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
+				[ SNew(STextBlock).Font(SelFont(30)).ColorAndOpacity(Gold).Text(LOCTEXT("TitelNeu", "Neuen Charakter erstellen")) ]
+				+ SVerticalBox::Slot().AutoHeight()[ Heading(LOCTEXT("Schritt1", "1.  Volk und Element")) ]
+				+ SVerticalBox::Slot().AutoHeight()[ PeopleRow ]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)
+				[ Label(P ? (P->bPlayable ? P->Description : P->NotYet) : FText::GetEmpty(), 12, P ? P->Color : TextCol, false) ]
+				+ SVerticalBox::Slot().AutoHeight()
+				[
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot().FillWidth(1.f).Padding(0, 0, 20, 0)
+					[
+						SNew(SVerticalBox)
+						+ SVerticalBox::Slot().AutoHeight()[ Heading(LOCTEXT("Schritt2", "2.  Klasse")) ]
+						+ SVerticalBox::Slot().AutoHeight()[ ClassList ]
+					]
+					+ SHorizontalBox::Slot().AutoWidth()
+					[
+						SNew(SVerticalBox)
+						+ SVerticalBox::Slot().AutoHeight()[ Heading(LOCTEXT("Schritt3", "3.  Gestalt")) ]
+						+ SVerticalBox::Slot().AutoHeight()[ Looks ]
+						+ SVerticalBox::Slot().AutoHeight()[ Heading(LOCTEXT("Schritt4", "4.  Name")) ]
+						+ SVerticalBox::Slot().AutoHeight()[ NameRow ]
+					]
+				]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0, 22, 0, 0)
+				[
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot().AutoWidth()
+					[
+						SNew(SButton).IsEnabled(bHasChars).HAlign(HAlign_Center).ContentPadding(FMargin(20, 10))
+						.OnClicked_Lambda([Weak]() { if (Weak.IsValid()) { Weak->Current = EPage::Select; Weak->Rebuild(); } return FReply::Handled(); })
+						[ Label(LOCTEXT("Zurueck", "Zurück zur Auswahl"), 14, TextCol) ]
+					]
+					+ SHorizontalBox::Slot().FillWidth(1.f)
+					+ SHorizontalBox::Slot().AutoWidth()
+					[
+						SNew(SButton).IsEnabled(bCanCreate).HAlign(HAlign_Center).ContentPadding(FMargin(40, 12))
+						.ButtonColorAndOpacity(FLinearColor(1.5f, 1.1f, 0.35f))
+						.OnClicked_Lambda([Weak]() { if (Weak.IsValid()) { Weak->DoCreate(); } return FReply::Handled(); })
+						[ Label(LOCTEXT("Erstellen", "Charakter erstellen"), 17, FLinearColor::White) ]
+					]
+				]
+			]
 		];
 }
 
