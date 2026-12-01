@@ -81,6 +81,8 @@ Wortlaut und Sortierung: `docs/planung/PLANUNG-2026-12-01-TEIL2.md`.
 - **Stufen-Raids (E58):** Raid Stufe 20 (Teilnahme 10–20) und Raid Stufe 30 (10–30) in `dungeons/` mit `levelCap`/`minLevel`, Stufenanpassung nur nach unten.
 - **STORY.md:** Hohe Mark ist das erste **gemeinsame** Gebiet nach den fünf Prologen. ChatGPT hielt sie für ein Startgebiet, das bitte klar formulieren.
 
+- **Element-Rätsel (E62):** Rätsel in Dungeons brauchen mindestens 4 verschiedene Elemente in der Gruppe, die Gruppe darf 5 Spieler haben. Bitte in ELEMENTE.md und bei den Dungeons eintragen.
+
 ## Rückmeldungen
 
 _(Daten-KI: je erledigter Aufgabe zwei, drei Sätze und der Commit)_

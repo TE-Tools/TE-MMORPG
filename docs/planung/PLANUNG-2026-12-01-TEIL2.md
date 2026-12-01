@@ -70,7 +70,7 @@ Beide liegen unverändert unter `quellen/`. Sie wiederholen sich stark und wider
 - Dazu die Heilungsanzeige in den Gruppenfenstern (schon in E54).
 
 ## C. Nur als Idee festgehalten (nicht beschlossen)
-- **Versteckte, schwere Element-Rätsel für Gruppen.** ChatGPT nennt „Vierergruppen“, unsere Dungeons sind aber für fünf Spieler. Die Gruppengröße klärt PC 1 später mit Thomas.
+- ~~Versteckte Element-Rätsel für Vierergruppen~~ → **entschieden (E62):** Zum Lösen braucht die Gruppe mindestens 4 verschiedene Elemente, im Dungeon sind 5 Spieler erlaubt.
 - **Nicht beschlossen, weil nicht überliefert:**
   - Einladungen, Rechte-Stufen, Besucherlimits und Besuchsprotokoll in Nachbarschaften
   - Gebäudetypen, Kosten und Baugrenzen
@@ -78,7 +78,7 @@ Beide liegen unverändert unter `quellen/`. Sie wiederholen sich stark und wider
   - Abstimmungsverfahren
 
 ## D. Was als Nächstes daraus folgt
-- **PC 1** erarbeitet einen **Regelvorschlag für Gilden-Nachbarschaft und Gilden-Dungeon** und legt ihn Thomas vor: Bauteile, Grenzen, Rechte, Veröffentlichung, Schutz vor Missbrauch, Belohnungen.
+- **PC 1:** Regelvorschlag für Gilden-Nachbarschaft und Gilden-Dungeon liegt vor → [VORSCHLAG-GILDEN-NACHBARSCHAFT-DUNGEON.md](VORSCHLAG-GILDEN-NACHBARSCHAFT-DUNGEON.md). Er wartet auf Thomas.
 - **Daten-KI** zieht KLASSEN.md (Magier), GILDE.md (Nachbarschaft, Halle, Pforte) und STORY.md (Hohe Mark als gemeinsames Gebiet, fünf Völker) nach. Das ist Aufgabe D-5.
 - **PC 2** baut die Heiler-Werkzeuge mit in die Wurzelheilerin (P2-20) und die Gruppenfenster.
 - **Launcher:** später eigene Aufgabe. Er braucht einen Ort für Updates. Bei 0 € Budget kommt dafür zuerst GitHub Releases in Frage. Vor dem ersten Einsatz klärt PC 1 das mit Thomas.

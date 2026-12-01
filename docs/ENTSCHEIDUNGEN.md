@@ -67,6 +67,7 @@
 | 01.12.2026 | E59 | **Fernkampf = eigene Klasse „Magier“** (ändert E6): je Element vier Rollen Tank, Heiler, Nahkampf, Magier. Der Priester ist nur noch Heiler. Die Glutruferin ist eine Feuer-Magierin | Thomas („Ja, eigene Klasse Magier“) |
 | 01.12.2026 | E60 | **Portalis-Launcher:** Spiel starten, Updates automatisch (nur geänderte Dateien), **Login im Launcher**, Informationsbereich (News, Patchnotes, Wartung, Events) von den Entwicklern gepflegt, eigenes Portalis-Symbol | Thomas über ChatGPT |
 | 01.12.2026 | E61 | **Heiler-Werkzeuge:** Klickheilung im Gruppen-/Schlachtzugsfenster, Mouseover-Heilung, Dispellen, Heilkreise am Boden | Thomas über ChatGPT |
+| 01.12.2026 | E62 | **Element-Rätsel in Dungeons:** Zum Lösen braucht die Gruppe **mindestens 4 verschiedene Elemente** (Völker); im Dungeon sind trotzdem **5 Spieler** erlaubt. Versteckt und anspruchsvoll | Thomas („mindestens 4 verschiedene müssen um die Rätsel zu lösen, dürfen aber 5 in Dungeon“) |
 | 28.11.2026 | E10 | **Alles auf `D:`**: Engine in `D:\MMORPG\UnrealEngine`, Projekt in `D:\MMORPG\TE-MMORPG` | Thomas schafft Platz auf D: (224 GB frei am 28.11.2026) |
 
 ## Was Thomas trotzdem einmalig selbst tun muss

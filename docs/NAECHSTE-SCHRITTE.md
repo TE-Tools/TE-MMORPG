@@ -18,9 +18,8 @@ die Glutkessel-Häuser sind noch einfache Formen; Dampf über den Quellen fehlt 
 **Glutruferin** (Fernkampf: Lichtschlag, Glutwort, Lichtlanze, Strahl des Urteils, Zauberleiste, Funken, Mana; `PortalisFireCombat.cpp`).
 
 **Offen für PC 1 (Planung Teil 2, E56–E61):**
-- **Regelvorschlag für Gilden-Nachbarschaft und Gilden-Dungeon** an Thomas: Bauplätze/Gebäude, Baukasten-Größe, Grenzen, Rechte, Veröffentlichung, Schutz, Belohnungen.
+- **Regelvorschlag für Gilden-Nachbarschaft und Gilden-Dungeon:** liegt vor in `docs/planung/VORSCHLAG-GILDEN-NACHBARSCHAFT-DUNGEON.md`. Er wartet auf Thomas’ Bestätigung (9 Punkte in Teil 3).
 - **Launcher** (Login, Updates nur geänderter Dateien, News): Ort für Updates bei 0 € mit Thomas klären.
-- **Gruppengröße der Element-Rätsel klären:** ChatGPT sagt vier, unsere Dungeons sind für fünf.
 
 **Für später vorgemerkt (Thomas, 01.12.: „festhalten“):**
 - **Türen und betretbare Häuser (E25):**
