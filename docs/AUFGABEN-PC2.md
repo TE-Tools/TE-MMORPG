@@ -80,7 +80,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-30 | **Moderne, bunte Symbole** (Thomas: „UI bunter, modernere Icons, hellere Farben, nicht schwarz“) – Fähigkeiten, Gegenstände, Mikroleiste, nach `docs/planung/UI-STIL.md` | offen – **als Nächstes nach den Tests** |
 | T-7 | **Ausloggen und am letzten Ort weiterspielen** | offen – mit T-5/T-6 |
 | T-6 | **Heller, bunter Stil der Oberfläche** (UI-STIL.md) | offen – mit T-5 |
-| T-5 | **Skillungen statt Klassen in Erstellung und Auswahl** (siehe „Zum Testen“) | offen – nach T-4 |
+| T-5 | **Skillungen statt Klassen in Erstellung und Auswahl** (siehe „Zum Testen“) | getestet – PC2 (GD/GE nicht prüfbar, siehe Rückmeldungen) |
 | T-4 | **Händler und Geld testen** (siehe „Zum Testen“) | offen – nach T-3 |
 | T-3 | **Nachtest T-1/T-2 + Spielname** (siehe „Zum Testen“) | offen – sofort |
 | P2-29 | **Frostkamm → Windkamm umbenennen** (Karte, Tour, Tor, Gebietskarte, Charakter-Heimat) und **Reh, Keiler, Nebelhirsch** in Falkenrast | offen – nach T-3 |
@@ -590,6 +590,12 @@ Erwartet:
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
+
+**Test T-5 (Skillungen, getestet auf PC 2 am 01.12.):** Gebaut ohne Fehler, Glutkessel-Tour G0+GK+GD+GE, 106 FPS.
+- ok: Auswahl zeigt die übersetzten Charaktere (Ilka Felsklinge, Zerah Glutrufer, Rhuna Sturmklinge, Lyth Wurzelheiler); Erstellen hat „2. Erste Skillung“ mit Steinwall/Felsklinge/Kristallrufer/Kristallheiler für Erde.
+- **Nicht prüfbar – GD/GE:** Auf PC 2 ist **Ilka** der aktive Charakter (nicht Zerah), und das **Erstellen-Fenster aus GK bleibt offen** und liegt über GD/GE („Zu weit entfernt“ im Bild). Vorschlag: Tour GD/GE vorher `portalis.Spielen` mit Zerah bzw. die Auswahl schließen. Bild `docs/bilder/test-t5-ge.jpg`.
+- Den Volkswechsel (Namen wechseln mit) kann ich ohne Klick nicht prüfen.
+- Behoben (meins): Die Luft-Karte zeigte noch das alte Eisbild – `game/Content/Slate/Portal/frostkamm.jpg` zeigt jetzt die schwebenden Inseln mit Hängebrücken.
 
 **Thomas wünscht (01.12., über PC 2) – für PC 1 (Oberfläche):** „Das Layout ist mir insgesamt zu dunkel – nicht die Gegenden, sondern das UI selbst. Es geht um Portalis: bunte Farben, Portale bitte mit ins UI nehmen.“ → Vorschlag: hellere Fensterflächen, Rahmen und Akzente in den Farben der Portale/Elemente (Feuer orange, Luft türkis-weiß, Natur grün, Wasser blau, Erde gold), z. B. ein Portalring als Rahmen um Minikarte/Spielerfenster, leuchtende Kanten. Meine drei Quest-Bausteine (`PortalisQuestUi.cpp`) nutzen bisher deine Farben – stell sie gern mit um, oder sag mir die neuen Farbwerte.
 
