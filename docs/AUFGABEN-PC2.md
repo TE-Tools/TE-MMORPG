@@ -683,6 +683,12 @@ Thomas: „Lava soll man untergehen können … und schwimmen drin können, trot
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
 
+**Test T-6 (heller, bunter Stil, getestet auf PC 2 am 01.12.):** Falkenrast 29+30+31+32+35, gebaut ohne Fehler. Fenster warm-bronze mit Goldrand, Cinzel-Titel, rundes Porträt mit Stufe – alles gut lesbar, auch vor hellem Himmel. **T-2 klappt jetzt** (Ilka Stufe 3, Schwert + Ring angelegt, Symbole in den Taschen).
+- **Schlecht lesbar:** die schwebende Meldung **„Die Fähigkeit ist noch nicht bereit“** – schwarze Schrift ohne Rand direkt vor hellem Boden/Himmel (Bild `docs/bilder/test-t6-meldung.jpg`). Vorschlag: helle Schrift mit dunklem Rand wie die Namensschilder.
+- Meine Questfenster (Gespräch, Questbuch, Verfolger) habe ich auf deine Farben und Cinzel umgestellt (`PortalisQuestUi.cpp`).
+
+**Test T-7 (Ausloggen/Weiterspielen, getestet auf PC 2 am 01.12.):** per Konsole geprüft – ok. Falkenrast mit `-PortalisOhneAuswahl`, `portalis.Teleport 300 300`, nach ~15 s hart beendet → Ini `Ort=Falkenrast|30000|30000|13|180`. Neustart im **Glutkessel** mit `portalis.Spielen mensch` → „spielen: Ilka Falkner → Falkenrast (letzter Ort)“ → „weitergespielt am letzten Ort (30000, 30000, 13)“. Knopf „Ausloggen“ und „Zuletzt in“ kann ich ohne Klick nicht prüfen; Instanz-Ausnahme nicht getestet.
+
 **Test T-5 (Skillungen, getestet auf PC 2 am 01.12.):** Gebaut ohne Fehler, Glutkessel-Tour G0+GK+GD+GE, 106 FPS.
 - ok: Auswahl zeigt die übersetzten Charaktere (Ilka Felsklinge, Zerah Glutrufer, Rhuna Sturmklinge, Lyth Wurzelheiler); Erstellen hat „2. Erste Skillung“ mit Steinwall/Felsklinge/Kristallrufer/Kristallheiler für Erde.
 - **Nicht prüfbar – GD/GE:** Auf PC 2 ist **Ilka** der aktive Charakter (nicht Zerah), und das **Erstellen-Fenster aus GK bleibt offen** und liegt über GD/GE („Zu weit entfernt“ im Bild). Vorschlag: Tour GD/GE vorher `portalis.Spielen` mit Zerah bzw. die Auswahl schließen. Bild `docs/bilder/test-t5-ge.jpg`.

@@ -40,11 +40,12 @@ bool UPortalisQuestUiSubsystem::bTalkOpen = false;
 namespace
 {
 	// Farben wie die Fenster von PC 1 (PortalisWindows.cpp), damit alles aus einem Guss wirkt
-	const FLinearColor Fill(0.018f, 0.014f, 0.011f, 0.9f);
-	const FLinearColor Edge(0.55f, 0.42f, 0.2f, 0.9f);
-	const FLinearColor Gold(1.f, 0.84f, 0.5f);
-	const FLinearColor Light(0.93f, 0.9f, 0.82f);
-	const FLinearColor Dim(0.62f, 0.58f, 0.52f);
+	// Heller, bunter Stil wie die Fenster von PC 1 (docs/design/UI-STIL.md, T-6): warm-bronze, halbdurchsichtig, Goldrand
+	const FLinearColor Fill(0.227f, 0.173f, 0.118f, 0.85f);
+	const FLinearColor Edge(0.94f, 0.77f, 0.39f, 1.f);
+	const FLinearColor Gold(1.f, 0.863f, 0.51f);
+	const FLinearColor Light(0.96f, 0.933f, 0.87f);
+	const FLinearColor Dim(0.784f, 0.725f, 0.627f);
 	const FLinearColor Green(0.55f, 0.95f, 0.45f);
 	const FLinearColor Yellow(1.f, 0.86f, 0.2f);
 
@@ -61,6 +62,16 @@ namespace
 		Fo.OutlineSettings.OutlineSize = 1;
 		Fo.OutlineSettings.OutlineColor = FLinearColor(0, 0, 0, 0.85f);
 		return Fo;
+	}
+
+	/** Titelschrift Cinzel (OFL, Content/Slate/Schrift/Cinzel.ttf) wie bei PC 1; ohne Datei die Standardschrift. */
+	FSlateFontInfo TitleFont(int32 Size)
+	{
+		static const FString Path = FPaths::ProjectContentDir() / TEXT("Slate/Schrift/Cinzel.ttf");
+		FSlateFontInfo F = FPaths::FileExists(Path) ? FSlateFontInfo(Path, Size) : FCoreStyle::GetDefaultFontStyle("Bold", Size);
+		F.OutlineSettings.OutlineSize = 1;
+		F.OutlineSettings.OutlineColor = FLinearColor(0.f, 0.f, 0.f, 0.85f);
+		return F;
 	}
 
 	TSharedRef<SWidget> Txt(const FText& T, int32 Size, const FLinearColor& C, bool bBold = true)
@@ -83,7 +94,7 @@ namespace
 				+ SVerticalBox::Slot().AutoHeight().Padding(2, 0, 2, 10)
 				[
 					SNew(SHorizontalBox)
-					+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center)[ Txt(Title, 17, Gold) ]
+					+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center)[ SNew(STextBlock).Font(TitleFont(18)).ColorAndOpacity(Gold).Text(Title) ]
 					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 10, 0)[ Txt(Key, 10, Dim, false) ]
 					+ SHorizontalBox::Slot().AutoWidth()
 					[
