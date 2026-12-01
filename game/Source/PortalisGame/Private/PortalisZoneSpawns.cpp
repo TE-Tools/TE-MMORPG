@@ -219,6 +219,14 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			Camp(TEXT("seeschatten"), FVector2D(460.f, 50.f), 4, 3500.f);                   // Gefrorener See, St. 6
 			Camp(TEXT("spaltenwurm"), FVector2D(30.f, 600.f), 5, 4000.f);                   // Spaltenfeld, St. 7
 			Camp(TEXT("erwachter-raureifwaechter"), FVector2D(250.f, 775.f), 3, 1500.f);    // Eingeschlossene Pforte, St. 9
+			// Mehr Leben im Windkamm (Thomas 01.12.: „mehr Kreaturen“, PC 2): Wild auf den Bergwiesen, Krähen, weitere Rudel und Greife
+			Camp(TEXT("rothirsch"), FVector2D(150.f, -250.f), 3, 4000.f);                   // Bergwiesen südlich
+			Camp(TEXT("hirschkuh"), FVector2D(190.f, -300.f), 5, 4000.f);
+			Camp(TEXT("rothirsch"), FVector2D(-330.f, 380.f), 2, 3000.f);                   // Wiesen am Wasserfall
+			Camp(TEXT("hirschkuh"), FVector2D(-300.f, 420.f), 3, 3000.f);
+			Camp(TEXT("kraehe"), FVector2D(-20.f, -120.f), 4, 2500.f);                      // vor Velmhir
+			Camp(TEXT("schneewolf"), FVector2D(350.f, -700.f), 4, 2500.f);                  // zweites Rudel am Pass, St. 3
+			Camp(TEXT("spaltenwurm"), FVector2D(-480.f, 520.f), 3, 2500.f);                 // Klippenschwingen an der Windschlucht, St. 7
 		}
 	}
 	else if (Map.EndsWith(TEXT("KalteKammer")))
@@ -266,6 +274,13 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			Camp(TEXT("erwachter-moorgeist"), FVector2D(550.f, -500.f), 8, 5000.f);        // Moor, St. 6
 			Camp(TEXT("steinwurzel"), FVector2D(300.f, 430.f), 5, 2000.f);                 // Wasserfall (oben), St. 8
 			Camp(TEXT("steinwurzel"), FVector2D(-600.f, 600.f), 5, 2000.f);                // Verwurzelte Pforte, St. 8
+			// Mehr Leben im Grünschleier (PC 2): Wild im Wald, Wildschweine am Moorrand, Krähen
+			Camp(TEXT("rothirsch"), FVector2D(-260.f, -260.f), 3, 4000.f);                 // Wald Richtung Pilzhain
+			Camp(TEXT("hirschkuh"), FVector2D(-300.f, -200.f), 4, 4000.f);
+			Camp(TEXT("hirschkuh"), FVector2D(250.f, 150.f), 4, 3500.f);                    // Lichtungen am Fluss
+			Camp(TEXT("wildschwein"), FVector2D(650.f, -150.f), 4, 3000.f);                 // Moorrand, St. 3
+			Camp(TEXT("kraehe"), FVector2D(120.f, 320.f), 4, 2500.f);
+			Camp(TEXT("dornfuchs"), FVector2D(-200.f, -450.f), 3, 2000.f);                 // Füchse am Weg zum Pilzhain, St. 3
 		}
 	}
 

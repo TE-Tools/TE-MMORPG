@@ -60,7 +60,7 @@ TINT = {
     "glut": {"burned_ground_01": 0.5, "dark_rock": 0.7, "cracked_red_ground": 0.7, "red_laterite_soil_stones": 0.5},
     "frost": {"snow_02": 0.9, "snow_floor": 0.8, "rock_face_04": 0.75, "rocky_gravel": 0.8},
     "natur": {"forest_leaves_03": 0.42, "mud_forest": 0.5, "mossy_rock": 0.6, "wood_chip_path": 0.6},
-    "wind": {"aerial_grass_rock": 0.8, "rocky_gravel": 0.8, "rock_face_04": 0.8, "rocky_trail": 0.5},
+    "wind": {"aerial_grass_rock": (0.55, 0.78, 0.42), "rocky_gravel": 0.8, "rock_face_04": 0.8, "rocky_trail": 0.5},   # Wiese grüner (Thomas: zu gelb)
 }.get(SET, {})
 # Schnee nur auf den Gipfeln (E51): ab dieser Höhe in Metern weiß, mit unregelmäßigem Rand
 SNOW_ABOVE_M = {"wind": 250.0}.get(SET)
@@ -196,7 +196,14 @@ try:
         src_name = LAYERS_BY_LAYER[name]
         if src_name in TINT:
             tint = expr(unreal.MaterialExpressionMultiply, -500, y + 100)
-            tint.set_editor_property("const_b", TINT[src_name])
+            tv = TINT[src_name]
+            if isinstance(tv, tuple):
+                # Farbton (r, g, b) statt nur Helligkeit, z. B. gelbliche Wiese grüner machen
+                tc = expr(unreal.MaterialExpressionConstant3Vector, -650, y + 220)
+                tc.set_editor_property("constant", unreal.LinearColor(tv[0], tv[1], tv[2], 1.0))
+                lib.connect_material_expressions(tc, "", tint, "B")
+            else:
+                tint.set_editor_property("const_b", tv)
             lib.connect_material_expressions(mix, "", tint, "A")
             mix = tint
         lib.connect_material_expressions(mix, "", blend_color, f"Layer {name}")

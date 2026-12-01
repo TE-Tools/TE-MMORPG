@@ -594,6 +594,39 @@ try:
             grass += 1
     log(f"{grass} Grasbüschel an den Quellen")
 
+    # Bergwiesen beleben (Thomas 01.12.: „Gegenden weiter machen“): Felsbrocken und Blumenbüschel im Tal unterhalb der Schneegrenze
+    def foliage_mesh(path):
+        """Pflanzentyp (FoliageType) oder Modell → Modell."""
+        a = unreal.load_asset(path)
+        if a is None or isinstance(a, unreal.StaticMesh):
+            return a
+        try:
+            return a.get_editor_property("mesh")
+        except Exception:
+            return None
+    FLOWERS = [m for m in (foliage_mesh("/Game/ElderboomVillage/Foliages/SMF_flower_02_04"),
+                           foliage_mesh("/Game/ElderboomVillage/Foliages/SMF_flower_05_05")) if m]
+    log(f"{len(FLOWERS)} Blumenmodelle")
+    boulders = blooms = 0
+    for i in range(900):
+        if boulders >= 160 and blooms >= 260:
+            break
+        x, y = rnd.uniform(-560, 560), rnd.uniform(-900, 720)
+        z = H(x, y)
+        if z > 200 or near_road_or_town(x, y) or not slope_ok(x, y, 3.0) or z < 2.6:
+            continue
+        if boulders < 160 and rnd.random() < 0.4:
+            s = rnd.uniform(0.6, 2.6)
+            part(CUBE, M_STONE, (x, y, z + s * 0.25), (rnd.uniform(-20, 20), rnd.uniform(0, 360), rnd.uniform(-20, 20)),
+                 (s * rnd.uniform(0.9, 1.5), s, s * rnd.uniform(0.6, 0.9)), f"Wiese_Fels_{boulders}")
+            boulders += 1
+        elif FLOWERS and blooms < 260:
+            for k in range(rnd.randint(2, 5)):
+                fx, fy = x + rnd.uniform(-1.5, 1.5), y + rnd.uniform(-1.5, 1.5)
+                part(rnd.choice(FLOWERS), None, (fx, fy, H(fx, fy) - 0.05), (0, rnd.uniform(0, 360), 0), (rnd.uniform(0.8, 1.3),) * 3, f"Wiese_Blume_{blooms}_{k}")
+            blooms += 1
+    log(f"Bergwiesen: {boulders} Felsbrocken, {blooms} Blumenbüschel")
+
     log("Höhen (m): " + ", ".join(f"({x}, {y}) {H(x, y):.1f}" for x, y in ((250, 800), (250, 740), (30, 600), (-585, 300), (460, 50), (-450, -450), (60, -440))))
 
     # Startpunkt: vor der Halle des Stillen Frosts (obere Terrasse von Velmhir), Blick nach Osten über das Tal

@@ -286,6 +286,28 @@ namespace
 			M.MaterialPath = FrostSkin; M.Glow = 3.f; M.CrackColor = FLinearColor(0.6f, 0.9f, 0.3f); M.SkinColor = FLinearColor(0.17f, 0.15f, 0.11f);
 			T.Add(M);
 		}
+		// --- Wildtiere für alle Gebiete (Thomas 01.12.: „mehr Kreaturen“): meist friedlich, machen die Gegend lebendig ---
+		{
+			FPortalisMonsterType M = ByRule(TEXT("rothirsch"), LOCTEXT("Rothirsch", "Rothirsch"), 2, 1.1f, 0.8f);   // wehrt sich mit dem Geweih
+			M.AggroRadius = 0.f; M.Roam = 9000.f; M.WalkSpeed = 140.f; M.RunSpeed = 620.f; M.Animal = TEXT("Stag");
+			T.Add(M);
+		}
+		{
+			FPortalisMonsterType M = ByRule(TEXT("hirschkuh"), LOCTEXT("Hirschkuh", "Hirschkuh"), 1, 0.8f, 0.5f);
+			M.AggroRadius = 0.f; M.Roam = 9000.f; M.WalkSpeed = 140.f; M.RunSpeed = 620.f; M.Animal = TEXT("Doe");
+			T.Add(M);
+		}
+		{
+			FPortalisMonsterType M = ByRule(TEXT("wildschwein"), LOCTEXT("Wildschwein", "Wildschwein"), 3, 1.1f, 1.f);
+			M.AttackInterval = 2.2f; M.AggroRadius = 450.f; M.Roam = 7000.f; M.WalkSpeed = 110.f; M.RunSpeed = 460.f;
+			M.Animal = TEXT("Pig"); M.AnimalSkin = TEXT("Dirty"); M.Scale = 1.1f;
+			T.Add(M);
+		}
+		{
+			FPortalisMonsterType M = ByRule(TEXT("kraehe"), LOCTEXT("Kraehe", "Krähe"), 1, 0.5f, 0.5f);
+			M.AggroRadius = 0.f; M.Roam = 5000.f; M.WalkSpeed = 80.f; M.RunSpeed = 280.f; M.Animal = TEXT("Crow"); M.Scale = 1.2f;
+			T.Add(M);
+		}
 		// --- Glutkessel: fehlende Quest-Gegner (Prolog Ezhari, Daten content-data/creatures; PC 2) ---
 		{
 			// funkenhaeher: krähengroße Vögel mit glühenden Federspitzen
