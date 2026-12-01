@@ -79,6 +79,8 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-26 | **Quaternius-Tiere** (CC0, Thomas 01.12.: „weiter mit Quaternius Tiere“) – laden, einbinden, Puppen ersetzen | fertig – PC2 (siehe Rückmeldung) |
 | P2-30 | **Moderne, bunte Symbole** (Thomas: „UI bunter, modernere Icons, hellere Farben, nicht schwarz“) – Fähigkeiten, Gegenstände, Mikroleiste, nach `docs/planung/UI-STIL.md` | offen – **als Nächstes nach den Tests** |
 | P2-34 | **Grünschleier: Treppen begehbar, natürlicher, Ranken zum Klettern, richtige Baumhäuser** (Thomas, 01.12.) | **übernimmt PC 1** (Thomas: „mach du die Häuser und die Baumgegend fertig, PC 2 hat genug eigenes“) |
+| T-14 | **Mikroleiste modern** (gemalte Symbole, Leuchten, offener Zustand) | offen |
+| T-13 | **Lethwyn neu: begehbare Treppen, Kletterranken, runde Baumhäuser, Netzbrücken** (P2-34 von PC 1) | offen – **zuerst** |
 | T-12 | **Startausrüstung je Skillung + eigene Leiste je Skillung mit Symbolen** | offen |
 | P2-33 | **Element-Effekte selbst bauen** (Luft, Natur, Wasser) – Bilder und Materialien sind da | offen – nach P2-34 |
 | P2-31 | **Leichter Fallschaden** (Thomas, 01.12.: „Fallschaden fehlt, leicht“) | offen – **zuerst** |
@@ -823,6 +825,38 @@ Thomas: „Die Stufen im Wald gehen nicht so, dass man hochlaufen kann. Bitte ä
   - Je Skillung einen Charakter laden. Die Ausrüstung muss im Charakterfenster (C) angelegt sein.
   - Die Leiste muss zur Skillung passen.
   - Bilder `docs/bilder/test-t12-*.jpg`.
+
+### T-13 Lethwyn neu (P2-34, gebaut von PC 1 am 01.12.)
+**Was neu ist** (`tools/editor-scripts/welt_gruenschleier_bauen.py`; auf PC 1 gebaut, **bei dir bitte einmal `tools/editor-scripts/gruenschleier_bauen.ps1 -OhneTour` laufen lassen**, Karten sind nicht im Repo):
+- **Wendeltreppe:** Stufen 20 cm hoch, überlappend, ohne Lücken, 2,6 m breit, 12 m Höhe je Umdrehung.
+  - Geländer innen und außen, Stützstreben zum Stamm.
+  - Auf **jeder Ebene (12/25/40 m) ein Steg** auf die Plattform, dort ist das Geländer offen.
+- **Plattformen:**
+  - Schichten wie Baumschwämme, Wülste unter der Kante, sechs Streben zum Stamm.
+  - Geländer (Pfosten und zwei Handläufe) statt Mauer, Moos an der Kante und hängende Ranken.
+- **Häuser** nach Thomas' Vorbild 3:
+  - rund, Fachwerk-Pfosten und Bänder, drei leuchtende Fenster mit Rahmen und Sprosse
+  - Tür mit Pfosten, Sturz und Laterne
+  - Schindeldach mit Aufsatz und Spitze
+  - Auf 25 m ist eines zweistöckig (Turm mit Ringdach), auf 40 m ist das Haus zweistöckig.
+- **Kletterranken** (neu, `PortalisClimb.cpp`): je Baum drei Ranken vom Boden bis 12, 25 und 40 m, außen am Baum (16 m vom Stamm).
+  - Davorstellen, zur Ranke schauen, **W** = hoch, **S** = runter, **Leertaste** = loslassen.
+  - Oben steigt die Figur auf einen Steg, der zur Plattform führt.
+  - Die Ranke hat den Tag `Kletterranke`. Die Figur bewegt sich ohne Kletter-Animation (gleitet). Wenn du eine passende Animation hast, gern einbauen.
+- **Hängebrücken** auf 25 m mit Netz-Seiten (Kreuz- und Mittelseile), 14 Bretter, etwas weniger Durchhang.
+- **Aufzüge** (Schmuck) stehen jetzt außerhalb der Treppe.
+
+**Bitte prüfen:**
+- Kommt man die Treppe **ohne Springen** vom Boden bis 40 m hoch und auf jede Plattform?
+- Klettern hoch, runter, loslassen; oben sicher auf dem Steg?
+- Kreuzt irgendwo etwas (Haus und Treppe, Brücke und Ranke)?
+- Bildrate in Lethwyn (mehr Teile als vorher).
+- **Testen:** Grünschleier-Tour, dazu Bilder von Treppe, Klettern, Haus und Brücke unter `docs/bilder/test-t13-*.jpg`.
+
+### T-14 Mikroleiste modern (Thomas, 01.12.: „Minibutton-Menü auch moderner“)
+- Sechs gemalte Symbole (`tools/assets/mikroleiste_malen.py` → `Content/Slate/Mikroleiste/`), Knöpfe 44 px.
+- Beim Darüberfahren werden sie größer und heller. Ist ein Fenster offen, hat sein Knopf einen goldenen Schein. Die Taste steht klein unten rechts.
+- **Testen:** Bild der Leiste mit offenem Charakterfenster, `docs/bilder/test-t14.jpg`.
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
