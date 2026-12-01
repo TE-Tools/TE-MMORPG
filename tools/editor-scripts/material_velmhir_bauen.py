@@ -91,6 +91,69 @@ def flat(name, base, emissive=None, rough=0.8):
     log(f"{name} gebaut")
 
 
+def flag(name, base, amp_cm=35.0, speed=4.0):
+    """Fahne/Wimpel, die im Wind flattert (P2-23): zweiseitig, Welle entlang der Fahne über World Position Offset.
+    Die Fahne muss mit Yaw 0 stehen (weht nach +X = Osten, mit dem Wind); das Ende am Mast liegt bei lokal −X."""
+    mat = new_mat(name)
+    mat.set_editor_property("two_sided", True)
+
+    def expr(cls, x, y, **props):
+        e = lib.create_material_expression(mat, cls, x, y)
+        for k, v in props.items():
+            e.set_editor_property(k, v)
+        return e
+
+    def link(a, out, b, inp):
+        if not lib.connect_material_expressions(a, out, b, inp):
+            log(f"WARNUNG: {name}: {a.get_name()}.{out} -> {b.get_name()}.{inp}")
+
+    col = expr(unreal.MaterialExpressionConstant3Vector, -400, -300, constant=unreal.LinearColor(*base, 1.0))
+    lib.connect_material_property(col, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    r = expr(unreal.MaterialExpressionConstant, -400, -150, r=0.9)
+    lib.connect_material_property(r, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    # Abstand vom Mast: lokale X-Position (Würfel −50 … +50) → 0 … 1
+    lp = expr(unreal.MaterialExpressionLocalPosition, -1300, 200)
+    lx = expr(unreal.MaterialExpressionComponentMask, -1100, 200, r=True, g=False, b=False, a=False)
+    link(lp, "", lx, "")
+    w0 = expr(unreal.MaterialExpressionAdd, -950, 200, const_b=50.0)
+    link(lx, "", w0, "A")
+    w = expr(unreal.MaterialExpressionMultiply, -800, 200, const_b=0.01)
+    link(w0, "", w, "A")
+    # Welle: sin(Zeit × speed − Abstand × 6 + Ort)
+    t = expr(unreal.MaterialExpressionTime, -1300, 450)
+    ts = expr(unreal.MaterialExpressionMultiply, -1100, 450, const_b=speed)
+    link(t, "", ts, "A")
+    ph = expr(unreal.MaterialExpressionMultiply, -950, 350, const_b=-6.0)
+    link(w, "", ph, "A")
+    wp = expr(unreal.MaterialExpressionWorldPosition, -1300, 600)
+    wpx = expr(unreal.MaterialExpressionComponentMask, -1100, 600, r=True, g=False, b=False, a=False)
+    link(wp, "", wpx, "")
+    wpo = expr(unreal.MaterialExpressionMultiply, -950, 600, const_b=0.002)
+    link(wpx, "", wpo, "A")
+    s1 = expr(unreal.MaterialExpressionAdd, -800, 450)
+    link(ts, "", s1, "A"); link(ph, "", s1, "B")
+    s2 = expr(unreal.MaterialExpressionAdd, -650, 500)
+    link(s1, "", s2, "A"); link(wpo, "", s2, "B")
+    sn = expr(unreal.MaterialExpressionSine, -500, 500, period=6.2832)
+    link(s2, "", sn, "")
+    amp = expr(unreal.MaterialExpressionMultiply, -350, 350)
+    link(sn, "", amp, "A"); link(w, "", amp, "B")
+    amp2 = expr(unreal.MaterialExpressionMultiply, -200, 350, const_b=amp_cm)
+    link(amp, "", amp2, "A")
+    # Ausschlag quer zur Fahne (Welt-Y) und etwas nach unten (Fahne hängt am Ende leicht durch)
+    vec = expr(unreal.MaterialExpressionAppendVector, -50, 400)
+    zero = expr(unreal.MaterialExpressionConstant, -200, 500, r=0.0)
+    xy = expr(unreal.MaterialExpressionAppendVector, -100, 450)
+    link(zero, "", xy, "A"); link(amp2, "", xy, "B")
+    droop = expr(unreal.MaterialExpressionMultiply, -200, 600, const_b=-12.0)
+    link(w, "", droop, "A")
+    link(xy, "", vec, "A"); link(droop, "", vec, "B")
+    lib.connect_material_property(vec, "", unreal.MaterialProperty.MP_WORLD_POSITION_OFFSET)
+    lib.recompile_material(mat)
+    eal.save_loaded_asset(mat)
+    log(f"{name} gebaut (flattert)")
+
+
 def pine():
     """M_Portalis_Kiefer: dunkelgrüne Nadeln mit Farbflecken, auf nach oben zeigenden Flächen liegt Schnee."""
     mat = new_mat("M_Portalis_Kiefer")
@@ -155,7 +218,19 @@ try:
     pine()
     flat("M_Portalis_Rinde", (0.07, 0.045, 0.03), rough=0.95)
     flat("M_Portalis_Bergwiese", (0.07, 0.11, 0.035), rough=0.95)   # Grasdecken der schwebenden Felsen (P2-23)
-    flat("M_Portalis_Eisblume", (0.4, 0.7, 0.9), emissive=(0.6, 2.2, 4.0), rough=0.1)
+    # Windkamm (P2-23): Holz, warmes Windlicht statt Eislicht, Tuchdächer, Fahnen in Türkis/Weiß/Sand
+    flat("M_Portalis_Holz", (0.17, 0.10, 0.05), rough=0.85)
+    flat("M_Portalis_Windlicht", (0.5, 0.48, 0.42), emissive=(4.5, 4.2, 3.2), rough=0.4)
+    flat("M_Portalis_Tuchdach", (0.19, 0.10, 0.06), rough=0.95)   # rotbraunes Tuch, hebt sich vom hellen Boden ab
+    flat("M_Portalis_Banner", (0.04, 0.36, 0.40), rough=0.9)
+    flag("M_Portalis_Fahne_Tuerkis", (0.05, 0.42, 0.45))
+    flag("M_Portalis_Fahne_Weiss", (0.75, 0.78, 0.76), amp_cm=28.0, speed=5.0)
+    flag("M_Portalis_Fahne_Sand", (0.55, 0.42, 0.22), amp_cm=30.0, speed=4.5)
+    if os.environ.get("PORTALIS_BODEN_SET") == "wind":
+        # Windblumen (P2-23): helle, zarte Blüten, leuchten schwach weiß-türkis (Name bleibt, Skripte verweisen darauf)
+        flat("M_Portalis_Eisblume", (0.85, 0.95, 0.93), emissive=(0.9, 1.9, 1.8), rough=0.6)
+    else:
+        flat("M_Portalis_Eisblume", (0.4, 0.7, 0.9), emissive=(0.6, 2.2, 4.0), rough=0.1)
     world_aligned("M_Portalis_Frostfels", "rock_face_04", (0.62, 0.67, 0.74), 320.0)
     world_aligned("M_Portalis_Schneedach", "snow_02", (0.95, 0.97, 1.0), 260.0)
     flat("M_Portalis_Eisfenster", (0.15, 0.32, 0.45), emissive=(1.1, 3.0, 6.5), rough=0.2)

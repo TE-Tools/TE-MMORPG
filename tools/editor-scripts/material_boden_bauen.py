@@ -60,7 +60,7 @@ TINT = {
     "glut": {"burned_ground_01": 0.5, "dark_rock": 0.7, "cracked_red_ground": 0.7, "red_laterite_soil_stones": 0.5},
     "frost": {"snow_02": 0.9, "snow_floor": 0.8, "rock_face_04": 0.75, "rocky_gravel": 0.8},
     "natur": {"forest_leaves_03": 0.42, "mud_forest": 0.5, "mossy_rock": 0.6, "wood_chip_path": 0.6},
-    "wind": {"aerial_grass_rock": 0.8, "rocky_gravel": 0.8, "rock_face_04": 0.8, "rocky_trail": 0.75},
+    "wind": {"aerial_grass_rock": 0.8, "rocky_gravel": 0.8, "rock_face_04": 0.8, "rocky_trail": 0.5},
 }.get(SET, {})
 # Schnee nur auf den Gipfeln (E51): ab dieser Höhe in Metern weiß, mit unregelmäßigem Rand
 SNOW_ABOVE_M = {"wind": 250.0}.get(SET)

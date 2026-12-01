@@ -88,7 +88,7 @@ try:
         c = pl.get_component_by_class(unreal.PointLightComponent)
         c.set_editor_property("intensity", 3500.0)
         c.set_editor_property("attenuation_radius", 4000.0)
-        c.set_editor_property("light_color", unreal.Color(r=120, g=190, b=255, a=255))
+        c.set_editor_property("light_color", unreal.Color(r=255, g=236, b=205, a=255))   # Windlicht (P2-23)
         c.set_editor_property("cast_shadows", False)
 
     # ---------------------------------------------------------------------------------
@@ -112,6 +112,16 @@ try:
     M_PORTAL = unreal.load_asset(MAT + "M_Portalis_Portal")
     EB = "/Game/ElderboomVillage/Meshes/"
     count = {"teile": 0}
+    # Windkamm (P2-23, E51): kein Eis mehr in Velmhir – Holz statt Eisblöcke, warmes Windlicht statt Eislicht, Tuchdächer statt Schnee
+    def _mat(name, fallback):
+        return unreal.load_asset(MAT + name) or fallback
+    M_WOOD = _mat("M_Portalis_Holz", M_STONE)
+    M_ICE = M_WOOD
+    M_WIN = _mat("M_Portalis_Windlicht", M_WIN)
+    M_SNOW = _mat("M_Portalis_Tuchdach", M_CLOTH)
+    M_FLAGS = [m for m in (_mat("M_Portalis_Fahne_Tuerkis", None), _mat("M_Portalis_Fahne_Weiss", None), _mat("M_Portalis_Fahne_Sand", None)) if m] or [M_CLOTH]
+    M_BANNER = _mat("M_Portalis_Banner", M_CLOTH)
+    WARM = (255, 236, 205)   # Lichtfarbe der Windlichter
 
     def part(mesh, mat, loc_m, rot=(0, 0, 0), scale=(1, 1, 1), label="Teil"):
         """Grundform an loc_m (Meter), rot = (pitch, yaw, roll), scale in Metern (Grundformen sind 1 m groß)."""
@@ -146,8 +156,30 @@ try:
         r = math.radians(yaw_deg)
         return cx + fx * math.cos(r) - fy * math.sin(r), cy + fx * math.sin(r) + fy * math.cos(r)
 
+    def rotor_part(loc, roll, size, label):
+        """Ein Flügelpaar eines Windrads: dreht sich im Spiel um die eigene X-Achse (Tag „Windrad“, PortalisWind.cpp)."""
+        a = part(CUBE, M_WOOD, loc, (0, 0, roll), size, label)
+        a.static_mesh_component.set_mobility(unreal.ComponentMobility.MOVABLE)
+        a.set_editor_property("tags", [unreal.Name("Windrad")])
+        return a
+
+    def windmill(x, y, z, label, r=3.2):
+        """Windrad auf einem Mast: Nabe zeigt nach Westen in den Wind, vier Flügel (zwei gekreuzte Paare) mit Tuchbespannung."""
+        part(CYL, M_WOOD, (x, y, z + 1.6), (0, 0, 0), (0.35, 0.35, 3.2), f"{label}_Mast")
+        part(CUBE, M_WOOD, (x - 0.3, y, z + 3.3), (0, 0, 0), (1.4, 0.7, 0.7), f"{label}_Kopf")
+        hub = (x - 1.1, y, z + 3.3)
+        for k in range(2):
+            rotor_part(hub, k * 90.0, (0.12, 0.18, r * 2), f"{label}_Fluegel{k}")
+            rotor_part(hub, k * 90.0, (0.06, 0.75, r * 1.4), f"{label}_Tuch{k}")
+
+    def flagpole(x, y, z, h, label, length=3.0, height=1.5, mat=None):
+        """Mast mit Fahne, die nach Osten weht (Yaw 0, siehe M_Portalis_Fahne_*)."""
+        part(CYL, M_WOOD, (x, y, z + h / 2), (0, 0, 0), (0.18, 0.18, h), f"{label}_Mast")
+        part(CUBE, mat or rnd.choice(M_FLAGS), (x + length / 2 + 0.1, y, z + h - height / 2 - 0.15), (0, 0, 0), (length, 0.04, height), f"{label}_Fahne")
+
     def house(name, xm, ym, yaw, w, d, h):
-        """Rhimen-Haus: Steinwände, Eisblöcke an den Ecken und als Band unter dem Dach, Schneedach, blaue Fenster."""
+        """Aeren-Haus (Windkamm): Steinwände, Holzbalken an den Ecken und als Band unter dem Dach, Tuchdach, warmes Licht;
+        auf manchen Dächern ein Windrad, ein Windfänger oder eine Fahne."""
         z = H(xm, ym)
         part(CUBE, M_STONE, (xm, ym, z + h / 2 - 0.3), (0, yaw, 0), (d, w, h + 0.6), f"Velmhir_{name}_Wand")
         part(CUBE, M_ICE, (xm, ym, z + h + 0.3), (0, yaw, 0), (d + 0.4, w + 0.4, 1.2), f"Velmhir_{name}_Eisband")
@@ -164,29 +196,51 @@ try:
             part(CUBE, M_WIN, (wx, wy, z + 2.6), (0, yaw, 0), (0.12, 0.9, 1.1), f"Velmhir_{name}_Fenster")
             sx2, sy2 = local(xm, ym, yaw, 0, side * (w / 2 + 0.05))
             part(CUBE, M_WIN, (sx2, sy2, z + 2.6), (0, yaw + 90, 0), (0.12, 0.9, 1.1), f"Velmhir_{name}_Fenster")
+        roof = z + h + 2.3
+        pick = rnd.random()
+        if pick < 0.35:
+            windmill(xm, ym, roof, f"Velmhir_{name}_Windrad", r=rnd.uniform(2.6, 3.6))
+            count["windraeder"] = count.get("windraeder", 0) + 1
+        elif pick < 0.55:
+            # Windfänger: schräg gestelltes Segel auf zwei Stangen
+            for s in (-1, 1):
+                px, py = local(xm, ym, yaw, 0, s * w * 0.25)
+                part(CYL, M_WOOD, (px, py, roof + 1.2), (0, 0, 0), (0.2, 0.2, 2.4), f"Velmhir_{name}_Segelstange")
+            part(CUBE, M_SNOW, (xm, ym, roof + 2.0), (35, yaw, 0), (2.6, w * 0.55, 0.06), f"Velmhir_{name}_Windfaenger")
+        elif pick < 0.8:
+            flagpole(xm, ym, roof - 0.4, 4.5, f"Velmhir_{name}_Fahne", 2.4, 1.1)
 
     def lamp(xm, ym, label):
         z = H(xm, ym)
         part(CYL, M_STONE, (xm, ym, z + 1.5), (0, 0, 0), (0.45, 0.45, 3.0), f"{label}_Pfahl")
-        part(SPHERE, M_WIN, (xm, ym, z + 3.3), (0, 0, 0), (0.75, 0.75, 0.75), f"{label}_Eislicht")
+        part(SPHERE, M_WIN, (xm, ym, z + 3.3), (0, 0, 0), (0.75, 0.75, 0.75), f"{label}_Windlicht")
 
-    # 1) Halle des Stillen Frosts: Fassade vor der Eiswand, großes Tor, gewölbte Eisdecke darüber
+    # 1) Halle der Winde (früher Halle des Stillen Frosts): Fassade vor der Felswand, großes Tor, darüber eine offene Bogenreihe
     zh = H(-170, 0)
     part(CUBE, M_STONE, (-183, 0, zh + 12), (0, 0, 0), (7, 46, 24), "Halle_Fassade")
     part(CUBE, M_DARK, (-179.4, 0, zh + 7), (0, 0, 0), (0.3, 12, 14), "Halle_Tor")
     for s in (-1, 1):
         part(CUBE, M_STONE, (-178.6, s * 7.6, zh + 8), (0, 0, 0), (2.6, 2.6, 16), f"Halle_Pfeiler_{s}")
-        part(CUBE, M_ICE, (-178.4, s * 15.5, zh + 9), (0, 0, 0), (1.8, 3.0, 18), f"Halle_Eissaeule_{s}")
+        part(CUBE, M_STONE, (-178.4, s * 15.5, zh + 9), (0, 0, 0), (1.8, 3.0, 18), f"Halle_Saeule_{s}")
+        part(CUBE, M_BANNER, (-178.1, s * 19.5, zh + 14), (0, 0, 0), (0.08, 3.2, 12), f"Halle_Banner_{s}")
         for k, yy in enumerate((11.5, 19.5)):
             part(CUBE, M_WIN, (-179.4, s * yy, zh + 17), (0, 0, 0), (0.3, 1.4, 4.5), f"Halle_Fenster_{s}_{k}")
         # Eisfeuer-Schalen neben dem Tor (Velmhir kennt kein offenes Feuer)
         part(CYL, M_STONE, (-173, s * 11, zh + 0.6), (0, 0, 0), (1.6, 1.6, 1.2), f"Halle_Schale_{s}")
         part(SPHERE, M_WIN, (-173, s * 11, zh + 1.5), (0, 0, 0), (1.3, 1.3, 0.9), f"Halle_Eisfeuer_{s}")
     part(CUBE, M_STONE, (-178.4, 0, zh + 15.6), (0, 0, 0), (3.2, 18.5, 2.6), "Halle_Sturz")
-    part(SPHERE, M_ICE, (-187, 0, zh + 24), (0, 0, 0), (14, 44, 16), "Halle_Eiskuppel")
+    # Offene Bogenreihe auf der Fassade: sieben Öffnungen, durch die der Wind pfeift; Dach aus Stein, Windräder obenauf
+    part(CUBE, M_STONE, (-183, 0, zh + 24.4), (0, 0, 0), (7, 46, 0.8), "Halle_Bogen_Boden")
+    for k in range(8):
+        yy = -21 + k * 6
+        part(CUBE, M_STONE, (-180.5, yy, zh + 29), (0, 0, 0), (1.4, 1.4, 8.5), f"Halle_Bogen_Pfeiler_{k}")
+        part(CUBE, M_STONE, (-185.5, yy, zh + 29), (0, 0, 0), (1.4, 1.4, 8.5), f"Halle_Bogen_Pfeiler_hinten_{k}")
+    part(CUBE, M_STONE, (-183, 0, zh + 34.6), (0, 0, 0), (7.6, 47, 1.2), "Halle_Bogen_Dach")
+    for k, yy in enumerate((-15, 0, 15)):
+        windmill(-183, yy, zh + 35.2, f"Halle_Windrad_{k}", r=4.2)
     for i in range(3):
         part(CUBE, M_STONE, (-176.5 + i * 1.6, 0, zh + 0.15 - i * 0.3), (0, 0, 0), (1.6, 16 - i * 0.5, 0.6), f"Halle_Stufe_{i}")
-    light((-170, 0, zh + 6), (140, 200, 255), 6000.0, 2500.0, "Halle_Licht")
+    light((-170, 0, zh + 6), WARM, 6000.0, 2500.0, "Halle_Licht")
 
     # 2) Rampen in der Wand und Aussichtsgalerie auf 40 m (nördlich der Halle)
     def ramp(y0, y1, z0, z1, label):
@@ -205,6 +259,8 @@ try:
         part(CUBE, M_WIN, (-185.8, (ya + yb) / 2, zz + 2.5), (0, 0, 0), (0.3, 3.0, 3.6), f"Galerie_Gang_{k}")   # Gang in die Wand
     part(CUBE, M_STONE, (-182.5, 180, zr + 39.7), (0, 0, 0), (6.0, 76, 0.7), "Galerie_Boden")
     part(CUBE, M_ICE, (-179.6, 180, zr + 40.6), (0, 0, 0), (0.3, 76, 1.2), "Galerie_Gelaender")
+    for i in range(9):
+        flagpole(-179.6, 146 + i * 8.5, zr + 40.0, 3.6, f"Galerie_Wimpel_{i}", 2.0, 0.6)   # Wimpel an der Galerie
     for i in range(6):
         part(CUBE, M_WIN, (-185.7, 150 + i * 12, zr + 43), (0, 0, 0), (0.3, 2.2, 3.2), f"Galerie_Fenster_{i}")
     for i in range(5):
@@ -238,7 +294,7 @@ try:
                 yaw = -90.0 * s   # Tür zur Hauptstraße
                 house(f"Unten_{int(row_x)}_{s}_{k}", row_x, s * yy, yaw, rnd.uniform(11, 14), rnd.uniform(9, 12), rnd.uniform(5, 6.5))
                 houses += 1
-    log(f"Velmhir: Halle des Stillen Frosts, Galerie mit 3 Rampen, {houses} Häuser")
+    log(f"Velmhir: Halle der Winde, Galerie mit 3 Rampen, {houses} Häuser, {count.get('windraeder', 0)} Windräder auf Dächern")
 
     # 5) Markt vor der Halle (untere Terrasse, um (−80, 0))
     stalls = 0
@@ -287,8 +343,27 @@ try:
         lamp(-128, yy, f"Laterne_{lamps}")
         lamps += 1
     for i, (xx, yy) in enumerate(((-100, 0), (-60, 0), (-140, 60), (-140, -60), (-100, 85), (-100, -85))):
-        light((xx, yy, H(xx, yy) + 5), (150, 205, 255), 7000.0, 2200.0, f"Velmhir_Licht_{i}")
-    log(f"{lamps} Eislicht-Laternen")
+        light((xx, yy, H(xx, yy) + 5), WARM, 7000.0, 2200.0, f"Velmhir_Licht_{i}")
+    # Fahnenmasten an der Hauptstraße und am Markt (wehen alle nach Osten – mit dem Wind)
+    flags = 0
+    for xx in (-115, -88, -72, -45):
+        for s in (-1, 1):
+            flagpole(xx, s * 13, H(xx, s * 13), 9.0, f"Strasse_Fahne_{flags}", 3.4, 1.7)
+            flags += 1
+    log(f"{lamps} Windlicht-Laternen, {flags} Fahnenmasten")
+
+    # Adlerhorste an den Talwänden: Reisignester auf Felsvorsprüngen
+    for i, (nx, ny) in enumerate(((-505, -300), (520, 160), (-520, 540), (505, -620), (-470, 60))):
+        nz = H(nx, ny)
+        part(CUBE, M_STONE, (nx, ny, nz - 0.5), (rnd.uniform(-5, 5), rnd.uniform(0, 360), 0), (7, 7, 2.2), f"Horst_{i}_Sims")
+        part(CYL, M_WOOD, (nx, ny, nz + 0.9), (0, 0, 0), (4.2, 4.2, 1.0), f"Horst_{i}_Nest")
+        for k in range(10):
+            a = 2 * math.pi * k / 10
+            part(CUBE, M_WOOD, (nx + math.cos(a) * 2.0, ny + math.sin(a) * 2.0, nz + 1.4), (rnd.uniform(-20, 20), math.degrees(a) + 90, rnd.uniform(-15, 15)),
+                 (2.4, 0.25, 0.25), f"Horst_{i}_Ast{k}")
+        for k in range(2):
+            part(SPHERE, M_SNOW, (nx + k * 0.5 - 0.25, ny, nz + 1.55), (0, 0, 0), (0.35, 0.3, 0.42), f"Horst_{i}_Ei{k}")
+    log("5 Adlerhorste an den Talwänden")
 
     # ---------------------------------------------------------------------------------
     # Questorte im Tal (STARTGEBIETE.md, Tabelle „Questorte“)
@@ -341,7 +416,7 @@ try:
         rr = rnd.uniform(11, 20)
         xx, yy = px0 + math.cos(a) * rr, py0 + math.sin(a) * rr
         h = rnd.uniform(4, 10)
-        part(CUBE, M_ICE, (xx, yy, H(xx, yy) + h * 0.3), (rnd.uniform(-10, 10), rnd.uniform(0, 360), rnd.uniform(-10, 10)), (rnd.uniform(3, 6), rnd.uniform(3, 6), h), f"Pforte_Eis_{i}")
+        part(CUBE, M_STONE, (xx, yy, H(xx, yy) + h * 0.3), (rnd.uniform(-10, 10), rnd.uniform(0, 360), rnd.uniform(-10, 10)), (rnd.uniform(3, 6), rnd.uniform(3, 6), h), f"Pforte_Fels_{i}")
     light((px0, py0 - 3, zp + 4), (120, 170, 255), 20000.0, 2500.0, "Pforte_Licht")
     log(f"Questorte: Seetor, Lager der Fremden, Expedition, Steinmänner, Eingeschlossene Pforte; insgesamt {count['teile']} Teile")
     M_PINE = unreal.load_asset(MAT + "M_Portalis_Kiefer")
@@ -505,7 +580,7 @@ try:
                 part(CONE, M_FLOWER, (x + rnd.uniform(-0.4, 0.4), y + rnd.uniform(-0.4, 0.4), z + hh * 0.45),
                      (rnd.uniform(-25, 25), rnd.uniform(0, 360), rnd.uniform(-25, 25)), (0.18, 0.18, hh), f"Eisblume_{flowers}_{k}")
             flowers += 1
-    log(f"{flowers} Eisblumen-Büschel")
+    log(f"{flowers} Windblumen-Büschel")
 
     # Grünes Gras und Moos an den heißen Quellen (Gegensatz zum Eis)
     grass = 0
