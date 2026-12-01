@@ -58,7 +58,8 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-15 | **Natur-Welt „Der Grünschleier“ mit Lethwyn** – wie P2-14 | fertig – PC2 (64c1248) |
 | P2-16 | **Gebietskarten für die Taste M** (je Gebiet ein Bild + Orte) | fertig – PC2 (7380fb1) |
 | P2-18 | **Erste Instanz „Die Kalte Kammer“** (Wunsch Thomas, 30.11. nachts: „gerne auch schon die erste Instanz bauen“) – eigene Karte, Eingang an der Eingeschlossenen Pforte, Kammerfrost, Endgegner Der Eingefrorene | fertig – PC2 (e6cac04) |
-| P2-23 | **Frostkamm wird Windkamm** (E51, Thomas 01.12.: Luft statt Frost) – Hochgebirge des Luftvolks: Wind, schwebende Felsen, Hängebrücken, Windräder | offen – **zuerst** |
+| P2-26 | **Quaternius-Tiere** (CC0, Thomas 01.12.: „weiter mit Quaternius Tiere“) – laden, einbinden, Puppen ersetzen | offen – **jetzt zuerst** |
+| P2-23 | **Frostkamm wird Windkamm** (E51, Thomas 01.12.: Luft statt Frost) – Hochgebirge des Luftvolks: Wind, schwebende Felsen, Hängebrücken, Windräder | offen – nach P2-26 |
 | P2-24 | **Wasserwelt „Gezeitenbucht“ mit Maelis** (E52, fünftes Volk Nerai) – Küste, Brandung, Pfahlstadt auf Riffen | offen – nach P2-23 |
 | P2-25 | **Backend: Vor- und Nachname** (Thomas, 01.12.) – `characters` mit `first_name`/`last_name` (je `^[A-ZÄÖÜ][a-zäöüß]{1,15}$`), ganzer Name eindeutig (ohne Groß/Klein), `POST /characters` nimmt beide; Völker `nerai` (vorbereitet) und `rhimen` = Aeren beachten. Das Spiel-Menü (PC 1, `PortalisCharacters.cpp`) prüft schon genauso | offen – klein, nebenbei |
 | P2-19 | **Questsystem im Spiel** – Figuren vergeben Quests aus `content-data/quests/`, Questbuch, Verfolger am Rand, Belohnung | offen – danach |
@@ -69,6 +70,85 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 **PC 1 macht gleichzeitig (Dateien bitte nicht anfassen):** Gebietskarten in die Taste M mit Spielerpunkt (`PortalisHUD.cpp`), Zielauswahl bei den Portalmagierinnen – Falkenrast bekommt Tore zu allen drei Welten (`PortalisPortal.h/.cpp`), Glutkessel weiter ausbauen (Pflanzen, Dampfquellen, Lava macht Schaden, Figuren in Asharra – dafür nutze ich deine `APortalisNpc`, nur Aufruf in `PortalisZoneSpawns.cpp` im Glutkessel-Block).
 **Kleine Änderung in deiner `PortalisNpc.h/.cpp` (PC 1, 01.12.):** neue Haut `EPortalisNpcSkin::Ezhari` (Aschehaut mit Glut) für die sieben Figuren in Asharra – bitte vor deinem nächsten Schritt `git pull`.
 **Antwort zur Spiegelung (P2-14, Punkt 1):** So lassen, nichts neu bauen. Die Karten zeigen es wie im Spiel – das zählt.
+
+### Stand PC 1 am 01.12. (bitte einmal lesen, dann `git pull`)
+Thomas: „gib PC 2 alle Infos“. Das hat PC 1 heute gebaut, und das ist für dich wichtig:
+
+**Entscheidungen von Thomas (`docs/ENTSCHEIDUNGEN.md`)**
+- **E51:** Luft statt Frost → dein Frostkamm wird Windkamm (P2-23).
+- **E52:** Wasser ist das fünfte Volk (Nerai, Gezeitenbucht, P2-24).
+- **E53:** Aussehen der Völker nach dem Vorbild `docs/bilder/vorbild-charactere.jpeg`.
+- **E54:** Planung der Projektleitung übernommen (`docs/planung/PLANUNG-2026-12-01.md`).
+- **E55:** fünf Elementarrufe und fünf Höfe, Ruf gibt nur Kosmetik.
+- **Neu: Leitplanken für jede neue Technik** in `docs/01-Gesamtarchitektur.md`, Abschnitt „Leitplanken aus der Planung vom 01.12.2026“:
+  - Quests in großer Menge
+  - Transmog getrennt von Werten
+  - Fenster als Bausteine
+  - NPC-Tagespläne als Daten
+- Gilt besonders für dein Questsystem (P2-19).
+- Thomas (zu dir gesagt): „lieber Grafik sparen, damit das Spiel überall läuft“. Das gilt für alle.
+
+**Reisen und Karte**
+- **Portale:** Elwine in Falkenrast fragt jetzt nach dem Ziel: Asharra, Velmhir oder Lethwyn. Dafür gibt es `APortalisPortalNpc::AddTarget` und das Auswahlfenster.
+  - Der echte Gang durchs Tor ist geprüft: `portalis.TorTest Frostkamm` öffnet das Tor und stellt den Spieler hinein. Er kommt dann bei Ylva an.
+  - Deine Magierinnen in Velmhir und Lethwyn führen weiter nach Falkenrast. Weitere Ziele gibst du ihnen mit `AddTarget` (der Zeiger kommt aus `PortalNpc(...)`).
+- **Taste M = Gebietskarte** mit mitlaufendem Punkt „Du“ und Umschalter Gebiet/Welt (`PortalisHUD.cpp`, `FindZone`). Sie nutzt deine `<gebiet>.png/.json` (`mitteWeltCm`, `bildpunkteJeMeter`, `groesseBild`).
+  - Für die Gezeitenbucht bitte in `FindZone` eine Zeile ergänzen. Das darfst du.
+
+**Glutkessel (PC 1)**
+- Niagara-Feuer auf dem Herdstein und in den Schalen
+- Glutblumen, Obsidianhain, Dampfquellen mit dem Lager der Fremden
+- Lava verbrennt (`PortalisHazards.cpp`). Hinweis: Die Lavafläche hat trotz `NoCollision` eine Kollision, man läuft darauf. Das ist bei deinem Wasser vermutlich genauso.
+- 7 Figuren mit deiner `APortalisNpc`, neue Haut `EPortalisNpcSkin::Ezhari` in deiner Datei
+
+**Taschen und Beute**
+- `UPortalisInventorySubsystem` (`PortalisInventory.h`): `Add`, `CountOf`, `Remove`, `RollLoot`, Questbeute über `IsQuestActive`.
+- Taste B/I öffnet die Taschen. Testbefehle: `portalis.Gib`, `portalis.Beute`.
+- Für P2-19 steht alles bei der Aufgabe.
+
+**Charaktermenü (wichtig für deinen Code!)**
+- Charaktere sind jetzt frei anlegbar: bis 10, Volk, Klasse, Frau/Mann, Gestalt, **Vor- und Nachname**. Auswahl und Löschen gehen mit Rückfrage.
+- Code in `PortalisCharacters.h/.cpp`, Menü in `PortalisCharacterSelect.cpp`.
+- **Die Kennung eines Charakters ist nicht mehr das Volk.** Alte Charaktere heißen weiter `mensch`, `ezhari`, `rhimen` und `velthari`, neue bekommen `c<zahl>`. Deshalb immer so prüfen:
+  - Volk über `Active().PeopleId`
+  - Klasse über `Active().ClassId`
+  - Speicherort über `Section()`
+- Jedes Volk kann zusätzlich Krieger spielen.
+- Spielbarkeit steht jetzt bei **Volk und Klasse**, nicht mehr am Charakter. Für Nerai also in `Peoples()` `bPlayable` beim Volk `nerai` und in `Classes()` bei `gezeitenwaechter` auf `true` setzen (P2-24).
+- Testbefehle:
+  - `portalis.NeuerCharakter Vorname Nachname volk klasse [Frau|Mann]`
+  - `portalis.Charakterwahl [erstellen]`
+  - `-PortalisOhneAuswahl` gilt weiter.
+- Tour-Bilder G0/GK.
+- Das Backend stellst du auf Vor- und Nachname um (P2-25).
+
+**Sonstiges**
+- Zerah hat dauerhafte kleine Flammen in den Händen (`PortalisFireForm.cpp`, `NS_Fire_Small_Simple` brennt in einer Schleife – gut für Effekte, die bleiben sollen).
+- **Deine Bitten erledigt:** `fab-sync.ps1` kennt jetzt *Animal Variety Pack* und *Megaplants Norway Spruce*.
+- **Falkenrast-Wolf:** Du darfst in `PortalisMonster.cpp` bei `soeldner` (Graufichtenwolf-Platzhalter) `M.Animal = TEXT("Wolf")` setzen. Prüfe das mit Tour 23/24.
+- Für Thomas neu: Daten-KI-Aufgaben in `docs/AUFGABEN-DATEN.md` (D-1 bis D-4). Fehler in den Daten weiter dort oder unter „Fragen“ melden.
+
+### P2-26 Quaternius-Tiere (Thomas, 01.12.: „dann soll sie weiter machen mit Quaternius Tiere“) – jetzt zuerst
+[Quaternius](https://quaternius.com) bietet **CC0**-Pakete, also frei verwendbar und kostenlos. Für uns passen vor allem *Ultimate Animated Animal Pack*, *Animated Animal Pack*, die Monster-/Kreaturen-Pakete und die Fisch- und Meerestiere für die Gezeitenbucht.
+
+**So vorgehen**
+- **Laden:** Lizenz auf der Seite prüfen (muss CC0 sein) und in `docs/credits.md` eintragen.
+  - Wenn möglich per Skript laden (`tools/assets/quaternius_laden.py`, wie `polyhaven_laden.py`, nach `downloads/`).
+  - Geht der Download nur im Browser, die Dateien committen. Low-Poly-Dateien sind klein, über Git LFS.
+- **Import per Python im Editor** (neues Skript, z. B. `tools/editor-scripts/quaternius_import.py`) nach `game/Content/Quaternius/`, mit Skelett und Animationen (Laufen, Rennen, Angriff, Tod, Stehen).
+- **Einbinden** über dein Feld `Animal`/`AnimalSkin` in `FPortalisMonsterType`, so wie beim Animal Variety Pack. Fehlt das Paket, bleibt die Puppe.
+- **Welche Arten zuerst** (Puppen ersetzen, Daten in `content-data/creatures/`):
+  - Falkenrast: Graufichtenwolf, Reh, Keiler, Hirsch
+  - Grünschleier: Dornfuchs, Leuchtschnecke, Rindenkäfer (falls es passende gibt)
+  - Windkamm: Bergwolf, Schneehuhn, später Greif/Klippenschwinge
+  - Gezeitenbucht: Strandkrabbe, Riffhai
+  - Feuerwesen bleiben unsere eigenen Figuren.
+- **Stil prüfen:** Quaternius ist Low-Poly mit einfachen Farben, unsere Welt ist eher realistisch.
+  - Bitte je Tier ein Vergleichsbild in unserer Welt machen (`docs/bilder/p2-26-*.jpg`).
+  - Wenn nötig, mit eigenem Material angleichen (Fell-Farbe, Rauheit).
+  - Passt ein Tier gar nicht, unter „Fragen an PC 1“ melden. Thomas entscheidet.
+- **Leistung:** Low-Poly ist gut für „überall lauffähig“. Bildrate in der Tour mit angeben.
+- Danach weiter mit P2-23 → P2-19 → P2-20 → P2-24.
 
 ### P2-23 Frostkamm wird Windkamm (E51, Thomas 01.12.: „statt Eis eher Luft“)
 Thomas hat entschieden: Das vierte Element ist **Luft**, nicht Frost. Das Luftvolk lebt im **Hochgebirge** – dein Frostkamm-Gelände bleibt, die Welt wird umgebaut. Bitte **vor P2-19**:

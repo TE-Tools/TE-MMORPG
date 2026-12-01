@@ -29,7 +29,9 @@ $packs = @(
   @{ Name = 'Free Magic Niagara (Fab)'; Kind = 'vault'; Pattern = '*'; Folders = @('Free_Magic') },
   @{ Name = 'Niagara Slash (Fab)'; Kind = 'vault'; Pattern = 'Niagara*'; Folders = @('Knife_light') },
   @{ Name = 'MagicCircle VFX (Fab)'; Kind = 'vault'; Pattern = 'Demonsla*'; Folders = @('Demonslayer_Akaza') },
-  @{ Name = 'Dynamic Falling & Rolling Animation Pack (Fab)'; Kind = 'vault'; Pattern = 'DynamicF*'; Folders = @('DynamicFalling') }
+  @{ Name = 'Dynamic Falling & Rolling Animation Pack (Fab)'; Kind = 'vault'; Pattern = 'DynamicF*'; Folders = @('DynamicFalling') },
+  @{ Name = 'ANIMAL VARIETY PACK (Fab)'; Kind = 'vault'; Pattern = 'ANIMALVA*'; Folders = @('AnimalVarietyPack') },
+  @{ Name = 'Megaplants Norway Spruce (Fab)'; Kind = 'vault'; Pattern = 'Megaplan*'; Folders = @('Megaplant_Library') }
 )
 
 function Find-Source($pack) {
