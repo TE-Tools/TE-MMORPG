@@ -1,0 +1,18 @@
+{
+  "id": "ilvar-laubwind",
+  "contentVersion": 1,
+  "npc": "ilvar-laubwind",
+  "greetings": [
+    {
+      "text": "Willkommen bei uns oben! Pass auf die Körbe auf, Maelis hat sie gerade gefärbt."
+    },
+    {
+      "text": "Unsere Kleinen spielen unten an der Quelle. Wenn du sie siehst, schick sie zum Essen hoch."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Ein Korb aus Lethwyn hält hundert Jahre. Sagt jedenfalls Großmutter Wenna."
+    }
+  ]
+}

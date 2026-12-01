@@ -36,6 +36,7 @@ struct FPortalisMonsterType
 	// Ersetzt Puppe, LookClass und Haut. Fehlt das Paket, bleibt es bei der Puppe.
 	const TCHAR* Animal = nullptr;
 	const TCHAR* AnimalSkin = nullptr;   // Fellvariante, z. B. "Arctic" (M_Wolf → M_WolfArctic)
+	bool bFriendly = false;              // Bewohner, Kinder, zahme Tiere (P2-40): nicht angreifbar, kein Ziel
 
 	static const FPortalisMonsterType* Find(FName Id);
 };

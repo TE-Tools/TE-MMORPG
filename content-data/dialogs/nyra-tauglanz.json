@@ -1,0 +1,18 @@
+{
+  "id": "nyra-tauglanz",
+  "contentVersion": 1,
+  "npc": "nyra-tauglanz",
+  "greetings": [
+    {
+      "text": "Riechst du das? Pilze, Kräuter und ein Löffel Honig von Oren."
+    },
+    {
+      "text": "Unser Sohn will Brückenbauer werden wie Hollin. Ich habe ein bisschen Angst, ehrlich gesagt."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Das Geheimnis guter Suppe? Man muss ihr ein Lied vorsingen."
+    }
+  ]
+}

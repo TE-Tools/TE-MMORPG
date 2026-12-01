@@ -1,0 +1,18 @@
+{
+  "id": "tiro-sonnhain",
+  "contentVersion": 1,
+  "npc": "tiro-sonnhain",
+  "greetings": [
+    {
+      "text": "Hör mal! Diese Flöte klingt wie ein Rotkehlchen."
+    },
+    {
+      "text": "Wenn die Kinder an der Quelle spielen, spiele ich ihnen etwas vor."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Lenja behauptet, meine Flöten seien zu laut. Die Feen sehen das anders."
+    }
+  ]
+}

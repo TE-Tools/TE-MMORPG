@@ -1,0 +1,11 @@
+{
+  "id": "nyra-tauglanz",
+  "contentVersion": 1,
+  "name": "Nyra Tauglanz",
+  "title": "Kräuterköchin",
+  "zone": "gruenschleier",
+  "roles": [
+    "bewohner"
+  ],
+  "description": "Kocht für die Familie Tauglanz und für die halbe Stadt. Die Frau von Oren."
+}

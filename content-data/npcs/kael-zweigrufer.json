@@ -1,0 +1,11 @@
+{
+  "id": "kael-zweigrufer",
+  "contentVersion": 1,
+  "name": "Kael Zweigrufer",
+  "title": "Wächter der oberen Ebene",
+  "zone": "gruenschleier",
+  "roles": [
+    "wache"
+  ],
+  "description": "Wacht von den höchsten Plattformen über Lethwyn. Sieht jeden, der aus dem Wald kommt."
+}

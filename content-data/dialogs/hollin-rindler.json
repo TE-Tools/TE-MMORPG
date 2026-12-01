@@ -1,0 +1,18 @@
+{
+  "id": "hollin-rindler",
+  "contentVersion": 1,
+  "npc": "hollin-rindler",
+  "greetings": [
+    {
+      "text": "Jede Brücke hier habe ich mit diesen Händen geknüpft. Und keine ist je gerissen!"
+    },
+    {
+      "text": "Wir fällen keinen Baum. Wir bitten ihn, uns ein Stück Holz zu leihen."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die kleinen Blütenbäume zwischen den großen? Die hat der Wald uns geschenkt, damit die Kinder nicht so hoch klettern müssen."
+    }
+  ]
+}

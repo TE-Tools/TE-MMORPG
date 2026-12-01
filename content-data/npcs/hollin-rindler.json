@@ -1,0 +1,11 @@
+{
+  "id": "hollin-rindler",
+  "contentVersion": 1,
+  "name": "Hollin Rindler",
+  "title": "Schreiner von Lethwyn",
+  "zone": "gruenschleier",
+  "roles": [
+    "bewohner"
+  ],
+  "description": "Hat die meisten Brücken zwischen den Bäumen gebaut. Sitzt nach der Arbeit gern in der Goldenen Blüte."
+}

@@ -97,7 +97,7 @@ export const Npc = z.object({
   name: z.string(),
   title: z.string().optional(),
   zone: Id,
-  roles: z.array(z.enum(["questgeber", "haendler", "teleporter", "lehrer", "wirt", "wache"])).min(1),
+  roles: z.array(z.enum(["questgeber", "haendler", "teleporter", "lehrer", "wirt", "wache", "bewohner"])).min(1),
   description: z.string(),
 });
 

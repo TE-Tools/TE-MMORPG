@@ -1,0 +1,21 @@
+{
+  "id": "rosalind-honigtau",
+  "contentVersion": 1,
+  "npc": "rosalind-honigtau",
+  "greetings": [
+    {
+      "text": "Willkommen in der Goldenen Blüte! Setz dich ans Feuer, der Blütentee ist gleich fertig."
+    },
+    {
+      "text": "Müde? Oben sind die Betten frisch bezogen. Mit Lavendel, versteht sich."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Lenja spielt jeden Abend. Wenn die Feen durchs Fenster kommen, weißt du, dass das Lied gut war."
+    },
+    {
+      "text": "Die Ranken am Haus? Die haben wir nie gepflanzt. Sie kamen von selbst, als das Haus fertig war."
+    }
+  ]
+}

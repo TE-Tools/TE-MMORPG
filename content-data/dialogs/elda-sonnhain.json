@@ -1,0 +1,18 @@
+{
+  "id": "elda-sonnhain",
+  "contentVersion": 1,
+  "npc": "elda-sonnhain",
+  "greetings": [
+    {
+      "text": "Gefallen dir die Blumen? Jeden Morgen pflanze ich neue, und jeden Abend sind es doppelt so viele."
+    },
+    {
+      "text": "Tiro schnitzt Flöten, ich ziehe Blumen. Zusammen machen wir Lethwyn bunt und laut."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die Blütenbögen am Platz habe ich für Großmutter Wennas Geburtstag gebaut."
+    }
+  ]
+}

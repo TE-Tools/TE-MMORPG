@@ -1,0 +1,18 @@
+{
+  "id": "lenja-blattsang",
+  "contentVersion": 1,
+  "npc": "lenja-blattsang",
+  "greetings": [
+    {
+      "text": "Ein Lied? Ich hätte eins über einen Helden, der durch ein Portal fiel. Ach, das bist ja du!"
+    },
+    {
+      "text": "Hörst du das Summen? Das sind die Feen. Sie singen immer einen Ton zu hoch."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Das schönste Lied von Lethwyn handelt von den sieben Kronenbäumen. Jeder hat eine eigene Strophe."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "wenna-moosbart",
+  "contentVersion": 1,
+  "npc": "wenna-moosbart",
+  "greetings": [
+    {
+      "text": "Komm her, Kind, setz dich. Kennst du schon die Geschichte vom ersten Portal?"
+    },
+    {
+      "text": "Meine Enkel rennen wieder um die Quelle. Sie werden nie müde, die Kleinen."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Früher, als ich jung war, gab es hier nur einen einzigen Baum. Heute sind es sieben. Und alle reden."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "oren-tauglanz",
+  "contentVersion": 1,
+  "npc": "oren-tauglanz",
+  "greetings": [
+    {
+      "text": "Bsss... oh, Verzeihung, ich rede zu viel mit meinen Bienen."
+    },
+    {
+      "text": "Nyra kocht heute Honigsuppe. Du bist herzlich eingeladen!"
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die Feen naschen heimlich von meinem Honig. Ich lasse sie. Sie bestäuben dafür die Blumen."
+    }
+  ]
+}

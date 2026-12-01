@@ -1,0 +1,11 @@
+{
+  "id": "tamsin-flimmerblatt",
+  "contentVersion": 1,
+  "name": "Tamsin Flimmerblatt",
+  "title": "Feenhüterin",
+  "zone": "gruenschleier",
+  "roles": [
+    "bewohner"
+  ],
+  "description": "Kümmert sich um die kleinen Lichtfeen, die um Lethwyn fliegen. Auf ihrer Schulter sitzt fast immer eine."
+}

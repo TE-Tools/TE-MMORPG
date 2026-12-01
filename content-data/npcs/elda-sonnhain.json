@@ -1,0 +1,11 @@
+{
+  "id": "elda-sonnhain",
+  "contentVersion": 1,
+  "name": "Elda Sonnhain",
+  "title": "Gärtnerin",
+  "zone": "gruenschleier",
+  "roles": [
+    "bewohner"
+  ],
+  "description": "Pflegt die Blumenbeete und Blütenbögen von Lethwyn. Hat immer Erde an den Händen."
+}

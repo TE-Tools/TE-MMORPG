@@ -186,6 +186,11 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 			{TEXT("N11_verwurzelte_pforte"), FVector(-60000, 57000, 3800), FRotator(-6, 90, 0), false, 10.0f},
 			{TEXT("N12_wurzelsprecher_tahren"), FVector(-300, 3300, 120), FRotator(-4, 70, 0), false, 10.0f},
 			{TEXT("N13_dornfuechse"), FVector(-42500, 10000, 1000), FRotator(-10, 135, 0), false, 10.0f},
+			{TEXT("N14_blumenwiese"), FVector(-1800, -1200, 220), FRotator(-8, 40, 0), false, 10.0f},
+			{TEXT("N15_feen_abend"), FVector(-1800, -1200, 220), FRotator(-8, 40, 0), false, 19.8f},
+			{TEXT("N16_gasthaus"), FVector(0, 4600, 350), FRotator(-3, 90, 0), false, 10.0f},
+			{TEXT("N17_schankraum"), FVector(500, 8300, 250), FRotator(-6, 105, 0), false, 10.0f},
+			{TEXT("N18_stadt_von_oben"), FVector(0, -6000, 5500), FRotator(-28, 90, 0), false, 10.0f},
 			{TEXT("V1_tiervergleich"), FVector(0, 250, 220), FRotator(-6, 90, 0), false, 10.0f},   // nur mit -PortalisTierVergleich
 		};
 	}

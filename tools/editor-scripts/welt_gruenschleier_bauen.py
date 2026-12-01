@@ -99,7 +99,7 @@ try:
         "Dunkel", "Portal", "Quellwasser", "Tuch")}
     count = {"teile": 0}
 
-    def part(mesh, mat, loc_m, rot=(0, 0, 0), scale=(1, 1, 1), label="Teil"):
+    def part(mesh, mat, loc_m, rot=(0, 0, 0), scale=(1, 1, 1), label="Teil", collide=True):
         a = actor_sub.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(loc_m[0] * 100, loc_m[1] * 100, loc_m[2] * 100),
                                              unreal.Rotator(pitch=rot[0], yaw=rot[1], roll=rot[2]))
         a.set_actor_label(label)
@@ -107,9 +107,43 @@ try:
         c.set_static_mesh(mesh)
         if mat:
             c.set_material(0, mat)
+        if not collide:
+            c.set_collision_profile_name("NoCollision")   # Deko: man läuft hindurch, kostet keine Kollision
+            c.set_editor_property("cast_shadow", False)
+        # Grafik sparen (Thomas: „soll überall laufen“): kleine Teile nur aus der Nähe zeichnen
+        if max(abs(v) for v in scale) < 2.0:
+            c.set_editor_property("ld_max_draw_distance", 4500.0 if not collide else 7000.0)
         a.set_actor_scale3d(unreal.Vector(*scale))
         count["teile"] += 1
         return a
+
+    # Kitschblumen (blumen_meshes_bauen.py) als Deko: Blumenkästen, Beete, Ranken, Girlanden
+    KB = [m for m in (unreal.load_asset(f"/Game/Portalis/Blumen/SM_Kitschblume_{c}") for c in
+                      ("Rosa", "Pink", "Lila", "Blau", "Gelb", "Orange", "Rot", "Weiss")) if m]
+
+    def blume(x, y, z, s=1.0, label="Blume"):
+        if KB:
+            part(rnd.choice(KB), None, (x, y, z), (0, rnd.uniform(0, 360), 0), (s, s, s), label, collide=False)
+
+    def spot(x, y, z, slot):
+        """Platz für einen Bewohner (PortalisZoneSpawns.cpp stellt dort eine Figur hin)."""
+        t = spawn(unreal.TargetPoint, (x * 100, y * 100, z * 100 + 20), label=f"Bewohnerplatz_{slot}")
+        t.set_editor_property("tags", [unreal.Name("Bewohnerplatz"), unreal.Name(slot)])
+
+    def vine_strand(x, y, z0, z1, ang, label, flowers=True):
+        """Ranke an einer Wand: Strang, Blätter abwechselnd, ab und zu eine Blüte."""
+        ox, oy = math.cos(ang) * 0.12, math.sin(ang) * 0.12
+        part(CYL, M["Laub"], (x + ox, y + oy, (z0 + z1) / 2), (rnd.uniform(-5, 5), 0, rnd.uniform(-5, 5)), (0.09, 0.09, z1 - z0), f"{label}_Strang", collide=False)
+        k = 0
+        zz = z0 + 0.4
+        while zz < z1:
+            side = 1 if k % 2 else -1
+            px, py = x + ox * 2 - math.sin(ang) * 0.25 * side, y + oy * 2 + math.cos(ang) * 0.25 * side
+            part(SPHERE, M["Laub"], (px, py, zz), (0, math.degrees(ang) + side * 35, 0), (0.55, 0.35, 0.22), f"{label}_Blatt", collide=False)
+            if flowers and rnd.random() < 0.35:
+                blume(px + ox, py + oy, zz - 0.15, rnd.uniform(0.35, 0.55), f"{label}_Bluete")
+            zz += rnd.uniform(0.8, 1.1)
+            k += 1
 
     def prop(name, loc_m, yaw=0.0, s=1.0, label="Ding"):
         mesh = unreal.load_asset(EB + name)
@@ -196,6 +230,11 @@ try:
                 part(CUBE, M["Weidenrinde"], (fx, fy, z + 1.7), (0, yaw, 0), (0.1, seg, 0.08), f"{label}_Fenster{k}_Sprosse2")
                 bx, by = at(ang, R + 0.45)
                 part(CUBE, M["Moosholz"], (bx, by, z + 1.02), (0, yaw, 0), (0.6, seg, 0.12), f"{label}_Fenster{k}_Bank")
+                blume(bx, by, z + 1.08, 0.55, f"{label}_Fenster{k}_Blumen")       # Blumenkasten
+            elif k in (2, 6, 10, 14):
+                wall(ang, 0.0, WH, f"Wand{k}")
+                px, py = at(ang, R + 0.2)
+                vine_strand(px, py, z, z + WH, ang, f"{label}_Ranke{k}")     # Ranken an der Wand
             else:
                 wall(ang, 0.0, WH, f"Wand{k}")
             # Fachwerk: Pfosten an jeder zweiten Fuge, Bänder unten (nicht vor der Tür) und oben
@@ -217,9 +256,18 @@ try:
         part(CUBE, M["Weidenrinde"], (tx, ty, z + 2.55), (0, dyaw, 0), (0.35, 2.0, 0.25), f"{label}_Tuer_Sturz")
         lx, ly = at(face + 0.42, R + 0.35)
         part(SPHERE, M["Pilzlicht"], (lx, ly, z + 2.3), (0, 0, 0), (0.4, 0.4, 0.5), f"{label}_Laterne")
+        # Blumenbeete links und rechts der Tür, Topfpflanzen innen
+        for side in (-1, 1):
+            for q in range(3):
+                fx, fy = at(face + side * (0.55 + q * 0.18), R + 0.7)
+                blume(fx, fy, z, rnd.uniform(0.8, 1.1), f"{label}_Beet")
+            px, py = at(face + side * 0.5, R - 0.6)
+            part(CYL, M["Moosholz"], (px, py, z + 0.25), (0, 0, 0), (0.45, 0.45, 0.5), f"{label}_Topf", collide=False)
+            blume(px, py, z + 0.5, 0.7, f"{label}_Topfblume")
         # Innen: Dielen, Decke, Möbel, Lampe
         part(CYL, M["Moosholz"], (x, y, z + 0.02), (0, rnd.uniform(0, 360), 0), ((R - 0.15) * 2, (R - 0.15) * 2, 0.04), f"{label}_Dielen")
         part(CYL, M["Moosholz"], (x, y, z + WH - 0.05), (0, 0, 0), (R * 2, R * 2, 0.1), f"{label}_Decke")
+        part(CYL, M["Tuch"], (x, y, z + 0.06), (0, 0, 0), (3.2, 3.2, 0.02), f"{label}_Teppich", collide=False)
         back = face + math.pi
         tx, ty = at(back, 1.2)
         part(CYL, M["Moosholz"], (tx, ty, z + 0.85), (0, 0, 0), (1.5, 1.5, 0.08), f"{label}_Tisch")
@@ -254,7 +302,107 @@ try:
         part(CONE, M["Weidenrinde"], (x, y, top + 4.6), (0, 0, 0), (1.5, 1.5, 1.2), f"{label}_Spitze")
         part(CYL, M["Weidenrinde"], (x, y, top + 5.5), (0, 0, 0), (0.1, 0.1, 1.0), f"{label}_Stab")
 
+    def ringhouse(cx, cy, z, door_a, label, slot, lv):
+        """Ringhaus um den Stamm (P2-39, Vorbild vorbild-wald-3.jpg): der Stamm ist die Innenwand, Außenwand bei 11 m,
+        Türen bei door_a und gegenüber (dort kommen Treppe und Ranke an), offene Fenster mit Blumenkästen, Fachwerk,
+        Kegeldach um den Stamm. Innen: Betten (Tag „Bett“), Tisch, Bänke, Regal, Teppich, Topfblumen, Lampe."""
+        R, WH, N = 11.0, 4.0, 40
+        seg = 2 * math.pi * R / N + 0.1
+        doors = (door_a, door_a + math.pi)
+
+        def at(ang, r):
+            return cx + math.cos(ang) * r, cy + math.sin(ang) * r
+
+        def wall(ang, z0, z1, tag):
+            px, py = at(ang, R)
+            part(CUBE, M["Moosholz"], (px, py, z + (z0 + z1) / 2), (0, math.degrees(ang), 0), (0.3, seg, z1 - z0), f"{label}_{tag}")
+
+        for k in range(N):
+            ang = k * 2 * math.pi / N
+            yaw = math.degrees(ang)
+            near_door = min(adiff(ang, d) for d in doors)
+            if near_door < 0.16:
+                wall(ang, 2.7, WH, f"Tuer{k}")
+            elif k % 5 == 2 and near_door > 0.4:
+                wall(ang, 0.0, 1.1, f"Wand{k}_Unten")
+                wall(ang, 2.3, WH, f"Wand{k}_Oben")
+                fx, fy = at(ang, R + 0.45)
+                part(CUBE, M["Moosholz"], (fx, fy, z + 1.02), (0, yaw, 0), (0.6, seg, 0.12), f"{label}_Fenster{k}_Kasten")
+                blume(fx, fy, z + 1.08, 0.55, f"{label}_Fenster{k}_Blumen")
+            else:
+                wall(ang, 0.0, WH, f"Wand{k}")
+                if k % 5 == 4 and near_door > 0.3:
+                    px, py = at(ang, R + 0.2)
+                    vine_strand(px, py, z, z + WH + 0.6, ang, f"{label}_Ranke{k}")
+            if k % 2 == 0:
+                px, py = at(ang + math.pi / N, R + 0.15)
+                part(CYL, M["Weidenrinde"], (px, py, z + WH / 2), (0, 0, 0), (0.3, 0.3, WH), f"{label}_Pfosten{k}")
+            bx, by = at(ang, R + 0.18)
+            part(CUBE, M["Weidenrinde"], (bx, by, z + WH - 0.15), (0, yaw, 0), (0.14, seg, 0.24), f"{label}_Band{k}")
+        for d in doors:
+            for side in (-1, 1):
+                px, py = at(d + side * 0.17, R + 0.05)
+                part(CUBE, M["Weidenrinde"], (px, py, z + 1.35), (0, math.degrees(d), 0), (0.4, 0.25, 2.7), f"{label}_Tuer_Pfosten")
+                lx, ly = at(d + side * 0.3, R + 0.4)
+                part(SPHERE, M["Pilzlicht"], (lx, ly, z + 2.4), (0, 0, 0), (0.35, 0.35, 0.45), f"{label}_Tuer_Laterne", collide=False)
+                for q in range(2):
+                    fx, fy = at(d + side * (0.4 + q * 0.12), R + 0.8)
+                    blume(fx, fy, z, rnd.uniform(0.8, 1.1), f"{label}_Tuerbeet")
+            tx, ty = at(d, R + 0.1)
+            part(CUBE, M["Weidenrinde"], (tx, ty, z + 2.8), (0, math.degrees(d), 0), (0.4, 3.9, 0.3), f"{label}_Tuer_Sturz")
+        # Decke und Kegeldach um den Stamm (Stamm geht hindurch), Moos und Blüten am Dachrand
+        part(CYL, M["Moosholz"], (cx, cy, z + WH + 0.05), (0, 0, 0), (R * 2 + 0.4, R * 2 + 0.4, 0.12), f"{label}_Decke")
+        part(CONE, M["Weidenrinde"], (cx, cy, z + WH + 1.7), (0, rnd.uniform(0, 360), 0), (R * 2 + 4.5, R * 2 + 4.5, 3.4), f"{label}_Dach")
+        for k in range(14):
+            a = rnd.uniform(0, 2 * math.pi)
+            mx, my = at(a, R + 1.9)
+            part(SPHERE, M["Laub"], (mx, my, z + WH + 0.3), (0, math.degrees(a), 0), (rnd.uniform(1.2, 2.2), 0.9, 0.5), f"{label}_Dachmoos", collide=False)
+            if k % 2 == 0:
+                blume(mx, my, z + WH + 0.45, 0.6, f"{label}_Dachblume")
+        # Innen (Ring 5,5–11 m), Winkel relativ zur Tür
+        def inner(da, r, h=0.0):
+            return at(door_a + da, r) + (z + h,)
+        for side in (-1, 1):
+            bx, by, bz = inner(math.pi + side * 0.5, 9.3)
+            byaw = math.degrees(door_a + math.pi + side * 0.5)
+            bed = part(CUBE, M["Moosholz"], (bx, by, bz + 0.25), (0, byaw, 0), (1.1, 2.1, 0.5), f"{label}_Bett{side}")
+            bed.set_editor_property("tags", [unreal.Name("Bett")])
+            part(CUBE, M["Tuch"], (bx, by, bz + 0.56), (0, byaw, 0), (0.95, 1.9, 0.14), f"{label}_Bettdecke{side}", collide=False)
+            px, py, pz = inner(math.pi + side * 0.25, 10.4)
+            part(CYL, M["Moosholz"], (px, py, pz + 0.25), (0, 0, 0), (0.45, 0.45, 0.5), f"{label}_Topf", collide=False)
+            blume(px, py, pz + 0.5, 0.75, f"{label}_Topfblume")
+            px, py, pz = inner(side * 0.4, 10.3)
+            part(CYL, M["Moosholz"], (px, py, pz + 0.25), (0, 0, 0), (0.45, 0.45, 0.5), f"{label}_Topf", collide=False)
+            blume(px, py, pz + 0.5, 0.75, f"{label}_Topfblume")
+        tx, ty, tz = inner(math.pi / 2, 8.0)
+        part(CYL, M["Moosholz"], (tx, ty, tz + 0.85), (0, 0, 0), (1.6, 1.6, 0.08), f"{label}_Tisch")
+        part(CYL, M["Weidenrinde"], (tx, ty, tz + 0.42), (0, 0, 0), (0.25, 0.25, 0.84), f"{label}_Tischbein")
+        blume(tx, ty, tz + 0.9, 0.5, f"{label}_Tischstrauss")
+        for side in (-1, 1):
+            bx, by, bz = inner(math.pi / 2 + side * 0.16, 8.0)
+            prop("SM_Old_Wooden_Bench_udlufetqx_lod3", (bx, by, bz), math.degrees(door_a + math.pi / 2), 0.9, f"{label}_Bank")
+        sx, sy, sz = inner(math.pi / 2 + 0.75, 10.5)
+        part(CUBE, M["Weidenrinde"], (sx, sy, sz + 1.0), (0, math.degrees(door_a + math.pi / 2 + 0.75), 0), (0.4, 1.8, 2.0), f"{label}_Regal")
+        for q in range(3):
+            jx, jy, jz = inner(math.pi / 2 + 0.75 + (q - 1) * 0.05, 10.2)
+            part(CYL, M["Bluete"] if q % 2 else M["Pilzlicht"], (jx, jy, jz + 2.15), (0, 0, 0), (0.18, 0.18, 0.25), f"{label}_Krug{q}", collide=False)
+        rx, ry, rz = inner(-math.pi / 2, 8.0)
+        part(CYL, M["Tuch"], (rx, ry, rz + 0.04), (0, 0, 0), (3.6, 3.6, 0.02), f"{label}_Teppich", collide=False)
+        sx, sy, sz = inner(-math.pi / 2 - 0.3, 8.2)
+        spot(sx, sy, sz, slot)
+        lx, ly, lz = inner(math.pi / 2, 8.0, WH - 0.6)
+        part(SPHERE, M["Pilzlicht"], (lx, ly, lz), (0, 0, 0), (0.5, 0.5, 0.6), f"{label}_Lampe", collide=False)
+        light((lx, ly, lz - 0.3), (255, 205, 140), 2500.0, 900.0, f"{label}_Licht")
+
     stats = {"stufen": 0, "haeuser": 0, "ranken": 0}
+
+    # Kleine Baumhäuser zwischen den Kronenbäumen (Thomas 01.12.: „Baumhäuser auch in der Mitte, alle miteinander verbunden“)
+    SMALL_R, SMALL_PLAT, SMALL_H = 96.0, 7.5, 12.0
+    small = []
+    for i in range(7):
+        a = math.radians(90 + (i + 0.5) * 360 / 7)
+        small.append((math.cos(a) * SMALL_R, math.sin(a) * SMALL_R, a))
+    links = []   # (Kronenbaum, kleines Baumhaus, Richtung vom Kronenbaum)
     for i in range(7):
         ang = math.radians(90 + i * 360 / 7)
         cx, cy = math.cos(ang) * RING, math.sin(ang) * RING
@@ -287,12 +435,26 @@ try:
             nx, ny = math.cos(math.radians(90 + j * 360 / 7)) * RING, math.sin(math.radians(90 + j * 360 / 7)) * RING
             bridge_dirs.append(math.atan2(ny - cy, nx - cx))
 
+        # Brücken auf 12 m zu den beiden kleinen Baumhäusern daneben – nur wo die Wendeltreppe mindestens 3 m Abstand hat
+        def stair_gap(phi, hz):
+            d = (phi - ang + math.pi) % (2 * math.pi) - math.pi
+            h0 = LEVELS[1] + KK * d
+            return abs(((h0 - hz + TURN / 2) % TURN) - TURN / 2)
+        small_dirs = []
+        for j in (i, (i + 6) % 7):
+            sx, sy, _ = small[j]
+            phi = math.atan2(sy - cy, sx - cx)
+            land0 = a_stair(LEVELS[0])
+            if stair_gap(phi, LEVELS[0]) > 3.0 and min(adiff(phi, land0), adiff(phi, land0 + math.pi)) > math.radians(25):
+                small_dirs.append(phi)
+                links.append((i, j, phi))
+
         # --- Plattformen wie Baumschwämme, Geländer mit Öffnungen, Häuser
         for lv, hz in enumerate(LEVELS):
             pz = zb + hz
             land = a_stair(hz)
             vine = land + math.pi
-            gaps = [land, vine] + (bridge_dirs if lv == 1 else [])
+            gaps = [land, vine] + (bridge_dirs if lv == 1 else []) + (small_dirs if lv == 0 else [])
             part(CYL, M["Moosholz"], (cx, cy, pz - 0.35), (0, 0, 0), (PLAT_R * 2, PLAT_R * 2, 0.7), f"Kronenbaum{i}_Plattform{lv}")
             part(CYL, M["Weidenrinde"], (cx, cy, pz - 1.0), (0, rnd.uniform(0, 360), 0), (PLAT_R * 1.8, PLAT_R * 1.8, 0.7), f"Kronenbaum{i}_Schwamm{lv}a")
             part(CYL, M["Weidenrinde"], (cx, cy, pz - 1.6), (0, rnd.uniform(0, 360), 0), (PLAT_R * 1.4, PLAT_R * 1.4, 0.7), f"Kronenbaum{i}_Schwamm{lv}b")
@@ -325,21 +487,16 @@ try:
                      (rnd.uniform(1.4, 2.6), rnd.uniform(1.0, 1.6), 0.6), f"Kronenbaum{i}_Moos{lv}_{k}")
                 ln = rnd.uniform(2.0, 5.0)
                 part(CYL, M["Laub"], (cx + math.cos(ma) * 15.9, cy + math.sin(ma) * 15.9, pz - 0.6 - ln / 2), (rnd.uniform(-4, 4), 0, rnd.uniform(-4, 4)),
-                     (0.12, 0.12, ln), f"Kronenbaum{i}_Haengeranke{lv}_{k}")
-            # Häuser: Winkel mit größtem Abstand zu allen Öffnungen (Treppe, Ranken-Steg, Brücken)
-            n_houses = 1 if lv == 2 else 2
-            placed = []
-            for h in range(n_houses):
-                best, best_d = None, -1.0
-                for step in range(36):
-                    ha = step * math.pi / 18
-                    dmin = min([adiff(ha, g) for g in gaps] + [adiff(ha, q) * 0.8 for q in placed])
-                    if dmin > best_d:
-                        best, best_d = ha, dmin
-                placed.append(best)
-                hx, hy = cx + math.cos(best) * HOUSE_AT, cy + math.sin(best) * HOUSE_AT
-                house(hx, hy, pz, best, lv == 2, f"Kronenbaum{i}_Haus{lv}_{h}")
-                stats["haeuser"] += 1
+                     (0.12, 0.12, ln), f"Kronenbaum{i}_Haengeranke{lv}_{k}", collide=False)
+                blume(cx + math.cos(ma) * 15.9, cy + math.sin(ma) * 15.9, pz - 0.6 - ln, 0.6, f"Kronenbaum{i}_Rankenbluete{lv}_{k}")
+            # Ringhaus um den Stamm (P2-39): Türen genau dort, wo Treppen- und Rankensteg ankommen
+            ringhouse(cx, cy, pz, land, f"Kronenbaum{i}_Ringhaus{lv}", f"Ringhaus_{i}_{lv}", lv)
+            stats["haeuser"] += 1
+            # Blüten auf dem Geländer
+            for k in range(0, 28, 3):
+                fa = 2 * math.pi * k / 28
+                if min(adiff(fa, g) for g in gaps) > math.radians(9):
+                    blume(cx + math.cos(fa) * RAIL_R, cy + math.sin(fa) * RAIL_R, pz + 1.05, 0.55, f"Kronenbaum{i}_Gelaenderblume{lv}_{k}")
             # Steg von der Treppe auf die Plattform
             beam((cx + math.cos(land) * (PLAT_R - 0.6), cy + math.sin(land) * (PLAT_R - 0.6), pz - 0.15), (cx + math.cos(land) * (STAIR_R - 0.8), cy + math.sin(land) * (STAIR_R - 0.8), pz - 0.15),
                  2.4, 0.3, M["Moosholz"], f"Kronenbaum{i}_Treppensteg{lv}")
@@ -388,6 +545,34 @@ try:
     log(f"Lethwyn: 7 Kronenbäume mit je 3 Plattformen, {stats['haeuser']} Baumhäuser, {stats['stufen']} Stufen (20 cm), {stats['ranken']} Kletterranken")
 
     # Hängebrücken auf 25 m zwischen benachbarten Kronenbäumen: Bretter, Handläufe und Netz-Seiten (Vorbild 1)
+    def rope_bridge(p0, p1, label, sag_m=2.5):
+        """Hängebrücke mit Brettern, Handläufen, Netz-Seiten, Blumengirlanden und Laternen."""
+        dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+        L = math.hypot(dx, dy)
+        ux, uy = dx / L, dy / L
+        segs = max(6, int(L / 3.2))
+        pts = []
+        for k in range(segs + 1):
+            t = k / segs
+            pts.append((p0[0] + dx * t, p0[1] + dy * t, p0[2] + (p1[2] - p0[2]) * t - sag_m * 4 * t * (1 - t)))
+        for k in range(segs):
+            beam(pts[k], pts[k + 1], 2.4, 0.25, M["Moosholz"], f"{label}_Brett{k}")
+            for side in (-1, 1):
+                ox, oy = -uy * side * 1.25, ux * side * 1.25
+                q0 = (pts[k][0] + ox, pts[k][1] + oy, pts[k][2])
+                q1 = (pts[k + 1][0] + ox, pts[k + 1][1] + oy, pts[k + 1][2])
+                beam((q0[0], q0[1], q0[2] + 1.15), (q1[0], q1[1], q1[2] + 1.15), 0.12, 0.12, M["Weidenrinde"], f"{label}_Seil{k}_{side}")
+                part(CYL, M["Weidenrinde"], (q0[0], q0[1], q0[2] + 0.6), (0, 0, 0), (0.16, 0.16, 1.2), f"{label}_Pfosten{k}_{side}")
+                beam((q0[0], q0[1], q0[2] + 0.15), (q1[0], q1[1], q1[2] + 1.1), 0.04, 0.04, M["Weidenrinde"], f"{label}_Netz{k}_{side}a")
+                beam((q0[0], q0[1], q0[2] + 1.1), (q1[0], q1[1], q1[2] + 0.15), 0.04, 0.04, M["Weidenrinde"], f"{label}_Netz{k}_{side}b")
+                if k % 2 == 0:
+                    blume(q0[0], q0[1], q0[2] + 1.2, 0.5, f"{label}_Girlande{k}_{side}")
+                # Girlande: Blätter am Seil
+                mx, my, mz = (q0[0] + q1[0]) / 2, (q0[1] + q1[1]) / 2, (q0[2] + q1[2]) / 2 + 0.95
+                part(SPHERE, M["Laub"], (mx, my, mz), (0, math.degrees(math.atan2(uy, ux)), 0), (1.2, 0.3, 0.3), f"{label}_Laubgirlande{k}_{side}", collide=False)
+            if k % 4 == 2:
+                part(SPHERE, M["Pilzlicht"], (pts[k][0] - uy * 1.3, pts[k][1] + ux * 1.3, pts[k][2] + 1.5), (0, 0, 0), (0.3, 0.3, 0.4), f"{label}_Laterne{k}", collide=False)
+
     bridges = 0
     for i in range(7):
         (ax, ay, _), (bx, by, _) = centers[i], centers[(i + 1) % 7]
@@ -397,26 +582,252 @@ try:
         ux, uy = dx / L, dy / L
         p0 = (ax + ux * (PLAT_R - 0.5), ay + uy * (PLAT_R - 0.5), za)
         p1 = (bx - ux * (PLAT_R - 0.5), by - uy * (PLAT_R - 0.5), zb2)
-        segs = 14
-        pts = []
-        for k in range(segs + 1):
-            t = k / segs
-            sag = 2.5 * 4 * t * (1 - t)
-            pts.append((p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t, p0[2] + (p1[2] - p0[2]) * t - sag))
-        for k in range(segs):
-            beam(pts[k], pts[k + 1], 2.4, 0.25, M["Moosholz"], f"Bruecke{i}_Brett{k}")
-            for side in (-1, 1):
-                ox, oy = -uy * side * 1.25, ux * side * 1.25
-                q0 = (pts[k][0] + ox, pts[k][1] + oy, pts[k][2])
-                q1 = (pts[k + 1][0] + ox, pts[k + 1][1] + oy, pts[k + 1][2])
-                beam((q0[0], q0[1], q0[2] + 1.15), (q1[0], q1[1], q1[2] + 1.15), 0.12, 0.12, M["Weidenrinde"], f"Bruecke{i}_Seil{k}_{side}")
-                part(CYL, M["Weidenrinde"], (q0[0], q0[1], q0[2] + 0.6), (0, 0, 0), (0.16, 0.16, 1.2), f"Bruecke{i}_Pfosten{k}_{side}")
-                # Netz: Kreuz zwischen den Pfosten
-                beam((q0[0], q0[1], q0[2] + 0.15), (q1[0], q1[1], q1[2] + 1.1), 0.04, 0.04, M["Weidenrinde"], f"Bruecke{i}_Netz{k}_{side}a")
-                beam((q0[0], q0[1], q0[2] + 1.1), (q1[0], q1[1], q1[2] + 0.15), 0.04, 0.04, M["Weidenrinde"], f"Bruecke{i}_Netz{k}_{side}b")
-                beam((q0[0], q0[1], q0[2] + 0.6), (q1[0], q1[1], q1[2] + 0.6), 0.05, 0.05, M["Weidenrinde"], f"Bruecke{i}_Netz{k}_{side}c")
+        rope_bridge(p0, p1, f"Bruecke{i}")
         bridges += 1
     log(f"{bridges} Hängebrücken auf 25 m mit Netz-Seiten")
+
+    # ---------------------------------------------------------------------------------
+    # Kleine Baumhäuser (Blütenbäume) zwischen den Kronenbäumen, über Brücken auf 12 m verbunden
+    # ---------------------------------------------------------------------------------
+    for j, (sx, sy, sa) in enumerate(small):
+        zg = H(sx, sy)
+        pz = zg + SMALL_H
+        face = math.atan2(-sy, -sx)                     # Tür und Ranke zur Stadtmitte
+        to_crown = [math.atan2(centers[i][1] - sy, centers[i][0] - sx) for (i, jj, _) in links if jj == j]
+        lb = f"Baumhaus{j}"
+        part(CYL, M["Weidenrinde"], (sx, sy, (zg - 0.5 + pz) / 2), (0, rnd.uniform(0, 360), 0), (3.4, 3.4, pz - zg + 0.5), f"{lb}_Stamm")
+        for r in range(5):
+            ra = rnd.uniform(0, 2 * math.pi)
+            beam((sx + math.cos(ra) * 1.4, sy + math.sin(ra) * 1.4, zg + 2.2), (sx + math.cos(ra) * 4.2, sy + math.sin(ra) * 4.2, zg - 0.4),
+                 1.0, 0.9, M["Weidenrinde"], f"{lb}_Wurzel{r}")
+        part(CYL, M["Moosholz"], (sx, sy, pz - 0.35), (0, 0, 0), (SMALL_PLAT * 2, SMALL_PLAT * 2, 0.7), f"{lb}_Plattform")
+        part(CYL, M["Weidenrinde"], (sx, sy, pz - 1.0), (0, 0, 0), (SMALL_PLAT * 1.7, SMALL_PLAT * 1.7, 0.7), f"{lb}_Schwamm")
+        for k in range(4):
+            sa2 = face + k * math.pi / 2 + 0.4
+            beam((sx + math.cos(sa2) * 1.6, sy + math.sin(sa2) * 1.6, pz - 4.5), (sx + math.cos(sa2) * 6.5, sy + math.sin(sa2) * 6.5, pz - 0.8),
+                 0.35, 0.35, M["Weidenrinde"], f"{lb}_Strebe{k}")
+        gaps = [face] + to_crown
+        posts = 20
+        for k in range(posts):
+            a0, a1 = 2 * math.pi * k / posts, 2 * math.pi * (k + 1) / posts
+            if min(adiff((a0 + a1) / 2, g) for g in gaps) < math.radians(14):
+                continue
+            p0 = (sx + math.cos(a0) * (SMALL_PLAT - 0.25), sy + math.sin(a0) * (SMALL_PLAT - 0.25))
+            p1 = (sx + math.cos(a1) * (SMALL_PLAT - 0.25), sy + math.sin(a1) * (SMALL_PLAT - 0.25))
+            part(CYL, M["Weidenrinde"], (p0[0], p0[1], pz + 0.5), (0, 0, 0), (0.16, 0.16, 1.0), f"{lb}_Gelaender{k}")
+            beam((p0[0], p0[1], pz + 1.0), (p1[0], p1[1], pz + 1.0), 0.1, 0.1, M["Weidenrinde"], f"{lb}_Handlauf{k}")
+            if k % 2 == 0:
+                blume(p0[0], p0[1], pz + 1.05, 0.5, f"{lb}_Gelaenderblume{k}")
+        house(sx, sy, pz, face, j % 2 == 0, lb + "_Haus")
+        spot(sx + math.cos(face + math.pi / 2) * 2.2, sy + math.sin(face + math.pi / 2) * 2.2, pz, f"Baumhaus_{j}")
+        stats["haeuser"] += 1
+        # Blütenkrone: Äste über das Dach, rosa und weiße Blütenballen mit Laub
+        for k in range(5):
+            ca = face + math.pi + (k - 2) * 0.75
+            tip = (sx + math.cos(ca) * 6.5, sy + math.sin(ca) * 6.5, pz + rnd.uniform(10, 13))
+            beam((sx + math.cos(ca) * 3.5, sy + math.sin(ca) * 3.5, pz), tip, 0.5, 0.5, M["Weidenrinde"], f"{lb}_Ast{k}")
+            for q in range(3):
+                part(SPHERE, M["Bluete"] if q != 1 else M["Laub"], (tip[0] + rnd.uniform(-2, 2), tip[1] + rnd.uniform(-2, 2), tip[2] + rnd.uniform(-0.5, 1.5)),
+                     (0, rnd.uniform(0, 360), 0), (rnd.uniform(3.5, 5.5), rnd.uniform(3.5, 5.0), rnd.uniform(2.2, 3.2)), f"{lb}_Krone{k}_{q}", collide=False)
+        # Kletterranke von unten an die Plattformkante (Tag „Kletterranke“)
+        vx, vy = sx + math.cos(face) * (SMALL_PLAT + 0.7), sy + math.sin(face) * (SMALL_PLAT + 0.7)
+        vz = H(vx, vy) - 0.3
+        rk = part(CYL, M["Laub"], (vx, vy, (vz + pz) / 2), (0, math.degrees(face) + 180.0, 0), (0.4, 0.4, pz - vz), f"{lb}_Kletterranke")
+        rk.set_editor_property("tags", [unreal.Name("Kletterranke")])
+        vine_strand(vx, vy, vz, pz, face, f"{lb}_Rankenblatt")
+        beam((sx + math.cos(face) * (SMALL_PLAT - 0.6), sy + math.sin(face) * (SMALL_PLAT - 0.6), pz - 0.15),
+             (vx + math.cos(face) * 0.3, vy + math.sin(face) * 0.3, pz - 0.15), 1.8, 0.3, M["Moosholz"], f"{lb}_Rankensteg")
+        # Blumenteppich unter dem Baum
+        for k in range(16):
+            fa, fd = rnd.uniform(0, 2 * math.pi), rnd.uniform(3, 9)
+            fx, fy = sx + math.cos(fa) * fd, sy + math.sin(fa) * fd
+            blume(fx, fy, H(fx, fy), rnd.uniform(0.9, 1.4), f"{lb}_Beet{k}")
+    nl = 0
+    for (i, j, phi) in links:
+        cx, cy, _ = centers[i]
+        sx, sy, _ = small[j]
+        back = math.atan2(cy - sy, cx - sx)
+        p0 = (cx + math.cos(phi) * (PLAT_R - 0.5), cy + math.sin(phi) * (PLAT_R - 0.5), H(cx, cy) - 0.5 + LEVELS[0])
+        p1 = (sx + math.cos(back) * (SMALL_PLAT - 0.5), sy + math.sin(back) * (SMALL_PLAT - 0.5), H(sx, sy) + SMALL_H)
+        rope_bridge(p0, p1, f"Baumbruecke{i}_{j}", 1.5)
+        nl += 1
+    log(f"{len(small)} kleine Blüten-Baumhäuser auf 12 m, {nl} Brücken zu den Kronenbäumen")
+
+    # ---------------------------------------------------------------------------------
+    # Gasthaus „Zur Goldenen Blüte“ in der Stadtmitte (Thomas 01.12.: „großes Haus als Gasthaus mit Eingang und allem
+    # drum und dran, ganz viele Ranken um das Haus“) bei (0, 62) m, Eingang zur Quelle
+    # ---------------------------------------------------------------------------------
+    def tavern(x, y):
+        z = H(x, y) - 0.1
+        face = math.atan2(-y, -x)            # zur Quelle
+        R, WH, N = 13.0, 5.5, 48
+        seg = 2 * math.pi * R / N + 0.1
+        lb = "Gasthaus"
+
+        def at(ang, r):
+            return x + math.cos(ang) * r, y + math.sin(ang) * r
+
+        part(CYL, M["Moosholz"], (x, y, z + 0.1), (0, 0, 0), (R * 2 + 1.0, R * 2 + 1.0, 0.4), f"{lb}_Sockel")
+        windows = set()
+        for k in range(N):
+            ang = face + k * 2 * math.pi / N
+            yaw = math.degrees(ang)
+            px, py = at(ang, R)
+            dd = adiff(ang, face)
+            if dd < 0.13:
+                part(CUBE, M["Moosholz"], (px, py, z + 0.3 + (3.4 + WH) / 2), (0, yaw, 0), (0.35, seg, WH - 3.4), f"{lb}_Tuer{k}")
+            elif k % 4 == 2 and dd > 0.3:
+                windows.add(k)
+                for (z0, z1, tag) in ((0.0, 1.2, "Unten"), (2.8, WH, "Oben")):
+                    part(CUBE, M["Moosholz"], (px, py, z + 0.3 + (z0 + z1) / 2), (0, yaw, 0), (0.35, seg, z1 - z0), f"{lb}_Wand{k}_{tag}")
+                fx, fy = at(ang, R + 0.5)
+                part(CUBE, M["Moosholz"], (fx, fy, z + 1.45), (0, yaw, 0), (0.7, seg, 0.15), f"{lb}_Blumenkasten{k}")
+                blume(fx, fy, z + 1.5, 0.6, f"{lb}_Kastenblume{k}a")
+                part(CUBE, M["Pilzlicht"], at(ang, R - 0.3) + (z + 2.0,), (0, yaw, 0), (0.05, seg * 0.8, 1.5), f"{lb}_Fensterlicht{k}", collide=False)
+            else:
+                part(CUBE, M["Moosholz"], (px, py, z + 0.3 + WH / 2), (0, yaw, 0), (0.35, seg, WH), f"{lb}_Wand{k}")
+            if k % 2 == 0:
+                qx, qy = at(ang + math.pi / N, R + 0.2)
+                part(CYL, M["Weidenrinde"], (qx, qy, z + 0.3 + WH / 2), (0, 0, 0), (0.35, 0.35, WH), f"{lb}_Pfosten{k}")
+            # sehr viele Ranken (nicht vor Tür und Fenstern)
+            if dd > 0.25 and k not in windows and k % 2 == 1:
+                vx, vy = at(ang, R + 0.3)
+                vine_strand(vx, vy, z + 0.3, z + WH + 3.8, ang, f"{lb}_Ranke{k}")
+        # Türrahmen, Vordach, Schild, Laternen, Stufe
+        dyaw = math.degrees(face)
+        for side in (-1, 1):
+            px, py = at(face + side * 0.14, R + 0.1)
+            part(CUBE, M["Weidenrinde"], (px, py, z + 2.0), (0, dyaw, 0), (0.45, 0.35, 3.6), f"{lb}_Tuerpfosten")
+            ox, oy = at(face + side * 0.2, R + 4.0)
+            part(CYL, M["Weidenrinde"], (ox, oy, z + 1.9), (0, 0, 0), (0.35, 0.35, 3.8), f"{lb}_Vordachpfosten")
+            vine_strand(ox, oy, z, z + 3.8, face, f"{lb}_Pfostenranke{side}")
+            part(SPHERE, M["Pilzlicht"], (ox, oy, z + 4.0), (0, 0, 0), (0.55, 0.55, 0.7), f"{lb}_Laterne", collide=False)
+            for q in range(5):
+                bx, by = at(face + side * (0.25 + q * 0.09), R + 1.2)
+                blume(bx, by, z + 0.3, rnd.uniform(1.0, 1.5), f"{lb}_Eingangsbeet")
+        tx, ty = at(face, R + 0.15)
+        part(CUBE, M["Weidenrinde"], (tx, ty, z + 3.75), (0, dyaw, 0), (0.45, 3.6, 0.35), f"{lb}_Tuersturz")
+        vx, vy = at(face, R + 2.1)
+        part(CUBE, M["Weidenrinde"], (vx, vy, z + 4.1), (14, dyaw, 0), (4.4, 6.0, 0.25), f"{lb}_Vordach")
+        for q in range(8):
+            blume(vx + rnd.uniform(-1.5, 1.5) * math.sin(face), vy - rnd.uniform(-2.5, 2.5) * math.cos(face), z + 4.3, 0.6, f"{lb}_Vordachblume")
+        sx, sy = at(face, R + 4.3)
+        part(CUBE, M["Moosholz"], (sx, sy, z + 4.6), (0, dyaw, 0), (0.15, 4.2, 0.9), f"{lb}_Schild")
+        sign = spawn(unreal.TextRenderActor, (at(face, R + 4.4)[0] * 100, at(face, R + 4.4)[1] * 100, (z + 4.42) * 100), yaw=dyaw, label=f"{lb}_Schrift")
+        tc = sign.text_render
+        tc.set_text("Zur Goldenen Blüte")
+        tc.set_editor_property("world_size", 42.0)
+        tc.set_editor_property("horizontal_alignment", unreal.HorizTextAligment.EHTA_CENTER)
+        tc.set_editor_property("text_render_color", unreal.Color(r=255, g=215, b=90, a=255))
+        # Innen: Feuerstelle, Theke, Fässer, Tische, Bänke, Lampen
+        part(CYL, unreal.load_asset(MAT + "M_Portalis_Basalt") or M["Weidenrinde"], (x, y, z + 0.5), (0, 0, 0), (3.2, 3.2, 0.4), f"{lb}_Feuerring")
+        prop("SM_Campfire_uenpfeifa_lod3_Var1", (x, y, z + 0.7), 0.0, 1.0, f"{lb}_Feuer")
+        light((x, y, z + 1.6), (255, 160, 80), 6000.0, 1400.0, f"{lb}_Feuerlicht")
+        back = face + math.pi
+        for k in range(7):
+            ca = back + (k - 3) * 0.13
+            px, py = at(ca, 8.5)
+            part(CUBE, M["Moosholz"], (px, py, z + 0.85), (0, math.degrees(ca), 0), (0.8, 1.25, 1.1), f"{lb}_Theke{k}")
+            if k % 2 == 0:
+                fx, fy = at(ca, 11.6)
+                prop("SM_Wooden_Barrel_uc2ichvqx_lod3", (fx, fy, z + 0.3), rnd.uniform(0, 360), 1.2, f"{lb}_Fass{k}")
+        part(CUBE, M["Bluete"], at(back, 8.5) + (z + 1.5,), (0, math.degrees(back), 0), (0.25, 0.25, 0.2), f"{lb}_Krug", collide=False)
+        for k, da in enumerate((-1.75, -1.0, 1.0, 1.75, 2.45, -2.45)):
+            px, py = at(face + da, 7.2)
+            part(CYL, M["Moosholz"], (px, py, z + 1.15), (0, 0, 0), (1.7, 1.7, 0.08), f"{lb}_Tisch{k}")
+            part(CYL, M["Weidenrinde"], (px, py, z + 0.72), (0, 0, 0), (0.28, 0.28, 0.84), f"{lb}_Tischbein{k}")
+            blume(px, py, z + 1.2, 0.5, f"{lb}_Tischstrauss{k}")
+            for side in (-1, 1):
+                bx, by = at(face + da + side * 0.2, 7.2)
+                prop("SM_Old_Wooden_Bench_udlufetqx_lod3", (bx, by, z + 0.3), math.degrees(face + da), 0.95, f"{lb}_Bank{k}")
+        for k in range(4):
+            la = face + math.pi / 4 + k * math.pi / 2
+            lx, ly = at(la, 6.5)
+            part(SPHERE, M["Pilzlicht"], (lx, ly, z + WH - 0.4), (0, 0, 0), (0.6, 0.6, 0.7), f"{lb}_Lampe{k}", collide=False)
+        light(at(face + math.pi / 2, 6.0) + (z + 4.0,), (255, 210, 150), 2500.0, 1300.0, f"{lb}_Licht1")
+        light(at(face - math.pi / 2, 6.0) + (z + 4.0,), (255, 210, 150), 2500.0, 1300.0, f"{lb}_Licht2")
+        # Bewohnerplätze
+        spot(*at(back, 9.8), z + 0.3, "Gasthaus_Wirtin")
+        spot(*at(face + 0.6, 3.5), z + 0.3, "Gasthaus_Bardin")
+        spot(*at(face - 1.4, 6.0), z + 0.3, "Gasthaus_Gast")
+        # Decke, Obergeschoss, Dächer
+        top = z + 0.3 + WH
+        part(CYL, M["Moosholz"], (x, y, top), (0, 0, 0), (R * 2 + 0.6, R * 2 + 0.6, 0.25), f"{lb}_Decke")
+        part(CONE, M["Weidenrinde"], (x, y, top + 0.9), (0, 0, 0), (R * 2 + 3.0, R * 2 + 3.0, 2.0), f"{lb}_Ringdach")
+        R2, H2 = 9.5, 4.5
+        part(CYL, M["Moosholz"], (x, y, top + H2 / 2 + 0.3), (0, 0, 0), (R2 * 2, R2 * 2, H2), f"{lb}_Obergeschoss")
+        for k in range(10):
+            wa = face + k * 2 * math.pi / 10 + 0.31
+            wx, wy = at(wa, R2 + 0.05)
+            part(CUBE, M["Pilzlicht"], (wx, wy, top + 2.6), (0, math.degrees(wa), 0), (0.1, 1.2, 1.3), f"{lb}_Oberfenster{k}", collide=False)
+            fx, fy = at(wa, R2 + 0.45)
+            part(CUBE, M["Moosholz"], (fx, fy, top + 1.85), (0, math.degrees(wa), 0), (0.6, 1.6, 0.15), f"{lb}_Oberkasten{k}")
+            blume(fx, fy, top + 1.9, 0.55, f"{lb}_Oberblume{k}")
+        part(CONE, M["Weidenrinde"], (x, y, top + H2 + 3.3), (0, 0, 0), (R2 * 2 + 3.5, R2 * 2 + 3.5, 6.5), f"{lb}_Dach")
+        part(CYL, M["Moosholz"], (x, y, top + H2 + 6.8), (0, 0, 0), (1.4, 1.4, 1.0), f"{lb}_Aufsatz")
+        part(CONE, M["Weidenrinde"], (x, y, top + H2 + 8.0), (0, 0, 0), (2.0, 2.0, 1.6), f"{lb}_Spitze")
+        part(CYL, M["Weidenrinde"], (x, y, top + H2 + 9.6), (0, 0, 0), (0.12, 0.12, 2.0), f"{lb}_Fahnenstab")
+        part(CUBE, M["Bluete"], (x + 0.6, y, top + H2 + 10.1), (0, 0, 0), (1.2, 0.05, 0.7), f"{lb}_Fahne", collide=False)
+        # Moos, Blüten und herabhängende Ranken an beiden Dachrändern
+        for (rr, zz, n) in ((R + 1.3, top + 0.1, 26), (R2 + 1.5, top + H2 + 0.3, 18)):
+            for k in range(n):
+                a = face + k * 2 * math.pi / n + rnd.uniform(-0.05, 0.05)
+                mx, my = at(a, rr)
+                part(SPHERE, M["Laub"], (mx, my, zz), (0, math.degrees(a), 0), (1.8, 1.0, 0.55), f"{lb}_Dachmoos", collide=False)
+                blume(mx, my, zz + 0.2, 0.65, f"{lb}_Dachblume")
+                if adiff(a, face) > 0.3 and k % 2 == 0:
+                    ln = rnd.uniform(1.2, 2.8)
+                    part(CYL, M["Laub"], (mx, my, zz - ln / 2), (0, 0, 0), (0.09, 0.09, ln), f"{lb}_Haengeranke", collide=False)
+                    blume(mx, my, zz - ln - 0.1, 0.45, f"{lb}_Haengebluete")
+        # Blumenbeet rund ums Haus
+        for k in range(70):
+            a = face + rnd.uniform(0.35, 2 * math.pi - 0.35)
+            bx, by = at(a, R + rnd.uniform(1.0, 3.2))
+            blume(bx, by, H(bx, by), rnd.uniform(0.9, 1.5), f"{lb}_Beet")
+
+    tavern(0.0, 62.0)
+    log("Gasthaus „Zur Goldenen Blüte“: Ø 26 m, zwei Geschosse, Eingang mit Vordach und Schild, Feuerstelle, Theke, 6 Tische, viele Ranken und Blumen")
+
+    # Häuser am Boden im Ring um die Mitte (P2-40), nicht vor Gasthaus, Kronenbäumen, Baumhäusern
+    ground = 0
+    for k in range(14):
+        a = math.radians(7 + k * 360 / 14)
+        hx, hy = math.cos(a) * 66, math.sin(a) * 66
+        if math.hypot(hx - 0, hy - 62) < 22 or any(math.hypot(hx - c[0], hy - c[1]) < 29 for c in centers) \
+                or any(math.hypot(hx - s[0], hy - s[1]) < 15 for s in small) or ROAD(hx, hy) < 8:
+            continue
+        face = math.atan2(-hy, -hx)
+        house(hx, hy, H(hx, hy) - 0.05, face, ground % 3 == 1, f"Bodenhaus{ground}")
+        spot(hx + math.cos(face + math.pi / 2) * 2.2, hy + math.sin(face + math.pi / 2) * 2.2, H(hx, hy), f"Haus_{ground}")
+        # Gartenzaun-Blumen und ein Weg aus Moos zur Tür
+        for q in range(12):
+            fa = face + rnd.uniform(-2.4, 2.4)
+            fx, fy = hx + math.cos(fa) * rnd.uniform(5, 7.5), hy + math.sin(fa) * rnd.uniform(5, 7.5)
+            blume(fx, fy, H(fx, fy), rnd.uniform(0.9, 1.4), f"Bodenhaus{ground}_Garten")
+        ground += 1
+        stats["haeuser"] += 1
+    log(f"{ground} Häuser am Boden um die Mitte")
+
+    # Blütenbögen über den Wegen zum Platz und ein Blumenkranz um die Quelle
+    for k, a in enumerate((0, 90, 180, 270)):
+        ar = math.radians(a)
+        ax, ay = math.cos(ar) * 40, math.sin(ar) * 40
+        za = H(ax, ay)
+        tx, ty = -math.sin(ar), math.cos(ar)
+        for q in range(11):
+            t = math.pi * q / 10
+            px, py = ax + tx * math.cos(t) * 2.6, ay + ty * math.cos(t) * 2.6
+            pzz = za + 0.3 + math.sin(t) * 4.2
+            part(SPHERE, M["Laub"], (px, py, pzz), (0, 0, 0), (0.9, 0.9, 0.9), f"Bluetenbogen{k}_Laub{q}", collide=q in (0, 10))
+            blume(px, py, pzz + 0.2, 0.7, f"Bluetenbogen{k}_Bluete{q}")
+        for side in (-1, 1):
+            part(CYL, M["Weidenrinde"], (ax + tx * 2.6 * side, ay + ty * 2.6 * side, za + 1.5), (0, 0, 0), (0.25, 0.25, 3.0), f"Bluetenbogen{k}_Pfosten")
+    for q in range(28):
+        a = 2 * math.pi * q / 28
+        blume(math.cos(a) * 6.0, math.sin(a) * 6.0, z0, 1.1, f"Quelle_Blumenkranz{q}")
+    # Plätze für Bewohner auf dem Platz
+    spot(-8.0, 18.0, H(-8, 18), "Platz_Erzaehlerin")
+    spot(18.0, 6.0, H(18, 6), "Platz_Feenhueterin")
 
     # Aufzüge (Schmuck): Körbe an Seilen außerhalb der Treppe
     for i in (0, 3):
@@ -450,7 +861,7 @@ try:
         mushroom_lamp(x, y, H(x, y), f"Pilzlaterne{i}")
     for i, a in enumerate(range(0, 360, 60)):
         x, y = math.cos(math.radians(a)) * 50, math.sin(math.radians(a)) * 50
-        light((x, y, H(x, y) + 3), (255, 220, 140), 4000.0, 1800.0, f"Platz_Licht{i}")
+        light((x, y, H(x, y) + 3), (255, 220, 140), 1500.0, 1400.0, f"Platz_Licht{i}")
     log("Platz: Quelle, Kräutergärten, Werkstätten, 12 Pilzlaternen")
 
     # ---------------------------------------------------------------------------------

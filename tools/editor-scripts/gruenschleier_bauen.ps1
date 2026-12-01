@@ -1,4 +1,4 @@
-<#
+﻿<#
   Baut das Natur-Startgebiet „Der Grünschleier“ (Velthari) komplett: Texturen laden, Boden- und Lethwyn-Materialien,
   Karte mit Hügelland, Riesenwald, Fluss, Wasserfall, Moor, Lethwyn (Baumhäuser). Danach Bilder-Tour (N1–N…).
   Aufruf: powershell -NoProfile -ExecutionPolicy Bypass -File tools/editor-scripts/gruenschleier_bauen.ps1 [-OhneTour]
@@ -14,7 +14,7 @@ New-Item -ItemType Directory -Force $saved | Out-Null
 
 python (Join-Path $PSScriptRoot '..\assets\polyhaven_laden.py')
 $env:PORTALIS_BODEN_SET = 'natur'
-foreach ($s in 'material_boden_bauen', 'material_lethwyn_bauen', 'welt_gruenschleier_bauen') {
+foreach ($s in 'blumen_meshes_bauen', 'material_boden_bauen', 'material_lethwyn_bauen', 'material_natur_bauen', 'welt_gruenschleier_bauen') {
   & "$ue\UnrealEditor-Cmd.exe" $project -run=pythonscript "-script=$PSScriptRoot\$s.py" -unattended -nosplash -nopause *> "$saved\${s}_editor.log"
 }
 Remove-Item Env:\PORTALIS_BODEN_SET

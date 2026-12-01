@@ -1,0 +1,18 @@
+{
+  "id": "ylva-rindenruh",
+  "contentVersion": 1,
+  "npc": "ylva-rindenruh",
+  "greetings": [
+    {
+      "text": "Ein Kratzer? Zeig her. Ein bisschen Moos, ein bisschen Tau, schon besser."
+    },
+    {
+      "text": "Kerron war mein bester Schüler. Sag ihm das aber nicht."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die Blüten der Lichtung heilen jede Wunde. Wenn sie welken, welkt auch unsere Kraft."
+    }
+  ]
+}

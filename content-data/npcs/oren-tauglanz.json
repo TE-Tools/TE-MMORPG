@@ -1,0 +1,11 @@
+{
+  "id": "oren-tauglanz",
+  "contentVersion": 1,
+  "name": "Oren Tauglanz",
+  "title": "Bienenhüter",
+  "zone": "gruenschleier",
+  "roles": [
+    "bewohner"
+  ],
+  "description": "Hält die Bienen von Lethwyn. Sein Honig ist im ganzen Grünschleier berühmt."
+}

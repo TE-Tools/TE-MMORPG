@@ -1,0 +1,11 @@
+{
+  "id": "maelis-laubwind",
+  "contentVersion": 1,
+  "name": "Maelis Laubwind",
+  "title": "Blütenfärberin",
+  "zone": "gruenschleier",
+  "roles": [
+    "bewohner"
+  ],
+  "description": "Färbt Stoffe mit Blütenfarben in allen Farben des Waldes. Die Frau von Ilvar."
+}

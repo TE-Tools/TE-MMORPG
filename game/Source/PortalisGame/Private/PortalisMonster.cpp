@@ -308,6 +308,22 @@ namespace
 			M.AggroRadius = 0.f; M.Roam = 5000.f; M.WalkSpeed = 80.f; M.RunSpeed = 280.f; M.Animal = TEXT("Crow"); M.Scale = 1.2f;
 			T.Add(M);
 		}
+		// --- Lebendige Waldstadt Lethwyn (P2-40, Thomas 01.12.: „Leute laufen rum, Kinder spielen, liebe Kreaturen“) ---
+		// friedlich: nicht angreifbar, kein Ziel, laufen nur in ihrem kleinen Bereich umher
+		auto Friendly = [&T](const TCHAR* Id, const FText& Name, float Roam, float Walk, float Scale, const TCHAR* Look, const TCHAR* Animal)
+		{
+			FPortalisMonsterType M = ByRule(Id, Name, 1, 1.f, 0.1f);
+			M.bFriendly = true; M.AggroRadius = 0.f; M.Roam = Roam; M.WalkSpeed = Walk; M.RunSpeed = Walk * 2.f; M.Scale = Scale;
+			M.LookClass = Look; M.Animal = Animal; M.Xp = 0;
+			T.Add(M);
+		};
+		Friendly(TEXT("waldbewohner"), LOCTEXT("Waldbewohner", "Waldbewohner"), 3500.f, 120.f, 1.f, TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C"), nullptr);
+		Friendly(TEXT("waldbewohnerin"), LOCTEXT("Waldbewohnerin", "Waldbewohnerin"), 3500.f, 115.f, 0.97f, TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), nullptr);
+		Friendly(TEXT("velthari-kind"), LOCTEXT("VeltharKind", "Velthari-Kind"), 1300.f, 230.f, 0.62f, TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), nullptr);
+		Friendly(TEXT("velthari-junge"), LOCTEXT("VeltharJunge", "Velthari-Junge"), 1300.f, 230.f, 0.6f, TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C"), nullptr);
+		Friendly(TEXT("lichtreh"), LOCTEXT("Lichtreh", "Lichtreh"), 4000.f, 110.f, 0.9f, nullptr, TEXT("Doe"));
+		Friendly(TEXT("moosfuchs"), LOCTEXT("Moosfuchs", "Moosfuchs"), 3000.f, 130.f, 1.f, nullptr, TEXT("QFox"));
+		Friendly(TEXT("waldhirsch"), LOCTEXT("Waldhirsch", "Waldhirsch"), 4500.f, 110.f, 1.f, nullptr, TEXT("QDeer"));
 		// --- Glutkessel: fehlende Quest-Gegner (Prolog Ezhari, Daten content-data/creatures; PC 2) ---
 		{
 			// funkenhaeher: krähengroße Vögel mit glühenden Federspitzen
@@ -438,6 +454,7 @@ void APortalisMonster::BeginPlay()
 		HomeLocation = GetActorLocation();
 	}
 	Unit->DisplayName = Type->Name;
+	Unit->bHostile = !Type->bFriendly;
 	Unit->Level = Type->Level;
 	Unit->MaxHealth = Unit->Health = Type->Health;
 	Unit->HeightCm = 185.f * Type->Scale;

@@ -1,0 +1,11 @@
+{
+  "id": "ilvar-laubwind",
+  "contentVersion": 1,
+  "name": "Ilvar Laubwind",
+  "title": "Korbflechter",
+  "zone": "gruenschleier",
+  "roles": [
+    "bewohner"
+  ],
+  "description": "Wohnt mit seiner Frau Maelis und den Kindern im ersten Kronenbaum. Flicht Körbe aus Weidenruten."
+}

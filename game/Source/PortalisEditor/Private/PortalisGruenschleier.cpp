@@ -275,8 +275,8 @@ FString UPortalisWorldBuilder::BuildGruenschleierTerrain(const FPortalisTerrainS
 					1.f - Smooth(110.f, 190.f, FVector2D::Distance(P, Moor)));
 				Mud = FMath::Max(Mud, 0.6f * (1.f - Smooth(60.f, 100.f, FVector2D::Distance(P, Mushrooms))));
 				Mud = FMath::Clamp(Mud + 0.3f * Fbm(P.X / 20.f, P.Y / 20.f, 2, S.Seed + 40) - 0.1f, 0.f, 1.f) * (1.f - Rock);
-				float Path = FMath::Max(1.f - Smooth(2.2f, 4.2f, RoadDist(P)), 0.85f * (1.f - Smooth(70.f, 85.f, P.Size())));
-				Path = FMath::Max(Path, 0.5f * (1.f - Smooth(50.f, 64.f, FVector2D::Distance(P, Clearing))));
+				// Nur noch die Wege; Stadtplatz und Lichtung sind Wiese (Thomas 01.12.: „alles grüne Wiese“)
+				float Path = 1.f - Smooth(2.2f, 4.2f, RoadDist(P));
 				Path *= (1.f - Rock);
 				Mud *= (1.f - Path);
 				const float Leaves = FMath::Max(0.f, 1.f - Rock - Mud - Path);

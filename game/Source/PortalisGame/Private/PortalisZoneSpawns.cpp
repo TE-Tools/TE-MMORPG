@@ -6,6 +6,7 @@
 #include "PortalisPortal.h"
 
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
@@ -40,18 +41,30 @@ void UPortalisZoneSpawnSubsystem::Tick(float DeltaTime)
 	Spawn(PC->GetPawn()->GetActorLocation());   // erster Stand der Figur = Startpunkt der Karte
 }
 
-FVector UPortalisZoneSpawnSubsystem::Ground(const FVector& Where) const
+FVector UPortalisZoneSpawnSubsystem::Ground(const FVector& Where, bool bLandscapeOnly) const
 {
 	FHitResult Hit;
 	// von 600 m Höhe aus (PC 2): Lager auf dem Gletscher im Frostkamm liegen über 100 m hoch; Decken der Instanzen haben keine Kollision
-	if (GetWorld()->LineTraceSingleByChannel(Hit, Where + FVector(0, 0, 60000), Where - FVector(0, 0, 60000), ECC_WorldStatic))
+	FVector From = Where + FVector(0, 0, 60000);
+	const FVector To = Where - FVector(0, 0, 60000);
+	static UClass* LandClass = FindObject<UClass>(nullptr, TEXT("/Script/Landscape.LandscapeProxy"));
+	FCollisionQueryParams Q;
+	for (int32 i = 0; i < 12; ++i)
 	{
-		return Hit.Location;
+		if (!GetWorld()->LineTraceSingleByChannel(Hit, From, To, ECC_WorldStatic, Q))
+		{
+			break;
+		}
+		if (!bLandscapeOnly || !LandClass || (Hit.GetActor() && Hit.GetActor()->IsA(LandClass)))
+		{
+			return Hit.Location;
+		}
+		Q.AddIgnoredActor(Hit.GetActor());   // Dach, Plattform, Baum: weiter nach unten
 	}
 	return Where;
 }
 
-void UPortalisZoneSpawnSubsystem::Camp(FName Type, const FVector2D& CenterMeters, int32 Count, float SpreadCm)
+void UPortalisZoneSpawnSubsystem::Camp(FName Type, const FVector2D& CenterMeters, int32 Count, float SpreadCm, bool bLandscapeOnly)
 {
 	const FPortalisMonsterType* T = FPortalisMonsterType::Find(Type);
 	if (!T)
@@ -59,10 +72,10 @@ void UPortalisZoneSpawnSubsystem::Camp(FName Type, const FVector2D& CenterMeters
 		UE_LOG(LogPortalis, Warning, TEXT("[Gebiet] unbekannte Art %s"), *Type.ToString());
 		return;
 	}
-	const FVector Home = Ground(FVector(CenterMeters.X * 100.f, CenterMeters.Y * 100.f, 0.f)) + FVector(0, 0, 95.f * T->Scale);
+	const FVector Home = Ground(FVector(CenterMeters.X * 100.f, CenterMeters.Y * 100.f, 0.f), bLandscapeOnly) + FVector(0, 0, 95.f * T->Scale);
 	for (int32 i = 0; i < Count; ++i)
 	{
-		const FVector L = Ground(Home + FVector(FMath::FRandRange(-SpreadCm, SpreadCm), FMath::FRandRange(-SpreadCm, SpreadCm), 0.f)) + FVector(0, 0, 95.f * T->Scale);
+		const FVector L = Ground(Home + FVector(FMath::FRandRange(-SpreadCm, SpreadCm), FMath::FRandRange(-SpreadCm, SpreadCm), 0.f), bLandscapeOnly) + FVector(0, 0, 95.f * T->Scale);
 		const FTransform Xf(FRotator(0.f, FMath::FRand() * 360.f, 0.f), L);
 		FActorSpawnParameters P;
 		P.bDeferConstruction = true;
@@ -260,7 +273,54 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			APortalisNpc::SpawnAt(W, TEXT("brom-hollerbach"), FVector2D(806.f, 94.f), 180.f, Kellan, EPortalisNpcSkin::Normal);          // Händlerlichtung
 			APortalisNpc::SpawnAt(W, TEXT("faela-wasserlied"), FVector2D(285.f, 330.f), 60.f, Quinn, EPortalisNpcSkin::Velthari);        // unten am Wasserfall
 			APortalisNpc::SpawnAt(W, TEXT("sirwen-rankengang"), FVector2D(470.f, -440.f), 220.f, Quinn, EPortalisNpcSkin::Velthari);     // Rand des Moors
+
+			// Lebendige Waldstadt (P2-40, Thomas 01.12.: „Familien in Häusern, Kinder die spielen“): Bewohner auf den
+			// Plätzen, die welt_gruenschleier_bauen.py als TargetPoint „Bewohnerplatz“ + Platzname in die Karte legt
+			struct FResident { const TCHAR* Slot; const TCHAR* Id; bool bMale; };
+			static const FResident Residents[] = {
+				{TEXT("Gasthaus_Wirtin"), TEXT("rosalind-honigtau"), false}, {TEXT("Gasthaus_Bardin"), TEXT("lenja-blattsang"), false},
+				{TEXT("Gasthaus_Gast"), TEXT("hollin-rindler"), true}, {TEXT("Platz_Erzaehlerin"), TEXT("wenna-moosbart"), false},
+				{TEXT("Platz_Feenhueterin"), TEXT("tamsin-flimmerblatt"), false},
+				{TEXT("Ringhaus_0_0"), TEXT("ilvar-laubwind"), true}, {TEXT("Ringhaus_0_1"), TEXT("maelis-laubwind"), false},
+				{TEXT("Ringhaus_2_0"), TEXT("oren-tauglanz"), true}, {TEXT("Ringhaus_2_1"), TEXT("nyra-tauglanz"), false},
+				{TEXT("Ringhaus_4_2"), TEXT("kael-zweigrufer"), true},
+				{TEXT("Baumhaus_1"), TEXT("saya-morgentau"), false}, {TEXT("Baumhaus_4"), TEXT("bren-morgentau"), true},
+				{TEXT("Haus_0"), TEXT("elda-sonnhain"), false}, {TEXT("Haus_1"), TEXT("tiro-sonnhain"), true},
+				{TEXT("Haus_3"), TEXT("ylva-rindenruh"), false},
+			};
+			int32 Placed = 0;
+			for (TActorIterator<AActor> It(W); It; ++It)
+			{
+				if (!It->ActorHasTag(TEXT("Bewohnerplatz")) || It->Tags.Num() < 2)
+				{
+					continue;
+				}
+				const FString Slot = It->Tags[1].ToString();
+				for (const FResident& R : Residents)
+				{
+					if (Slot == R.Slot)
+					{
+						const FVector L = It->GetActorLocation();
+						const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(-L.Y, -L.X));   // grob zur Stadtmitte
+						APortalisNpc::SpawnAt(W, R.Id, FVector2D(L.X / 100.f, L.Y / 100.f), Yaw, R.bMale ? Twinblast : Quinn,
+							EPortalisNpcSkin::Velthari, L.Z / 100.f);
+						++Placed;
+					}
+				}
+			}
+			UE_LOG(LogPortalis, Display, TEXT("[Gebiet] Lethwyn: %d Bewohner in Häusern und auf dem Platz"), Placed);
 		}
+		// Leben in der Stadt (immer, auch ohne Monster): Leute, spielende Kinder, zahme Tiere – nur auf dem echten Boden
+		Camp(TEXT("waldbewohner"), FVector2D(10.f, -10.f), 4, 2500.f, true);
+		Camp(TEXT("waldbewohnerin"), FVector2D(-10.f, 10.f), 5, 2500.f, true);
+		Camp(TEXT("waldbewohnerin"), FVector2D(0.f, 45.f), 2, 600.f, true);           // vor dem Gasthaus
+		Camp(TEXT("velthari-kind"), FVector2D(0.f, -8.f), 4, 900.f, true);             // an der Quelle
+		Camp(TEXT("velthari-junge"), FVector2D(8.f, 4.f), 3, 900.f, true);
+		Camp(TEXT("velthari-kind"), FVector2D(-55.f, 30.f), 2, 800.f, true);           // bei den Häusern
+		Camp(TEXT("velthari-junge"), FVector2D(50.f, -35.f), 2, 800.f, true);
+		Camp(TEXT("lichtreh"), FVector2D(-60.f, -70.f), 3, 2000.f, true);
+		Camp(TEXT("moosfuchs"), FVector2D(70.f, 40.f), 2, 1500.f, true);
+		Camp(TEXT("waldhirsch"), FVector2D(-80.f, 60.f), 2, 2000.f, true);
 		if (bMonsters)
 		{
 			// Orte und Anzahl aus content-data/spawns (Meter, Mitte = Lethwyn); Stufen steigen mit der Entfernung

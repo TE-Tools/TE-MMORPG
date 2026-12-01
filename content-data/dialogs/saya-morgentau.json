@@ -1,0 +1,18 @@
+{
+  "id": "saya-morgentau",
+  "contentVersion": 1,
+  "npc": "saya-morgentau",
+  "greetings": [
+    {
+      "text": "Hallo! Entschuldige die Unordnung, die Kinder haben hier Verstecken gespielt."
+    },
+    {
+      "text": "Die Blüten auf unserem Baum gehen nie aus. Nicht einmal im Winter."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Bren bringt jeden Abend Pilze mit. Manchmal leuchten sie noch auf dem Tisch."
+    }
+  ]
+}

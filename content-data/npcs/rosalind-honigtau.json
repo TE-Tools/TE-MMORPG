@@ -1,0 +1,11 @@
+{
+  "id": "rosalind-honigtau",
+  "contentVersion": 1,
+  "name": "Rosalind Honigtau",
+  "title": "Wirtin der Goldenen Blüte",
+  "zone": "gruenschleier",
+  "roles": [
+    "wirt"
+  ],
+  "description": "Führt das Gasthaus in der Mitte von Lethwyn. Ihr Haar ist voller kleiner Glockenblumen, ihre Stimme füllt den ganzen Schankraum."
+}

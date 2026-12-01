@@ -1,0 +1,11 @@
+{
+  "id": "bren-morgentau",
+  "contentVersion": 1,
+  "name": "Bren Morgentau",
+  "title": "Pilzsammler",
+  "zone": "gruenschleier",
+  "roles": [
+    "bewohner"
+  ],
+  "description": "Sammelt Pilze im Wald und im Pilzhain. Der Mann von Saya."
+}

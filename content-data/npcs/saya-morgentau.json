@@ -1,0 +1,11 @@
+{
+  "id": "saya-morgentau",
+  "contentVersion": 1,
+  "name": "Saya Morgentau",
+  "title": "Weberin",
+  "zone": "gruenschleier",
+  "roles": [
+    "bewohner"
+  ],
+  "description": "Wohnt mit ihrem Mann Bren und den Kindern in einem Blütenbaumhaus. Webt Tücher aus Spinnenseide."
+}

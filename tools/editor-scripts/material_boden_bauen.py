@@ -46,10 +46,11 @@ SETS = {
         "/Game/ElderboomVillage/Landscape/LI_Path": "rocky_trail",
         "/Game/ElderboomVillage/Landscape/LI_Rock": "rock_face_04",
     }),
-    # Grünschleier (P2-15, PC 2): Laub und Moos, Walderde, Holzschnitzelweg, bemooster Fels – mit Gras
+    # Grünschleier (P2-15, PC 2): saftige Wiese (Thomas 01.12.: „viel mehr grün“, vorher braunes Laub), Walderde,
+    # Holzschnitzelweg, bemooster Fels – mit dichtem Gras
     "natur": ("M_Portalis_Naturboden", True, {
-        "/Game/ElderboomVillage/Landscape/LI_Grass": "forest_leaves_03",
-        "/Game/ElderboomVillage/Landscape/LI_Dirt": "mud_forest",
+        "/Game/ElderboomVillage/Landscape/LI_Grass": "leafy_grass",
+        "/Game/ElderboomVillage/Landscape/LI_Dirt": "leafy_grass",      # auch der Platz grün statt Erde
         "/Game/ElderboomVillage/Landscape/LI_Path": "wood_chip_path",
         "/Game/ElderboomVillage/Landscape/LI_Rock": "mossy_rock",
     }),
@@ -59,7 +60,7 @@ MAT_NAME, WITH_GRASS, LAYERS = SETS[SET]
 TINT = {
     "glut": {"burned_ground_01": 0.5, "dark_rock": 0.7, "cracked_red_ground": 0.7, "red_laterite_soil_stones": 0.5},
     "frost": {"snow_02": 0.9, "snow_floor": 0.8, "rock_face_04": 0.75, "rocky_gravel": 0.8},
-    "natur": {"forest_leaves_03": 0.42, "mud_forest": 0.5, "mossy_rock": 0.6, "wood_chip_path": 0.6},
+    "natur": {"leafy_grass": (0.42, 0.95, 0.22), "mossy_rock": (0.45, 0.8, 0.32), "wood_chip_path": 0.6},   # kräftiges Grün (Thomas: „alles grüne Wiese“)
     "wind": {"aerial_grass_rock": (0.55, 0.78, 0.42), "rocky_gravel": 0.8, "rock_face_04": 0.8, "rocky_trail": 0.5},   # Wiese grüner (Thomas: zu gelb)
 }.get(SET, {})
 # Schnee nur auf den Gipfeln (E51): ab dieser Höhe in Metern weiß, mit unregelmäßigem Rand
@@ -120,12 +121,15 @@ try:
     grass_type = None
     if WITH_GRASS:
         # 2) Graswiese als LandscapeGrassType
-        gt_path = f"{MAT_DIR}/LGT_Wiese"
+        # Grünschleier bekommt eigenes, dichteres Gras (andere Gebiete behalten LGT_Wiese)
+        gt_name = "LGT_Wiese_Natur" if SET == "natur" else "LGT_Wiese"
+        dense = 1.8 if SET == "natur" else 1.0
+        gt_path = f"{MAT_DIR}/{gt_name}"
         grass_type = (unreal.load_asset(gt_path) if eal.does_asset_exist(gt_path)
-                      else tools.create_asset("LGT_Wiese", MAT_DIR, unreal.LandscapeGrassType, unreal.LandscapeGrassTypeFactory()))
+                      else tools.create_asset(gt_name, MAT_DIR, unreal.LandscapeGrassType, unreal.LandscapeGrassTypeFactory()))
         def variety(mesh_name, density, cull_start, cull_end, smin, smax):
             v = unreal.GrassVariety()
-            v.set_editor_property("grass_mesh", unreal.load_asset(f"/Game/ElderboomVillage/Meshes/{mesh_name}"))
+            v.set_editor_property("grass_mesh", unreal.load_asset(mesh_name if mesh_name.startswith("/") else f"/Game/ElderboomVillage/Meshes/{mesh_name}"))
             v.set_editor_property("grass_density", unreal.PerPlatformFloat(default=density))
             v.set_editor_property("start_cull_distance", unreal.PerPlatformInt(default=cull_start))
             v.set_editor_property("end_cull_distance", unreal.PerPlatformInt(default=cull_end))
@@ -137,11 +141,16 @@ try:
             v.set_editor_property("cast_dynamic_shadow", False)
             return v
         grass_type.set_editor_property("grass_varieties", [
-            variety("SM_Grass_Clumps_rbojr_Var1_lod1", 18.0, 4000, 7000, 0.7, 1.2),
-            variety("SM_Grass_Clumps_rbojr_Var2_lod1", 14.0, 4000, 7000, 0.7, 1.2),
-            variety("SM_Grass_Clumps_rbojr_Var3_lod1", 10.0, 4000, 7000, 0.7, 1.2),
-            variety("SM_05_05", 2.5, 3000, 5000, 0.8, 1.1),
-        ])
+            variety("SM_Grass_Clumps_rbojr_Var1_lod1", 18.0 * dense, 4000, 7000, 0.7, 1.2),
+            variety("SM_Grass_Clumps_rbojr_Var2_lod1", 14.0 * dense, 4000, 7000, 0.7, 1.2),
+            variety("SM_Grass_Clumps_rbojr_Var3_lod1", 10.0 * dense, 4000, 7000, 0.7, 1.2),
+            variety("SM_05_05", 2.5 * (3.0 if SET == "natur" else 1.0), 3000, 5000, 0.8, 1.1),
+        ] + ([variety("SM_02_04", 6.0, 3000, 5000, 0.8, 1.2)] if SET == "natur" else [])
+          # Blumenteppich (Thomas 01.12.: „komplette Wiese mit ganz vielen Blumen, richtig übertrieben“):
+          # kitschige Sträußchen aus blumen_meshes_bauen.py, je Farbe eine Art
+          + ([variety(f"/Game/Portalis/Blumen/SM_Kitschblume_{c}", 5.0, 3000, 4500, 0.8, 1.4)
+              for c in ("Rosa", "Pink", "Lila", "Blau", "Gelb", "Orange", "Rot", "Weiss")
+              if eal.does_asset_exist(f"/Game/Portalis/Blumen/SM_Kitschblume_{c}")] if SET == "natur" else []))
         eal.save_loaded_asset(grass_type)
         log("Graswiese angelegt (3 Grasarten, Gänseblümchen)")
 
@@ -282,7 +291,16 @@ try:
         gi.set_editor_property("name", "Wiese")
         gi.set_editor_property("grass_type", grass_type)
         gout.set_editor_property("grass_types", [gi])
-        lib.connect_material_expressions(sample, "", gout, "Wiese")
+        if SET == "natur":
+            # Grünschleier: Gras und Blumen auch auf der zweiten Schicht (früher Erde, jetzt ebenfalls Wiese)
+            sample2 = expr(unreal.MaterialExpressionLandscapeLayerSample, 200, 1550)
+            sample2.set_editor_property("parameter_name", list(layer_tex)[1])
+            both = expr(unreal.MaterialExpressionAdd, 400, 1450)
+            lib.connect_material_expressions(sample, "", both, "A")
+            lib.connect_material_expressions(sample2, "", both, "B")
+            lib.connect_material_expressions(both, "", gout, "Wiese")
+        else:
+            lib.connect_material_expressions(sample, "", gout, "Wiese")
 
 
     lib.recompile_material(mat)

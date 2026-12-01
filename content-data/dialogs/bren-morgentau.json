@@ -1,0 +1,18 @@
+{
+  "id": "bren-morgentau",
+  "contentVersion": 1,
+  "npc": "bren-morgentau",
+  "greetings": [
+    {
+      "text": "Nimm nie die blauen Pilze aus dem Hain. Die leuchten zwar schön, aber sie kitzeln im Bauch."
+    },
+    {
+      "text": "Saya webt, ich sammle, und die Kinder essen alles auf."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Im Pilzhain wird es unruhig. Die Leuchtschnecken sind größer als früher."
+    }
+  ]
+}

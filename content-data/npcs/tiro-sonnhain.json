@@ -1,0 +1,11 @@
+{
+  "id": "tiro-sonnhain",
+  "contentVersion": 1,
+  "name": "Tiro Sonnhain",
+  "title": "Flötenschnitzer",
+  "zone": "gruenschleier",
+  "roles": [
+    "bewohner"
+  ],
+  "description": "Schnitzt Flöten aus Holunder. Der Mann von Elda."
+}

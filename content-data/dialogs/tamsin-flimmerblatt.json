@@ -1,0 +1,18 @@
+{
+  "id": "tamsin-flimmerblatt",
+  "contentVersion": 1,
+  "npc": "tamsin-flimmerblatt",
+  "greetings": [
+    {
+      "text": "Pst! Nicht so schnell bewegen, sonst erschreckst du die Feen."
+    },
+    {
+      "text": "Siehst du die Schmetterlinge? Wo sie tanzen, blühen morgen neue Blumen."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die Feen lieben Honig und Lieder. Lenja und Oren sind ihre besten Freunde."
+    }
+  ]
+}

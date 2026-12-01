@@ -1,0 +1,18 @@
+{
+  "id": "kael-zweigrufer",
+  "contentVersion": 1,
+  "npc": "kael-zweigrufer",
+  "greetings": [
+    {
+      "text": "Von hier oben sieht man bis zum Moor. Heute ist alles ruhig."
+    },
+    {
+      "text": "Die Kinder dürfen nicht über die Brücken rennen. Sie tun es trotzdem."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Nachts leuchten die Pilze im Hain blau. Das ist das schönste, was ich kenne."
+    }
+  ]
+}

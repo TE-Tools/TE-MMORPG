@@ -1,0 +1,18 @@
+{
+  "id": "maelis-laubwind",
+  "contentVersion": 1,
+  "npc": "maelis-laubwind",
+  "greetings": [
+    {
+      "text": "Rosa aus Rosen, Blau aus Glockenblumen, Gelb aus Löwenzahn. Ist das nicht wunderschön?"
+    },
+    {
+      "text": "Ilvar flicht, ich färbe, die Kinder machen alles wieder schmutzig. So ist das Leben."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die Decken in der Goldenen Blüte habe ich alle selbst gefärbt."
+    }
+  ]
+}

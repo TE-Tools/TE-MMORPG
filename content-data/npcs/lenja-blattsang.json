@@ -1,0 +1,11 @@
+{
+  "id": "lenja-blattsang",
+  "contentVersion": 1,
+  "name": "Lenja Blattsang",
+  "title": "Bardin",
+  "zone": "gruenschleier",
+  "roles": [
+    "bewohner"
+  ],
+  "description": "Spielt in der Goldenen Blüte auf einer Harfe aus Weidenholz. Kennt jedes Lied der Velthari."
+}

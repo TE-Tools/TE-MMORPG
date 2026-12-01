@@ -90,7 +90,35 @@ APortalisNpc* APortalisNpc::SpawnAt(UWorld* World, FName InId, const FVector2D& 
 	{
 		return nullptr;
 	}
+	return SpawnAt(World, InId, Meters, Yaw, InLookClass, InSkin, -100000.f);
+}
+
+APortalisNpc* APortalisNpc::SpawnAt(UWorld* World, FName InId, const FVector2D& Meters, float Yaw, const TCHAR* InLookClass, EPortalisNpcSkin InSkin, float FloorMeters)
+{
+	if (!World)
+	{
+		return nullptr;
+	}
 	FVector L(Meters.X * 100.f, Meters.Y * 100.f, 0.f);
+	if (FloorMeters > -1000.f)
+	{
+		// Oben in einem Baumhaus (P2-40): ab 2 m über dem gewünschten Boden nach unten, erste Fläche
+		FHitResult Hit;
+		FCollisionQueryParams Q1(SCENE_QUERY_STAT(PortalisNpcFloor), false);
+		const FVector From(L.X, L.Y, FloorMeters * 100.f + 200.f);
+		L = World->LineTraceSingleByChannel(Hit, From, From - FVector(0, 0, 1500.f), ECC_WorldStatic, Q1) ? Hit.Location : FVector(L.X, L.Y, FloorMeters * 100.f);
+		const FTransform Xf(FRotator(0.f, Yaw, 0.f), L + FVector(0, 0, 92.f));
+		FActorSpawnParameters P;
+		P.bDeferConstruction = true;
+		P.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		APortalisNpc* N = World->SpawnActor<APortalisNpc>(APortalisNpc::StaticClass(), Xf, P);
+		if (N)
+		{
+			N->Setup(InId, InLookClass, InSkin);
+			N->FinishSpawning(Xf);
+		}
+		return N;
+	}
 	// Strahl von oben (hohe Orte mit abdecken); Baumkronen und andere Pflanzen-Instanzen überspringen, sonst steht die Figur im Baum
 	// Alle Flächen von oben nach unten sammeln, bis das Gelände kommt. Genommen wird das Gelände – außer es liegt knapp
 	// darüber (≤ 1,5 m) ein begehbarer Boden (Platz, Stufe, Plattform). Dächer, Baumkronen, Mauerkronen fallen so weg.

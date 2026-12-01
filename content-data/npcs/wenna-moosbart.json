@@ -1,0 +1,11 @@
+{
+  "id": "wenna-moosbart",
+  "contentVersion": 1,
+  "name": "Großmutter Wenna Moosbart",
+  "title": "Geschichtenerzählerin",
+  "zone": "gruenschleier",
+  "roles": [
+    "bewohner"
+  ],
+  "description": "Die älteste Bewohnerin von Lethwyn. Jeden Abend sitzen die Kinder um sie herum und hören ihre Geschichten."
+}

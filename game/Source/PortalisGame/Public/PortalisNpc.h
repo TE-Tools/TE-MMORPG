@@ -33,6 +33,8 @@ public:
 
 	/** Stellt eine Figur an (x, y) in Metern auf den Boden (Strahl von oben), Blick nach Yaw. */
 	static APortalisNpc* SpawnAt(UWorld* World, FName Id, const FVector2D& Meters, float Yaw, const TCHAR* LookClass, EPortalisNpcSkin Skin);
+	// FloorMeters: Höhe des gewünschten Bodens (z. B. Plattform eines Baumhauses); die erste Fläche darunter zählt
+	static APortalisNpc* SpawnAt(UWorld* World, FName Id, const FVector2D& Meters, float Yaw, const TCHAR* LookClass, EPortalisNpcSkin Skin, float FloorMeters);
 
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UCapsuleComponent> Capsule;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<USkeletalMeshComponent> Driver;
