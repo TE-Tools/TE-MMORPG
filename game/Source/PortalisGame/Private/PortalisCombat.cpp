@@ -51,6 +51,12 @@ namespace
 		TEXT("Sekunden nach dem letzten Schlag, bis das Schwert auf den Rücken kommt (0 = immer in der Hand)"));
 	float GLastWeaponUse = -1000.f;
 
+	/** Schwerthieb-Montage aus schwert_animationen_bauen.py (UE4-Hiebe auf das UEFN-Skelett umgerechnet). */
+	FString SwordMontage(const TCHAR* Name)
+	{
+		return FString::Printf(TEXT("/Game/Portalis/Animationen/Schwert/AM_%s.AM_%s"), Name, Name);
+	}
+
 	FName WeaponHandSocket(const USkeletalMeshComponent* Body)
 	{
 		return Body->DoesSocketExist(TEXT("weapon_r")) ? FName(TEXT("weapon_r")) : FName(TEXT("hand_r"));
@@ -680,8 +686,9 @@ void UPortalisCombatSubsystem::Tick(float DeltaTime)
 		}
 		else
 		{
-			const FRotator Goal = bAttacking ? FRotator::ZeroRotator : Idle;
-			W->SetRelativeRotation(FMath::RInterpTo(W->GetRelativeRotation(), Goal, DeltaTime, bAttacking ? 18.f : 6.f));
+			// Die Schwerthiebe führen die Klinge selbst – die Haltung in der Hand bleibt gleich (früher drehte sie beim Schlag
+			// in eine Stellung, in der die Klinge im Körper verschwand, Thomas 01.12.)
+			W->SetRelativeRotation(FMath::RInterpTo(W->GetRelativeRotation(), Idle, DeltaTime, 12.f));
 		}
 	}
 	if (!bCursorsReady)
@@ -1165,7 +1172,13 @@ void UPortalisCombatSubsystem::DoFelsenhieb()
 {
 	UPortalisUnitComponent* T = Target.Get();
 	AActor* Me = PlayerUnit->GetOwner();
-	PlayMontage(Me, TEXT("/Game/Characters/UEFN_Mannequin/Animations/Interactions/Takedowns/AM_M_relaxed_takedown_stand_F_A.AM_M_relaxed_takedown_stand_F_A"), 1.3f);
+	// Echte Schwerthiebe (Thomas 01.12.: „nicht mit Fäusten“) – drei Hiebe im Wechsel; ohne das Fab-Paket die alte Bewegung
+	static int32 Combo = 0;
+	const TCHAR* Hiebe[] = { TEXT("Hieb_Seite"), TEXT("Hieb_Hoch"), TEXT("Hieb_Mitte") };
+	if (PlayMontage(Me, *SwordMontage(Hiebe[Combo++ % 3]), 1.25f) <= 0.f)
+	{
+		PlayMontage(Me, TEXT("/Game/Characters/UEFN_Mannequin/Animations/Interactions/Takedowns/AM_M_relaxed_takedown_stand_F_A.AM_M_relaxed_takedown_stand_F_A"), 1.3f);
+	}
 	const bool bCrit = FMath::FRand() < 0.1f;
 	T->ApplyDamage((WeaponDamage() + 3.f) * (bCrit ? 2.f : 1.f), bCrit);
 	PlayerUnit->AddResource(10.f);
@@ -1214,7 +1227,10 @@ void UPortalisCombatSubsystem::UpdateCharge(float DeltaTime)
 		T->StunnedUntil = Now(this) + 1.0;
 		T->ApplyDamage(0.f);
 		PlayerUnit->AddResource(15.f);
-		PlayMontage(Me, TEXT("/Game/Characters/UEFN_Mannequin/Animations/Interactions/Tackle/AM_M_relaxed_ragdoll_tackle_run_F_Rfoot_A.AM_M_relaxed_ragdoll_tackle_run_F_Rfoot_A"), 1.2f);
+		if (PlayMontage(Me, *SwordMontage(TEXT("Hieb_Schlag")), 1.2f) <= 0.f)   // Ansturm endet mit einem Hieb von oben
+		{
+			PlayMontage(Me, TEXT("/Game/Characters/UEFN_Mannequin/Animations/Interactions/Tackle/AM_M_relaxed_ragdoll_tackle_run_F_Rfoot_A.AM_M_relaxed_ragdoll_tackle_run_F_Rfoot_A"), 1.2f);
+		}
 		SpawnEarthEffect(TEXT("/Game/Free_Magic/VFX_Niagara/NS_Free_Magic_Hit2.NS_Free_Magic_Hit2"), Goal + FVector(0, 0, 30), FRotator::ZeroRotator, 0.7f);
 		SpawnDebris(GroundBelow(Goal, T->GetOwner()), 8, 90.f, 420.f); // Bodenriss am Ziel
 		return;
@@ -1261,7 +1277,10 @@ void UPortalisCombatSubsystem::DoErdstoss()
 {
 	AActor* Me = PlayerUnit->GetOwner();
 	const FVector Center = Me->GetActorLocation();
-	PlayMontage(Me, TEXT("/Game/Characters/UEFN_Mannequin/Animations/Interactions/Shoves/AM_M_relaxed_ragdoll_shove_stand_F_A.AM_M_relaxed_ragdoll_shove_stand_F_A"), 1.4f);
+	if (PlayMontage(Me, *SwordMontage(TEXT("Hieb_Senkrecht")), 1.1f) <= 0.f)   // Erdstoß: Schwert senkrecht in den Boden
+	{
+		PlayMontage(Me, TEXT("/Game/Characters/UEFN_Mannequin/Animations/Interactions/Shoves/AM_M_relaxed_ragdoll_shove_stand_F_A.AM_M_relaxed_ragdoll_shove_stand_F_A"), 1.4f);
+	}
 	int32 Hits = 0;
 	for (TObjectIterator<UPortalisUnitComponent> It; It && Hits < 8; ++It)
 	{
