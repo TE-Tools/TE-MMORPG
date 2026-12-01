@@ -80,6 +80,23 @@ public:
 	/** Summe aller Werte der angelegten Ausrüstung (inkl. „ruestung“). */
 	TMap<FString, int32> GetEquippedStats();
 
+	// --- Geld (Kupfer; 100 Kupfer = 1 Silber, 100 Silber = 1 Gold) und Händler ---
+	int64 GetMoney();
+	void AddMoney(int64 Copper);
+	bool SpendMoney(int64 Copper);
+	static FString FormatMoney(int64 Copper);   // „1 G 23 S 45 K“
+	/** Kaufpreis beim Händler (vierfacher Verkaufswert, mindestens 1 Kupfer). */
+	static int64 BuyPrice(const FPortalisItemDef& D) { return FMath::Max<int64>(1, (int64)D.VendorPrice * 4); }
+
+	/** Sinnbild des Gegenstands (Content/Slate/Gegenstaende/<art>.png, gezeichnet von tools/assets/gegenstand_symbole_zeichnen.py). */
+	static FName IconOf(const FPortalisItemDef& D);
+	const struct FSlateBrush* IconBrush(const FPortalisItemDef& D);
+	/** Ganzen Stapel aus dem Taschenplatz verkaufen; Rückgabe Erlös (0 = unverkäuflich). Landet im Rückkauf. */
+	int64 SellFromBag(int32 BagIndex, FText& OutError);
+	bool Buy(FName ItemId, FText& OutError);
+	bool BuyBack(int32 Index, FText& OutError);
+	const TArray<TPair<FPortalisItemStack, int64>>& GetBuyBack() const { return BuyBackList; }
+
 	/** Darf Questbeute für diese Quest fallen? Ohne Questsystem: nie. */
 	TFunction<bool(FName QuestId)> IsQuestActive;
 
@@ -96,5 +113,9 @@ private:
 	TMap<FName, FPortalisItemDef> Items;
 	TArray<FPortalisItemStack> Slots;
 	TMap<FName, FName> Equipped;   // Platz → Gegenstand
+	int64 Money = 0;
+	TMap<FName, TSharedPtr<struct FSlateBrush>> IconBrushes;
+	UPROPERTY() TArray<TObjectPtr<class UTexture2D>> IconTextures;
+	TArray<TPair<FPortalisItemStack, int64>> BuyBackList;   // zuletzt verkauft (höchstens 8, nur bis zum Neustart)
 	FName LoadedFor;
 };

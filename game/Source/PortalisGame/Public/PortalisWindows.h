@@ -31,6 +31,14 @@ public:
 	static void SetGuideOpen(bool b) { bGuideOpen = b; }
 	/** Schließt das oberste offene Fenster dieser Gruppe; true, wenn eines zu war. */
 	static bool CloseAny();
+	/**
+	 * Händlerfenster: öffnet sich beim Ansprechen (Rechtsklick) einer Figur mit der Rolle „haendler“ (content-data/npcs).
+	 * Kaufen per Klick, Verkaufen per Rechtsklick in den Taschen, Rückkauf. Schließt sich ab 9 m Abstand und mit Esc.
+	 * Warenliste: bis die Daten Warenlisten haben (D-6), eine Grundauswahl (Proviant + einfache Ausrüstung bis Stufe 10).
+	 */
+	static bool IsVendorOpen() { return bVendorOpen; }
+	static void CloseVendor() { bVendorOpen = false; }
+
 	/** Reiter im Führer wählen (0 Dungeons, 1 Geschichte, 2 Begleiter). */
 	void OpenTab(int32 Tab) { ShowTab(Tab); }
 
@@ -74,6 +82,17 @@ private:
 	TSharedRef<SWidget> BuildPetTab();
 
 	static bool bCharacterOpen;
+	static bool bVendorOpen;
+	TSharedRef<SWidget> BuildVendor();
+	void RebuildVendor();
+	void OnUnitInteract(class UPortalisUnitComponent* Who, class APawn* Player);
+	void LoadVendorData();
+	TSharedPtr<SBox> VendorBody;
+	TWeakObjectPtr<class UPortalisUnitComponent> Vendor;
+	int32 VendorTab = 0;
+	TSet<FString> MerchantNames;          // Anzeigenamen der Figuren mit Rolle „haendler“
+	TArray<FName> VendorStock;
+	FDelegateHandle InteractHandle;
 	static bool bGuideOpen;
 	TSharedPtr<SWidget> Root;
 	TSharedPtr<SBox> GearHolder;

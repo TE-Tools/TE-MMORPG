@@ -2,6 +2,7 @@
 #include "PortalisCharacters.h"
 #include "PortalisCombat.h"
 #include "PortalisInventory.h"
+#include "PortalisWindows.h"
 #include "PortalisLog.h"
 #include "PortalisSettingsMenu.h"
 #include "PortalisUnit.h"
@@ -963,6 +964,16 @@ TSharedRef<SWidget> UPortalisHUDSubsystem::MakeBagWindow()
 				[ SNew(STextBlock).Font(Font(10, false)).ColorAndOpacity(TextLight).Text(LOCTEXT("TaschenHilfe", "B: schließen")) ]
 			]
 			+ SVerticalBox::Slot().AutoHeight()[ BagGrid.ToSharedRef() ]
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right).Padding(0, 8, 2, 0)
+			[
+				SNew(STextBlock).Font(Font(12)).ColorAndOpacity(TextGold)
+				.Text_Lambda([Weak = TWeakObjectPtr<UPortalisHUDSubsystem>(this)]()
+				{
+					UGameInstance* G = Weak.IsValid() && Weak->GetWorld() ? Weak->GetWorld()->GetGameInstance() : nullptr;
+					UPortalisInventorySubsystem* I = G ? G->GetSubsystem<UPortalisInventorySubsystem>() : nullptr;
+					return I ? FText::FromString(UPortalisInventorySubsystem::FormatMoney(I->GetMoney())) : FText::GetEmpty();
+				})
+			]
 		];
 }
 
@@ -997,9 +1008,13 @@ void UPortalisHUDSubsystem::RebuildBag()
 			FString Short;
 			for (int32 w = 0; w < Words.Num() && Short.Len() < 2; ++w) { Short += Words[w].Left(Words.Num() == 1 ? 2 : 1); }
 			Tip = D.Tooltip(PortalisCharacters::LevelOf(PortalisCharacters::Active().Id));
+			const FSlateBrush* Icon = Inv->IconBrush(D);
 			Content = SNew(SOverlay)
-				+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
-				[ SNew(STextBlock).Font(Font(15)).ColorAndOpacity(Edge).Text(FText::FromString(Short)) ]
+				+ SOverlay::Slot().HAlign(HAlign_Fill).VAlign(VAlign_Fill)
+				[
+					Icon ? StaticCastSharedRef<SWidget>(SNew(SImage).Image(Icon))
+						: StaticCastSharedRef<SWidget>(SNew(SBox).HAlign(HAlign_Center).VAlign(VAlign_Center)[ SNew(STextBlock).Font(Font(15)).ColorAndOpacity(Edge).Text(FText::FromString(Short)) ])
+				]
 				+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(0, 0, 3, 1)
 				[ SNew(STextBlock).Font(Font(11)).ColorAndOpacity(TextLight).Text(S.Count > 1 ? FText::AsNumber(S.Count) : FText::GetEmpty()) ];
 		}
@@ -1015,7 +1030,12 @@ void UPortalisHUDSubsystem::RebuildBag()
 					UGameInstance* G = Weak->GetWorld() ? Weak->GetWorld()->GetGameInstance() : nullptr;
 					UPortalisInventorySubsystem* I = G ? G->GetSubsystem<UPortalisInventorySubsystem>() : nullptr;
 					FText Error;
-					if (I && !I->EquipFromBag(i, Error) && !Error.IsEmpty())
+					if (I && UPortalisWindowsSubsystem::IsVendorOpen())
+					{
+						I->SellFromBag(i, Error);   // beim Händler: verkaufen statt anlegen
+					}
+					else if (I && !I->EquipFromBag(i, Error)) {}
+					if (!Error.IsEmpty())
 					{
 						UPortalisCombatSubsystem* C = Combat(Weak);
 						if (C && C->GetPlayerUnit()) { Weak->AddFloatingText(C->GetPlayerUnit(), Error.ToString(), FLinearColor(1.f, 0.4f, 0.3f)); }

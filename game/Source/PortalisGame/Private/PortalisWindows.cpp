@@ -35,6 +35,7 @@
 
 bool UPortalisWindowsSubsystem::bCharacterOpen = false;
 bool UPortalisWindowsSubsystem::bGuideOpen = false;
+bool UPortalisWindowsSubsystem::bVendorOpen = false;
 TFunction<void()> UPortalisWindowsSubsystem::QuestLogToggle;
 TFunction<bool()> UPortalisWindowsSubsystem::QuestLogIsOpen;
 
@@ -131,6 +132,7 @@ bool UPortalisWindowsSubsystem::ShouldCreateSubsystem(UObject* Outer) const
 
 bool UPortalisWindowsSubsystem::CloseAny()
 {
+	if (bVendorOpen) { bVendorOpen = false; return true; }
 	if (bGuideOpen) { bGuideOpen = false; return true; }
 	if (bCharacterOpen) { bCharacterOpen = false; return true; }
 	return false;
@@ -146,7 +148,11 @@ void UPortalisWindowsSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 	}
 	LoadDungeons();
 	LoadChapters();
+	LoadVendorData();
+	bVendorOpen = false;
+	InteractHandle = UPortalisUnitComponent::OnInteract.AddUObject(this, &UPortalisWindowsSubsystem::OnUnitInteract);
 	Root = SNew(SOverlay)
+		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Center).Padding(0, 0, 300, 60)[ BuildVendor() ]
 		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(0, 0, 18, 16)[ BuildMicroBar() ]
 		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(30, 150, 0, 0)[ BuildCharacter() ]
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)[ BuildGuide() ];
@@ -155,6 +161,8 @@ void UPortalisWindowsSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 
 void UPortalisWindowsSubsystem::Deinitialize()
 {
+	UPortalisUnitComponent::OnInteract.Remove(InteractHandle);
+	bVendorOpen = false;
 	if (UGameInstance* GI = GetWorld() ? GetWorld()->GetGameInstance() : nullptr)
 	{
 		if (UPortalisInventorySubsystem* Inv = GI->GetSubsystem<UPortalisInventorySubsystem>()) { Inv->OnChanged.Remove(InventoryHandle); }
@@ -252,9 +260,21 @@ void UPortalisWindowsSubsystem::RebuildGear()
 				return FReply::Handled();
 			})
 			[
-				SNew(SVerticalBox)
-				+ SVerticalBox::Slot().AutoHeight()[ Txt(P.Value, 9, Dim, false) ]
-				+ SVerticalBox::Slot().AutoHeight()[ SNew(STextBlock).AutoWrapText(true).Font(Font(11)).ColorAndOpacity(D ? D->QualityColor() : Dim).Text(D ? D->Name : LOCTEXT("Leer", "–")) ]
+				SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 6, 0)
+				[
+					SNew(SBox).WidthOverride(30.f).HeightOverride(30.f)
+					[
+						D && Inv->IconBrush(*D) ? StaticCastSharedRef<SWidget>(SNew(SImage).Image(Inv->IconBrush(*D)))
+							: StaticCastSharedRef<SWidget>(SNew(SBorder).BorderImage(Round(FLinearColor(0.1f, 0.09f, 0.08f, 1.f), 4.f)))
+					]
+				]
+				+ SHorizontalBox::Slot().FillWidth(1.f)
+				[
+					SNew(SVerticalBox)
+					+ SVerticalBox::Slot().AutoHeight()[ Txt(P.Value, 9, Dim, false) ]
+					+ SVerticalBox::Slot().AutoHeight()[ SNew(STextBlock).AutoWrapText(true).Font(Font(11)).ColorAndOpacity(D ? D->QualityColor() : Dim).Text(D ? D->Name : LOCTEXT("Leer", "–")) ]
+				]
 			];
 	};
 	for (int32 i = 0; i + 1 < Places.Num(); i += 2)
@@ -278,6 +298,7 @@ void UPortalisWindowsSubsystem::RebuildGear()
 	Box->AddSlot().AutoHeight().Padding(0, 6, 0, 0)
 	[ Txt(Line.IsEmpty() ? LOCTEXT("KeineWerte", "Noch keine Ausrüstung angelegt. Rechtsklick in den Taschen legt an, Rechtsklick hier legt ab.") : FText::FromString(Line), 11, Line.IsEmpty() ? Dim : Light, !Line.IsEmpty()) ];
 	GearHolder->SetContent(Box);
+	RebuildVendor();
 }
 
 TSharedRef<SWidget> UPortalisWindowsSubsystem::BuildCharacter()
@@ -616,6 +637,188 @@ void UPortalisWindowsSubsystem::ShowDungeon(int32 Index)
 		}
 	}
 	GuidePage->SetContent(SNew(SScrollBox) + SScrollBox::Slot()[ Page ]);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Händler
+// ---------------------------------------------------------------------------------------------
+
+void UPortalisWindowsSubsystem::LoadVendorData()
+{
+	MerchantNames.Reset();
+	TArray<FString> Files;
+	IFileManager::Get().FindFiles(Files, *(ContentDir(TEXT("npcs")) / TEXT("*.json")), true, false);
+	for (const FString& F : Files)
+	{
+		TSharedPtr<FJsonObject> J = LoadJson(ContentDir(TEXT("npcs")) / F);
+		TArray<FString> Roles;
+		if (J && J->TryGetStringArrayField(TEXT("roles"), Roles) && Roles.Contains(TEXT("haendler")))
+		{
+			MerchantNames.Add(J->GetStringField(TEXT("name")));
+		}
+	}
+	// Grundauswahl, bis Händler eigene Warenlisten in den Daten haben (Aufgabe D-6): Proviant und einfache Ausrüstung
+	VendorStock.Reset();
+	const TCHAR* Food[] = { TEXT("reiseproviant"), TEXT("pilzsuppe"), TEXT("kaeferbrot"), TEXT("reifscheiben"), TEXT("gratsuppe") };
+	for (const TCHAR* F : Food) { VendorStock.Add(F); }
+	Files.Reset();
+	IFileManager::Get().FindFiles(Files, *(ContentDir(TEXT("items")) / TEXT("*.json")), true, false);
+	TArray<TPair<int32, FName>> Gear;
+	for (const FString& F : Files)
+	{
+		TSharedPtr<FJsonObject> J = LoadJson(ContentDir(TEXT("items")) / F);
+		const TSharedPtr<FJsonObject>* Eq = nullptr;
+		FString Quality;
+		int32 Req = 0;
+		if (J && J->TryGetObjectField(TEXT("equipment"), Eq) && J->TryGetStringField(TEXT("quality"), Quality) && Quality == TEXT("normal")
+			&& (*Eq)->TryGetNumberField(TEXT("requiredLevel"), Req) && Req <= 10)
+		{
+			Gear.Add({ Req, FName(*J->GetStringField(TEXT("id"))) });
+		}
+	}
+	Gear.Sort([](const TPair<int32, FName>& A, const TPair<int32, FName>& B) { return A.Key != B.Key ? A.Key < B.Key : A.Value.LexicalLess(B.Value); });
+	for (int32 i = 0; i < Gear.Num() && i < 11; ++i) { VendorStock.Add(Gear[i].Value); }
+	UE_LOG(LogPortalis, Display, TEXT("[Händler] %d Händler in den Daten, %d Waren in der Grundauswahl"), MerchantNames.Num(), VendorStock.Num());
+}
+
+void UPortalisWindowsSubsystem::OnUnitInteract(UPortalisUnitComponent* Who, APawn* Player)
+{
+	if (!Who || Who->bHostile || !MerchantNames.Contains(Who->DisplayName.ToString()))
+	{
+		return;
+	}
+	Vendor = Who;
+	VendorTab = 0;
+	bVendorOpen = true;
+	UPortalisInventorySubsystem::SetOpen(true);   // Taschen dazu öffnen, wie in MMOs üblich
+	RebuildVendor();
+	UE_LOG(LogPortalis, Display, TEXT("[Händler] %s geöffnet"), *Who->DisplayName.ToString());
+}
+
+TSharedRef<SWidget> UPortalisWindowsSubsystem::BuildVendor()
+{
+	TWeakObjectPtr<UPortalisWindowsSubsystem> Weak(this);
+	SAssignNew(VendorBody, SBox);
+	RebuildVendor();
+	return SNew(SBox)
+		.WidthOverride(400.f)
+		.Visibility_Lambda([Weak]()
+		{
+			if (!bVendorOpen || !Weak.IsValid()) { return EVisibility::Collapsed; }
+			// Weggehen schließt den Händler (9 m)
+			const UPortalisUnitComponent* V = Weak->Vendor.Get();
+			APlayerController* PC = Weak->GetWorld() ? Weak->GetWorld()->GetFirstPlayerController() : nullptr;
+			if (!V || !V->GetOwner() || !PC || !PC->GetPawn() || FVector::Dist(V->GetOwner()->GetActorLocation(), PC->GetPawn()->GetActorLocation()) > 900.f)
+			{
+				bVendorOpen = false;
+				return EVisibility::Collapsed;
+			}
+			return EVisibility::Visible;
+		})
+		[ VendorBody.ToSharedRef() ];
+}
+
+void UPortalisWindowsSubsystem::RebuildVendor()
+{
+	if (!VendorBody.IsValid() || !GetWorld())
+	{
+		return;
+	}
+	UGameInstance* GI = GetWorld()->GetGameInstance();
+	UPortalisInventorySubsystem* Inv = GI ? GI->GetSubsystem<UPortalisInventorySubsystem>() : nullptr;
+	if (!Inv)
+	{
+		return;
+	}
+	TWeakObjectPtr<UPortalisWindowsSubsystem> Weak(this);
+	const int32 Level = PortalisCharacters::LevelOf(PortalisCharacters::Active().Id);
+	auto Feedback = [Weak](const FText& Error)
+	{
+		if (Error.IsEmpty() || !Weak.IsValid()) { return; }
+		UPortalisCombatSubsystem* C = Weak->GetWorld()->GetSubsystem<UPortalisCombatSubsystem>();
+		UPortalisHUDSubsystem* Hud = Weak->GetWorld()->GetSubsystem<UPortalisHUDSubsystem>();
+		if (C && Hud && C->GetPlayerUnit()) { Hud->AddFloatingText(C->GetPlayerUnit(), Error.ToString(), FLinearColor(1.f, 0.4f, 0.3f)); }
+	};
+
+	TSharedRef<SVerticalBox> List = SNew(SVerticalBox);
+	auto Row = [&](const FPortalisItemDef& D, int32 Count, int64 Price, TFunction<void()> OnClick)
+	{
+		const bool bAfford = Inv->GetMoney() >= Price;
+		List->AddSlot().AutoHeight().Padding(0, 2)
+		[
+			SNew(SButton).ButtonStyle(FCoreStyle::Get(), "NoBorder").ToolTipText(D.Tooltip(Level))
+			.OnClicked_Lambda([OnClick]() { OnClick(); return FReply::Handled(); })
+			[
+				SNew(SBorder).BorderImage(Round(FLinearColor(0.06f, 0.05f, 0.04f, 0.95f), 4.f, D.QualityColor() * 0.8f, 1.f)).Padding(FMargin(8, 4))
+				[
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 8, 0)
+					[
+						SNew(SBox).WidthOverride(32.f).HeightOverride(32.f)
+						[ Inv->IconBrush(D) ? StaticCastSharedRef<SWidget>(SNew(SImage).Image(Inv->IconBrush(D))) : SNullWidget::NullWidget ]
+					]
+					+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center)
+					[ SNew(STextBlock).Font(Font(12)).ColorAndOpacity(D.QualityColor()).Text(Count > 1 ? FText::Format(LOCTEXT("NameAnzahl", "{0} × {1}"), D.Name, FText::AsNumber(Count)) : D.Name) ]
+					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+					[ Txt(UPortalisInventorySubsystem::FormatMoney(Price), 11, bAfford ? Gold : FLinearColor(1.f, 0.4f, 0.3f)) ]
+				]
+			]
+		];
+	};
+	if (VendorTab == 0)
+	{
+		for (const FName& Id : VendorStock)
+		{
+			const FPortalisItemDef& D = Inv->GetItem(Id);
+			if (!D.bValid) { continue; }
+			Row(D, 1, UPortalisInventorySubsystem::BuyPrice(D), [Weak, Id, Feedback]()
+			{
+				UPortalisInventorySubsystem* I = Weak.IsValid() && Weak->GetWorld()->GetGameInstance() ? Weak->GetWorld()->GetGameInstance()->GetSubsystem<UPortalisInventorySubsystem>() : nullptr;
+				FText Error;
+				if (I && !I->Buy(Id, Error)) { Feedback(Error); }
+			});
+		}
+	}
+	else
+	{
+		const auto& Back = Inv->GetBuyBack();
+		if (Back.Num() == 0) { List->AddSlot().AutoHeight()[ Txt(LOCTEXT("NichtsVerkauft", "Du hast hier noch nichts verkauft."), 11, Dim, false) ]; }
+		for (int32 i = 0; i < Back.Num(); ++i)
+		{
+			Row(Inv->GetItem(Back[i].Key.Id), Back[i].Key.Count, Back[i].Value, [Weak, i, Feedback]()
+			{
+				UPortalisInventorySubsystem* I = Weak.IsValid() && Weak->GetWorld()->GetGameInstance() ? Weak->GetWorld()->GetGameInstance()->GetSubsystem<UPortalisInventorySubsystem>() : nullptr;
+				FText Error;
+				if (I && !I->BuyBack(i, Error)) { Feedback(Error); }
+			});
+		}
+	}
+
+	auto Tab = [Weak](const FText& T, int32 Index, int32 Current)
+	{
+		return SNew(SButton).ButtonStyle(FCoreStyle::Get(), "NoBorder")
+			.OnClicked_Lambda([Weak, Index]() { if (Weak.IsValid()) { Weak->VendorTab = Index; Weak->RebuildVendor(); } return FReply::Handled(); })
+			[
+				SNew(SBorder).BorderImage(Current == Index ? Round(FLinearColor(0.28f, 0.2f, 0.07f, 0.95f), 5.f, Gold, 1.5f) : Round(FLinearColor(0.06f, 0.05f, 0.04f, 0.9f), 5.f, Edge, 1.f))
+				.Padding(FMargin(12, 4))[ Txt(T, 12, Light) ]
+			];
+	};
+	const UPortalisUnitComponent* V = Vendor.Get();
+	const FText Title = V ? V->DisplayName : LOCTEXT("Haendler", "Händler");
+	TSharedRef<SWidget> Body = SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 6)[ Txt(V ? V->Title : FText::GetEmpty(), 11, Dim, false) ]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 6, 0)[ Tab(LOCTEXT("Kaufen", "Kaufen"), 0, VendorTab) ]
+			+ SHorizontalBox::Slot().AutoWidth()[ Tab(LOCTEXT("Rueckkauf", "Rückkauf"), 1, VendorTab) ]
+		]
+		+ SVerticalBox::Slot().AutoHeight()[ SNew(SBox).MaxDesiredHeight(460.f)[ SNew(SScrollBox) + SScrollBox::Slot()[ List ] ] ]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 10, 0, 0)
+		[ Txt(LOCTEXT("VerkaufHilfe", "Rechtsklick auf Gegenstände in den Taschen verkauft sie."), 10, Dim, false) ]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 4, 0, 0)
+		[ Txt(FText::Format(LOCTEXT("DeinGeld", "Dein Geld: {0}"), FText::FromString(UPortalisInventorySubsystem::FormatMoney(Inv->GetMoney()))), 13, Gold) ];
+	VendorBody->SetContent(Window(Title, LOCTEXT("TasteEsc", "Esc: schließen"), []() { bVendorOpen = false; }, Body));
 }
 
 #undef LOCTEXT_NAMESPACE

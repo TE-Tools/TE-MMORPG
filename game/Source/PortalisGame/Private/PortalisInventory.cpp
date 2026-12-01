@@ -10,6 +10,9 @@
 #include "Misc/ConfigCacheIni.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#include "Styling/SlateBrush.h"
+#include "Engine/Texture2D.h"
+#include "ImageUtils.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
 
@@ -270,6 +273,130 @@ bool UPortalisInventorySubsystem::Unequip(FName EquipSlot, FText& OutError)
 	return true;
 }
 
+FName UPortalisInventorySubsystem::IconOf(const FPortalisItemDef& D)
+{
+	if (D.IsEquipment())
+	{
+		if (D.Slot == TEXT("zweihand")) { return D.WeaponKind == TEXT("stab") ? FName(TEXT("stab")) : FName(TEXT("axt")); }
+		if (D.Slot == TEXT("haupthand")) { return D.WeaponKind == TEXT("stab") ? FName(TEXT("stab")) : FName(TEXT("schwert")); }
+		if (D.Slot == TEXT("nebenhand")) { return TEXT("schild"); }
+		static const TSet<FName> Direct = { TEXT("kopf"), TEXT("schultern"), TEXT("brust"), TEXT("haende"), TEXT("handgelenke"), TEXT("taille"),
+			TEXT("beine"), TEXT("fuesse"), TEXT("ruecken"), TEXT("hals"), TEXT("ring") };
+		return Direct.Contains(D.Slot) ? D.Slot : FName(TEXT("sonstiges"));
+	}
+	if (D.Kind == TEXT("quest")) { return TEXT("quest"); }
+	if (D.Kind == TEXT("nahrung")) { return TEXT("nahrung"); }
+	const FString N = D.Id.ToString();
+	auto Has = [&N](std::initializer_list<const TCHAR*> Words) { for (const TCHAR* W : Words) { if (N.Contains(W)) { return true; } } return false; };
+	if (Has({ TEXT("tasche"), TEXT("beutel") })) { return TEXT("tasche"); }
+	if (Has({ TEXT("splitter"), TEXT("kristall"), TEXT("edelstein"), TEXT("perle"), TEXT("amethyst"), TEXT("rubin"), TEXT("saphir"), TEXT("smaragd") })) { return TEXT("edelstein"); }
+	if (Has({ TEXT("erz"), TEXT("barren"), TEXT("brocken"), TEXT("stein"), TEXT("obsidian"), TEXT("schlacke") })) { return TEXT("erz"); }
+	if (Has({ TEXT("kraut"), TEXT("blume"), TEXT("bluete"), TEXT("blatt"), TEXT("wurzel"), TEXT("pilz"), TEXT("moos"), TEXT("distel") })) { return TEXT("kraut"); }
+	if (Has({ TEXT("leinen"), TEXT("stoff"), TEXT("tuch"), TEXT("wolle"), TEXT("fell"), TEXT("leder"), TEXT("haut"), TEXT("seide"), TEXT("garn") })) { return TEXT("stoff"); }
+	if (Has({ TEXT("fleisch"), TEXT("wildbret"), TEXT("fisch"), TEXT("brot"), TEXT("ei") })) { return TEXT("nahrung"); }
+	return TEXT("sonstiges");
+}
+
+const FSlateBrush* UPortalisInventorySubsystem::IconBrush(const FPortalisItemDef& D)
+{
+	const FName Icon = IconOf(D);
+	if (const TSharedPtr<FSlateBrush>* Found = IconBrushes.Find(Icon))
+	{
+		return Found->Get();
+	}
+	TSharedPtr<FSlateBrush> Brush;
+	const FString File = FPaths::ProjectContentDir() / TEXT("Slate/Gegenstaende") / (Icon.ToString() + TEXT(".png"));
+	if (UTexture2D* Tex = FPaths::FileExists(File) ? FImageUtils::ImportFileAsTexture2D(File) : nullptr)
+	{
+		IconTextures.Add(Tex);
+		Brush = MakeShared<FSlateBrush>();
+		Brush->SetResourceObject(Tex);
+		Brush->ImageSize = FVector2D(128, 128);
+	}
+	IconBrushes.Add(Icon, Brush);
+	return Brush.Get();
+}
+
+int64 UPortalisInventorySubsystem::GetMoney()
+{
+	EnsureLoaded();
+	return Money;
+}
+
+void UPortalisInventorySubsystem::AddMoney(int64 Copper)
+{
+	EnsureLoaded();
+	if (Copper <= 0) { return; }
+	Money += Copper;
+	Save();
+}
+
+bool UPortalisInventorySubsystem::SpendMoney(int64 Copper)
+{
+	EnsureLoaded();
+	if (Copper < 0 || Money < Copper) { return false; }
+	Money -= Copper;
+	Save();
+	return true;
+}
+
+FString UPortalisInventorySubsystem::FormatMoney(int64 Copper)
+{
+	const int64 G = Copper / 10000, S = (Copper / 100) % 100, K = Copper % 100;
+	FString R;
+	if (G > 0) { R += FString::Printf(TEXT("%lld G "), G); }
+	if (G > 0 || S > 0) { R += FString::Printf(TEXT("%lld S "), S); }
+	R += FString::Printf(TEXT("%lld K"), K);
+	return R;
+}
+
+int64 UPortalisInventorySubsystem::SellFromBag(int32 BagIndex, FText& OutError)
+{
+	EnsureLoaded();
+	if (!Slots.IsValidIndex(BagIndex) || Slots[BagIndex].Id.IsNone()) { return 0; }
+	const FPortalisItemStack Stack = Slots[BagIndex];
+	const FPortalisItemDef& D = GetItem(Stack.Id);
+	if (D.VendorPrice <= 0 || D.Kind == TEXT("quest"))
+	{
+		OutError = LOCTEXT("Unverkaeuflich", "Das kauft dir kein Händler ab.");
+		return 0;
+	}
+	const int64 Price = (int64)D.VendorPrice * Stack.Count;
+	Slots[BagIndex] = FPortalisItemStack();
+	Money += Price;
+	BuyBackList.Insert(TPair<FPortalisItemStack, int64>(Stack, Price), 0);
+	if (BuyBackList.Num() > 8) { BuyBackList.SetNum(8); }
+	UE_LOG(LogPortalis, Display, TEXT("[Händler] verkauft: %s × %d für %lld Kupfer"), *Stack.Id.ToString(), Stack.Count, Price);
+	Save();
+	return Price;
+}
+
+bool UPortalisInventorySubsystem::Buy(FName ItemId, FText& OutError)
+{
+	EnsureLoaded();
+	const FPortalisItemDef& D = GetItem(ItemId);
+	const int64 Price = BuyPrice(D);
+	if (Money < Price) { OutError = LOCTEXT("ZuWenigGeld", "Dafür reicht dein Geld nicht."); return false; }
+	if (Add(ItemId, 1) == 0) { OutError = LOCTEXT("TaschenVollKauf", "Deine Taschen sind voll."); return false; }
+	Money -= Price;
+	UE_LOG(LogPortalis, Display, TEXT("[Händler] gekauft: %s für %lld Kupfer"), *ItemId.ToString(), Price);
+	Save();
+	return true;
+}
+
+bool UPortalisInventorySubsystem::BuyBack(int32 Index, FText& OutError)
+{
+	EnsureLoaded();
+	if (!BuyBackList.IsValidIndex(Index)) { return false; }
+	const TPair<FPortalisItemStack, int64> Entry = BuyBackList[Index];
+	if (Money < Entry.Value) { OutError = LOCTEXT("ZuWenigGeldRueck", "Dafür reicht dein Geld nicht."); return false; }
+	if (Add(Entry.Key.Id, Entry.Key.Count) < Entry.Key.Count) { OutError = LOCTEXT("TaschenVollRueck", "Deine Taschen sind voll."); return false; }
+	Money -= Entry.Value;
+	BuyBackList.RemoveAt(Index);
+	Save();
+	return true;
+}
+
 TMap<FString, int32> UPortalisInventorySubsystem::GetEquippedStats()
 {
 	EnsureLoaded();
@@ -360,6 +487,10 @@ void UPortalisInventorySubsystem::EnsureLoaded()
 			Slots[i].Count = FMath::Max(1, FCString::Atoi(*Count));
 		}
 	}
+	Money = 0;
+	FString MoneyStr;
+	if (GConfig->GetString(*PortalisCharacters::Section(), TEXT("Geld"), MoneyStr, GGameUserSettingsIni)) { Money = FCString::Atoi64(*MoneyStr); }
+	BuyBackList.Reset();
 	Equipped.Reset();
 	FString Gear;
 	GConfig->GetString(*PortalisCharacters::Section(), TEXT("Ausruestung"), Gear, GGameUserSettingsIni);
@@ -386,6 +517,7 @@ void UPortalisInventorySubsystem::Save()
 	TArray<FString> GearParts;
 	for (const TPair<FName, FName>& E : Equipped) { GearParts.Add(E.Key.ToString() + TEXT(":") + E.Value.ToString()); }
 	GConfig->SetString(*PortalisCharacters::Section(), TEXT("Ausruestung"), *FString::Join(GearParts, TEXT(",")), GGameUserSettingsIni);
+	GConfig->SetString(*PortalisCharacters::Section(), TEXT("Geld"), *FString::Printf(TEXT("%lld"), Money), GGameUserSettingsIni);
 	GConfig->Flush(false, GGameUserSettingsIni);
 	OnChanged.Broadcast();
 }

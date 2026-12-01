@@ -1415,6 +1415,13 @@ void UPortalisCombatSubsystem::OnMonsterKilled(APortalisMonster* Monster)
 		TArray<FPortalisItemStack> Got;
 		bool bFull = false;
 		Inv->RollLoot(T->Id, Got, bFull);
+		// Kupfer (Prototyp, bis content-data/creatures Geldbeträge hat): Stufe × 2 … 5
+		const int64 Copper = FMath::RandRange(FMath::Max(1, T->Level) * 2, FMath::Max(1, T->Level) * 5);
+		Inv->AddMoney(Copper);
+		if (UPortalisHUDSubsystem* HudMoney = GetWorld()->GetSubsystem<UPortalisHUDSubsystem>())
+		{
+			HudMoney->AddFloatingText(PlayerUnit.Get(), FString::Printf(TEXT("+ %s"), *UPortalisInventorySubsystem::FormatMoney(Copper)), FLinearColor(1.f, 0.85f, 0.35f));
+		}
 		UPortalisHUDSubsystem* Hud = GetWorld()->GetSubsystem<UPortalisHUDSubsystem>();
 		for (const FPortalisItemStack& S : Got)
 		{

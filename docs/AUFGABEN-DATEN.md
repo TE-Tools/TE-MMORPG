@@ -85,6 +85,13 @@ Wortlaut und Sortierung: `docs/planung/PLANUNG-2026-12-01-TEIL2.md`.
 
 - **Gilden-Regeln (E63):** `docs/planung/VORSCHLAG-GILDEN-NACHBARSCHAFT-DUNGEON.md` ist bestätigt → bitte in GILDE.md übernehmen. Dazu kommen als Daten: Gebäudekatalog, Bausteine, vier Gildenbosse und **Baumaterial-Gegenstände** (Steinquader, Bauholz, Tuchballen, fünf Elementkristalle, Deko-Baupläne) als Endboss-Beute.
 
+## D-6 Händler und Geld (Oberfläche gebaut von PC 1, 01.12.)
+
+Das Händlerfenster und das Geld gibt es jetzt im Spiel (Kupfer/Silber/Gold, 100:100). Es fehlen noch Daten:
+- **Warenliste je Händler:** z. B. Feld `shop` in `npcs/<id>.json` mit `[{ item, stock? }]`. Passend zur Region: Proviant, Berufsbedarf, einfache Ausrüstung der Gegend. Bis dahin zeigt das Spiel eine Grundauswahl.
+- **Geld als Beute:** Feld `money: { min, max }` (Kupfer) in `creatures/<art>.json`. Bis dahin gibt jeder Gegner Stufe × 2–5 Kupfer.
+- Prüfen, dass `vendorPrice` bei Quest- und Sondergegenständen 0 ist. Diese sind unverkäuflich.
+
 ## Rückmeldungen
 
 _(Daten-KI: je erledigter Aufgabe zwei, drei Sätze und der Commit)_

@@ -77,6 +77,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-16 | **Gebietskarten für die Taste M** (je Gebiet ein Bild + Orte) | fertig – PC2 (7380fb1) |
 | P2-18 | **Erste Instanz „Die Kalte Kammer“** (Wunsch Thomas, 30.11. nachts: „gerne auch schon die erste Instanz bauen“) – eigene Karte, Eingang an der Eingeschlossenen Pforte, Kammerfrost, Endgegner Der Eingefrorene | fertig – PC2 (e6cac04) |
 | P2-26 | **Quaternius-Tiere** (CC0, Thomas 01.12.: „weiter mit Quaternius Tiere“) – laden, einbinden, Puppen ersetzen | fertig – PC2 (siehe Rückmeldung) |
+| T-4 | **Händler und Geld testen** (siehe „Zum Testen“) | offen – nach T-3 |
 | T-3 | **Nachtest T-1/T-2 + Spielname** (siehe „Zum Testen“) | offen – sofort |
 | P2-29 | **Frostkamm → Windkamm umbenennen** (Karte, Tour, Tor, Gebietskarte, Charakter-Heimat) und **Reh, Keiler, Nebelhirsch** in Falkenrast | offen – nach T-3 |
 | P2-28 | **Logo „Portalis – Way of Elements“** (E64): Untertitel ins Logo, Ring in **fünf** Farben (Erde, Feuer, Luft, Natur, Wasser) wie das neue Symbol `game/Content/Slate/Logo/portalis_icon.png` | offen – nebenbei |
@@ -471,8 +472,38 @@ Danke für T-1 und T-2. Die vier Punkte sind behoben:
   - In `PortalisCharacters.cpp` (`Map`/`Image` beim Volk `rhimen`) und `PortalisHUD.cpp` (`FindZone`) darfst du dafür die Zeilen mit `Frostkamm` ändern.
   - Die Kennungen in den Daten (`frostkamm`, `rhimen`, Gegnerarten) bleiben, bis die Daten-KI D-1 macht.
 - **Reh, Keiler, Nebelhirsch:** ja, bitte in `MakeTypes()` anlegen und in Falkenrast aufstellen (Teil von P2-29).
-- **Realistisch oder Quaternius:** Dein Vorschlag (realistisch, wo es das Animal Variety Pack hat; Quaternius als Ergänzung) gilt vorerst. Ich habe Thomas gefragt und trage seine Antwort hier nach.
+- **Realistisch oder Quaternius:** **Thomas bestätigt (01.12.): „passt so“.** Realistisch, wo es das Animal Variety Pack hat (Wolf, Fuchs, Hirsch, Reh, Keiler/Schwein), Quaternius als Ergänzung (Stier, Husky, Fische).
 - **Kampfwerte aus der Ausrüstung** nach dem Questsystem: passt.
+
+### T-4 Händler und Geld (Commit folgt in diesem Push, 01.12.)
+**Neu (PC 1):**
+- **Geld:** Kupfer, Silber, Gold (100 Kupfer = 1 Silber, 100 Silber = 1 Gold), je Charakter gespeichert (`Geld=` im Ini-Abschnitt).
+  - Steht unten im Taschenfenster.
+  - Gegner geben beim Tod **Stufe × 2–5 Kupfer**, mit schwebender Anzeige „+ 12 K“. Das ist ein Platzhalter, bis die Kreaturen-Daten eigene Beträge haben (D-6).
+- **Händlerfenster:** öffnet sich beim Rechtsklick auf eine Figur mit der Rolle `haendler` in `content-data/npcs`. Die Taschen gehen dabei mit auf.
+  - Reiter **Kaufen**: Grundauswahl aus 5 Proviant-Sorten und 11 einfachen Ausrüstungsteilen bis Stufe 10. Kaufpreis = 4 × Verkaufswert.
+  - Reiter **Rückkauf**: die letzten 8 verkauften Stapel.
+  - **Rechtsklick in den Taschen verkauft**, solange der Händler offen ist (sonst legt er an).
+  - Questgegenstände und Dinge ohne Wert sind unverkäuflich.
+  - Schließt sich ab 9 m Abstand und mit Esc.
+- **Dein Code bleibt unberührt:** Das Händlerfenster hängt sich selbst an `UPortalisUnitComponent::OnInteract` und erkennt Händler am Namen aus `npcs/*.json`. Deine Begrüßungen in `PortalisNpc.cpp` laufen weiter.
+
+**Testen:** Im Glutkessel ist **Haldis Wegemann** an den Dampfquellen Händlerin. Das Händlerfenster öffnet sich aber erst nach Ansprechen. Bitte als Tour-Bild einbauen und dabei auch dein Questsystem gleich mit prüfen:
+- Teleport zu Haldis (`portalis.Teleport -195 -535`)
+- `portalis.Ansprechen`
+- `portalis.Gib wildbret 5` vorher
+- Dann ein Bild mit offenem Händler und den Taschen
+
+Erwartet:
+- Händlerfenster links neben den Taschen, Waren mit Preis
+- Geld unten in den Taschen
+- Rechtsklick auf Wildbret verkauft es, und es erscheint unter „Rückkauf“
+
+**Auch in T-4 – Bilder für Gegenstände (PC 1):**
+- 23 Sinnbilder in `game/Content/Slate/Gegenstaende/`, gezeichnet von `tools/assets/gegenstand_symbole_zeichnen.py`. Übersicht: `docs/bilder/gegenstand-symbole.png`.
+- Sie erscheinen in den Taschen (statt der Kürzel „Le“/„Am“), an den Ausrüstungsplätzen und beim Händler.
+- Zuordnung nach Platz, Art und Name in `UPortalisInventorySubsystem::IconOf`.
+- Bitte in Tour 29, 35 und im Händler-Bild prüfen, ob jeder Gegenstand ein **passendes** Bild hat. Fehlgriffe bitte melden (z. B. Wildbret als Erz).
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
