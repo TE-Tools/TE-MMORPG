@@ -110,3 +110,21 @@
     zaehler.observe(el);
   });
 })();
+
+// Galerie: Bild groß im Leuchtkasten anzeigen.
+(function () {
+  var kasten = document.querySelector('.leuchtkasten');
+  if (!kasten || typeof kasten.showModal !== 'function') return;
+  var bild = kasten.querySelector('img'), text = kasten.querySelector('p');
+  document.querySelectorAll('.galerie button[data-gross]').forEach(function (knopf) {
+    knopf.addEventListener('click', function () {
+      var figur = knopf.closest('figure');
+      bild.src = knopf.dataset.gross;
+      bild.alt = knopf.querySelector('img').alt;
+      text.textContent = figur.querySelector('figcaption').textContent;
+      kasten.showModal();
+    });
+  });
+  kasten.querySelector('.schliessen').addEventListener('click', function () { kasten.close(); });
+  kasten.addEventListener('click', function (e) { if (e.target === kasten) kasten.close(); });
+})();
