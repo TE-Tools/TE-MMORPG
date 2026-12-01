@@ -13,7 +13,7 @@ $saved   = Join-Path $game 'Saved\Rundgang'
 New-Item -ItemType Directory -Force $saved | Out-Null
 
 python (Join-Path $PSScriptRoot '..\assets\polyhaven_laden.py')
-$env:PORTALIS_BODEN_SET = 'frost'
+$env:PORTALIS_BODEN_SET = 'wind'   # P2-23: Windkamm (Bergwiese, Schnee nur oben)
 foreach ($s in 'material_boden_bauen', 'material_eis_bauen', 'material_velmhir_bauen', 'welt_frostkamm_bauen') {
   & "$ue\UnrealEditor-Cmd.exe" $project -run=pythonscript "-script=$PSScriptRoot\$s.py" -unattended -nosplash -nopause *> "$saved\${s}_editor.log"
 }

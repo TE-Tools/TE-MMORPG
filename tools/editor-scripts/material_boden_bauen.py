@@ -39,6 +39,13 @@ SETS = {
         "/Game/ElderboomVillage/Landscape/LI_Path": "snow_floor",
         "/Game/ElderboomVillage/Landscape/LI_Rock": "rock_face_04",
     }),
+    # Windkamm (P2-23, PC 2, E51): Bergwiese mit Gras, Geröll, Pfad, Fels; Schnee kommt per Höhe dazu (SNOW_ABOVE_M)
+    "wind": ("M_Portalis_Windboden", True, {
+        "/Game/ElderboomVillage/Landscape/LI_Grass": "aerial_grass_rock",
+        "/Game/ElderboomVillage/Landscape/LI_Dirt": "rocky_gravel",
+        "/Game/ElderboomVillage/Landscape/LI_Path": "rocky_trail",
+        "/Game/ElderboomVillage/Landscape/LI_Rock": "rock_face_04",
+    }),
     # Grünschleier (P2-15, PC 2): Laub und Moos, Walderde, Holzschnitzelweg, bemooster Fels – mit Gras
     "natur": ("M_Portalis_Naturboden", True, {
         "/Game/ElderboomVillage/Landscape/LI_Grass": "forest_leaves_03",
@@ -53,7 +60,11 @@ TINT = {
     "glut": {"burned_ground_01": 0.5, "dark_rock": 0.7, "cracked_red_ground": 0.7, "red_laterite_soil_stones": 0.5},
     "frost": {"snow_02": 0.9, "snow_floor": 0.8, "rock_face_04": 0.75, "rocky_gravel": 0.8},
     "natur": {"forest_leaves_03": 0.42, "mud_forest": 0.5, "mossy_rock": 0.6, "wood_chip_path": 0.6},
+    "wind": {"aerial_grass_rock": 0.8, "rocky_gravel": 0.8, "rock_face_04": 0.8, "rocky_trail": 0.75},
 }.get(SET, {})
+# Schnee nur auf den Gipfeln (E51): ab dieser Höhe in Metern weiß, mit unregelmäßigem Rand
+SNOW_ABOVE_M = {"wind": 250.0}.get(SET)
+SNOW_TEX = "snow_02"
 NEAR_TILE_M, FAR_TILE_M = 4.0, 19.0
 if os.environ.get("PORTALIS_BODEN_SET", "erde") != "erde":
     NEAR_TILE_M, FAR_TILE_M = 5.0, 31.0   # größere Kacheln, weniger Wiederholung
@@ -207,9 +218,52 @@ try:
         lib.connect_material_expressions(blend_color, "", mul, "A")
         lib.connect_material_expressions(macro, "", mul, "B")
         color_out = mul
+    rough_out = blend_rough
+    if SNOW_ABOVE_M:
+        # Schneedecke nach Höhe: Anteil = (Höhe − Grenze) / 40 m, Rand mit Rauschen ±25 m unregelmäßig
+        snow = import_tex(SNOW_TEX, "diff")
+        s_tex = expr(unreal.MaterialExpressionTextureSample, 300, 2000)
+        s_tex.set_editor_property("texture", snow)
+        lib.connect_material_expressions(far, "", s_tex, "UVs")
+        wz = expr(unreal.MaterialExpressionWorldPosition, 0, 2300)
+        z = expr(unreal.MaterialExpressionComponentMask, 150, 2300)
+        for c, v in (("r", False), ("g", False), ("b", True), ("a", False)):
+            z.set_editor_property(c, v)
+        lib.connect_material_expressions(wz, "", z, "")
+        edge = expr(unreal.MaterialExpressionNoise, 150, 2500)
+        edge.set_editor_property("scale", 0.0006)
+        edge.set_editor_property("levels", 3)
+        edge.set_editor_property("output_min", -2500.0)
+        edge.set_editor_property("output_max", 2500.0)
+        lib.connect_material_expressions(wz, "", edge, "")
+        zsum = expr(unreal.MaterialExpressionAdd, 350, 2300)
+        lib.connect_material_expressions(z, "", zsum, "A")
+        lib.connect_material_expressions(edge, "", zsum, "B")
+        zrel = expr(unreal.MaterialExpressionSubtract, 500, 2300)
+        zrel.set_editor_property("const_b", SNOW_ABOVE_M * 100.0)
+        lib.connect_material_expressions(zsum, "", zrel, "A")
+        zdiv = expr(unreal.MaterialExpressionMultiply, 650, 2300)
+        zdiv.set_editor_property("const_b", 1.0 / 4000.0)
+        lib.connect_material_expressions(zrel, "", zdiv, "A")
+        alpha = expr(unreal.MaterialExpressionSaturate, 800, 2300)
+        lib.connect_material_expressions(zdiv, "", alpha, "")
+        s_tint = expr(unreal.MaterialExpressionMultiply, 600, 2000)
+        s_tint.set_editor_property("const_b", 0.85)
+        lib.connect_material_expressions(s_tex, "RGB", s_tint, "A")
+        c_mix = expr(unreal.MaterialExpressionLinearInterpolate, 950, 1900)
+        lib.connect_material_expressions(color_out, "", c_mix, "A")
+        lib.connect_material_expressions(s_tint, "", c_mix, "B")
+        lib.connect_material_expressions(alpha, "", c_mix, "Alpha")
+        color_out = c_mix
+        r_mix = expr(unreal.MaterialExpressionLinearInterpolate, 950, 2150)
+        r_mix.set_editor_property("const_b", 0.55)
+        lib.connect_material_expressions(blend_rough, "", r_mix, "A")
+        lib.connect_material_expressions(alpha, "", r_mix, "Alpha")
+        rough_out = r_mix
+        log(f"Schnee ab {SNOW_ABOVE_M:.0f} m ({SNOW_TEX})")
     lib.connect_material_property(color_out, "", unreal.MaterialProperty.MP_BASE_COLOR)
     lib.connect_material_property(blend_normal, "", unreal.MaterialProperty.MP_NORMAL)
-    lib.connect_material_property(blend_rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    lib.connect_material_property(rough_out, "", unreal.MaterialProperty.MP_ROUGHNESS)
 
     if WITH_GRASS:
         # 3D-Gras auf der Grasschicht

@@ -26,6 +26,8 @@ namespace Frost
 	const FVector2D LakeCenter(450.f, 50.f);
 	constexpr float LakeRX = 125.f, LakeRY = 90.f;     // Oval 250 × 180 m
 	const FVector2D Icefall(-600.f, 300.f);
+	const FVector2D FallPool(-612.f, 300.f);   // Becken unter dem Wasserfall (Windkamm, P2-23)
+	constexpr float FallPoolR = 24.f;
 	const FVector2D Velmhir(-150.f, 0.f);
 	const FVector2D Frostwald(-450.f, -450.f);
 	const TArray<FVector> Springs = {{440, -430, 15}, {484, -462, 11}, {450, -500, 9}};  // x, y, Radius (etwas westlich des Bauplans, dort ist der Talboden flach)
@@ -178,16 +180,9 @@ float UPortalisWorldBuilder::FrostkammHeight(float X, float Y, int32 SeedInt)
 		if (G > 0.f)
 		{
 			const float H = 24.f + 60.f * Smooth(350.f, 820.f, Y);
+			// Windkamm (P2-23): kein Gletscher mehr, sondern ein felsiger Hang mit Buckeln, Geröll und Bergwiesen
 			float Zg = Floor + H * FMath::Sqrt(G) + 2.5f * Fbm(X / 50.f, Y / 50.f, 3, Seed + 14) * FMath::Sqrt(G);
-			if (Y > 470.f && Y < 740.f && G > 0.12f)
-			{
-				const float Phase = (Y + 9.f * Fbm(X / 40.f, Y / 40.f, 2, Seed + 3)) / 27.f;
-				const float D = FMath::Abs(FMath::Frac(Phase) - 0.5f) * 27.f;
-				if (D < 1.6f && RoadDist(P) > 4.f)
-				{
-					Zg -= 6.f * (1.f - D / 1.6f) * Smooth(470.f, 520.f, Y) * (1.f - Smooth(700.f, 740.f, Y));
-				}
-			}
+			Zg += 5.f * Fbm(X / 28.f, Y / 28.f, 3, Seed + 21) * FMath::Sqrt(G) * Smooth(4.f, 12.f, RoadDist(P));
 			Z = FMath::Max(Z, Zg);
 		}
 	}
@@ -240,7 +235,7 @@ float UPortalisWorldBuilder::FrostkammHeight(float X, float Y, int32 SeedInt)
 		}
 	}
 
-	// 8) Gefrorener See: Senke unter dem Eis, flaches Ufer
+	// 8) Bergsee (früher gefroren): Senke unter der Wasserfläche, flaches Ufer
 	{
 		const float R = LakeR(P);
 		if (R < 1.f)
@@ -264,6 +259,19 @@ float UPortalisWorldBuilder::FrostkammHeight(float X, float Y, int32 SeedInt)
 		else if (Ds < HalfW + 6.f)
 		{
 			Z = FMath::Min(Z, FMath::Lerp(WaterLevel + 0.5f, Z, Smooth(HalfW, HalfW + 6.f, Ds)));
+		}
+	}
+
+	// 9b) Becken unter dem Wasserfall in der Windschlucht (P2-23): rund, 3 m tief, speist den Bach
+	{
+		const float D = FVector2D::Distance(P, FallPool);
+		if (D < FallPoolR)
+		{
+			Z = FMath::Min(Z, WaterLevel - 0.5f - 2.5f * (1.f - FMath::Square(D / FallPoolR)));
+		}
+		else if (D < FallPoolR + 6.f)
+		{
+			Z = FMath::Min(Z, FMath::Lerp(WaterLevel + 0.5f, Z, Smooth(FallPoolR, FallPoolR + 6.f, D)));
 		}
 	}
 
@@ -348,11 +356,17 @@ FString UPortalisWorldBuilder::BuildFrostkammTerrain(const FPortalisTerrainSetti
 				const float SlopeDeg = FMath::RadiansToDegrees(FMath::Atan(FMath::Sqrt(Hx * Hx + Hy * Hy) * 0.5f));
 				const FVector2D P(x - HalfM, y - HalfM);
 
-				// Fels nur an sehr steilen Stellen; oben bleibt Schnee in Rinnen und auf Simsen liegen
-				const float SnowPatch = Smooth(-0.1f, 0.25f, Fbm(P.X / 45.f, P.Y / 45.f, 3, S.Seed + 13));
-				const float Rock = Smooth(38.f, 56.f, SlopeDeg) * (1.f - 0.75f * SnowPatch * Smooth(60.f, 160.f, HeightM[Idx]));
+				// Windkamm (P2-23): Grundschicht ist Bergwiese (mit Gras). Fels an steilen Stellen, früher Gletscher = Geröll mit
+				// Wiesenflecken; oberhalb von ca. 250 m kein Gras (dort legt das Bodenmaterial Schnee darüber)
+				const float High = Smooth(225.f, 260.f, HeightM[Idx]);
+				const float Rock = FMath::Max(Smooth(36.f, 52.f, SlopeDeg), High * Smooth(18.f, 30.f, SlopeDeg));
+				float GlacierHalfW = 0.f;
+				const float OldGlacier = GlacierShape(P.X, P.Y, GlacierHalfW);
 				float Gravel = FMath::Max(Smooth(0.45f, 0.85f, Moraine(P, S.Seed)) * 0.75f * Smooth(-0.15f, 0.25f, Fbm(P.X / 35.f, P.Y / 35.f, 2, S.Seed + 15)),
 					1.f - Smooth(StreamHalfWidth(P, S.Seed) + 1.5f, StreamHalfWidth(P, S.Seed) + 6.f, DistToLine(P, Stream)));
+				Gravel = FMath::Max(Gravel, Smooth(0.05f, 0.4f, OldGlacier) * Smooth(-0.2f, 0.2f, Fbm(P.X / 30.f, P.Y / 30.f, 2, S.Seed + 16)));
+				Gravel = FMath::Max(Gravel, High);
+				Gravel = FMath::Max(Gravel, 1.f - Smooth(FallPoolR + 2.f, FallPoolR + 12.f, FVector2D::Distance(P, FallPool)));
 				for (const FVector& Sp : Springs)
 				{
 					Gravel = FMath::Max(Gravel, 1.f - Smooth(Sp.Z + 3.f, Sp.Z + 16.f, FVector2D::Distance(P, FVector2D(Sp.X, Sp.Y))));
@@ -373,7 +387,7 @@ FString UPortalisWorldBuilder::BuildFrostkammTerrain(const FPortalisTerrainSetti
 			}
 		}
 		Layers = {G, Di, Pa, R};
-		Note(TEXT("Bodenschichten: Schnee, Geröll, Weg, Fels"));
+		Note(TEXT("Bodenschichten: Bergwiese, Geröll, Weg, Fels (Schnee oben per Material)"));
 	}
 	else
 	{
@@ -467,9 +481,13 @@ FString UPortalisWorldBuilder::BuildFrostkammIce(const FString& IceMaterialPath,
 	FRandomStream Rng(Seed);
 	TArray<FString> Log;
 
-	// Gefrorener See: eine begehbare Eisplatte (20 cm), außerhalb des Ovals liegt sie unter dem Ufer
-	SpawnShape(World, Cube, Ice, TEXT("Eis_See"), FVector(LakeCenter.X, LakeCenter.Y, LakeIce - 0.1f), FRotator::ZeroRotator,
-		FVector(LakeRX * 2.f + 8.f, LakeRY * 2.f + 8.f, 0.2f), true);
+	// Windkamm (P2-23): „Ice“ ist jetzt das Felsmaterial (Wand, Brocken) – Eis gibt es hier nicht mehr (E51).
+	// Bergsee: Wasserfläche auf Höhe des früheren Eises; außerhalb des Ovals liegt sie unter dem Ufer
+	SpawnShape(World, Plane, Water, TEXT("Wasser_See"), FVector(LakeCenter.X, LakeCenter.Y, LakeIce), FRotator::ZeroRotator,
+		FVector(LakeRX * 2.f + 8.f, LakeRY * 2.f + 8.f, 1.f), false);
+	// Becken unter dem Wasserfall
+	SpawnShape(World, Plane, Water, TEXT("Wasser_Fallbecken"), FVector(FallPool.X, FallPool.Y, WaterLevel), FRotator::ZeroRotator,
+		FVector(FallPoolR * 2.f + 6.f, FallPoolR * 2.f + 6.f, 1.f), false);
 
 	// Gletscherbach: eine Wasserfläche über dem Bachlauf; sichtbar nur, wo das Gelände tiefer liegt
 	SpawnShape(World, Plane, Water, TEXT("Wasser_Gletscherbach"), FVector(-130.f, 185.f, WaterLevel), FRotator::ZeroRotator,
@@ -501,68 +519,7 @@ FString UPortalisWorldBuilder::BuildFrostkammIce(const FString& IceMaterialPath,
 	}
 	Log.Add(FString::Printf(TEXT("Eiswand: %d Blöcke"), Wall));
 
-	// Gletscher: steile blaue Eisstirn an der Zunge
-	int32 Front = 0;
-	for (float Dx = -165.f; Dx <= 165.f; Dx += 11.f)
-	{
-		const float X = ValleyCenterX(345.f) + Dx;
-		float HalfW = 0.f;
-		// Stirn dort, wo die Zunge anfängt (erste Stelle mit Gletscher)
-		float Ys = 330.f;
-		while (Ys < 450.f && GlacierShape(X, Ys, HalfW) < 0.35f)
-		{
-			Ys += 2.f;
-		}
-		if (Ys >= 450.f)
-		{
-			continue;
-		}
-		const float Top = FrostkammHeight(X, Ys + 6.f, Seed);
-		const float Bottom = FloorHeight(X, Ys - 10.f, Seed) - 2.f;
-		const float H = FMath::Max(4.f, Top - Bottom + Rng.FRandRange(0.f, 3.f));
-		SpawnShape(World, Cube, Ice, FString::Printf(TEXT("Eis_Stirn_%d"), Front++), FVector(X, Ys - 2.f, Bottom + H * 0.5f),
-			FRotator(Rng.FRandRange(-8.f, 4.f), Rng.FRandRange(-12.f, 12.f), Rng.FRandRange(-3.f, 3.f)), FVector(Rng.FRandRange(11.f, 15.f), Rng.FRandRange(10.f, 16.f), H), true);
-	}
-
-	// Gletscherspalten: blaues Eis im Spaltengrund (Spalten selbst sind ins Gelände geschnitten, siehe FrostkammHeight)
-	int32 Cracks = 0;
-	for (int32 k = 17; k <= 27; ++k)
-	{
-		const float Yc = 27.f * (k + 0.5f);
-		if (Yc < 480.f || Yc > 735.f)
-		{
-			continue;
-		}
-		for (float Dx = -150.f; Dx <= 150.f; Dx += 14.f)
-		{
-			const float X = ValleyCenterX(Yc) + Dx;
-			float HalfW = 0.f;
-			if (GlacierShape(X, Yc, HalfW) < 0.15f || RoadDist(FVector2D(X, Yc)) < 5.f)
-			{
-				continue;
-			}
-			// genaue Spaltenmitte: tiefsten Punkt in der Nähe suchen
-			float BestY = Yc, BestZ = 1e9f;
-			for (float Dy = -12.f; Dy <= 12.f; Dy += 0.5f)
-			{
-				const float Zt = FrostkammHeight(X, Yc + Dy, Seed);
-				const float Zr = FrostkammHeight(X, Yc + Dy + 4.f, Seed);
-				if (Zt < BestZ && Zr - Zt > 2.f)
-				{
-					BestZ = Zt;
-					BestY = Yc + Dy;
-				}
-			}
-			if (BestZ > 1e8f)
-			{
-				continue;
-			}
-			SpawnShape(World, Cube, Ice, FString::Printf(TEXT("Eis_Spalte_%d"), Cracks++), FVector(X, BestY, BestZ - 0.6f),
-				FRotator(0.f, Rng.FRandRange(-4.f, 4.f), 0.f), FVector(15.f, 3.4f, 1.6f), false);
-		}
-	}
-
-	// Eistürme (Séracs) in Gruppen auf der Zunge – große blaue Eiszacken, halb im Schnee
+	// Felsbrocken in Gruppen auf dem alten Gletscherhang (früher Eistürme), halb im Geröll
 	int32 Seracs = 0;
 	for (int32 i = 0; i < 80 && Seracs < 52; ++i)
 	{
@@ -580,39 +537,41 @@ FString UPortalisWorldBuilder::BuildFrostkammIce(const FString& IceMaterialPath,
 			const float Off = (j - N * 0.5f) * Rng.FRandRange(5.f, 8.f);
 			const float Xj = X + FMath::Cos(FMath::DegreesToRadians(Dir)) * Off + Rng.FRandRange(-2.f, 2.f);
 			const float Yj = Y + FMath::Sin(FMath::DegreesToRadians(Dir)) * Off + Rng.FRandRange(-2.f, 2.f);
-			const float H = Rng.FRandRange(6.f, 14.f);
-			const float W = Rng.FRandRange(5.f, 10.f);
-			UStaticMesh* Shape = Rng.FRand() < 0.3f ? Cone : Cube;
+			const float H = Rng.FRandRange(2.5f, 7.f);
+			const float W = Rng.FRandRange(3.f, 7.f);
+			UStaticMesh* Shape = Cube;
 			SpawnShape(World, Shape, Ice, FString::Printf(TEXT("Eis_Serac_%d"), Seracs++), FVector(Xj, Yj, FrostkammHeight(Xj, Yj, Seed) + H * 0.12f),
 				FRotator(Rng.FRandRange(-7.f, 7.f), Dir + Rng.FRandRange(-20.f, 20.f), Rng.FRandRange(-7.f, 7.f)), FVector(W, W * Rng.FRandRange(0.5f, 0.9f), H), true);
 		}
 	}
-	Log.Add(FString::Printf(TEXT("Gletscher: Eisstirn %d Blöcke, %d Spalten mit blauem Grund, %d Eistürme"), Front, Cracks, Seracs));
+	Log.Add(FString::Printf(TEXT("Alter Gletscherhang: %d Felsbrocken"), Seracs));
 
-	// Eisfall: gefrorene Säulen an der 40-m-Kante (x ≈ −635), darunter ein gefrorenes Becken und Eisbrocken
-	int32 Columns = 0;
-	for (int32 i = 0; i < 22; ++i)
+	// Wasserfall in der Windschlucht (früher Eisfall): drei versetzte, senkrechte Wasserbahnen an der 40-m-Kante (x ≈ −635),
+	// Gischt auf dem Becken, Felsbrocken am Rand
+	UMaterialInterface* Fall = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Portalis/Materialien/M_Portalis_Wasserfall.M_Portalis_Wasserfall"));
+	if (!Fall)
 	{
-		const float Y = Icefall.Y - 36.f + i * 3.4f + Rng.FRandRange(-1.f, 1.f);
-		const float X = -634.f + Rng.FRandRange(-2.f, 2.f);
-		const float Base = FloorHeight(-620.f, Y, Seed) - 0.5f;
-		const float Top = FrostkammHeight(-642.f, Y, Seed) + 1.f;
-		const float H = FMath::Max(6.f, Top - Base) * Rng.FRandRange(0.85f, 1.02f);
-		const float D = Rng.FRandRange(3.f, 7.5f);
-		SpawnShape(World, Cylinder, Ice, FString::Printf(TEXT("Eis_Fall_%d"), Columns++), FVector(X, Y, Base + H * 0.5f),
-			FRotator(Rng.FRandRange(-3.f, 3.f), 0.f, Rng.FRandRange(-3.f, 3.f)), FVector(D, D, H), true);
+		Fall = Water;
 	}
-	SpawnShape(World, Cylinder, Ice, TEXT("Eis_Fall_Becken"), FVector(-612.f, Icefall.Y, FloorHeight(-612.f, Icefall.Y, Seed) + 0.15f), FRotator::ZeroRotator,
-		FVector(34.f, 50.f, 0.5f), true);
+	const float FallTop = FrostkammHeight(-645.f, Icefall.Y, Seed) + 0.3f;
+	const float FallBottom = WaterLevel - 0.5f;
+	for (int32 i = 0; i < 3; ++i)
+	{
+		const float W = 26.f - i * 5.f;
+		SpawnShape(World, Cube, Fall, FString::Printf(TEXT("Wasser_Fall_%d"), i), FVector(-635.5f + i * 1.1f, Icefall.Y + (i - 1) * 3.f, (FallTop + FallBottom) * 0.5f),
+			FRotator(0.f, 90.f + (i - 1) * 3.f, 0.f), FVector(W, 0.3f, FallTop - FallBottom), false);
+	}
+	SpawnShape(World, Cube, Fall, TEXT("Wasser_Gischt"), FVector(-628.f, Icefall.Y, WaterLevel + 0.03f), FRotator::ZeroRotator, FVector(12.f, 28.f, 0.1f), false);
 	for (int32 i = 0; i < 14; ++i)
 	{
-		const float X = -618.f + Rng.FRandRange(-8.f, 22.f);
-		const float Y = Icefall.Y + Rng.FRandRange(-34.f, 34.f);
+		const float A = Rng.FRandRange(-PI * 0.5f, PI * 0.5f);
+		const float X = FallPool.X + FMath::Cos(A) * (FallPoolR + Rng.FRandRange(0.f, 6.f));
+		const float Y = FallPool.Y + FMath::Sin(A) * (FallPoolR + Rng.FRandRange(0.f, 6.f));
 		const float S = Rng.FRandRange(1.5f, 4.5f);
 		SpawnShape(World, Cube, Ice, FString::Printf(TEXT("Eis_Brocken_%d"), i), FVector(X, Y, FrostkammHeight(X, Y, Seed) + S * 0.2f),
 			FRotator(Rng.FRandRange(-30.f, 30.f), Rng.FRandRange(0.f, 360.f), Rng.FRandRange(-30.f, 30.f)), FVector(S, S * 0.8f, S * 0.7f), true);
 	}
-	Log.Add(FString::Printf(TEXT("Eisfall: %d Säulen, Becken, 14 Brocken; See-Eis auf %.1f m; Wasser: Bach und %d Quellen"), Columns, LakeIce, Springs.Num()));
+	Log.Add(FString::Printf(TEXT("Wasserfall: %.0f m hoch, Becken r = %.0f m; Bergsee auf %.1f m; Wasser: Bach und %d Quellen"), FallTop - FallBottom, FallPoolR, LakeIce, Springs.Num()));
 	return FString::Join(Log, TEXT("\n"));
 }
 

@@ -52,10 +52,10 @@ try:
 
     # Gelände, Eis, Wasser
     s = unreal.PortalisTerrainSettings()
-    s.material_path = MAT + "M_Portalis_Frostboden.M_Portalis_Frostboden"
+    s.material_path = MAT + "M_Portalis_Windboden.M_Portalis_Windboden"   # P2-23: Bergwiese statt Schnee
     for l in unreal.PortalisWorldBuilder.build_frostkamm_terrain(s).splitlines():
         log(l)
-    log(unreal.PortalisWorldBuilder.build_frostkamm_ice(MAT + "M_Portalis_Eis.M_Portalis_Eis",
+    log(unreal.PortalisWorldBuilder.build_frostkamm_ice(MAT + "M_Portalis_Frostfels.M_Portalis_Frostfels",   # P2-23: Fels statt Eis
                                                         MAT + "M_Portalis_Gletscherwasser.M_Portalis_Gletscherwasser",
                                                         MAT + "M_Portalis_Quellwasser.M_Portalis_Quellwasser", 1207))
 
