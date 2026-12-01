@@ -24,9 +24,9 @@
   --gold-hell: #E8C27A;
   --erde: #C9996A;
   --feuer: #E8734B;
-  --frost: #9CCBE6;
+  --luft: #A6E3DA;
   --natur: #8DBE72;
-  --wasser: #7FA7D9;
+  --wasser: #5A9BE6;
   --titel: 'Marcellus SC', Georgia, serif;
   --erzaehlung: 'Spectral', Georgia, serif;
   --ui: 'Source Sans 3', system-ui, sans-serif;
@@ -116,7 +116,7 @@ p { margin: 0; }
 .volk h3 { font-size: 26px; }
 .erde { --akzent: var(--erde); }
 .feuer { --akzent: var(--feuer); }
-.frost { --akzent: var(--frost); }
+.luft { --akzent: var(--luft); }
 .natur { --akzent: var(--natur); }
 .wasser { --akzent: var(--wasser); }
 .volk .band { background: var(--akzent); }
@@ -332,24 +332,27 @@ body::after {
   -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.6) 35%, transparent 70%);
   mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.6) 35%, transparent 70%);
 }
-.karte.volk.frost { --kartenecke: 14% 12%; }
-.karte.volk.feuer { --kartenecke: 82% 14%; }
-.karte.volk.natur { --kartenecke: 14% 86%; }
-.karte.volk.erde { --kartenecke: 84% 86%; }
+.karte.volk.natur { --kartenecke: 31% 2%; }
+.karte.volk.luft { --kartenecke: 92% 20%; }
+.karte.volk.wasser { --kartenecke: 97% 92%; }
+.karte.volk.feuer { --kartenecke: 52% 100%; }
+.karte.volk.erde { --kartenecke: 4% 68%; }
 .karte.volk h3 { color: var(--pergament); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8); }
 
 /* Abschnitt „Elemente“: jede Ecke leuchtet in ihrem Element, wie auf der Karte */
 #elemente {
   background:
-    radial-gradient(55% 65% at 0% 0%, rgba(156, 203, 230, 0.14), transparent 70%),
-    radial-gradient(55% 65% at 100% 0%, rgba(232, 115, 75, 0.14), transparent 70%),
-    radial-gradient(55% 65% at 0% 100%, rgba(141, 190, 114, 0.13), transparent 70%),
-    radial-gradient(55% 65% at 100% 100%, rgba(201, 153, 106, 0.14), transparent 70%),
+    radial-gradient(45% 60% at 30% 0%, rgba(141, 190, 114, 0.13), transparent 70%),
+    radial-gradient(45% 60% at 100% 10%, rgba(166, 227, 218, 0.12), transparent 70%),
+    radial-gradient(45% 60% at 0% 70%, rgba(201, 153, 106, 0.14), transparent 70%),
+    radial-gradient(45% 60% at 50% 100%, rgba(232, 115, 75, 0.14), transparent 70%),
+    radial-gradient(40% 55% at 100% 100%, rgba(90, 155, 230, 0.15), transparent 70%),
     rgba(15, 18, 24, 0.55);
 }
 .kombi { border-top: 2px solid color-mix(in srgb, var(--akzent, #D9A441) 60%, transparent); }
 .kombi:has(.paar span:first-child.natur) { --akzent: var(--natur); }
-.kombi:has(.paar span:first-child.frost) { --akzent: var(--frost); }
+.kombi:has(.paar span:first-child.luft) { --akzent: var(--luft); }
+.kombi:has(.paar span:first-child.wasser) { --akzent: var(--wasser); }
 .kombi:has(.paar span:first-child.erde) { --akzent: var(--erde); }
 .kombi:has(.paar span:first-child.feuer) { --akzent: var(--feuer); }
 
@@ -372,7 +375,7 @@ body::after {
   animation: schweben 12s ease-in-out infinite alternate;
 }
 .kulisse .hero-portal.fern { opacity: 0.4; --unschaerfe: 3px; }
-.kulisse .hero-portal.frost { --farbe: 165deg; }
+.kulisse .hero-portal.luft { --farbe: 130deg; }
 .kulisse .hero-portal.natur { --farbe: 65deg; }
 .portale img {
   display: block; width: 100%; height: auto;
@@ -382,7 +385,8 @@ body::after {
 @keyframes schweben { 0% { transform: translateY(0) rotate(-4deg) scale(1); } 100% { transform: translateY(-26px) rotate(4deg) scale(1.04); } }
 .pw.fern { opacity: 0.3; --unschaerfe: 3px; }
 .pw.sehr-fern { opacity: 0.16; --unschaerfe: 7px; }
-.pw.frost { --farbe: 165deg; }
+.pw.luft { --farbe: 130deg; }
+.pw.wasser { --farbe: 175deg; }
 .pw.natur { --farbe: 65deg; }
 .pw.feuer { --farbe: -25deg; }
 .pw.erde { --farbe: -10deg; }
@@ -451,3 +455,9 @@ body { counter-reset: kapitel; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
 }
+
+/* Fünf Völker nebeneinander, darunter die Startfigur */
+.raster.fuenf { grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 16px; }
+.volk .startfigur { display: block; margin-top: auto; padding: 12px 24px 0; border-top: 1px solid color-mix(in srgb, var(--akzent) 25%, transparent); font-size: 14px; color: var(--pergament-2, #D8D0BE); }
+.volk .startfigur b { color: var(--akzent); font-weight: 600; }
+.volk .startfigur em { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--akzent) 45%, transparent); font-style: normal; font-size: 12px; color: var(--akzent); }
