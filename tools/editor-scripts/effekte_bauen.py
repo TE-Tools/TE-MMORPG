@@ -5,7 +5,8 @@ Element-Effekte der Völker, Teil 1 (Aufgabe P2-33; Thomas, 01.12.: „dann selb
   - legt zwei Partikel-Materialien an (für Niagara-Sprites):
       M_Portalis_Effekt          durchscheinend (Blätter, Federn, Tropfen, Blasen, Schaum)
       M_Portalis_Effekt_Leuchten additiv, leuchtet (Glanz, Funke, Windschliere, Wirbel)
-    beide: Farbe = Bild × Partikelfarbe, Deckkraft = Bild-Alpha × Partikel-Alpha, unbeleuchtet, beidseitig
+    beide: Farbe = Bild × Partikelfarbe × Parameter „Farbe“ (für Teile ohne Partikelsystem, z. B. die Heil-Effekte im Spiel),
+    Deckkraft = Bild-Alpha × Partikel-Alpha, unbeleuchtet, beidseitig
   - und je Bild eine Instanz MI_Effekt_<name> (Parameter „Bild“)
 Die Niagara-Systeme selbst (NS_Portalis_<Luft|Natur|Wasser>_Hand und _Aura) baut PC 2 im Editor aus Unreals
 Vorlagen – Anleitung in docs/AUFGABEN-PC2.md, P2-33. Das Spiel hängt sie automatisch an (PortalisFireForm.cpp).
@@ -61,6 +62,7 @@ def base_material(name, blend, first_tex):
     mat.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
     mat.set_editor_property("two_sided", True)
     mat.set_editor_property("used_with_niagara_sprites", True)
+    mat.set_editor_property("used_with_static_lighting", True)
 
     def expr(cls, x, y, **props):
         e = lib.create_material_expression(mat, cls, x, y)
@@ -74,8 +76,11 @@ def base_material(name, blend, first_tex):
 
     tex = expr(unreal.MaterialExpressionTextureSampleParameter2D, -600, 0, parameter_name="Bild", texture=first_tex)
     pc = expr(unreal.MaterialExpressionParticleColor, -600, 300)
+    tint = expr(unreal.MaterialExpressionVectorParameter, -600, 500, parameter_name="Farbe", default_value=unreal.LinearColor(1.0, 1.0, 1.0, 1.0))
+    pcol = expr(unreal.MaterialExpressionMultiply, -450, 350)
+    link(pc, "RGB", pcol, "A"); link(tint, "", pcol, "B")
     rgb = expr(unreal.MaterialExpressionMultiply, -300, 0)
-    link(tex, "RGB", rgb, "A"); link(pc, "RGB", rgb, "B")
+    link(tex, "RGB", rgb, "A"); link(pcol, "", rgb, "B")
     strength = expr(unreal.MaterialExpressionScalarParameter, -300, 200, parameter_name="Leuchten",
                     default_value=3.0 if blend == unreal.BlendMode.BLEND_ADDITIVE else 1.0)
     emis = expr(unreal.MaterialExpressionMultiply, -100, 0)

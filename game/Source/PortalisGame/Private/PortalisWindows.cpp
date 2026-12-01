@@ -22,6 +22,8 @@
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
 #include "Styling/CoreStyle.h"
+#include "Widgets/Layout/SWrapBox.h"
+#include "Input/DragAndDrop.h"
 #include "Widgets/Images/SImage.h"
 #include "Widgets/Input/SButton.h"
 #include "Widgets/Layout/SBorder.h"
@@ -221,12 +223,121 @@ void UPortalisWindowsSubsystem::ToggleClickCast(UWorld* World)
 
 TSharedRef<SWidget> UPortalisWindowsSubsystem::BuildClickCast()
 {
-	return SNew(SBox).WidthOverride(760.f)
+	return SNew(SBox).WidthOverride(880.f)
 		.Visibility_Lambda([]() { return bClickCastOpen ? EVisibility::Visible : EVisibility::Collapsed; })
 		[
 			Window(LOCTEXT("KlickTitel", "Klickzauber"), LOCTEXT("KlickTaste", "Esc: schließen"), []() { bClickCastOpen = false; },
 				SAssignNew(ClickCastBody, SBox))
 		];
+}
+
+namespace
+{
+	/** Ziehen eines Zaubers im Klickzauber-Fenster (Thomas, 01.12.: „nach links ziehen, damit man sieht, was wofür ist“). */
+	class FPortalisSpellDragOp : public FDragDropOperation
+	{
+	public:
+		DRAG_DROP_OPERATOR_TYPE(FPortalisSpellDragOp, FDragDropOperation)
+		FName Spell;
+		const FSlateBrush* Icon = nullptr;
+		FText Label;
+
+		static TSharedRef<FPortalisSpellDragOp> New(FName InSpell, const FSlateBrush* InIcon, const FText& InLabel)
+		{
+			TSharedRef<FPortalisSpellDragOp> Op = MakeShared<FPortalisSpellDragOp>();
+			Op->Spell = InSpell;
+			Op->Icon = InIcon;
+			Op->Label = InLabel;
+			Op->Construct();
+			return Op;
+		}
+
+		virtual TSharedPtr<SWidget> GetDefaultDecorator() const override
+		{
+			return SNew(SBorder).BorderImage(Round(FLinearColor(0.2f, 0.15f, 0.1f, 0.9f), 6.f, Gold, 1.5f)).Padding(4.f)
+				[
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot().AutoWidth()[ SNew(SBox).WidthOverride(40.f).HeightOverride(40.f)[ Icon ? StaticCastSharedRef<SWidget>(SNew(SImage).Image(Icon)) : SNullWidget::NullWidget ] ]
+					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(6, 0)[ Txt(Label, 12, Light) ]
+				];
+		}
+	};
+
+	/** Zauber zum Wegziehen (rechte Seite). Klick wählt ihn auch aus (dann Klick auf eine Maustaste). */
+	class SPortalisSpellSource : public SCompoundWidget
+	{
+	public:
+		SLATE_BEGIN_ARGS(SPortalisSpellSource) {}
+			SLATE_ARGUMENT(FName, Spell)
+			SLATE_ARGUMENT(const FSlateBrush*, Icon)
+			SLATE_ARGUMENT(FText, Label)
+			SLATE_DEFAULT_SLOT(FArguments, Content)
+		SLATE_END_ARGS()
+
+		void Construct(const FArguments& Args)
+		{
+			Spell = Args._Spell;
+			Icon = Args._Icon;
+			Label = Args._Label;
+			SetCursor(EMouseCursor::GrabHand);
+			ChildSlot[ Args._Content.Widget ];
+		}
+		virtual FReply OnMouseButtonDown(const FGeometry&, const FPointerEvent& E) override
+		{
+			return E.GetEffectingButton() == EKeys::LeftMouseButton ? FReply::Handled().DetectDrag(SharedThis(this), EKeys::LeftMouseButton) : FReply::Unhandled();
+		}
+		virtual FReply OnDragDetected(const FGeometry&, const FPointerEvent&) override
+		{
+			return FReply::Handled().BeginDragDrop(FPortalisSpellDragOp::New(Spell, Icon, Label));
+		}
+
+	private:
+		FName Spell;
+		const FSlateBrush* Icon = nullptr;
+		FText Label;
+	};
+
+	/** Maustaste als Ablage (linke Seite): Zauber hierher ziehen; Rechtsklick leert. */
+	class SPortalisSpellSlot : public SCompoundWidget
+	{
+	public:
+		SLATE_BEGIN_ARGS(SPortalisSpellSlot) {}
+			SLATE_ARGUMENT(TFunction<void(FName)>, OnAssign)
+			SLATE_DEFAULT_SLOT(FArguments, Content)
+		SLATE_END_ARGS()
+
+		void Construct(const FArguments& Args)
+		{
+			OnAssign = Args._OnAssign;
+			ChildSlot
+			[
+				SNew(SBorder).Padding(6.f)
+				.BorderImage_Lambda([this]() { return bHover ? Round(FLinearColor(1.f, 0.82f, 0.35f, 0.45f), 8.f, Gold, 2.5f) : Round(FLinearColor(0.157f, 0.122f, 0.086f, 0.75f), 8.f, Edge, 1.f); })
+				[ Args._Content.Widget ]
+			];
+		}
+		virtual void OnDragEnter(const FGeometry&, const FDragDropEvent& E) override { bHover = E.GetOperationAs<FPortalisSpellDragOp>().IsValid(); }
+		virtual void OnDragLeave(const FDragDropEvent&) override { bHover = false; }
+		virtual FReply OnDrop(const FGeometry&, const FDragDropEvent& E) override
+		{
+			bHover = false;
+			if (TSharedPtr<FPortalisSpellDragOp> Op = E.GetOperationAs<FPortalisSpellDragOp>())
+			{
+				if (OnAssign) { OnAssign(Op->Spell); }
+				return FReply::Handled();
+			}
+			return FReply::Unhandled();
+		}
+		virtual FReply OnMouseButtonDown(const FGeometry&, const FPointerEvent& E) override
+		{
+			if (E.GetEffectingButton() == EKeys::RightMouseButton && OnAssign) { OnAssign(NAME_None); return FReply::Handled(); }
+			return FReply::Unhandled();
+		}
+
+	private:
+		TFunction<void(FName)> OnAssign;
+		bool bHover = false;
+	};
 }
 
 void UPortalisWindowsSubsystem::RebuildClickCast()
@@ -238,73 +349,96 @@ void UPortalisWindowsSubsystem::RebuildClickCast()
 	}
 	TWeakObjectPtr<UPortalisWindowsSubsystem> Weak(this);
 	const TArray<FName> Heals = C->GetHealAbilities();
-	TSharedRef<SVerticalBox> Box = SNew(SVerticalBox);
-	Box->AddSlot().AutoHeight().Padding(0, 0, 0, 10)
-	[
-		Txt(LOCTEXT("KlickInfo", "Klicke im Gruppenfenster mit der Maus auf ein Mitglied – der Zauber wirkt sofort auf es, ohne es erst anzuvisieren. "
-			"Hier legst du fest, welcher Zauber auf welcher Maustaste liegt. Ohne Gruppe zeigt das Gruppenfenster dich selbst."), 11, Light, false)
-	];
-	if (Heals.Num() == 0)
+	auto Assign = [Weak](const FString& Combo)
 	{
-		Box->AddSlot().AutoHeight()[ Txt(LOCTEXT("KlickNurHeiler", "Klickzauber gibt es für die Heiler-Skillung. Wechsle zu einem Heiler, um sie zu belegen."), 12, Dim, false) ];
-	}
+		return [Weak, Combo](FName Id)
+		{
+			if (!Weak.IsValid()) { return; }
+			if (UPortalisCombatSubsystem* CC = Weak->GetWorld()->GetSubsystem<UPortalisCombatSubsystem>()) { CC->SetClickBinding(Combo, Id); }
+			Weak->RebuildClickCast();
+		};
+	};
+	auto IconOf = [C](FName Id) -> const FSlateBrush*
+	{
+		const FPortalisAbility* A = C->FindAbility(Id);
+		return A && A->Icon.IsValid() ? A->Icon.Get() : nullptr;
+	};
+	auto NameOf = [C](FName Id) -> FText
+	{
+		if (Id == TEXT("ziel")) { return LOCTEXT("KlickZielKurz", "Ziel wählen"); }
+		const FPortalisAbility* A = C->FindAbility(Id);
+		return A ? A->Name : FText::GetEmpty();
+	};
+
+	// Links: die Maustasten mit dem, was darauf liegt
+	TSharedRef<SVerticalBox> Slots = SNew(SVerticalBox);
+	Slots->AddSlot().AutoHeight().Padding(0, 0, 0, 6)[ Txt(LOCTEXT("KlickMaustasten", "Maustasten im Gruppenfenster"), 14, Gold) ];
 	for (const FString& Combo : UPortalisCombatSubsystem::ClickCombos())
 	{
 		const FName Bound = C->GetClickBinding(Combo);
-		TSharedRef<SHorizontalBox> Options = SNew(SHorizontalBox);
-		auto Choice = [Weak, Combo](FName Id, TSharedRef<SWidget> Face, const FText& Tip, bool bSel)
-		{
-			return SNew(SBox).WidthOverride(42.f).HeightOverride(42.f).ToolTipText(Tip)
-				[
-					SNew(SButton).ButtonStyle(FCoreStyle::Get(), "NoBorder").ContentPadding(0.f)
-					.OnClicked_Lambda([Weak, Combo, Id]()
-					{
-						if (Weak.IsValid())
-						{
-							if (UPortalisCombatSubsystem* CC = Weak->GetWorld()->GetSubsystem<UPortalisCombatSubsystem>()) { CC->SetClickBinding(Combo, Id); }
-							Weak->RebuildClickCast();
-						}
-						return FReply::Handled();
-					})
-					[
-						SNew(SBorder).Padding(2.f)
-						.BorderImage(bSel ? Round(FLinearColor(1.f, 0.82f, 0.35f, 0.6f), 7.f, Gold, 2.5f) : Round(FLinearColor(0.157f, 0.122f, 0.086f, 0.7f), 7.f, Edge, 1.f))
-						[ Face ]
-					]
-				];
-		};
-		Options->AddSlot().AutoWidth().Padding(0, 0, 4, 0)
-		[ Choice(NAME_None, SNew(SBox).HAlign(HAlign_Center).VAlign(VAlign_Center)[ Txt(FText::FromString(TEXT("–")), 16, Dim) ], LOCTEXT("KlickNichts", "Nichts"), Bound.IsNone()) ];
-		Options->AddSlot().AutoWidth().Padding(0, 0, 10, 0)
-		[ Choice(TEXT("ziel"), SNew(SBox).HAlign(HAlign_Center).VAlign(VAlign_Center)[ Txt(FText::FromString(TEXT("◎")), 18, Light) ], LOCTEXT("KlickZiel", "Als Ziel wählen"), Bound == TEXT("ziel")) ];
-		for (const FName& Id : Heals)
-		{
-			const FPortalisAbility* A = C->FindAbility(Id);
-			if (!A) { continue; }
-			TSharedRef<SWidget> Face = A->Icon.IsValid()
-				? StaticCastSharedRef<SWidget>(SNew(SImage).Image(A->Icon.Get()))
-				: StaticCastSharedRef<SWidget>(SNew(SBox).HAlign(HAlign_Center).VAlign(VAlign_Center)[ Txt(FText::FromString(A->Glyph), 14, Light) ]);
-			const FText Tip = A->Effects.IsEmpty() ? A->Name : FText::Format(LOCTEXT("KlickTip", "{0}\n{1}"), A->Name, A->Effects);
-			Options->AddSlot().AutoWidth().Padding(0, 0, 4, 0)[ Choice(Id, Face, Tip, Bound == Id) ];
-		}
-		const FPortalisAbility* BoundA = C->FindAbility(Bound);
-		const FText Current = Bound == TEXT("ziel") ? LOCTEXT("KlickZielKurz", "Ziel wählen") : (BoundA ? BoundA->Name : LOCTEXT("KlickLeer", "–"));
-		Box->AddSlot().AutoHeight().Padding(0, 4)
+		const FSlateBrush* Icon = IconOf(Bound);
+		TSharedRef<SWidget> Face = Icon
+			? StaticCastSharedRef<SWidget>(SNew(SImage).Image(Icon))
+			: StaticCastSharedRef<SWidget>(SNew(SBorder).BorderImage(Round(FLinearColor(0.f, 0.f, 0.f, 0.25f), 6.f, Dim, 1.f)).HAlign(HAlign_Center).VAlign(VAlign_Center)
+				[ Txt(FText::FromString(Bound == TEXT("ziel") ? TEXT("◎") : TEXT("+")), 18, Dim) ]);
+		Slots->AddSlot().AutoHeight().Padding(0, 3)
 		[
-			SNew(SHorizontalBox)
-			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+			SNew(SPortalisSpellSlot).OnAssign(Assign(Combo))
 			[
-				SNew(SBox).WidthOverride(200.f)
-				[
-					SNew(SVerticalBox)
-					+ SVerticalBox::Slot().AutoHeight()[ Txt(UPortalisCombatSubsystem::ClickComboName(Combo), 13, Gold) ]
-					+ SVerticalBox::Slot().AutoHeight()[ Txt(Current, 11, Light, false) ]
-				]
+				SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[ SNew(SBox).WidthOverride(170.f)[ Txt(UPortalisCombatSubsystem::ClickComboName(Combo), 13, Gold) ] ]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(4, 0)[ SNew(SBox).WidthOverride(44.f).HeightOverride(44.f)[ Face ] ]
+				+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center).Padding(8, 0, 0, 0)
+				[ Txt(Bound.IsNone() ? LOCTEXT("KlickLeerHier", "– hierher ziehen –") : NameOf(Bound), 12, Bound.IsNone() ? Dim : Light, false) ]
 			]
-			+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center)[ Options ]
 		];
 	}
-	ClickCastBody->SetContent(Box);
+
+	// Rechts: die Zauber zum Ziehen
+	TSharedRef<SWrapBox> Palette = SNew(SWrapBox).PreferredSize(300.f);
+	auto AddSource = [&Palette](FName Id, const FSlateBrush* Icon, const FText& Name, const FText& Tip, const FString& Glyph)
+	{
+		TSharedRef<SWidget> Face = Icon
+			? StaticCastSharedRef<SWidget>(SNew(SImage).Image(Icon))
+			: StaticCastSharedRef<SWidget>(SNew(SBorder).BorderImage(Round(FLinearColor(0.31f, 0.235f, 0.155f, 0.95f), 6.f, Gold, 1.5f)).HAlign(HAlign_Center).VAlign(VAlign_Center)[ Txt(FText::FromString(Glyph), 18, Light) ]);
+		Palette->AddSlot().Padding(4.f)
+		[
+			SNew(SPortalisSpellSource).Spell(Id).Icon(Icon).Label(Name)
+			[
+				SNew(SBox).WidthOverride(92.f).ToolTipText(Tip)
+				[
+					SNew(SVerticalBox)
+					+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[ SNew(SBox).WidthOverride(48.f).HeightOverride(48.f)[ Face ] ]
+					+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 2, 0, 0)[ SNew(STextBlock).Font(Font(9, false)).ColorAndOpacity(Light).Text(Name).Justification(ETextJustify::Center).AutoWrapText(true) ]
+				]
+			]
+		];
+	};
+	AddSource(TEXT("ziel"), nullptr, LOCTEXT("KlickZielKurz2", "Ziel wählen"), LOCTEXT("KlickZielTip", "Klick wählt das Mitglied nur als Ziel aus"), TEXT("◎"));
+	for (const FName& Id : Heals)
+	{
+		const FPortalisAbility* A = C->FindAbility(Id);
+		if (!A) { continue; }
+		AddSource(Id, IconOf(Id), A->Name, A->Effects.IsEmpty() ? A->Name : FText::Format(LOCTEXT("KlickTip", "{0}\n{1}"), A->Name, A->Effects), A->Glyph);
+	}
+	TSharedRef<SVerticalBox> Right = SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 6)[ Txt(LOCTEXT("KlickZauberTitel", "Zauber – nach links auf eine Maustaste ziehen"), 14, Gold) ]
+		+ SVerticalBox::Slot().AutoHeight()[ Palette ];
+	if (Heals.Num() == 0)
+	{
+		Right->AddSlot().AutoHeight().Padding(0, 8, 0, 0)[ Txt(LOCTEXT("KlickNurHeiler", "Heilzauber gibt es in der Heiler-Skillung. Wechsle zu einem Heiler, um sie zu belegen."), 11, Dim, false) ];
+	}
+
+	ClickCastBody->SetContent(
+		SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 10)
+		[ Txt(LOCTEXT("KlickInfo2", "Klick im Gruppenfenster auf ein Mitglied wirkt den Zauber sofort auf es. Zieh einen Zauber von rechts auf eine Maustaste links. Rechtsklick auf eine Maustaste leert sie. Ohne Gruppe zeigt das Gruppenfenster dich selbst."), 11, Light, false) ]
+		+ SVerticalBox::Slot().AutoHeight()
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().FillWidth(0.56f).Padding(0, 0, 14, 0)[ Slots ]
+			+ SHorizontalBox::Slot().FillWidth(0.44f)[ Right ]
+		]);
 }
 
 // ---------------------------------------------------------------------------------------------

@@ -163,6 +163,26 @@ private:
 	UPortalisUnitComponent* HealTarget(UPortalisUnitComponent* Explicit) const;
 	void LoadClickBindings();
 	void SaveClickBindings();
+	// Element-Effekte (PortalisElementFx.cpp): Natur Ranken/Blätter, Wasser Tropfen/Blasen, Feuer Funken, Luft Wirbel/Federn, Erde Steine/Staub
+public:
+	FName PlayerElement() const;
+	FLinearColor ElementColor() const;
+	void ElementBurst(const FVector& Feet, float Scale = 1.f);
+private:
+	AActor* SpawnFxMesh(class UStaticMesh* Mesh, class UMaterialInterface* Mat, const FLinearColor& Tint);
+	void SpawnSprite(const TCHAR* Image, const FLinearColor& Tint, const FVector& Pos, const FVector& Vel, const FVector& Acc, float Size, float Dur, float Spin);
+	void SpawnOrbit(const TCHAR* Image, const FLinearColor& Tint, const FVector& Center, float Radius, float Speed, float Rise, float Size, float Dur);
+	void SpawnVine(const FVector& Base, const FVector& Dir, float Len, float Dur);
+	void UpdateElementFx(float DeltaTime);
+	struct FFxPiece
+	{
+		TWeakObjectPtr<AActor> A;
+		uint8 Kind = 0;   // 0 Bildchen, 1 Ranke, 2 kreisendes Bildchen
+		double Start = 0.0;
+		float Dur = 1.f, Size = 20.f, Spin = 0.f, Angle = 0.f, Len = 0.f, Radius = 0.f, OrbitSpeed = 0.f;
+		FVector P0 = FVector::ZeroVector, Vel = FVector::ZeroVector, Acc = FVector::ZeroVector, Dir = FVector::UpVector;
+	};
+	TArray<FFxPiece> FxPieces;
 	struct FHot { TWeakObjectPtr<UPortalisUnitComponent> Target; double NextTick = 0.0; int32 TicksLeft = 0; float Amount = 0.f; };
 	struct FHealZone { FVector Center; double Until = 0.0; double NextTick = 0.0; float Amount = 0.f; TWeakObjectPtr<AActor> Visual; };
 	struct FBlessing { TWeakObjectPtr<UPortalisUnitComponent> Unit; double Until = 0.0; };

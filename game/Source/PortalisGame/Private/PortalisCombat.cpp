@@ -737,6 +737,7 @@ void UPortalisCombatSubsystem::Tick(float DeltaTime)
 	UpdateCharge(DeltaTime);
 	UpdateFireCombat(DeltaTime);
 	UpdateHealing(DeltaTime);
+	UpdateElementFx(DeltaTime);
 	UpdateSelectionRing();
 	if (UStaticMeshComponent* W = Weapon.Get())
 	{

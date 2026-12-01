@@ -23,9 +23,15 @@ die Glutkessel-Häuser sind noch einfache Formen; Dampf über den Quellen fehlt 
 - **Gilden-Nachbarschaft und Gilden-Dungeon:** Regeln bestätigt (E63), Endboss gibt nur Baumaterial. Gebaut wird später (nach Questsystem und Gruppen-/Servertechnik).
 - **Launcher** (Login, Updates nur geänderter Dateien, News): Ort für Updates bei 0 € mit Thomas klären.
 
+**Für später vorgemerkt (Thomas, 01.12.: Start-Ablauf mit Portal):**
+- **Erster Ladebildschirm bis zur Charakterauswahl** ist das neue Portal-Bild (`ladebild_portal_malen.py`). Im Portal soll aber **die Welt von oben** zu sehen sein: die Weltkarte der fünf Elementebenen als Blick durch das Portal.
+- **Ist alles geladen,** fliegt die Kamera **in das Portal hinein**, dann erscheint die Charakterauswahl.
+- **Nach der Auswahl** zeigt der Ladebildschirm **das Gebiet als Bild**, in dem man sich gerade einloggt: das Bild aus `Slate/Portal/<gebiet>.jpg` bzw. ein eigenes Ladebild je Gebiet, statt des Portals.
+- **Hinweis:** Teilweise vorbereitet. Die Menü-Welt lädt schon getrennt vom Gebiet; das Ladebild je Gebiet und der Kameraflug fehlen noch.
+
 **Für später vorgemerkt (Thomas, 01.12.: „festhalten“):**
 - **Türen und betretbare Häuser (E25):**
-  - **Bedienung:** Türen öffnen sich mit **Rechtsklick**, wie das Ansprechen von Figuren. Keine eigene Taste, denn E und Q sind seitliches Laufen (E38).
+  - **Bedienung:** früher Rechtsklick geplant, **jetzt F** (Thomas, 01.12.: „Interagieren immer F: Bett legen, Tür auf, hochklettern“), siehe AUFGABEN-PC2 P2-38.
   - **Mauszeiger:** Über einer Tür wird er zur Hand.
   - **Die Tür** schwingt auf und schließt nach einigen Sekunden von selbst.
   - **Innenräume ohne Ladezeit:** zuerst Gasthaus und Schmiede in Falkenrast, dann je ein Haus in Asharra, Velmhir und Lethwyn. Große Anlagen wie Keller oder Burgen dürfen eigene Instanzen sein.

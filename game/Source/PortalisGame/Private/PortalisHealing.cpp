@@ -180,13 +180,15 @@ bool UPortalisCombatSubsystem::UseHealAbility(const FPortalisAbility& A, UPortal
 		H.TicksLeft = 4;
 		H.Amount = SP * 1.8f / 4.f;
 		Hots.Add(H);
-		SpawnEffect(HealFx, At, FRotator::ZeroRotator, 0.6f);
+		SpawnFireEffect(HealFx, At, FRotator::ZeroRotator, 0.6f);
+		ElementBurst(GroundBelow(At, Tgt->GetOwner()), 0.6f);
 	}
 	else if (A.Id == TEXT("lichtschild"))
 	{
 		Tgt->Absorb = SP * 2.5f;
 		Tgt->AbsorbUntil = T + 15.0;
-		SpawnEffect(ShieldFx, At, FRotator::ZeroRotator, 0.8f);
+		SpawnFireEffect(ShieldFx, At, FRotator::ZeroRotator, 0.8f);
+		ElementBurst(GroundBelow(At, Tgt->GetOwner()), 0.8f);
 		if (UPortalisHUDSubsystem* Hud = GetWorld()->GetSubsystem<UPortalisHUDSubsystem>())
 		{
 			Hud->AddFloatingText(Tgt, LOCTEXT("Schild", "Lichtschild").ToString(), FLinearColor(1.f, 0.95f, 0.6f));
@@ -197,7 +199,7 @@ bool UPortalisCombatSubsystem::UseHealAbility(const FPortalisAbility& A, UPortal
 		const bool bAny = Tgt->IsStunned() || Tgt->IsSlowed();
 		Tgt->StunnedUntil = 0.0;
 		Tgt->SlowedUntil = 0.0;
-		SpawnEffect(HealFx, At, FRotator::ZeroRotator, 0.5f);
+		SpawnFireEffect(HealFx, At, FRotator::ZeroRotator, 0.5f);
 		if (UPortalisHUDSubsystem* Hud = GetWorld()->GetSubsystem<UPortalisHUDSubsystem>())
 		{
 			Hud->AddFloatingText(Tgt, (bAny ? LOCTEXT("Gelaeutert", "Geläutert") : LOCTEXT("NichtsZuLaeutern", "Nichts zu läutern")).ToString(), FLinearColor(0.7f, 0.95f, 1.f));
@@ -206,7 +208,7 @@ bool UPortalisCombatSubsystem::UseHealAbility(const FPortalisAbility& A, UPortal
 	else if (A.Id == TEXT("lichtflut"))
 	{
 		FloodUntil = T + 15.0;
-		SpawnEffect(BurstFx, Me->GetActorLocation(), FRotator::ZeroRotator, 0.8f);
+		SpawnFireEffect(BurstFx, Me->GetActorLocation(), FRotator::ZeroRotator, 0.8f);
 		if (UPortalisHUDSubsystem* Hud = GetWorld()->GetSubsystem<UPortalisHUDSubsystem>())
 		{
 			Hud->AddFloatingText(P, LOCTEXT("Flut", "Lichtflut").ToString(), FLinearColor(1.f, 0.9f, 0.4f));
@@ -232,7 +234,7 @@ bool UPortalisCombatSubsystem::UseHealAbility(const FPortalisAbility& A, UPortal
 			U->MaxHealth *= 1.08f;
 			U->Health *= 1.08f;
 			Blessings.Add({ U, T + 3600.0 });
-			if (U->GetOwner()) { SpawnEffect(HealFx, U->GetOwner()->GetActorLocation(), FRotator::ZeroRotator, 0.5f); }
+			if (U->GetOwner()) { SpawnFireEffect(HealFx, U->GetOwner()->GetActorLocation(), FRotator::ZeroRotator, 0.5f); }
 		}
 	}
 	UE_LOG(LogPortalis, Display, TEXT("Fähigkeit: %s → %s"), *A.Name.ToString(), *Tgt->DisplayName.ToString());
@@ -261,15 +263,19 @@ void UPortalisCombatSubsystem::FinishHealCast()
 	if (Spell->Cooldown > 0.f) { ReadyAt.Add(A->Id, T + Spell->Cooldown); }
 	const float SP = SpellPower();
 	const FVector At = Tgt->GetOwner()->GetActorLocation();
+	if (CastId != TEXT("heilkreis"))
+	{
+		ElementBurst(GroundBelow(At, Tgt->GetOwner()), CastId == TEXT("linderndes-licht") ? 1.f : 0.7f);
+	}
 	if (CastId == TEXT("linderndes-licht"))
 	{
 		Heal(Tgt, SP * 2.2f);
-		SpawnEffect(HealFx, At, FRotator::ZeroRotator, 0.7f);
+		SpawnFireEffect(HealFx, At, FRotator::ZeroRotator, 0.7f);
 	}
 	else if (CastId == TEXT("rasches-licht"))
 	{
 		Heal(Tgt, SP * 2.0f);
-		SpawnEffect(HealFx, At, FRotator::ZeroRotator, 0.6f);
+		SpawnFireEffect(HealFx, At, FRotator::ZeroRotator, 0.6f);
 	}
 	else if (CastId == TEXT("heilkreis"))
 	{
@@ -297,7 +303,8 @@ void UPortalisCombatSubsystem::FinishHealCast()
 			HealRing->SetActorScale3D(FVector(800.f / 44.f, 800.f / 44.f, 1.f));   // 8 m Radius (Ring bei 44 % der Fläche)
 			Z.Visual = HealRing;
 		}
-		SpawnEffect(BurstFx, Z.Center + FVector(0, 0, 20), FRotator::ZeroRotator, 1.2f);
+		SpawnFireEffect(BurstFx, Z.Center + FVector(0, 0, 20), FRotator::ZeroRotator, 1.2f);
+		ElementBurst(Z.Center, 2.f);
 		HealZones.Add(Z);
 	}
 	UE_LOG(LogPortalis, Display, TEXT("Fähigkeit: %s → %s"), *A->Name.ToString(), *Tgt->DisplayName.ToString());

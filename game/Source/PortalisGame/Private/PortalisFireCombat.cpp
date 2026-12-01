@@ -80,10 +80,12 @@ UNiagaraComponent* UPortalisCombatSubsystem::SpawnFireEffect(const TCHAR* Path, 
 		{
 			continue;
 		}
-		FLinearColor Col(4.f, 1.2f, 0.15f);
-		if (N.Contains(TEXT("Smoke"))) { Col = FLinearColor(0.18f, 0.08f, 0.04f, 0.7f); }
-		else if (N.Contains(TEXT("Flash"))) { Col = FLinearColor(6.f, 3.f, 0.8f); }
-		else if (N.Contains(TEXT("Mesh")) || N.Contains(TEXT("Circle")) || N.Contains(TEXT("Wave"))) { Col = FLinearColor(2.5f, 0.6f, 0.08f); }
+		// Farbe des Elements des Charakters (Thomas, 01.12.: „Feuer bei Feuermenschen, bei Wasser Wassereffekte, bei Natur Natureffekte“)
+		const FLinearColor Base = ElementColor();
+		FLinearColor Col = Base;
+		if (N.Contains(TEXT("Smoke"))) { Col = FLinearColor(Base.R * 0.05f, Base.G * 0.05f, Base.B * 0.05f, 0.7f); }
+		else if (N.Contains(TEXT("Flash"))) { Col = Base * 1.5f + FLinearColor(0.6f, 0.6f, 0.6f, 0.f); }
+		else if (N.Contains(TEXT("Mesh")) || N.Contains(TEXT("Circle")) || N.Contains(TEXT("Wave"))) { Col = Base * 0.6f; }
 		if (V.GetType() == FNiagaraTypeDefinition::GetColorDef()) { C->SetVariableLinearColor(FName(*N), Col); }
 		else if (V.GetType() == FNiagaraTypeDefinition::GetVec3Def()) { C->SetVariableVec3(FName(*N), FVector(Col.R, Col.G, Col.B)); }
 		else if (V.GetType() == FNiagaraTypeDefinition::GetVec4Def()) { C->SetVariableVec4(FName(*N), FVector4(Col.R, Col.G, Col.B, Col.A)); }

@@ -79,6 +79,9 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-26 | **Quaternius-Tiere** (CC0, Thomas 01.12.: „weiter mit Quaternius Tiere“) – laden, einbinden, Puppen ersetzen | fertig – PC2 (siehe Rückmeldung) |
 | P2-30 | **Moderne, bunte Symbole** (Thomas: „UI bunter, modernere Icons, hellere Farben, nicht schwarz“) – Fähigkeiten, Gegenstände, Mikroleiste, nach `docs/planung/UI-STIL.md` | offen – **als Nächstes nach den Tests** |
 | P2-34 | **Grünschleier: Treppen begehbar, natürlicher, Ranken zum Klettern, richtige Baumhäuser** (Thomas, 01.12.) | **übernimmt PC 1** (Thomas: „mach du die Häuser und die Baumgegend fertig, PC 2 hat genug eigenes“) |
+| P2-39 | **Baumhäuser IN den Baum: ein Ringhaus um den Stamm je Ebene, Eingang dort, wo Treppe bzw. Ranke ankommt** (Thomas, 01.12.) | offen – **Übergabe von PC 1, zuerst** |
+| P2-40 | **Lebendige Elfen-Waldstadt Lethwyn:** Bewohner laufen umher, Kinder spielen, friedliche Tiere, große Halle als Ruhepunkt in der Mitte, kleine Häuser drumherum, Betten (Thomas, 01.12.) | offen – **Übergabe von PC 1** |
+| T-17 | **Element-Effekte beim Zaubern je Volk + Klickzauber zum Ziehen** | offen |
 | P2-35 | **Porträt mit echtem Kopf** im Spieler- und Zielfenster statt Buchstabe (Thomas, 01.12.) | offen |
 | P2-36 | **Minikarte: viereckige Platte weg, nur der Portalring** (Thomas, 01.12.) | offen |
 | P2-37 | **Gebiets- und Weltkarten detailgetreuer, wie schöne Landkarten** (Thomas, 01.12.) | offen |
@@ -959,6 +962,74 @@ Thomas: „Warum so lange Ladezeit nur für die Charakterauswahl? Vorher soll ei
   - Bitte Betten als eigene Objekte mit Tag „Bett“ erkennen. Ich setze den Tag im Wald-Skript, wenn du mir sagst, welchen du willst.
 - **Türen:** Türen sind für später notiert (NAECHSTE-SCHRITTE.md, Rechtsklick). Thomas will jetzt **F** dafür.
 - Gern auch Kisten, Sitzbänke (hinsetzen) und Ansprechen von NPCs zusätzlich auf F.
+
+### Übergabe PC 1 → PC 2 (Thomas, 01.12. abends: „stoppe dann hier und gib alles an 2 weiter“)
+PC 1 hört hier auf. Ab jetzt baut **PC 2 auch den Grünschleier** (P2-34 Rest, P2-39, P2-40). Alles von PC 1 ist eingecheckt und gebaut. Kurz, was zuletzt dazukam und wo es liegt:
+- **Wald** (`welt_gruenschleier_bauen.py`):
+  - Plattformen 16 m, Wendeltreppe außen (17,1–19,7 m, 20-cm-Stufen, 12 m je Umdrehung)
+  - Stege zur Plattform, Kletterranken bei 21 m, Netzbrücken
+  - begehbare Häuser (Funktion `house()`, Ø 8 m, mit Einrichtung)
+  - Thomas: **Treppen gehen jetzt**, die Häuser sollen aber **in den Baum** (P2-39).
+- **Klettern** mit F (`PortalisClimb.cpp`, Mover-Figur). Bitte in deine F-Interaktion (P2-38) übernehmen.
+- **Heiler, Heilring, Klickzauber** (`PortalisHealing.cpp`). Das Klickzauber-Fenster hat jetzt **Ziehen und Ablegen** (T-17).
+- **Element-Effekte** (`PortalisElementFx.cpp`, T-17). Materialien `/Game/Portalis/Effekte/` sind gebaut und eingecheckt (`effekte_bauen.py`, jetzt mit Parameter „Farbe“).
+- **Schneller Start** über die Menü-Welt Entry (T-16).
+- **Für später** (NAECHSTE-SCHRITTE.md): Kameraflug ins Portal beim Start, Ladebild je Gebiet nach der Auswahl.
+
+### P2-39 Baumhäuser in den Baum (Thomas, 01.12.: „mach die Häuser über die Treppen und den Eingang von der Seite und dann das Haus in den Baum mit rein wie in meinen Beispielbildern“; Vorbild `docs/bilder/vorbild-wald-3.jpg`)
+**Vorschlag von PC 1 (angefangen, nicht gebaut):**
+- Je Ebene **ein großes Ringhaus um den Stamm**: Der Stamm ist die Innenwand, die Außenwand liegt bei etwa 11 m, die Plattform (16 m) bleibt außen als **Umgang bzw. Balkon** mit Geländer.
+- **Türen** genau in Richtung `land` (Treppensteg) und `vine` (Ranken-Steg): Man kommt die Treppe hoch, über den Steg und geht direkt durch die Tür ins Haus. Die Brücken auf 25 m enden auf dem Umgang.
+- **Wand** wie in `house()` aus Bohlen (bei 11 m Radius etwa 40 Stück à 1,7 m), offene Fenster, Fachwerk.
+- **Dach** als Kegelring um den Stamm, etwa 2 m Überstand, wie die Dächer in Vorbild 3.
+- **Innen** (Ring 5,5 bis 11 m): Betten, Tisch, Bänke, 2 Lampen.
+- **Höhe:** Wand 4 m, Dach bis etwa 8 m. Die nächste Plattform liegt 13 bzw. 15 m höher, das passt.
+- Die bisherige Häuser-Schleife („Häuser: Winkel mit größtem Abstand …“) ersetzen; `house()` bleibt für die Häuser am Boden (P2-40).
+- **Betten** bitte gleich mit Tag „Bett“ (P2-38).
+
+### P2-40 Lebendige Elfen-Waldstadt Lethwyn (Thomas, 01.12.: „Leben ins Walddorf: Leute laufen rum, Kinder spielen, liebe Kreaturen im Bereich der Häuser – eine lebendige Elfen-Waldstadt. Auch Häuser unten in der Mitte, vielleicht ein großes Haus als Ruhepunkt und Stadtmitte, kleine Häuser drumherum. Betten oben in den Häusern.“)
+**Vorschlag von PC 1:**
+- **Friedliche Wesen** über `APortalisMonster`. Das hat schon Umherstreifen, Tiere und `LookClass`. Nötig ist:
+  - neues Feld `bool bFriendly` in `FPortalisMonsterType`
+  - in `BeginPlay` `Unit->bHostile = !Type->bFriendly` (dann nicht angreifbar, kein Schwert-Mauszeiger, kein Tab-Ziel)
+  - `AggroRadius = 0`
+- **Neue Arten:**
+  - `waldbewohner` und `waldbewohnerin`: LookClass Twinblast bzw. Quinn, später mit Velthari-Haut, Roam etwa 35 m
+  - `velthari-kind`: LookClass Echo, `Scale 0.6`, schnell, Roam etwa 12 m (spielen, rennen umher)
+  - Tiere: `lichtreh` (Doe), `moosfuchs` (QFox), `waldhirsch` (QDeer)
+- **Spawnen** in `PortalisZoneSpawns.cpp` beim Grünschleier (immer, nicht nur mit `bMonsters`):
+  - Bewohner um den Platz, etwa 10
+  - Kinder bei der Quelle, etwa 6
+  - Tiere zwischen den Kronenbäumen, etwa 8
+  - Der Bodenstrahl der Monster startet nur 60 cm über der Figur, sie bleiben also unten und klettern nicht auf Plattformen.
+- **Bewohner auch oben** auf den Plattformen: entweder eigene kleine Wege (Wegpunkte je Plattform) oder stehende NPCs (`APortalisNpc`) mit Sätzen.
+- **Stadtmitte:**
+  - Eine **große runde Halle als Ruhepunkt**, Vorschlag bei (0, 62) m, Radius etwa 11 m.
+  - Innen eine Feuerstelle (`SM_Campfire…` + Licht), Bänke im Kreis und Betten an der Wand.
+  - Achtung: Questort „Ratsplattform“ liegt bei (0, 30) m.
+  - Dazu **6–8 kleine Häuser** (`house()`) im Ring bei etwa 80 m um die Mitte, nicht auf Wegen (`ROAD(x, y) > 6`) und nicht in den Treppen der Kronenbäume (Kronenbäume bei 125 m, Treppe bis 19,7 m vom Stamm).
+- **Betten oben** in den Baumhäusern: sind in `house()` schon drin. Bitte auch im Ringhaus (P2-39) und hinlegbar machen (P2-38).
+
+### T-17 Element-Effekte beim Zaubern und Klickzauber zum Ziehen (PC 1, 01.12.)
+Thomas: „Warum hat der Natur-Heiler Feuer-Effekte? Da müssen Ranken aus dem Boden kommen und Blätter rausfliegen“, „Feuer bei Feuermenschen, bei Wasser Wassereffekte, bei Natur Natureffekte“, „Klickzauber so, dass ich die nach links ziehen kann, was für was ist, dass man es auch sieht“.
+- **`PortalisElementFx.cpp`:** `ElementBurst(Fuß, Größe)` je Volk des Charakters:
+  - **Natur:** Ranken wachsen aus dem Boden, Blätter und Blüten fliegen auf
+  - **Wasser:** Tropfen regnen, Blasen steigen, Schaum
+  - **Feuer:** Funken und Glut steigen
+  - **Luft:** Wirbel und Windschlieren kreisen, Federn schweben
+  - **Erde:** Steinbrocken und bernsteinfarbener Staub
+  - Die Bildchen liegen auf Flächen, die zur Kamera zeigen.
+- **Alle Free-Magic-Effekte** (Heilungen, Lichtschlag, Glutwort usw.) bekommen die **Farbe des Elements** (`SpawnFireEffect` → `ElementColor()`). Der Naturheiler zaubert also grün statt orange.
+- **Heilungen** lösen `ElementBurst` aus, der Heilkreis einen großen.
+- **Klickzauber-Fenster:**
+  - links die Maustasten als Ablagen mit Symbol und Name, rechts die Zauber zum **Ziehen**
+  - Rechtsklick auf eine Maustaste leert sie
+  - Ziehen geht über `FPortalisSpellDragOp`, `SPortalisSpellSource` und `SPortalisSpellSlot` in `PortalisWindows.cpp`.
+- **Bitte prüfen:**
+  - je Volk einen Heiler, Effekte sichtbar und hübsch (Größe, Dauer)?
+  - Ziehen im Klickzauber-Fenster
+  - Bildrate bei vielen Heilungen
+  - Wenn Effekte fehlen: `effekte_bauen.py` lief? `/Game/Portalis/Effekte/MI_Effekt_*` vorhanden?
 
 ## Rückmeldungen
 _(PC 2: je erledigter Aufgabe zwei, drei Sätze)_
