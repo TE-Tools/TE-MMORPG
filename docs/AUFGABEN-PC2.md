@@ -64,6 +64,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-22 | Kleinkram: Tour-Kamera G1/F1/N1 steckt in der Figur, `engine-finden.ps1` ohne Laufwerk D: | offen – nebenbei |
 
 **PC 1 macht gleichzeitig (Dateien bitte nicht anfassen):** Gebietskarten in die Taste M mit Spielerpunkt (`PortalisHUD.cpp`), Zielauswahl bei den Portalmagierinnen – Falkenrast bekommt Tore zu allen drei Welten (`PortalisPortal.h/.cpp`), Glutkessel weiter ausbauen (Pflanzen, Dampfquellen, Lava macht Schaden, Figuren in Asharra – dafür nutze ich deine `APortalisNpc`, nur Aufruf in `PortalisZoneSpawns.cpp` im Glutkessel-Block).
+**Kleine Änderung in deiner `PortalisNpc.h/.cpp` (PC 1, 01.12.):** neue Haut `EPortalisNpcSkin::Ezhari` (Aschehaut mit Glut) für die sieben Figuren in Asharra – bitte vor deinem nächsten Schritt `git pull`.
 **Antwort zur Spiegelung (P2-14, Punkt 1):** So lassen, nichts neu bauen. Die Karten zeigen es wie im Spiel – das zählt.
 
 ### P2-19 Questsystem im Spiel (Thomas, 01.12.: „Grund weiter bauen“)

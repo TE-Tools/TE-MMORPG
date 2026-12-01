@@ -1,4 +1,15 @@
-# Nächste Schritte (Stand 30.11.2026, Abend)
+# Nächste Schritte (Stand 01.12.2026, früh)
+
+**Erledigt am 01.12. (PC 1, „Grund weiter bauen“):** PC 2s Frostkamm, Grünschleier, Gebietskarten, Kalte Kammer und Figuren eingespielt und gebaut.
+**Elwine fragt nach dem Ziel** (Asharra, Velmhir, Lethwyn; `APortalisPortalNpc::AddTarget`, Auswahlfenster). **Echter Gang durchs Tor geprüft**
+(`portalis.TorTest Frostkamm`, Tour 28: Falkenrast → Frostkamm, Ankunft bei Ylva). **Taste M = Gebietskarte** mit mitlaufendem Punkt, Umschalter Gebiet/Welt
+(`PortalisHUD.cpp`, Bild + JSON von P2-16). **Glutkessel:** Feuer auf Herdstein und Schalen, 37 Glutblumen-Büschel, Obsidianhain (70 Nadeln),
+Dampfquellen mit Lager der Fremden, **Lava verbrennt** (6 %/0,5 s, Ezhari halb; `PortalisHazards.cpp`), **7 Figuren in Asharra** (Ezhari-Haut).
+Bilder: `docs/bilder/pc1-*.jpg`. Neue Aufgaben für PC 2: P2-19 Quests, P2-20 Frostklinge/Wurzelheilerin, P2-21 Tiermodelle, P2-22 Kleinkram.
+
+**Offen (PC 1):** Lavafläche hat doch Kollision (man läuft darauf – so gelassen, Schaden greift); Obsidian wirkt im Glutdunst braun;
+die Glutkessel-Häuser sind noch einfache Formen; Dampf über den Quellen fehlt (kein passender Effekt); Quests im Glutkessel kommen mit P2-19.
+
 
 **Erledigt am 30.11. abends:** Feuerwelt **Glutkessel** (Krater, Lava, Asharra mit 41 Kuppelhäusern, Halle, Herdstein, Feuerschalen, Basaltbrocken;
 `tools/editor-scripts/glutkessel_bauen.ps1`), **Gegner** Junger Glutling und Schlackenkriecher (`PortalisZoneSpawns.cpp`),

@@ -637,6 +637,7 @@ void UPortalisCombatSubsystem::Tick(float DeltaTime)
 		SpawnMonsters();
 	}
 	UpdatePlayerLife(DeltaTime);
+	UpdateHazards(Pawn, DeltaTime);
 	if (Target.IsValid() && (!Target->IsAlive() || !Target->GetOwner()))
 	{
 		Target = nullptr;
@@ -1433,10 +1434,13 @@ void UPortalisCombatSubsystem::TeleportToMeters(float X, float Y)
 {
 	FHitResult Hit;
 	FVector L(X * 100.f, Y * 100.f, 0.f);
-	if (GetWorld()->LineTraceSingleByChannel(Hit, L + FVector(0, 0, 60000), L - FVector(0, 0, 60000), ECC_WorldStatic))
+	const bool bHit = GetWorld()->LineTraceSingleByChannel(Hit, L + FVector(0, 0, 60000), L - FVector(0, 0, 60000), ECC_WorldStatic);
+	if (bHit)
 	{
 		L = Hit.Location;
 	}
+	UE_LOG(LogPortalis, Display, TEXT("[Teleport] nach (%.0f, %.0f) m, Boden %s bei %.0f cm (%s)"), X, Y, bHit ? TEXT("gefunden") : TEXT("nicht gefunden"), L.Z,
+		bHit && Hit.GetActor() ? *Hit.GetActor()->GetActorNameOrLabel() : TEXT("-"));
 	TeleportPlayer(L + FVector(0, 0, 100.f));
 }
 

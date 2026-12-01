@@ -160,6 +160,10 @@ private:
 	int32 PlayerLevel = 1;
 	int32 PlayerXp = 0;
 	bool bPlayerDead = false;
+	// Gefahren der Welt: Lava im Glutkessel verbrennt – siehe PortalisHazards.cpp
+	void UpdateHazards(APawn* Pawn, float DeltaTime);
+	double HazardNextTick = 0.0;
+	double HazardWarnedAt = -100.0;
 	// Feuergestalt (Ezhari): Aschehaut mit Glutrissen, Flammenkamm, Glutlicht – siehe PortalisFireForm.cpp
 	void UpdateFireForm(APawn* Pawn);
 	bool bFireForm = false;

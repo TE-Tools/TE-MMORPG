@@ -73,6 +73,14 @@ private:
 	TSharedRef<SWidget> MakeMapWindow();
 	TSharedPtr<struct FSlateBrush> MapBrush;
 	UPROPERTY() TObjectPtr<class UTexture2D> MapTexture;
+	// Gebietskarte (P2-16): Content/Slate/Karte/<gebiet>.png + .json; Spielerpunkt live aus der Figur
+	TSharedPtr<struct FSlateBrush> ZoneBrush;
+	UPROPERTY() TObjectPtr<class UTexture2D> ZoneTexture;
+	FVector2D ZoneCenterCm = FVector2D::ZeroVector;   // mitteWeltCm
+	double ZonePixelsPerMeter = 1.0;                  // bildpunkteJeMeter
+	double ZoneImageSize = 2048.0;                    // groesseBild
+	bool bMapShowZone = true;                         // Gebiet (true) oder Welt
+	FVector2D ZoneMarker() const;                     // Lage der Figur auf der Gebietskarte, 0..1
 	TSharedPtr<SWidget> Root;
 	TSharedPtr<SCanvas> Canvas;
 	TSharedPtr<SBox> ActionBarHolder;

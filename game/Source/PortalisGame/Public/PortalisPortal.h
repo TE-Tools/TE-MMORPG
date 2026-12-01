@@ -67,6 +67,11 @@ class PORTALISGAME_API APortalisPortalNpc : public AActor
 public:
 	APortalisPortalNpc();
 	void Setup(const FText& InName, const FText& InTitle, const TCHAR* InLookClass, bool bInFireSkin, const FPortalisPortalTarget& InTarget);
+	/** Weiteres Ziel – mit mehr als einem Ziel fragt die Magierin beim Ansprechen, wohin das Tor führen soll. */
+	void AddTarget(const FPortalisPortalTarget& InTarget) { Targets.Add(InTarget); }
+	/** Tor zu einem Ziel öffnen (Index in der Zielliste); false, wenn schon eines offen ist. */
+	bool OpenPortal(int32 Index, APawn* Player);
+	const TArray<FPortalisPortalTarget>& GetTargets() const { return Targets; }
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
 	virtual void Tick(float DeltaSeconds) override;
@@ -77,12 +82,16 @@ public:
 
 private:
 	void OnInteract(UPortalisUnitComponent* Who, APawn* Player);
+	void ShowChoice();
+	void HideChoice();
 
 	FText NpcName;
 	FText NpcTitle;
 	const TCHAR* LookClass = nullptr;
 	bool bFireSkin = false;
-	FPortalisPortalTarget Target;
+	TArray<FPortalisPortalTarget> Targets;
+	FPortalisPortalTarget Target;            // Ziel des zuletzt geöffneten Tors (Farbe für Ankunft/Leuchten)
+	TSharedPtr<class SWidget> Choice;        // Zielauswahl (Slate), solange offen
 	UPROPERTY() TObjectPtr<AActor> Look;
 	TWeakObjectPtr<APortalisPortal> Portal;
 	FDelegateHandle InteractHandle;

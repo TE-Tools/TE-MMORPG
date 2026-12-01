@@ -185,9 +185,18 @@ void APortalisNpc::Tick(float DeltaSeconds)
 		{
 			UMaterialInstanceDynamic* MID = UMaterialInstanceDynamic::Create(Base, this);
 			const bool bFrost = Skin == EPortalisNpcSkin::Rhimen;
-			MID->SetScalarParameterValue(TEXT("Glut"), bFrost ? 5.f : 1.5f);
-			MID->SetVectorParameterValue(TEXT("RissFarbe"), bFrost ? FLinearColor(0.7f, 0.92f, 1.f) : FLinearColor(0.5f, 0.95f, 0.35f));
-			MID->SetVectorParameterValue(TEXT("HautFarbe"), bFrost ? FLinearColor(0.46f, 0.6f, 0.74f) : FLinearColor(0.16f, 0.13f, 0.07f));
+			if (Skin == EPortalisNpcSkin::Ezhari)
+			{
+				// Ezhari (PC 1): Aschehaut mit glühenden Rissen, Hautfarbe = Vorgabe des Materials
+				MID->SetScalarParameterValue(TEXT("Glut"), 7.f);
+				MID->SetVectorParameterValue(TEXT("RissFarbe"), FLinearColor(1.f, 0.42f, 0.06f));
+			}
+			else
+			{
+				MID->SetScalarParameterValue(TEXT("Glut"), bFrost ? 5.f : 1.5f);
+				MID->SetVectorParameterValue(TEXT("RissFarbe"), bFrost ? FLinearColor(0.7f, 0.92f, 1.f) : FLinearColor(0.5f, 0.95f, 0.35f));
+				MID->SetVectorParameterValue(TEXT("HautFarbe"), bFrost ? FLinearColor(0.46f, 0.6f, 0.74f) : FLinearColor(0.16f, 0.13f, 0.07f));
+			}
 			TArray<USkeletalMeshComponent*> Meshes;
 			if (Look)
 			{

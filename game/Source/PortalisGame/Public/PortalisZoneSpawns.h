@@ -23,7 +23,7 @@ private:
 	void Spawn(const FVector& PlayerStart);
 	FVector Ground(const FVector& Where) const;
 	void Camp(FName Type, const FVector2D& CenterMeters, int32 Count, float SpreadCm);
-	void PortalNpc(const FVector& Where, float Yaw, const FText& Name, const FText& Title, const TCHAR* LookClass, bool bFireSkin,
+	class APortalisPortalNpc* PortalNpc(const FVector& Where, float Yaw, const FText& Name, const FText& Title, const TCHAR* LookClass, bool bFireSkin,
 		const FString& DestMap, const FText& DestName, const FString& Image, const FLinearColor& Rim);
 
 	bool bDone = false;

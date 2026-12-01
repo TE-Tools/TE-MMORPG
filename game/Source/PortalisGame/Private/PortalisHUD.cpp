@@ -17,6 +17,11 @@
 #include "Widgets/Images/SImage.h"
 #include "Widgets/Input/SButton.h"
 #include "ImageUtils.h"
+#include "Dom/JsonObject.h"
+#include "GameFramework/Pawn.h"
+#include "Misc/FileHelper.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
 #include "Engine/Texture2D.h"
 #include "Misc/Paths.h"
 #include "Widgets/Images/SImage.h"
@@ -696,27 +701,131 @@ void UPortalisHUDSubsystem::RebuildActionBar()
 		[ Grid ]);
 }
 
-// Weltkarte Vaelmar (docs/bilder/weltkarte.png, P2-13) mit „Du bist hier“ (Lage aus docs/bilder/weltkarte_orte.json)
+// Karte (Taste M): Gebietskarte des aktuellen Gebiets (P2-16, Spielerpunkt live) oder Weltkarte Vaelmar (P2-13, „Du bist hier“)
+namespace
+{
+	struct FPortalisZoneInfo
+	{
+		const TCHAR* MapSuffix;   // Kartenname endet auf …
+		const TCHAR* File;        // Content/Slate/Karte/<File>.png/.json
+		FVector2D World;          // Lage auf der Weltkarte (docs/bilder/weltkarte_orte.json, xRel/yRel)
+		const TCHAR* Title;
+	};
+
+	const FPortalisZoneInfo* FindZone(const FString& Map)
+	{
+		static const FPortalisZoneInfo Zones[] = {
+			{ TEXT("Falkenrast"), TEXT("falkenrast"), FVector2D(0.225, 0.585), TEXT("Falkenrast") },
+			{ TEXT("Glutkessel"), TEXT("glutkessel"), FVector2D(0.525, 0.82), TEXT("Der Glutkessel – Asharra") },
+			{ TEXT("Frostkamm"), TEXT("frostkamm"), FVector2D(0.69, 0.31), TEXT("Der Frostkamm – Velmhir") },
+			{ TEXT("Gruenschleier"), TEXT("gruenschleier"), FVector2D(0.515, 0.175), TEXT("Der Grünschleier – Lethwyn") },
+			{ TEXT("KalteKammer"), nullptr, FVector2D(0.69, 0.31), TEXT("Die Kalte Kammer") },
+		};
+		for (const FPortalisZoneInfo& Z : Zones)
+		{
+			if (Map.EndsWith(Z.MapSuffix)) { return &Z; }
+		}
+		return nullptr;
+	}
+}
+
+FVector2D UPortalisHUDSubsystem::ZoneMarker() const
+{
+	const APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
+	const APawn* Pawn = PC ? PC->GetPawn() : nullptr;
+	if (!Pawn)
+	{
+		return FVector2D(0.5, 0.5);
+	}
+	// u = Mitte − x·K, v = Mitte − y·K (x, y in Metern ab mitteWeltCm; gespiegelt wie im Spiel, Norden oben)
+	const FVector L = Pawn->GetActorLocation();
+	const double X = (L.X - ZoneCenterCm.X) / 100.0;
+	const double Y = (L.Y - ZoneCenterCm.Y) / 100.0;
+	const double Half = ZoneImageSize * 0.5;
+	return FVector2D(FMath::Clamp((Half - X * ZonePixelsPerMeter) / ZoneImageSize, 0.0, 1.0),
+		FMath::Clamp((Half - Y * ZonePixelsPerMeter) / ZoneImageSize, 0.0, 1.0));
+}
+
 TSharedRef<SWidget> UPortalisHUDSubsystem::MakeMapWindow()
 {
 	TWeakObjectPtr<UPortalisHUDSubsystem> Weak(this);
-	const FString File = FPaths::ProjectContentDir() / TEXT("Slate/Karte/weltkarte.png");
-	MapTexture = FImageUtils::ImportFileAsTexture2D(File);
-	MapBrush = MakeShared<FSlateBrush>();
-	if (MapTexture)
+	auto LoadBrush = [this](const FString& File, TObjectPtr<UTexture2D>& Tex, TSharedPtr<FSlateBrush>& Brush)
 	{
-		MapBrush->SetResourceObject(MapTexture);
-		MapBrush->ImageSize = FVector2D(MapTexture->GetSizeX(), MapTexture->GetSizeY());
-	}
-	else
+		Tex = FPaths::FileExists(File) ? FImageUtils::ImportFileAsTexture2D(File) : nullptr;
+		Brush = MakeShared<FSlateBrush>();
+		if (Tex)
+		{
+			Brush->SetResourceObject(Tex);
+			Brush->ImageSize = FVector2D(Tex->GetSizeX(), Tex->GetSizeY());
+		}
+		else
+		{
+			UE_LOG(LogPortalis, Warning, TEXT("Karte nicht gefunden: %s"), *File);
+		}
+	};
+	LoadBrush(FPaths::ProjectContentDir() / TEXT("Slate/Karte/weltkarte.png"), MapTexture, MapBrush);
+
+	const FPortalisZoneInfo* Zone = FindZone(GetWorld()->GetMapName());
+	const FVector2D Here = Zone ? Zone->World : FVector2D(0.225, 0.585);
+	const FText ZoneName = Zone ? FText::FromString(Zone->Title) : LOCTEXT("ZoneFalk", "Falkenrast");
+
+	// Gebietskarte und Umrechnung laden
+	ZoneTexture = nullptr;
+	ZoneBrush.Reset();
+	if (Zone && Zone->File)
 	{
-		UE_LOG(LogPortalis, Warning, TEXT("Weltkarte nicht gefunden: %s"), *File);
+		const FString Base = FPaths::ProjectContentDir() / TEXT("Slate/Karte") / Zone->File;
+		LoadBrush(Base + TEXT(".png"), ZoneTexture, ZoneBrush);
+		FString Json;
+		TSharedPtr<FJsonObject> Obj;
+		if (FFileHelper::LoadFileToString(Json, *(Base + TEXT(".json"))) && FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json), Obj) && Obj.IsValid())
+		{
+			ZonePixelsPerMeter = Obj->GetNumberField(TEXT("bildpunkteJeMeter"));
+			ZoneImageSize = Obj->GetNumberField(TEXT("groesseBild"));
+			const TArray<TSharedPtr<FJsonValue>>* Center = nullptr;
+			if (Obj->TryGetArrayField(TEXT("mitteWeltCm"), Center) && Center->Num() == 2)
+			{
+				ZoneCenterCm = FVector2D((*Center)[0]->AsNumber(), (*Center)[1]->AsNumber());
+			}
+		}
 	}
-	const FString Map = GetWorld()->GetMapName();
-	const bool bFire = Map.Contains(TEXT("Glutkessel"));
-	const FVector2D Here = bFire ? FVector2D(0.525, 0.82) : FVector2D(0.225, 0.585);   // Asharra bzw. Falkenrast
-	const FText Zone = bFire ? LOCTEXT("ZoneGlut", "Der Glutkessel – Asharra") : LOCTEXT("ZoneFalk", "Falkenrast");
-	auto MapSize = [Weak]() { const float W = Weak.IsValid() ? FMath::Min(Weak->CanvasSize().X * 0.78f, Weak->CanvasSize().Y * 0.8f * 16.f / 9.f) : 1280.f; return FVector2D(W, W * 9.f / 16.f); };
+	const bool bHasZone = ZoneTexture != nullptr;
+	bMapShowZone = bHasZone;
+
+	auto WorldSize = [Weak]() { const float W = Weak.IsValid() ? FMath::Min(Weak->CanvasSize().X * 0.78f, Weak->CanvasSize().Y * 0.8f * 16.f / 9.f) : 1280.f; return FVector2D(W, W * 9.f / 16.f); };
+	auto ZoneSize = [WorldSize]() { const float H = WorldSize().Y; return FVector2D(H, H); };
+	auto ShowZone = [Weak]() { return Weak.IsValid() && Weak->bMapShowZone; };
+
+	// Pulsierender Punkt mit Beschriftung
+	auto Marker = [](const FText& Label)
+	{
+		return SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth()
+			[
+				SNew(SBox).WidthOverride(22.f).HeightOverride(22.f)
+				[
+					SNew(SBorder)
+					.BorderImage(Round(FLinearColor(1.f, 0.85f, 0.2f), 11.f, FLinearColor(0.1f, 0.05f, 0.f), 2.f))
+					.ColorAndOpacity_Lambda([]() { const float P = 0.6f + 0.4f * FMath::Sin(FPlatformTime::Seconds() * 5.0); return FLinearColor(1, 1, 1, P); })
+					.BorderBackgroundColor_Lambda([]() { const float P = 0.6f + 0.4f * FMath::Sin(FPlatformTime::Seconds() * 5.0); return FLinearColor(1, 1, 1, P); })
+				]
+			]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(6, 0, 0, 0)
+			[
+				SNew(SBorder).BorderImage(Round(PanelFill, 4.f, PanelEdge, 1.f)).Padding(FMargin(6, 2))
+				[ SNew(STextBlock).Font(Font(12)).ColorAndOpacity(FLinearColor(1.f, 0.9f, 0.5f)).Text(Label) ]
+			];
+	};
+
+	auto TabButton = [Weak, ShowZone](const FText& Label, bool bZoneTab)
+	{
+		return SNew(SButton)
+			.ButtonColorAndOpacity_Lambda([ShowZone, bZoneTab]() { return ShowZone() == bZoneTab ? FLinearColor(0.75f, 0.55f, 0.2f) : FLinearColor(0.2f, 0.18f, 0.15f); })
+			.ContentPadding(FMargin(10, 3))
+			.OnClicked_Lambda([Weak, bZoneTab]() { if (Weak.IsValid() && (Weak->ZoneTexture || !bZoneTab)) { Weak->bMapShowZone = bZoneTab; } return FReply::Handled(); })
+			[ SNew(STextBlock).Font(Font(12)).ColorAndOpacity(FLinearColor::White).Text(Label) ];
+	};
+
 	return SNew(SBorder)
 		.Visibility_Lambda([]() { return bMapOpen ? EVisibility::Visible : EVisibility::Collapsed; })
 		.BorderImage(Round(PanelFill, 10.f, PanelEdge, 2.f))
@@ -726,38 +835,50 @@ TSharedRef<SWidget> UPortalisHUDSubsystem::MakeMapWindow()
 			+ SVerticalBox::Slot().AutoHeight().Padding(6, 2, 6, 8)
 			[
 				SNew(SHorizontalBox)
-				+ SHorizontalBox::Slot().FillWidth(1.f)
-				[ SNew(STextBlock).Font(Font(16)).ColorAndOpacity(TextLight).Text(FText::Format(LOCTEXT("KarteTitel", "Vaelmar  ·  {0}"), Zone)) ]
+				+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center)
+				[ SNew(STextBlock).Font(Font(16)).ColorAndOpacity(TextLight).Text(FText::Format(LOCTEXT("KarteTitel", "Vaelmar  ·  {0}"), ZoneName)) ]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 6, 0)
+				[ SNew(SBox).Visibility(bHasZone ? EVisibility::Visible : EVisibility::Collapsed)[ TabButton(LOCTEXT("TabGebiet", "Gebiet"), true) ] ]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 14, 0)
+				[ TabButton(LOCTEXT("TabWelt", "Welt"), false) ]
 				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
 				[ SNew(STextBlock).Font(Font(11, false)).ColorAndOpacity(TextLight).Text(LOCTEXT("KarteHilfe", "M oder Esc: schließen")) ]
 			]
 			+ SVerticalBox::Slot().AutoHeight()
 			[
 				SNew(SBox)
-				.WidthOverride_Lambda([MapSize]() { return MapSize().X; })
-				.HeightOverride_Lambda([MapSize]() { return MapSize().Y; })
+				.WidthOverride_Lambda([WorldSize]() { return WorldSize().X; })
+				.HeightOverride_Lambda([WorldSize]() { return WorldSize().Y; })
 				[
 					SNew(SOverlay)
-					+ SOverlay::Slot()[ SNew(SImage).Image(MapBrush.Get()) ]
-					// Markierung: pulsierender Ring und Beschriftung
-					+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top)
-					.Padding(TAttribute<FMargin>::CreateLambda([MapSize, Here]() { const FVector2D S = MapSize(); return FMargin(S.X * Here.X - 11.f, S.Y * Here.Y - 11.f, 0, 0); }))
+					// --- Weltkarte ---
+					+ SOverlay::Slot()
 					[
-						SNew(SHorizontalBox)
-						+ SHorizontalBox::Slot().AutoWidth()
+						SNew(SOverlay)
+						.Visibility_Lambda([ShowZone]() { return ShowZone() ? EVisibility::Collapsed : EVisibility::Visible; })
+						+ SOverlay::Slot()[ SNew(SImage).Image(MapBrush.Get()) ]
+						+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top)
+						.Padding(TAttribute<FMargin>::CreateLambda([WorldSize, Here]() { const FVector2D S = WorldSize(); return FMargin(S.X * Here.X - 11.f, S.Y * Here.Y - 11.f, 0, 0); }))
+						[ Marker(LOCTEXT("DuBistHier", "Du bist hier")) ]
+					]
+					// --- Gebietskarte (quadratisch, mittig) ---
+					+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Fill)
+					[
+						SNew(SBox)
+						.Visibility_Lambda([ShowZone]() { return ShowZone() ? EVisibility::Visible : EVisibility::Collapsed; })
+						.WidthOverride_Lambda([ZoneSize]() { return ZoneSize().X; })
+						.HeightOverride_Lambda([ZoneSize]() { return ZoneSize().Y; })
 						[
-							SNew(SBox).WidthOverride(22.f).HeightOverride(22.f)
-							[
-								SNew(SBorder)
-								.BorderImage(Round(FLinearColor(1.f, 0.85f, 0.2f), 11.f, FLinearColor(0.1f, 0.05f, 0.f), 2.f))
-								.ColorAndOpacity_Lambda([]() { const float P = 0.6f + 0.4f * FMath::Sin(FPlatformTime::Seconds() * 5.0); return FLinearColor(1, 1, 1, P); })
-								.BorderBackgroundColor_Lambda([]() { const float P = 0.6f + 0.4f * FMath::Sin(FPlatformTime::Seconds() * 5.0); return FLinearColor(1, 1, 1, P); })
-							]
-						]
-						+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(6, 0, 0, 0)
-						[
-							SNew(SBorder).BorderImage(Round(PanelFill, 4.f, PanelEdge, 1.f)).Padding(FMargin(6, 2))
-							[ SNew(STextBlock).Font(Font(12)).ColorAndOpacity(FLinearColor(1.f, 0.9f, 0.5f)).Text(LOCTEXT("DuBistHier", "Du bist hier")) ]
+							SNew(SOverlay)
+							+ SOverlay::Slot()[ SNew(SImage).Image(ZoneBrush.IsValid() ? ZoneBrush.Get() : MapBrush.Get()) ]
+							+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top)
+							.Padding(TAttribute<FMargin>::CreateLambda([Weak, ZoneSize]()
+							{
+								const FVector2D S = ZoneSize();
+								const FVector2D M = Weak.IsValid() ? Weak->ZoneMarker() : FVector2D(0.5, 0.5);
+								return FMargin(S.X * M.X - 11.f, S.Y * M.Y - 11.f, 0, 0);
+							}))
+							[ Marker(LOCTEXT("Du", "Du")) ]
 						]
 					]
 				]

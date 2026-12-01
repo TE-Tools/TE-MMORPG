@@ -72,6 +72,9 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		{TEXT("23_monsterlager"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 		{TEXT("24_monsterkampf"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 		{TEXT("25_stufenaufstieg"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
+		{TEXT("26_karte_gebiet"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
+		{TEXT("27_torwahl"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
+		{TEXT("28_tor_frostkamm"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 	};
 	if (InWorld.GetMapName().Contains(TEXT("Glutkessel")))
 	{
@@ -92,6 +95,10 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 			{TEXT("GC_glutlinge"), FVector(48000, -3000, 800), FRotator(-8, 10, 0), false, 14.0f},
 			{TEXT("GD_glutrufer_kampf"), FVector(-420, 220, 190), FRotator::ZeroRotator, true, 14.0f},
 			{TEXT("GE_glutrufer_strahl"), FVector(-150, 480, 160), FRotator::ZeroRotator, true, 14.0f},
+			{TEXT("GF_herdstein_figuren"), FVector(-1000, -300, 450), FRotator(-10, 90, 0), false, 14.0f},
+			{TEXT("GG_obsidianhain"), FVector::ZeroVector, FRotator::ZeroRotator, false, 14.0f},
+			{TEXT("GH_dampfquellen"), FVector::ZeroVector, FRotator::ZeroRotator, false, 14.0f},
+			{TEXT("GI_lava"), FVector::ZeroVector, FRotator::ZeroRotator, false, 14.0f},
 		};
 	}
 	if (InWorld.GetMapName().Contains(TEXT("Frostkamm")))
@@ -207,7 +214,23 @@ void UPortalisTourSubsystem::BeginShot()
 			DN->SetTimeOfDay(Shot.Hours);
 		}
 	}
-	UPortalisHUDSubsystem::SetMapOpen(Shot.Name.StartsWith(TEXT("G8_")));
+	UPortalisHUDSubsystem::SetMapOpen(Shot.Name.StartsWith(TEXT("G8_")) || Shot.Name.StartsWith(TEXT("26_")));
+	if (Shot.Name.StartsWith(TEXT("27_")))
+	{
+		GEngine->Exec(World, TEXT("portalis.Ansprechen"));             // Elwine fragt nach dem Ziel
+	}
+	if (Shot.Name.StartsWith(TEXT("GG_")))
+	{
+		GEngine->Exec(World, TEXT("portalis.Teleport -505 225"));   // Obsidianhain
+	}
+	if (Shot.Name.StartsWith(TEXT("GH_")))
+	{
+		GEngine->Exec(World, TEXT("portalis.Teleport -180 -522"));  // Dampfquellen, Lager der Fremden
+	}
+	if (Shot.Name.StartsWith(TEXT("28_")))
+	{
+		GEngine->Exec(World, TEXT("portalis.TorTest Frostkamm"));      // Tor öffnen und wirklich hindurchgehen
+	}
 	if (Shot.Name.StartsWith(TEXT("G0_")) || Shot.Name.StartsWith(TEXT("G1_")))
 	{
 		GEngine->Exec(World, TEXT("portalis.Charakterwahl"));   // öffnen (G0) bzw. wieder schließen (G1)
@@ -284,7 +307,8 @@ void UPortalisTourSubsystem::BeginShot()
 		GEngine->Exec(World, TEXT("portalis.Oberflaeche 1"));
 		return;
 	}
-	if (Shot.Name.StartsWith(TEXT("12_")))
+	if (Shot.Name.StartsWith(TEXT("12_")) || Shot.Name.StartsWith(TEXT("GG_")) || Shot.Name.StartsWith(TEXT("GH_")) || Shot.Name.StartsWith(TEXT("GI_"))
+		|| Shot.Name.StartsWith(TEXT("26_")) || Shot.Name.StartsWith(TEXT("27_")) || Shot.Name.StartsWith(TEXT("28_")))
 	{
 		// MMO-Kamera wie im Spiel
 		APortalisMMOCamera::bSuspended = false;
@@ -415,6 +439,12 @@ bool UPortalisTourSubsystem::Tick(float DeltaSeconds)
 			GEngine->Exec(GetWorld(), TEXT("portalis.Funken 3"));
 			GEngine->Exec(GetWorld(), TEXT("portalis.Taste 4"));
 		}
+		if (Shots[ShotIndex].Name.StartsWith(TEXT("GI_")) && PhaseTime > PositionSeconds - 3.0 && !bShotActionDone)
+		{
+			// in den Lavasee stellen: Lava verbrennt (Leben sinkt, Warnung oben)
+			bShotActionDone = true;
+			GEngine->Exec(GetWorld(), TEXT("portalis.Teleport 470 420"));
+		}
 		if (Shots[ShotIndex].Name.StartsWith(TEXT("22_")) && PhaseTime > PositionSeconds - 0.45 && !bShotActionDone)
 		{
 			// Felsenhieb mitten in der Bewegung fotografieren
@@ -432,7 +462,7 @@ bool UPortalisTourSubsystem::Tick(float DeltaSeconds)
 		{
 			const FString File = FPaths::ProjectSavedDir() / TEXT("Rundgang/Screenshots") / (Shots[ShotIndex].Name + TEXT(".png"));
 			FScreenshotRequest::RequestScreenshot(File, Shots[ShotIndex].Name.StartsWith(TEXT("17_")) || Shots[ShotIndex].Name.StartsWith(TEXT("G8_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GA_")) || Shots[ShotIndex].Name.StartsWith(TEXT("G0_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GD_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GE_")) || Shots[ShotIndex].Name.StartsWith(TEXT("19_")) || Shots[ShotIndex].Name.StartsWith(TEXT("20_"))
-				|| Shots[ShotIndex].Name.StartsWith(TEXT("23_")) || Shots[ShotIndex].Name.StartsWith(TEXT("24_")) || Shots[ShotIndex].Name.StartsWith(TEXT("25_")), false);
+				|| Shots[ShotIndex].Name.StartsWith(TEXT("23_")) || Shots[ShotIndex].Name.StartsWith(TEXT("24_")) || Shots[ShotIndex].Name.StartsWith(TEXT("25_")) || Shots[ShotIndex].Name.StartsWith(TEXT("26_")) || Shots[ShotIndex].Name.StartsWith(TEXT("27_")) || Shots[ShotIndex].Name.StartsWith(TEXT("GI_")), false);
 			Report(FString::Printf(TEXT("Screenshot %s"), *File));
 			if (Shots[ShotIndex].Name.StartsWith(TEXT("18_")))
 			{

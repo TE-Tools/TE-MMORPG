@@ -28,6 +28,15 @@
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraSystem.h"
 #include "UObject/ConstructorHelpers.h"
+#include "EngineUtils.h"
+#include "Engine/GameViewportClient.h"
+#include "TimerManager.h"
+#include "Styling/CoreStyle.h"
+#include "Widgets/Input/SButton.h"
+#include "Widgets/Layout/SBorder.h"
+#include "Widgets/Layout/SBox.h"
+#include "Widgets/SBoxPanel.h"
+#include "Widgets/Text/STextBlock.h"
 
 #define LOCTEXT_NAMESPACE "PortalisPortal"
 
@@ -78,6 +87,52 @@ namespace
 				GConfig->Flush(false, GGameUserSettingsIni);
 				UGameplayStatics::OpenLevel(World, FName(*Args[0]));
 			}
+		}));
+
+	/** Testhilfe: Tor zu <Karte> bei der passenden Magierin öffnen und den Spieler nach 2 s hineinstellen – prüft den echten Durchgang. */
+	FAutoConsoleCommandWithWorldAndArgs CmdTorTest(TEXT("portalis.TorTest"), TEXT("Tor öffnen und hindurchgehen: portalis.TorTest Frostkamm"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+			APawn* Player = PC ? PC->GetPawn() : nullptr;
+			if (!Player || Args.Num() == 0)
+			{
+				return;
+			}
+			for (TActorIterator<APortalisPortalNpc> It(World); It; ++It)
+			{
+				const TArray<FPortalisPortalTarget>& T = It->GetTargets();
+				const int32 Index = T.IndexOfByPredicate([&](const FPortalisPortalTarget& X) { return X.Map.Equals(Args[0], ESearchCase::IgnoreCase); });
+				if (Index == INDEX_NONE || !It->OpenPortal(Index, Player))
+				{
+					continue;
+				}
+				TWeakObjectPtr<UWorld> WeakWorld = World;
+				TWeakObjectPtr<APawn> WeakPlayer = Player;
+				FTimerHandle H;
+				World->GetTimerManager().SetTimer(H, [WeakWorld, WeakPlayer]()
+				{
+					if (!WeakWorld.IsValid() || !WeakPlayer.IsValid()) { return; }
+					for (TActorIterator<APortalisPortal> P(WeakWorld.Get()); P; ++P)
+					{
+						const FVector Spot = P->GetActorLocation() + FVector(0, 0, 100.f);
+						UE_LOG(LogPortalis, Display, TEXT("[Portal] Test: Spieler geht hinein bei %s"), *Spot.ToCompactString());
+						if (UMoverComponent* Mover = WeakPlayer->FindComponentByClass<UMoverComponent>())
+						{
+							TSharedPtr<FTeleportEffect> E = MakeShared<FTeleportEffect>();
+							E->TargetLocation = Spot;
+							Mover->QueueInstantMovementEffect(E);
+						}
+						else
+						{
+							WeakPlayer->SetActorLocation(Spot);
+						}
+						break;
+					}
+				}, 2.f, false);
+				return;
+			}
+			UE_LOG(LogPortalis, Warning, TEXT("[Portal] Test: keine Magierin mit Ziel %s"), *Args[0]);
 		}));
 }
 
@@ -259,6 +314,8 @@ void APortalisPortalNpc::Setup(const FText& InName, const FText& InTitle, const 
 	LookClass = InLookClass;
 	bFireSkin = bInFireSkin;
 	Target = InTarget;
+	Targets.Reset();
+	Targets.Add(InTarget);
 }
 
 void APortalisPortalNpc::BeginPlay()
@@ -291,6 +348,7 @@ void APortalisPortalNpc::BeginPlay()
 
 void APortalisPortalNpc::EndPlay(const EEndPlayReason::Type Reason)
 {
+	HideChoice();
 	UPortalisUnitComponent::OnInteract.Remove(InteractHandle);
 	if (Look)
 	{
@@ -304,6 +362,12 @@ void APortalisPortalNpc::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	APlayerController* PC = GetWorld()->GetFirstPlayerController();
 	APawn* Player = PC ? PC->GetPawn() : nullptr;
+
+	// Zielauswahl schließen, wenn man weggeht
+	if (Choice.IsValid() && (!Player || FVector::Dist2D(Player->GetActorLocation(), GetActorLocation()) > 900.f))
+	{
+		HideChoice();
+	}
 
 	// Feuerhaut (Ezhari) auf die nachgeladene Figur legen
 	if (bFireSkin && Look && SkinChecks < 5)
@@ -371,6 +435,23 @@ void APortalisPortalNpc::OnInteract(UPortalisUnitComponent* Who, APawn* Player)
 		}
 		return;
 	}
+	if (Targets.Num() > 1)
+	{
+		ShowChoice();
+		return;
+	}
+	OpenPortal(0, Player);
+}
+
+bool APortalisPortalNpc::OpenPortal(int32 Index, APawn* Player)
+{
+	if (Portal.IsValid() || !Targets.IsValidIndex(Index))
+	{
+		return false;
+	}
+	HideChoice();
+	Target = Targets[Index];
+	UPortalisHUDSubsystem* Hud = GetWorld()->GetSubsystem<UPortalisHUDSubsystem>();
 	// Portal neben der Magierin, Fenster zeigt in ihre Blickrichtung
 	const FVector Fwd = GetActorForwardVector().GetSafeNormal2D();
 	const FVector Right = FVector::CrossProduct(FVector::UpVector, Fwd);
@@ -396,6 +477,82 @@ void APortalisPortalNpc::OnInteract(UPortalisUnitComponent* Who, APawn* Player)
 	if (Hud)
 	{
 		Hud->AddFloatingText(Unit, FText::Format(LOCTEXT("Offen", "Das Tor nach {0} ist offen – 30 Sekunden!"), Target.Name).ToString(), FLinearColor(1.f, 0.9f, 0.6f));
+	}
+	return Portal.IsValid();
+}
+
+void APortalisPortalNpc::ShowChoice()
+{
+	UGameViewportClient* Viewport = GetWorld()->GetGameViewport();
+	if (!Viewport || Choice.IsValid())
+	{
+		return;
+	}
+	const FLinearColor Gold(0.95f, 0.8f, 0.45f);
+	TWeakObjectPtr<APortalisPortalNpc> Weak(this);
+	TSharedRef<SVerticalBox> List = SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 4)
+		[
+			SNew(STextBlock).Text(NpcName).Font(FCoreStyle::GetDefaultFontStyle("Bold", 17)).ColorAndOpacity(Gold)
+		]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 12)
+		[
+			SNew(STextBlock).Text(LOCTEXT("Wohin", "Wohin soll das Tor führen?")).Font(FCoreStyle::GetDefaultFontStyle("Regular", 13)).ColorAndOpacity(FLinearColor(0.9f, 0.88f, 0.82f))
+		];
+	for (int32 i = 0; i < Targets.Num(); ++i)
+	{
+		const FPortalisPortalTarget& T = Targets[i];
+		List->AddSlot().AutoHeight().Padding(0, 3)
+		[
+			SNew(SButton)
+			.ButtonColorAndOpacity(FLinearColor(T.Rim.R * 0.45f, T.Rim.G * 0.45f, T.Rim.B * 0.45f, 1.f))
+			.ContentPadding(FMargin(14, 8))
+			.OnClicked_Lambda([Weak, i]()
+			{
+				if (Weak.IsValid())
+				{
+					APlayerController* PC = Weak->GetWorld()->GetFirstPlayerController();
+					Weak->OpenPortal(i, PC ? PC->GetPawn() : nullptr);
+				}
+				return FReply::Handled();
+			})
+			[
+				SNew(STextBlock).Text(FText::Format(LOCTEXT("TorNach", "Tor nach {0}"), T.Name)).Font(FCoreStyle::GetDefaultFontStyle("Bold", 14)).ColorAndOpacity(FLinearColor::White)
+			]
+		];
+	}
+	List->AddSlot().AutoHeight().Padding(0, 10, 0, 0)
+	[
+		SNew(SButton)
+		.ContentPadding(FMargin(14, 6))
+		.OnClicked_Lambda([Weak]() { if (Weak.IsValid()) { Weak->HideChoice(); } return FReply::Handled(); })
+		[
+			SNew(STextBlock).Text(LOCTEXT("Abbrechen", "Abbrechen")).Font(FCoreStyle::GetDefaultFontStyle("Regular", 12))
+		]
+	];
+	Choice = SNew(SBox).HAlign(HAlign_Left).VAlign(VAlign_Center).Padding(FMargin(60, 0, 0, 0))
+		[
+			SNew(SBox).WidthOverride(330.f)
+			[
+				SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(FLinearColor(0.03f, 0.025f, 0.02f, 0.9f)).Padding(18)
+				[
+					List
+				]
+			]
+		];
+	Viewport->AddViewportWidgetContent(Choice.ToSharedRef(), 50);
+	UE_LOG(LogPortalis, Display, TEXT("[Portal] %s fragt nach dem Ziel (%d Ziele)"), *NpcName.ToString(), Targets.Num());
+}
+
+void APortalisPortalNpc::HideChoice()
+{
+	if (Choice.IsValid())
+	{
+		if (UGameViewportClient* Viewport = GetWorld() ? GetWorld()->GetGameViewport() : nullptr)
+		{
+			Viewport->RemoveViewportWidgetContent(Choice.ToSharedRef());
+		}
+		Choice.Reset();
 	}
 }
 

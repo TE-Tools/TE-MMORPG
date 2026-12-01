@@ -75,7 +75,7 @@ void UPortalisZoneSpawnSubsystem::Camp(FName Type, const FVector2D& CenterMeters
 	UE_LOG(LogPortalis, Display, TEXT("[Gebiet] Lager %s × %d bei (%.0f, %.0f) m"), *Type.ToString(), Count, CenterMeters.X, CenterMeters.Y);
 }
 
-void UPortalisZoneSpawnSubsystem::PortalNpc(const FVector& Where, float Yaw, const FText& Name, const FText& Title, const TCHAR* LookClass, bool bFireSkin,
+APortalisPortalNpc* UPortalisZoneSpawnSubsystem::PortalNpc(const FVector& Where, float Yaw, const FText& Name, const FText& Title, const TCHAR* LookClass, bool bFireSkin,
 	const FString& DestMap, const FText& DestName, const FString& Image, const FLinearColor& Rim)
 {
 	const FTransform Xf(FRotator(0.f, Yaw, 0.f), Ground(Where) + FVector(0, 0, 92.f));
@@ -92,7 +92,9 @@ void UPortalisZoneSpawnSubsystem::PortalNpc(const FVector& Where, float Yaw, con
 		N->Setup(Name, Title, LookClass, bFireSkin, T);
 		N->FinishSpawning(Xf);
 		UE_LOG(LogPortalis, Display, TEXT("[Gebiet] Portalmagierin %s bei %s"), *Name.ToString(), *Xf.GetLocation().ToCompactString());
+		return N;
 	}
+	return nullptr;
 }
 
 void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
@@ -103,11 +105,25 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 
 	if (Map.EndsWith(TEXT("Falkenrast")))
 	{
-		// Magistra Elwine Sternhold (Orden der Sternwacht) öffnet das Tor nach Asharra
-		PortalNpc(Start + FVector(-150.f, -520.f, 0.f), 90.f,
+		// Magistra Elwine Sternhold (Orden der Sternwacht) öffnet Tore in alle drei anderen Welten – beim Ansprechen fragt sie, wohin
+		if (APortalisPortalNpc* Elwine = PortalNpc(Start + FVector(-150.f, -520.f, 0.f), 90.f,
 			LOCTEXT("Elwine", "Magistra Elwine Sternhold"), LOCTEXT("ElwineTitel", "Orden der Sternwacht"),
 			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), false,
-			TEXT("Glutkessel"), LOCTEXT("Asharra", "Asharra"), TEXT("glutkessel"), FLinearColor(1.f, 0.42f, 0.08f));
+			TEXT("Glutkessel"), LOCTEXT("Asharra", "Asharra"), TEXT("glutkessel"), FLinearColor(1.f, 0.42f, 0.08f)))
+		{
+			FPortalisPortalTarget Frost;
+			Frost.Map = TEXT("Frostkamm");
+			Frost.Name = LOCTEXT("Velmhir", "Velmhir");
+			Frost.Image = TEXT("frostkamm");
+			Frost.Rim = FLinearColor(0.55f, 0.82f, 1.f);
+			Elwine->AddTarget(Frost);
+			FPortalisPortalTarget Natur;
+			Natur.Map = TEXT("Gruenschleier");
+			Natur.Name = LOCTEXT("Lethwyn", "Lethwyn");
+			Natur.Image = TEXT("gruenschleier");
+			Natur.Rim = FLinearColor(0.5f, 0.95f, 0.45f);
+			Elwine->AddTarget(Natur);
+		}
 	}
 	else if (Map.EndsWith(TEXT("Glutkessel")))
 	{
@@ -116,6 +132,19 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			LOCTEXT("Zahra", "Zahra Glutkreis"), LOCTEXT("ZahraTitel", "Kreismagierin am Lavablick"),
 			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Quinn.BP_Quinn_C"), true,
 			TEXT("Falkenrast"), LOCTEXT("Falkenrast", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.95f, 0.78f, 0.35f));
+		// Figuren aus content-data/npcs (Zone asharra/glutkessel) – Ezhari mit Aschehaut, Haldis ist Händlerin aus Aldren
+		{
+			const TCHAR* Quinn = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Quinn.BP_Quinn_C");
+			const TCHAR* Twinblast = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C");
+			UWorld* W = GetWorld();
+			APortalisNpc::SpawnAt(W, TEXT("herdmutter-sarekh"), FVector2D(0.f, 8.5f), -90.f, Quinn, EPortalisNpcSkin::Ezhari);        // am Herdstein
+			APortalisNpc::SpawnAt(W, TEXT("bakhar-kesselglut"), FVector2D(-9.f, -3.f), -60.f, Twinblast, EPortalisNpcSkin::Ezhari);   // Herdkoch neben dem Herdstein
+			APortalisNpc::SpawnAt(W, TEXT("kesh-funkenschlag"), FVector2D(24.f, 12.f), 200.f, Twinblast, EPortalisNpcSkin::Ezhari);   // Schmied
+			APortalisNpc::SpawnAt(W, TEXT("ishka-russwind"), FVector2D(555.f, -60.f), 160.f, Quinn, EPortalisNpcSkin::Ezhari);        // Schlackenfelder
+			APortalisNpc::SpawnAt(W, TEXT("tavor-obsidianbrecher"), FVector2D(415.f, -455.f), 130.f, Twinblast, EPortalisNpcSkin::Ezhari); // Obsidianbruch
+			APortalisNpc::SpawnAt(W, TEXT("mirun-aschenstimme"), FVector2D(330.f, 380.f), 30.f, Twinblast, EPortalisNpcSkin::Ezhari); // Ufer der Ahnen
+			APortalisNpc::SpawnAt(W, TEXT("haldis-wegemann"), FVector2D(-200.f, -540.f), 90.f, TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), EPortalisNpcSkin::Normal);     // Lager der Fremden an den Dampfquellen
+		}
 		if (bMonsters)
 		{
 			// Questorte aus docs/design/STARTGEBIETE.md (Meter, Mitte = Asharra)
