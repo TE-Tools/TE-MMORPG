@@ -99,7 +99,19 @@ try:
         "Dunkel", "Portal", "Quellwasser", "Tuch")}
     count = {"teile": 0}
 
-    def part(mesh, mat, loc_m, rot=(0, 0, 0), scale=(1, 1, 1), label="Teil", collide=True):
+    # Instanz-Gruppen (Bildrate: vorher ~19 000 Einzelteile → 42 FPS): gleiche Modelle + Material werden gesammelt und am Ende
+    # als je EINE Gruppe angelegt (WB.spawn_instanced_parts). Nur Teile mit Markierung (Bett, Kletterranke) bleiben einzeln (keep=True).
+    groups = {}
+
+    def part(mesh, mat, loc_m, rot=(0, 0, 0), scale=(1, 1, 1), label="Teil", collide=True, keep=False):
+        if not keep and mesh:
+            small = max(abs(v) for v in scale) < 2.0
+            cull = (4500.0 if not collide else 7000.0) if small else 0.0
+            key = (mesh.get_path_name(), mat.get_path_name() if mat else "", collide, cull)
+            groups.setdefault(key, []).append(unreal.Transform(unreal.Vector(loc_m[0] * 100, loc_m[1] * 100, loc_m[2] * 100),
+                                                               unreal.Rotator(pitch=rot[0], yaw=rot[1], roll=rot[2]), unreal.Vector(*scale)))
+            count["teile"] += 1
+            return None
         a = actor_sub.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(loc_m[0] * 100, loc_m[1] * 100, loc_m[2] * 100),
                                              unreal.Rotator(pitch=rot[0], yaw=rot[1], roll=rot[2]))
         a.set_actor_label(label)
@@ -365,7 +377,7 @@ try:
         for side in (-1, 1):
             bx, by, bz = inner(math.pi + side * 0.5, 9.3)
             byaw = math.degrees(door_a + math.pi + side * 0.5)
-            bed = part(CUBE, M["Moosholz"], (bx, by, bz + 0.25), (0, byaw, 0), (1.1, 2.1, 0.5), f"{label}_Bett{side}")
+            bed = part(CUBE, M["Moosholz"], (bx, by, bz + 0.25), (0, byaw, 0), (1.1, 2.1, 0.5), f"{label}_Bett{side}", keep=True)
             bed.set_editor_property("tags", [unreal.Name("Bett")])
             part(CUBE, M["Tuch"], (bx, by, bz + 0.56), (0, byaw, 0), (0.95, 1.9, 0.14), f"{label}_Bettdecke{side}", collide=False)
             px, py, pz = inner(math.pi + side * 0.25, 10.4)
@@ -504,7 +516,7 @@ try:
             vx, vy = cx + math.cos(vine) * VINE_R, cy + math.sin(vine) * VINE_R
             vz = H(vx, vy) - 0.3
             ln = pz - vz
-            rk = part(CYL, M["Laub"], (vx, vy, vz + ln / 2), (0, math.degrees(vine) + 180.0, 0), (0.4, 0.4, ln), f"Kronenbaum{i}_Kletterranke{lv}")
+            rk = part(CYL, M["Laub"], (vx, vy, vz + ln / 2), (0, math.degrees(vine) + 180.0, 0), (0.4, 0.4, ln), f"Kronenbaum{i}_Kletterranke{lv}", keep=True)
             rk.set_editor_property("tags", [unreal.Name("Kletterranke")])
             for k in range(2):
                 part(CYL, M["Weidenrinde"], (vx + (0.2 if k else -0.2) * math.sin(vine), vy - (0.2 if k else -0.2) * math.cos(vine), vz + ln / 2),
@@ -632,7 +644,7 @@ try:
         # Kletterranke von unten an die Plattformkante (Tag „Kletterranke“)
         vx, vy = sx + math.cos(face) * (SMALL_PLAT + 0.7), sy + math.sin(face) * (SMALL_PLAT + 0.7)
         vz = H(vx, vy) - 0.3
-        rk = part(CYL, M["Laub"], (vx, vy, (vz + pz) / 2), (0, math.degrees(face) + 180.0, 0), (0.4, 0.4, pz - vz), f"{lb}_Kletterranke")
+        rk = part(CYL, M["Laub"], (vx, vy, (vz + pz) / 2), (0, math.degrees(face) + 180.0, 0), (0.4, 0.4, pz - vz), f"{lb}_Kletterranke", keep=True)
         rk.set_editor_property("tags", [unreal.Name("Kletterranke")])
         vine_strand(vx, vy, vz, pz, face, f"{lb}_Rankenblatt")
         beam((sx + math.cos(face) * (SMALL_PLAT - 0.6), sy + math.sin(face) * (SMALL_PLAT - 0.6), pz - 0.15),
@@ -945,6 +957,15 @@ try:
     light((gx, gy - 4, zg + 4), (140, 255, 150), 2500.0, 1800.0, "Pforte_Licht")
     log(f"Questorte: Lichtung, Wasserfall-Gang, Moor, Pilzhain, Händlerlichtung, Verwurzelte Pforte; insgesamt {count['teile']} Teile")
     log("Höhen (m): " + ", ".join(f"({x}, {y}) {H(x, y):.1f}" for x, y in ((0, 0), (0, -30), (-500, 0), (300, 380), (550, -500), (-400, -600), (-600, 575), (800, 100))))
+
+    # Instanz-Gruppen anlegen
+    n_inst = 0
+    for gi, ((mesh_path, mat_path, collide, cull), tfs) in enumerate(sorted(groups.items(), key=lambda kv: -len(kv[1]))):
+        name = mesh_path.split(".")[-1] + ("_" + mat_path.split(".")[-1] if mat_path else "")
+        WB.spawn_instanced_parts(mesh_path, mat_path, tfs, collide, collide and cull == 0.0, f"Gruppe{gi}_{name}", cull)
+        n_inst += len(tfs)
+    log(f"Instanz-Gruppen: {len(groups)} Gruppen mit {n_inst} Teilen (statt einzelner Objekte)")
+    groups.clear()   # die vielen Transform-Objekte nicht bis zum Beenden halten (Python stürzte sonst beim Aufräumen ab)
 
     # Startpunkt: auf dem Platz von Lethwyn an der Quelle, Blick nach Norden zu den Kronenbäumen
     z = H(0, -30) * 100

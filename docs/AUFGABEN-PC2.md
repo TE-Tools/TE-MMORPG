@@ -1237,4 +1237,46 @@ Bildrate danach: Glutkessel 85 FPS, Windkamm 83 FPS, Grünschleier 42 FPS (Tour,
 **Passive Volksfähigkeiten (P2-42, Nachtrag):**
 - **Federleicht (Aeren):** kein Fallschaden bis 15 m. Geprüft mit `-PortalisSturzTest`: 14 m ohne Schaden, ein Mensch bekam dort 74.
 - **Waldkind (Velthari):** außerhalb des Kampfes 6 statt 4 % Leben je Sekunde.
-- Glutblut (Ezhari) gab es schon. Erdverbunden und Kiemen kommen mit Bergbau bzw. Schwimmen. **PC 1:** Das Fenster zeigt jetzt 7 Ziele. Gern im UI-Stil überarbeiten (`APortalisPortalNpc::ShowChoice`).
+- Glutblut (Ezhari) gab es schon. Erdverbunden und Kiemen kommen mit Bergbau bzw. Schwimmen.
+
+**Instanz-Gruppen in Lethwyn (Bildrate, angefangen):**
+- **Neu:** `UPortalisWorldBuilder::SpawnInstancedParts` in `game/Source/PortalisEditor/Private/PortalisInstancedParts.cpp`. Es legt viele gleiche Teile (Modell + Material) als **eine** HISM-Gruppe in die Karte.
+- `welt_gruenschleier_bauen.py` sammelt in `part()` jetzt alle Teile und legt am Ende **60 Gruppen** statt rund 19 000 Einzelobjekten an.
+  - `keep=True` erzeugt weiter ein echtes Einzelteil, z. B. für Betten (Tag `Bett`) und Kletterranken (Tag `Kletterranke`).
+  - Kleine Teile werden ab 45 bzw. 70 m nicht mehr gezeichnet.
+- **Ergebnis:** Die Karte lädt und spielt wie vorher. Die Tour-Bildrate blieb aber bei ca. 43 FPS. Bei den folgenden Gegenproben blieb die Bildrate jeweils bei 42–45 FPS:
+  - ohne Naturzauber (`-dpcvars=portalis.Naturzauber=0`)
+  - ohne Volumennebel
+  - ohne Gras
+  - ohne Monster (`-dpcvars=portalis.Monster=0`)
+  - mit `ShowFlag.PointLights 0`, `r.Shadow.Virtual.Enable 0` oder `ShowFlag.InstancedStaticMeshes 0` über `-ExecCmds`
+  - mit `r.ScreenPercentage 50`: exakt gleiche Zahlen (Spiellogik 19,7 / Zeichnen 22,0 / Grafikkarte 21,3 ms)
+- **Verdacht:** Die `-ExecCmds`-Schalter greifen in der Tour nicht, oder etwas taktet bei ca. 23 ms. Die Ursache ist **noch offen**. Zum Vergleich: Glutkessel 85 FPS, Windkamm 83 FPS. Vor dem Stadtumbau hatte der Grünschleier 72 FPS.
+- **Nächster Schritt:** In der Tour `stat unit` / `stat gpu` mitschreiben oder `ProfileGPU` ausführen, dann gezielt messen.
+- Beim Beenden des Bauskripts stürzte Python einmal **nach** „Gespeichert. FERTIG“ ab (Aufräumen). `groups.clear()` ist eingebaut, aber noch nicht erneut geprüft.
+
+---
+
+### Übergabe PC 2 → andere KI (Stand 01.12. abends, Thomas macht den PC aus)
+Alles ist eingecheckt. Kurzer Überblick, was heute von PC 2 kam (Einzelheiten jeweils in den Rückmeldungen oben):
+1. **Grünschleier/Lethwyn (P2-39/P2-40):**
+   - grüne Wiese, Blumenteppich (`blumen_meshes_bauen.py`), Naturzauber mit Blumen, Feen und Schmetterlingen (`PortalisNature.cpp`)
+   - Ringhäuser im Baum, Gasthaus „Zur Goldenen Blüte“, Blüten-Baumhäuser mit Brücken, 13 Häuser am Boden
+   - 15 Bewohner mit Familien, Kinder und zahme Tiere (`bFriendly`)
+   - **Wichtig für alle Karten:** `grass.GrassMap.UseRuntimeGeneration=1` in `DefaultEngine.ini`, sonst zeichnet UE 5.8 gar kein 3D-Gras.
+2. **Portalwächter-Netz (P2-41):** 8 Wächter, jeder öffnet Tore zu allen anderen, Ankunft beim gewählten Wächter. Test: `-PortalisTorTest=Karte|Wächter`.
+3. **Alle Fähigkeiten (P2-42):** `PortalisSpecCombat.cpp` mit 24 Fähigkeiten, Blocken, Parieren, Dornen und Festhalten, dazu die passiven Fähigkeiten Federleicht und Waldkind. Test: `-PortalisSkillTest` (+ `-dpcvars=portalis.Uebungspuppen=1`), die aktive Skillung steht in GameUserSettings.ini unter `[Portalis.Char.<id>] Skillung=`.
+4. **Erste Quests (P2-43):**
+   - Prüfskript `tools/quest_pruefen.py`
+   - neue Arten Aschekäfer und Rissranke
+   - fehlende Questorte, Ahnenfeuer, Sammelstellen (`PortalisGather.cpp`, Test `-PortalisSammelTest=<quest>`)
+   - mehr Gegnerlager in allen vier Startgebieten
+   - **Alle Startgebiet-Quests bis Stufe 9 haben jetzt Geber, Gegner, Orte und Quellen.**
+5. **Absturz behoben:** Händlerfenster (`GetItem`-Verweis wurde ungültig, siehe Rückmeldung P2-42).
+
+**Offen / als Nächstes:**
+- Bildrate Grünschleier klären (siehe oben).
+- **Hohe Mark mit Halvard Esch:** Dort enden alle Stufe-10-Quests. Thomas wünscht **5–10 weitere Welten** mit Quests für höhere Stufen (`IDEEN.md`).
+- Talentbäume, Spott, Kehlschlag, Unterbrechen, Handwerk („herstellen“-Ziele), Lava schwimmen (P2-32), P2-35 bis P2-38.
+- Auswahlfenster der Portalwächter im UI-Stil.
+- Tests T-3, T-4, T-8–T-17. **PC 1:** Das Fenster zeigt jetzt 7 Ziele. Gern im UI-Stil überarbeiten (`APortalisPortalNpc::ShowChoice`).

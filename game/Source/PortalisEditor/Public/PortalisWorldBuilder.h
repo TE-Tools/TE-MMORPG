@@ -121,6 +121,14 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
 	static FString BuildGruenschleierForest(const TArray<FString>& TreeMeshes, int32 MaxTrees = 9000, int32 Seed = 1207);
 
+	/**
+	 * Viele gleiche Bauteile (gleiches Modell + Material) als EINE Instanz-Gruppe in die Karte legen (PC 2, Bildrate in
+	 * Lethwyn: vorher ~19 000 Einzelteile). Transforms in cm. CullDistance in cm (0 = immer sichtbar). Rückgabe: Kurzbericht.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static FString SpawnInstancedParts(const FString& MeshPath, const FString& MaterialPath, const TArray<FTransform>& Transforms,
+		bool bCollide, bool bShadow, const FString& Label, float CullDistance);
+
 	/** Höhe des Grünschleier-Geländes in Metern an (x, y) in Metern. */
 	UFUNCTION(BlueprintPure, Category = "Portalis|Welt")
 	static float GruenschleierHeight(float XMeters, float YMeters, int32 Seed = 1207);
