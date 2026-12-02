@@ -81,6 +81,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-34 | **Grünschleier: Treppen begehbar, natürlicher, Ranken zum Klettern, richtige Baumhäuser** (Thomas, 01.12.) | **übernimmt PC 1** (Thomas: „mach du die Häuser und die Baumgegend fertig, PC 2 hat genug eigenes“) |
 | P2-39 | **Baumhäuser IN den Baum: ein Ringhaus um den Stamm je Ebene, Eingang dort, wo Treppe bzw. Ranke ankommt** (Thomas, 01.12.) | fertig – PC2 (siehe Rückmeldung „Lethwyn lebt“) |
 | P2-40 | **Lebendige Elfen-Waldstadt Lethwyn:** Bewohner laufen umher, Kinder spielen, friedliche Tiere, große Halle als Ruhepunkt in der Mitte, kleine Häuser drumherum, Betten (Thomas, 01.12.) | erste Stufe fertig – PC2 (siehe Rückmeldung „Lethwyn lebt“) |
+| P2-44 | **Dungeon „Die Zollfeste“** (Hohe Mark, St. 14; `content-data/dungeons/zollfeste.json`) – Thomas 02.12.: „morgen dann Dungeon als erstes“. Eingang steht schon bei (600, −640) m | offen – **als Erstes am 03.12.** |
 | P2-41 | **Portalwächter in jedem Gebiet**, die Tore **überall hin** öffnen (Thomas, 01.12.: „in jedem Gebiet Portalwächter, die Portale überall hin aufmachen können“) | fertig – PC2 (siehe Rückmeldung „Portalwächter-Netz“) |
 | P2-42 | **Alle Fähigkeiten aller Skillungen fertig** (Thomas, 01.12.: „dass alle Skills für Chars fertig sind“) – Abgleich mit T-15 (Heiler von PC 1) | fertig – PC2 (siehe Rückmeldung „Alle Fähigkeiten“) |
 | P2-43 | **Viele Gegner, Welt und erste Quests spielbar** in allen Startgebieten (Thomas, 01.12.) | offen – **als Nächstes** |
