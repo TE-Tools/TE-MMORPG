@@ -91,6 +91,7 @@ private:
 	double ActionUntil = 0.0;
 	double LastHurtTime = -100.0;
 	FVector RoamGoal = FVector::ZeroVector;
+	bool bSleeping = false;   // weit weg vom Spieler: Animation und Bewegung ruhen (Bildrate)
 	UAnimSequenceBase* CurrentLoop = nullptr;
 
 	UPROPERTY(Transient)

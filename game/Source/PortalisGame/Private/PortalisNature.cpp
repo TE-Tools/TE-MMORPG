@@ -19,8 +19,8 @@ namespace
 	TAutoConsoleVariable<bool> CVarNature(TEXT("portalis.Naturzauber"), true,
 		TEXT("Blumenwiesen, Schmetterlinge und Feen im Grünschleier (Thomas 01.12.)"));
 
-	constexpr int32 NumButterflies = 60;
-	constexpr int32 NumFairies = 24;
+	constexpr int32 NumButterflies = 36;   // Bildrate (02.12.): vorher 60
+	constexpr int32 NumFairies = 16;        // vorher 24
 	constexpr int32 WingsPerFlyer = 4;
 	constexpr float ButterflyFar = 4500.f;   // weiter weg → taucht woanders neu auf
 	constexpr float FairyFar = 4000.f;

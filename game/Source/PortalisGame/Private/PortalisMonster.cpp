@@ -812,6 +812,23 @@ void APortalisMonster::Tick(float DeltaSeconds)
 			PlayerUnit->ApplyMeleeDamage(FMath::FRandRange(Type->DamageMin, Type->DamageMax), Unit);   // Blocken/Parieren/Dornen (P2-42)
 		}
 	}
+	// Bildrate (Thomas 02.12.): weit weg (> 90 m) und nicht im Kampf → ruhen: keine Animation, kein Umherlaufen
+	const bool bFar = PlayerDist > 9000.f && (State == EState::Wait || State == EState::Roam);
+	if (bFar != bSleeping)
+	{
+		bSleeping = bFar;
+		Driver->SetComponentTickEnabled(!bFar);
+		if (Look)
+		{
+			TArray<USkeletalMeshComponent*> Meshes;
+			Look->GetComponents(Meshes);
+			for (USkeletalMeshComponent* M : Meshes) { M->SetComponentTickEnabled(!bFar); }
+		}
+	}
+	if (bFar)
+	{
+		return;
+	}
 	if (Unit->IsStunned() || Now < ActionUntil)
 	{
 		return;
