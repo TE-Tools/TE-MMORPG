@@ -305,7 +305,7 @@ try:
         gi.set_editor_property("name", "Wiese")
         gi.set_editor_property("grass_type", grass_type)
         gout.set_editor_property("grass_types", [gi])
-        if SET == "natur":
+        if False:   # (01.12.) Gras auch auf Schicht 2 – seit 02.12. aus: Schicht 2 = Stadtboden ohne Gras-/Blumenteppich
             # Grünschleier: Gras und Blumen auch auf der zweiten Schicht (früher Erde, jetzt ebenfalls Wiese)
             sample2 = expr(unreal.MaterialExpressionLandscapeLayerSample, 200, 1550)
             sample2.set_editor_property("parameter_name", list(layer_tex)[1])

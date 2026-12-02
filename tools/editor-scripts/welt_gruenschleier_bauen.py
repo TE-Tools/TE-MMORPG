@@ -212,7 +212,7 @@ try:
     def adiff(x, y):
         return abs((x - y + math.pi) % (2 * math.pi) - math.pi)
 
-    def house(x, y, z, face, two, label):
+    def house(x, y, z, face, two, label, lamp=True):
         """Begehbares rundes Holzhaus (Vorbild 3; Thomas 01.12.: „größer, man soll rein können“):
         Wand aus 16 Bohlen mit Türöffnung und drei offenen Fenstern, Fachwerk, Schindeldach mit Spitze,
         innen Dielenboden, Tisch, Bett, Bank, Fass und eine Lampe. Ø 8 m, Wandhöhe 3,6 m."""
@@ -292,7 +292,8 @@ try:
         bx, by = at(face + 1.6, R - 0.9)
         prop("SM_Wooden_Barrel_uc2ichvqx_lod3", (bx, by, z), rnd.uniform(0, 360), 1.0, f"{label}_Fass")
         part(SPHERE, M["Pilzlicht"], (x, y, z + WH - 0.6), (0, 0, 0), (0.5, 0.5, 0.6), f"{label}_Lampe")
-        light((x, y, z + WH - 0.9), (255, 205, 140), 2500.0, 700.0, f"{label}_Licht")
+        if lamp:   # Stadthäuser: nur jedes zweite mit echtem Licht (Bildrate)
+            light((x, y, z + WH - 0.9), (255, 205, 140), 2500.0, 700.0, f"{label}_Licht")
         top = z + WH
         if two:
             # Obergeschoss als Turm (von außen), unten ein breites Ringdach
@@ -896,6 +897,75 @@ try:
     for i, (hx, hy, face) in enumerate(homes):
         yard(hx, hy, face, f"Bodenhaus{i}_Hof")
     log(f"{extra} weitere Häuser (Ringe bei 86 und 150 m), Höfe mit Zaun, Fässern, Kisten, Holz und Wäscheleinen")
+
+    # ---------------------------------------------------------------------------------
+    # Richtige Stadt (Thomas 02.12.: „mehr Häuser in der Stadt, wie eine richtige Stadt“): Häuser dicht an den Straßen.
+    # Straßen wie im Gelände (PortalisGruenschleier.cpp): Ringe bei 47 und 76 m, 8 Gassen (alle 45°) von 8 bis 88 m, bei 90° nur bis 45 m.
+    # ---------------------------------------------------------------------------------
+    def street_dist(x, y):
+        r0 = math.hypot(x, y)
+        d = min(abs(r0 - 47.0), abs(r0 - 76.0))
+        if 8.0 < r0 < 88.0:
+            for k in range(8):
+                a = math.radians(k * 45.0)
+                if k == 2 and r0 > 45.0:
+                    continue
+                if x * math.cos(a) + y * math.sin(a) > 0:
+                    d = min(d, abs(-x * math.sin(a) + y * math.cos(a)))
+        return d
+
+    # Werkstätten, Kräuterbeete, Quelle, Spielplatz und Markt freihalten
+    occupied += [(math.cos(math.radians(30 + i * 60)) * 32, math.sin(math.radians(30 + i * 60)) * 32, 6.0) for i in range(6)]
+    occupied += [(0.0, 0.0, 12.0), (14.0, 1.0, 6.0), (0.0, -30.0, 5.0), (14.0, -14.0, 5.0)]
+    occupied += [(math.cos(math.radians(a)) * 23, math.sin(math.radians(a)) * 23, 4.5) for a in (140, 175, 205, 235)]
+    town = 0
+    cands = []
+    for k in range(8):
+        a = math.radians(k * 45.0)
+        ax, ay = math.cos(a), math.sin(a)
+        px, py = -ay, ax
+        dmax = 44.0 if k == 2 else 86.0
+        d = 14.0
+        while d <= dmax:
+            for side in (-1, 1):
+                cands.append((ax * d + px * side * 7.6, ay * d + py * side * 7.6, math.atan2(-py * side, -px * side)))
+            d += 10.5
+    for rr in (39.0, 55.0, 68.5, 84.5):   # beidseits der Ringstraßen, Tür zur Straße
+        ring_street = 47.0 if rr < 60 else 76.0
+        n = int(2 * math.pi * rr / 10.5)
+        for k in range(n):
+            a = 2 * math.pi * k / n + 0.13
+            x, y = math.cos(a) * rr, math.sin(a) * rr
+            face = a if rr < ring_street else a + math.pi
+            cands.append((x, y, face))
+    for (hx, hy, face) in cands:
+        r0 = math.hypot(hx, hy)
+        if r0 > 92 or street_dist(hx, hy) < 5.2 or not free(hx, hy, 4.6) or abs(H(hx + 3, hy) - H(hx - 3, hy)) > 1.5:
+            continue
+        idx = ground + extra + town
+        house(hx, hy, H(hx, hy) - 0.05, face, town % 4 == 1, f"Stadthaus{idx}", lamp=(town % 2 == 0))
+        if town % 3 == 0:
+            spot(hx + math.cos(face + math.pi / 2) * 2.2, hy + math.sin(face + math.pi / 2) * 2.2, H(hx, hy), f"Haus_{idx}")
+        # vor der Tür: Bank oder Fass, Blumenkübel
+        dx, dy = hx + math.cos(face) * 5.6, hy + math.sin(face) * 5.6
+        if town % 2:
+            prop("SM_Wooden_Barrel_uc2ichvqx_lod3", (dx + math.cos(face + 1.2) * 1.6, dy + math.sin(face + 1.2) * 1.6, H(dx, dy)), rnd.uniform(0, 360), 0.9, f"Stadthaus{idx}_Fass")
+        part(CYL, M["Moosholz"], (dx + math.cos(face - 1.2) * 1.6, dy + math.sin(face - 1.2) * 1.6, H(dx, dy) + 0.3), (0, 0, 0), (0.6, 0.6, 0.6), f"Stadthaus{idx}_Kuebel")
+        blume(dx + math.cos(face - 1.2) * 1.6, dy + math.sin(face - 1.2) * 1.6, H(dx, dy) + 0.6, 0.8, f"Stadthaus{idx}_Kuebelblume")
+        occupied.append((hx, hy, 4.8))
+        town += 1
+        stats["haeuser"] += 1
+    # Straßenlaternen an den Ringstraßen
+    for rr in (47.0, 76.0):
+        n = int(2 * math.pi * rr / 14.0)
+        for k in range(n):
+            a = 2 * math.pi * k / n
+            x, y = math.cos(a) * (rr + 2.6), math.sin(a) * (rr + 2.6)
+            if not free(x, y, 1.0) or street_dist(x, y) < 2.0:
+                continue
+            part(CYL, M["Weidenrinde"], (x, y, H(x, y) + 1.4), (0, 0, 0), (0.12, 0.12, 2.8), "Strasse_Laternenpfahl")
+            part(SPHERE, M["Pilzlicht"], (x, y, H(x, y) + 2.95), (0, 0, 0), (0.4, 0.4, 0.5), "Strasse_Laterne", collide=False)
+    log(f"Stadt: {town} Stadthäuser an den Straßen (Ringe 47/76 m, 8 Gassen), Straßenlaternen")
 
     # Markt auf dem Platz: vier Stände mit Tuchdach und Waren
     for k, adeg in enumerate((140, 175, 205, 235)):   # Westseite des Platzes (Osten: Lisan und Spielplatz)

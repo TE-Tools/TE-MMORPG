@@ -277,6 +277,31 @@ FString UPortalisWorldBuilder::BuildGruenschleierTerrain(const FPortalisTerrainS
 				Mud = FMath::Clamp(Mud + 0.3f * Fbm(P.X / 20.f, P.Y / 20.f, 2, S.Seed + 40) - 0.1f, 0.f, 1.f) * (1.f - Rock);
 				// Nur noch die Wege; Stadtplatz und Lichtung sind Wiese (Thomas 01.12.: „alles grüne Wiese“)
 				float Path = 1.f - Smooth(2.2f, 4.2f, RoadDist(P));
+				// Stadt Lethwyn (Thomas 02.12.: „wie eine richtige Stadt, wo Häuser stehen keine Blumen“):
+				// Stadtboden (r < 112 m) = Schicht „Erde“ (sieht grün aus, aber ohne Gras-/Blumenteppich), dazu Straßen:
+				// Ringe bei 47 und 76 m, 8 Gassen zur Mitte bis 88 m (bei 90° nur bis vor das Gasthaus). Gleiche Formel in welt_gruenschleier_bauen.py.
+				{
+					const float R0 = P.Size();
+					Mud = FMath::Max(Mud, 1.f - Smooth(108.f, 120.f, R0));
+					float Street = FMath::Min(FMath::Abs(R0 - 47.f), FMath::Abs(R0 - 76.f));
+					if (R0 > 8.f && R0 < 88.f)
+					{
+						for (int32 k = 0; k < 8; ++k)
+						{
+							const float A = FMath::DegreesToRadians(k * 45.f);
+							if (k == 2 && R0 > 45.f) { continue; }   // Gasthaus
+							const float Along = P.X * FMath::Cos(A) + P.Y * FMath::Sin(A);
+							if (Along > 0.f)
+							{
+								Street = FMath::Min(Street, FMath::Abs(-P.X * FMath::Sin(A) + P.Y * FMath::Cos(A)));
+							}
+						}
+					}
+					if (R0 < 112.f)
+					{
+						Path = FMath::Max(Path, 1.f - Smooth(1.8f, 3.0f, Street));
+					}
+				}
 				Path *= (1.f - Rock);
 				Mud *= (1.f - Path);
 				const float Leaves = FMath::Max(0.f, 1.f - Rock - Mud - Path);

@@ -259,10 +259,13 @@ void UPortalisNatureSubsystem::BuildMeadows(UWorld& World)
 	MeadowCenters.Reset();
 	const FBox Inner = Bounds.ExpandBy(FVector(-Bounds.GetExtent().X * 0.06f, -Bounds.GetExtent().Y * 0.06f, 0));
 
+	// Stadt Lethwyn (Mitte 0,0, Radius 120 m): dort keine Wildblumen, nur Gärten und Blumenkästen (Thomas 02.12.)
+	const bool bTownMap = World.GetMapName().Contains(TEXT("Gruenschleier"));
+	auto InTown = [bTownMap](float X, float Y) { return bTownMap && FMath::Sqrt(X * X + Y * Y) < 12000.f; };
 	auto Meadow = [&](const FVector2D& C, float Radius, int32 Count)
 	{
 		FVector G;
-		if (!GroundAt(C.X, C.Y, G, true))
+		if (InTown(C.X, C.Y) || !GroundAt(C.X, C.Y, G, true))
 		{
 			return;
 		}
@@ -274,7 +277,7 @@ void UPortalisNatureSubsystem::BuildMeadows(UWorld& World)
 			const float Ang = Rng.FRandRange(0.f, 2.f * PI);
 			const float Dist = Radius * FMath::Sqrt(Rng.FRand());
 			FVector P;
-			if (GroundAt(C.X + FMath::Cos(Ang) * Dist, C.Y + FMath::Sin(Ang) * Dist, P, true))
+			if (GroundAt(C.X + FMath::Cos(Ang) * Dist, C.Y + FMath::Sin(Ang) * Dist, P, true) && !InTown(P.X, P.Y))
 			{
 				const float Pc = Rng.FRandRange(12.f, 20.f);
 				AddFlower(P, Pc, Rng.FRandRange(30.f, 70.f), Rng.FRand() < 0.7f ? A : B, false, Rng);
@@ -282,27 +285,7 @@ void UPortalisNatureSubsystem::BuildMeadows(UWorld& World)
 		}
 	};
 
-	// Vorzeigewiesen rund um den Startpunkt (Thomas soll den Kitsch sofort sehen)
-	for (TActorIterator<APlayerStart> It(&World); It; ++It)
-	{
-		const FVector S = It->GetActorLocation();
-		for (int32 i = 0; i < 12; ++i)
-		{
-			const float Ang = 2.f * PI * i / 12.f + 0.2f;
-			const float R = Rng.FRandRange(900.f, 2600.f);
-			Meadow(FVector2D(S.X + FMath::Cos(Ang) * R, S.Y + FMath::Sin(Ang) * R), Rng.FRandRange(250.f, 450.f), 26);
-		}
-		for (int32 i = 0; i < 8; ++i)
-		{
-			const float Ang = 2.f * PI * i / 8.f;
-			FVector G;
-			if (GroundAt(S.X + FMath::Cos(Ang) * 2200.f, S.Y + FMath::Sin(Ang) * 2200.f, G, true))
-			{
-				AddFlower(G, Rng.FRandRange(40.f, 70.f), Rng.FRandRange(120.f, 200.f), PickColor(Rng), true, Rng);
-			}
-		}
-		break;
-	}
+	// (Vorzeigewiesen am Startpunkt entfallen: der Start liegt jetzt in der Stadt, dort keine Wildblumen – Thomas 02.12.)
 	// Wiesen über die ganze Welt
 	for (int32 i = 0; i < 520; ++i)
 	{
@@ -319,7 +302,7 @@ void UPortalisNatureSubsystem::BuildMeadows(UWorld& World)
 			const FVector& M = MeadowCenters[Rng.RandHelper(MeadowCenters.Num())];
 			C = FVector2D(M.X, M.Y) + FVector2D(Rng.FRandRange(-600.f, 600.f), Rng.FRandRange(-600.f, 600.f));
 		}
-		if (GroundAt(C.X, C.Y, G, true))
+		if (!InTown(C.X, C.Y) && GroundAt(C.X, C.Y, G, true))
 		{
 			AddFlower(G, Rng.FRandRange(40.f, 90.f), Rng.FRandRange(120.f, 260.f), PickColor(Rng), true, Rng);
 		}
