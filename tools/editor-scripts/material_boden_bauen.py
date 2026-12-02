@@ -151,6 +151,16 @@ try:
           + ([variety(f"/Game/Portalis/Blumen/SM_Kitschblume_{c}", 5.0, 3000, 4500, 0.8, 1.4)
               for c in ("Rosa", "Pink", "Lila", "Blau", "Gelb", "Orange", "Rot", "Weiss")
               if eal.does_asset_exist(f"/Game/Portalis/Blumen/SM_Kitschblume_{c}")] if SET == "natur" else []))
+        # Gras-Modelle sind Nanite: ihre Materialien brauchen die Nanite-Freigabe (sonst Ersatzmaterial, PC 2, 02.12.)
+        for v in grass_type.get_editor_property("grass_varieties"):
+            for sm in v.get_editor_property("grass_mesh").get_editor_property("static_materials"):
+                base = sm.get_editor_property("material_interface")
+                while isinstance(base, unreal.MaterialInstance):
+                    base = base.get_editor_property("parent")
+                if isinstance(base, unreal.Material) and not base.get_editor_property("used_with_nanite"):
+                    base.set_editor_property("used_with_nanite", True)
+                    lib.recompile_material(base)
+                    eal.save_loaded_asset(base)
         eal.save_loaded_asset(grass_type)
         log("Graswiese angelegt (3 Grasarten, Gänseblümchen)")
 
@@ -160,6 +170,10 @@ try:
     if eal.does_asset_exist(mat_path):
         mat = unreal.load_asset(mat_path)
         lib.delete_all_material_expressions(mat)   # neu aufbauen, Verweise bleiben gültig
+        # delete_all lässt den Landschafts-Gras-Knoten stehen → beim zweiten Bau zwei Gras-Knoten = Materialfehler (Schachbrett-Boden, PC 2, 02.12.)
+        for e in list(lib.get_material_expressions(mat)):
+            lib.delete_material_expression(mat, e)
+        log(f"Material geleert, übrig: {lib.get_num_material_expressions(mat)} Knoten")
     else:
         mat = tools.create_asset(MAT_NAME, MAT_DIR, unreal.Material, unreal.MaterialFactoryNew())
 

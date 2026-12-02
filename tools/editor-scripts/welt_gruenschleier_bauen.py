@@ -802,6 +802,7 @@ try:
 
     # Häuser am Boden im Ring um die Mitte (P2-40), nicht vor Gasthaus, Kronenbäumen, Baumhäusern
     ground = 0
+    homes = []
     for k in range(14):
         a = math.radians(7 + k * 360 / 14)
         hx, hy = math.cos(a) * 66, math.sin(a) * 66
@@ -816,9 +817,135 @@ try:
             fa = face + rnd.uniform(-2.4, 2.4)
             fx, fy = hx + math.cos(fa) * rnd.uniform(5, 7.5), hy + math.sin(fa) * rnd.uniform(5, 7.5)
             blume(fx, fy, H(fx, fy), rnd.uniform(0.9, 1.4), f"Bodenhaus{ground}_Garten")
+        homes.append((hx, hy, face))
         ground += 1
         stats["haeuser"] += 1
     log(f"{ground} Häuser am Boden um die Mitte")
+
+    # ---------------------------------------------------------------------------------
+    # Voller (Thomas 02.12.: „mehr Häuser oder andere Gegenstände, damit es voller aussieht“):
+    # zweiter und dritter Häuserring, Höfe mit Zaun, Kisten, Fässern, Holz und Wäscheleinen, Markt, Spielplatz, Bänke, Laternen
+    # ---------------------------------------------------------------------------------
+    occupied = [(0.0, 62.0, 18.0)] + [(c[0], c[1], 30.0) for c in centers] + [(s[0], s[1], 14.0) for s in small] \
+        + [(h[0], h[1], 11.0) for h in homes]
+
+    def free(x, y, r):
+        return all(math.hypot(x - ox, y - oy) > r + orr for ox, oy, orr in occupied)
+
+    def yard(hx, hy, face, lb):
+        """Hof hinter dem Haus: halber Flechtzaun, Fass, Kiste, Holzstapel, Topfblumen."""
+        zb = H(hx, hy)
+        for k in range(9):
+            a0 = face + math.pi * 0.35 + k * math.pi * 1.3 / 9
+            a1 = a0 + math.pi * 1.3 / 9
+            p0 = (hx + math.cos(a0) * 7.2, hy + math.sin(a0) * 7.2)
+            p1 = (hx + math.cos(a1) * 7.2, hy + math.sin(a1) * 7.2)
+            part(CYL, M["Weidenrinde"], (p0[0], p0[1], H(*p0) + 0.5), (0, 0, 0), (0.14, 0.14, 1.0), f"{lb}_Zaunpfahl{k}")
+            for hh in (0.4, 0.8):
+                beam((p0[0], p0[1], H(*p0) + hh), (p1[0], p1[1], H(*p1) + hh), 0.08, 0.08, M["Moosholz"], f"{lb}_Zaun{k}")
+            if k % 3 == 1:
+                blume(p0[0], p0[1], H(*p0) + 1.0, 0.5, f"{lb}_Zaunblume{k}")
+        back = face + math.pi
+        bx, by = hx + math.cos(back + 0.7) * 5.5, hy + math.sin(back + 0.7) * 5.5
+        prop("SM_Wooden_Barrel_uc2ichvqx_lod3", (bx, by, H(bx, by)), rnd.uniform(0, 360), 1.0, f"{lb}_Fass")
+        cx2, cy2 = hx + math.cos(back - 0.6) * 5.5, hy + math.sin(back - 0.6) * 5.5
+        part(CUBE, M["Moosholz"], (cx2, cy2, H(cx2, cy2) + 0.35), (0, rnd.uniform(0, 90), 0), (0.7, 0.7, 0.7), f"{lb}_Kiste")
+        part(CUBE, M["Weidenrinde"], (cx2 + 0.2, cy2 + 0.1, H(cx2, cy2) + 0.95), (0, rnd.uniform(0, 90), 0), (0.5, 0.5, 0.5), f"{lb}_Kiste2")
+        wx, wy = hx + math.cos(back) * 5.8, hy + math.sin(back) * 5.8
+        prop("SM_Chopped_Wood_Pile_rlCaz_lod3_Var1", (wx, wy, H(wx, wy)), math.degrees(back), 0.9, f"{lb}_Holz")
+
+    def laundry(p, q, lb):
+        """Wäscheleine zwischen zwei Häusern mit bunten Tüchern."""
+        d = math.hypot(q[0] - p[0], q[1] - p[1])
+        if d < 10 or d > 26:
+            return
+        z0, z1 = H(*p) + 2.6, H(*q) + 2.6
+        for (x, y, z) in ((p[0], p[1], z0), (q[0], q[1], z1)):
+            part(CYL, M["Weidenrinde"], (x, y, z - 1.3), (0, 0, 0), (0.14, 0.14, 2.6), f"{lb}_Leinenpfahl")
+        beam((p[0], p[1], z0), (q[0], q[1], z1), 0.03, 0.03, M["Weidenrinde"], f"{lb}_Leine", )
+        n = int(d / 1.6)
+        for k in range(1, n):
+            t = k / n
+            x, y = p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t
+            z = z0 + (z1 - z0) * t - 0.35 * math.sin(math.pi * t) - 0.35
+            part(CUBE, rnd.choice((M["Tuch"], M["Bluete"], M["Laub"])), (x, y, z), (0, math.degrees(math.atan2(q[1] - p[1], q[0] - p[0])), 0),
+                 (0.9, 0.04, 0.7), f"{lb}_Waesche{k}", collide=False)
+
+    extra = 0
+    rings = ((86.0, 14, 13.0), (150.0, 16, 4.0))
+    for (rr, nn, off) in rings:
+        prev = None
+        for k in range(nn):
+            a = math.radians(off + k * 360 / nn)
+            hx, hy = math.cos(a) * rr, math.sin(a) * rr
+            if not free(hx, hy, 9.0) or ROAD(hx, hy) < 9 or abs(H(hx + 3, hy) - H(hx - 3, hy)) > 1.5:
+                prev = None
+                continue
+            face = math.atan2(-hy, -hx)
+            idx = ground + extra
+            house(hx, hy, H(hx, hy) - 0.05, face, idx % 3 == 2, f"Bodenhaus{idx}")
+            spot(hx + math.cos(face + math.pi / 2) * 2.2, hy + math.sin(face + math.pi / 2) * 2.2, H(hx, hy), f"Haus_{idx}")
+            yard(hx, hy, face, f"Bodenhaus{idx}_Hof")
+            occupied.append((hx, hy, 11.0))
+            if prev:
+                laundry((prev[0] + math.cos(prev[2] + math.pi / 2) * 5.0, prev[1] + math.sin(prev[2] + math.pi / 2) * 5.0),
+                        (hx + math.cos(face - math.pi / 2) * 5.0, hy + math.sin(face - math.pi / 2) * 5.0), f"Bodenhaus{idx}")
+            prev = (hx, hy, face)
+            extra += 1
+            stats["haeuser"] += 1
+    for i, (hx, hy, face) in enumerate(homes):
+        yard(hx, hy, face, f"Bodenhaus{i}_Hof")
+    log(f"{extra} weitere Häuser (Ringe bei 86 und 150 m), Höfe mit Zaun, Fässern, Kisten, Holz und Wäscheleinen")
+
+    # Markt auf dem Platz: vier Stände mit Tuchdach und Waren
+    for k, adeg in enumerate((140, 175, 205, 235)):   # Westseite des Platzes (Osten: Lisan und Spielplatz)
+        a = math.radians(adeg)
+        mx, my = math.cos(a) * 23, math.sin(a) * 23
+        mz = H(mx, my)
+        yaw = math.degrees(a) + 180
+        fw = (math.cos(a + math.pi), math.sin(a + math.pi))
+        sd = (-fw[1], fw[0])
+        for sx_, sy_ in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+            px, py = mx + fw[0] * sx_ * 1.2 + sd[0] * sy_ * 1.8, my + fw[1] * sx_ * 1.2 + sd[1] * sy_ * 1.8
+            part(CYL, M["Weidenrinde"], (px, py, mz + 1.25), (0, 0, 0), (0.15, 0.15, 2.5), f"Markt{k}_Pfosten")
+        part(CUBE, M["Tuch"] if k % 2 else M["Bluete"], (mx, my, mz + 2.6), (12, yaw, 0), (3.0, 4.2, 0.08), f"Markt{k}_Dach", collide=False)
+        part(CUBE, M["Moosholz"], (mx + fw[0] * 0.8, my + fw[1] * 0.8, mz + 0.5), (0, yaw, 0), (0.9, 3.4, 1.0), f"Markt{k}_Theke")
+        for q in range(5):
+            gx, gy = mx + fw[0] * 0.8 + sd[0] * (q - 2) * 0.65, my + fw[1] * 0.8 + sd[1] * (q - 2) * 0.65
+            if q % 2:
+                blume(gx, gy, mz + 1.0, 0.6, f"Markt{k}_Ware")
+            else:
+                part(CYL, M["Moosholz"], (gx, gy, mz + 1.12), (0, 0, 0), (0.45, 0.45, 0.25), f"Markt{k}_Korb", collide=False)
+                part(SPHERE, rnd.choice((M["Pilzhut"], M["Bluete"], M["Laub"])), (gx, gy, mz + 1.27), (0, 0, 0), (0.38, 0.38, 0.18), f"Markt{k}_Obst", collide=False)
+        prop("SM_Wooden_Barrel_uc2ichvqx_lod3", (mx + sd[0] * 2.6, my + sd[1] * 2.6, mz), 0.0, 1.0, f"Markt{k}_Fass")
+    # Spielplatz für die Kinder an der Quelle: Schaukel und Wippe
+    sx, sy = 13.0, -2.0
+    sz = H(sx, sy)
+    for side in (-1, 1):
+        beam((sx - 1.6 * side, sy - 0.9, sz), (sx - 1.6 * side, sy, sz + 2.8), 0.15, 0.15, M["Weidenrinde"], "Schaukel_Bein")
+        beam((sx - 1.6 * side, sy + 0.9, sz), (sx - 1.6 * side, sy, sz + 2.8), 0.15, 0.15, M["Weidenrinde"], "Schaukel_Bein")
+        part(CYL, M["Laub"], (sx - 0.4 * side, sy, sz + 1.75), (0, 0, 0), (0.04, 0.04, 2.1), "Schaukel_Seil", collide=False)
+    beam((sx - 1.6, sy, sz + 2.8), (sx + 1.6, sy, sz + 2.8), 0.16, 0.16, M["Weidenrinde"], "Schaukel_Balken")
+    part(CUBE, M["Moosholz"], (sx, sy, sz + 0.65), (0, 0, 0), (1.0, 0.4, 0.06), "Schaukel_Brett", collide=False)
+    wx, wy = 16.0, 5.0
+    part(CYL, M["Weidenrinde"], (wx, wy, H(wx, wy) + 0.3), (0, 0, 90), (0.4, 0.4, 0.5), "Wippe_Bock")
+    part(CUBE, M["Moosholz"], (wx, wy, H(wx, wy) + 0.62), (8, 30, 0), (4.0, 0.35, 0.08), "Wippe_Brett")
+    # Bänke, Laternen und Pilzlampen an den vier Wegen zum Platz
+    for adeg in (0, 90, 180, 270):
+        a = math.radians(adeg)
+        for d in (14, 26, 47, 58):
+            for side in (-1, 1):
+                px = math.cos(a) * d - math.sin(a) * 3.2 * side
+                py = math.sin(a) * d + math.cos(a) * 3.2 * side
+                if not free(px, py, 2.0):
+                    continue
+                if d in (26, 58):
+                    prop("SM_Old_Wooden_Bench_udlufetqx_lod3", (px, py, H(px, py)), adeg + (90 if side > 0 else -90), 1.0, "Weg_Bank")
+                else:
+                    part(CYL, M["Weidenrinde"], (px, py, H(px, py) + 1.1), (0, 0, 0), (0.12, 0.12, 2.2), "Weg_Laternenpfahl")
+                    part(SPHERE, M["Pilzlicht"], (px, py, H(px, py) + 2.35), (0, 0, 0), (0.35, 0.35, 0.45), "Weg_Laterne", collide=False)
+                    blume(px, py, H(px, py), 1.1, "Weg_Laternenblume")
+    log("Markt mit 4 Ständen, Spielplatz (Schaukel, Wippe), Bänke und Laternen an den Wegen")
 
     # Blütenbögen über den Wegen zum Platz und ein Blumenkranz um die Quelle
     for k, a in enumerate((0, 90, 180, 270)):
@@ -957,6 +1084,29 @@ try:
     light((gx, gy - 4, zg + 4), (140, 255, 150), 2500.0, 1800.0, "Pforte_Licht")
     log(f"Questorte: Lichtung, Wasserfall-Gang, Moor, Pilzhain, Händlerlichtung, Verwurzelte Pforte; insgesamt {count['teile']} Teile")
     log("Höhen (m): " + ", ".join(f"({x}, {y}) {H(x, y):.1f}" for x, y in ((0, 0), (0, -30), (-500, 0), (300, 380), (550, -500), (-400, -600), (-600, 575), (800, 100))))
+
+    # Materialien für Instanz-Gruppen freischalten (sonst zeigt Unreal graues Ersatzmaterial)
+    def allow_instancing(mi):
+        base = mi
+        while isinstance(base, unreal.MaterialInstance):
+            base = base.get_editor_property("parent")
+        if isinstance(base, unreal.Material) and not (base.get_editor_property("used_with_instanced_static_meshes") and base.get_editor_property("used_with_nanite")):
+            base.set_editor_property("used_with_instanced_static_meshes", True)
+            base.set_editor_property("used_with_nanite", True)   # Elderboom-Modelle sind Nanite (sonst Ersatzmaterial)
+            unreal.MaterialEditingLibrary.recompile_material(base)
+            assets.save_loaded_asset(base)
+            return 1
+        return 0
+    n_mat = 0
+    seen = set()
+    for (mesh_path, mat_path, collide, cull) in groups:
+        mats = [unreal.load_asset(mat_path)] if mat_path else list(unreal.load_asset(mesh_path).get_editor_property("static_materials"))
+        for m in mats:
+            m = m.get_editor_property("material_interface") if isinstance(m, unreal.StaticMaterial) else m
+            if m and m.get_path_name() not in seen:
+                seen.add(m.get_path_name())
+                n_mat += allow_instancing(m)
+    log(f"{n_mat} Materialien für Instanz-Gruppen freigeschaltet ({len(seen)} geprüft)")
 
     # Instanz-Gruppen anlegen
     n_inst = 0
