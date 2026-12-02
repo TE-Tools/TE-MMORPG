@@ -169,6 +169,20 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 			{TEXT("FQ5_quest_fertig"), FVector::ZeroVector, FRotator::ZeroRotator, false, 11.0f},
 		};
 	}
+	if (InWorld.GetMapName().Contains(TEXT("HoheMark")))
+	{
+		// Die Hohe Mark (Akt I, PC 2 02.12.): Start auf der Marktstraße (−40, 6 m); Versätze relativ dazu
+		Shots = {
+			{TEXT("H1_spielerkamera"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
+			{TEXT("H2_bruecke"), FVector(1000, -6600, 1100), FRotator(-8, 56, 0), false, 10.0f},
+			{TEXT("H3_marktplatz"), FVector(-7000, -600, 2100), FRotator(-23, 45, 0), false, 10.0f},
+			{TEXT("H4_falkenwehr_ruine"), FVector(-39000, 53400, 6000), FRotator(-9, 130, 0), false, 10.0f},
+			{TEXT("H5_nordwachturm"), FVector(13000, 71400, 5000), FRotator(-9, 53, 0), false, 10.0f},
+			{TEXT("H6_zollfeste"), FVector(60000, -64600, 4800), FRotator(-5, 0, 0), false, 10.0f},
+			{TEXT("H7_luftbild"), FVector(4000, -60600, 24000), FRotator(-25, 90, 0), false, 10.0f},
+			{TEXT("H8_weidenufer"), FVector(0, -22100, 200), FRotator(-5, 238, 0), false, 10.0f},
+		};
+	}
 	if (InWorld.GetMapName().Contains(TEXT("Gruenschleier")))
 	{
 		// Natur-Startgebiet (P2-15, PC 2): Start auf dem Platz von Lethwyn (0, −30 m); Versätze relativ dazu

@@ -173,6 +173,7 @@ namespace
 			{TEXT("Glutkessel"), TEXT("Dampfquellen"), LOCTEXT("GateDampfquellen", "Glutkessel – Dampfquellen"), TEXT("glutkessel"), FLinearColor(0.9f, 0.3f, 0.1f)},
 			{TEXT("Frostkamm"), TEXT("HeisseQuellen"), LOCTEXT("GateHeisseQuellen", "Windkamm – Heiße Quellen"), TEXT("frostkamm"), FLinearColor(0.45f, 0.7f, 0.95f)},
 			{TEXT("Gruenschleier"), TEXT("Haendlerlichtung"), LOCTEXT("GateHaendler", "Grünschleier – Händlerlichtung"), TEXT("gruenschleier"), FLinearColor(0.4f, 0.85f, 0.35f)},
+			{TEXT("HoheMark"), nullptr, LOCTEXT("GateHoheMark", "Brückenmarkt (Hohe Mark)"), TEXT("hohemark"), FLinearColor(0.45f, 0.6f, 0.95f)},
 		};
 		return G;
 	}
@@ -385,6 +386,53 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			Camp(TEXT("erschrockener-reifling"), FVector2D(-520.f, 200.f), 4, 1800.f);      // unter dem Eisfall, St. 4
 			Camp(TEXT("seeschatten"), FVector2D(380.f, 160.f), 3, 2500.f);                  // Seeufer Nord, St. 6
 			Camp(TEXT("spaltenwurm"), FVector2D(-120.f, 640.f), 3, 3000.f);                 // Spaltenfeld West, St. 7
+		}
+	}
+	else if (Map.EndsWith(TEXT("HoheMark")))
+	{
+		// Die Hohe Mark (Akt I, St. 10–14; PC 2 02.12.): Brückenmarkt des Bundes der Brücke, Meter wie in welt_hohemark_bauen.py
+		// Ysolde Farn, Kreismagierin des Bundes, an der Westseite der Brücke – Tore überall hin (Portalwächter-Netz)
+		Network(PortalNpc(FVector(-30.f, 9.f, 0.f) * 100.f, 0.f,
+			LOCTEXT("Ysolde", "Ysolde Farn"), LOCTEXT("YsoldeTitel", "Kreismagierin des Bundes"),
+			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), false,
+			TEXT("Falkenrast"), LOCTEXT("FalkenrastY", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.45f, 0.6f, 0.95f)), Map, nullptr);
+		{
+			const TCHAR* Echo = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C");
+			const TCHAR* Twinblast = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C");
+			const TCHAR* Kellan = TEXT("/Game/MetaHumans/Kellan/BP_Kellan.BP_Kellan_C");
+			UWorld* W = GetWorld();
+			APortalisNpc::SpawnAt(W, TEXT("halvard-esch"), FVector2D(-68.f, 30.f), 200.f, Kellan, EPortalisNpcSkin::Normal);          // Marktplatz am Brunnen
+			APortalisNpc::SpawnAt(W, TEXT("gildenverwalter-jost"), FVector2D(-84.f, 41.f), -30.f, Twinblast, EPortalisNpcSkin::Normal);
+			APortalisNpc::SpawnAt(W, TEXT("ottilie-brand"), FVector2D(-69.f, 45.f), 240.f, Echo, EPortalisNpcSkin::Normal);
+			APortalisNpc::SpawnAt(W, TEXT("grete-hallmann"), FVector2D(-52.f, -11.f), 90.f, Echo, EPortalisNpcSkin::Normal);           // vor dem Gasthaus
+			APortalisNpc::SpawnAt(W, TEXT("benno-griess"), FVector2D(-45.f, -12.f), 120.f, Kellan, EPortalisNpcSkin::Normal);
+			APortalisNpc::SpawnAt(W, TEXT("lutz-wellbrink"), FVector2D(-4.f, 113.f), 0.f, Twinblast, EPortalisNpcSkin::Normal);         // Fährsteg
+			APortalisNpc::SpawnAt(W, TEXT("hadrik-felsgrat"), FVector2D(79.f, 45.f), 200.f, Twinblast, EPortalisNpcSkin::Rhimen);       // Rhimen-Lager
+			APortalisNpc::SpawnAt(W, TEXT("bodmar-russhand"), FVector2D(84.f, 48.f), 180.f, Twinblast, EPortalisNpcSkin::Rhimen);       // an der Schmiede
+			APortalisNpc::SpawnAt(W, TEXT("temra-vom-salzpfad"), FVector2D(74.f, -42.f), 150.f, Echo, EPortalisNpcSkin::Ezhari);       // Ezhari-Zelt
+			APortalisNpc::SpawnAt(W, TEXT("adela-von-harrwald"), FVector2D(-158.f, -7.f), 0.f, Echo, EPortalisNpcSkin::Normal);        // Wachposten am Westtor
+		}
+		// Leben auf dem Markt (immer): Bürger, Kinder, Krähen
+		Camp(TEXT("buerger"), FVector2D(-75.f, 25.f), 4, 1800.f, true);
+		Camp(TEXT("buergerin"), FVector2D(-60.f, 5.f), 4, 2500.f, true);
+		Camp(TEXT("buergerin"), FVector2D(80.f, 0.f), 3, 2500.f, true);
+		Camp(TEXT("stadtkind"), FVector2D(-80.f, 30.f), 3, 900.f, true);
+		if (bMonsters)
+		{
+			// Lager nach content-data/spawns (Zone hohe-mark), auf die 2-km-Karte gelegt
+			Camp(TEXT("schlickzange"), FVector2D(50.f, 220.f), 8, 1800.f);        // Ufer nördlich des Markts, St. 10
+			Camp(TEXT("schlickzange"), FVector2D(-40.f, -420.f), 5, 1500.f);      // Ufer im Süden
+			Camp(TEXT("rissbrut"), FVector2D(-62.f, -250.f), 10, 2200.f);         // Weidenufer, St. 11
+			Camp(TEXT("huegelluchs"), FVector2D(720.f, 360.f), 6, 3000.f);        // Hügel im Osten, St. 11
+			Camp(TEXT("huegelluchs"), FVector2D(-600.f, -250.f), 4, 3000.f);      // Hügel im Westen
+			Camp(TEXT("graubaer"), FVector2D(-480.f, 640.f), 5, 2500.f);          // Falkenwehr-Ruine, St. 13
+			Camp(TEXT("turmwaechter"), FVector2D(120.f, 745.f), 4, 1200.f);       // Nordwachturm, St. 13
+			Camp(TEXT("turmwaechter"), FVector2D(200.f, -745.f), 4, 1200.f);      // Südwachturm
+			Camp(TEXT("schmuggler"), FVector2D(580.f, -640.f), 8, 1600.f);        // vor der Zollfeste, St. 13
+			Camp(TEXT("rothirsch"), FVector2D(-350.f, 250.f), 3, 4000.f);         // Wild in den Wäldchen
+			Camp(TEXT("hirschkuh"), FVector2D(-300.f, 300.f), 4, 4000.f);
+			Camp(TEXT("wildschwein"), FVector2D(400.f, 500.f), 4, 3000.f);
+			Camp(TEXT("kraehe"), FVector2D(-120.f, 60.f), 4, 3000.f);
 		}
 	}
 	else if (Map.EndsWith(TEXT("KalteKammer")))

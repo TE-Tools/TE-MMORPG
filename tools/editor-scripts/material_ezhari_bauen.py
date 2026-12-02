@@ -30,7 +30,7 @@ try:
     else:
         mat = tools.create_asset("M_Portalis_Ezhari_Haut", MAT_DIR, unreal.Material, unreal.MaterialFactoryNew())
     mat.set_editor_property("used_with_skeletal_mesh", True)
-    mat.set_editor_property("used_with_morph_targets", True)   # Figuren mit Morph-Zielen (MetaHuman/Echo): sonst weißes Ersatzmaterial (PC 2, 02.12.)
+    mat.set_editor_property("used_with_morph_targets", True)   # Figuren mit Morph-Zielen: sonst graues Ersatzmaterial (PC 2, 02.12.)
 
     def expr(cls, x, y, **props):
         e = lib.create_material_expression(mat, cls, x, y)

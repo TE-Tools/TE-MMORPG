@@ -308,6 +308,50 @@ namespace
 			M.AggroRadius = 0.f; M.Roam = 5000.f; M.WalkSpeed = 80.f; M.RunSpeed = 280.f; M.Animal = TEXT("Crow"); M.Scale = 1.2f;
 			T.Add(M);
 		}
+		// --- Die Hohe Mark (Akt I, St. 10–14; content-data/creatures, PC 2 02.12.) ---
+		{
+			// schlickzange (St. 10–11, neutral): flache Flusskrebse im Uferschlamm
+			FPortalisMonsterType M = ByRule(TEXT("schlickzange"), LOCTEXT("Schlickzange", "Schlickzange"), 10, 1.f, 0.9f);
+			M.AttackInterval = 2.2f; M.AggroRadius = 0.f; M.Roam = 3500.f;
+			M.Scale = 0.55f; M.WalkSpeed = 80.f; M.RunSpeed = 280.f;
+			M.MaterialPath = FrostSkin; M.Glow = 1.f; M.CrackColor = FLinearColor(0.9f, 0.45f, 0.25f); M.SkinColor = FLinearColor(0.12f, 0.09f, 0.06f);
+			T.Add(M);
+		}
+		{
+			// rissbrut (St. 10–13, aggressiv): Brut aus den Rissen am Weidenufer, violettes Licht
+			FPortalisMonsterType M = ByRule(TEXT("rissbrut"), LOCTEXT("Rissbrut", "Rissbrut"), 11, 0.9f, 1.f);
+			M.AttackInterval = 1.8f; M.AggroRadius = 1000.f; M.Roam = 3500.f; M.WalkSpeed = 150.f; M.RunSpeed = 480.f;
+			M.Animal = TEXT("Barghest"); M.Scale = 0.75f;
+			M.LightIntensity = 700.f; M.CrackColor = FLinearColor(0.6f, 0.3f, 1.f);
+			T.Add(M);
+		}
+		{
+			// graubaer (St. 12–14, revierhaft): bis ein Bärenmodell da ist, ein großes graues Tier (Barghest-Körper)
+			FPortalisMonsterType M = ByRule(TEXT("graubaer"), LOCTEXT("Graubaer", "Graubär"), 13, 1.5f, 1.15f);
+			M.AttackInterval = 2.6f; M.AggroRadius = 650.f; M.Roam = 5000.f; M.WalkSpeed = 110.f; M.RunSpeed = 420.f;
+			M.Animal = TEXT("Barghest"); M.Scale = 1.35f;
+			T.Add(M);
+		}
+		{
+			// huegelluchs (St. 10–12, revierhaft): großer Fuchs-Körper als Luchs
+			FPortalisMonsterType M = ByRule(TEXT("huegelluchs"), LOCTEXT("Huegelluchs", "Hügelluchs"), 11, 0.9f, 1.f);
+			M.AttackInterval = 1.7f; M.AggroRadius = 800.f; M.Roam = 6000.f; M.WalkSpeed = 160.f; M.RunSpeed = 520.f;
+			M.Animal = TEXT("QFox"); M.Scale = 1.5f;
+			T.Add(M);
+		}
+		{
+			FPortalisMonsterType M = ByRule(TEXT("schmuggler"), LOCTEXT("Schmuggler", "Varn-Schmuggler"), 13, 1.1f, 1.05f);
+			M.AttackInterval = 2.0f; M.AggroRadius = 1100.f; M.Roam = 4500.f;
+			M.LookClass = TEXT("/Game/MetaHumans/Kellan/BP_Kellan.BP_Kellan_C");
+			T.Add(M);
+		}
+		{
+			// turmwaechter (St. 12–14, revierhaft): erwachte Steinwächter der Pfortenbauer an den Wachtürmen
+			FPortalisMonsterType M = ByRule(TEXT("turmwaechter"), LOCTEXT("Turmwaechter", "Erwachter Turmwächter"), 13, 1.6f, 1.1f);
+			M.AttackInterval = 2.8f; M.AggroRadius = 700.f; M.Roam = 2500.f;
+			M.Scale = 1.4f; M.WalkSpeed = 90.f; M.RunSpeed = 300.f;
+			T.Add(M);
+		}
 		// --- Fehlende Quest-Gegner der Startgebiete (P2-43, PC 2; content-data/creatures) ---
 		{
 			// aschekaefer (St. 1, Glutkessel): Käfer im Aschefeld, Panzer für den Kessel (Quest „Käfer für den Kessel“)
@@ -338,6 +382,10 @@ namespace
 		Friendly(TEXT("waldbewohnerin"), LOCTEXT("Waldbewohnerin", "Waldbewohnerin"), 3500.f, 115.f, 0.97f, TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), nullptr);
 		Friendly(TEXT("velthari-kind"), LOCTEXT("VeltharKind", "Velthari-Kind"), 1300.f, 230.f, 0.62f, TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), nullptr);
 		Friendly(TEXT("velthari-junge"), LOCTEXT("VeltharJunge", "Velthari-Junge"), 1300.f, 230.f, 0.6f, TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C"), nullptr);
+		// Leute auf dem Brückenmarkt (Hohe Mark, Menschen)
+		Friendly(TEXT("buerger"), LOCTEXT("Buerger", "Bürger"), 2500.f, 120.f, 1.f, TEXT("/Game/MetaHumans/Kellan/BP_Kellan.BP_Kellan_C"), nullptr);
+		Friendly(TEXT("buergerin"), LOCTEXT("Buergerin", "Bürgerin"), 2500.f, 115.f, 0.97f, TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), nullptr);
+		Friendly(TEXT("stadtkind"), LOCTEXT("Stadtkind", "Kind"), 1200.f, 220.f, 0.6f, TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C"), nullptr);
 		// Kinder im Sandkasten (Thomas 02.12.: „im Sand spielende Kinder“): bleiben auf 2–3 m, langsam
 		Friendly(TEXT("sandkind"), LOCTEXT("Sandkind", "Velthari-Kind"), 250.f, 55.f, 0.58f, TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), nullptr);
 		Friendly(TEXT("sandjunge"), LOCTEXT("Sandjunge", "Velthari-Junge"), 250.f, 55.f, 0.6f, TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C"), nullptr);

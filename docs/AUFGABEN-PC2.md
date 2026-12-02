@@ -1282,6 +1282,43 @@ Bildrate danach: Glutkessel 85 FPS, Windkamm 83 FPS, Grünschleier 42 FPS (Tour,
   - Neue friedliche Arten `sandkind`/`sandjunge` bleiben in der Sandkiste.
 - **Bekannt:** Python stürzt nach „Gespeichert. FERTIG“ beim Beenden ab. Das ist harmlos, die Karte ist gespeichert.
 
+**Die Hohe Mark (Akt I, St. 10–14), erstes gemeinsames Gebiet (PC 2, 02.12.):**
+- **Bauen:** `tools/editor-scripts/hohemark_bauen.ps1` führt nacheinander aus: Boden „erde“ → Lethwyn-Materialien → `material_hohemark_bauen.py` → `elderboom_freigaben.py` → `welt_hohemark_bauen.py`, danach Tour H1–H8. Die Karte `Maps/HoheMark` steht in `.gitignore`.
+- **Gelände** (`game/Source/PortalisEditor/Private/PortalisHoheMark.cpp`):
+  - Hügelland mit Randbergen
+  - der Fluss **Varn** von Nord nach Süd (`HoheMarkRiverX`, 24–40 m breit, Wasser auf 4 m)
+  - Wege zu allen Questorten, 3150 Bäume in Wäldchen
+- **Brückenmarkt** (Mitte 0,0):
+  - Steinbrücke (68 m, 3 Pfeiler, Laternen, Banner)
+  - 44 Fachwerkhäuser (`fhouse()`: Putz, Fachwerk, Fenster, Satteldach, Schornstein)
+  - Gasthaus „Zur Halben Brücke“ mit Schild
+  - Marktplatz mit Brunnen, 9 Ständen und Fahnenmast
+  - Rhimen-Lager mit Schmiede, Ezhari-Zelt, Wachposten am Westtor, Fährsteg
+- **Questorte:**
+  - Weidenufer mit Rissen
+  - Falkenwehr-Ruine
+  - Nord- und Südwachturm mit Runenringen
+  - Zollfeste (Dungeon-Eingang)
+  - Alle stehen in `PortalisQuestUi.cpp` (Extra-Orte).
+- **Materialien:** `M_Portalis_Farbe` + `MI_Portalis_*` (Putz, Fachwerk, Ziegel, Mauerstein, Schiefer, Banner, Zelt, Runenlicht).
+- **Figuren:** 10 aus `content-data/npcs`, dazu **Ysolde Farn** als Portalwächterin. Die Hohe Mark ist im Portalwächter-Netz, Bild `Slate/Portal/hohemark.jpg`.
+- **Gegner** (neu in `PortalisMonster.cpp`):
+  - Schlickzange
+  - Rissbrut
+  - Graubär (vorerst Barghest-Körper, es gibt kein Bärenmodell)
+  - Hügelluchs (Fuchs-Körper)
+  - Varn-Schmuggler
+  - Turmwächter
+  - Friedliche Bürger, Bürgerinnen und Kinder bevölkern den Markt.
+- **Quests:** `tools/quest_pruefen.py` meldet 20 von 22 Quests der Hohen Mark als spielbar. Die zwei übrigen führen in den Nebelhain bzw. auf Stufe 40. Die Stufe-10-Quests aller Startgebiete enden jetzt bei Halvard Esch.
+- **Bildrate:** 87–92 FPS (Tour).
+- **Auch behoben:**
+  - Boden „erde“ (Falkenrast/Hohe Mark) grün getönt statt strohgelb.
+  - Gänseblümchen aus dem Gras entfernt (dunkle X-Kreuze).
+  - `elderboom_freigaben.py` schaltet alle Elderboom-Grundmaterialien für Nanite und Instanzen frei. Ohne das hatte Falkenrast graue Ersatzmaterialien.
+  - Die Steingestalt (Felsling, Turmwächter) ist für Figuren freigeschaltet.
+- **Achtung Testskripte:** Ein Test hatte die aktive Figur auf Rhuna (Aeren, Eis-Gestalt = „Glas-Look“) stehen lassen. Thomas' Ilka ist wieder aktiv.
+
 ---
 
 ### Übergabe PC 2 → andere KI (Stand 01.12. abends, Thomas macht den PC aus)

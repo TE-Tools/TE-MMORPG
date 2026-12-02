@@ -121,6 +121,21 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
 	static FString BuildGruenschleierForest(const TArray<FString>& TreeMeshes, int32 MaxTrees = 9000, int32 Seed = 1207);
 
+	// Die Hohe Mark (Akt I, St. 10–14, PC 2): Hügelland, Fluss Varn von Nord nach Süd, Brückenmarkt in der Mitte (PortalisHoheMark.cpp)
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static FString BuildHoheMarkTerrain(const FPortalisTerrainSettings& Settings);
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static FString BuildHoheMarkWater(const FString& WaterMaterialPath);
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static FString BuildHoheMarkForest(const TArray<FString>& TreeMeshes, int32 MaxTrees = 7000, int32 Seed = 1410);
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static float HoheMarkHeight(float XMeters, float YMeters, int32 Seed = 1410);
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static float HoheMarkRoadDistance(float XMeters, float YMeters);
+	/** Mitte des Flusses Varn (x in m) auf Höhe y. */
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static float HoheMarkRiverX(float YMeters);
+
 	/**
 	 * Viele gleiche Bauteile (gleiches Modell + Material) als EINE Instanz-Gruppe in die Karte legen (PC 2, Bildrate in
 	 * Lethwyn: vorher ~19 000 Einzelteile). Transforms in cm. CullDistance in cm (0 = immer sichtbar). Rückgabe: Kurzbericht.

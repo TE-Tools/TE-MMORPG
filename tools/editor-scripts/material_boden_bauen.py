@@ -58,6 +58,7 @@ SETS = {
 MAT_NAME, WITH_GRASS, LAYERS = SETS[SET]
 # Helligkeit je Schicht (Asche soll dunkel sein, Basalt fast schwarz; Schnee nicht grell; Waldboden schattig)
 TINT = {
+    "erde": {"leafy_grass": (0.5, 0.85, 0.36), "forest_ground_04": 0.75, "grass_path_2": 0.75},   # Falkenrast/Hohe Mark: Wiese grün statt strohgelb (02.12.)
     "glut": {"burned_ground_01": 0.5, "dark_rock": 0.7, "cracked_red_ground": 0.7, "red_laterite_soil_stones": 0.5},
     "frost": {"snow_02": 0.9, "snow_floor": 0.8, "rock_face_04": 0.75, "rocky_gravel": 0.8},
     "natur": {"leafy_grass": (0.42, 0.95, 0.22), "mossy_rock": (0.45, 0.8, 0.32), "wood_chip_path": 0.6},   # kräftiges Grün (Thomas: „alles grüne Wiese“)
@@ -144,8 +145,8 @@ try:
             variety("SM_Grass_Clumps_rbojr_Var1_lod1", 18.0 * dense, 4000, 7000, 0.7, 1.2),
             variety("SM_Grass_Clumps_rbojr_Var2_lod1", 14.0 * dense, 4000, 7000, 0.7, 1.2),
             variety("SM_Grass_Clumps_rbojr_Var3_lod1", 10.0 * dense, 4000, 7000, 0.7, 1.2),
-            variety("SM_05_05", 2.5 * (3.0 if SET == "natur" else 1.0), 3000, 5000, 0.8, 1.1),
-        ] + ([variety("SM_02_04", 6.0, 3000, 5000, 0.8, 1.2)] if SET == "natur" else [])
+            # (02.12.) Gänseblümchen SM_05_05/SM_02_04 entfernt: mit Nanite-Freigabe erschienen sie als dunkle X-Kreuze
+        ] + []
           # Blumenteppich (Thomas 01.12.: „komplette Wiese mit ganz vielen Blumen, richtig übertrieben“):
           # kitschige Sträußchen aus blumen_meshes_bauen.py, je Farbe eine Art
           + ([variety(f"/Game/Portalis/Blumen/SM_Kitschblume_{c}", 5.0, 3000, 4500, 0.8, 1.4)

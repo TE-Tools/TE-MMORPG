@@ -280,6 +280,7 @@ void UPortalisQuestUiSubsystem::LoadPlaces()
 		{ TEXT("Gruenschleier"), TEXT("gruenschleier"), { TEXT("gruenschleier"), TEXT("lethwyn") } },
 		{ TEXT("Glutkessel"), TEXT("glutkessel"), { TEXT("glutkessel"), TEXT("asharra") } },
 		{ TEXT("Falkenrast"), TEXT("falkenrast"), { TEXT("falkenrast"), TEXT("graufichtenwald") } },
+		{ TEXT("HoheMark"), TEXT("hohemark"), { TEXT("hohe-mark") } },
 	};
 	for (const FMapZones& M : All)
 	{
@@ -330,6 +331,13 @@ void UPortalisQuestUiSubsystem::LoadPlaces()
 		{ TEXT("Glutkessel"), TEXT("Altes Ahnenfeuer"), FVector2D(470, 420), 20.f },
 		{ TEXT("Glutkessel"), TEXT("Ahnenfeuer am Kraterrand"), FVector2D(565, 505), 20.f },
 		{ TEXT("Glutkessel"), TEXT("Ahnenfeuer der Ersten"), FVector2D(430, 520), 20.f },
+		// Die Hohe Mark (Akt I, PC 2 02.12.)
+		{ TEXT("HoheMark"), TEXT("Brückenmarkt"), FVector2D(-20, 0), 60.f },
+		{ TEXT("HoheMark"), TEXT("Weidenufer"), FVector2D(-62, -250), 40.f },
+		{ TEXT("HoheMark"), TEXT("Falkenwehr-Ruine"), FVector2D(-480, 600), 45.f },
+		{ TEXT("HoheMark"), TEXT("Nordwachturm"), FVector2D(120, 760), 30.f },
+		{ TEXT("HoheMark"), TEXT("Südwachturm"), FVector2D(200, -760), 30.f },
+		{ TEXT("HoheMark"), TEXT("Zollfeste"), FVector2D(600, -640), 40.f },
 	};
 	for (const auto& E : Extra)
 	{

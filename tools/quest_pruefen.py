@@ -30,7 +30,7 @@ qui = open(os.path.join(src, "PortalisQuestUi.cpp"), encoding="utf-8").read()
 
 # Kartenblöcke in ZoneSpawns
 maps = {"Falkenrast": ["falkenrast", "graufichtenwald"], "Glutkessel": ["asharra", "glutkessel"],
-        "Frostkamm": ["velmhir", "frostkamm"], "Gruenschleier": ["lethwyn", "gruenschleier"], "KalteKammer": ["kalte-kammer"]}
+        "Frostkamm": ["velmhir", "frostkamm"], "Gruenschleier": ["lethwyn", "gruenschleier"], "KalteKammer": ["kalte-kammer"], "HoheMark": ["hohe-mark"]}
 blocks = {}
 parts = re.split(r'Map\.EndsWith\(TEXT\("(\w+)"\)\)', zs)
 for i in range(1, len(parts), 2):
@@ -47,8 +47,10 @@ zone_of_map = {z: m for m, zl in maps.items() for z in zl}
 # Orte je Karte: Karten-JSON + Zusatzorte in QuestUi
 places = defaultdict(set)
 for m, f in (("Falkenrast", "falkenrast"), ("Glutkessel", "glutkessel"), ("Frostkamm", "frostkamm"), ("Gruenschleier", "gruenschleier")):
-    with open(os.path.join(root, "game", "Content", "Slate", "Karte", f + ".json"), encoding="utf-8") as h:
-        places[m] |= {o["name"] for o in json.load(h).get("orte", [])}
+    kp = os.path.join(root, "game", "Content", "Slate", "Karte", f + ".json")
+    if os.path.exists(kp):
+        with open(kp, encoding="utf-8") as h:
+            places[m] |= {o["name"] for o in json.load(h).get("orte", [])}
 for m, n in re.findall(r'\{ TEXT\("(\w+)"\), TEXT\("([^"]+)"\)', qui):
     places[m].add(n)
 # Questbeute: Gegenstand → Arten, die ihn fallen lassen
