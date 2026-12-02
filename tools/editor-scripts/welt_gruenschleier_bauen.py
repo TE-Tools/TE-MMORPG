@@ -916,7 +916,7 @@ try:
 
     # Werkstätten, Kräuterbeete, Quelle, Spielplatz und Markt freihalten
     occupied += [(math.cos(math.radians(30 + i * 60)) * 32, math.sin(math.radians(30 + i * 60)) * 32, 6.0) for i in range(6)]
-    occupied += [(0.0, 0.0, 12.0), (14.0, 1.0, 6.0), (0.0, -30.0, 5.0), (14.0, -14.0, 5.0)]
+    occupied += [(0.0, 0.0, 12.0), (9.2, 22.2, 10.0), (0.0, -30.0, 5.0), (14.0, -14.0, 5.0)]   # Quelle, Spielplatz, Start, Lisan
     occupied += [(math.cos(math.radians(a)) * 23, math.sin(math.radians(a)) * 23, 4.5) for a in (140, 175, 205, 235)]
     town = 0
     cands = []
@@ -988,18 +988,77 @@ try:
                 part(CYL, M["Moosholz"], (gx, gy, mz + 1.12), (0, 0, 0), (0.45, 0.45, 0.25), f"Markt{k}_Korb", collide=False)
                 part(SPHERE, rnd.choice((M["Pilzhut"], M["Bluete"], M["Laub"])), (gx, gy, mz + 1.27), (0, 0, 0), (0.38, 0.38, 0.18), f"Markt{k}_Obst", collide=False)
         prop("SM_Wooden_Barrel_uc2ichvqx_lod3", (mx + sd[0] * 2.6, my + sd[1] * 2.6, mz), 0.0, 1.0, f"Markt{k}_Fass")
-    # Spielplatz für die Kinder an der Quelle: Schaukel und Wippe
-    sx, sy = 13.0, -2.0
-    sz = H(sx, sy)
+    # Spielplatz (Thomas 02.12.: „Spielplatz, dass man die Sachen nutzen kann, schaukeln und im Sand spielende Kinder“)
+    # bei (9, 22) m zwischen den Gassen 45° und 90°. Schaukeln entstehen zur Spielzeit (PortalisPlayground.cpp) an den TargetPoints „Schaukel“.
+    PX, PY = 9.2, 22.2
+    pz0 = H(PX, PY)
+    sand_path = MAT + "MI_Portalis_Sand"
+    if assets.does_asset_exist(sand_path):
+        sand = unreal.load_asset(sand_path)
+    else:
+        sand = unreal.AssetToolsHelpers.get_asset_tools().create_asset("MI_Portalis_Sand", MAT.rstrip("/"), unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+        sand.set_editor_property("parent", unreal.load_asset("/Engine/BasicShapes/BasicShapeMaterial"))
+        unreal.MaterialEditingLibrary.set_material_instance_vector_parameter_value(sand, "Color", unreal.LinearColor(0.72, 0.58, 0.36, 1.0))
+        assets.save_loaded_asset(sand)
+    # Zaun rundherum, offen zur Quelle
+    open_a = math.atan2(-PY, -PX)
+    for k in range(24):
+        a0, a1 = 2 * math.pi * k / 24, 2 * math.pi * (k + 1) / 24
+        if adiff((a0 + a1) / 2, open_a) < 0.35:
+            continue
+        p0 = (PX + math.cos(a0) * 9.0, PY + math.sin(a0) * 9.0)
+        p1 = (PX + math.cos(a1) * 9.0, PY + math.sin(a1) * 9.0)
+        part(CYL, M["Weidenrinde"], (p0[0], p0[1], H(*p0) + 0.45), (0, 0, 0), (0.12, 0.12, 0.9), "Spielplatz_Zaunpfahl")
+        beam((p0[0], p0[1], H(*p0) + 0.75), (p1[0], p1[1], H(*p1) + 0.75), 0.07, 0.07, M["Moosholz"], "Spielplatz_Zaun")
+        if k % 3 == 0:
+            blume(p0[0], p0[1], H(*p0) + 0.9, 0.5, "Spielplatz_Zaunblume")
+    # Sandkiste 5 × 5 m mit Holzrand, Sandhügeln, Eimern und Schaufeln
+    SX, SY = PX, PY - 2.0
+    part(CUBE, sand, (SX, SY, pz0 + 0.06), (0, 0, 0), (4.8, 4.8, 0.14), "Sandkiste_Sand", keep=True)
+    for (dx, dy, sx_, sy_) in ((0, 2.45, 5.0, 0.2), (0, -2.45, 5.0, 0.2), (2.45, 0, 0.2, 5.0), (-2.45, 0, 0.2, 5.0)):
+        part(CUBE, M["Moosholz"], (SX + dx, SY + dy, pz0 + 0.15), (0, 0, 0), (sx_, sy_, 0.3), "Sandkiste_Rand")
+    for k in range(5):
+        mx, my = SX + rnd.uniform(-1.7, 1.7), SY + rnd.uniform(-1.7, 1.7)
+        part(SPHERE, sand, (mx, my, pz0 + 0.12), (0, 0, 0), (rnd.uniform(0.6, 1.2), rnd.uniform(0.6, 1.2), 0.35), "Sandkiste_Huegel", collide=False, keep=True)
+    for k, col in enumerate((M["Bluete"], M["Pilzhut"], M["Laub"])):
+        bx, by = SX + rnd.uniform(-1.8, 1.8), SY + rnd.uniform(-1.8, 1.8)
+        part(CYL, col, (bx, by, pz0 + 0.3), (0, 0, 0), (0.22, 0.22, 0.24), "Sandkiste_Eimer", collide=False)
+        part(CUBE, M["Moosholz"], (bx + 0.35, by, pz0 + 0.22), (40, rnd.uniform(0, 360), 0), (0.08, 0.04, 0.4), "Sandkiste_Schaufel", collide=False)
+    # Doppelschaukel: Gestell mit Querbalken, die Schaukeln selbst kommen zur Spielzeit
+    WX, WY = PX, PY + 5.2
+    TOP = 2.75
     for side in (-1, 1):
-        beam((sx - 1.6 * side, sy - 0.9, sz), (sx - 1.6 * side, sy, sz + 2.8), 0.15, 0.15, M["Weidenrinde"], "Schaukel_Bein")
-        beam((sx - 1.6 * side, sy + 0.9, sz), (sx - 1.6 * side, sy, sz + 2.8), 0.15, 0.15, M["Weidenrinde"], "Schaukel_Bein")
-        part(CYL, M["Laub"], (sx - 0.4 * side, sy, sz + 1.75), (0, 0, 0), (0.04, 0.04, 2.1), "Schaukel_Seil", collide=False)
-    beam((sx - 1.6, sy, sz + 2.8), (sx + 1.6, sy, sz + 2.8), 0.16, 0.16, M["Weidenrinde"], "Schaukel_Balken")
-    part(CUBE, M["Moosholz"], (sx, sy, sz + 0.65), (0, 0, 0), (1.0, 0.4, 0.06), "Schaukel_Brett", collide=False)
-    wx, wy = 16.0, 5.0
+        for fb in (-1, 1):
+            beam((WX + side * 2.3, WY + fb * 1.1, pz0), (WX + side * 2.3, WY, pz0 + TOP), 0.15, 0.15, M["Weidenrinde"], "Schaukel_Bein")
+    beam((WX - 2.4, WY, pz0 + TOP), (WX + 2.4, WY, pz0 + TOP), 0.18, 0.18, M["Weidenrinde"], "Schaukel_Balken")
+    for side in (-1, 1):
+        t = spawn(unreal.TargetPoint, ((WX + side * 1.1) * 100, WY * 100, (pz0 + TOP - 0.1) * 100), yaw=90.0, label="Schaukel")
+        t.set_editor_property("tags", [unreal.Name("Schaukel")])
+    # Wippe
+    wx, wy = PX + 5.5, PY - 2.0
     part(CYL, M["Weidenrinde"], (wx, wy, H(wx, wy) + 0.3), (0, 0, 90), (0.4, 0.4, 0.5), "Wippe_Bock")
-    part(CUBE, M["Moosholz"], (wx, wy, H(wx, wy) + 0.62), (8, 30, 0), (4.0, 0.35, 0.08), "Wippe_Brett")
+    part(CUBE, M["Moosholz"], (wx, wy, H(wx, wy) + 0.62), (8, 90, 0), (4.0, 0.35, 0.08), "Wippe_Brett")
+    for side in (-1, 1):
+        part(CYL, M["Weidenrinde"], (wx, wy + side * 1.6, H(wx, wy) + 0.85 - side * 0.27), (0, 0, 90), (0.05, 0.05, 0.4), "Wippe_Griff", collide=False)
+    # Rutsche: Leiter, Plattform, schräge Bahn
+    rx, ry = PX - 5.5, PY - 1.0
+    rz = H(rx, ry)
+    for sx_ in (-0.45, 0.45):
+        part(CYL, M["Weidenrinde"], (rx + sx_, ry + 1.0, rz + 0.9), (0, 0, 0), (0.12, 0.12, 1.8), "Rutsche_Pfosten")
+        part(CYL, M["Weidenrinde"], (rx + sx_, ry + 2.0, rz + 0.9), (0, 0, 0), (0.12, 0.12, 1.8), "Rutsche_Pfosten")
+    part(CUBE, M["Moosholz"], (rx, ry + 1.5, rz + 1.75), (0, 0, 0), (1.1, 1.2, 0.1), "Rutsche_Plattform")
+    for k in range(5):
+        part(CUBE, M["Moosholz"], (rx, ry + 2.15, rz + 0.3 + k * 0.33), (0, 0, 0), (0.9, 0.08, 0.06), "Rutsche_Sprosse")
+    beam((rx, ry + 0.95, rz + 1.75), (rx, ry - 2.4, rz + 0.25), 0.9, 0.06, M["Bluete"], "Rutsche_Bahn")
+    for sx_ in (-0.48, 0.48):
+        beam((rx + sx_, ry + 0.95, rz + 1.95), (rx + sx_, ry - 2.4, rz + 0.45), 0.06, 0.2, M["Moosholz"], "Rutsche_Rand")
+    # zwei Bänke für die Eltern
+    for side in (-1, 1):
+        bx, by = PX + side * 6.2, PY + 5.5
+        prop("SM_Old_Wooden_Bench_udlufetqx_lod3", (bx, by, H(bx, by)), 180.0 if side > 0 else 0.0, 1.0, "Spielplatz_Bank")
+    occupied.append((PX, PY, 10.0))
+    log("Spielplatz bei (9, 22) m: Sandkiste mit Hügeln und Eimern, Doppelschaukel (benutzbar mit F), Wippe, Rutsche, Zaun, Bänke")
+
     # Bänke, Laternen und Pilzlampen an den vier Wegen zum Platz
     for adeg in (0, 90, 180, 270):
         a = math.radians(adeg)

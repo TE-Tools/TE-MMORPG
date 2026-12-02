@@ -465,6 +465,8 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 		Camp(TEXT("waldbewohnerin"), FVector2D(-10.f, 10.f), 5, 2500.f, true);
 		Camp(TEXT("waldbewohnerin"), FVector2D(0.f, 45.f), 2, 600.f, true);           // vor dem Gasthaus
 		Camp(TEXT("velthari-kind"), FVector2D(0.f, -8.f), 4, 900.f, true);             // an der Quelle
+		Camp(TEXT("sandkind"), FVector2D(9.2f, 20.2f), 2, 120.f, false);               // Sandkiste auf dem Spielplatz (02.12.)
+		Camp(TEXT("sandjunge"), FVector2D(9.2f, 20.2f), 2, 120.f, false);
 		Camp(TEXT("velthari-junge"), FVector2D(8.f, 4.f), 3, 900.f, true);
 		Camp(TEXT("velthari-kind"), FVector2D(-55.f, 30.f), 2, 800.f, true);           // bei den Häusern
 		Camp(TEXT("velthari-junge"), FVector2D(50.f, -35.f), 2, 800.f, true);

@@ -338,6 +338,9 @@ namespace
 		Friendly(TEXT("waldbewohnerin"), LOCTEXT("Waldbewohnerin", "Waldbewohnerin"), 3500.f, 115.f, 0.97f, TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), nullptr);
 		Friendly(TEXT("velthari-kind"), LOCTEXT("VeltharKind", "Velthari-Kind"), 1300.f, 230.f, 0.62f, TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), nullptr);
 		Friendly(TEXT("velthari-junge"), LOCTEXT("VeltharJunge", "Velthari-Junge"), 1300.f, 230.f, 0.6f, TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C"), nullptr);
+		// Kinder im Sandkasten (Thomas 02.12.: „im Sand spielende Kinder“): bleiben auf 2–3 m, langsam
+		Friendly(TEXT("sandkind"), LOCTEXT("Sandkind", "Velthari-Kind"), 250.f, 55.f, 0.58f, TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), nullptr);
+		Friendly(TEXT("sandjunge"), LOCTEXT("Sandjunge", "Velthari-Junge"), 250.f, 55.f, 0.6f, TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C"), nullptr);
 		Friendly(TEXT("lichtreh"), LOCTEXT("Lichtreh", "Lichtreh"), 4000.f, 110.f, 0.9f, nullptr, TEXT("Doe"));
 		Friendly(TEXT("moosfuchs"), LOCTEXT("Moosfuchs", "Moosfuchs"), 3000.f, 130.f, 1.f, nullptr, TEXT("QFox"));
 		Friendly(TEXT("waldhirsch"), LOCTEXT("Waldhirsch", "Waldhirsch"), 4500.f, 110.f, 1.f, nullptr, TEXT("QDeer"));

@@ -1255,6 +1255,33 @@ Bildrate danach: Glutkessel 85 FPS, Windkamm 83 FPS, Grünschleier 42 FPS (Tour,
 - **Nächster Schritt:** In der Tour `stat unit` / `stat gpu` mitschreiben oder `ProfileGPU` ausführen, dann gezielt messen.
 - Beim Beenden des Bauskripts stürzte Python einmal **nach** „Gespeichert. FERTIG“ ab (Aufräumen). `groups.clear()` ist eingebaut, aber noch nicht erneut geprüft.
 
+**02.12. – Lethwyn als richtige Stadt, Spielplatz, Bildrate (PC 2):**
+- **Bildrate:** Die Messung zeigt, dass die **Spiellogik** bremst, nicht die Grafik. Gemessen mit `-dpcvars=…`, denn `-ExecCmds`-Schalter wirken in der Tour nicht zuverlässig. Gemacht:
+  - Gegner und Tiere über 90 m ruhen (`APortalisMonster::bSleeping`: keine Animation und Bewegung außerhalb des Kampfes).
+  - Weniger Schmetterlinge und Feen (36/16).
+  - Ergebnis: 42 → 47–49 FPS.
+- **Graue Ersatzmaterialien behoben:**
+  - Instanz-Gruppen brauchen `used_with_instanced_static_meshes`, Elderboom-Modelle zusätzlich `used_with_nanite`. Das setzt jetzt `welt_gruenschleier_bauen.py` → `allow_instancing`.
+  - Die Volkshaut `M_Portalis_Ezhari_Haut` braucht `used_with_morph_targets` (`material_ezhari_bauen.py`).
+  - Die Gras-Gänseblümchen brauchen Nanite (`material_boden_bauen.py`).
+  - **Achtung beim Neubau des Bodenmaterials:** Ein doppelter Landschafts-Gras-Knoten gab ein Schachbrett als Boden. Das Skript löscht jetzt alle Knoten ausdrücklich.
+- **Stadt (Thomas: „wie eine richtige Stadt, wo Häuser stehen keine Blumen“):**
+  - Im Gelände (`PortalisGruenschleier.cpp`):
+    - Der Stadtboden (r < 112 m) ist jetzt Schicht 2 („Erde“, grüne Textur, aber **ohne** Gras/Blumenteppich).
+    - Die **Straßen** liegen auf der Weg-Schicht: Ringe bei 47 und 76 m, 8 Gassen bis 88 m, bei 90° nur bis vor das Gasthaus.
+  - Der Naturzauber setzt in der Stadt keine Wildblumen mehr.
+  - Im Bauskript:
+    - 25 Stadthäuser an den Straßen (gleiche Straßenformel `street_dist`)
+    - zweiter und dritter Häuserring (86/150 m) mit Höfen, Zaun, Fässern, Kisten, Holz und Wäscheleinen
+    - Markt mit 4 Ständen, Straßenlaternen, Bänke
+  - Nur jedes zweite Stadthaus hat ein echtes Licht (`house(..., lamp=)`).
+- **Spielplatz** bei (9, 22) m:
+  - Ausstattung: Zaun, Sandkiste (`MI_Portalis_Sand`) mit Hügeln, Eimern und Schaufeln, Wippe, Rutsche, Bänke.
+  - **Doppelschaukel, benutzbar** (`PortalisPlayground.h/.cpp`): Die Schaukeln entstehen zur Spielzeit an TargetPoints „Schaukel“ und pendeln leicht. **F** in der Nähe setzt einen drauf, man schaukelt bis 42°. F oder Leertaste steigt ab.
+  - Test: `-PortalisSchaukelTest` (Bild `schaukeltest.png`).
+  - Neue friedliche Arten `sandkind`/`sandjunge` bleiben in der Sandkiste.
+- **Bekannt:** Python stürzt nach „Gespeichert. FERTIG“ beim Beenden ab. Das ist harmlos, die Karte ist gespeichert.
+
 ---
 
 ### Übergabe PC 2 → andere KI (Stand 01.12. abends, Thomas macht den PC aus)
