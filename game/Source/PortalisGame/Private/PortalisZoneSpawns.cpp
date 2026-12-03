@@ -435,6 +435,20 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			Camp(TEXT("kraehe"), FVector2D(-120.f, 60.f), 4, 3000.f);
 		}
 	}
+	else if (Map.EndsWith(TEXT("Zollfeste")))
+	{
+		// Dungeon der Hohen Mark (P2-44): Räume in Metern wie in welt_zollfeste_bauen.py; Decken ohne Kollision
+		if (bMonsters)
+		{
+			Camp(TEXT("schmuggler"), FVector2D(0.f, 44.f), 6, 1000.f);           // Torhof
+			Camp(TEXT("schmuggler"), FVector2D(46.f, 36.f), 2, 400.f);           // Wachen vor Marga
+			Camp(TEXT("marga-russfinger"), FVector2D(56.f, 44.f), 1, 100.f);     // Lagerhalle, Boss 1
+			Camp(TEXT("rissbrut"), FVector2D(0.f, 84.f), 6, 700.f);              // Staubgrube vorn
+			Camp(TEXT("rissbrutmutter"), FVector2D(0.f, 100.f), 1, 100.f);       // Staubgrube, Boss 2
+			Camp(TEXT("turmwaechter"), FVector2D(0.f, 138.f), 2, 600.f);         // vor dem Zollwächter
+			Camp(TEXT("der-zollwaechter"), FVector2D(0.f, 154.f), 1, 100.f);     // Halle des Zollwächters, Endgegner
+		}
+	}
 	else if (Map.EndsWith(TEXT("KalteKammer")))
 	{
 		// Erste Instanz (P2-18, PC 2): Räume in Metern wie in tools/editor-scripts/welt_kalte_kammer_bauen.py; Decken haben keine Kollision

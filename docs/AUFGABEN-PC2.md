@@ -81,7 +81,7 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-34 | **Grünschleier: Treppen begehbar, natürlicher, Ranken zum Klettern, richtige Baumhäuser** (Thomas, 01.12.) | **übernimmt PC 1** (Thomas: „mach du die Häuser und die Baumgegend fertig, PC 2 hat genug eigenes“) |
 | P2-39 | **Baumhäuser IN den Baum: ein Ringhaus um den Stamm je Ebene, Eingang dort, wo Treppe bzw. Ranke ankommt** (Thomas, 01.12.) | fertig – PC2 (siehe Rückmeldung „Lethwyn lebt“) |
 | P2-40 | **Lebendige Elfen-Waldstadt Lethwyn:** Bewohner laufen umher, Kinder spielen, friedliche Tiere, große Halle als Ruhepunkt in der Mitte, kleine Häuser drumherum, Betten (Thomas, 01.12.) | erste Stufe fertig – PC2 (siehe Rückmeldung „Lethwyn lebt“) |
-| P2-44 | **Dungeon „Die Zollfeste“** (Hohe Mark, St. 14; `content-data/dungeons/zollfeste.json`) – Thomas 02.12.: „morgen dann Dungeon als erstes“. Eingang steht schon bei (600, −640) m | offen – **als Erstes am 03.12.** |
+| P2-44 | **Dungeon „Die Zollfeste“** (Hohe Mark, St. 14; `content-data/dungeons/zollfeste.json`) – Thomas 02.12.: „morgen dann Dungeon als erstes“. Eingang steht schon bei (600, −640) m | erste Stufe fertig – PC2 (siehe Rückmeldung „Zollfeste“) |
 | P2-41 | **Portalwächter in jedem Gebiet**, die Tore **überall hin** öffnen (Thomas, 01.12.: „in jedem Gebiet Portalwächter, die Portale überall hin aufmachen können“) | fertig – PC2 (siehe Rückmeldung „Portalwächter-Netz“) |
 | P2-42 | **Alle Fähigkeiten aller Skillungen fertig** (Thomas, 01.12.: „dass alle Skills für Chars fertig sind“) – Abgleich mit T-15 (Heiler von PC 1) | fertig – PC2 (siehe Rückmeldung „Alle Fähigkeiten“) |
 | P2-43 | **Viele Gegner, Welt und erste Quests spielbar** in allen Startgebieten (Thomas, 01.12.) | offen – **als Nächstes** |
@@ -1318,6 +1318,29 @@ Bildrate danach: Glutkessel 85 FPS, Windkamm 83 FPS, Grünschleier 42 FPS (Tour,
   - Gänseblümchen aus dem Gras entfernt (dunkle X-Kreuze).
   - `elderboom_freigaben.py` schaltet alle Elderboom-Grundmaterialien für Nanite und Instanzen frei. Ohne das hatte Falkenrast graue Ersatzmaterialien.
   - Die Steingestalt (Felsling, Turmwächter) ist für Figuren freigeschaltet.
+**Dungeon „Die Zollfeste“ (P2-44, 03.12.):**
+- **Bauen:** `tools/editor-scripts/zollfeste_bauen.ps1` (Material + `welt_zollfeste_bauen.py`, Tour Z1–Z5). Die Karte `Maps/Zollfeste` steht in `.gitignore`.
+- **Räume:**
+  - Eingangshalle mit Ausgangsportal
+  - Torhof der Schmuggler (Zelte, Kisten, Feuer)
+  - Lagerhalle (**Marga Rußfinger**)
+  - Staubgrube mit Brutsäcken (**Die Brutmutter**)
+  - Halle des Zollwächters mit Zollplatten (**Der Zollwächter**), dahinter die Pforte nach draußen
+  - Material: Wände aus Basalt, Boden aus Frostfels, Fackeln. Die Belichtung ist fest (keine automatische Aufhellung).
+- **Ein- und Ausgang** (`PortalisDungeons.cpp`, jetzt mit Tabelle `Instances()` für alle Dungeons):
+  - In der Hohen Mark ins Tor der Zollfeste laufen → Dungeon.
+  - Das Ausgangsportal oder die Pforte hinter dem Endgegner → zurück vor die Festung.
+  - Test: `-PortalisInstanzTest=Zollfeste` (geprüft, hin und zurück).
+- **Bossmechaniken** (`PortalisBossMechanics.h/.cpp`, rote Warnflächen `MI_Portalis_Warnkreis`):
+  - **Marga:** Staubfässer (3 Kreise, 2,2 s), Pfiff nach Verstärkung bei 70 und 40 %
+  - **Brutmutter:** Brutsack platzt (Kreis, danach 2 Rissbrut), Säurestrahl (Streifen in Blickrichtung)
+  - **Zollwächter:** Zollplatten (Platten unter und neben dem Spieler), Steinfaust (35 % über `ApplyMeleeDamage`, Abwehr hilft)
+  - Test: `-PortalisBossTest=<boss-id>`. Alle drei geprüft, die Mechaniken lösen aus und treffen.
+- **Offen:**
+  - heroische Mechaniken (Rauchtöpfe, Brutwelle, Zollschranke)
+  - Beute der Bosse aus den Daten
+  - Gruppen-/Instanzlogik des Servers
+  - Questziel „dungeon-betreten“ zählt noch nicht (blockiert aber nicht)
 - **Achtung Testskripte:** Ein Test hatte die aktive Figur auf Rhuna (Aeren, Eis-Gestalt = „Glas-Look“) stehen lassen. Thomas' Ilka ist wieder aktiv.
 
 ---

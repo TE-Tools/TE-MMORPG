@@ -31,6 +31,8 @@ COLORS = {
     "Zelt_Blau": ((0.35, 0.55, 0.75), 0.85, 0.0),
     "Zelt_Orange": ((0.85, 0.38, 0.1), 0.85, 0.0),
     "Runenlicht": ((0.6, 0.35, 1.0), 0.4, 6.0),
+    "Warnkreis": ((1.0, 0.12, 0.04), 0.5, 5.0),
+    "Runenstein": ((0.22, 0.14, 0.36), 0.5, 0.6),   # Zollplatten im Dungeon: dunkel, schwach leuchtend   # Bossmechaniken: hier schlägt gleich etwas ein
 }
 
 try:

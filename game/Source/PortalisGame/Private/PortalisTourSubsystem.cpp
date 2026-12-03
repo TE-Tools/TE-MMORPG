@@ -169,6 +169,17 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 			{TEXT("FQ5_quest_fertig"), FVector::ZeroVector, FRotator::ZeroRotator, false, 11.0f},
 		};
 	}
+	if (InWorld.GetMapName().Contains(TEXT("Zollfeste")))
+	{
+		// Dungeon „Die Zollfeste“ (P2-44): Start in der Eingangshalle (0, −3 m)
+		Shots = {
+			{TEXT("Z1_eingangshalle"), FVector(0, -400, 250), FRotator(-5, 90, 0), false, 10.0f},
+			{TEXT("Z2_torhof"), FVector(-1400, 3200, 900), FRotator(-22, 60, 0), false, 10.0f},
+			{TEXT("Z3_lagerhalle_marga"), FVector(4000, 3300, 700), FRotator(-15, 20, 0), false, 10.0f},
+			{TEXT("Z4_staubgrube_brutmutter"), FVector(-1200, 8400, -200), FRotator(-15, 70, 0), false, 10.0f},
+			{TEXT("Z5_zollhalle"), FVector(-1500, 13800, 700), FRotator(-18, 60, 0), false, 10.0f},
+		};
+	}
 	if (InWorld.GetMapName().Contains(TEXT("HoheMark")))
 	{
 		// Die Hohe Mark (Akt I, PC 2 02.12.): Start auf der Marktstraße (−40, 6 m); Versätze relativ dazu

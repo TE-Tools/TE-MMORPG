@@ -352,6 +352,30 @@ namespace
 			M.Scale = 1.4f; M.WalkSpeed = 90.f; M.RunSpeed = 300.f;
 			T.Add(M);
 		}
+		// --- Dungeon „Die Zollfeste“ (P2-44, St. 14, content-data/dungeons/zollfeste.json): drei Bosse, Mechaniken in PortalisBossMechanics.cpp ---
+		{
+			FPortalisMonsterType M = ByRule(TEXT("marga-russfinger"), LOCTEXT("Marga", "Marga Rußfinger"), 14, 4.f, 1.15f);
+			M.AttackInterval = 2.0f; M.AggroRadius = 1400.f; M.Roam = 400.f; M.Scale = 1.1f;
+			M.LookClass = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C");
+			M.Xp = 900;
+			T.Add(M);
+		}
+		{
+			FPortalisMonsterType M = ByRule(TEXT("rissbrutmutter"), LOCTEXT("Brutmutter", "Die Brutmutter"), 14, 5.f, 1.2f);
+			M.AttackInterval = 2.4f; M.AggroRadius = 1500.f; M.Roam = 300.f; M.WalkSpeed = 80.f; M.RunSpeed = 260.f;
+			M.Animal = TEXT("Barghest"); M.Scale = 2.4f;
+			M.LightIntensity = 4000.f; M.CrackColor = FLinearColor(0.6f, 0.3f, 1.f);
+			M.Xp = 1100;
+			T.Add(M);
+		}
+		{
+			// der-zollwaechter: steinerner Wächter der Pfortenbauer (Steingestalt wie der Felsling, sehr groß)
+			FPortalisMonsterType M = ByRule(TEXT("der-zollwaechter"), LOCTEXT("Zollwaechter", "Der Zollwächter"), 14, 6.f, 1.3f);
+			M.AttackInterval = 2.8f; M.AggroRadius = 1800.f; M.Roam = 400.f; M.WalkSpeed = 80.f; M.RunSpeed = 260.f;
+			M.Scale = 2.8f;
+			M.Xp = 1400;
+			T.Add(M);
+		}
 		// --- Fehlende Quest-Gegner der Startgebiete (P2-43, PC 2; content-data/creatures) ---
 		{
 			// aschekaefer (St. 1, Glutkessel): Käfer im Aschefeld, Panzer für den Kessel (Quest „Käfer für den Kessel“)
