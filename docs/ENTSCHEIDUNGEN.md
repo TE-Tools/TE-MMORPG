@@ -1,5 +1,8 @@
 # Entscheidungen
 
+> Server, Betrieb, Infrastruktur und Finanzierung im Überblick (Soll/Ist, offene Fragen):
+> [portalis/DECISIONS.md](portalis/DECISIONS.md) und die übrigen Dokumente in [portalis/](portalis/PROJECT_OVERVIEW.md).
+
 ## Getroffen
 
 | Datum | Nr. | Entscheidung | Begründung |

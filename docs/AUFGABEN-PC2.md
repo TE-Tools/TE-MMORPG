@@ -85,6 +85,9 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-41 | **Portalwächter in jedem Gebiet**, die Tore **überall hin** öffnen (Thomas, 01.12.: „in jedem Gebiet Portalwächter, die Portale überall hin aufmachen können“) | fertig – PC2 (siehe Rückmeldung „Portalwächter-Netz“) |
 | P2-42 | **Alle Fähigkeiten aller Skillungen fertig** (Thomas, 01.12.: „dass alle Skills für Chars fertig sind“) – Abgleich mit T-15 (Heiler von PC 1) | fertig – PC2 (siehe Rückmeldung „Alle Fähigkeiten“) |
 | P2-43 | **Viele Gegner, Welt und erste Quests spielbar** in allen Startgebieten (Thomas, 01.12.) | offen – **als Nächstes** |
+| P2-45 | **FEHLER (Thomas, 03.12., im Spiel): Monster geben keine Beute.** Prüfen: Beute-Tabelle je Gegnerart (`content-data/creatures`), Beutefenster/Aufheben im Client (`PortalisInventory`, `PortalisCombat` beim Tod), ob neue Gegnerarten (Hohe Mark, Zollfeste, Aschekäfer, Rissranke) überhaupt eine Beute-ID haben | offen – **zuerst** |
+| P2-46 | **FEHLER (Thomas, 03.12.): Monster laufen beim Angreifen nicht zum Spieler und greifen nicht an.** Verdacht: Schlafzustand `bSleeping` (> 90 m, P2-43-Leistungsänderung) wird beim Treffer nicht aufgehoben, oder Bewegung/Angriff hängt an Bodenprüfung bzw. `RootedUntil`. In mehreren Gebieten nachprüfen (Fernangriff aus > 30 m und Nahkampf) | offen – **zuerst** |
+| P2-47 | **Animationen fehlen bei manchen Zaubern** (Thomas, 03.12.). Alle 24 Fähigkeiten aus `PortalisSpecCombat.cpp` und die älteren je Skillung mit `-PortalisSkillTest` durchgehen, Liste „Zauber ohne Animation“ anlegen und passende Animationen aus dem Game Animation Sample zuordnen | offen |
 | T-17 | **Element-Effekte beim Zaubern je Volk + Klickzauber zum Ziehen** | offen |
 | P2-35 | **Porträt mit echtem Kopf** im Spieler- und Zielfenster statt Buchstabe (Thomas, 01.12.) | offen |
 | P2-36 | **Minikarte: viereckige Platte weg, nur der Portalring** (Thomas, 01.12.) | offen |
