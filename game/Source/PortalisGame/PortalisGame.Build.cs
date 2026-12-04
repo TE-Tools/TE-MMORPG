@@ -1,4 +1,4 @@
-using UnrealBuildTool;
+﻿using UnrealBuildTool;
 
 // Spielmodus und Spielercontroller; verbindet später alle Module.
 public class PortalisGame : ModuleRules
@@ -17,6 +17,7 @@ public class PortalisGame : ModuleRules
 			"InputCore",
 			"EnhancedInput",
 			"Json",
+			"HTTP",         // Verbindung zum Portalis-Server (PortalisOnline)
 			"Niagara",
 			"Mover",
 			"RenderCore",

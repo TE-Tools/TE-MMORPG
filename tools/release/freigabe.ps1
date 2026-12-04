@@ -33,6 +33,11 @@ if ($NurDaten) {
   $uat = Join-Path $ue 'Engine\Build\BatchFiles\RunUAT.bat'
   $maps = 'Falkenrast','Frostkamm','Glutkessel','Gruenschleier','HoheMark','KalteKammer','Zollfeste' |
           ForEach-Object { "/Game/Portalis/Maps/$_" }
+  # Packliste für Assets, die der Code per Pfad lädt (lässt kaputte Animationen aus)
+  Write-Host 'Erneuere Packliste (dynamisch geladene Assets) …'
+  & (Join-Path $ue 'Engine\Binaries\Win64\UnrealEditor-Cmd.exe') $project -run=pythonscript `
+      "-script=$(Join-Path $PSScriptRoot 'dynamische_assets.py')" -unattended -nosplash -nopause *> (Join-Path $root 'game\Saved\Logs\dynamische_assets_editor.log')
+  Get-Content (Join-Path $root 'game\Saved\Logs\dynamische_assets.log') -Encoding UTF8 -ErrorAction SilentlyContinue | Select-Object -Last 1
   $archiv = Join-Path $release 'packen'
   if (Test-Path $archiv) { Remove-Item -Recurse -Force $archiv }
   Write-Host "Packe Portalis $version (das dauert) …"

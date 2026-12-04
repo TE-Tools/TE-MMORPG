@@ -36,11 +36,21 @@ Eine Meldung der Art `wartung` mit `"active": true` sperrt im Launcher den Knopf
 - Das Spiel landet bei Mitspielern in `%LocalAppData%\Portalis\Spiel`, die Einstellungen in `%AppData%\Portalis`.
   Die Anmeldung bleibt gespeichert, verschlüsselt mit dem Windows-Konto (DPAPI).
 
+## Packliste (wichtig beim Packen)
+
+Der Code lädt viele Modelle, Tiere und Effekte per Pfad. Die kennt der Packer nur über die Packliste
+`/Game/Portalis/Packen/DA_Packliste` – `freigabe.ps1` erneuert sie vor jedem Packen (`tools/release/dynamische_assets.py`).
+Kaputte Animationen ohne Skelett (Barghest MANE/TAIL) bleiben draußen, sonst stürzt das Packen ab.
+Neue Pfade im Code werden automatisch erkannt; neue Ordner mit zusammengesetzten Namen in `FOLDERS` eintragen.
+
 ## Was der Launcher dem Spiel mitgibt
 
 - Startargumente `-PortalisServer=http://adresse:8080 -PortalisKonto=<Name>`
-- Umgebungsvariable `PORTALIS_TOKEN` (Zugangsschlüssel, gilt kurz). **Das Spiel nutzt beides noch nicht** –
-  das kommt mit dem Mehrspieler-Schritt.
+- Umgebungsvariable `PORTALIS_TOKEN` (Zugangsschlüssel, gilt 15 Minuten).
+- Das Spiel (`PortalisOnline`) holt damit die **Charakterliste vom Server**; Anlegen und Löschen laufen über den Server.
+  Stufe, Taschen usw. liegen noch auf dem Rechner des Spielers (nächster Schritt).
+
+Getestet 04.12.: Launcher → Anmelden → 3,2 GB installiert → Spiel zeigt Server-Charakter; im gepackten Spiel online angelegt (201) und gelöscht (204).
 
 ## Getestet (04.12.2026, PC 2)
 
@@ -51,7 +61,8 @@ Neustart meldet automatisch an; Wartung sperrt „Spielen“; Abmelden löscht d
 
 ## Noch offen
 
-1. Server dauerhaft starten, wenn der PC an ist (Autostart), mit festen Schlüsseln (`PORTALIS_JWT_SECRET`, nicht im Repo).
+1. ~~Server dauerhaft starten~~ – erledigt: `tools/server/server-starten.ps1`, Autostart bei Windows-Anmeldung, eigene Schlüssel, tägliche Sicherung.
 2. Von außen erreichbar: Portfreigabe 8080 im Router und eine kostenlose feste Adresse (DynDNS). Schritt-für-Schritt-Anleitung für Thomas folgt.
 3. Downloads laufen noch über http (ohne Verschlüsselung). Die Prüfsummen schützen vor kaputten Dateien, nicht vor Angreifern im selben Netz. Später https.
-4. Spiel liest die Anmeldung und verbindet sich mit dem Server (Mehrspieler).
+4. Mehrspieler: Spieler sehen sich (Zonenserver, Server-Roadmap Stufe 1, Schritte 3–5).
+5. Launcher-Paket zum Weitergeben: `release/Portalis-Launcher.zip` (Launcher, `server.txt`, LIESMICH).

@@ -1,5 +1,6 @@
-#include "PortalisCharacters.h"
+﻿#include "PortalisCharacters.h"
 
+#include "PortalisOnline.h"
 #include "Engine/World.h"
 #include "Misc/ConfigCacheIni.h"
 #include "Misc/DateTime.h"
@@ -8,7 +9,17 @@
 
 namespace
 {
-	const TCHAR* AccountSection = TEXT("Portalis.Konto");
+	/** Offline: „Portalis.Konto“. Online (Launcher): eigene Liste je Konto und Server, damit sich nichts vermischt. */
+	FString AccountSectionName()
+	{
+		if (!PortalisOnline::IsOnline())
+		{
+			return TEXT("Portalis.Konto");
+		}
+		FString Key = PortalisOnline::Account() + TEXT("@") + PortalisOnline::Server();
+		for (TCHAR& Ch : Key) { if (!FChar::IsAlnum(Ch) && Ch != TEXT('@') && Ch != TEXT('_')) { Ch = TEXT('_'); } }
+		return TEXT("Portalis.Konto.") + Key;
+	}
 
 	FPortalisPeopleDef People(const TCHAR* Id, FText Name, FText Element, FText Home, const TCHAR* Map, const TCHAR* Image, FLinearColor Color,
 		bool bPlayable, FText Description, TArray<FName> Classes, TArray<FString> Female, TArray<FString> Male, TArray<FString> Surnames, FText NotYet = FText())
@@ -42,7 +53,7 @@ namespace
 	{
 		FString Saved;
 		TArray<FString> Ids;
-		if (GConfig->GetString(AccountSection, TEXT("Charaktere"), Saved, GGameUserSettingsIni))
+		if (GConfig->GetString(*AccountSectionName(), TEXT("Charaktere"), Saved, GGameUserSettingsIni))
 		{
 			Saved.ParseIntoArray(Ids, TEXT(","));
 		}
@@ -51,7 +62,7 @@ namespace
 
 	void SaveIdList(const TArray<FString>& Ids)
 	{
-		GConfig->SetString(AccountSection, TEXT("Charaktere"), *FString::Join(Ids, TEXT(",")), GGameUserSettingsIni);
+		GConfig->SetString(*AccountSectionName(), TEXT("Charaktere"), *FString::Join(Ids, TEXT(",")), GGameUserSettingsIni);
 		GConfig->Flush(false, GGameUserSettingsIni);
 		CacheValid() = false;
 	}
@@ -76,8 +87,12 @@ namespace
 			{TEXT("rhimen"), TEXT("Rhuna"), TEXT("Windfeder"), TEXT("frostklinge"), TEXT("Quinn")},
 			{TEXT("velthari"), TEXT("Lyth"), TEXT("Blattgrund"), TEXT("wurzelheiler"), TEXT("Quinn")},
 		};
+		if (PortalisOnline::IsOnline())
+		{
+			return;   // online kommt die Liste vom Server (PortalisOnline::Sync)
+		}
 		FString Dummy;
-		if (GConfig->GetString(AccountSection, TEXT("Charaktere"), Dummy, GGameUserSettingsIni))
+		if (GConfig->GetString(*AccountSectionName(), TEXT("Charaktere"), Dummy, GGameUserSettingsIni))
 		{
 			// Liste gibt es schon: alten Charakteren ohne Nachnamen einen geben
 			for (const FOld& O : Old)
@@ -345,19 +360,47 @@ namespace PortalisCharacters
 		return FText::GetEmpty();
 	}
 
-	FName Create(const FString& First, const FString& Last, FName PeopleId, FName ClassId, const FString& Figure, bool bFemale, FText& OutError)
+	FText CheckNew(const FString& First, const FString& Last, FName PeopleId, FName ClassId)
 	{
 		const FPortalisPeopleDef* P = FindPeople(PeopleId);
 		const FPortalisClassDef* C = FindClass(ClassId);
-		OutError = ValidateName(First, Last);
+		FText Error = ValidateName(First, Last);
+		if (!Error.IsEmpty()) { return Error; }
+		if (!P || !C || !P->Classes.Contains(ClassId)) { return LOCTEXT("SkillungFalsch", "Diese Skillung gibt es nicht."); }
+		if (!P->bPlayable || !C->bPlayable) { return LOCTEXT("NochNicht", "Dieses Volk ist noch nicht spielbar."); }
+		if (IdList().Num() >= MaxCharacters) { return LOCTEXT("ZuViele", "Du hast schon 10 Charaktere."); }
+		return FText::GetEmpty();
+	}
+
+	FName Create(const FString& First, const FString& Last, FName PeopleId, FName ClassId, const FString& Figure, bool bFemale, FText& OutError)
+	{
+		OutError = CheckNew(First, Last, PeopleId, ClassId);
 		if (!OutError.IsEmpty()) { return NAME_None; }
-		const FString Name = First + TEXT(" ") + Last;
-		if (!P || !C || !P->Classes.Contains(ClassId)) { OutError = LOCTEXT("SkillungFalsch", "Diese Skillung gibt es nicht."); return NAME_None; }
-		if (!P->bPlayable || !C->bPlayable) { OutError = LOCTEXT("NochNicht", "Dieses Volk ist noch nicht spielbar."); return NAME_None; }
-		TArray<FString> Ids = IdList();
-		if (Ids.Num() >= MaxCharacters) { OutError = LOCTEXT("ZuViele", "Du hast schon 10 Charaktere."); return NAME_None; }
 		const FString Id = FString::Printf(TEXT("c%llx"), FDateTime::UtcNow().GetTicks() / 10000);
+		return WriteCharacter(Id, First, Last, PeopleId, ClassId, Figure, bFemale, true);
+	}
+
+	FName WriteCharacter(const FString& Id, const FString& First, const FString& Last, FName PeopleId, FName ClassId, const FString& Figure, bool bFemale, bool bFresh)
+	{
+		const FString Name = First.IsEmpty() ? Last : Last.IsEmpty() ? First : First + TEXT(" ") + Last;
+		TArray<FString> Ids = IdList();
 		const FString S = SectionOf(FName(*Id));
+		if (!bFresh)
+		{
+			// Vom Server übernommen: nur die Grunddaten auffrischen, Fortschritt auf diesem Rechner behalten
+			GConfig->SetString(*S, TEXT("Name"), *Name, GGameUserSettingsIni);
+			GConfig->SetString(*S, TEXT("Vorname"), *First, GGameUserSettingsIni);
+			GConfig->SetString(*S, TEXT("Nachname"), *Last, GGameUserSettingsIni);
+			GConfig->SetString(*S, TEXT("Volk"), *PeopleId.ToString(), GGameUserSettingsIni);
+			SetIfMissing(S, TEXT("Skillung"), ClassId.ToString());
+			SetIfMissing(S, TEXT("FreieSkillungen"), ClassId.ToString());
+			SetIfMissing(S, TEXT("Figur"), Figure);
+			FString Old;
+			if (!GConfig->GetString(*S, TEXT("Weiblich"), Old, GGameUserSettingsIni)) { GConfig->SetBool(*S, TEXT("Weiblich"), bFemale, GGameUserSettingsIni); }
+			if (!Ids.Contains(Id)) { Ids.Add(Id); }
+			SaveIdList(Ids);
+			return FName(*Id);
+		}
 		GConfig->EmptySection(*S, GGameUserSettingsIni);
 		GConfig->SetString(*S, TEXT("Name"), *Name, GGameUserSettingsIni);
 		GConfig->SetString(*S, TEXT("Vorname"), *First, GGameUserSettingsIni);
@@ -369,9 +412,15 @@ namespace PortalisCharacters
 		GConfig->SetBool(*S, TEXT("Weiblich"), bFemale, GGameUserSettingsIni);
 		GConfig->SetInt(*S, TEXT("Stufe"), 1, GGameUserSettingsIni);
 		GConfig->SetInt(*S, TEXT("EP"), 0, GGameUserSettingsIni);
-		Ids.Add(Id);
+		if (!Ids.Contains(Id)) { Ids.Add(Id); }
 		SaveIdList(Ids);
 		return FName(*Id);
+	}
+
+	void KeepOnly(const TArray<FString>& ServerIds)
+	{
+		// Reihenfolge wie auf dem Server; Abschnitte entfernter Charaktere bleiben liegen (nichts ohne Rückfrage löschen)
+		SaveIdList(ServerIds);
 	}
 
 	const FPortalisLookOptions& LookOptions(FName People)

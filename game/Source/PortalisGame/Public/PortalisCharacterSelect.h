@@ -58,6 +58,10 @@ private:
 	EPage Current = EPage::Select;
 	FName Selected;
 	bool bConfirmDelete = false;
+	/** Erstellen nur geöffnet, weil die Liste leer war (online: Serverliste kommt noch). */
+	bool bAutoCreate = false;
+	/** Online: Anfrage an den Server läuft (Knöpfe gesperrt). */
+	bool bBusy = false;
 	double NextSave = 0.0;
 	double PawnSeenAt = -1.0;
 	static bool bRestorePending;

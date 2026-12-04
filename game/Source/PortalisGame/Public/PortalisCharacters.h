@@ -108,6 +108,12 @@ namespace PortalisCharacters
 	PORTALISGAME_API FText ValidateName(const FString& First, const FString& Last);
 	/** Legt einen Charakter an; Rückgabe NAME_None bei Fehler (OutError gefüllt). Name = „Vorname Nachname“. */
 	PORTALISGAME_API FName Create(const FString& First, const FString& Last, FName People, FName Class, const FString& Figure, bool bFemale, FText& OutError);
+	/** Prüft ein neues Paar Name/Volk/Skillung, ohne etwas zu speichern (leer = in Ordnung). */
+	PORTALISGAME_API FText CheckNew(const FString& First, const FString& Last, FName People, FName Class);
+	/** Schreibt einen Charakter mit fester Kennung (online: die Server-Kennung). bFresh=false: vorhandenen Fortschritt behalten. */
+	PORTALISGAME_API FName WriteCharacter(const FString& Id, const FString& First, const FString& Last, FName People, FName Class, const FString& Figure, bool bFemale, bool bFresh);
+	/** Online: Liste der Charaktere genau wie auf dem Server (Reihenfolge, nur diese Kennungen). */
+	PORTALISGAME_API void KeepOnly(const TArray<FString>& ServerIds);
 	/** Aussehen-Optionen eines Volkes (unbekannte Völker: die der Menschen). */
 	PORTALISGAME_API const FPortalisLookOptions& LookOptions(FName People);
 	PORTALISGAME_API FPortalisLook GetLook(FName CharId);

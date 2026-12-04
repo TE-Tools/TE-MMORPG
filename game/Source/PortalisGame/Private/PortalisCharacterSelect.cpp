@@ -1,7 +1,8 @@
-#include "PortalisCharacterSelect.h"
+﻿#include "PortalisCharacterSelect.h"
 #include "Widgets/Layout/SScaleBox.h"
 #include "Brushes/SlateDynamicImageBrush.h"
 #include "PortalisCharacters.h"
+#include "PortalisOnline.h"
 #include "PortalisLog.h"
 #include "PortalisMMOCamera.h"
 #include "GameFramework/Pawn.h"
@@ -116,9 +117,38 @@ namespace
 		{
 			if (Args.Num() < 4) { return; }
 			const bool bFemale = Args.Num() < 5 || !Args[4].Equals(TEXT("Mann"), ESearchCase::IgnoreCase);
+			const FString First = Args[0], Last = Args[1];
+			if (PortalisOnline::IsOnline())
+			{
+				PortalisOnline::Create(First, Last, FName(*Args[2]), FName(*Args[3]), bFemale ? TEXT("Quinn") : TEXT("Twinblast"), bFemale, [First, Last](FName Id, const FText& Error)
+				{
+					UE_LOG(LogPortalis, Display, TEXT("[Charaktermenü] Test-Anlage online %s %s: %s"), *First, *Last, Id.IsNone() ? *Error.ToString() : *Id.ToString());
+				});
+				return;
+			}
 			FText Error;
-			const FName Id = PortalisCharacters::Create(Args[0], Args[1], FName(*Args[2]), FName(*Args[3]), bFemale ? TEXT("Quinn") : TEXT("Twinblast"), bFemale, Error);
-			UE_LOG(LogPortalis, Display, TEXT("[Charaktermenü] Test-Anlage %s %s: %s"), *Args[0], *Args[1], Id.IsNone() ? *Error.ToString() : *Id.ToString());
+			const FName Id = PortalisCharacters::Create(First, Last, FName(*Args[2]), FName(*Args[3]), bFemale ? TEXT("Quinn") : TEXT("Twinblast"), bFemale, Error);
+			UE_LOG(LogPortalis, Display, TEXT("[Charaktermenü] Test-Anlage %s %s: %s"), *First, *Last, Id.IsNone() ? *Error.ToString() : *Id.ToString());
+		}));
+
+	FAutoConsoleCommandWithWorldAndArgs CmdDelete(TEXT("portalis.CharakterLoeschen"), TEXT("Test: Charakter löschen – portalis.CharakterLoeschen Vorname Nachname (online über den Server)"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+		{
+			if (Args.Num() < 2) { return; }
+			const FString Full = Args[0] + TEXT(" ") + Args[1];
+			const FPortalisCharacterDef* C = PortalisCharacters::All().FindByPredicate([&Full](const FPortalisCharacterDef& D) { return D.Name.ToString().Equals(Full, ESearchCase::IgnoreCase); });
+			if (!C) { UE_LOG(LogPortalis, Warning, TEXT("[Charaktermenü] Test-Löschen: %s nicht gefunden"), *Full); return; }
+			const FName Id = C->Id;
+			if (PortalisOnline::IsOnline())
+			{
+				PortalisOnline::Delete(Id, [Full](const FText& Error)
+				{
+					UE_LOG(LogPortalis, Display, TEXT("[Charaktermenü] Test-Löschen online %s: %s"), *Full, Error.IsEmpty() ? TEXT("ok") : *Error.ToString());
+				});
+				return;
+			}
+			PortalisCharacters::Delete(Id);
+			UE_LOG(LogPortalis, Display, TEXT("[Charaktermenü] Test-Löschen %s: ok"), *Full);
 		}));
 
 	FAutoConsoleCommandWithWorldAndArgs CmdPlay(TEXT("portalis.Spielen"), TEXT("Test: Charakter wählen und starten (Kennung, z. B. mensch)"),
@@ -211,9 +241,11 @@ void UPortalisCharacterSelectSubsystem::Show(bool bCreatePage)
 	bConfirmDelete = false;
 	Selected = PortalisCharacters::Active().Id;
 	Current = EPage::Select;
+	bAutoCreate = false;
 	if (bCreatePage || PortalisCharacters::All().Num() == 0)
 	{
 		StartCreate();
+		bAutoCreate = !bCreatePage;   // nur geöffnet, weil die Liste leer war (online evtl. noch nicht geladen)
 	}
 	SAssignNew(Page, SBox);
 	// Spielname mit Symbol über dem Menü (E64)
@@ -266,6 +298,26 @@ void UPortalisCharacterSelectSubsystem::Show(bool bCreatePage)
 		PC->SetShowMouseCursor(true);
 	}
 	UE_LOG(LogPortalis, Display, TEXT("[Charaktermenü] geöffnet (%d Charaktere, aktiv: %s)"), PortalisCharacters::All().Num(), *PortalisCharacters::Active().Id.ToString());
+
+	// Online (Launcher): Liste einmal vom Server holen, danach neu aufbauen
+	if (PortalisOnline::IsOnline() && !PortalisOnline::IsSynced())
+	{
+		TWeakObjectPtr<UPortalisCharacterSelectSubsystem> Weak(this);
+		PortalisOnline::Sync([Weak](bool bOk)
+		{
+			if (!Weak.IsValid() || !Weak->Widget.IsValid()) { return; }
+			if (bOk)
+			{
+				if (PortalisCharacters::All().Num() == 0) { Weak->StartCreate(); }
+				else if (Weak->Current == EPage::Create && Weak->bAutoCreate)
+				{
+					Weak->Current = EPage::Select;   // Erstellen war nur geöffnet, weil die Liste noch leer war
+				}
+				Weak->Selected = PortalisCharacters::Active().Id;
+			}
+			Weak->Rebuild();
+		});
+	}
 }
 
 void UPortalisCharacterSelectSubsystem::Hide()
@@ -443,6 +495,16 @@ TSharedRef<SWidget> UPortalisCharacterSelectSubsystem::BuildSelect()
 	TSharedRef<SVerticalBox> Left = SNew(SVerticalBox)
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
 		[ Label(FText::Format(LOCTEXT("Liste", "Deine Charaktere  ({0}/{1})"), FText::AsNumber(Chars.Num()), FText::AsNumber(PortalisCharacters::MaxCharacters)), 15, Gold) ]
+		// Online (Launcher): mit welchem Konto/Server, oder was schiefging
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
+		[
+			PortalisOnline::IsOnline()
+			? Label(!PortalisOnline::LastError().IsEmpty() ? PortalisOnline::LastError()
+				: !PortalisOnline::IsSynced() ? LOCTEXT("OnlineLaedt", "Verbinde mit dem Server …")
+				: FText::Format(LOCTEXT("OnlineKonto", "Online als {0}"), FText::FromString(PortalisOnline::Account())),
+				11, !PortalisOnline::LastError().IsEmpty() ? FLinearColor(0.95f, 0.45f, 0.35f) : TextCol, false)
+			: SNullWidget::NullWidget
+		]
 		+ SVerticalBox::Slot().FillHeight(1.f)[ List ]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 10, 0, 0)
 		[
@@ -530,7 +592,30 @@ TSharedRef<SWidget> UPortalisCharacterSelectSubsystem::BuildSelect()
 									SNew(SButton).HAlign(HAlign_Center).ContentPadding(FMargin(10, 10)).ButtonColorAndOpacity(FLinearColor(0.6f, 0.12f, 0.08f))
 									.OnClicked_Lambda([Weak, Id]()
 									{
-										if (Weak.IsValid())
+										if (Weak.IsValid() && PortalisOnline::IsOnline())
+										{
+											// Online: erst auf dem Server löschen, dann lokal
+											if (Weak->bBusy) { return FReply::Handled(); }
+											Weak->bBusy = true;
+											PortalisOnline::Delete(Id, [Weak, Id](const FText& Error)
+											{
+												if (!Weak.IsValid()) { return; }
+												Weak->bBusy = false;
+												Weak->bConfirmDelete = false;
+												if (Error.IsEmpty())
+												{
+													UE_LOG(LogPortalis, Display, TEXT("[Charaktermenü] online gelöscht: %s"), *Id.ToString());
+													Weak->Selected = NAME_None;
+													if (PortalisCharacters::All().Num() == 0) { Weak->StartCreate(); }
+												}
+												else
+												{
+													UE_LOG(LogPortalis, Warning, TEXT("[Charaktermenü] Löschen abgelehnt: %s"), *Error.ToString());
+												}
+												if (Weak->Widget.IsValid()) { Weak->Rebuild(); }
+											});
+										}
+										else if (Weak.IsValid())
 										{
 											UE_LOG(LogPortalis, Display, TEXT("[Charaktermenü] gelöscht: %s"), *Id.ToString());
 											PortalisCharacters::Delete(Id);
@@ -611,6 +696,33 @@ void UPortalisCharacterSelectSubsystem::RandomizeName()
 void UPortalisCharacterSelectSubsystem::DoCreate()
 {
 	const FString Look = bNewFemale ? FemaleLooks[NewLook % 2] : MaleLooks[NewLook % 2];
+	if (PortalisOnline::IsOnline())
+	{
+		// Online: der Server vergibt die Kennung und prüft, ob der Name auf dem ganzen Server frei ist
+		if (bBusy) { return; }
+		bBusy = true;
+		CreateError = LOCTEXT("WirdAngelegt", "Wird auf dem Server angelegt …");
+		Rebuild();
+		TWeakObjectPtr<UPortalisCharacterSelectSubsystem> Weak(this);
+		const FString First = NewFirst.TrimStartAndEnd(), Last = NewLast.TrimStartAndEnd();
+		PortalisOnline::Create(First, Last, NewPeople, NewClass, Look, bNewFemale, [Weak, First, Last, Look](FName Id, const FText& Error)
+		{
+			if (!Weak.IsValid()) { return; }
+			Weak->bBusy = false;
+			Weak->CreateError = Error;
+			if (!Id.IsNone())
+			{
+				PortalisCharacters::SetLook(Id, Weak->NewAppearance);
+				UE_LOG(LogPortalis, Display, TEXT("[Charaktermenü] online erstellt: %s %s (%s, %s, %s) → %s"), *First, *Last,
+					*Weak->NewPeople.ToString(), *Weak->NewClass.ToString(), *Look, *Id.ToString());
+				Weak->Selected = Id;
+				Weak->Current = EPage::Select;
+				Weak->bAutoCreate = false;
+			}
+			if (Weak->Widget.IsValid()) { Weak->Rebuild(); }
+		});
+		return;
+	}
 	const FName Id = PortalisCharacters::Create(NewFirst.TrimStartAndEnd(), NewLast.TrimStartAndEnd(), NewPeople, NewClass, Look, bNewFemale, CreateError);
 	if (Id.IsNone())
 	{
