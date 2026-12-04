@@ -12,6 +12,11 @@ class APortalisMonster;
  *  - Die Brutmutter: Brutsäcke platzen (Kreis, danach 2 kleine Rissbrut), Säurestrahl (Streifen vor ihr – aus dem Weg gehen)
  *  - Der Zollwächter: Zollplatten (Bodenplatten leuchten auf und schlagen ein – auf dunkle Platten wechseln), Steinfaust (schwerer Schlag:
  *    Schildblock, Klingenwall, Kristallbarriere oder Lichtschild helfen)
+ * Heroisch (UPortalisDungeonSubsystem::IsHeroic, Mechaniken mit „from“: „heroisch“):
+ *  - Marga: Rauchtöpfe – dunkle Rauchwolken (erst Warnkreis), darin kann man kein Ziel auswählen
+ *  - Brutmutter: Brutwelle – bei 50 % platzen fünf Säcke rund um sie gleichzeitig
+ *  - Zollwächter: Zollschranke – eine Lichtwand teilt die Halle, die vollere Seite wird getroffen. Im Einzelspieler-
+ *    Prototyp ist das immer die eigene Seite: man muss hinüberwechseln. Mit Gruppe zählt später der Server die Seiten.
  * Warnflächen aus MI_Portalis_Warnkreis (rot leuchtend). Einzelspieler-Prototyp: Schaden nach Anteil am Leben, später rechnet der Server.
  */
 UCLASS()
@@ -28,9 +33,21 @@ private:
 	struct FBoss
 	{
 		TWeakObjectPtr<APortalisMonster> Monster;
-		double NextA = 0.0, NextB = 0.0;
+		double NextA = 0.0, NextB = 0.0, NextC = 0.0;   // NextC: heroische Mechanik
 		bool bAdds70 = false, bAdds40 = false, bWasFighting = false;
+		bool bWave50 = false;                           // Brutwelle (heroisch) schon ausgelöst
 	};
+	/** Rauchwolke (Marga, heroisch): wer darin steht, kann kein Ziel auswählen. */
+	struct FSmoke
+	{
+		FVector Center = FVector::ZeroVector;
+		float Radius = 450.f;
+		double From = 0.0, Until = 0.0;
+		TWeakObjectPtr<AActor> Visual;
+	};
+	void Smoke(const FVector& Center, float Delay, float Duration);
+	TArray<FSmoke> Smokes;
+	bool bInSmoke = false;
 	struct FWarn
 	{
 		FVector Center = FVector::ZeroVector;

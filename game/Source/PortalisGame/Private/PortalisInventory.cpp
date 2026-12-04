@@ -1,6 +1,8 @@
 #include "PortalisInventory.h"
 #include "PortalisCharacters.h"
+#include "PortalisDungeons.h"
 #include "PortalisLog.h"
+#include "Engine/GameInstance.h"
 
 #include "Dom/JsonObject.h"
 #include "HAL/FileManager.h"
@@ -674,6 +676,8 @@ void UPortalisInventorySubsystem::RollLootList(FName CreatureId, TArray<FPortali
 		// Andere Gegner ohne Beuteliste (z. B. Wildschwein): mit 50 % ein Splitter.
 		TArray<FString> BossItems;
 		bool bBoss = false;
+		// Heroische Instanz: Beute aus loot.heroisch (PortalisDungeons.h)
+		const bool bHeroic = UPortalisDungeonSubsystem::IsHeroic(GetGameInstance() ? GetGameInstance()->GetWorld() : nullptr);
 		TArray<FString> Files;
 		const FString Dir = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../content-data/dungeons"));
 		IFileManager::Get().FindFiles(Files, *(Dir / TEXT("*.json")), true, false);
@@ -692,7 +696,13 @@ void UPortalisInventorySubsystem::RollLootList(FName CreatureId, TArray<FPortali
 				if (BO && BO->GetStringField(TEXT("id")) == CreatureId.ToString())
 				{
 					bBoss = true;
-					if (BO->TryGetObjectField(TEXT("loot"), BL)) { (*BL)->TryGetStringArrayField(TEXT("normal"), BossItems); }
+					if (BO->TryGetObjectField(TEXT("loot"), BL))
+					{
+						if (!bHeroic || !(*BL)->TryGetStringArrayField(TEXT("heroisch"), BossItems) || BossItems.Num() == 0)
+						{
+							(*BL)->TryGetStringArrayField(TEXT("normal"), BossItems);
+						}
+					}
 				}
 			}
 		}
@@ -702,7 +712,7 @@ void UPortalisInventorySubsystem::RollLootList(FName CreatureId, TArray<FPortali
 			{
 				Put(FName(*BossItems[FMath::RandRange(0, BossItems.Num() - 1)]), 1);
 			}
-			Put(TEXT("amethyst-splitter-2"), FMath::RandRange(1, 3));
+			Put(TEXT("amethyst-splitter-2"), bHeroic ? FMath::RandRange(2, 4) : FMath::RandRange(1, 3));
 		}
 		else if (FMath::FRand() < 0.5f)
 		{

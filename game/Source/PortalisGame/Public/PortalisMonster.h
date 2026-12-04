@@ -76,6 +76,9 @@ public:
 	/** Nach dem Nehmen: ist nichts mehr da, erlischt das Leuchten und die Leiche verschwindet bald. */
 	void LootChanged();
 
+	/** Schaden-Faktor (heroische Instanz: UPortalisDungeonSubsystem::HeroicDamage). */
+	float DamageMult = 1.f;
+
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<UCapsuleComponent> Capsule;
 	UPROPERTY(VisibleAnywhere)

@@ -2,6 +2,7 @@
 #include "PortalisBossMechanics.h"
 #include "PortalisCharacters.h"
 #include "PortalisCombat.h"
+#include "PortalisDungeons.h"
 #include "PortalisHUD.h"
 #include "PortalisLog.h"
 #include "PortalisMonster.h"
@@ -19,6 +20,8 @@
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "Materials/MaterialInterface.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "NiagaraComponent.h"
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraSystem.h"
 
@@ -108,6 +111,17 @@ void UPortalisBossMechanicsSubsystem::Rect(const FVector& Start, float Yaw, floa
 	Warns.Add(W);
 }
 
+void UPortalisBossMechanicsSubsystem::Smoke(const FVector& Center, float Delay, float Duration)
+{
+	// Erst ein Warnkreis (ohne Schaden), dann steht die Wolke Duration Sekunden
+	Circle(Center, 450.f, Delay, 0.f, LOCTEXT("Rauchtopf", "Rauchtopf"));
+	FSmoke S;
+	S.Center = Center;
+	S.From = GetWorld()->GetTimeSeconds() + Delay;
+	S.Until = S.From + Duration;
+	Smokes.Add(S);
+}
+
 void UPortalisBossMechanicsSubsystem::SpawnAdds(FName Type, const FVector& Where, int32 Count)
 {
 	for (int32 i = 0; i < Count; ++i)
@@ -159,8 +173,16 @@ void UPortalisBossMechanicsSubsystem::Tick(float DeltaTime)
 				{
 					M->Unit->ApplyDamage(1.f);   // Boss wird aufmerksam, Kampf beginnt
 					Player->MaxHealth = Player->Health = 100000.f;   // im Test nicht sterben
-					StepAt = T + 24.0;
-					++Step;
+					StepAt = T + 14.5;   // heroische Mechanik kommt nach 12 s (+ Warnzeit)
+					Step = 10;
+				}
+				else if (Step == 10)
+				{
+					M->Unit->ApplyDamage(1.f);   // im Kampf halten
+					FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Rundgang/Screenshots") / FString::Printf(TEXT("bosstest_%s_mitte.png"), *TestBoss), false, false);
+					UE_LOG(LogPortalis, Display, TEXT("[Boss] Test: Bild Mitte, heroisch=%d, Leben Boss %.0f/%.0f"), UPortalisDungeonSubsystem::IsHeroic(W) ? 1 : 0, M->Unit->Health, M->Unit->MaxHealth);
+					StepAt = T + 9.5;
+					Step = 2;
 				}
 				else if (Step == 2)
 				{
@@ -223,7 +245,7 @@ void UPortalisBossMechanicsSubsystem::Tick(float DeltaTime)
 				bHit = FVector::Dist2D(PA->GetActorLocation(), Wn.Center) <= Wn.Size.X;
 			}
 			bHit &= FMath::Abs(D.Z) < 400.f;
-			if (bHit)
+			if (bHit && Wn.DamageShare > 0.f)
 			{
 				Player->ApplyDamage(Player->MaxHealth * Wn.DamageShare, false);
 				UE_LOG(LogPortalis, Display, TEXT("[Boss] %s trifft den Spieler"), *Wn.Name.ToString());
@@ -244,6 +266,72 @@ void UPortalisBossMechanicsSubsystem::Tick(float DeltaTime)
 		Warns.RemoveAt(i);
 	}
 
+	// Rauchwolken (heroisch): erscheinen nach dem Warnkreis, darin kein Ziel
+	bool bSmokeNow = false;
+	for (int32 i = Smokes.Num() - 1; i >= 0; --i)
+	{
+		FSmoke& S = Smokes[i];
+		if (T >= S.Until)
+		{
+			if (S.Visual.IsValid()) { S.Visual->Destroy(); }
+			Smokes.RemoveAt(i);
+			continue;
+		}
+		if (T < S.From)
+		{
+			continue;
+		}
+		if (!S.Visual.IsValid())
+		{
+			FActorSpawnParameters P;
+			P.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+			if (AStaticMeshActor* A = W->SpawnActor<AStaticMeshActor>(S.Center, FRotator::ZeroRotator, P))
+			{
+				UStaticMeshComponent* C = A->GetStaticMeshComponent();
+				C->SetMobility(EComponentMobility::Movable);
+				C->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere")));
+				// dunkelgrauer Rauch (M_Portalis_Farbe mit Parameter „Farbe“)
+				C->SetMaterial(0, LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Portalis/Materialien/M_Portalis_Obsidian.M_Portalis_Obsidian")));
+				C->SetCastShadow(false);
+				// qualmender Topf in der Mitte
+				if (UNiagaraSystem* Fx = LoadObject<UNiagaraSystem>(nullptr, TEXT("/Game/ElderboomVillage/Particles/NS_Fire_Medium_Smoke.NS_Fire_Medium_Smoke")))
+				{
+					if (UNiagaraComponent* N = UNiagaraFunctionLibrary::SpawnSystemAttached(Fx, C, NAME_None, FVector::ZeroVector, FRotator::ZeroRotator, EAttachLocation::KeepRelativeOffset, true))
+					{
+						N->SetUsingAbsoluteScale(true);   // nicht mit der Kuppel mitwachsen
+						N->SetWorldScale3D(FVector(0.8f));
+						N->SetWorldLocation(S.Center + FVector(0, 0, 150.f));   // oben aus der Kuppel
+					}
+				}
+				C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+				A->SetActorScale3D(FVector(S.Radius / 50.f, S.Radius / 50.f, 3.2f));   // flache dunkle Kuppel, 3,2 m hoch
+				S.Visual = A;
+			}
+		}
+		if (PA && FVector::Dist2D(PA->GetActorLocation(), S.Center) <= S.Radius && FMath::Abs(PA->GetActorLocation().Z - S.Center.Z) < 400.f)
+		{
+			bSmokeNow = true;
+		}
+	}
+	if (bSmokeNow && Combat && Combat->GetTarget())
+	{
+		Combat->SetTarget(nullptr);
+	}
+	if (bSmokeNow != bInSmoke)
+	{
+		bInSmoke = bSmokeNow;
+		if (bInSmoke && Player)
+		{
+			if (UPortalisHUDSubsystem* Hud = W->GetSubsystem<UPortalisHUDSubsystem>())
+			{
+				Hud->AddFloatingText(Player, LOCTEXT("ImRauch", "Im Rauch – kein Ziel!").ToString(), FLinearColor(0.75f, 0.75f, 0.8f));
+			}
+			UE_LOG(LogPortalis, Display, TEXT("[Boss] Spieler steht im Rauch, Ziel aufgehoben"));
+		}
+	}
+
+	const bool bHeroic = UPortalisDungeonSubsystem::IsHeroic(W);
+
 	// Bosse: Mechaniken, solange sie kämpfen
 	for (FBoss& B : Bosses)
 	{
@@ -257,7 +345,7 @@ void UPortalisBossMechanicsSubsystem::Tick(float DeltaTime)
 		{
 			if (!M->Unit->IsAlive() || M->Unit->Health >= M->Unit->MaxHealth)
 			{
-				B.bAdds70 = B.bAdds40 = false;   // zurückgesetzt (Spieler gestorben / Boss neu)
+				B.bAdds70 = B.bAdds40 = B.bWave50 = false;   // zurückgesetzt (Spieler gestorben / Boss neu)
 			}
 			B.bWasFighting = false;
 			continue;
@@ -267,6 +355,7 @@ void UPortalisBossMechanicsSubsystem::Tick(float DeltaTime)
 			B.bWasFighting = true;
 			B.NextA = T + 4.0;
 			B.NextB = T + 7.0;
+			B.NextC = T + 12.0;
 		}
 		const FName Id = M->GetType()->Id;
 		const float Hp = M->Unit->Health / FMath::Max(1.f, M->Unit->MaxHealth);
@@ -292,6 +381,15 @@ void UPortalisBossMechanicsSubsystem::Tick(float DeltaTime)
 				Say(M, LOCTEXT("Pfiff", "Pfiff nach Verstärkung!"));
 				SpawnAdds(TEXT("schmuggler"), Ground - FRotator(0.f, M->GetActorRotation().Yaw, 0.f).Vector() * 800.f, 2);
 			}
+			if (bHeroic && T >= B.NextC)
+			{
+				// Rauchtöpfe (heroisch): eine Wolke auf dem Spieler, eine zweite daneben – heraustreten, dann wieder Ziel wählen
+				B.NextC = T + 15.0;
+				Say(M, LOCTEXT("Rauchtoepfe", "Rauchtöpfe!"));
+				Smoke(Pp, 1.8f, 10.f);
+				const float A = FMath::FRandRange(0.f, 2.f * PI);
+				Smoke(Pp + FVector(FMath::Cos(A), FMath::Sin(A), 0.f) * 1000.f, 1.8f, 10.f);
+			}
 		}
 		else if (Id == Mother)
 		{
@@ -309,6 +407,18 @@ void UPortalisBossMechanicsSubsystem::Tick(float DeltaTime)
 				Say(M, LOCTEXT("Saeure", "Säurestrahl!"));
 				const float Yaw = (Pp - Bp).GetSafeNormal2D().Rotation().Yaw;
 				Rect(Ground, Yaw, 1100.f, 400.f, 1.8f, 0.3f, LOCTEXT("Saeurestrahl", "Säurestrahl"));
+			}
+			if (bHeroic && Hp <= 0.5f && !B.bWave50)
+			{
+				// Brutwelle (heroisch): alle verbliebenen Säcke an den Wänden platzen gleichzeitig – fünf Kreise rund um sie
+				B.bWave50 = true;
+				Say(M, LOCTEXT("Brutwelle", "Brutwelle! Alle Säcke platzen!"));
+				const float Start = FMath::FRandRange(0.f, 2.f * PI);
+				for (int32 k = 0; k < 5; ++k)
+				{
+					const float A = Start + k * 2.f * PI / 5.f;
+					Circle(Ground + FVector(FMath::Cos(A), FMath::Sin(A), 0.f) * 900.f, 380.f, 3.0f, 0.2f, LOCTEXT("Brutsack2", "Brutsack"), TEXT("rissbrut"), 1);
+				}
 			}
 		}
 		else if (Id == Warden)
@@ -332,6 +442,16 @@ void UPortalisBossMechanicsSubsystem::Tick(float DeltaTime)
 				B.NextB = T + 12.0;
 				Say(M, LOCTEXT("Steinfaust", "Steinfaust! (Abwehr benutzen)"));
 				Player->ApplyMeleeDamage(Player->MaxHealth * 0.35f, M->Unit);
+			}
+			if (bHeroic && T >= B.NextC)
+			{
+				// Zollschranke (heroisch): Lichtwand entlang der Hallenmitte (Längsachse durch den Wächter); die vollere
+				// Seite wird getroffen. Allein ist das immer die eigene Seite → hinüberwechseln (3,5 s Zeit).
+				B.NextC = T + 18.0;
+				Say(M, LOCTEXT("Zollschranke", "Zollschranke! Verteilt euch auf beide Seiten!"));
+				const float Side = Pp.X >= Bp.X ? 0.f : 180.f;   // Yaw 0 = +X-Seite
+				Rect(FVector(Bp.X, Pp.Y, Pp.Z), Side, 2200.f, 3600.f, 3.5f, 0.5f, LOCTEXT("Zollschranke2", "Zollschranke"));
+				Rect(FVector(Bp.X, Pp.Y - 1800.f, Pp.Z), 90.f, 3600.f, 60.f, 3.5f, 0.f, LOCTEXT("Lichtwand", "Lichtwand"));   // die Wand selbst (nur Anzeige)
 			}
 		}
 	}

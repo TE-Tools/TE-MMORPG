@@ -1343,9 +1343,17 @@ Bildrate danach: Glutkessel 85 FPS, Windkamm 83 FPS, Grünschleier 42 FPS (Tour,
   - **Brutmutter:** Brutsack platzt (Kreis, danach 2 Rissbrut), Säurestrahl (Streifen in Blickrichtung)
   - **Zollwächter:** Zollplatten (Platten unter und neben dem Spieler), Steinfaust (35 % über `ApplyMeleeDamage`, Abwehr hilft)
   - Test: `-PortalisBossTest=<boss-id>`. Alle drei geprüft, die Mechaniken lösen aus und treffen.
+- **Heroisch (04.12., fertig):**
+  - Am Tor fragt ein Fenster „Normal / Heroisch / Abbrechen“ (`PortalisDungeons.cpp`, nur wenn die Daten „heroisch“ anbieten).
+  - In heroisch haben die Gegner +60 % Leben und +35 % Schaden.
+  - Neue Mechaniken:
+    - **Rauchtöpfe:** dunkle Kuppeln mit qualmendem Topf; wer darin steht, verliert das Ziel.
+    - **Brutwelle:** bei 50 % fünf Säcke gleichzeitig.
+    - **Zollschranke:** halbe Halle leuchtet, man muss hinüberwechseln. Allein ist immer die eigene Seite die „vollere“.
+  - Beute aus `loot.heroisch` (30 %-Regel bleibt), dazu 2–4 Splitter.
+  - Test: `-PortalisBossTest=<boss> -PortalisHeroisch`, alle drei geprüft (Bild `bosstest_<boss>_mitte.png`). Fenster: `-PortalisInstanzTest=Zollfeste -PortalisAuswahlBild`.
+  - Beute der Bosse aus den Daten: fertig (P2-51).
 - **Offen:**
-  - heroische Mechaniken (Rauchtöpfe, Brutwelle, Zollschranke)
-  - Beute der Bosse aus den Daten
   - Gruppen-/Instanzlogik des Servers
   - Questziel „dungeon-betreten“ zählt noch nicht (blockiert aber nicht)
 - **Achtung Testskripte:** Ein Test hatte die aktive Figur auf Rhuna (Aeren, Eis-Gestalt = „Glas-Look“) stehen lassen. Thomas' Ilka ist wieder aktiv.

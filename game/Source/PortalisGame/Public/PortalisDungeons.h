@@ -20,9 +20,29 @@ public:
 	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
 	virtual void Tick(float DeltaTime) override;
 	virtual TStatId GetStatId() const override;
+	virtual void Deinitialize() override;
+
+	/**
+	 * Schwierigkeit der Instanz (content-data/dungeons: difficulties). Am Tor fragt ein kleines Fenster „Normal / Heroisch“,
+	 * die Wahl gilt für den nächsten Besuch. Heroisch: Gegner +60 % Leben, +35 % Schaden, zusätzliche Bossmechaniken
+	 * (Feld „from“: „heroisch“) und Beute aus loot.heroisch. Später entscheidet der Server.
+	 */
+	static bool IsHeroic(const UWorld* World);
+	static FName GetDifficulty() { return Difficulty; }
+	static constexpr float HeroicHealth = 1.6f;
+	static constexpr float HeroicDamage = 1.35f;
+	/** Kennung des Dungeons (content-data/dungeons) dieser Karte, sonst NAME_None. */
+	static FName DungeonIdOf(const UWorld* World);
 
 private:
 	void Travel(const TCHAR* Map, bool bArriveAtGate);
+	void ShowChoice(const TCHAR* Inside, const FString& DungeonName);
+	void CloseChoice();
+
+	static FName Difficulty;
+	TSharedPtr<class SWidget> ChoiceWidget;
+	FString ChoiceFor;          // Karte, für die das Fenster gerade offen ist
+	FString ChoiceDeclined;     // abgebrochen: erst nach Weggehen wieder fragen
 
 	double Started = -1.0;
 	bool bArmed = false;       // erst nach etwas Abstand zum Ein-/Ausgang auslösen (sonst sofort zurück)

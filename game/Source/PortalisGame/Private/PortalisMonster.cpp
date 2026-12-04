@@ -1,5 +1,6 @@
 #include "PortalisMonster.h"
 #include "PortalisCombat.h"
+#include "PortalisDungeons.h"
 #include "PortalisLog.h"
 #include "PortalisUnit.h"
 
@@ -551,6 +552,12 @@ void APortalisMonster::BeginPlay()
 	Unit->bHostile = !Type->bFriendly;
 	Unit->Level = Type->Level;
 	Unit->MaxHealth = Unit->Health = Type->Health;
+	if (UPortalisDungeonSubsystem::IsHeroic(GetWorld()))
+	{
+		// Heroische Instanz: mehr Leben und Schaden (PortalisDungeons.h)
+		Unit->MaxHealth = Unit->Health = FMath::RoundToFloat(Type->Health * UPortalisDungeonSubsystem::HeroicHealth);
+		DamageMult = UPortalisDungeonSubsystem::HeroicDamage;
+	}
 	Unit->HeightCm = 185.f * Type->Scale;
 	SetActorScale3D(FVector(Type->Scale));
 
@@ -984,7 +991,7 @@ void APortalisMonster::Tick(float DeltaSeconds)
 		PendingHitAt = 0.0;
 		if (bPlayerAlive && PlayerDist < 320.f + Reach && !Unit->IsStunned())
 		{
-			PlayerUnit->ApplyMeleeDamage(FMath::FRandRange(Type->DamageMin, Type->DamageMax), Unit);   // Blocken/Parieren/Dornen (P2-42)
+			PlayerUnit->ApplyMeleeDamage(FMath::FRandRange(Type->DamageMin, Type->DamageMax) * DamageMult, Unit);   // Blocken/Parieren/Dornen (P2-42)
 		}
 	}
 	// Bildrate (Thomas 02.12.): weit weg (> 90 m) und nicht im Kampf → ruhen: keine Animation, kein Umherlaufen
