@@ -659,15 +659,21 @@ int32 UPortalisInventorySubsystem::FreeSlots()
 	return N;
 }
 
-void UPortalisInventorySubsystem::RollLoot(FName CreatureId, TArray<FPortalisItemStack>& OutGot, bool& bOutBagsFull)
+void UPortalisInventorySubsystem::RollLootList(FName CreatureId, TArray<FPortalisItemStack>& Out) const
 {
+	auto Put = [&Out](FName Item, int32 Count)
+	{
+		if (Count > 0) { Out.Add({ Item, Count }); }
+	};
 	TSharedPtr<FJsonObject> J = LoadJson(ContentFile(TEXT("creatures"), CreatureId));
 	const TArray<TSharedPtr<FJsonValue>>* Loot = nullptr;
 	if (!J || !J->TryGetArrayField(TEXT("loot"), Loot) || Loot->Num() == 0)
 	{
-		// P2-45 (Thomas 03.12.: „Monster geben keine Beute“): Bosse haben ihre Beute nur in content-data/dungeons
-		// (bosses[].loot.normal) – ein Gegenstand daraus plus Splitter. Andere Gegner ohne Beuteliste: Splitter.
+		// Bosse haben ihre Beute nur in content-data/dungeons (bosses[].loot.normal). Persönliche Beute
+		// (Thomas 04.12.): nicht jeder Boss gibt einen Gegenstand, sondern nur mit 30 % Chance – Splitter immer.
+		// Andere Gegner ohne Beuteliste (z. B. Wildschwein): mit 50 % ein Splitter.
 		TArray<FString> BossItems;
+		bool bBoss = false;
 		TArray<FString> Files;
 		const FString Dir = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../content-data/dungeons"));
 		IFileManager::Get().FindFiles(Files, *(Dir / TEXT("*.json")), true, false);
@@ -683,26 +689,24 @@ void UPortalisInventorySubsystem::RollLoot(FName CreatureId, TArray<FPortalisIte
 			{
 				const TSharedPtr<FJsonObject>* BL = nullptr;
 				const TSharedPtr<FJsonObject> BO = B->AsObject();
-				if (BO && BO->GetStringField(TEXT("id")) == CreatureId.ToString() && BO->TryGetObjectField(TEXT("loot"), BL))
+				if (BO && BO->GetStringField(TEXT("id")) == CreatureId.ToString())
 				{
-					(*BL)->TryGetStringArrayField(TEXT("normal"), BossItems);
+					bBoss = true;
+					if (BO->TryGetObjectField(TEXT("loot"), BL)) { (*BL)->TryGetStringArrayField(TEXT("normal"), BossItems); }
 				}
 			}
 		}
-		auto Give = [&](FName Item, int32 Want)
+		if (bBoss)
 		{
-			const int32 Got = Add(Item, Want);
-			if (Got > 0) { OutGot.Add({ Item, Got }); }
-			if (Got < Want) { bOutBagsFull = true; }
-		};
-		if (BossItems.Num())
-		{
-			Give(FName(*BossItems[FMath::RandRange(0, BossItems.Num() - 1)]), 1);
-			Give(TEXT("amethyst-splitter-2"), FMath::RandRange(1, 3));
+			if (BossItems.Num() && FMath::FRand() < BossItemChance)
+			{
+				Put(FName(*BossItems[FMath::RandRange(0, BossItems.Num() - 1)]), 1);
+			}
+			Put(TEXT("amethyst-splitter-2"), FMath::RandRange(1, 3));
 		}
 		else if (FMath::FRand() < 0.5f)
 		{
-			Give(TEXT("amethyst-splitter-3"), 1);
+			Put(TEXT("amethyst-splitter-3"), 1);
 		}
 		return;
 	}
@@ -727,17 +731,19 @@ void UPortalisInventorySubsystem::RollLoot(FName CreatureId, TArray<FPortalisIte
 		int32 Min = 1, Max = 1;
 		E->TryGetNumberField(TEXT("min"), Min);
 		E->TryGetNumberField(TEXT("max"), Max);
-		const FName Item(*E->GetStringField(TEXT("item")));
-		const int32 Want = FMath::RandRange(FMath::Max(1, Min), FMath::Max(Min, Max));
-		const int32 Got = Add(Item, Want);
-		if (Got > 0)
-		{
-			OutGot.Add({ Item, Got });
-		}
-		if (Got < Want)
-		{
-			bOutBagsFull = true;
-		}
+		Put(FName(*E->GetStringField(TEXT("item"))), FMath::RandRange(FMath::Max(1, Min), FMath::Max(Min, Max)));
+	}
+}
+
+void UPortalisInventorySubsystem::RollLoot(FName CreatureId, TArray<FPortalisItemStack>& OutGot, bool& bOutBagsFull)
+{
+	TArray<FPortalisItemStack> Rolled;
+	RollLootList(CreatureId, Rolled);
+	for (const FPortalisItemStack& S : Rolled)
+	{
+		const int32 Got = Add(S.Id, S.Count);
+		if (Got > 0) { OutGot.Add({ S.Id, Got }); }
+		if (Got < S.Count) { bOutBagsFull = true; }
 	}
 }
 

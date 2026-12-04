@@ -45,7 +45,7 @@ struct FPortalisItemStack
  * 16 Plätze, gespeichert je Charakter in GameUserSettings.ini [Portalis.Char.<id>] Inventar=id:anzahl,…
  * Ausrüstung: 14 Plätze, gespeichert als Ausruestung=platz:id,… (Rechtsklick in den Taschen legt an, Rechtsklick am Platz legt ab).
  * Beute: Gegner würfeln beim Tod ihre `loot`-Einträge aus content-data/creatures/<art>.json (ein Wurf je Eintrag),
- * gefundene Gegenstände kommen direkt in die Taschen (wie „Automatisch plündern“ in WoW).
+ * die Beute bleibt am toten Gegner liegen und wird im Beutefenster aufgehoben (PortalisWindows, Thomas 04.12.).
  * Questbeute (Feld `quest`) nur, wenn IsQuestActive sie erlaubt – das Questsystem (P2-19, PC 2) setzt die Funktion.
  * Die Werte der Ausrüstung liefert GetEquippedStats(); wirken im Kampf, sobald das Kampfsystem sie liest (PC 2).
  */
@@ -66,6 +66,10 @@ public:
 	int32 FreeSlots();
 	/** Beute einer Gegnerart würfeln und einpacken; OutGot = was tatsächlich in die Taschen kam. */
 	void RollLoot(FName CreatureId, TArray<FPortalisItemStack>& OutGot, bool& bOutBagsFull);
+	/** Nur würfeln, nicht einpacken – die Beute bleibt am toten Gegner liegen, bis man sie aufhebt (Thomas 04.12.). */
+	void RollLootList(FName CreatureId, TArray<FPortalisItemStack>& Out) const;
+	/** Persönliche Beute in Dungeons und Raids: Chance, dass ein Boss überhaupt einen Gegenstand gibt (Thomas 04.12.: 30 %). */
+	static constexpr float BossItemChance = 0.3f;
 
 	// --- Ausrüstung ---
 	/** Die 14 Ausrüstungsplätze in Anzeige-Reihenfolge (Kennung, Anzeigename). */

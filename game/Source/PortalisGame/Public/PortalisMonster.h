@@ -61,6 +61,21 @@ public:
 
 	const FPortalisMonsterType* GetType() const { return Type; }
 
+	/**
+	 * Beute zum Aufheben (Thomas 04.12.: „nicht automatisch, sondern aufheben; nur wer zuerst angreift“).
+	 * Die Beute liegt am toten Gegner, bis sie genommen wird oder er neu erscheint. Nur der Markierende (Tagger,
+	 * wer zuerst Schaden macht) darf sie nehmen – im Prototyp gibt es nur den einen Spieler, der Server prüft das später.
+	 */
+	struct FLootEntry { FName Item; int32 Count = 0; };
+	TArray<FLootEntry> Loot;
+	int64 LootCopper = 0;
+	bool bTaggedByPlayer = false;
+	bool HasLoot() const { return State == EState::Dead && bTaggedByPlayer && (Loot.Num() > 0 || LootCopper > 0); }
+	/** Beute ablegen (vom Kampfsystem beim Tod). Leuchtet golden, bis alles genommen ist. */
+	void SetLoot(TArray<FLootEntry>&& Items, int64 Copper);
+	/** Nach dem Nehmen: ist nichts mehr da, erlischt das Leuchten und die Leiche verschwindet bald. */
+	void LootChanged();
+
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<UCapsuleComponent> Capsule;
 	UPROPERTY(VisibleAnywhere)
@@ -98,6 +113,8 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<AActor> Look;
+	UPROPERTY(Transient)
+	TObjectPtr<class UPointLightComponent> LootGlow;
 	UPROPERTY(Transient)
 	TObjectPtr<UAnimSequenceBase> IdleAnim;
 	UPROPERTY(Transient)

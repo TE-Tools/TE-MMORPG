@@ -12,6 +12,7 @@
 #include "PortalisHUD.h"
 #include "PortalisLog.h"
 #include "PortalisMonster.h"
+#include "PortalisWindows.h"
 #include "PortalisUnit.h"
 
 #include "EngineUtils.h"
@@ -650,7 +651,29 @@ void UPortalisCombatSubsystem::UpdateSpecCombat(float DeltaTime)
 		{
 			M->Unit->ApplyDamage(M->Unit->Health + 1.f);   // Beute prüfen
 		}
-		if (AggroStep >= 17)
+		if (AggroStep == 15 && M)
+		{
+			TeleportToMeters(M->GetActorLocation().X / 100.f - 2.f, M->GetActorLocation().Y / 100.f - 2.f);   // zur Leiche gehen
+		}
+		if (AggroStep == 16 && M)
+		{
+			// Beute liegt am Gegner (nicht automatisch): Fenster öffnen und alles nehmen, wie Taste F
+			UE_LOG(LogPortalis, Display, TEXT("[AggroTest] Beute am Gegner: %s (%d Gegenstände, %lld Kupfer)"), M->HasLoot() ? TEXT("ja") : TEXT("nein"), M->Loot.Num(), M->LootCopper);
+			if (UPortalisWindowsSubsystem* Win = GetWorld()->GetSubsystem<UPortalisWindowsSubsystem>(); Win && M->HasLoot())
+			{
+				Win->OpenLoot(M);
+			}
+		}
+		if (AggroStep == 17)
+		{
+			FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Rundgang/Screenshots") / FString::Printf(TEXT("beute_%s.png"), *AggroType), true, false);
+		}
+		if (AggroStep == 18 && M)
+		{
+			if (UPortalisWindowsSubsystem* Win = GetWorld()->GetSubsystem<UPortalisWindowsSubsystem>()) { Win->TakeAllLoot(); }
+			UE_LOG(LogPortalis, Display, TEXT("[AggroTest] nach dem Aufheben: Beute übrig %s"), M->HasLoot() ? TEXT("ja") : TEXT("nein"));
+		}
+		if (AggroStep >= 19)
 		{
 			AggroStep = -1;
 			GEngine->Exec(GetWorld(), TEXT("quit"));

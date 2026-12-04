@@ -42,6 +42,15 @@ public:
 	static bool IsVendorOpen() { return bVendorOpen; }
 	static void CloseVendor() { bVendorOpen = false; }
 
+	/**
+	 * Beutefenster (Thomas 04.12.: „Beute aufheben statt automatisch“): öffnet sich per Rechtsklick oder F an einem
+	 * goldglänzenden toten Gegner. Klick auf eine Zeile nimmt sie, „Alles nehmen“ nimmt alles. Schließt ab 6 m oder leer.
+	 */
+	static bool IsLootOpen() { return bLootOpen; }
+	void OpenLoot(class APortalisMonster* Corpse);
+	/** Alles nehmen (Taste F bei offenem Fenster, Test). */
+	void TakeAllLoot();
+
 	/** Reiter im Führer wählen (0 Dungeons, 1 Geschichte, 2 Begleiter). */
 	void OpenTab(int32 Tab) { ShowTab(Tab); }
 
@@ -86,6 +95,12 @@ private:
 
 	static bool bCharacterOpen;
 	static bool bVendorOpen;
+	static bool bLootOpen;
+	TSharedRef<SWidget> BuildLoot();
+	void RebuildLoot();
+	void TakeLoot(int32 Index);   // -1 = Geld
+	TSharedPtr<SBox> LootBody;
+	TWeakObjectPtr<class APortalisMonster> LootCorpse;
 	TSharedRef<SWidget> BuildVendor();
 	void RebuildVendor();
 	void OnUnitInteract(class UPortalisUnitComponent* Who, class APawn* Player);

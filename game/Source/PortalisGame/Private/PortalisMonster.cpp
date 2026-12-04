@@ -743,6 +743,7 @@ void APortalisMonster::SetState(EState NewState)
 		break;
 	case EState::Return:
 		Unit->Health = Unit->MaxHealth; // wie WoW: zurücklaufen und heilen
+		bTaggedByPlayer = false;        // Markierung erlischt
 		ProgressPos = GetActorLocation();
 		ProgressTime = Now;
 		break;
@@ -863,6 +864,7 @@ void APortalisMonster::OnDamage(UPortalisUnitComponent* Target, float Amount, bo
 	}
 	const double Now = GetWorld()->GetTimeSeconds();
 	LastHurtTime = Now;
+	bTaggedByPlayer = true;   // wer zuerst trifft, markiert (im Prototyp schlägt nur der Spieler Gegner)
 	if (!Unit->IsAlive())
 	{
 		SetState(EState::Dead);
@@ -902,8 +904,50 @@ void APortalisMonster::OnDamage(UPortalisUnitComponent* Target, float Amount, bo
 	}
 }
 
+void APortalisMonster::SetLoot(TArray<FLootEntry>&& Items, int64 Copper)
+{
+	Loot = MoveTemp(Items);
+	LootCopper = Copper;
+	if (!HasLoot())
+	{
+		return;
+	}
+	// Leiche bleibt mit Beute 2 Minuten liegen; Rechtsklick/F öffnet das Beutefenster (PortalisWindows)
+	StateUntil = GetWorld()->GetTimeSeconds() + 120.0;
+	Unit->bHostile = false;
+	Unit->bInteractable = true;
+	if (!LootGlow)
+	{
+		LootGlow = NewObject<UPointLightComponent>(this);
+		LootGlow->SetupAttachment(Capsule);
+		LootGlow->SetIntensity(900.f);
+		LootGlow->SetAttenuationRadius(220.f);
+		LootGlow->SetLightColor(FLinearColor(1.f, 0.78f, 0.3f));
+		LootGlow->SetCastShadows(false);
+		LootGlow->RegisterComponent();
+	}
+	LootGlow->SetVisibility(true);
+}
+
+void APortalisMonster::LootChanged()
+{
+	Loot.RemoveAll([](const FLootEntry& E) { return E.Count <= 0; });
+	if (Loot.Num() == 0 && LootCopper <= 0)
+	{
+		Unit->bInteractable = false;
+		if (LootGlow) { LootGlow->SetVisibility(false); }
+		StateUntil = FMath::Min(StateUntil, GetWorld()->GetTimeSeconds() + 8.0);   // leer: bald verschwinden
+	}
+}
+
 void APortalisMonster::Respawn()
 {
+	Loot.Reset();
+	LootCopper = 0;
+	bTaggedByPlayer = false;
+	Unit->bInteractable = false;
+	Unit->bHostile = !Type->bFriendly;
+	if (LootGlow) { LootGlow->SetVisibility(false); }
 	SetActorLocation(HomeLocation);
 	Unit->Health = Unit->MaxHealth;
 	Unit->StunnedUntil = Unit->SlowedUntil = Unit->RootedUntil = Unit->AttackSlowUntil = 0.0;

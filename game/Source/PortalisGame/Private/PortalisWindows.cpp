@@ -4,6 +4,7 @@
 #include "PortalisHUD.h"
 #include "PortalisInventory.h"
 #include "PortalisLog.h"
+#include "PortalisMonster.h"
 #include "PortalisSettingsMenu.h"
 #include "PortalisUnit.h"
 
@@ -38,6 +39,7 @@
 bool UPortalisWindowsSubsystem::bCharacterOpen = false;
 bool UPortalisWindowsSubsystem::bGuideOpen = false;
 bool UPortalisWindowsSubsystem::bVendorOpen = false;
+bool UPortalisWindowsSubsystem::bLootOpen = false;
 TFunction<void()> UPortalisWindowsSubsystem::QuestLogToggle;
 TFunction<bool()> UPortalisWindowsSubsystem::QuestLogIsOpen;
 
@@ -161,6 +163,7 @@ bool UPortalisWindowsSubsystem::bClickCastOpen = false;
 
 bool UPortalisWindowsSubsystem::CloseAny()
 {
+	if (bLootOpen) { bLootOpen = false; return true; }
 	if (bClickCastOpen) { bClickCastOpen = false; return true; }
 	if (bVendorOpen) { bVendorOpen = false; return true; }
 	if (bGuideOpen) { bGuideOpen = false; return true; }
@@ -180,9 +183,11 @@ void UPortalisWindowsSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 	LoadChapters();
 	LoadVendorData();
 	bVendorOpen = false;
+	bLootOpen = false;
 	InteractHandle = UPortalisUnitComponent::OnInteract.AddUObject(this, &UPortalisWindowsSubsystem::OnUnitInteract);
 	Root = SNew(SOverlay)
 		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Center).Padding(0, 0, 300, 60)[ BuildVendor() ]
+		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Center).Padding(380, 0, 0, 80)[ BuildLoot() ]
 		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(0, 0, 18, 16)[ BuildMicroBar() ]
 		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(30, 150, 0, 0)[ BuildCharacter() ]
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)[ BuildGuide() ]
@@ -993,6 +998,11 @@ void UPortalisWindowsSubsystem::LoadVendorData()
 
 void UPortalisWindowsSubsystem::OnUnitInteract(UPortalisUnitComponent* Who, APawn* Player)
 {
+	if (APortalisMonster* Corpse = Who ? Cast<APortalisMonster>(Who->GetOwner()) : nullptr)
+	{
+		if (Corpse->HasLoot()) { OpenLoot(Corpse); }
+		return;
+	}
 	if (!Who || Who->bHostile || !MerchantNames.Contains(Who->DisplayName.ToString()))
 	{
 		return;
@@ -1129,6 +1139,153 @@ void UPortalisWindowsSubsystem::RebuildVendor()
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 4, 0, 0)
 		[ Txt(FText::Format(LOCTEXT("DeinGeld", "Dein Geld: {0}"), FText::FromString(UPortalisInventorySubsystem::FormatMoney(Inv->GetMoney()))), 13, Gold) ];
 	VendorBody->SetContent(Window(Title, LOCTEXT("TasteEsc", "Esc: schließen"), []() { bVendorOpen = false; }, Body));
+}
+
+// ---------------------------------------------------------------------------------------------
+// Beutefenster (Thomas 04.12.: „nicht automatisch die Beute bekommen, sondern aufheben“)
+// ---------------------------------------------------------------------------------------------
+
+void UPortalisWindowsSubsystem::OpenLoot(APortalisMonster* Corpse)
+{
+	LootCorpse = Corpse;
+	bLootOpen = true;
+	RebuildLoot();
+	UE_LOG(LogPortalis, Display, TEXT("[Beute] Fenster: %s (%d Gegenstände, %lld Kupfer)"), *Corpse->Unit->DisplayName.ToString(), Corpse->Loot.Num(), Corpse->LootCopper);
+}
+
+void UPortalisWindowsSubsystem::TakeLoot(int32 Index)
+{
+	APortalisMonster* C = LootCorpse.Get();
+	UGameInstance* GI = GetWorld() ? GetWorld()->GetGameInstance() : nullptr;
+	UPortalisInventorySubsystem* Inv = GI ? GI->GetSubsystem<UPortalisInventorySubsystem>() : nullptr;
+	UPortalisCombatSubsystem* Combat = GetWorld()->GetSubsystem<UPortalisCombatSubsystem>();
+	UPortalisHUDSubsystem* Hud = GetWorld()->GetSubsystem<UPortalisHUDSubsystem>();
+	UPortalisUnitComponent* Me = Combat ? Combat->GetPlayerUnit() : nullptr;
+	if (!C || !Inv)
+	{
+		return;
+	}
+	if (Index < 0)
+	{
+		if (C->LootCopper > 0)
+		{
+			Inv->AddMoney(C->LootCopper);
+			if (Hud && Me) { Hud->AddFloatingText(Me, FString::Printf(TEXT("+ %s"), *UPortalisInventorySubsystem::FormatMoney(C->LootCopper)), FLinearColor(1.f, 0.85f, 0.35f)); }
+			C->LootCopper = 0;
+		}
+	}
+	else if (C->Loot.IsValidIndex(Index))
+	{
+		APortalisMonster::FLootEntry& E = C->Loot[Index];
+		const FPortalisItemDef D = Inv->GetItem(E.Item);   // Kopie: Add kann die Liste umbauen
+		const int32 Got = Inv->Add(E.Item, E.Count);
+		if (Got > 0 && Hud && Me)
+		{
+			Hud->AddFloatingText(Me, Got > 1 ? FString::Printf(TEXT("+ %s × %d"), *D.Name.ToString(), Got) : FString::Printf(TEXT("+ %s"), *D.Name.ToString()), D.QualityColor());
+		}
+		if (Got > 0)
+		{
+			UE_LOG(LogPortalis, Display, TEXT("[Beute] aufgehoben: %s × %d"), *E.Item.ToString(), Got);
+		}
+		E.Count -= Got;
+		if (E.Count > 0 && Hud && Me)
+		{
+			Hud->AddFloatingText(Me, LOCTEXT("TaschenVoll", "Deine Taschen sind voll.").ToString(), FLinearColor(1.f, 0.4f, 0.3f));
+		}
+	}
+	C->LootChanged();
+	if (!C->HasLoot())
+	{
+		bLootOpen = false;
+	}
+	RebuildLoot();
+}
+
+void UPortalisWindowsSubsystem::TakeAllLoot()
+{
+	APortalisMonster* C = LootCorpse.Get();
+	if (!C)
+	{
+		return;
+	}
+	TakeLoot(-1);
+	for (int32 i = C->Loot.Num() - 1; i >= 0; --i)
+	{
+		TakeLoot(i);
+	}
+}
+
+TSharedRef<SWidget> UPortalisWindowsSubsystem::BuildLoot()
+{
+	TWeakObjectPtr<UPortalisWindowsSubsystem> Weak(this);
+	SAssignNew(LootBody, SBox);
+	return SNew(SBox)
+		.WidthOverride(300.f)
+		.Visibility_Lambda([Weak]()
+		{
+			if (!bLootOpen || !Weak.IsValid()) { return EVisibility::Collapsed; }
+			const APortalisMonster* C = Weak->LootCorpse.Get();
+			APlayerController* PC = Weak->GetWorld() ? Weak->GetWorld()->GetFirstPlayerController() : nullptr;
+			if (!C || !C->HasLoot() || !PC || !PC->GetPawn() || FVector::Dist(C->GetActorLocation(), PC->GetPawn()->GetActorLocation()) > 600.f)
+			{
+				bLootOpen = false;
+				return EVisibility::Collapsed;
+			}
+			return EVisibility::Visible;
+		})
+		[ LootBody.ToSharedRef() ];
+}
+
+void UPortalisWindowsSubsystem::RebuildLoot()
+{
+	const APortalisMonster* C = LootCorpse.Get();
+	UGameInstance* GI = GetWorld() ? GetWorld()->GetGameInstance() : nullptr;
+	UPortalisInventorySubsystem* Inv = GI ? GI->GetSubsystem<UPortalisInventorySubsystem>() : nullptr;
+	if (!LootBody.IsValid() || !C || !Inv)
+	{
+		return;
+	}
+	TWeakObjectPtr<UPortalisWindowsSubsystem> Weak(this);
+	const int32 Level = PortalisCharacters::LevelOf(PortalisCharacters::Active().Id);
+	TSharedRef<SVerticalBox> List = SNew(SVerticalBox);
+	auto Row = [&](const FSlateBrush* Icon, const FText& Label, const FLinearColor& Color, const FText& Tip, int32 Index)
+	{
+		List->AddSlot().AutoHeight().Padding(0, 2)
+		[
+			SNew(SButton).ButtonStyle(FCoreStyle::Get(), "NoBorder").ToolTipText(Tip)
+			.OnClicked_Lambda([Weak, Index]() { if (Weak.IsValid()) { Weak->TakeLoot(Index); } return FReply::Handled(); })
+			[
+				SNew(SBorder).BorderImage(Round(FLinearColor(0.157f, 0.122f, 0.086f, 0.92f), 4.f, Color * 0.8f, 1.f)).Padding(FMargin(8, 4))
+				[
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 8, 0)
+					[ SNew(SBox).WidthOverride(32.f).HeightOverride(32.f)[ Icon ? StaticCastSharedRef<SWidget>(SNew(SImage).Image(Icon)) : SNullWidget::NullWidget ] ]
+					+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center)
+					[ SNew(STextBlock).Font(Font(12)).ColorAndOpacity(Color).Text(Label) ]
+				]
+			]
+		];
+	};
+	if (C->LootCopper > 0)
+	{
+		Row(nullptr, FText::FromString(UPortalisInventorySubsystem::FormatMoney(C->LootCopper)), Gold, FText::GetEmpty(), -1);
+	}
+	for (int32 i = 0; i < C->Loot.Num(); ++i)
+	{
+		const FPortalisItemDef D = Inv->GetItem(C->Loot[i].Item);   // Kopie (siehe Händler)
+		const FText Name = D.bValid ? D.Name : FText::FromName(C->Loot[i].Item);
+		Row(D.bValid ? Inv->IconBrush(D) : nullptr, C->Loot[i].Count > 1 ? FText::Format(LOCTEXT("BeuteAnzahl", "{0} × {1}"), Name, FText::AsNumber(C->Loot[i].Count)) : Name,
+			D.bValid ? D.QualityColor() : Light, D.bValid ? D.Tooltip(Level) : FText::GetEmpty(), i);
+	}
+	TSharedRef<SWidget> Body = SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight()[ List ]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 10, 0, 0).HAlign(HAlign_Center)
+		[
+			SNew(SButton).ButtonStyle(FCoreStyle::Get(), "NoBorder")
+			.OnClicked_Lambda([Weak]() { if (Weak.IsValid()) { Weak->TakeAllLoot(); } return FReply::Handled(); })
+			[ SNew(SBorder).BorderImage(Round(FLinearColor(0.42f, 0.30f, 0.13f, 0.95f), 5.f, Gold, 1.5f)).Padding(FMargin(16, 5))[ Txt(LOCTEXT("AllesNehmen", "Alles nehmen (F)"), 12, Light) ] ]
+		];
+	LootBody->SetContent(Window(C->Unit->DisplayName, LOCTEXT("BeuteTaste", "Beute"), []() { bLootOpen = false; }, Body));
 }
 
 #undef LOCTEXT_NAMESPACE

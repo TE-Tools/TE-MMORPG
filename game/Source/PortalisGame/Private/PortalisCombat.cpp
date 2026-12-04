@@ -820,6 +820,31 @@ void UPortalisCombatSubsystem::Tick(float DeltaTime)
 	{
 		UPortalisWindowsSubsystem::SetGuideOpen(!UPortalisWindowsSubsystem::IsGuideOpen());
 	}
+	// F (P2-38: Interagieren immer mit F): Beutefenster offen → alles nehmen; sonst nächste goldglänzende Leiche (4 m) öffnen
+	if (PC->WasInputKeyJustPressed(EKeys::F))
+	{
+		if (UPortalisWindowsSubsystem* Win = World->GetSubsystem<UPortalisWindowsSubsystem>())
+		{
+			if (UPortalisWindowsSubsystem::IsLootOpen())
+			{
+				Win->TakeAllLoot();
+			}
+			else
+			{
+				APortalisMonster* Best = nullptr;
+				float BestDist = 400.f;
+				for (TActorIterator<APortalisMonster> It(World); It; ++It)
+				{
+					const float D = FVector::Dist2D(It->GetActorLocation(), Pawn->GetActorLocation());
+					if (It->HasLoot() && D < BestDist) { BestDist = D; Best = *It; }
+				}
+				if (Best)
+				{
+					Win->OpenLoot(Best);
+				}
+			}
+		}
+	}
 	HandleMouse(PC);
 	UpdateCursor(PC);
 }
@@ -1565,34 +1590,22 @@ void UPortalisCombatSubsystem::OnMonsterKilled(APortalisMonster* Monster)
 	const float Factor = Diff <= -5 ? 0.f : FMath::Clamp(1.f + 0.1f * Diff, 0.2f, 1.4f);
 	GrantXp(FMath::RoundToInt(T->Xp * Factor));
 
-	// Beute (content-data/creatures/<art>.json → loot) direkt in die Taschen, Anzeige über der Figur
+	// Beute (content-data/creatures/<art>.json → loot) bleibt am Gegner liegen – aufheben per Rechtsklick oder F
+	// (Thomas 04.12.: „nicht automatisch“). Nur wer den Gegner markiert hat (zuerst angegriffen), bekommt Beute.
 	UPortalisInventorySubsystem* Inv = GetWorld()->GetGameInstance() ? GetWorld()->GetGameInstance()->GetSubsystem<UPortalisInventorySubsystem>() : nullptr;
-	if (Inv && PlayerUnit.IsValid())
+	if (Inv && PlayerUnit.IsValid() && Monster->bTaggedByPlayer)
 	{
-		TArray<FPortalisItemStack> Got;
-		bool bFull = false;
-		Inv->RollLoot(T->Id, Got, bFull);
+		TArray<FPortalisItemStack> Rolled;
+		Inv->RollLootList(T->Id, Rolled);
+		TArray<APortalisMonster::FLootEntry> Items;
+		for (const FPortalisItemStack& S : Rolled)
+		{
+			Items.Add({ S.Id, S.Count });
+			UE_LOG(LogPortalis, Display, TEXT("[Beute] %s: %s × %d liegt bereit"), *T->Id.ToString(), *S.Id.ToString(), S.Count);
+		}
 		// Kupfer (Prototyp, bis content-data/creatures Geldbeträge hat): Stufe × 2 … 5
 		const int64 Copper = FMath::RandRange(FMath::Max(1, T->Level) * 2, FMath::Max(1, T->Level) * 5);
-		Inv->AddMoney(Copper);
-		if (UPortalisHUDSubsystem* HudMoney = GetWorld()->GetSubsystem<UPortalisHUDSubsystem>())
-		{
-			HudMoney->AddFloatingText(PlayerUnit.Get(), FString::Printf(TEXT("+ %s"), *UPortalisInventorySubsystem::FormatMoney(Copper)), FLinearColor(1.f, 0.85f, 0.35f));
-		}
-		UPortalisHUDSubsystem* Hud = GetWorld()->GetSubsystem<UPortalisHUDSubsystem>();
-		for (const FPortalisItemStack& S : Got)
-		{
-			const FPortalisItemDef& D = Inv->GetItem(S.Id);
-			if (Hud)
-			{
-				Hud->AddFloatingText(PlayerUnit.Get(), S.Count > 1 ? FString::Printf(TEXT("+ %s × %d"), *D.Name.ToString(), S.Count) : FString::Printf(TEXT("+ %s"), *D.Name.ToString()), D.QualityColor());
-			}
-			UE_LOG(LogPortalis, Display, TEXT("[Beute] %s: %s × %d"), *T->Id.ToString(), *S.Id.ToString(), S.Count);
-		}
-		if (bFull)
-		{
-			Banner(LOCTEXT("TaschenVoll", "Deine Taschen sind voll."));
-		}
+		Monster->SetLoot(MoveTemp(Items), Copper);
 	}
 }
 
