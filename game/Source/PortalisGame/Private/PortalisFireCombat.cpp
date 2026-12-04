@@ -259,6 +259,18 @@ void UPortalisCombatSubsystem::UpdateFireCombat(float DeltaTime)
 		{
 			FinishCast();
 		}
+		else if (Tgt->bHostile && Tgt->GetOwner() != Me)
+		{
+			// beim Zaubern zum Gegner schauen, auch wenn er sich bewegt (Thomas 04.12.: „nicht schräg angreifen“)
+			const float Want = (Tgt->GetOwner()->GetActorLocation() - Me->GetActorLocation()).Rotation().Yaw;
+			if (FMath::Abs(FRotator::NormalizeAxis(Want - Me->GetActorRotation().Yaw)) > 15.f)
+			{
+				const TWeakObjectPtr<UPortalisUnitComponent> Keep = Target;
+				Target = Tgt;
+				FaceTarget();
+				Target = Keep;
+			}
+		}
 	}
 
 	// Feuergeschosse fliegen zum Ziel

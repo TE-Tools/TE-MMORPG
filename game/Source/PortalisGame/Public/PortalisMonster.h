@@ -90,6 +90,8 @@ private:
 	double PendingHitAt = 0.0;
 	double ActionUntil = 0.0;
 	double LastHurtTime = -100.0;
+	FVector ProgressPos = FVector::ZeroVector;   // P2-46: hängt die Verfolgung fest?
+	double ProgressTime = 0.0;
 	FVector RoamGoal = FVector::ZeroVector;
 	bool bSleeping = false;   // weit weg vom Spieler: Animation und Bewegung ruhen (Bildrate)
 	UAnimSequenceBase* CurrentLoop = nullptr;

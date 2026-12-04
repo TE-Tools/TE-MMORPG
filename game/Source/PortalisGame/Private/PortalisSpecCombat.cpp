@@ -11,8 +11,10 @@
 #include "PortalisCharacters.h"
 #include "PortalisHUD.h"
 #include "PortalisLog.h"
+#include "PortalisMonster.h"
 #include "PortalisUnit.h"
 
+#include "EngineUtils.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
 #include "Misc/CommandLine.h"
@@ -588,6 +590,74 @@ void UPortalisCombatSubsystem::UpdateSpecCombat(float DeltaTime)
 			++TestSlot;
 			TestNext = T + 2.8;
 		}
+	}
+
+	// Test (-PortalisAggroTest=<gegnerart>, P2-45/P2-46): 25 m vor den nächsten Gegner dieser Art stellen, mit Platz 1
+	// angreifen und jede Sekunde protokollieren, ob er herankommt, zuschlägt und beim Tod Beute gibt. Dann beenden.
+	FString AggroType;
+	static double AggroNext = 8.0;
+	static int32 AggroStep = 0;
+	static TWeakObjectPtr<APortalisMonster> AggroMonster;
+	if (FParse::Value(FCommandLine::Get(), TEXT("PortalisAggroTest="), AggroType) && T >= AggroNext && AggroStep >= 0)
+	{
+		APawn* Pawn = Cast<APawn>(P->GetOwner());
+		if (AggroStep == 0)
+		{
+			float Best = 1e12f;
+			for (TActorIterator<APortalisMonster> It(GetWorld()); It; ++It)
+			{
+				const float D = FVector::DistSquared(It->GetActorLocation(), Pawn->GetActorLocation());
+				if (It->GetType() && It->GetType()->Id == FName(*AggroType) && D < Best)
+				{
+					Best = D;
+					AggroMonster = *It;
+				}
+			}
+			if (!AggroMonster.IsValid())
+			{
+				UE_LOG(LogPortalis, Warning, TEXT("[AggroTest] keine Gegnerart %s auf der Karte"), *AggroType);
+				GEngine->Exec(GetWorld(), TEXT("quit"));
+				AggroStep = -1;
+				return;
+			}
+			const FVector L = AggroMonster->GetActorLocation();
+			TeleportToMeters(L.X / 100.f - 18.f, L.Y / 100.f - 18.f);   // schräg davor: Drehen zum Ziel mitprüfen
+			P->MaxHealth = P->Health = 100000.f;
+			AggroNext = T + 3.0;
+			++AggroStep;
+			return;
+		}
+		APortalisMonster* M = AggroMonster.Get();
+		const float Dist = M ? FVector::Dist2D(M->GetActorLocation(), Pawn->GetActorLocation()) / 100.f : -1.f;
+		const bool bDead = !M || !M->Unit->IsAlive();
+		const float Off = M ? FMath::Abs(FRotator::NormalizeAxis((M->GetActorLocation() - Pawn->GetActorLocation()).Rotation().Yaw - Pawn->GetActorRotation().Yaw)) : 0.f;
+		UE_LOG(LogPortalis, Display, TEXT("[AggroTest] %ds: Abstand %.1f m, Blick %.0f° neben dem Ziel, Gegner-Leben %.0f/%.0f, Spieler-Leben %.0f, Fehler: %s"),
+			AggroStep, Dist, Off, M ? M->Unit->Health : 0.f, M ? M->Unit->MaxHealth : 0.f, P->Health, *ErrorText.ToString());
+		if (AggroStep == 1 || (AggroStep % 3 == 0 && !bDead))
+		{
+			Target = M ? M->Unit : nullptr;
+			P->Resource = P->MaxResource;
+			GlobalReadyAt = 0.0;
+			ReadyAt.Reset();
+			ErrorText = FText::GetEmpty();
+			UseSlot(0);
+		}
+		if (AggroStep == 12)
+		{
+			FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Rundgang/Screenshots") / FString::Printf(TEXT("aggrotest_%s.png"), *AggroType), false, false);
+		}
+		if (AggroStep == 14 && M && M->Unit->IsAlive())
+		{
+			M->Unit->ApplyDamage(M->Unit->Health + 1.f);   // Beute prüfen
+		}
+		if (AggroStep >= 17)
+		{
+			AggroStep = -1;
+			GEngine->Exec(GetWorld(), TEXT("quit"));
+			return;
+		}
+		++AggroStep;
+		AggroNext = T + 1.0;
 	}
 }
 

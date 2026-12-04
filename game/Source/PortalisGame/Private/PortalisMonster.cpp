@@ -3,6 +3,8 @@
 #include "PortalisLog.h"
 #include "PortalisUnit.h"
 
+#include "EngineUtils.h"
+
 #include "Animation/AnimSequenceBase.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -741,6 +743,12 @@ void APortalisMonster::SetState(EState NewState)
 		break;
 	case EState::Return:
 		Unit->Health = Unit->MaxHealth; // wie WoW: zurücklaufen und heilen
+		ProgressPos = GetActorLocation();
+		ProgressTime = Now;
+		break;
+	case EState::Chase:
+		ProgressPos = GetActorLocation();
+		ProgressTime = Now;
 		break;
 	default:
 		break;
@@ -775,24 +783,25 @@ bool APortalisMonster::MoveTowards(const FVector& Goal, float Speed, float Delta
 	{
 		Speed *= 0.7f;
 	}
+	const bool bHunting = State == EState::Chase || State == EState::Return;
+	const double Now = GetWorld()->GetTimeSeconds();
 	FVector Next = Pos + Dir * FMath::Min(Speed * DeltaSeconds, Dist - StopDistance);
-	// Bodenhöhe: Kapselmitte = Boden + halbe Höhe
+	// Bodenhöhe: Kapselmitte = Boden + halbe Höhe. Nur echte Welt (Gelände, Häuser, Felsen) – keine anderen
+	// Monster oder Figuren: sonst hält ein Rudel den Nachbarn für eine hohe Stufe und bleibt stehen (P2-46, Thomas 03.12.)
 	FHitResult Ground;
 	FCollisionQueryParams Q(SCENE_QUERY_STAT(PortalisMonsterGround), false, this);
 	if (Look)
 	{
 		Q.AddIgnoredActor(Look);
 	}
-	if (APawn* P = GetPlayerPawn())
-	{
-		Q.AddIgnoredActor(P);
-	}
+	const FCollisionObjectQueryParams Statics(ECC_TO_BITFIELD(ECC_WorldStatic) | ECC_TO_BITFIELD(ECC_WorldDynamic));
 	const float Half = Capsule->GetScaledCapsuleHalfHeight();
-	if (GetWorld()->LineTraceSingleByChannel(Ground, Next + FVector(0, 0, Half + 60.f), Next - FVector(0, 0, Half + 300.f), ECC_WorldStatic, Q))
+	const float MaxRise = (bHunting ? 160.f : 55.f) * FMath::Max(1.f, Type->Scale);   // im Kampf auch über Steine und Stufen
+	if (GetWorld()->LineTraceSingleByObjectType(Ground, Next + FVector(0, 0, MaxRise + Half + 20.f), Next - FVector(0, 0, Half + 300.f), Statics, Q))
 	{
-		// Höchstens eine Stufe (≈ 55 cm × Größe) hinauf – höher ist eine Wand, Kiste oder ein Zaun: nicht hinauf- oder hindurchlaufen
+		// Beim Umherlaufen höchstens eine Stufe hinauf – höher ist eine Wand, Kiste oder ein Zaun
 		const float Rise = (Ground.Location.Z + Half + 2.f) - Pos.Z;
-		if (Rise > 55.f * FMath::Max(1.f, Type->Scale))
+		if (Rise > MaxRise)
 		{
 			if (State == EState::Roam)
 			{
@@ -800,17 +809,48 @@ bool APortalisMonster::MoveTowards(const FVector& Goal, float Speed, float Delta
 			}
 			const FRotator Face(0.f, Dir.Rotation().Yaw, 0.f);
 			SetActorRotation(FMath::RInterpTo(GetActorRotation(), Face, DeltaSeconds, 8.f));
-			return false;
+			if (!bHunting)
+			{
+				return false;
+			}
+			Next = Pos + FVector(-Dir.Y, Dir.X, 0.f) * Speed * DeltaSeconds;   // Verfolgung: seitlich um das Hindernis
 		}
-		Next.Z = Ground.Location.Z + Half + 2.f;
+		else
+		{
+			Next.Z = Ground.Location.Z + Half + 2.f;
+		}
 	}
 	FHitResult Block;
 	SetActorLocation(Next, true, &Block);
+	if (Block.bBlockingHit && bHunting)
+	{
+		// an der Wand/am Nachbarn entlang gleiten statt stehen zu bleiben
+		const FVector Slide = FVector::VectorPlaneProject(Next - Pos, Block.ImpactNormal.GetSafeNormal2D());
+		SetActorLocation(Pos + Slide, true);
+	}
 	const FRotator Face(0.f, Dir.Rotation().Yaw, 0.f);
 	SetActorRotation(FMath::RInterpTo(GetActorRotation(), Face, DeltaSeconds, 8.f));
 	if (Block.bBlockingHit && State == EState::Roam)
 	{
 		SetState(EState::Wait); // gegen eine Wand gelaufen: kurz warten, dann neues Ziel
+	}
+	// Notlösung ohne Wegesuche: kommt der Verfolger 2 s lang keinen halben Meter voran, geht er ohne Kollision weiter
+	if (bHunting)
+	{
+		if (FVector::Dist2D(GetActorLocation(), ProgressPos) > 50.f || Now - ProgressTime > 10.0)
+		{
+			ProgressPos = GetActorLocation();
+			ProgressTime = Now;
+		}
+		else if (Now - ProgressTime > 2.0)
+		{
+			FVector Step = Pos + Dir * FMath::Min(Speed * DeltaSeconds, Dist - StopDistance);
+			if (GetWorld()->LineTraceSingleByObjectType(Ground, Step + FVector(0, 0, 400.f), Step - FVector(0, 0, Half + 600.f), Statics, Q))
+			{
+				Step.Z = Ground.Location.Z + Half + 2.f;
+			}
+			SetActorLocation(Step, false);
+		}
 	}
 	return false;
 }
@@ -842,6 +882,19 @@ void APortalisMonster::OnDamage(UPortalisUnitComponent* Target, float Amount, bo
 	if (State != EState::Chase && State != EState::Attack)
 	{
 		SetState(EState::Chase);
+		// Rudel hilft: angreifende Nachbarn derselben Art im Umkreis von 10 m kommen mit
+		if (Type->AggroRadius > 0.f)
+		{
+			for (TActorIterator<APortalisMonster> It(GetWorld()); It; ++It)
+			{
+				if (*It != this && It->Type == Type && (It->State == EState::Wait || It->State == EState::Roam)
+					&& FVector::DistSquared(It->GetActorLocation(), GetActorLocation()) < 1000.f * 1000.f)
+				{
+					It->LastHurtTime = Now;
+					It->SetState(EState::Chase);
+				}
+			}
+		}
 	}
 	if (Amount > 0.f && HitAnim && Now >= ActionUntil && FMath::FRand() < 0.5f)
 	{
@@ -869,6 +922,9 @@ void APortalisMonster::Tick(float DeltaSeconds)
 	UPortalisUnitComponent* PlayerUnit = Combat ? Combat->GetPlayerUnit() : nullptr;
 	const bool bPlayerAlive = Player && PlayerUnit && PlayerUnit->IsAlive();
 	const float PlayerDist = Player ? FVector::Dist2D(Player->GetActorLocation(), GetActorLocation()) : 1e9f;
+	// P2-46: große Gegner (Zollwächter, Felsriesen) kommen wegen ihrer breiten Kapsel nicht auf 2 m heran –
+	// Reichweite wächst mit der Körperbreite, sonst schlagen sie nie zu
+	const float Reach = FMath::Max(0.f, Capsule->GetScaledCapsuleRadius() - 40.f) + 60.f;
 
 	if (State == EState::Dead)
 	{
@@ -882,7 +938,7 @@ void APortalisMonster::Tick(float DeltaSeconds)
 	if (PendingHitAt > 0.0 && Now >= PendingHitAt)
 	{
 		PendingHitAt = 0.0;
-		if (bPlayerAlive && PlayerDist < 320.f && !Unit->IsStunned())
+		if (bPlayerAlive && PlayerDist < 320.f + Reach && !Unit->IsStunned())
 		{
 			PlayerUnit->ApplyMeleeDamage(FMath::FRandRange(Type->DamageMin, Type->DamageMax), Unit);   // Blocken/Parieren/Dornen (P2-42)
 		}
@@ -940,14 +996,14 @@ void APortalisMonster::Tick(float DeltaSeconds)
 		break;
 	case EState::Chase:
 		PlayLoop(RunAnim);
-		if (MoveTowards(Player->GetActorLocation(), Type->RunSpeed, DeltaSeconds, 170.f))
+		if (MoveTowards(Player->GetActorLocation(), Type->RunSpeed, DeltaSeconds, 170.f + Reach))
 		{
 			SetState(EState::Attack);
 		}
 		break;
 	case EState::Attack:
 	{
-		if (PlayerDist > 260.f)
+		if (PlayerDist > 260.f + Reach)
 		{
 			SetState(EState::Chase);
 			break;

@@ -85,8 +85,11 @@ Prüfen vor jedem Push: in `backend/` `npm test`, in `tools/content-check/` `npm
 | P2-41 | **Portalwächter in jedem Gebiet**, die Tore **überall hin** öffnen (Thomas, 01.12.: „in jedem Gebiet Portalwächter, die Portale überall hin aufmachen können“) | fertig – PC2 (siehe Rückmeldung „Portalwächter-Netz“) |
 | P2-42 | **Alle Fähigkeiten aller Skillungen fertig** (Thomas, 01.12.: „dass alle Skills für Chars fertig sind“) – Abgleich mit T-15 (Heiler von PC 1) | fertig – PC2 (siehe Rückmeldung „Alle Fähigkeiten“) |
 | P2-43 | **Viele Gegner, Welt und erste Quests spielbar** in allen Startgebieten (Thomas, 01.12.) | offen – **als Nächstes** |
-| P2-45 | **FEHLER (Thomas, 03.12., im Spiel): Monster geben keine Beute.** Prüfen: Beute-Tabelle je Gegnerart (`content-data/creatures`), Beutefenster/Aufheben im Client (`PortalisInventory`, `PortalisCombat` beim Tod), ob neue Gegnerarten (Hohe Mark, Zollfeste, Aschekäfer, Rissranke) überhaupt eine Beute-ID haben | offen – **zuerst** |
-| P2-46 | **FEHLER (Thomas, 03.12.): Monster laufen beim Angreifen nicht zum Spieler und greifen nicht an.** Verdacht: Schlafzustand `bSleeping` (> 90 m, P2-43-Leistungsänderung) wird beim Treffer nicht aufgehoben, oder Bewegung/Angriff hängt an Bodenprüfung bzw. `RootedUntil`. In mehreren Gebieten nachprüfen (Fernangriff aus > 30 m und Nahkampf) | offen – **zuerst** |
+| P2-45 | **FEHLER (Thomas, 03.12., im Spiel): Monster geben keine Beute.** Prüfen: Beute-Tabelle je Gegnerart (`content-data/creatures`), Beutefenster/Aufheben im Client (`PortalisInventory`, `PortalisCombat` beim Tod), ob neue Gegnerarten (Hohe Mark, Zollfeste, Aschekäfer, Rissranke) überhaupt eine Beute-ID haben | fertig – PC2 (Rückmeldung „Monster-Fehler“) |
+| P2-46 | **FEHLER (Thomas, 03.12.): Monster laufen beim Angreifen nicht zum Spieler und greifen nicht an.** Verdacht: Schlafzustand `bSleeping` (> 90 m, P2-43-Leistungsänderung) wird beim Treffer nicht aufgehoben, oder Bewegung/Angriff hängt an Bodenprüfung bzw. `RootedUntil`. In mehreren Gebieten nachprüfen (Fernangriff aus > 30 m und Nahkampf) | fertig – PC2 (Rückmeldung „Monster-Fehler“) |
+| P2-48 | **Schnell neu laden, ohne das Spiel zu schließen** (Thomas, 04.12.: „Reload-Funktion … dass du im Spiel bist und das offen bleibt“). Plan: Unreal *Live Coding* für C++-Änderungen im laufenden Spiel prüfen; Befehl/Taste „Daten neu laden“ für Quests, NPCs, Gegenstände aus `content-data/`; neu gebaute Karten brauchen weiter einen Neustart | offen – **als Nächstes** |
+| P2-49 | **Questziel wie in WoW:** aktives Questziel als **kleines Portal-Symbol auf Karte und Minikarte**, dazu am Bildschirm ein **Richtungspfeil mit Entfernung in Metern** (Thomas, 04.12.; ergänzt T-10) | offen – **als Nächstes** |
+| P2-50 | **Figur dreht sich beim Angreifen zum Gegner, Kamera dreht beim Laufen mit** (Thomas, 04.12.) | fertig – PC2 (Rückmeldung „Monster-Fehler“) |
 | P2-47 | **Animationen fehlen bei manchen Zaubern** (Thomas, 03.12.). Alle 24 Fähigkeiten aus `PortalisSpecCombat.cpp` und die älteren je Skillung mit `-PortalisSkillTest` durchgehen, Liste „Zauber ohne Animation“ anlegen und passende Animationen aus dem Game Animation Sample zuordnen | offen |
 | T-17 | **Element-Effekte beim Zaubern je Volk + Klickzauber zum Ziehen** | offen |
 | P2-35 | **Porträt mit echtem Kopf** im Spieler- und Zielfenster statt Buchstabe (Thomas, 01.12.) | offen |
@@ -1348,6 +1351,13 @@ Bildrate danach: Glutkessel 85 FPS, Windkamm 83 FPS, Grünschleier 42 FPS (Tour,
 
 ---
 
+**Monster-Fehler (P2-45, P2-46, P2-50, 04.12.):**
+- Ursache „Monster kommen nicht / greifen nicht an“: Der Bodentest der Monster traf **Nachbarn im Rudel** (deren Kapsel) und hielt sie für eine hohe Stufe → stehen bleiben. Jetzt prüft er nur echte Welt (WorldStatic/WorldDynamic). Im Kampf dürfen Monster bis 1,6 m hohe Stufen nehmen, gleiten an Wänden entlang, und wer 2 s nicht vorankommt, geht ohne Kollision weiter.
+- **Große Gegner** (Zollwächter, Felsriesen) kamen wegen ihrer breiten Kapsel nie auf 2,6 m heran und schlugen nie zu → Reichweite wächst mit der Körperbreite.
+- **Rudelhilfe:** wird ein Monster angegriffen, kommen Nachbarn derselben Art im Umkreis von 10 m mit.
+- **Beute:** Bosse (Marga, Brutmutter, Zollwächter, Kalte Kammer) hatten keine Beute, weil ihre Liste nur in `content-data/dungeons` steht → `RollLoot` nimmt jetzt einen Gegenstand aus `bosses[].loot.normal` + Splitter; andere Gegner ohne Liste (z. B. Wildschwein) geben mit 50 % einen Splitter.
+- **Zum Gegner drehen:** jede Fähigkeit gegen einen Feind dreht die Figur; die Figur-Vorlage (Game Animation Sample) dreht im Stand nur über Bewegungseingabe – die MMO-Kamera gibt dafür einen winzigen Schubs. **Kamera** schwenkt beim Laufen ohne Maustaste hinter die Figur.
+- Neuer Test: `-PortalisAggroTest=<gegnerart>` (z. B. `strauchdieb`, `aschekaefer`, `der-zollwaechter` auf der jeweiligen Karte). Geprüft: Strauchdieb, Junger Glutling, Aschekäfer, Zollwächter – kommen heran, schlagen zu, Beute, Blick 0–6° zum Ziel.
 ### Übergabe PC 2 → andere KI (Stand 01.12. abends, Thomas macht den PC aus)
 Alles ist eingecheckt. Kurzer Überblick, was heute von PC 2 kam (Einzelheiten jeweils in den Rückmeldungen oben):
 1. **Grünschleier/Lethwyn (P2-39/P2-40):**

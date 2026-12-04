@@ -105,6 +105,12 @@ private:
 	bool CheckTarget(float MinRange, float MaxRange);
 	bool HasChargePath(const AActor* Me, const AActor* Goal) const;
 	void FaceTarget();
+	/** Blickziel der Figur-Vorlage (Variable „TargetedActor“ im Game Animation Sample): hält die Figur zum Gegner gedreht. */
+	void SetFaceLock(AActor* Goal);
+public:
+	TWeakObjectPtr<AActor> FaceLock;   // die MMO-Kamera dreht die Figur dorthin
+private:
+	double FaceLockUntil = 0.0;
 	void SpawnEffect(const TCHAR* Path, const FVector& Location, const FRotator& Rotation, float Scale = 1.f);
 	/** Effekt im Erd-Stil (E50): Farben auf Ocker/Staub/Stein umgestellt. */
 	void SpawnEarthEffect(const TCHAR* Path, const FVector& Location, const FRotator& Rotation, float Scale = 1.f);

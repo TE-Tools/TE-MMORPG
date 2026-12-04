@@ -20,6 +20,7 @@
 #include "Engine/GameViewportClient.h"
 #include "Materials/MaterialInterface.h"
 #include "EngineUtils.h"
+#include "GameFramework/Controller.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
@@ -715,6 +716,11 @@ void UPortalisCombatSubsystem::Tick(float DeltaTime)
 	}
 	EnsurePlayerUnit(Pawn);
 	UpdateFireForm(Pawn);
+	// Blickziel nach dem Angriff wieder freigeben (beim Zaubern so lange der Zauber läuft)
+	if (FaceLock.IsValid() && Now(this) > FaceLockUntil && !bCasting)
+	{
+		SetFaceLock(nullptr);
+	}
 	if (!World->GetMapName().Contains(TEXT("Falkenrast")))
 	{
 		// Übungspuppen und Monsterlager gibt es bisher nur in Falkenrast (Koordinaten des Dorfs)
@@ -1135,6 +1141,12 @@ void UPortalisCombatSubsystem::UseSlot(int32 Slot)
 		Error(LOCTEXT("WirktSchon", "Du wirkst bereits einen Zauber"));
 		return;
 	}
+	// Thomas 04.12.: „der Char soll sich auch Richtung Mob drehen und nicht schräg angreifen“ –
+	// jede Fähigkeit gegen einen Gegner dreht die Figur zuerst zum Ziel (Heilungen auf Freunde nicht)
+	if (Target.IsValid() && Target->bHostile && Target->IsAlive() && Target->GetOwner() != P->GetOwner())
+	{
+		FaceTarget();
+	}
 	if (UseFireAbility(*A))
 	{
 		return;   // Glutrufer-Fähigkeiten (PortalisFireCombat.cpp) rechnen Kosten und Abklingzeit selbst
@@ -1238,6 +1250,20 @@ bool UPortalisCombatSubsystem::HasChargePath(const AActor* Me, const AActor* Goa
 	return true;
 }
 
+void UPortalisCombatSubsystem::SetFaceLock(AActor* Goal)
+{
+	FaceLock = Goal;
+	AActor* Me = PlayerUnit.IsValid() ? PlayerUnit->GetOwner() : nullptr;
+	if (!Me)
+	{
+		return;
+	}
+	if (FObjectProperty* Prop = FindFProperty<FObjectProperty>(Me->GetClass(), TEXT("TargetedActor")))
+	{
+		Prop->SetObjectPropertyValue_InContainer(Me, Goal);
+	}
+}
+
 // Beim Angreifen zum Ziel drehen (nur waagerecht)
 void UPortalisCombatSubsystem::FaceTarget()
 {
@@ -1253,6 +1279,17 @@ void UPortalisCombatSubsystem::FaceTarget()
 		return;
 	}
 	const FRotator Facing(0.f, Dir.Rotation().Yaw, 0.f);
+	// Auch die Steuer-Richtung mitdrehen – sonst dreht die Figur nach einer Sekunde wieder dorthin zurück,
+	// wohin sie vorher lief (Thomas 04.12.: „schräg angreifen“). Die Kamera bleibt, wo sie ist.
+	if (APawn* MyPawn = Cast<APawn>(Me))
+	{
+		if (AController* C = MyPawn->GetController())
+		{
+			C->SetControlRotation(FRotator(C->GetControlRotation().Pitch, Facing.Yaw, 0.f));
+		}
+	}
+	SetFaceLock(T->GetOwner());
+	FaceLockUntil = Now(this) + 1.5;
 	if (UMoverComponent* Mover = Me->FindComponentByClass<UMoverComponent>())
 	{
 		TSharedPtr<FTeleportEffect> Turn = MakeShared<FTeleportEffect>();

@@ -3,6 +3,7 @@
 #include "PortalisLog.h"
 
 #include "Dom/JsonObject.h"
+#include "HAL/FileManager.h"
 #include "HAL/IConsoleManager.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
@@ -662,8 +663,47 @@ void UPortalisInventorySubsystem::RollLoot(FName CreatureId, TArray<FPortalisIte
 {
 	TSharedPtr<FJsonObject> J = LoadJson(ContentFile(TEXT("creatures"), CreatureId));
 	const TArray<TSharedPtr<FJsonValue>>* Loot = nullptr;
-	if (!J || !J->TryGetArrayField(TEXT("loot"), Loot))
+	if (!J || !J->TryGetArrayField(TEXT("loot"), Loot) || Loot->Num() == 0)
 	{
+		// P2-45 (Thomas 03.12.: „Monster geben keine Beute“): Bosse haben ihre Beute nur in content-data/dungeons
+		// (bosses[].loot.normal) – ein Gegenstand daraus plus Splitter. Andere Gegner ohne Beuteliste: Splitter.
+		TArray<FString> BossItems;
+		TArray<FString> Files;
+		const FString Dir = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../content-data/dungeons"));
+		IFileManager::Get().FindFiles(Files, *(Dir / TEXT("*.json")), true, false);
+		for (const FString& F : Files)
+		{
+			const TSharedPtr<FJsonObject> D = LoadJson(Dir / F);
+			const TArray<TSharedPtr<FJsonValue>>* Bosses = nullptr;
+			if (!D || !D->TryGetArrayField(TEXT("bosses"), Bosses))
+			{
+				continue;
+			}
+			for (const TSharedPtr<FJsonValue>& B : *Bosses)
+			{
+				const TSharedPtr<FJsonObject>* BL = nullptr;
+				const TSharedPtr<FJsonObject> BO = B->AsObject();
+				if (BO && BO->GetStringField(TEXT("id")) == CreatureId.ToString() && BO->TryGetObjectField(TEXT("loot"), BL))
+				{
+					(*BL)->TryGetStringArrayField(TEXT("normal"), BossItems);
+				}
+			}
+		}
+		auto Give = [&](FName Item, int32 Want)
+		{
+			const int32 Got = Add(Item, Want);
+			if (Got > 0) { OutGot.Add({ Item, Got }); }
+			if (Got < Want) { bOutBagsFull = true; }
+		};
+		if (BossItems.Num())
+		{
+			Give(FName(*BossItems[FMath::RandRange(0, BossItems.Num() - 1)]), 1);
+			Give(TEXT("amethyst-splitter-2"), FMath::RandRange(1, 3));
+		}
+		else if (FMath::FRand() < 0.5f)
+		{
+			Give(TEXT("amethyst-splitter-3"), 1);
+		}
 		return;
 	}
 	for (const TSharedPtr<FJsonValue>& V : *Loot)

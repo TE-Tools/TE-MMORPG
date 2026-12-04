@@ -1,5 +1,6 @@
 #include "PortalisMMOCamera.h"
 #include "PortalisCharacters.h"
+#include "PortalisCombat.h"
 #include "PortalisLog.h"
 #include "PortalisSettingsMenu.h"
 
@@ -240,7 +241,25 @@ void APortalisMMOCamera::UpdateMovement(APlayerController* P, APawn* Pawn, bool 
 	{
 		Move.Normalize();
 	}
-	if (!Move.IsNearlyZero() && MoveAction)
+	// Thomas 04.12.: „die Kamera soll sich mitdrehen, wenn der Char sich bewegt“ – beim Laufen ohne Maustaste
+	// schwenkt die Kamera sanft hinter die Figur (wie in WoW)
+	if (!Move.IsNearlyZero() && !bLeft && !bRight)
+	{
+		const FRotator Behind(OrbitRotation.Pitch, HeldControlRotation.Yaw, 0.f);
+		OrbitRotation = FMath::RInterpTo(OrbitRotation, Behind, DeltaSeconds, 3.f);
+	}
+	// Angriff auf einen Gegner (Thomas 04.12.: „nicht schräg angreifen“): Die Figur-Vorlage dreht im Stand nur
+	// über eine Bewegungseingabe. Ein winziger Schubs in Blickrichtung dreht sie zum Ziel, ohne dass sie sichtbar läuft.
+	if (Move.IsNearlyZero())
+	{
+		const UPortalisCombatSubsystem* Combat = GetWorld()->GetSubsystem<UPortalisCombatSubsystem>();
+		if (Combat && Combat->FaceLock.IsValid()
+			&& FMath::Abs(FRotator::NormalizeAxis(HeldControlRotation.Yaw - Pawn->GetActorRotation().Yaw)) > 6.f)
+		{
+			Move = FVector2D(0.f, 0.02f);
+		}
+	}
+	if (!Move.IsNearlyZero(0.001f) && MoveAction)
 	{
 		if (UEnhancedInputLocalPlayerSubsystem* Sub = P->GetLocalPlayer()->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>())
 		{
