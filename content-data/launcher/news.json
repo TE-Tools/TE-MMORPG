@@ -1,0 +1,26 @@
+{
+  "items": [
+    {
+      "id": "2026-12-04-launcher",
+      "kind": "news",
+      "title": "Willkommen im Portalis-Launcher",
+      "date": "2026-12-04",
+      "text": "Ab jetzt holt der Launcher die neueste Fassung von Portalis automatisch. Es werden nur geänderte Dateien geladen."
+    },
+    {
+      "id": "2026-12-04-patch",
+      "kind": "patch",
+      "title": "Patch: Zollfeste heroisch, neue Wesen",
+      "date": "2026-12-04",
+      "text": "Die Zollfeste gibt es jetzt auch heroisch (stärkere Gegner, drei neue Bossmechaniken, bessere Beute). Elementarwesen, Käfer, Schnecken, Krebse und Pflanzenwesen haben eigene Körper. Jeder Zauber hat eine Bewegung. Beute muss man jetzt aufheben."
+    },
+    {
+      "id": "2026-12-04-wartung-beispiel",
+      "kind": "wartung",
+      "title": "Wartung",
+      "date": "2026-12-04",
+      "text": "Beispiel: Steht hier active auf true, sperrt der Launcher den Knopf „Spielen“ und zeigt diesen Text.",
+      "active": false
+    }
+  ]
+}

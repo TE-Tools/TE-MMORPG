@@ -20,6 +20,8 @@ export interface Config {
   internalHost: string;
   /** Gemeinsamer Schlüssel für Zonenserver. */
   serverKey: string;
+  /** Launcher (E60): Ordner der freigegebenen Spielfassung mit manifest.json (leer = <Repo>/release/current). */
+  releaseDir: string;
 }
 
 function secret(env: NodeJS.ProcessEnv, name: string): string {
@@ -51,5 +53,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     internalPort: readPort(env.PORTALIS_INTERNAL_PORT, 8081),
     internalHost: env.PORTALIS_INTERNAL_HOST ?? "127.0.0.1",
     serverKey: secret(env, "PORTALIS_SERVER_KEY"),
+    releaseDir: env.PORTALIS_RELEASE_DIR ?? "",
   };
 }

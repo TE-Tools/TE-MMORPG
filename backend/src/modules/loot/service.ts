@@ -81,7 +81,8 @@ export class LootService {
       const p = placeItems(slots, capacity, drops, this.stackOf);
       for (const u of p.updates) await tx.query("UPDATE item_instances SET count = $2 WHERE id = $1", [u.id, u.count]);
       for (const c of p.creates)
-        await tx.query("INSERT INTO item_instances (character_id, item_id, count) VALUES ($1, $2, $3)", [characterId, c.item, c.count]);
+        // clock_timestamp statt now(): mehrere neue Plätze in einer Transaktion behalten ihre Reihenfolge.
+        await tx.query("INSERT INTO item_instances (character_id, item_id, count, created_at) VALUES ($1, $2, $3, clock_timestamp())", [characterId, c.item, c.count]);
       return { added: p.added, notAdded: p.notAdded, inventoryFull: p.notAdded.length > 0 };
     });
   }

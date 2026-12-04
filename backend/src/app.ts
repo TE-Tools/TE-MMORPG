@@ -13,6 +13,8 @@ import { internalProgressionRoutes } from "./modules/progression/routes.js";
 import { LootService } from "./modules/loot/service.js";
 import { internalLootRoutes } from "./modules/loot/routes.js";
 import type { Rng } from "./modules/loot/rules.js";
+import type { LauncherService } from "./modules/launcher/service.js";
+import { launcherRoutes } from "./modules/launcher/routes.js";
 
 export interface Deps {
   db: Db;
@@ -20,6 +22,8 @@ export interface Deps {
   world: WorldRegistry;
   /** Zufall für Beute; nur Tests setzen ihn, sonst kryptografischer Zufall. */
   rng?: Rng;
+  /** Launcher (E60): Neuigkeiten, Spielfassung, Dateien. Ohne: keine /launcher-Routen. */
+  launcher?: LauncherService;
 }
 
 function withErrors(app: Hono): Hono {
@@ -44,6 +48,7 @@ export function createPublicApp(config: Pick<Config, "version" | "jwtSecret">, d
   app.route("/auth", authRoutes(auth));
   app.route("/characters", characterRoutes(auth, characters));
   app.route("/world", worldRoutes(auth, deps.db, deps.world));
+  if (deps.launcher) app.route("/launcher", launcherRoutes(deps.launcher, config.version));
   return withErrors(app);
 }
 
