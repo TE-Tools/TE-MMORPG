@@ -66,6 +66,8 @@ public:
 	int32 FreeSlots();
 	/** Beute einer Gegnerart würfeln und einpacken; OutGot = was tatsächlich in die Taschen kam. */
 	void RollLoot(FName CreatureId, TArray<FPortalisItemStack>& OutGot, bool& bOutBagsFull);
+	/** P2-48: Gegenstände aus content-data beim nächsten Zugriff neu einlesen (Spiel bleibt offen). */
+	void ReloadContent() { Items.Reset(); }   // Symbole bleiben (offene Fenster zeigen darauf)
 	/** Nur würfeln, nicht einpacken – die Beute bleibt am toten Gegner liegen, bis man sie aufhebt (Thomas 04.12.). */
 	void RollLootList(FName CreatureId, TArray<FPortalisItemStack>& Out) const;
 	/** Persönliche Beute in Dungeons und Raids: Chance, dass ein Boss überhaupt einen Gegenstand gibt (Thomas 04.12.: 30 %). */

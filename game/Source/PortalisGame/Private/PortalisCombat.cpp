@@ -14,6 +14,7 @@
 #include "Brushes/SlateDynamicImageBrush.h"
 #include "Dom/JsonObject.h"
 #include "Engine/World.h"
+#include "Engine/GameInstance.h"
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimMontage.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -23,6 +24,7 @@
 #include "GameFramework/Controller.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
+#include "HAL/FileManager.h"
 #include "HAL/IConsoleManager.h"
 #include "InputCoreTypes.h"
 #include "Misc/ConfigCacheIni.h"
@@ -819,6 +821,38 @@ void UPortalisCombatSubsystem::Tick(float DeltaTime)
 	if (PC->WasInputKeyJustPressed(EKeys::J))
 	{
 		UPortalisWindowsSubsystem::SetGuideOpen(!UPortalisWindowsSubsystem::IsGuideOpen());
+	}
+	// P2-48 (Thomas 04.12.: „Reload, damit du weiterbauen kannst und das Spiel offen bleibt“):
+	// F5 oder die Datei Saved/Neuladen.txt (legt die KI nach einer Änderung an) → Daten aus content-data neu
+	// einlesen; steht „code“ in der Datei, baut Live Coding die geänderten C++-Teile ins laufende Spiel ein.
+	{
+		static double NextReloadCheck = 0.0;
+		const FString Flag = FPaths::ProjectSavedDir() / TEXT("Neuladen.txt");
+		bool bReload = PC->WasInputKeyJustPressed(EKeys::F5);
+		FString What = bReload ? TEXT("daten code") : FString();
+		if (Now(this) >= NextReloadCheck)
+		{
+			NextReloadCheck = Now(this) + 1.0;
+			if (FPaths::FileExists(Flag))
+			{
+				FFileHelper::LoadFileToString(What, *Flag);
+				IFileManager::Get().Delete(*Flag);
+				bReload = true;
+			}
+		}
+		if (bReload)
+		{
+			UGameInstance* GI = World->GetGameInstance();
+			if (UPortalisQuestSubsystem* Q = GI ? GI->GetSubsystem<UPortalisQuestSubsystem>() : nullptr) { Q->ReloadContent(); }
+			if (UPortalisInventorySubsystem* Inv = GI ? GI->GetSubsystem<UPortalisInventorySubsystem>() : nullptr) { Inv->ReloadContent(); }
+			UE_LOG(LogPortalis, Display, TEXT("[Neuladen] Daten neu eingelesen (%s)"), *What.TrimStartAndEnd());
+			if (What.Contains(TEXT("code")))
+			{
+				GEngine->Exec(World, TEXT("LiveCoding.Compile"));
+				UE_LOG(LogPortalis, Display, TEXT("[Neuladen] Live Coding gestartet"));
+			}
+			Banner(LOCTEXT("Neugeladen", "Neu geladen"));
+		}
 	}
 	// F (P2-38: Interagieren immer mit F): Beutefenster offen → alles nehmen; sonst nächste goldglänzende Leiche (4 m) öffnen
 	if (PC->WasInputKeyJustPressed(EKeys::F))

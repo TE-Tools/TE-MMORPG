@@ -91,6 +91,13 @@ public:
 	FSimpleMulticastDelegate OnChanged;
 	/** Meldung für den Spieler (z. B. „Schneewolf 3/6“), die Oberfläche zeigt sie an. */
 	TFunction<void(const FText&)> Notify;
+	/** P2-48: Quest-Daten aus content-data neu einlesen, ohne das Spiel zu beenden (Fortschritt bleibt). */
+	void ReloadContent()
+	{
+		Defs.Reset(); ByGiver.Reset(); ByTurnIn.Reset(); ByCreature.Reset(); ByTalk.Reset(); ByItem.Reset(); NameCache.Reset();
+		Load();
+		Changed();
+	}
 
 private:
 	void Load();
