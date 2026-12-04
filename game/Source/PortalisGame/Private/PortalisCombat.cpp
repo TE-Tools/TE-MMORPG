@@ -60,6 +60,21 @@ namespace
 		return FString::Printf(TEXT("/Game/Portalis/Animationen/Schwert/AM_%s.AM_%s"), Name, Name);
 	}
 
+	/** Spielt an einem Körper dieser Figur gerade eine Montage? (P2-47: Geste nur, wenn die Fähigkeit selbst keine hat) */
+	bool IsMontagePlaying(const AActor* Actor)
+	{
+		TArray<USkeletalMeshComponent*> Meshes;
+		Actor->GetComponents(Meshes);
+		for (USkeletalMeshComponent* M : Meshes)
+		{
+			if (UAnimInstance* Anim = M->GetAnimInstance(); Anim && Anim->IsAnyMontagePlaying())
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
 	// Test: Schwerthieb an einer Stelle anhalten, um Haltung und Bewegung von der Seite zu prüfen (Tour 36_hieb_*)
 	FAutoConsoleCommandWithWorldAndArgs CmdPose(TEXT("portalis.Hiebpose"),
 		TEXT("portalis.Hiebpose <Hieb_Seite|Hieb_Hoch|…> <Anteil 0–1>: Hieb abspielen und an dieser Stelle anhalten; ohne Angabe weiterlaufen lassen"),
@@ -1206,16 +1221,63 @@ void UPortalisCombatSubsystem::UseSlot(int32 Slot)
 	{
 		FaceTarget();
 	}
+	// P2-47 (Thomas: „die Animationen von manchen Zaubern fehlen“): Wurde die Fähigkeit wirklich ausgelöst
+	// (Abklingzeit gesetzt oder Wirken begonnen) und spielt die Figur danach keine eigene Bewegung,
+	// bekommt sie eine Geste – so bleibt kein Zauber ohne Animation.
+	const double GcdBefore = GlobalReadyAt;
+	const double CdBefore = ReadyAt.FindRef(A->Id);
+	const bool bCastBefore = bCasting;
+	auto EnsureGesture = [&](bool bHeal)
+	{
+		const bool bFired = GlobalReadyAt != GcdBefore || ReadyAt.FindRef(A->Id) != CdBefore || (bCasting && !bCastBefore);
+		AActor* Me = P->GetOwner();
+		if (!bFired || !Me || IsMontagePlaying(Me))
+		{
+			return;
+		}
+		// Heilung und Zauber: Hände nach vorn (wie die Glutrufer-Zauber); Kampf-Stärkungen: Waffe hochreißen
+		// Magier (Mana) wirken mit den Händen, auch ihre Schutzzauber
+		bHeal = bHeal || P->ResourceName.ToString().StartsWith(TEXT("Mana"));
+		const float Len = bHeal
+			?PlayMontage(Me, TEXT("/Game/Characters/UEFN_Mannequin/Animations/Interactions/Shoves/AM_M_relaxed_ragdoll_shove_stand_F_A.AM_M_relaxed_ragdoll_shove_stand_F_A"), 1.3f)
+			: PlayMontage(Me, *SwordMontage(TEXT("Hieb_Hoch")), 1.0f);
+		if (bHeal && Len > 1.2f)
+		{
+			// Die Stoß-Bewegung hat ein langes Ausrollen – nach dem Vorstrecken der Hände sanft beenden
+			FTimerHandle H;
+			TWeakObjectPtr<AActor> WeakMe(Me);
+			Me->GetWorldTimerManager().SetTimer(H, [WeakMe]()
+			{
+				if (AActor* M = WeakMe.Get())
+				{
+					TArray<USkeletalMeshComponent*> Meshes;
+					M->GetComponents(Meshes);
+					for (USkeletalMeshComponent* Mesh : Meshes)
+					{
+						if (UAnimInstance* Anim = Mesh->GetAnimInstance())
+						{
+							// nur die Geste beenden, nicht einen neuen Schlag, der inzwischen läuft
+							Anim->Montage_Stop(0.35f, LoadObject<UAnimMontage>(nullptr, TEXT("/Game/Characters/UEFN_Mannequin/Animations/Interactions/Shoves/AM_M_relaxed_ragdoll_shove_stand_F_A.AM_M_relaxed_ragdoll_shove_stand_F_A")));
+						}
+					}
+				}
+			}, 1.0f, false);
+		}
+		UE_LOG(LogPortalis, Display, TEXT("[Animation] %s: Geste %s (%.2f s)"), *A->Id.ToString(), bHeal ? TEXT("Zauber") : TEXT("Waffe hoch"), bHeal ? FMath::Min(Len, 1.35f) : Len);
+	};
 	if (UseFireAbility(*A))
 	{
+		EnsureGesture(true);
 		return;   // Glutrufer-Fähigkeiten (PortalisFireCombat.cpp) rechnen Kosten und Abklingzeit selbst
 	}
 	if (UseHealAbility(*A, nullptr))
 	{
+		EnsureGesture(true);
 		return;   // Heilzauber (PortalisHealing.cpp)
 	}
 	if (UseSpecAbility(*A))
 	{
+		EnsureGesture(false);
 		return;   // Tank, Nahkampf, Magier-Abwehr/-Macht, Volksfähigkeiten (PortalisSpecCombat.cpp, P2-42)
 	}
 	bool bDone = false;
