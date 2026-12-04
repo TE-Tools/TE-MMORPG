@@ -24,5 +24,5 @@ describe("Sicherung", () => {
     const back = await openPglite("memory", new Blob([readFileSync(file)]));
     expect(await back.query("SELECT name FROM konto")).toEqual([{ name: "Thomas" }]);
     await back.close();
-  });
+  }, 60_000);   // fünf Datenbanken anlegen/sichern dauert, besonders wenn der PC nebenbei packt
 });
