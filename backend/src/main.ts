@@ -8,6 +8,7 @@ import { loadGameContent } from "./shared/content.js";
 import { WorldRegistry } from "./modules/world/registry.js";
 import { LauncherService } from "./modules/launcher/service.js";
 import { CONTENT_DIR } from "./shared/content.js";
+import { startBackups } from "./shared/backup.js";
 import { dirname, join, resolve } from "node:path";
 
 const config = loadConfig();
@@ -24,6 +25,14 @@ const releaseDir = config.releaseDir ? resolve(config.releaseDir) : join(dirname
 const launcher = new LauncherService(releaseDir, join(CONTENT_DIR, "launcher", "news.json"));
 const m = launcher.getManifest();
 console.log(m ? `Spielfassung ${m.version}: ${m.files.length} Dateien in ${releaseDir}` : `Noch keine Spielfassung freigegeben (${releaseDir})`);
+
+// Tägliche Sicherung im Betrieb (tools/server/server-starten.ps1 setzt NODE_ENV=production) oder mit PORTALIS_BACKUP_DIR
+const backupDir = process.env.PORTALIS_BACKUP_DIR
+  ?? (process.env.NODE_ENV === "production" && config.dataDir !== "memory" ? join(dirname(resolve(config.dataDir)), "sicherungen") : "");
+if (backupDir) {
+  startBackups(db, backupDir);
+  console.log(`Sicherungen: täglich nach ${backupDir} (die neuesten 30 bleiben)`);
+}
 
 const deps = { db, content, world: new WorldRegistry(), launcher };
 

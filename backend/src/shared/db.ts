@@ -9,6 +9,8 @@ export interface Db {
   /** Alles im Rückruf passiert ganz oder gar nicht. */
   transaction<R>(fn: (tx: Db) => Promise<R>): Promise<R>;
   close(): Promise<void>;
+  /** Ganze Datenbank als eine Datei (tar.gz) – für die Sicherung. Fehlt bei Teil-Verbindungen (Transaktion). */
+  dump?(): Promise<Blob>;
 }
 
 type Queryable = Pick<PGlite, "query">;
@@ -24,14 +26,17 @@ function wrap(q: Queryable, tx: (fn: (tx: Db) => Promise<unknown>) => Promise<un
   };
 }
 
-/** dataDir: Ordner für die Daten oder "memory" für Tests. */
-export async function openPglite(dataDir: string): Promise<Db> {
-  const pg = dataDir === "memory" ? new PGlite() : new PGlite(dataDir);
+/** dataDir: Ordner für die Daten oder "memory" für Tests. restore: Sicherung (tar.gz), aus der die Datenbank entsteht. */
+export async function openPglite(dataDir: string, restore?: Blob): Promise<Db> {
+  const opts = restore ? { loadDataDir: restore } : {};
+  const pg = dataDir === "memory" ? new PGlite(opts) : new PGlite(dataDir, opts);
   await pg.waitReady;
   const noClose = async () => {};
-  return wrap(
+  const db = wrap(
     pg,
     (fn) => pg.transaction((t) => fn(wrap(t, () => Promise.reject(new Error("Verschachtelte Transaktion")), noClose))),
     () => pg.close(),
   );
+  db.dump = () => pg.dumpDataDir("gzip");
+  return db;
 }

@@ -41,6 +41,8 @@ export interface CharacterSummary {
   name: string;
   firstName: string | null;
   lastName: string | null;
+  /** Aussehen aus der Erstellung (Spiel: figure, female). */
+  appearance: Record<string, unknown>;
   race: string;
   class: string;
   level: number;
@@ -53,7 +55,7 @@ export class CharacterService {
 
   async list(accountId: string): Promise<CharacterSummary[]> {
     return this.db.query<CharacterSummary>(
-      `SELECT id, name, first_name AS "firstName", last_name AS "lastName", race, class, level, zone, last_played AS "lastPlayed"
+      `SELECT id, name, first_name AS "firstName", last_name AS "lastName", race, class, level, zone, appearance, last_played AS "lastPlayed"
          FROM characters WHERE account_id = $1 AND deleted_at IS NULL ORDER BY created_at`,
       [accountId],
     );
@@ -97,7 +99,7 @@ export class CharacterService {
       const [row] = await tx.query<CharacterSummary>(
         `INSERT INTO characters (account_id, name, first_name, last_name, race, class, zone, appearance)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8::jsonb)
-         RETURNING id, name, first_name AS "firstName", last_name AS "lastName", race, class, level, zone, last_played AS "lastPlayed"`,
+         RETURNING id, name, first_name AS "firstName", last_name AS "lastName", race, class, level, zone, appearance, last_played AS "lastPlayed"`,
         [accountId, name, first, last, race.id, input.class, race.startZone, JSON.stringify(input.appearance ?? {})],
       );
       return row!;
