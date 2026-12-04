@@ -124,6 +124,7 @@ namespace
 		{
 			// Erdwesen: zäh (Leben × 1,4), friedlich, langsam
 			FPortalisMonsterType M = ByRule(TEXT("felsling"), LOCTEXT("Felsling", "Felsling"), 2, 1.4f, 1.f);
+			M.Build = TEXT("Golem");   // E67: aus Teilen statt Spielerpuppe
 			M.AttackInterval = 2.6f; M.AggroRadius = 0.f; M.Roam = 10000.f;
 			M.Scale = 1.25f; M.WalkSpeed = 110.f; M.RunSpeed = 330.f;
 			T.Add(M);
@@ -132,6 +133,7 @@ namespace
 		{
 			// junger-glutling (St. 2–4, aggressiv): kleine Feuerwesen der Schlackenfelder, verwirrt und gereizt
 			FPortalisMonsterType M = ByRule(TEXT("junger-glutling"), LOCTEXT("JungerGlutling", "Junger Glutling"), 3, 0.85f, 1.f);
+			M.Build = TEXT("Elementar");   // E67: aus Teilen statt Spielerpuppe
 			M.AttackInterval = 1.8f; M.AggroRadius = 1000.f; M.Roam = 6000.f;
 			M.Scale = 0.72f; M.WalkSpeed = 170.f; M.RunSpeed = 480.f;
 			M.MaterialPath = TEXT("/Game/Portalis/Materialien/M_Portalis_Ezhari_Haut.M_Portalis_Ezhari_Haut");
@@ -142,6 +144,7 @@ namespace
 		{
 			// schlackenkriecher (St. 4–6, revierhaft): schwerfällige Wesen aus Schlacke im Obsidianbruch
 			FPortalisMonsterType M = ByRule(TEXT("schlackenkriecher"), LOCTEXT("Schlackenkriecher", "Schlackenkriecher"), 5, 1.3f, 1.f);
+			M.Build = TEXT("Golem");   // E67: aus Teilen statt Spielerpuppe
 			M.AttackInterval = 2.8f; M.AggroRadius = 550.f; M.Roam = 5000.f;
 			M.Scale = 1.35f; M.WalkSpeed = 90.f; M.RunSpeed = 300.f;
 			M.MaterialPath = TEXT("/Game/Portalis/Materialien/M_Portalis_Ezhari_Haut.M_Portalis_Ezhari_Haut");
@@ -171,6 +174,7 @@ namespace
 		{
 			// erschrockener-reifling (St. 3–5, aggressiv): kleine Eiswesen vom Eisfall, verstört
 			FPortalisMonsterType M = ByRule(TEXT("erschrockener-reifling"), LOCTEXT("ErschrockenerReifling", "Erschrockener Reifling"), 4, 0.85f, 1.f);
+			M.Build = TEXT("Elementar");   // E67: aus Teilen statt Spielerpuppe
 			M.AttackInterval = 1.8f; M.AggroRadius = 1000.f; M.Roam = 5000.f;
 			M.Scale = 0.7f; M.WalkSpeed = 170.f; M.RunSpeed = 480.f;
 			// Windkamm (P2-23): helle Windwesen am Wasserfall (später erschrockener-windling), weiß-türkis statt eisblau
@@ -181,6 +185,7 @@ namespace
 		{
 			// seeschatten (St. 5–7, aggressiv): dunkle Gestalten aus den Eislöchern des Sees
 			FPortalisMonsterType M = ByRule(TEXT("seeschatten"), LOCTEXT("Seeschatten", "Seeschatten"), 6, 1.f, 1.05f);
+			M.Build = TEXT("Elementar");   // E67: aus Teilen statt Spielerpuppe
 			M.AttackInterval = 2.1f; M.AggroRadius = 1100.f; M.Roam = 7000.f;
 			M.Scale = 1.1f;
 			// Windkamm (P2-23): Nebelgestalten aus dem Bergsee (später nebelschatten) – grau wie Nebel, schwach türkis
@@ -201,6 +206,7 @@ namespace
 		{
 			// erwachter-raureifwaechter (St. 8–9, revierhaft): große Eiswesen mit steinernen Bannringen vor der Eingeschlossenen Pforte
 			FPortalisMonsterType M = ByRule(TEXT("erwachter-raureifwaechter"), LOCTEXT("ErwachterRaureifwaechter", "Erwachter Raureifwächter"), 9, 1.6f, 1.1f);
+			M.Build = TEXT("Golem");   // E67: aus Teilen statt Spielerpuppe
 			M.AttackInterval = 3.0f; M.AggroRadius = 700.f; M.Roam = 3000.f;
 			M.Scale = 1.6f; M.WalkSpeed = 90.f; M.RunSpeed = 300.f;
 			// Windkamm (P2-23): Sturmwächter (später erwachter-sturmwaechter) – helle Steinhaut mit leuchtenden türkis-weißen Linien
@@ -212,6 +218,7 @@ namespace
 		{
 			// kammerfrost (St. 8–10, aggressiv): wirbelnder Frost aus der Kammer, bleibt in seinem Raum
 			FPortalisMonsterType M = ByRule(TEXT("kammerfrost"), LOCTEXT("Kammerfrost", "Kammerfrost"), 9, 0.9f, 1.f);
+			M.Build = TEXT("Elementar");   // E67: aus Teilen statt Spielerpuppe
 			M.AttackInterval = 1.9f; M.AggroRadius = 1300.f; M.Roam = 900.f;
 			M.Scale = 0.95f; M.WalkSpeed = 160.f; M.RunSpeed = 470.f;
 			M.MaterialPath = FrostSkin; M.Glow = 16.f; M.CrackColor = FLinearColor(0.6f, 0.9f, 1.f); M.SkinColor = FLinearColor(0.55f, 0.7f, 0.85f);
@@ -231,6 +238,7 @@ namespace
 		{
 			// Endgegner – Der Eingefrorene: ein riesiger Gebundener, 800 Jahre in der Wand der Kammer eingefroren
 			FPortalisMonsterType M = ByRule(TEXT("der-eingefrorene"), LOCTEXT("Eingefrorene", "Der Eingefrorene"), 10, 6.f, 1.25f);
+			M.Build = TEXT("Golem");   // E67: aus Teilen statt Spielerpuppe
 			M.AttackInterval = 3.0f; M.AggroRadius = 1800.f; M.Roam = 600.f;
 			M.Scale = 3.0f; M.WalkSpeed = 80.f; M.RunSpeed = 280.f;
 			M.MaterialPath = FrostSkin; M.Glow = 20.f; M.CrackColor = FLinearColor(0.45f, 0.8f, 1.f); M.SkinColor = FLinearColor(0.3f, 0.45f, 0.62f);
@@ -241,8 +249,9 @@ namespace
 		{
 			// rindenkaefer (St. 1–2, neutral): große, gemächliche Käfer, auf deren Rücken Blätter wachsen
 			FPortalisMonsterType M = ByRule(TEXT("rindenkaefer"), LOCTEXT("Rindenkaefer", "Rindenkäfer"), 1, 0.9f, 0.8f);
+			M.Build = TEXT("Kaefer");   // E67: aus Teilen statt Spielerpuppe
 			M.AttackInterval = 2.4f; M.AggroRadius = 0.f; M.Roam = 7000.f;
-			M.Scale = 0.6f; M.WalkSpeed = 90.f; M.RunSpeed = 300.f;
+			M.Scale = 1.0f; M.WalkSpeed = 90.f; M.RunSpeed = 300.f;
 			M.MaterialPath = FrostSkin; M.Glow = 1.f; M.CrackColor = FLinearColor(0.35f, 0.8f, 0.2f); M.SkinColor = FLinearColor(0.11f, 0.075f, 0.035f);
 			T.Add(M);
 		}
@@ -258,16 +267,18 @@ namespace
 		{
 			// welkling (St. 3–5, aggressiv): kleine Pflanzenwesen aus welkem Laub
 			FPortalisMonsterType M = ByRule(TEXT("welkling"), LOCTEXT("Welkling", "Welkling"), 4, 0.85f, 1.f);
+			M.Build = TEXT("Pflanze");   // E67: aus Teilen statt Spielerpuppe
 			M.AttackInterval = 1.9f; M.AggroRadius = 950.f; M.Roam = 5000.f;
-			M.Scale = 0.6f; M.WalkSpeed = 150.f; M.RunSpeed = 450.f;
+			M.Scale = 0.75f; M.WalkSpeed = 150.f; M.RunSpeed = 450.f;
 			M.MaterialPath = FrostSkin; M.Glow = 2.f; M.CrackColor = FLinearColor(0.7f, 0.5f, 0.1f); M.SkinColor = FLinearColor(0.28f, 0.2f, 0.07f);
 			T.Add(M);
 		}
 		{
 			// leuchtschnecke (St. 4–6, neutral): Schnecken aus dem Pilzhain, leuchten jetzt blau
 			FPortalisMonsterType M = ByRule(TEXT("leuchtschnecke"), LOCTEXT("Leuchtschnecke", "Leuchtschnecke"), 5, 0.9f, 0.9f);
+			M.Build = TEXT("Schnecke");   // E67: aus Teilen statt Spielerpuppe
 			M.AttackInterval = 2.6f; M.AggroRadius = 0.f; M.Roam = 4000.f;
-			M.Scale = 0.42f; M.WalkSpeed = 60.f; M.RunSpeed = 200.f;
+			M.Scale = 0.8f; M.WalkSpeed = 60.f; M.RunSpeed = 200.f;
 			M.MaterialPath = FrostSkin; M.Glow = 10.f; M.CrackColor = FLinearColor(0.3f, 0.6f, 1.f); M.SkinColor = FLinearColor(0.14f, 0.14f, 0.17f);
 			M.LightIntensity = 800.f;
 			T.Add(M);
@@ -275,6 +286,7 @@ namespace
 		{
 			// erwachter-moorgeist (St. 5–7, aggressiv): Lichter in Hüllen aus Moos
 			FPortalisMonsterType M = ByRule(TEXT("erwachter-moorgeist"), LOCTEXT("ErwachterMoorgeist", "Erwachter Moorgeist"), 6, 1.f, 1.05f);
+			M.Build = TEXT("Elementar");   // E67: aus Teilen statt Spielerpuppe
 			M.AttackInterval = 2.0f; M.AggroRadius = 1100.f; M.Roam = 7000.f;
 			M.Scale = 1.05f;
 			M.MaterialPath = FrostSkin; M.Glow = 12.f; M.CrackColor = FLinearColor(0.5f, 1.f, 0.6f); M.SkinColor = FLinearColor(0.05f, 0.11f, 0.035f);
@@ -284,6 +296,7 @@ namespace
 		{
 			// steinwurzel (St. 7–9, revierhaft): Wurzelwesen, mit alten Pfortenbauer-Steinen verwachsen
 			FPortalisMonsterType M = ByRule(TEXT("steinwurzel"), LOCTEXT("Steinwurzel", "Steinwurzel"), 8, 1.4f, 1.05f);
+			M.Build = TEXT("Golem");   // E67: aus Teilen statt Spielerpuppe
 			M.AttackInterval = 2.8f; M.AggroRadius = 650.f; M.Roam = 3500.f;
 			M.Scale = 1.4f; M.WalkSpeed = 90.f; M.RunSpeed = 300.f;
 			M.MaterialPath = FrostSkin; M.Glow = 3.f; M.CrackColor = FLinearColor(0.6f, 0.9f, 0.3f); M.SkinColor = FLinearColor(0.17f, 0.15f, 0.11f);
@@ -315,8 +328,9 @@ namespace
 		{
 			// schlickzange (St. 10–11, neutral): flache Flusskrebse im Uferschlamm
 			FPortalisMonsterType M = ByRule(TEXT("schlickzange"), LOCTEXT("Schlickzange", "Schlickzange"), 10, 1.f, 0.9f);
+			M.Build = TEXT("Krebs");   // E67: aus Teilen statt Spielerpuppe
 			M.AttackInterval = 2.2f; M.AggroRadius = 0.f; M.Roam = 3500.f;
-			M.Scale = 0.55f; M.WalkSpeed = 80.f; M.RunSpeed = 280.f;
+			M.Scale = 0.9f; M.WalkSpeed = 80.f; M.RunSpeed = 280.f;
 			M.MaterialPath = FrostSkin; M.Glow = 1.f; M.CrackColor = FLinearColor(0.9f, 0.45f, 0.25f); M.SkinColor = FLinearColor(0.12f, 0.09f, 0.06f);
 			T.Add(M);
 		}
@@ -351,6 +365,7 @@ namespace
 		{
 			// turmwaechter (St. 12–14, revierhaft): erwachte Steinwächter der Pfortenbauer an den Wachtürmen
 			FPortalisMonsterType M = ByRule(TEXT("turmwaechter"), LOCTEXT("Turmwaechter", "Erwachter Turmwächter"), 13, 1.6f, 1.1f);
+			M.Build = TEXT("Golem");   // E67: aus Teilen statt Spielerpuppe
 			M.AttackInterval = 2.8f; M.AggroRadius = 700.f; M.Roam = 2500.f;
 			M.Scale = 1.4f; M.WalkSpeed = 90.f; M.RunSpeed = 300.f;
 			T.Add(M);
@@ -374,6 +389,7 @@ namespace
 		{
 			// der-zollwaechter: steinerner Wächter der Pfortenbauer (Steingestalt wie der Felsling, sehr groß)
 			FPortalisMonsterType M = ByRule(TEXT("der-zollwaechter"), LOCTEXT("Zollwaechter", "Der Zollwächter"), 14, 6.f, 1.3f);
+			M.Build = TEXT("Golem");   // E67: aus Teilen statt Spielerpuppe
 			M.AttackInterval = 2.8f; M.AggroRadius = 1800.f; M.Roam = 400.f; M.WalkSpeed = 80.f; M.RunSpeed = 260.f;
 			M.Scale = 2.8f;
 			M.Xp = 1400;
@@ -383,14 +399,16 @@ namespace
 		{
 			// aschekaefer (St. 1, Glutkessel): Käfer im Aschefeld, Panzer für den Kessel (Quest „Käfer für den Kessel“)
 			FPortalisMonsterType M = ByRule(TEXT("aschekaefer"), LOCTEXT("Aschekaefer", "Aschekäfer"), 1, 0.85f, 0.7f);
+			M.Build = TEXT("Kaefer");   // E67: aus Teilen statt Spielerpuppe
 			M.AttackInterval = 2.4f; M.AggroRadius = 0.f; M.Roam = 5000.f;
-			M.Scale = 0.55f; M.WalkSpeed = 90.f; M.RunSpeed = 300.f;
+			M.Scale = 0.75f; M.WalkSpeed = 90.f; M.RunSpeed = 300.f;
 			M.MaterialPath = FrostSkin; M.Glow = 2.f; M.CrackColor = FLinearColor(1.f, 0.4f, 0.08f); M.SkinColor = FLinearColor(0.05f, 0.045f, 0.04f);
 			T.Add(M);
 		}
 		{
 			// rissranke (St. 4–5, Graufichtenwald, revierhaft): Ranke aus einem Riss, bleiche Blüten (Quest „Was die Rehe meiden“)
 			FPortalisMonsterType M = ByRule(TEXT("rissranke"), LOCTEXT("Rissranke", "Rissranke"), 4, 1.f, 0.9f);
+			M.Build = TEXT("Pflanze");   // E67: aus Teilen statt Spielerpuppe
 			M.AttackInterval = 2.2f; M.AggroRadius = 600.f; M.Roam = 1500.f;
 			M.Scale = 0.95f; M.WalkSpeed = 60.f; M.RunSpeed = 220.f;
 			M.MaterialPath = FrostSkin; M.Glow = 6.f; M.CrackColor = FLinearColor(0.75f, 0.45f, 1.f); M.SkinColor = FLinearColor(0.06f, 0.08f, 0.05f);
@@ -431,6 +449,7 @@ namespace
 		{
 			// rauchpirscher: Schatten aus kaltem Rauch vom Riss am Lavasee – wo sie gehen, brennt das Feuer blau
 			FPortalisMonsterType M = ByRule(TEXT("rauchpirscher"), LOCTEXT("Rauchpirscher", "Rauchpirscher"), 6, 1.f, 1.05f);
+			M.Build = TEXT("Elementar");   // E67: aus Teilen statt Spielerpuppe
 			M.AttackInterval = 1.9f; M.AggroRadius = 1100.f; M.Roam = 5000.f; M.Scale = 1.1f;
 			M.MaterialPath = TEXT("/Game/Portalis/Materialien/M_Portalis_Ezhari_Haut.M_Portalis_Ezhari_Haut");
 			M.Glow = 8.f; M.CrackColor = FLinearColor(0.25f, 0.45f, 1.f); M.SkinColor = FLinearColor(0.03f, 0.03f, 0.035f);
@@ -440,6 +459,7 @@ namespace
 		{
 			// erwachter-glutwaechter: große, uralte Glutwesen mit steinernen Bannringen vor der Erloschenen Pforte
 			FPortalisMonsterType M = ByRule(TEXT("erwachter-glutwaechter"), LOCTEXT("ErwGlutwaechter", "Erwachter Glutwächter"), 9, 1.6f, 1.1f);
+			M.Build = TEXT("Golem");   // E67: aus Teilen statt Spielerpuppe
 			M.AttackInterval = 3.0f; M.AggroRadius = 700.f; M.Roam = 3000.f; M.Scale = 1.6f; M.WalkSpeed = 90.f; M.RunSpeed = 300.f;
 			M.MaterialPath = TEXT("/Game/Portalis/Materialien/M_Portalis_Ezhari_Haut.M_Portalis_Ezhari_Haut");
 			M.Glow = 14.f; M.CrackColor = FLinearColor(1.f, 0.5f, 0.1f); M.SkinColor = FLinearColor(0.08f, 0.06f, 0.05f);
@@ -569,7 +589,11 @@ void APortalisMonster::BeginPlay()
 	DeathAnim = Anim(TEXT("Interactions/Takedowns/M_relaxed_takedown_stand_F_V_"));
 
 	UClass* LookClass = Type->LookClass ? LoadClass<AActor>(nullptr, Type->LookClass) : nullptr;
-	if (Type->Animal && SetupAnimal())
+	if (Type->Build)
+	{
+		BuildParts();   // E67: Wesen aus Teilen (PortalisMonsterParts.cpp)
+	}
+	else if (Type->Animal && SetupAnimal())
 	{
 		// Tiermodell gesetzt (Modell, Fell, Bewegungen, kleinere Kapsel)
 	}
@@ -731,6 +755,8 @@ void APortalisMonster::PlayOnce(UAnimSequenceBase* A, float BlockSeconds)
 	{
 		CurrentLoop = nullptr;
 		Driver->PlayAnimation(A, false);
+		if (A == AttackAnim) { PartAttackAt = GetWorld()->GetTimeSeconds(); }
+		else if (A == HitAnim) { PartHitAt = GetWorld()->GetTimeSeconds(); }
 		ActionUntil = GetWorld()->GetTimeSeconds() + BlockSeconds;
 	}
 }
@@ -968,6 +994,17 @@ void APortalisMonster::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	const double Now = GetWorld()->GetTimeSeconds();
+	if (Parts.Num() > 0 && !bSleeping)
+	{
+		TickParts(DeltaSeconds, Now);   // E67: Teile bewegen (auch im Tod: zerfallen/umkippen)
+		// Test -PortalisTierVergleich=teile: stillstehen und zur Kamera schauen (Bild V1_tiervergleich)
+		static const bool bPose = FString(FCommandLine::Get()).Contains(TEXT("PortalisTierVergleich=teile"));
+		if (bPose)
+		{
+			SetActorRotation(FRotator(0.f, -90.f, 0.f));
+			return;
+		}
+	}
 	APawn* Player = GetPlayerPawn();
 	UPortalisCombatSubsystem* Combat = GetWorld()->GetSubsystem<UPortalisCombatSubsystem>();
 	UPortalisUnitComponent* PlayerUnit = Combat ? Combat->GetPlayerUnit() : nullptr;

@@ -571,14 +571,18 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 		// -PortalisTierVergleich=fantasy: Greif, Drache, Barghest neben Wolf und Hirsch (Größe prüfen)
 		FString Which;
 		FParse::Value(FCommandLine::Get(), TEXT("PortalisTierVergleich="), Which);
+		// -PortalisTierVergleich=teile: Wesen aus Teilen (E67) – je Bauart eins, echte Arten
+		const bool bParts = Which == TEXT("teile");
 		const TArray<const TCHAR*> Keys = Which == TEXT("fantasy")
 			? TArray<const TCHAR*>{ TEXT("wolf"), TEXT("barghest"), TEXT("stag"), TEXT("griffon"), TEXT("dragon") }
+			: bParts
+			? TArray<const TCHAR*>{ TEXT("rindenkaefer"), TEXT("leuchtschnecke"), TEXT("felsling"), TEXT("junger-glutling"), TEXT("kammerfrost"), TEXT("welkling"), TEXT("schlickzange"), TEXT("erwachter-glutwaechter") }
 			: TArray<const TCHAR*>{ TEXT("wolf"), TEXT("qwolf"), TEXT("fox"), TEXT("qfox"), TEXT("stag"), TEXT("qstag"), TEXT("doe"), TEXT("qdeer"), TEXT("pig"), TEXT("qbull"), TEXT("qhusky") };
-		const float Gap = Which == TEXT("fantasy") ? 600.f : 320.f;
+		const float Gap = Which == TEXT("fantasy") ? 600.f : bParts ? 230.f : 320.f;
 		for (int32 i = 0; i < Keys.Num(); ++i)
 		{
-			const FVector P = Start + FVector((i - (Keys.Num() - 1) * 0.5f) * Gap, Which == TEXT("fantasy") ? 2200.f : 1500.f, 0.f);
-			Camp(FName(FString(TEXT("tier-")) + Keys[i]), FVector2D(P.X / 100.f, P.Y / 100.f), 1, 0.f);
+			const FVector P = Start + FVector((i - (Keys.Num() - 1) * 0.5f) * Gap, Which == TEXT("fantasy") ? 2200.f : bParts ? 850.f : 1500.f, 0.f);
+			Camp(bParts ? FName(Keys[i]) : FName(FString(TEXT("tier-")) + Keys[i]), FVector2D(P.X / 100.f, P.Y / 100.f), 1, 0.f);
 		}
 	}
 }

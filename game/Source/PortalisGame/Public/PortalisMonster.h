@@ -37,6 +37,9 @@ struct FPortalisMonsterType
 	const TCHAR* Animal = nullptr;
 	const TCHAR* AnimalSkin = nullptr;   // Fellvariante, z. B. "Arctic" (M_Wolf → M_WolfArctic)
 	bool bFriendly = false;              // Bewohner, Kinder, zahme Tiere (P2-40): nicht angreifbar, kein Ziel
+	// E67 (Thomas 04.12.): Wesen aus Teilen statt umgefärbter Spielerpuppe – "Golem", "Elementar", "Kaefer", "Schnecke",
+	// "Krebs", "Pflanze" (PortalisMonsterParts.cpp). Farben/Leuchten aus MaterialPath, Glow, CrackColor, SkinColor.
+	const TCHAR* Build = nullptr;
 
 	static const FPortalisMonsterType* Find(FName Id);
 };
@@ -98,6 +101,28 @@ private:
 	APawn* GetPlayerPawn() const;
 	void Respawn();
 	bool SetupAnimal();
+
+	// Wesen aus Teilen (E67, PortalisMonsterParts.cpp): Teile an der Kapsel, Bewegung per Code (Gehen, Schlag, Treffer, Zerfallen)
+	enum class EPart : uint8 { Body, Head, Leg, Arm, Orbit, Core, Claw, Stem, Leaf, Shell, Feeler };
+	struct FPart
+	{
+		TObjectPtr<class UStaticMeshComponent> C;
+		FVector Pos = FVector::ZeroVector;
+		FRotator Rot = FRotator::ZeroRotator;
+		FVector Scale = FVector::OneVector;
+		EPart Role = EPart::Body;
+		float Side = 1.f;      // links/rechts (−1/+1)
+		float Phase = 0.f;     // Versatz der Bewegung
+		FRotator Spin = FRotator::ZeroRotator;   // Zufallsdrehung beim Zerfallen
+	};
+	TArray<FPart> Parts;
+	double PartAttackAt = -100.0, PartHitAt = -100.0, PartDeadAt = -100.0;
+	FVector PartLastPos = FVector::ZeroVector;
+	float PartSpeed = 0.f, PartWalk = 0.f;
+	void BuildParts();
+	void TickParts(float DeltaSeconds, double Now);
+	class UStaticMeshComponent* AddPart(const TCHAR* Mesh, EPart InRole, const FVector& Pos, const FRotator& Rot, const FVector& Scale,
+		class UMaterialInterface* Mat, float Side = 1.f, float Phase = 0.f);
 
 	const FPortalisMonsterType* Type = nullptr;
 	FVector HomeLocation = FVector::ZeroVector;
