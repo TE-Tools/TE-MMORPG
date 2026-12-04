@@ -92,3 +92,7 @@ game/Content/Portalis/Maps/Zollfeste.umap
 
 # Freigegebene Spielfassung für den Launcher (wird von tools/release erzeugt, nicht ins Repo)
 /release/
+
+# Launcher (C#): Bauergebnisse
+launcher/bin/
+launcher/obj/

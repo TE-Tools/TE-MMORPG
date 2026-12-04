@@ -1,0 +1,59 @@
+﻿<#
+  Freigabe einer neuen Spielfassung für den Launcher (E60).
+
+  1. Packt das Spiel (Unreal BuildCookRun, Ziel „Portalis“, Development – Protokolle bleiben an).
+  2. Legt content-data daneben (das Spiel liest seine Daten aus <Projektordner>\..\content-data).
+  3. Schreibt manifest.json (jede Datei mit Größe und Prüfsumme).
+  4. Tauscht release\current gegen die neue Fassung. Die vorige bleibt als release\vorher liegen
+     (die davor wird ersetzt – sie lässt sich jederzeit neu bauen).
+
+  Der laufende Server (backend) merkt die neue manifest.json von selbst; die Launcher laden nur geänderte Dateien.
+
+  Aufruf:   powershell -File tools\release\freigabe.ps1            (packen + freigeben, dauert lange)
+            powershell -File tools\release\freigabe.ps1 -NurDaten  (nur content-data erneuern, ohne neu zu packen)
+#>
+param([switch]$NurDaten)
+$ErrorActionPreference = 'Stop'
+$root    = Resolve-Path (Join-Path $PSScriptRoot '..\..')
+$project = Join-Path $root 'game\Portalis.uproject'
+$release = Join-Path $root 'release'
+$neu     = Join-Path $release 'neu'
+$current = Join-Path $release 'current'
+$vorher  = Join-Path $release 'vorher'
+$version = Get-Date -Format 'yyyy.MM.dd-HHmm'
+New-Item -ItemType Directory -Force $release | Out-Null
+if (Test-Path $neu) { Remove-Item -Recurse -Force $neu }
+
+if ($NurDaten) {
+  if (-not (Test-Path (Join-Path $current 'Portalis.exe'))) { throw 'Noch keine gepackte Fassung in release\current – erst ohne -NurDaten aufrufen.' }
+  Write-Host 'Kopiere bisherige Fassung …'
+  robocopy $current $neu /E /NFL /NDL /NJH /NJS /NP | Out-Null
+} else {
+  $ue  = Split-Path (Split-Path (Split-Path (& (Join-Path $PSScriptRoot '..\engine-finden.ps1'))))
+  $uat = Join-Path $ue 'Engine\Build\BatchFiles\RunUAT.bat'
+  $maps = 'Falkenrast','Frostkamm','Glutkessel','Gruenschleier','HoheMark','KalteKammer','Zollfeste' |
+          ForEach-Object { "/Game/Portalis/Maps/$_" }
+  $archiv = Join-Path $release 'packen'
+  if (Test-Path $archiv) { Remove-Item -Recurse -Force $archiv }
+  Write-Host "Packe Portalis $version (das dauert) …"
+  & $uat BuildCookRun "-project=$project" -noP4 -platform=Win64 -clientconfig=Development `
+      -build -cook -stage -pak -archive "-archivedirectory=$archiv" "-map=$($maps -join '+')" `
+      -unattended -utf8output -nocompileeditor
+  if ($LASTEXITCODE -ne 0) { throw "Packen fehlgeschlagen (Code $LASTEXITCODE). Protokoll: $ue\Engine\Programs\AutomationTool\Saved\Logs" }
+  Move-Item (Join-Path $archiv 'Windows') $neu
+  Remove-Item -Recurse -Force $archiv
+}
+
+Write-Host 'Lege content-data dazu …'
+$daten = Join-Path $neu 'content-data'
+if (Test-Path $daten) { Remove-Item -Recurse -Force $daten }
+robocopy (Join-Path $root 'content-data') $daten /E /NFL /NDL /NJH /NJS /NP /XD launcher | Out-Null
+if ($LASTEXITCODE -ge 8) { throw "Kopieren von content-data fehlgeschlagen (robocopy $LASTEXITCODE)" }
+
+& node (Join-Path $PSScriptRoot 'manifest.mjs') $neu $version 'Portalis.exe'
+if ($LASTEXITCODE -ne 0) { throw 'manifest.json konnte nicht erstellt werden.' }
+
+if (Test-Path $vorher) { Remove-Item -Recurse -Force $vorher }
+if (Test-Path $current) { Rename-Item $current 'vorher' }
+Rename-Item $neu 'current'
+Write-Host "Freigegeben: Fassung $version in $current"

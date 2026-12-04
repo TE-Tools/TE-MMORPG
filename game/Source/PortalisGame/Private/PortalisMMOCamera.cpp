@@ -154,7 +154,8 @@ void APortalisMMOCamera::SetupInput(APlayerController* P)
 		if (Crouch) { PortalisContext->MapKey(Crouch, EKeys::X); }
 		bInputReady = true;
 
-		// Einmalig ins Protokoll: Schalter der Vorlagen-Figur (für Seitwärtsgang/Zielen)
+		// Einmalig ins Protokoll: Schalter der Vorlagen-Figur (für Seitwärtsgang/Zielen) – nur im Editor (ClassGeneratedBy fehlt im gepackten Spiel)
+#if WITH_EDITORONLY_DATA
 		if (APawn* Pawn = P->GetPawn())
 		{
 			for (TFieldIterator<FProperty> It(Pawn->GetClass()); It; ++It)
@@ -165,6 +166,7 @@ void APortalisMMOCamera::SetupInput(APlayerController* P)
 				}
 			}
 		}
+#endif
 		UE_LOG(LogPortalis, Display, TEXT("WoW-Steuerung aktiv (Bewegung: %s)"), MoveAction ? TEXT("ok") : TEXT("IA_Move fehlt"));
 	}
 	// Die Vorlage legt ihre Belegung beim Besitzen der Figur neu an – jedes Mal wieder ersetzen
