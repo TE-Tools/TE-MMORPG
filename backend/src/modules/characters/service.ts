@@ -1,6 +1,11 @@
 /**
  * Charaktere eines Kontos: anlegen, auflisten, löschen.
  * Welche Klasse ein Volk lernen darf, kommt aus content-data (races/*.json).
+ *
+ * E65 (keine festen Klassen): Jeder Charakter hat die vier Skillungen Tank, Nahkampf, Fernkampf, Heiler.
+ * `class` ist dann die Skillung, mit der er startet – erlaubt für jedes Volk. Die alten Klassen aus
+ * content-data/classes (krieger, priester) bleiben gültig, bis die Inhalte umgestellt sind.
+ * P2-25: Vor- und Nachname (je 2–16 Buchstaben), der ganze Name ist eindeutig.
  */
 import type { Content } from "@portalis/content";
 import type { Db } from "../../shared/db.js";
@@ -9,6 +14,12 @@ export const MAX_CHARACTERS_PER_ACCOUNT = 10;
 
 /** 2–16 Buchstaben, erster groß, Rest klein; deutsche Umlaute erlaubt. */
 const NAME_RE = /^[A-ZÄÖÜ][a-zäöüß]{1,15}$/;
+
+/** Die vier Skillungen (E65) – jedes Volk darf jede. */
+export const SPECS = ["tank", "nahkampf", "fernkampf", "heiler"] as const;
+
+/** Kennungen aus dem Spiel, die in content-data anders heißen (Spiel: „mensch“, Inhalte: „mensch-aldren“). */
+const RACE_ALIAS: Record<string, string> = { mensch: "mensch-aldren" };
 
 export class CharacterError extends Error {
   constructor(
@@ -28,6 +39,8 @@ export class CharacterError extends Error {
 export interface CharacterSummary {
   id: string;
   name: string;
+  firstName: string | null;
+  lastName: string | null;
   race: string;
   class: string;
   level: number;
@@ -40,7 +53,7 @@ export class CharacterService {
 
   async list(accountId: string): Promise<CharacterSummary[]> {
     return this.db.query<CharacterSummary>(
-      `SELECT id, name, race, class, level, zone, last_played AS "lastPlayed"
+      `SELECT id, name, first_name AS "firstName", last_name AS "lastName", race, class, level, zone, last_played AS "lastPlayed"
          FROM characters WHERE account_id = $1 AND deleted_at IS NULL ORDER BY created_at`,
       [accountId],
     );
@@ -48,13 +61,28 @@ export class CharacterService {
 
   async create(
     accountId: string,
-    input: { name: string; race: string; class: string; appearance?: Record<string, unknown> },
+    input: { name?: string | undefined; firstName?: string | undefined; lastName?: string | undefined; race: string; class: string; appearance?: Record<string, unknown> },
   ): Promise<CharacterSummary> {
-    if (!NAME_RE.test(input.name)) throw new CharacterError("name_ungueltig");
-    const race = this.content.races.find((r) => r.id === input.race);
+    let first: string | null = null;
+    let last: string | null = null;
+    let name: string;
+    if (input.firstName !== undefined || input.lastName !== undefined) {
+      first = input.firstName ?? "";
+      last = input.lastName ?? "";
+      if (!NAME_RE.test(first) || !NAME_RE.test(last)) throw new CharacterError("name_ungueltig");
+      name = `${first} ${last}`;
+    } else {
+      name = input.name ?? "";
+      if (!NAME_RE.test(name)) throw new CharacterError("name_ungueltig");
+    }
+    const raceId = RACE_ALIAS[input.race] ?? input.race;
+    const race = this.content.races.find((r) => r.id === raceId);
     if (!race) throw new CharacterError("volk_unbekannt");
-    if (!this.content.classes.some((c) => c.id === input.class)) throw new CharacterError("klasse_unbekannt");
-    if (!race.classes.includes(input.class)) throw new CharacterError("klasse_nicht_erlaubt");
+    const isSpec = (SPECS as readonly string[]).includes(input.class);
+    if (!isSpec) {
+      if (!this.content.classes.some((c) => c.id === input.class)) throw new CharacterError("klasse_unbekannt");
+      if (!race.classes.includes(input.class)) throw new CharacterError("klasse_nicht_erlaubt");
+    }
 
     return this.db.transaction(async (tx) => {
       // Sperre auf das Konto, damit zwei gleichzeitige Anfragen die Obergrenze nicht überlisten.
@@ -64,13 +92,13 @@ export class CharacterService {
         [accountId],
       )) as [{ n: number }];
       if (n >= MAX_CHARACTERS_PER_ACCOUNT) throw new CharacterError("zu_viele_charaktere");
-      const taken = await tx.query("SELECT 1 FROM characters WHERE lower(name) = lower($1) AND deleted_at IS NULL", [input.name]);
+      const taken = await tx.query("SELECT 1 FROM characters WHERE lower(name) = lower($1) AND deleted_at IS NULL", [name]);
       if (taken.length) throw new CharacterError("name_vergeben");
       const [row] = await tx.query<CharacterSummary>(
-        `INSERT INTO characters (account_id, name, race, class, zone, appearance)
-         VALUES ($1, $2, $3, $4, $5, $6::jsonb)
-         RETURNING id, name, race, class, level, zone, last_played AS "lastPlayed"`,
-        [accountId, input.name, race.id, input.class, race.startZone, JSON.stringify(input.appearance ?? {})],
+        `INSERT INTO characters (account_id, name, first_name, last_name, race, class, zone, appearance)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8::jsonb)
+         RETURNING id, name, first_name AS "firstName", last_name AS "lastName", race, class, level, zone, last_played AS "lastPlayed"`,
+        [accountId, name, first, last, race.id, input.class, race.startZone, JSON.stringify(input.appearance ?? {})],
       );
       return row!;
     });

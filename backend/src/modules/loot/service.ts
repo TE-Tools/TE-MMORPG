@@ -48,7 +48,7 @@ export class LootService {
   private async load(tx: Db, characterId: string): Promise<{ slots: Slot[]; capacity: number; all: Inventory["items"] }> {
     const rows = await tx.query<{ id: string; item: string; count: number; enhancement: number; container: "inventar" | "tasche" }>(
       `SELECT id, item_id AS item, count, enhancement, container FROM item_instances
-        WHERE character_id = $1 ORDER BY created_at, id`,
+        WHERE character_id = $1 ORDER BY created_at, seq`,
       [characterId],
     );
     const bags = rows.filter((r) => r.container === "tasche").map((r) => this.bagSlots.get(r.item) ?? 0);
@@ -81,7 +81,7 @@ export class LootService {
       const p = placeItems(slots, capacity, drops, this.stackOf);
       for (const u of p.updates) await tx.query("UPDATE item_instances SET count = $2 WHERE id = $1", [u.id, u.count]);
       for (const c of p.creates)
-        // clock_timestamp statt now(): mehrere neue Plätze in einer Transaktion behalten ihre Reihenfolge.
+        // clock_timestamp statt now(), dazu die laufende Nummer seq: neue Plätze behalten ihre Reihenfolge
         await tx.query("INSERT INTO item_instances (character_id, item_id, count, created_at) VALUES ($1, $2, $3, clock_timestamp())", [characterId, c.item, c.count]);
       return { added: p.added, notAdded: p.notAdded, inventoryFull: p.notAdded.length > 0 };
     });

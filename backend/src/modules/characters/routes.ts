@@ -4,8 +4,11 @@ import { requireAuth, type AuthVars } from "../auth/routes.js";
 import type { AuthService } from "../auth/service.js";
 import { CharacterError, type CharacterService } from "./service.js";
 
+// Entweder Vor- und Nachname (P2-25, so schickt es das Spiel) oder – für ältere Aufrufer – ein einzelner Name
 const CreateBody = z.object({
-  name: z.string().min(1).max(32),
+  name: z.string().min(1).max(32).optional(),
+  firstName: z.string().min(1).max(32).optional(),
+  lastName: z.string().min(1).max(32).optional(),
   race: z.string().min(1).max(64),
   class: z.string().min(1).max(64),
   appearance: z.record(z.string(), z.unknown()).optional(),
@@ -36,6 +39,7 @@ export function characterRoutes(auth: AuthService, chars: CharacterService): Hon
   r.post("/", async (c) => {
     const body = CreateBody.safeParse(await c.req.json().catch(() => null));
     if (!body.success) return c.json({ error: "ungueltige_eingabe" }, 400);
+    if (!body.data.name && !body.data.firstName && !body.data.lastName) return c.json({ error: "name_ungueltig" }, 400);
     const { appearance, ...rest } = body.data;
     return c.json(await chars.create(c.get("accountId"), appearance ? { ...rest, appearance } : rest), 201);
   });

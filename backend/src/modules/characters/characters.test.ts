@@ -88,4 +88,20 @@ describe("Charaktere", () => {
     expect(codes.filter((c) => c === 201)).toHaveLength(MAX_CHARACTERS_PER_ACCOUNT);
     expect(codes.at(-1)).toBe(409);
   });
+
+  it("P2-25/E65: Vor- und Nachname, Spiel-Kennung „mensch“ und Skillung als Startklasse", async () => {
+    const res = await json("POST", "/characters", tokenB, { firstName: "Zerah", lastName: "Aschenglut", race: "ezhari", class: "fernkampf" });
+    expect(res.status).toBe(201);
+    expect(await res.json()).toMatchObject({ name: "Zerah Aschenglut", firstName: "Zerah", lastName: "Aschenglut", race: "ezhari", class: "fernkampf" });
+    const mensch = await json("POST", "/characters", tokenB, { firstName: "Ilka", lastName: "Falkner", race: "mensch", class: "tank" });
+    expect(await mensch.json()).toMatchObject({ race: "mensch-aldren", zone: "falkenrast" });
+    // ganzer Name eindeutig, egal in welcher Schreibweise
+    const twin = await json("POST", "/characters", tokenA, { name: "zerah aschenglut", firstName: "Zerah", lastName: "Aschenglut", race: "ezhari", class: "heiler" });
+    expect(twin.status).toBe(409);
+    const bad = async (body: object) => (await (await json("POST", "/characters", tokenB, body)).json()).error;
+    expect(await bad({ firstName: "Zerah", race: "ezhari", class: "tank" })).toBe("name_ungueltig");
+    expect(await bad({ firstName: "Zerah", lastName: "x", race: "ezhari", class: "tank" })).toBe("name_ungueltig");
+    expect(await bad({ race: "ezhari", class: "tank" })).toBe("name_ungueltig");
+    expect(await bad({ firstName: "Kesh", lastName: "Glut", race: "ezhari", class: "magier" })).toBe("klasse_unbekannt");
+  });
 });
