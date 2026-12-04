@@ -96,6 +96,9 @@ private:
 	double ZoneImageSize = 2048.0;                    // groesseBild
 	bool bMapShowZone = true;                         // Gebiet (true) oder Welt
 	FVector2D ZoneMarker() const;                     // Lage der Figur auf der Gebietskarte, 0..1
+public:
+	FVector2D ZoneUV(const FVector& WorldCm) const;   // beliebiger Weltpunkt auf der Gebietskarte, 0..1 (Questziel, P2-49)
+private:
 	// Minikarte im Portalring (Thomas, 01.12.: „Portale bitte mit ins UI nehmen“)
 	TSharedRef<SWidget> MakeMinimap();
 	/** Abstand zum Ziel der aktiven Quest in Metern, schon in Kartenrichtung (x rechts, y unten); false = kein Ziel. */

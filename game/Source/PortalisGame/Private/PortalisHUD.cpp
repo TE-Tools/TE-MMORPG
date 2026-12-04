@@ -363,6 +363,44 @@ namespace
 	};
 
 	// -----------------------------------------------------------------------------------------
+	/**
+	 * Kleines Portal als Questziel-Zeichen (P2-49, Thomas 04.12.: „auf der Karte ein kleines Portal sehen“):
+	 * goldener Ring, violett-blaue Mitte, heller Kern; pulsiert über die Deckkraft.
+	 */
+	void DrawQuestPortal(FSlateWindowElementList& Out, int32 Layer, const FGeometry& G, const FVector2f& Center, float R, double Time)
+	{
+		// Farbe kommt über die Tönung (weiße runde Fläche), wie bei den Lebensbalken
+		const float Pulse = 0.65f + 0.35f * FMath::Sin(Time * 4.0);
+		auto Disc = [&](int32 L, float Rad, const FLinearColor& Col)
+		{
+			FSlateDrawElement::MakeBox(Out, L, G.ToPaintGeometry(FVector2f(2.f * Rad, 2.f * Rad), FSlateLayoutTransform(Center - FVector2f(Rad, Rad))),
+				Round(FLinearColor::White, Rad), ESlateDrawEffect::None, Col);
+		};
+		Disc(Layer, R + 1.5f, FLinearColor(0.12f, 0.06f, 0.f, 0.85f));                     // dunkler Rand
+		Disc(Layer + 1, R, FLinearColor(1.f, 0.8f, 0.28f));                                  // goldener Ring
+		Disc(Layer + 2, R * 0.74f, FLinearColor(0.36f, 0.16f, 0.82f));                       // violettes Portal
+		Disc(Layer + 3, R * 0.42f, FLinearColor(0.55f, 0.88f, 1.f, Pulse));                  // leuchtender Kern
+	}
+
+	/** Portal-Zeichen als eigenes Element (Minikarte, Gebietskarte). */
+	class SPortalisQuestPortal : public SLeafWidget
+	{
+	public:
+		SLATE_BEGIN_ARGS(SPortalisQuestPortal) : _Radius(7.f) {}
+			SLATE_ARGUMENT(float, Radius)
+		SLATE_END_ARGS()
+		void Construct(const FArguments& A) { R = A._Radius; }
+		virtual FVector2D ComputeDesiredSize(float) const override { return FVector2D(2.f * R, 2.f * R); }
+		virtual int32 OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateRect&, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle&, bool) const override
+		{
+			DrawQuestPortal(Out, Layer, G, FVector2f(R, R), R, FPlatformTime::Seconds());
+			return Layer + 4;
+		}
+	private:
+		float R = 7.f;
+	};
+
+	// -----------------------------------------------------------------------------------------
 	/** Namensschilder, Zielmarkierung und Kampfzahlen über den Figuren (direkt gezeichnet). */
 	class SPortalisWorldLayer : public SLeafWidget
 	{
@@ -459,7 +497,58 @@ namespace
 				Col.A = FMath::Clamp(1.f - (Age - 0.8f) / 0.5f, 0.f, 1.f);
 				FSlateDrawElement::MakeText(Out, Layer + 4, G.ToPaintGeometry(FVector2f(M), FSlateLayoutTransform(FVector2f(P - M * 0.5))), S, F, ESlateDrawEffect::None, Col);
 			}
-			return Layer + 4;
+
+			// Questziel wie in WoW (P2-49, Thomas 04.12.): Portal über dem Ziel mit Entfernung in Metern;
+			// liegt das Ziel außerhalb des Bildes, steht das Portal am Rand mit einem Pfeil in seine Richtung
+			const UPortalisQuestUiSubsystem* QUi = World->GetSubsystem<UPortalisQuestUiSubsystem>();
+			FVector Goal;
+			if (QUi && QUi->GetFocusTarget(Goal))
+			{
+				const float Meters = FVector::Dist2D(PC->GetPawn()->GetActorLocation(), Goal) / 100.f;
+				if (Meters > 4.f)
+				{
+					const FVector2D Size = G.GetLocalSize();
+					const FVector Above = Goal + FVector(0.f, 0.f, 250.f);
+					const FRotator CamRot = PC->PlayerCameraManager ? PC->PlayerCameraManager->GetCameraRotation() : PC->GetControlRotation();
+					const FVector Local = CamRot.UnrotateVector(Above - Eye);
+					FVector2D P = Size * 0.5;
+					FVector2D Px;
+					bool bOnScreen = false;
+					if (Local.X > 1.f && PC->ProjectWorldLocationToScreen(Above, Px))
+					{
+						P = Px / Scale;
+						bOnScreen = P.X > 50.0 && P.X < Size.X - 50.0 && P.Y > 50.0 && P.Y < Size.Y - 50.0;
+					}
+					FVector2D Dir(Local.Y, -Local.Z);
+					if (Local.X <= 1.f) { Dir.Y = FMath::Abs(Dir.Y) + 1.f; }   // hinter der Kamera: nach unten zeigen
+					Dir = Dir.IsNearlyZero() ? FVector2D(0.0, 1.0) : Dir.GetSafeNormal();
+					if (!bOnScreen)
+					{
+						const FVector2D Half = Size * 0.5 - FVector2D(70.0, 80.0);
+						const double T = FMath::Min(Half.X / FMath::Max(FMath::Abs(Dir.X), 1e-3), Half.Y / FMath::Max(FMath::Abs(Dir.Y), 1e-3));
+						P = Size * 0.5 + Dir * T;
+					}
+					const float R = 13.f;
+					DrawQuestPortal(Out, Layer + 5, G, FVector2f(P), R, Now);   // Ebenen 5–8
+					const FString Dist = Meters >= 1000.f ? FString::Printf(TEXT("%.1f km"), Meters / 1000.f) : FString::Printf(TEXT("%d m"), FMath::RoundToInt(Meters));
+					const FSlateFontInfo DF = Font(12);
+					const FVector2D DM = Measure(Dist, DF);
+					FSlateDrawElement::MakeText(Out, Layer + 9, G.ToPaintGeometry(FVector2f(DM), FSlateLayoutTransform(FVector2f(P.X - DM.X * 0.5f, P.Y + R + 3.f))),
+						Dist, DF, ESlateDrawEffect::None, TextGold);   // über dem Portal
+					if (!bOnScreen)
+					{
+						// Pfeil vom Portal weg in Richtung Ziel (▲ zeigt nach oben, gedreht)
+						const FSlateFontInfo AF = Font(16);
+						const FString A = TEXT("▲");
+						const FVector2D AM = Measure(A, AF);
+						const FVector2D AP = P + Dir * (R + 14.f) - AM * 0.5;
+						FSlateDrawElement::MakeText(Out, Layer + 9,
+							G.ToPaintGeometry(FVector2f(AM), FSlateLayoutTransform(FVector2f(AP)), FSlateRenderTransform(FQuat2D(FMath::Atan2(Dir.X, -Dir.Y))), FVector2f(0.5f, 0.5f)),
+							A, AF, ESlateDrawEffect::None, TextGold);
+					}
+				}
+			}
+			return Layer + 9;
 		}
 
 	private:
@@ -867,8 +956,12 @@ FVector2D UPortalisHUDSubsystem::ZoneMarker() const
 	{
 		return FVector2D(0.5, 0.5);
 	}
+	return ZoneUV(Pawn->GetActorLocation());
+}
+
+FVector2D UPortalisHUDSubsystem::ZoneUV(const FVector& L) const
+{
 	// u = Mitte − x·K, v = Mitte − y·K (x, y in Metern ab mitteWeltCm; gespiegelt wie im Spiel, Norden oben)
-	const FVector L = Pawn->GetActorLocation();
 	const double X = (L.X - ZoneCenterCm.X) / 100.0;
 	const double Y = (L.Y - ZoneCenterCm.Y) / 100.0;
 	const double Half = ZoneImageSize * 0.5;
@@ -1009,6 +1102,21 @@ TSharedRef<SWidget> UPortalisHUDSubsystem::MakeMapWindow()
 								return FMargin(S.X * M.X - 11.f, S.Y * M.Y - 11.f, 0, 0);
 							}))
 							[ Marker(LOCTEXT("Du", "Du")) ]
+							// Questziel als Portal auf der Gebietskarte (P2-49)
+							+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top)
+							.Padding(TAttribute<FMargin>::CreateLambda([Weak, ZoneSize]()
+							{
+								const FVector2D S = ZoneSize();
+								FVector Goal;
+								const UPortalisQuestUiSubsystem* Q = Weak.IsValid() && Weak->GetWorld() ? Weak->GetWorld()->GetSubsystem<UPortalisQuestUiSubsystem>() : nullptr;
+								const FVector2D M = Q && Q->GetFocusTarget(Goal) ? Weak->ZoneUV(Goal) : FVector2D(0.5, 0.5);
+								return FMargin(S.X * M.X - 10.f, S.Y * M.Y - 10.f, 0, 0);
+							}))
+							[
+								SNew(SBox)
+								.Visibility_Lambda([Weak]() { FVector G; const UPortalisQuestUiSubsystem* Q = Weak.IsValid() && Weak->GetWorld() ? Weak->GetWorld()->GetSubsystem<UPortalisQuestUiSubsystem>() : nullptr; return Q && Q->GetFocusTarget(G) ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+								[ SNew(SPortalisQuestPortal).Radius(10.f) ]
+							]
 						]
 					]
 				]
@@ -1282,9 +1390,8 @@ TSharedRef<SWidget> UPortalisHUDSubsystem::MakeMinimap()
 				// Ziel der aktiven Quest (Thomas, 01.12.): Raute auf der Karte bzw. am Rand, dazu ein kleiner Pfeil am Charakter
 				+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
 				[
-					SNew(SBox).WidthOverride(11.f).HeightOverride(11.f)
+					SNew(SBox).WidthOverride(14.f).HeightOverride(14.f)
 					.Visibility_Lambda([Weak]() { FVector2D O; bool bEdge; return Weak.IsValid() && Weak->QuestOffset(O, bEdge) ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
-					.RenderTransformPivot(FVector2D(0.5f, 0.5f))
 					.RenderTransform_Lambda([Weak, Inner, MetersShown]() -> TOptional<FSlateRenderTransform>
 					{
 						FVector2D O; bool bEdge = false;
@@ -1292,10 +1399,10 @@ TSharedRef<SWidget> UPortalisHUDSubsystem::MakeMinimap()
 						FVector2D Px = O * (Inner / MetersShown);
 						const float Max = Inner * 0.5f - 9.f;
 						if (Px.Size() > Max) { Px = Px.GetSafeNormal() * Max; }
-						return FSlateRenderTransform(FQuat2D(FMath::DegreesToRadians(45.f)), Px);
+						return FSlateRenderTransform(Px);
 					})
 					[
-						SNew(SBorder).BorderImage(Round(FLinearColor(1.f, 0.82f, 0.2f), 2.f, FLinearColor(0.25f, 0.12f, 0.02f), 1.5f))
+						SNew(SPortalisQuestPortal).Radius(7.f)   // P2-49: kleines Portal statt Raute
 					]
 				]
 				+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)

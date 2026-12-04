@@ -12,6 +12,7 @@
 #include "PortalisHUD.h"
 #include "PortalisLog.h"
 #include "PortalisMonster.h"
+#include "PortalisQuestUi.h"
 #include "PortalisWindows.h"
 #include "PortalisUnit.h"
 
@@ -590,6 +591,43 @@ void UPortalisCombatSubsystem::UpdateSpecCombat(float DeltaTime)
 			UseSlot(TestSlot);
 			++TestSlot;
 			TestNext = T + 2.8;
+		}
+	}
+
+	// Test (-PortalisWegpunktTest=<quest>, P2-49): Quest annehmen, Bilder vom Questziel – nach vorn, nach hinten, Karte
+	{
+		FString WpQuest;
+		static double WpNext = 8.0;
+		static int32 WpStep = 0;
+		if (FParse::Value(FCommandLine::Get(), TEXT("PortalisWegpunktTest="), WpQuest) && T >= WpNext && WpStep >= 0)
+		{
+			APawn* Pawn = Cast<APawn>(P->GetOwner());
+			AController* Ctl = Pawn ? Pawn->GetController() : nullptr;
+			auto Shot = [&](const TCHAR* Name)
+			{
+				FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Rundgang/Screenshots") / FString::Printf(TEXT("wegpunkt_%s.png"), Name), true, false);
+			};
+			switch (WpStep)
+			{
+			case 0: GEngine->Exec(GetWorld(), *FString::Printf(TEXT("portalis.Quest annehmen %s"), *WpQuest)); break;
+			case 1:
+				if (const UPortalisQuestUiSubsystem* Ui = GetWorld()->GetSubsystem<UPortalisQuestUiSubsystem>())
+				{
+					FVector G;
+					const bool bHas = Ui->GetFocusTarget(G);
+					UE_LOG(LogPortalis, Display, TEXT("[WegpunktTest] Ziel %s, %.0f m"), bHas ? TEXT("ja") : TEXT("nein"), bHas && Pawn ? FVector::Dist2D(G, Pawn->GetActorLocation()) / 100.f : 0.f);
+					if (bHas && Ctl && Pawn) { Ctl->SetControlRotation(FRotator(-15.f, (G - Pawn->GetActorLocation()).Rotation().Yaw, 0.f)); }
+				}
+				break;
+			case 2: Shot(TEXT("vorn")); break;
+			case 3: if (Ctl) { FRotator R = Ctl->GetControlRotation(); R.Yaw += 150.f; Ctl->SetControlRotation(R); } break;
+			case 4: Shot(TEXT("hinten")); break;
+			case 5: UPortalisHUDSubsystem::SetMapOpen(true); break;
+			case 6: Shot(TEXT("karte")); break;
+			default: GEngine->Exec(GetWorld(), TEXT("quit")); WpStep = -2; break;
+			}
+			++WpStep;
+			WpNext = T + 1.5;
 		}
 	}
 
