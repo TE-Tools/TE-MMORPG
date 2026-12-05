@@ -40,6 +40,10 @@ struct FPortalisMonsterType
 	// E67 (Thomas 04.12.): Wesen aus Teilen statt umgefärbter Spielerpuppe – "Golem", "Elementar", "Kaefer", "Schnecke",
 	// "Krebs", "Pflanze" (PortalisMonsterParts.cpp). Farben/Leuchten aus MaterialPath, Glow, CrackColor, SkinColor.
 	const TCHAR* Build = nullptr;
+	// Bewaffnete Menschen (LookClass): Waffe (StaticMesh-Pfad) in der rechten Hand, Angriffe mit den Schwerthieben
+	// statt des waffenlosen Stoßes. nullptr = unbewaffnet wie bisher.
+	const TCHAR* Weapon = nullptr;
+	bool bFlee = false;                  // scheue Tiere (Reh, Hirschkuh): fliehen vor dem Angreifer statt zu kämpfen
 
 	static const FPortalisMonsterType* Find(FName Id);
 };
@@ -90,7 +94,7 @@ public:
 	TObjectPtr<UPortalisUnitComponent> Unit;
 
 private:
-	enum class EState : uint8 { Wait, Roam, Chase, Attack, Return, Dead };
+	enum class EState : uint8 { Wait, Roam, Chase, Attack, Return, Dead, Flee };
 
 	void OnDamage(UPortalisUnitComponent* Target, float Amount, bool bCritical);
 	void SetState(EState NewState);
@@ -151,6 +155,15 @@ private:
 	TObjectPtr<UAnimSequenceBase> RunAnim;
 	UPROPERTY(Transient)
 	TObjectPtr<UAnimSequenceBase> AttackAnim;
+	// Wechselnde Angriffe (Tiere: Biss + Sprungbiss/Kombo; bewaffnete Menschen: Schwerthiebe). Leer = alter Ablauf mit AttackAnim.
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UAnimSequenceBase>> AttackAnims;
+	int32 LastAttack = -1;
+	// Kampfhaltung zwischen den Angriffen (z. B. Wolf IdleAggressive), nullptr = IdleAnim
+	UPROPERTY(Transient)
+	TObjectPtr<UAnimSequenceBase> CombatIdleAnim;
+	UPROPERTY(Transient)
+	TObjectPtr<class UStaticMeshComponent> WeaponComp;
 	UPROPERTY(Transient)
 	TObjectPtr<UAnimSequenceBase> HitAnim;
 	UPROPERTY(Transient)

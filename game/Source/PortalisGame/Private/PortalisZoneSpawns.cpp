@@ -261,7 +261,7 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			// Mehr Gegner (Thomas 01.12.: „dass es viele Gegner gibt“, P2-43): weitere Rudel und Banden
 			Camp(TEXT("graufichtenwolf"), FVector2D(-420.f, 180.f), 5, 2500.f);    // Westwald, St. 3
 			Camp(TEXT("keiler"), FVector2D(420.f, -260.f), 4, 2500.f);             // Feldrand Süd, St. 3
-			Camp(TEXT("wegelagerer"), FVector2D(-380.f, -260.f), 4, 1800.f);       // zweiter Hohlweg, St. 5
+			Camp(TEXT("graufichtenwolf"), FVector2D(-380.f, -260.f), 4, 1800.f);   // zweiter Hohlweg, St. 3 (vorher Wegelagerer: weniger Menschen-Gegner)
 			Camp(TEXT("schimmerwolf"), FVector2D(560.f, -200.f), 4, 2200.f);       // vor den Ruinen, St. 5
 			Camp(TEXT("risskriecher"), FVector2D(560.f, -560.f), 3, 1500.f);       // Ruinen, St. 7
 			Camp(TEXT("kraehe"), FVector2D(250.f, 50.f), 4, 3000.f);               // Felder

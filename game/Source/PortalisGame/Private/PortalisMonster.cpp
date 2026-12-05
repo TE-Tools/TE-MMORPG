@@ -9,6 +9,7 @@
 #include "Animation/AnimSequenceBase.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
@@ -43,16 +44,19 @@ namespace
 		const TCHAR* Key; const TCHAR* Mesh; const TCHAR* AnimPrefix;
 		const TCHAR* Idle; const TCHAR* Walk; const TCHAR* Run; const TCHAR* Attack; const TCHAR* Hit; const TCHAR* Death;
 		float MeshScale;
+		// Optional: zweiter Angriff (wird mit Attack abgewechselt) und Kampfhaltung zwischen den Angriffen
+		const TCHAR* Attack2 = nullptr;
+		const TCHAR* CombatIdle = nullptr;
 	};
 #define PORTALIS_AVP(Folder, Name) TEXT("/Game/AnimalVarietyPack/" Folder "/Meshes/SK_" Name), TEXT("/Game/AnimalVarietyPack/" Folder "/Animations/ANIM_" Name "_")
 #define PORTALIS_QUAT(Name) TEXT("/Game/Quaternius/ultimateanimatedanimals/" Name "/" Name), TEXT("/Game/Quaternius/ultimateanimatedanimals/" Name "/" Name "AnimalArmature_")
 	const FAnimalSet AnimalSets[] = {
-		{ TEXT("Wolf"), PORTALIS_AVP("Wolf", "Wolf"), TEXT("IdleBreathe"), TEXT("Walk"), TEXT("Run"), TEXT("Bite"), TEXT("GetHitFront"), TEXT("Death"), 1.f },
-		{ TEXT("Fox"), PORTALIS_AVP("Fox", "Fox"), TEXT("IdleBreathe"), TEXT("Walk"), TEXT("Run"), TEXT("Bite"), TEXT("GetHitFront"), TEXT("Death"), 1.f },
+		{ TEXT("Wolf"), PORTALIS_AVP("Wolf", "Wolf"), TEXT("IdleBreathe"), TEXT("Walk"), TEXT("Run"), TEXT("Bite"), TEXT("GetHitFront"), TEXT("Death"), 1.f, TEXT("JumpBite"), TEXT("IdleAggressive") },
+		{ TEXT("Fox"), PORTALIS_AVP("Fox", "Fox"), TEXT("IdleBreathe"), TEXT("Walk"), TEXT("Run"), TEXT("Bite"), TEXT("GetHitFront"), TEXT("Death"), 1.f, TEXT("JumpBite"), TEXT("IdleAggressive") },
 		{ TEXT("Crow"), PORTALIS_AVP("Crow", "Crow"), TEXT("IdleLookAround"), TEXT("Walk"), TEXT("Hop"), TEXT("FlyingAttack"), nullptr, TEXT("DeathHitTheGround"), 1.f },
-		{ TEXT("Stag"), PORTALIS_AVP("DeerStagAndDoe", "DeerStag"), TEXT("IdleBreathe"), TEXT("Walk"), TEXT("Run"), TEXT("AntlersAttack"), TEXT("GetHit"), TEXT("Death"), 1.f },
+		{ TEXT("Stag"), PORTALIS_AVP("DeerStagAndDoe", "DeerStag"), TEXT("IdleBreathe"), TEXT("Walk"), TEXT("Run"), TEXT("AntlersAttack"), TEXT("GetHit"), TEXT("Death"), 1.f, TEXT("AntlersComboAttack") },
 		{ TEXT("Doe"), PORTALIS_AVP("DeerStagAndDoe", "DeerDoe"), TEXT("IdleBreathe"), TEXT("Walk"), TEXT("Run"), nullptr, TEXT("GetHit"), TEXT("Death"), 1.f },
-		{ TEXT("Pig"), PORTALIS_AVP("Pig", "Pig"), TEXT("IdleBreathe"), TEXT("Walk"), TEXT("Run"), TEXT("attack"), TEXT("GetHit"), TEXT("Death"), 1.f },
+		{ TEXT("Pig"), PORTALIS_AVP("Pig", "Pig"), TEXT("IdleBreathe"), TEXT("Walk"), TEXT("Run"), TEXT("attack"), TEXT("GetHit"), TEXT("Death"), 1.f, TEXT("ComboAttackForward") },
 		{ TEXT("QWolf"), PORTALIS_QUAT("Wolf"), TEXT("Idle"), TEXT("Walk"), TEXT("Gallop"), TEXT("Attack"), TEXT("Idle_HitReact_Left"), TEXT("Death"), 0.32f },
 		{ TEXT("QFox"), PORTALIS_QUAT("Fox"), TEXT("Idle"), TEXT("Walk"), TEXT("Gallop"), TEXT("Attack"), TEXT("Idle_HitReact_Left"), TEXT("Death"), 0.2f },
 		{ TEXT("QHusky"), PORTALIS_QUAT("Husky"), TEXT("Idle"), TEXT("Walk"), TEXT("Gallop"), TEXT("Attack"), TEXT("Idle_HitReact_Left"), TEXT("Death"), 0.27f },
@@ -65,11 +69,11 @@ namespace
 	// Fab „Quadruped Fantasy Creatures“ (nicht im Repo): Greif, Bergdrache, Barghest
 	const FAnimalSet FantasySets[] = {
 		{ TEXT("Griffon"), TEXT("/Game/QuadrapedCreatures/Griffon/Meshes/SK_Griffon"), TEXT("/Game/QuadrapedCreatures/Griffon/Animations/ANIM_Griffon_"),
-			TEXT("Idle"), TEXT("Walk"), TEXT("Gallop"), TEXT("BiteAttack"), TEXT("GetHit1"), TEXT("Death"), 1.f },
+			TEXT("Idle"), TEXT("Walk"), TEXT("Gallop"), TEXT("BiteAttack"), TEXT("GetHit1"), TEXT("Death"), 1.f, TEXT("LeftClawsAttack") },
 		{ TEXT("Dragon"), TEXT("/Game/QuadrapedCreatures/MountainDragon/Meshes/SK_MOUNTAIN_DRAGON"), TEXT("/Game/QuadrapedCreatures/MountainDragon/Animations/ANIM_MOUNTAIN_DRAGON_"),
-			TEXT("idleBreathe"), TEXT("walk"), TEXT("run"), TEXT("bite"), TEXT("getHitFront"), TEXT("death"), 1.f },
+			TEXT("idleBreathe"), TEXT("walk"), TEXT("run"), TEXT("bite"), TEXT("getHitFront"), TEXT("death"), 1.f, TEXT("ClawsAttack2HitComboForward") },
 		{ TEXT("Barghest"), TEXT("/Game/QuadrapedCreatures/Barghest/Meshes/SK_BARGHEST"), TEXT("/Game/QuadrapedCreatures/Barghest/Animations/BARGHEST_"),
-			TEXT("idleBreathe"), TEXT("walk"), TEXT("run"), TEXT("biteAggressive"), TEXT("getHitNormal"), TEXT("deathNormal"), 1.f },
+			TEXT("idleBreathe"), TEXT("walk"), TEXT("run"), TEXT("biteAggressive"), TEXT("getHitNormal"), TEXT("deathNormal"), 1.f, TEXT("jumpBiteAggressive"), TEXT("idleAggressive") },
 	};
 
 	template <class T>
@@ -97,6 +101,9 @@ namespace
 		M.Xp = 40 + 10 * Level;
 		return M;
 	}
+
+	// Schwert der Spielerfigur (PortalisCombat EquipWeapon) – Haltung in der Hand dort erprobt
+	const TCHAR* MonsterSwordPath = TEXT("/Game/FreeMeleeWeaps/Static_Meshes/SM_Sword.SM_Sword");
 
 	TArray<FPortalisMonsterType> MakeTypes()
 	{
@@ -311,6 +318,7 @@ namespace
 		{
 			FPortalisMonsterType M = ByRule(TEXT("hirschkuh"), LOCTEXT("Hirschkuh", "Hirschkuh"), 1, 0.8f, 0.5f);
 			M.AggroRadius = 0.f; M.Roam = 9000.f; M.WalkSpeed = 140.f; M.RunSpeed = 620.f; M.Animal = TEXT("Doe");
+			M.bFlee = true;   // kein Angriff im Modell: flieht vor dem Angreifer
 			T.Add(M);
 		}
 		{
@@ -360,6 +368,7 @@ namespace
 			FPortalisMonsterType M = ByRule(TEXT("schmuggler"), LOCTEXT("Schmuggler", "Varn-Schmuggler"), 13, 1.1f, 1.05f);
 			M.AttackInterval = 2.0f; M.AggroRadius = 1100.f; M.Roam = 4500.f;
 			M.LookClass = TEXT("/Game/MetaHumans/Kellan/BP_Kellan.BP_Kellan_C");
+			M.Weapon = MonsterSwordPath;
 			T.Add(M);
 		}
 		{
@@ -375,6 +384,7 @@ namespace
 			FPortalisMonsterType M = ByRule(TEXT("marga-russfinger"), LOCTEXT("Marga", "Marga Rußfinger"), 14, 4.f, 1.15f);
 			M.AttackInterval = 2.0f; M.AggroRadius = 1400.f; M.Roam = 400.f; M.Scale = 1.1f;
 			M.LookClass = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C");
+			M.Weapon = MonsterSwordPath;
 			M.Xp = 900;
 			T.Add(M);
 		}
@@ -470,6 +480,26 @@ namespace
 		{
 			FPortalisMonsterType M = ByRule(TEXT("reh"), LOCTEXT("Reh", "Reh"), 1, 0.8f, 0.5f);   // scheu: wehrt sich nur
 			M.AggroRadius = 0.f; M.Roam = 9000.f; M.WalkSpeed = 150.f; M.RunSpeed = 600.f; M.Animal = TEXT("Doe");
+			M.bFlee = true;   // kein Angriff im Modell: flieht vor dem Angreifer
+			T.Add(M);
+		}
+		// Junge Tiere vor dem Dorf (St. 1–2): ersetzen die Menschenlager Strauchdieb/Wildererin als erste Gegner
+		{
+			FPortalisMonsterType M = ByRule(TEXT("jungwolf"), LOCTEXT("Jungwolf", "Junger Graufichtenwolf"), 1, 0.9f, 0.9f);
+			M.AttackInterval = 2.2f; M.AggroRadius = 700.f; M.Roam = 11000.f; M.WalkSpeed = 160.f; M.RunSpeed = 480.f;
+			M.Animal = TEXT("Wolf"); M.Scale = 0.8f;
+			T.Add(M);
+		}
+		{
+			FPortalisMonsterType M = ByRule(TEXT("frischling"), LOCTEXT("Frischling", "Frischling"), 1, 0.9f, 0.8f);   // wehrt sich nur
+			M.AttackInterval = 2.4f; M.AggroRadius = 0.f; M.Roam = 9000.f; M.WalkSpeed = 100.f; M.RunSpeed = 400.f;
+			M.Animal = TEXT("Pig"); M.AnimalSkin = TEXT("Dirty"); M.Scale = 0.65f;   // borstig wie der Keiler
+			T.Add(M);
+		}
+		{
+			FPortalisMonsterType M = ByRule(TEXT("jungfuchs"), LOCTEXT("Jungfuchs", "Junger Rotfuchs"), 2, 0.9f, 1.f);   // revierhaft
+			M.AttackInterval = 2.0f; M.AggroRadius = 500.f; M.Roam = 10000.f; M.WalkSpeed = 170.f; M.RunSpeed = 500.f;
+			M.Animal = TEXT("Fox"); M.Scale = 1.f;
 			T.Add(M);
 		}
 		{
@@ -495,6 +525,7 @@ namespace
 			FPortalisMonsterType M = ByRule(TEXT("wegelagerer"), LOCTEXT("Wegelagerer", "Wegelagerer"), 5, 1.1f, 1.f);
 			M.AttackInterval = 2.0f; M.AggroRadius = 1100.f; M.Roam = 6000.f;
 			M.LookClass = TEXT("/Game/MetaHumans/Kellan/BP_Kellan.BP_Kellan_C");
+			M.Weapon = MonsterSwordPath;   // einzige Menschen-Bande in Falkenrast, bewaffnet
 			T.Add(M);
 		}
 		{
@@ -609,6 +640,50 @@ void APortalisMonster::BeginPlay()
 			Look->AttachToComponent(Driver, FAttachmentTransformRules::SnapToTargetIncludingScale);
 			Look->SetActorEnableCollision(false);
 		}
+		if (Look && Type->Weapon)
+		{
+			// Bewaffnet: Waffe an die rechte Hand der sichtbaren Figur (wie EquipWeapon beim Spieler, PortalisCombat.cpp)
+			UStaticMesh* WeaponMesh = LoadObject<UStaticMesh>(nullptr, Type->Weapon);
+			USkeletalMeshComponent* Body = nullptr;
+			TArray<USkeletalMeshComponent*> Meshes;
+			Look->GetComponents(Meshes);
+			for (USkeletalMeshComponent* M : Meshes)
+			{
+				if (M->DoesSocketExist(TEXT("weapon_r")) || M->DoesSocketExist(TEXT("hand_r")))
+				{
+					Body = M;
+					if (M->IsVisible())
+					{
+						break;
+					}
+				}
+			}
+			if (WeaponMesh && Body)
+			{
+				WeaponComp = NewObject<UStaticMeshComponent>(Look, TEXT("PortalisGegnerWaffe"));
+				WeaponComp->SetStaticMesh(WeaponMesh);
+				WeaponComp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+				WeaponComp->SetupAttachment(Body, Body->DoesSocketExist(TEXT("weapon_r")) ? FName(TEXT("weapon_r")) : FName(TEXT("hand_r")));
+				WeaponComp->SetRelativeRotation(FRotator(0.f, 0.f, 90.f));   // Klinge nach vorn wie beim Spieler (portalis.WaffeDrehung 0,0,90)
+				WeaponComp->RegisterComponent();
+				// Schwerthiebe der Spielerfigur (UEFN-Skelett wie die Puppe); je Angriff zufällig einer
+				for (const TCHAR* Hieb : {TEXT("A_Hieb_Seite"), TEXT("A_Hieb_Hoch"), TEXT("A_Hieb_Mitte"), TEXT("A_Hieb_Schlag")})
+				{
+					if (UAnimSequenceBase* A = LoadObject<UAnimSequenceBase>(nullptr, *FString::Printf(TEXT("/Game/Portalis/Animationen/Schwert/%s.%s"), Hieb, Hieb)))
+					{
+						AttackAnims.Add(A);
+					}
+				}
+				if (AttackAnims.Num() > 0)
+				{
+					AttackAnim = AttackAnims[0];
+				}
+			}
+			else
+			{
+				UE_LOG(LogPortalis, Warning, TEXT("[Monster] %s: %s"), *Type->Id.ToString(), !WeaponMesh ? TEXT("Waffe fehlt") : TEXT("keine Hand gefunden"));
+			}
+		}
 	}
 	else
 	{
@@ -721,6 +796,17 @@ bool APortalisMonster::SetupAnimal()
 	AttackAnim = AnimalAnim(*S, S->Attack);
 	HitAnim = AnimalAnim(*S, S->Hit);
 	DeathAnim = AnimalAnim(*S, S->Death);
+	// Angriffe abwechseln (Biss + Sprungbiss/Kombo), Kampfhaltung zwischen den Angriffen
+	AttackAnims.Reset();
+	if (AttackAnim)
+	{
+		AttackAnims.Add(AttackAnim);
+	}
+	if (UAnimSequenceBase* Second = AnimalAnim(*S, S->Attack2))
+	{
+		AttackAnims.Add(Second);
+	}
+	CombatIdleAnim = AnimalAnim(*S, S->CombatIdle);
 	return true;
 }
 
@@ -783,6 +869,9 @@ void APortalisMonster::SetState(EState NewState)
 	case EState::Chase:
 		ProgressPos = GetActorLocation();
 		ProgressTime = Now;
+		break;
+	case EState::Flee:
+		StateUntil = Now + FMath::FRandRange(4.0, 6.0);
 		break;
 	default:
 		break;
@@ -912,6 +1001,16 @@ void APortalisMonster::OnDamage(UPortalisUnitComponent* Target, float Amount, bo
 	}
 	if (State == EState::Return)
 	{
+		return;
+	}
+	if (Type->bFlee)
+	{
+		// Scheues Tier: davonlaufen statt kämpfen (jeder Treffer verlängert die Flucht)
+		SetState(EState::Flee);
+		if (Amount > 0.f && HitAnim && Now >= ActionUntil && FMath::FRand() < 0.5f)
+		{
+			PlayOnce(HitAnim, 0.5f);
+		}
 		return;
 	}
 	if (State != EState::Chase && State != EState::Attack)
@@ -1096,15 +1195,49 @@ void APortalisMonster::Tick(float DeltaSeconds)
 			SetState(EState::Chase);
 			break;
 		}
-		PlayLoop(IdleAnim);
+		PlayLoop(CombatIdleAnim ? CombatIdleAnim.Get() : IdleAnim.Get());   // Kampfhaltung (Wolf knurrt geduckt), sonst ruhig
 		const FRotator Face(0.f, (Player->GetActorLocation() - GetActorLocation()).Rotation().Yaw, 0.f);
 		SetActorRotation(FMath::RInterpTo(GetActorRotation(), Face, DeltaSeconds, 10.f));
 		if (Now >= NextAttack)
 		{
 			NextAttack = Now + Type->AttackInterval * (Now < Unit->AttackSlowUntil ? 1.25f : 1.f);   // Donnerstampfer: −20 % Angriffstempo
-			PlayOnce(AttackAnim, 1.0f);
-			PendingHitAt = Now + 0.45;
+			if (AttackAnims.Num() > 0)
+			{
+				// Wechselnde Angriffe: zufällig, aber nicht zweimal hintereinander derselbe
+				int32 Pick = FMath::RandRange(0, AttackAnims.Num() - 1);
+				if (AttackAnims.Num() > 1 && Pick == LastAttack)
+				{
+					Pick = (Pick + 1) % AttackAnims.Num();
+				}
+				LastAttack = Pick;
+				UAnimSequenceBase* Clip = AttackAnims[Pick];
+				// Treffer bei ~45 % der Bewegung (Zuschnappen/Klinge trifft), gesperrt für die Länge der Bewegung
+				const float Len = Clip->GetPlayLength();
+				PlayOnce(Clip, Len > 0.f ? FMath::Clamp(Len, 0.6f, 2.4f) : 1.0f);
+				PendingHitAt = Now + (Len > 0.f ? FMath::Clamp(Len * 0.45f, 0.2f, 1.2f) : 0.45f);
+			}
+			else
+			{
+				PlayOnce(AttackAnim, 1.0f);
+				PendingHitAt = Now + 0.45;
+			}
 			Unit->LastCombatTime = Now;
+		}
+		break;
+	}
+	case EState::Flee:
+	{
+		// Scheues Tier: vom Spieler weg rennen; danach stehen bleiben oder (zu weit weg) heimkehren
+		PlayLoop(RunAnim);
+		FVector Away = Player ? (GetActorLocation() - Player->GetActorLocation()).GetSafeNormal2D() : FVector::ZeroVector;
+		if (Away.IsNearlyZero())
+		{
+			Away = GetActorForwardVector().GetSafeNormal2D();
+		}
+		MoveTowards(GetActorLocation() + Away * 1000.f, Type->RunSpeed, DeltaSeconds, 10.f);
+		if (Now > StateUntil)
+		{
+			SetState(FVector::Dist2D(GetActorLocation(), HomeLocation) > Roam + 2500.f ? EState::Return : EState::Wait);
 		}
 		break;
 	}

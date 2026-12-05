@@ -239,6 +239,13 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		Only.ParseIntoArray(Prefixes, TEXT("+"));
 		Shots.RemoveAll([&Prefixes](const FShot& S) { return !Prefixes.ContainsByPredicate([&S](const FString& P) { return S.Name.StartsWith(P); }); });
 	}
+	if (Shots.Num() == 0)
+	{
+		// -PortalisTourNur passte auf kein Bild dieser Karte (jede Karte hat eigene Namen, z. B. G1_ im Glutkessel): beenden statt abstürzen
+		Report(FString::Printf(TEXT("Keine Bilder für %s mit diesem Filter – Tour fertig nach 0 s"), *InWorld.GetMapName()));
+		FPlatformMisc::RequestExit(false, TEXT("PortalisTour"));
+		return;
+	}
 	// Zeit anhalten, damit Bilder vergleichbar sind
 	if (IConsoleVariable* DayLen = IConsoleManager::Get().FindConsoleVariable(TEXT("portalis.Tageslaenge")))
 	{

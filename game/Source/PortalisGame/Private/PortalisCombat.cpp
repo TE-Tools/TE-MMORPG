@@ -1814,8 +1814,11 @@ void UPortalisCombatSubsystem::SpawnMonsters()
 	}
 	struct FCamp { const TCHAR* Types[3]; };
 	const FCamp Camps[] = {
-		{{TEXT("strauchdieb"), TEXT("strauchdieb"), TEXT("strauchdieb")}},   // zu zweit/dritt
-		{{TEXT("wildererin"), TEXT("wildererin"), nullptr}},
+		// Erste Gegner vor dem Dorf: junge Tiere (St. 1–2) statt der Menschenlager Strauchdieb/Wildererin –
+		// einzige Menschen-Bande in Falkenrast bleibt der Wegelagerer (PortalisZoneSpawns). Die Arten strauchdieb/wildererin
+		// bleiben in PortalisMonster für Tests (portalis.Beute, Tour) bestehen.
+		{{TEXT("jungwolf"), TEXT("jungwolf"), nullptr}},                     // zu zweit
+		{{TEXT("frischling"), TEXT("frischling"), TEXT("jungfuchs")}},
 		{{TEXT("felsling"), TEXT("felsling"), nullptr}},
 		{{TEXT("soeldner"), TEXT("soeldner"), TEXT("soeldner")}},            // Platzhalter für ein Wolfsrudel
 	};
