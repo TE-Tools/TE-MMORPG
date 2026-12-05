@@ -1,0 +1,11 @@
+{
+  "id": "thaleon-gezeitensang",
+  "contentVersion": 1,
+  "name": "Thaleon Gezeitensang",
+  "title": "Lehrer der Gezeitenwächter",
+  "zone": "maelis",
+  "roles": [
+    "lehrer"
+  ],
+  "description": "Ein breiter Nerai mit einem Schild aus Schildpatt. Er lehrt, wie man steht, wenn die Welle kommt – und wie man andere dahinter schützt."
+}

@@ -64,6 +64,7 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		// Wald zur Laufzeit (P2-60): Südrand des Nordwalds und Blick über den Graufichtenwald (Start bei 68, 19 m)
 		{TEXT("W1_nordwald_rand"), FVector(-2840, 19800, 250), FRotator(-2, 90, 0), false, 10.0f},
 		{TEXT("W2_graufichtenwald"), FVector(-18840, 10120, 1500), FRotator(-15, 135, 0), false, 10.0f},
+		{TEXT("WA_waffe_nah"), FVector(110, 120, 60), FRotator::ZeroRotator, true, 10.0f},   // Element-Waffe (P2-62)
 		{TEXT("W3_dorf_von_oben"), FVector(-4500, -2000, 2500), FRotator(-25, 45, 0), false, 10.0f},
 		{TEXT("13_luftbild_weit"), FVector(-75000, -75000, 55000), FRotator::ZeroRotator, true, 10.0f},
 		{TEXT("14_blick_zum_fluss"), FVector(0, 0, 2500), FRotator(-10, 0, 0), false, 10.0f},
@@ -233,6 +234,29 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 			{TEXT("K4_schmelzgrotte"), FVector(-3900, 5100, -600), FRotator(-10, 180, 0), false, 12.0f},
 			{TEXT("K5_wachhalle"), FVector(2500, 8000, -1200), FRotator(-14, 150, 0), false, 12.0f},
 			{TEXT("K6_kammer_der_pforte"), FVector(1000, 12000, -1700), FRotator(0, 90, 0), false, 12.0f},
+		};
+	}
+	if (InWorld.GetMapName().Contains(TEXT("Gezeitenbucht")))
+	{
+		// Wasser-Startgebiet der Nerai (P2-24, PC 2): Start am Nordrand des Hauptplatzes von Maelis (0, 2 m, Deck 2,2 m),
+		// Blick nach Süden; Versätze relativ dazu (Ziel in Weltmetern minus Start)
+		Shots = {
+			{TEXT("M1_spielerkamera"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
+			{TEXT("M2_hinter_dem_spieler"), FVector(0, 450, 180), FRotator::ZeroRotator, true, 10.0f},
+			{TEXT("M3_maelis_von_oben"), FVector(-6000, 9000, 6000), FRotator::ZeroRotator, true, 10.0f},
+			{TEXT("M4_strand"), FVector(15000, 7300, 0), FRotator(-4, 212, 0), false, 10.0f},
+			{TEXT("M5_luftbild"), FVector(0, -70200, 24700), FRotator(-22, 90, 0), false, 10.0f},
+			{TEXT("M6_leuchtturm"), FVector(-9500, -9700, 300), FRotator(14, 219, 0), false, 10.0f},
+			{TEXT("M7_hafen"), FVector(3000, -6200, 200), FRotator(-8, 305, 0), false, 10.0f},
+			{TEXT("M8_gezeitentuempel"), FVector(-18000, 4800, 100), FRotator(-15, 144, 0), false, 10.0f},
+			{TEXT("M9_grotte"), FVector(-36000, 9800, 0), FRotator(2, 120, 0), false, 10.0f},
+			{TEXT("M10_flussdelta"), FVector(25000, 11800, 900), FRotator(-10, 45, 0), false, 10.0f},
+			{TEXT("M11_steinkreis"), FVector(-16000, 28800, 3100), FRotator(-12, 135, 0), false, 10.0f},
+			{TEXT("M12_riffhaie"), FVector(12000, -17200, 100), FRotator(-10, 315, 0), false, 10.0f},
+			{TEXT("M13_strandviertel"), FVector(0, 4300, 300), FRotator(-8, 90, 0), false, 10.0f},
+			{TEXT("M14_lehrer"), FVector(0, 8600, 150), FRotator(-3, 90, 0), false, 10.0f},
+			{TEXT("M15_abend"), FVector(-6000, 9000, 6000), FRotator::ZeroRotator, true, 19.5f},
+			{TEXT("M16_nacht"), FVector(-6000, 9000, 6000), FRotator::ZeroRotator, true, 22.5f},
 		};
 	}
 	// -PortalisTourNur=18+19 macht nur die Bilder, deren Name so beginnt (schneller Test)

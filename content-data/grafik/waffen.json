@@ -1,0 +1,249 @@
+{
+  "beschreibung": "Element-Waffen je Volk (E71, P2-62). Gleiche Waffe und gleiche Werte für alle – nur das Aussehen folgt dem Element. Gelesen von PortalisElementWeapon.cpp. klinge = Material der Waffe selbst (grundfarbe + einfaerben 0..1 färbt die Originaltextur ein; glut/glutfarbe = wandernde leuchtende Adern; musterdichte in cm, tempo [x,y,z] = Wandern je Sekunde, schaerfe = je höher, desto feiner die Adern). aura = dünne Hülle um die Waffe (groesse = Faktor, staerke = Helligkeit, rand 0..1 = nur am Rand, flackern = Züngeln in cm). licht = kleines Licht an der Waffe (staerke in Candela, radius in cm). anbauteile = kleine Modelle an der Waffe (anteil 0 = Griff, 1 = Spitze; seite in cm quer; skala; drehung [pitch, yaw, roll]). Volk ohne Eintrag oder aktiv=false: normale Waffe.",
+  "aktiv": true,
+  "voelker": {
+    "mensch": {
+      "aktiv": false,
+      "hinweis": "Menschen: natürliches Aussehen, normale Schwerter (Erde zeigt sich in den Fähigkeiten)"
+    },
+    "ezhari": {
+      "hinweis": "Feuer: dunkler Obsidian mit glühenden Adern, Flammenschleier",
+      "klinge": {
+        "grundfarbe": [
+          0.1,
+          0.07,
+          0.06
+        ],
+        "einfaerben": 0.9,
+        "glutfarbe": [
+          1,
+          0.32,
+          0.04
+        ],
+        "glut": 20,
+        "musterdichte": 4,
+        "tempo": [
+          0,
+          0,
+          9
+        ],
+        "schaerfe": 3
+      },
+      "aura": {
+        "farbe": [
+          1,
+          0.33,
+          0.05
+        ],
+        "staerke": 2.6,
+        "musterdichte": 3,
+        "tempo": [
+          0,
+          0,
+          28
+        ],
+        "schaerfe": 2.5,
+        "rand": 0.4,
+        "flackern": 0.9,
+        "groesse": 1.14
+      },
+      "licht": {
+        "farbe": [
+          1,
+          0.45,
+          0.15
+        ],
+        "staerke": 4,
+        "radius": 150
+      }
+    },
+    "rhimen": {
+      "hinweis": "Aeren – Luft: helles Silberblau, schnelle Wirbel um die Klinge",
+      "klinge": {
+        "grundfarbe": [
+          0.78,
+          0.86,
+          0.95
+        ],
+        "einfaerben": 0.6,
+        "glutfarbe": [
+          0.65,
+          0.88,
+          1
+        ],
+        "glut": 9,
+        "musterdichte": 3,
+        "tempo": [
+          14,
+          14,
+          6
+        ],
+        "schaerfe": 4
+      },
+      "aura": {
+        "farbe": [
+          0.6,
+          0.82,
+          1
+        ],
+        "staerke": 1.8,
+        "musterdichte": 2.5,
+        "tempo": [
+          35,
+          35,
+          15
+        ],
+        "schaerfe": 3.5,
+        "rand": 0.85,
+        "flackern": 0.5,
+        "groesse": 1.22
+      },
+      "licht": {
+        "farbe": [
+          0.7,
+          0.85,
+          1
+        ],
+        "staerke": 3,
+        "radius": 150
+      }
+    },
+    "velthari": {
+      "hinweis": "Natur: Klinge wie altes Holz mit grün leuchtenden Adern, Blätter und Ranken am Griff",
+      "klinge": {
+        "grundfarbe": [
+          0.36,
+          0.25,
+          0.13
+        ],
+        "einfaerben": 0.85,
+        "glutfarbe": [
+          0.35,
+          1,
+          0.2
+        ],
+        "glut": 12,
+        "musterdichte": 5,
+        "tempo": [
+          0,
+          0,
+          2
+        ],
+        "schaerfe": 5
+      },
+      "aura": {
+        "farbe": [
+          0.3,
+          0.95,
+          0.2
+        ],
+        "staerke": 1.2,
+        "musterdichte": 4,
+        "tempo": [
+          0,
+          0,
+          4
+        ],
+        "schaerfe": 3,
+        "rand": 0.75,
+        "flackern": 0.15,
+        "groesse": 1.08
+      },
+      "licht": {
+        "farbe": [
+          0.5,
+          1,
+          0.4
+        ],
+        "staerke": 2,
+        "radius": 150
+      },
+      "anbauteile": [
+        {
+          "mesh": "/Game/Megascans/3D_Plants/Elderberry/SM_Elderberry_03",
+          "anteil": 0.22,
+          "seite": 0,
+          "skala": 0.55,
+          "drehung": [
+            0,
+            0,
+            90
+          ]
+        },
+        {
+          "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Seedling_04",
+          "anteil": 0.45,
+          "seite": 1.5,
+          "skala": 0.88,
+          "drehung": [
+            0,
+            40,
+            70
+          ]
+        },
+        {
+          "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Seedling_05",
+          "anteil": 0.7,
+          "seite": -1.5,
+          "skala": 1,
+          "drehung": [
+            0,
+            200,
+            100
+          ]
+        }
+      ]
+    },
+    "nerai": {
+      "hinweis": "Wasser: tiefblaue Klinge, fließendes Wasser darüber",
+      "klinge": {
+        "grundfarbe": [
+          0.12,
+          0.42,
+          0.72
+        ],
+        "einfaerben": 0.8,
+        "glutfarbe": [
+          0.25,
+          0.75,
+          1
+        ],
+        "glut": 10,
+        "musterdichte": 3,
+        "tempo": [
+          0,
+          0,
+          -7
+        ],
+        "schaerfe": 2.5
+      },
+      "aura": {
+        "farbe": [
+          0.2,
+          0.6,
+          1
+        ],
+        "staerke": 2,
+        "musterdichte": 2.5,
+        "tempo": [
+          0,
+          0,
+          -14
+        ],
+        "schaerfe": 2,
+        "rand": 0.6,
+        "flackern": 0.45,
+        "groesse": 1.12
+      },
+      "licht": {
+        "farbe": [
+          0.3,
+          0.65,
+          1
+        ],
+        "staerke": 3,
+        "radius": 150
+      }
+    }
+  }
+}

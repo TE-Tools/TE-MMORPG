@@ -1,0 +1,11 @@
+{
+  "id": "nerys-tiefenblau",
+  "contentVersion": 1,
+  "name": "Nerys Tiefenblau",
+  "title": "Lehrerin der Flutrufer",
+  "zone": "maelis",
+  "roles": [
+    "lehrer"
+  ],
+  "description": "Ruft das Wasser aus Brunnen, Pfützen und Wellen und schickt es als Strahl zurück. Spricht wenig, aber genau."
+}

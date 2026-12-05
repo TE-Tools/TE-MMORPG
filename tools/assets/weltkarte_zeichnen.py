@@ -79,6 +79,8 @@ ORTE = [
     ("tal-der-tausend-feuer", "Das Tal der tausend Feuer", 0.285, 0.87, "gebiet", "feuer"),
     ("glutgrotte", "Die Glutgrotte", 0.245, 0.925, "dungeon", "feuer"),
     ("rotwacht", "Burg Rotwacht", 0.255, 0.79, "ort", "feuer"),
+    ("gezeitenbucht", "Die Gezeitenbucht", 0.155, 0.865, "gebiet", "wasser"),   # Nerai, Südwestküste am Westmeer (P2-24)
+    ("maelis", "Maelis", 0.115, 0.81, "stadt", "wasser"),
     ("kartenlose-warte", "Ithmar, die Kartenlose Warte", 0.86, 0.10, "raid", "andere"),
     ("saelen", "Saelen", 0.85, 0.30, "gebiet", "andere"),
     ("ondar", "Gärten von Ondar", 0.915, 0.205, "gebiet", "andere"),
@@ -341,7 +343,7 @@ def portal_icon(d, x, y, col, s=1.0):
 
 def city_icon(d, x, y, el):
     X, Y = P(x, y)
-    col = {"erde": (226, 210, 172), "natur": (170, 196, 120), "frost": (214, 232, 244), "feuer": (220, 150, 100), "mitte": (236, 218, 160)}[el]
+    col = {"erde": (226, 210, 172), "natur": (170, 196, 120), "frost": (214, 232, 244), "feuer": (220, 150, 100), "mitte": (236, 218, 160), "wasser": (150, 200, 228)}[el]
     r = 17 * S
     d.ellipse([X - r - 4 * S, Y - r - 4 * S, X + r + 4 * S, Y + r + 4 * S], fill=TINTE)
     d.ellipse([X - r, Y - r, X + r, Y + r], fill=col)

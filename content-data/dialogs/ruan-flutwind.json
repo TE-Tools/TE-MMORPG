@@ -1,0 +1,26 @@
+{
+  "id": "ruan-flutwind",
+  "contentVersion": 1,
+  "npc": "ruan-flutwind",
+  "greetings": [
+    {
+      "text": "Aus dem Weg, aus dem Weg – ah, du bist neu! Dann hilf mir lieber, statt im Weg zu stehen."
+    },
+    {
+      "text": "Meine Netze sind wieder heil. Die Krabben haben anscheinend etwas anderes zu tun.",
+      "when": {
+        "after": [
+          "zangen-am-strand"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die Krabben zerschneiden mir die Netze schneller, als Wenna sie flicken kann."
+    },
+    {
+      "text": "Wenn du ein Boot brauchst, frag Brom. Wenn du eins kaputt machst, frag lieber nicht."
+    }
+  ]
+}

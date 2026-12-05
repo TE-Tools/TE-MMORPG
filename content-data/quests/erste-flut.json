@@ -1,0 +1,31 @@
+{
+  "id": "erste-flut",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-nerai",
+  "prerequisites": [],
+  "name": "Erste Flut",
+  "level": 1,
+  "giver": "gezeitenmutter-ysara",
+  "turnIn": "ruan-flutwind",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "maelis",
+      "place": "Muschelplatz"
+    },
+    {
+      "type": "sprechen",
+      "npc": "ruan-flutwind"
+    }
+  ],
+  "text": {
+    "intro": "Die Flut hat dich wach gemacht, Kind der Welle. Sieh dich auf dem Muschelplatz um, dann geh zum Hafen. Ruan Flutwind braucht jede Hand, und deine sind noch frisch.",
+    "done": "Ysara schickt dich? Gut. Sehr gut! Dann hast du ja Zeit. Hör zu, ich habe ein Problem mit Krabben."
+  },
+  "rewards": {
+    "xp": 450,
+    "copper": 3,
+    "items": []
+  }
+}

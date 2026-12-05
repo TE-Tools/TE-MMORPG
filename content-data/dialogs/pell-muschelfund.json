@@ -1,0 +1,15 @@
+{
+  "id": "pell-muschelfund",
+  "contentVersion": 1,
+  "npc": "pell-muschelfund",
+  "greetings": [
+    {
+      "text": "Schau, die hier ist rosa mit grünem Rand. So eine findet man nur einmal im Jahr."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Bei Ebbe liegen die schönsten Muscheln in den Tümpeln. Aber dort spuken jetzt die Gischtgeister."
+    }
+  ]
+}

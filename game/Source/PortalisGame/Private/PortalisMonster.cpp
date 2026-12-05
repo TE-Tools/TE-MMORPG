@@ -536,6 +536,67 @@ namespace
 			M.LightIntensity = 900.f; M.CrackColor = FLinearColor(0.55f, 0.3f, 1.f);
 			T.Add(M);
 		}
+		// --- Gezeitenbucht (Wasser, Nerai-Prolog, St. 1–8; P2-24, PC 2), Daten: content-data/creatures ---
+		// Alle aus Teilen (E67) mit dem Hautmaterial (Glut = Leuchtlinien): Krebs, Hai, Elementar, Schnecke, Pflanze, Golem
+		{
+			// strandkrabbe (St. 1–2, neutral): orangerote Krabben am Sandstrand, zwicken nur, wenn man sie ärgert
+			FPortalisMonsterType M = ByRule(TEXT("strandkrabbe"), LOCTEXT("Strandkrabbe", "Strandkrabbe"), 1, 0.85f, 0.75f);
+			M.Build = TEXT("Krebs");
+			M.AttackInterval = 2.2f; M.AggroRadius = 0.f; M.Roam = 4500.f;
+			M.Scale = 0.85f; M.WalkSpeed = 110.f; M.RunSpeed = 330.f;
+			M.MaterialPath = FrostSkin; M.Glow = 0.8f; M.CrackColor = FLinearColor(1.f, 0.75f, 0.4f); M.SkinColor = FLinearColor(0.75f, 0.18f, 0.06f);
+			T.Add(M);
+		}
+		{
+			// riffhai (St. 3–4, revierhaft): kleine graublaue Haie in der flachen Lagune, nur die Rückenflosse schaut heraus
+			FPortalisMonsterType M = ByRule(TEXT("riffhai"), LOCTEXT("Riffhai", "Riffhai"), 3, 1.f, 1.05f);
+			M.Build = TEXT("Hai");
+			M.AttackInterval = 1.9f; M.AggroRadius = 700.f; M.Roam = 5000.f;
+			M.Scale = 1.45f; M.WalkSpeed = 140.f; M.RunSpeed = 460.f;
+			M.MaterialPath = FrostSkin; M.Glow = 1.5f; M.CrackColor = FLinearColor(0.75f, 0.95f, 1.f); M.SkinColor = FLinearColor(0.28f, 0.36f, 0.45f);
+			T.Add(M);
+		}
+		{
+			// gischtgeist (St. 4–5, aggressiv): Wesen aus Gischt und Meerschaum an Felsinseln und Klippenfuß, weiß-türkis leuchtend
+			FPortalisMonsterType M = ByRule(TEXT("gischtgeist"), LOCTEXT("Gischtgeist", "Gischtgeist"), 4, 0.85f, 1.f);
+			M.Build = TEXT("Elementar");
+			M.AttackInterval = 1.8f; M.AggroRadius = 1000.f; M.Roam = 4500.f;
+			M.Scale = 0.85f; M.WalkSpeed = 160.f; M.RunSpeed = 470.f;
+			M.MaterialPath = FrostSkin; M.Glow = 10.f; M.CrackColor = FLinearColor(0.55f, 1.f, 0.95f); M.SkinColor = FLinearColor(0.82f, 0.9f, 0.92f);
+			M.LightIntensity = 1000.f;
+			T.Add(M);
+		}
+		{
+			// schlickkriecher (St. 5–6, neutral): träge Schlammschnecken im Flussdelta, Haus voller Muscheln
+			FPortalisMonsterType M = ByRule(TEXT("schlickkriecher"), LOCTEXT("Schlickkriecher", "Schlickkriecher"), 5, 1.15f, 0.95f);
+			M.Build = TEXT("Schnecke");
+			M.AttackInterval = 2.6f; M.AggroRadius = 0.f; M.Roam = 3500.f;
+			M.Scale = 1.0f; M.WalkSpeed = 60.f; M.RunSpeed = 200.f;
+			M.MaterialPath = FrostSkin; M.Glow = 2.f; M.CrackColor = FLinearColor(0.6f, 0.85f, 0.35f); M.SkinColor = FLinearColor(0.2f, 0.17f, 0.09f);
+			T.Add(M);
+		}
+		{
+			// tiefenrufer (St. 6–7, revierhaft): riesige Seeanemonen an Grotte und äußerem Riff, rufen mit violettblauem Licht
+			FPortalisMonsterType M = ByRule(TEXT("tiefenrufer"), LOCTEXT("Tiefenrufer", "Tiefenrufer"), 6, 1.05f, 1.05f);
+			M.Build = TEXT("Pflanze");
+			M.AttackInterval = 2.2f; M.AggroRadius = 650.f; M.Roam = 1200.f;
+			M.Scale = 1.1f; M.WalkSpeed = 50.f; M.RunSpeed = 200.f;
+			M.MaterialPath = FrostSkin; M.Glow = 9.f; M.CrackColor = FLinearColor(0.5f, 0.45f, 1.f); M.SkinColor = FLinearColor(0.16f, 0.1f, 0.3f);
+			M.LightIntensity = 900.f;
+			T.Add(M);
+		}
+		{
+			// gezeitenwaechter-golem (St. 8, revierhaft): alte Steinwächter am Steinkreis der Gezeiten, blau-türkise Leuchtlinien
+			FPortalisMonsterType M = ByRule(TEXT("gezeitenwaechter-golem"), LOCTEXT("GezeitenGolem", "Gezeitenwächter-Golem"), 8, 1.5f, 1.05f);
+			M.Build = TEXT("Golem");
+			M.AttackInterval = 2.8f; M.AggroRadius = 650.f; M.Roam = 2500.f;
+			M.Scale = 1.5f; M.WalkSpeed = 90.f; M.RunSpeed = 300.f;
+			M.MaterialPath = FrostSkin; M.Glow = 12.f; M.CrackColor = FLinearColor(0.3f, 0.85f, 1.f); M.SkinColor = FLinearColor(0.28f, 0.42f, 0.5f);
+			M.LightIntensity = 2000.f;
+			T.Add(M);
+		}
+		// friedlich: Möwen am Strand und auf den Stegen von Maelis (Krähen-Modell als Platzhalter, bis es ein Möwenmodell gibt)
+		Friendly(TEXT("moewe"), LOCTEXT("Moewe", "Möwe"), 3000.f, 90.f, 1.1f, nullptr, TEXT("Crow"));
 		// Test-Arten für den Stilvergleich (-PortalisTierVergleich): je Tiermodell ein friedliches Tier „tier-<Kürzel>“
 		for (const FAnimalSet& A : FantasySets)
 		{

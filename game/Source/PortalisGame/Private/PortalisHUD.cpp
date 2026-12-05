@@ -938,6 +938,7 @@ namespace
 			{ TEXT("Glutkessel"), TEXT("glutkessel"), FVector2D(0.525, 0.82), TEXT("Der Glutkessel – Asharra") },
 			{ TEXT("Frostkamm"), TEXT("frostkamm"), FVector2D(0.69, 0.31), TEXT("Der Windkamm – Velmhir") },
 			{ TEXT("Gruenschleier"), TEXT("gruenschleier"), FVector2D(0.515, 0.175), TEXT("Der Grünschleier – Lethwyn") },
+			{ TEXT("Gezeitenbucht"), TEXT("gezeitenbucht"), FVector2D(0.115, 0.81), TEXT("Die Gezeitenbucht – Maelis") },   // Südwestküste am Westmeer (Weltkarte: Maelis)
 			{ TEXT("KalteKammer"), nullptr, FVector2D(0.69, 0.31), TEXT("Die Kalte Kammer") },
 		};
 		for (const FPortalisZoneInfo& Z : Zones)

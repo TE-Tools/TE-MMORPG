@@ -1,0 +1,35 @@
+{
+  "id": "riffhai",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "kreisen",
+    "auftauchen",
+    "abtauchen"
+  ],
+  "loot": [
+    {
+      "min": 1,
+      "max": 2,
+      "item": "amethyst-splitter-3",
+      "chance": 0.3
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "amethyst-splitter-2",
+      "chance": 0.03
+    }
+  ],
+  "name": "Riffhai",
+  "levelRange": [
+    3,
+    4
+  ],
+  "behavior": "revierhaft",
+  "pack": {
+    "min": 1,
+    "max": 3
+  },
+  "description": "Kleine graublaue Haie, die sonst draußen am Riff bleiben. Jetzt ziehen sie durch die flache Lagune, nur die Rückenflosse schaut heraus."
+}

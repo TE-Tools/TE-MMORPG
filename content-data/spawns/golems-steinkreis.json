@@ -1,0 +1,14 @@
+{
+  "id": "golems-steinkreis",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "gezeitenbucht",
+  "creature": "gezeitenwaechter-golem",
+  "position": {
+    "x": -200,
+    "y": 330,
+    "z": 28
+  },
+  "count": 10,
+  "wanderRadius": 100
+}

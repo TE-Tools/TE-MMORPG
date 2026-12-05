@@ -6,6 +6,7 @@
 //   Schnecke  – Fuß, Haus, zwei Fühler; kriecht wellenförmig
 //   Krebs     – breiter Panzer, zwei Scheren, sechs Beine; zwickt
 //   Pflanze   – Stiel aus drei Gliedern, Blätter, Blütenkopf, zwei Rankenarme; wiegt sich, peitscht, welkt
+//   Hai       – langer Leib, Rückenflosse, Brustflossen, Schwanz schlägt seitlich; treibt tot mit dem Bauch nach oben (P2-24)
 // Lokale Einheiten: Kapsel 180 cm hoch, Boden bei z = −90; die Größe der Art (Scale) gilt für alles.
 #include "PortalisMonster.h"
 #include "PortalisLog.h"
@@ -173,6 +174,24 @@ void APortalisMonster::BuildParts()
 		}
 		Height = 90.f;
 	}
+	else if (B == TEXT("Hai"))
+	{
+		// Riffhai (Gezeitenbucht, P2-24): langer Leib knapp unter der Wasserfläche, hohe Rückenflosse schaut heraus,
+		// Brustflossen, Schwanz aus zwei Gliedern, der hin und her schlägt; Maul mit leuchtender Kante
+		AddPart(Sphere, EPart::Body, FVector(0, 0, -45), FRotator::ZeroRotator, FVector(1.75f, 0.55f, 0.5f), BodyMat);
+		AddPart(Sphere, EPart::Body, FVector(8, 0, -58), FRotator::ZeroRotator, FVector(1.45f, 0.46f, 0.3f), BodyMat);   // Bauch
+		AddPart(Sphere, EPart::Head, FVector(72, 0, -47), FRotator(-4, 0, 0), FVector(0.72f, 0.44f, 0.38f), BodyMat);
+		AddPart(Cube, EPart::Head, FVector(90, 0, -60), FRotator(-8, 0, 0), FVector(0.3f, 0.32f, 0.04f), GlowMat);       // Maul
+		for (float S : { -1.f, 1.f })
+		{
+			AddPart(Sphere, EPart::Head, FVector(88, 15 * S, -40), FRotator::ZeroRotator, FVector(0.07f), GlowMat, S);   // Augen
+			AddPart(Cube, EPart::Leaf, FVector(24, 38 * S, -60), FRotator(-6, -20 * S, -22 * S), FVector(0.42f, 0.28f, 0.03f), BodyMat, S, S);   // Brustflossen
+		}
+		AddPart(Cone, EPart::Shell, FVector(6, 0, 4), FRotator(-24, 0, 0), FVector(0.36f, 0.08f, 0.62f), BodyMat);        // Rückenflosse
+		AddPart(Cone, EPart::Stem, FVector(-88, 0, -45), FRotator(90, 0, 0), FVector(0.36f, 0.3f, 0.55f), BodyMat, 1.f, 1.f);   // Schwanzstiel
+		AddPart(Cube, EPart::Stem, FVector(-124, 0, -38), FRotator(-18, 0, 0), FVector(0.3f, 0.04f, 0.62f), BodyMat, 1.f, 2.f);  // Schwanzflosse
+		Height = 80.f;
+	}
 	else if (B == TEXT("Pflanze"))
 	{
 		for (int32 i = 0; i < 3; ++i)
@@ -282,6 +301,14 @@ void APortalisMonster::TickParts(float Dt, double Now)
 			S *= 1.f + FMath::Sin(Now * 4.f) * 0.06f + Wind * 0.25f;
 			break;
 		case EPart::Stem:
+			if (B == TEXT("Hai"))
+			{
+				// Schwanz schlägt seitlich, schneller beim Schwimmen; das hintere Glied weiter ausladend
+				const float Wag = FMath::Sin(Now * (3.f + 4.f * Move) - Pt.Phase * 0.7f);
+				Rr.Yaw += Wag * (12.f + 8.f * Pt.Phase);
+				L.Y += Wag * 7.f * Pt.Phase;
+				break;
+			}
 			Rr.Roll += FMath::Sin(Now * 1.3f + Pt.Phase) * 5.f;
 			Rr.Pitch += FMath::Sin(Now * 0.9f + Pt.Phase) * 4.f - Wind * 12.f + Strike * 18.f;
 			break;
@@ -305,9 +332,9 @@ void APortalisMonster::TickParts(float Dt, double Now)
 
 		if (bDead)
 		{
-			if (B == TEXT("Kaefer") || B == TEXT("Krebs"))
+			if (B == TEXT("Kaefer") || B == TEXT("Krebs") || B == TEXT("Hai"))
 			{
-				// auf den Rücken: alles um die Längsachse drehen, Beine zappeln kurz
+				// auf den Rücken (Hai: treibt mit dem Bauch nach oben): alles um die Längsachse drehen, Beine zappeln kurz
 				const FRotator Flip(0.f, 0.f, 180.f * DeadT);
 				L = Flip.RotateVector(L - FVector(0, 0, -62)) + FVector(0, 0, -62 + 20.f * DeadT);
 				Rr = (Flip.Quaternion() * Rr.Quaternion()).Rotator();

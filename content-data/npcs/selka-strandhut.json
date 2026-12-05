@@ -1,0 +1,11 @@
+{
+  "id": "selka-strandhut",
+  "contentVersion": 1,
+  "name": "Selka Strandhut",
+  "title": "Wache am Nordweg",
+  "zone": "maelis",
+  "roles": [
+    "wache"
+  ],
+  "description": "Hält vom Wachturm aus den Weg ins Hügelland im Blick. Seit die Steine oben am Kreis sich bewegen, schläft sie schlecht."
+}

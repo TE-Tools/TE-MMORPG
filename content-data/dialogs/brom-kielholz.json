@@ -1,0 +1,15 @@
+{
+  "id": "brom-kielholz",
+  "contentVersion": 1,
+  "npc": "brom-kielholz",
+  "greetings": [
+    {
+      "text": "Pass auf die Späne auf. Und auf den Leim."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Treibholz ist das beste Holz. Es kennt das Meer schon."
+    }
+  ]
+}

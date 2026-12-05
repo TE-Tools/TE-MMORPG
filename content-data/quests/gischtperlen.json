@@ -1,0 +1,34 @@
+{
+  "id": "gischtperlen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-nerai",
+  "prerequisites": [
+    "zangen-am-strand"
+  ],
+  "name": "Gischtperlen",
+  "level": 4,
+  "giver": "morven-tiefenruf",
+  "turnIn": "morven-tiefenruf",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "gischtgeist",
+      "count": 6
+    },
+    {
+      "type": "sammeln",
+      "item": "gischtperle",
+      "count": 4
+    }
+  ],
+  "text": {
+    "intro": "In den Gezeitentümpeln und an den Felsinseln tanzen Gischtgeister. Sie sind aus dem Schaum der Brandung gemacht und lassen Perlen fallen, wenn man sie zerstreut. Mit vier Gischtperlen schleife ich die Linse für das Leuchtfeuer neu.",
+    "done": "Kalt und summend, wie sie sein sollen. Heute Nacht leuchtet das Feuer weiter als je zuvor. Mal sehen, was es mir zeigt."
+  },
+  "rewards": {
+    "xp": 2200,
+    "copper": 18,
+    "items": []
+  }
+}

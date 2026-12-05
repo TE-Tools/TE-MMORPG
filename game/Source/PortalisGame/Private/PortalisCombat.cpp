@@ -1,4 +1,5 @@
 #include "PortalisCombat.h"
+#include "PortalisElementWeapon.h"
 #include "PortalisCharacters.h"
 #include "PortalisCharacterSelect.h"
 #include "PortalisQuests.h"
@@ -669,6 +670,7 @@ void UPortalisCombatSubsystem::EquipWeapon(APawn* Pawn)
 	W->SetupAttachment(Body, WeaponHandSocket(Body));
 	W->RegisterComponent();
 	Weapon = W;
+	PortalisElementWeapon::Apply(W, PortalisCharacters::Active().PeopleId);   // Element-Aussehen je Volk (E71)
 	UE_LOG(LogPortalis, Display, TEXT("Schwert an %s (%s)"), *Body->GetName(), *W->GetAttachSocketName().ToString());
 }
 

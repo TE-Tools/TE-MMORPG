@@ -1,0 +1,15 @@
+{
+  "id": "thaleon-gezeitensang",
+  "contentVersion": 1,
+  "npc": "thaleon-gezeitensang",
+  "greetings": [
+    {
+      "text": "Ein Gezeitenwächter weicht nicht zurück. Er lässt die Welle an sich brechen – und steht danach noch."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Schild hoch, Füße fest, Blick nach vorn. Der Rest kommt mit der Übung."
+    }
+  ]
+}

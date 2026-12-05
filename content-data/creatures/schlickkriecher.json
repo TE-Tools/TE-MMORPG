@@ -1,0 +1,40 @@
+{
+  "id": "schlickkriecher",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "kriechen",
+    "graben",
+    "blubbern"
+  ],
+  "loot": [
+    {
+      "item": "schlickmuschel",
+      "chance": 0.65,
+      "quest": "schlick-im-delta"
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "item": "amethyst-splitter-3",
+      "chance": 0.3
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "amethyst-splitter-2",
+      "chance": 0.03
+    }
+  ],
+  "name": "Schlickkriecher",
+  "levelRange": [
+    5,
+    6
+  ],
+  "behavior": "neutral",
+  "pack": {
+    "min": 1,
+    "max": 2
+  },
+  "description": "Träge, große Schlammschnecken im Flussdelta. Auf ihrem Haus wachsen Muscheln, und wo sie kriechen, bleibt eine glänzende Spur."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "wenna-knotenhand",
+  "contentVersion": 1,
+  "npc": "wenna-knotenhand",
+  "greetings": [
+    {
+      "text": "Halt mal kurz das Ende hier. Nein, das andere."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Ein gutes Netz hält drei Stürme. Ein schlechtes nicht mal eine Krabbe."
+    }
+  ]
+}

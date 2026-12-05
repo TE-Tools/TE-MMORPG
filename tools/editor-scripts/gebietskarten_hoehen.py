@@ -18,7 +18,12 @@ GEBIETE = {
     "glutkessel": ("/Game/Portalis/Maps/Glutkessel", (0.0, 0.0)),
     "frostkamm": ("/Game/Portalis/Maps/Frostkamm", (0.0, 0.0)),
     "gruenschleier": ("/Game/Portalis/Maps/Gruenschleier", (0.0, 0.0)),
+    "gezeitenbucht": ("/Game/Portalis/Maps/Gezeitenbucht", (0.0, 0.0)),
 }
+# Nur bestimmte Gebiete: Umgebungsvariable PORTALIS_KARTEN=gezeitenbucht,frostkamm
+_nur = [g.strip() for g in os.environ.get("PORTALIS_KARTEN", "").split(",") if g.strip()]
+if _nur:
+    GEBIETE = {k: v for k, v in GEBIETE.items() if k in _nur}
 os.makedirs(OUT, exist_ok=True)
 level_sub = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 actor_sub = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)

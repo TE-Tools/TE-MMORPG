@@ -1,0 +1,11 @@
+{
+  "id": "maren-wellenbrecher",
+  "contentVersion": 1,
+  "name": "Maren Wellenbrecher",
+  "title": "Lehrerin der Wellenklingen",
+  "zone": "maelis",
+  "roles": [
+    "lehrer"
+  ],
+  "description": "Schnell, lachend und unerbittlich im Übungskampf. Ihre Klinge ist so hell geschliffen, dass sie in der Sonne glänzt wie Gischt."
+}

@@ -11,7 +11,7 @@ class UTextRenderComponent;
 class APawn;
 
 /** Aussehen der Haut über der Figur: keines (Mensch), Rhimen (Eis mit leuchtenden Silberlinien), Velthari (Rinde und Moos). */
-enum class EPortalisNpcSkin : uint8 { Normal, Rhimen, Velthari, Ezhari };   // Ezhari: Aschehaut mit Glut (PC 1)
+enum class EPortalisNpcSkin : uint8 { Normal, Rhimen, Velthari, Ezhari, Nerai };   // Ezhari: Aschehaut mit Glut (PC 1); Nerai: blaue Haut mit Schuppenlinien (P2-24)
 
 /**
  * Feste Figur in einer Stadt oder an einem Questort (Aufgabe P2-14/15, PC 2): Name und Titel aus content-data/npcs/<id>.json,

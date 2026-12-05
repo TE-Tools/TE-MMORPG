@@ -1,0 +1,12 @@
+{
+  "id": "maelis",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Maelis",
+  "kind": "stadt",
+  "levelRange": [
+    1,
+    8
+  ],
+  "description": "Stadt der Nerai auf Pfählen und Riff mitten in der Gezeitenbucht: Häuser aus Muschelkalk und Treibholz um einen Platz mit Muschelbrunnen, Stege, ein Hafen, eine Brückenkette zum Leuchtturm und ein Strandviertel mit Markt, Gasthaus und den Pavillons der Lehrer."
+}

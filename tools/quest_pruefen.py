@@ -30,7 +30,8 @@ qui = open(os.path.join(src, "PortalisQuestUi.cpp"), encoding="utf-8").read()
 
 # Kartenblöcke in ZoneSpawns
 maps = {"Falkenrast": ["falkenrast", "graufichtenwald"], "Glutkessel": ["asharra", "glutkessel"],
-        "Frostkamm": ["velmhir", "frostkamm"], "Gruenschleier": ["lethwyn", "gruenschleier"], "KalteKammer": ["kalte-kammer"], "HoheMark": ["hohe-mark"]}
+        "Frostkamm": ["velmhir", "frostkamm"], "Gruenschleier": ["lethwyn", "gruenschleier"], "KalteKammer": ["kalte-kammer"], "HoheMark": ["hohe-mark"],
+        "Gezeitenbucht": ["maelis", "gezeitenbucht"]}
 blocks = {}
 parts = re.split(r'Map\.EndsWith\(TEXT\("(\w+)"\)\)', zs)
 for i in range(1, len(parts), 2):
@@ -46,7 +47,8 @@ alias = {"soeldner": "graufichtenwolf"}
 zone_of_map = {z: m for m, zl in maps.items() for z in zl}
 # Orte je Karte: Karten-JSON + Zusatzorte in QuestUi
 places = defaultdict(set)
-for m, f in (("Falkenrast", "falkenrast"), ("Glutkessel", "glutkessel"), ("Frostkamm", "frostkamm"), ("Gruenschleier", "gruenschleier")):
+for m, f in (("Falkenrast", "falkenrast"), ("Glutkessel", "glutkessel"), ("Frostkamm", "frostkamm"), ("Gruenschleier", "gruenschleier"),
+             ("Gezeitenbucht", "gezeitenbucht")):
     kp = os.path.join(root, "game", "Content", "Slate", "Karte", f + ".json")
     if os.path.exists(kp):
         with open(kp, encoding="utf-8") as h:

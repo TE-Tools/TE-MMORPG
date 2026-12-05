@@ -1,0 +1,11 @@
+{
+  "id": "ilka-netzwurf",
+  "contentVersion": 1,
+  "name": "Ilka Netzwurf",
+  "title": "Fischerin",
+  "zone": "maelis",
+  "roles": [
+    "bewohner"
+  ],
+  "description": "Joruns Frau. Sie fängt mehr als er und lässt ihn das nie vergessen."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "morven-tiefenruf",
+  "contentVersion": 1,
+  "npc": "morven-tiefenruf",
+  "greetings": [
+    {
+      "text": "Von hier oben sieht man weit. Manchmal weiter, als einem lieb ist."
+    },
+    {
+      "text": "Die Grotte ist dunkel. So soll es sein.",
+      "when": {
+        "after": [
+          "der-ruf-aus-der-tiefe"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Das Feuer da oben brennt seit hundert Jahren. Ich hüte es seit dreißig."
+    },
+    {
+      "text": "In der Grotte der Gezeiten singt etwas. Ich höre es, wenn der Wind still ist."
+    }
+  ]
+}

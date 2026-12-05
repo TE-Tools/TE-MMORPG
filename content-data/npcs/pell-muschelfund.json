@@ -1,0 +1,11 @@
+{
+  "id": "pell-muschelfund",
+  "contentVersion": 1,
+  "name": "Pell Muschelfund",
+  "title": "Muschelsammler",
+  "zone": "maelis",
+  "roles": [
+    "bewohner"
+  ],
+  "description": "Taucht bei Ebbe nach Muscheln und sortiert sie auf seiner Plattform nach Farbe."
+}

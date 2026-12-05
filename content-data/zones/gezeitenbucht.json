@@ -1,0 +1,12 @@
+{
+  "id": "gezeitenbucht",
+  "contentVersion": 1,
+  "pvp": false,
+  "name": "Die Gezeitenbucht",
+  "kind": "offen",
+  "levelRange": [
+    1,
+    8
+  ],
+  "description": "Eine kleine, helle Bucht an der Südwestküste: im Westen steile Klippen mit Gezeitentümpeln und einer Grotte, im Osten Sandstrand und ein Flussdelta voller Schilf, draußen ein Riffring mit Felsinseln. Auf dem Hügel über der Bucht steht der Steinkreis der Gezeiten."
+}

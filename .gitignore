@@ -89,6 +89,9 @@ __pycache__/
 game/Content/QuadrapedCreatures/
 game/Content/Portalis/Maps/HoheMark.umap
 game/Content/Portalis/Maps/Zollfeste.umap
+# Gezeitenbucht (P2-24): Karte und Bodenmaterial erzeugt tools/editor-scripts/gezeitenbucht_bauen.ps1
+game/Content/Portalis/Maps/Gezeitenbucht.umap
+game/Content/Portalis/Materialien/M_Portalis_Kuestenboden.uasset
 
 # Freigegebene Spielfassung für den Launcher (wird von tools/release erzeugt, nicht ins Repo)
 /release/

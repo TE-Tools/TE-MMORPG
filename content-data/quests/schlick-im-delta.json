@@ -1,0 +1,34 @@
+{
+  "id": "schlick-im-delta",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-nerai",
+  "prerequisites": [
+    "zangen-am-strand"
+  ],
+  "name": "Schlick im Delta",
+  "level": 5,
+  "giver": "ondra-korallgrund",
+  "turnIn": "ondra-korallgrund",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "schlickkriecher",
+      "count": 8
+    },
+    {
+      "type": "sammeln",
+      "item": "schlickmuschel",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Die Schlickkriecher fressen mir das junge Schilf weg, und sie werden jeden Tag mehr. Treib sie zurück in die Rinnen. Die schwarzen Muscheln von ihren Häusern bringst du mir – daraus flechte ich die besten Körbe.",
+    "done": "Fünf schöne Muscheln. Und das Schilf kann wieder wachsen. Komm wieder, wenn du einen Korb brauchst. Für dich mache ich einen Preis."
+  },
+  "rewards": {
+    "xp": 2600,
+    "copper": 22,
+    "items": []
+  }
+}

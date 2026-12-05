@@ -1,0 +1,18 @@
+{
+  "id": "perla-muschelglanz",
+  "contentVersion": 1,
+  "npc": "perla-muschelglanz",
+  "greetings": [
+    {
+      "text": "Willkommen in der Muschelschale! Setz dich, die Suppe ist heiß und die Geschichten sind frisch."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Gestern hat ein Fischer erzählt, die Steine oben am Hügel hätten sich umgedreht. Er hatte allerdings auch drei Krüge Tang-Bier."
+    },
+    {
+      "text": "Wer bei mir isst, zahlt mit Kupfer oder mit Neuigkeiten. Neuigkeiten sind mir lieber."
+    }
+  ]
+}

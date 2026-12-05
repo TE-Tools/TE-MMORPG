@@ -1,0 +1,11 @@
+{
+  "id": "daelin-quellsang",
+  "contentVersion": 1,
+  "name": "Daelin Quellsang",
+  "title": "Lehrer der Quellheiler",
+  "zone": "maelis",
+  "roles": [
+    "lehrer"
+  ],
+  "description": "Heilt mit klarem Quellwasser und einem Lied, das jedes Kind in Maelis mitsingen kann."
+}

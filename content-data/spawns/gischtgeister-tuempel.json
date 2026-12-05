@@ -1,0 +1,14 @@
+{
+  "id": "gischtgeister-tuempel",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "gezeitenbucht",
+  "creature": "gischtgeist",
+  "position": {
+    "x": -215,
+    "y": 75,
+    "z": 1
+  },
+  "count": 9,
+  "wanderRadius": 100
+}

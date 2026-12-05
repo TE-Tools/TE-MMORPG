@@ -1,0 +1,11 @@
+{
+  "id": "coralie-perlmutt",
+  "contentVersion": 1,
+  "name": "Coralie Perlmutt",
+  "title": "Händlerin",
+  "zone": "maelis",
+  "roles": [
+    "haendler"
+  ],
+  "description": "Verkauft Muschelschmuck, Seile, Netze und alles, was ein junger Nerai für den ersten Weg vor die Stadt braucht."
+}

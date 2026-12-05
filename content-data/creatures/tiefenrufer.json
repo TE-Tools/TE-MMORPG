@@ -1,0 +1,40 @@
+{
+  "id": "tiefenrufer",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "wiegen",
+    "leuchten",
+    "rufen"
+  ],
+  "loot": [
+    {
+      "item": "tiefenkristall",
+      "chance": 0.6,
+      "quest": "der-ruf-aus-der-tiefe"
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "item": "amethyst-splitter-3",
+      "chance": 0.3
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "amethyst-splitter-2",
+      "chance": 0.03
+    }
+  ],
+  "name": "Tiefenrufer",
+  "levelRange": [
+    6,
+    7
+  ],
+  "behavior": "revierhaft",
+  "pack": {
+    "min": 1,
+    "max": 2
+  },
+  "description": "Riesige Seeanemonen in der Grotte der Gezeiten und am äußeren Riff. Ihr violettblaues Licht pulsiert wie ein Ruf aus der Tiefe."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "strandkrabben-weststrand",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "gezeitenbucht",
+  "creature": "strandkrabbe",
+  "position": {
+    "x": -135,
+    "y": 80,
+    "z": 1
+  },
+  "count": 5,
+  "wanderRadius": 100
+}

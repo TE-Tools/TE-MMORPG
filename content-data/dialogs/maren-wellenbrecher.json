@@ -1,0 +1,15 @@
+{
+  "id": "maren-wellenbrecher",
+  "contentVersion": 1,
+  "npc": "maren-wellenbrecher",
+  "greetings": [
+    {
+      "text": "Schneller! Die Welle wartet nicht, und ein Gegner auch nicht."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Eine Wellenklinge trifft, bevor der andere weiß, dass das Wasser sich bewegt hat."
+    }
+  ]
+}

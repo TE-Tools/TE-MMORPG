@@ -1,0 +1,26 @@
+{
+  "id": "ondra-korallgrund",
+  "contentVersion": 1,
+  "npc": "ondra-korallgrund",
+  "greetings": [
+    {
+      "text": "Pass auf, wo du hintrittst. Der Schlick frisst Stiefel. Und neuerdings auch mehr."
+    },
+    {
+      "text": "Das Delta riecht wieder nach Delta. Gut so.",
+      "when": {
+        "after": [
+          "schlick-im-delta"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die Schlickkriecher waren immer da. Aber nie so viele und nie so gereizt."
+    },
+    {
+      "text": "Wenn du Schilf brauchst, nimm dir. Wenn du meine Körbe brauchst, bezahl."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "alva-sandlied",
+  "contentVersion": 1,
+  "npc": "alva-sandlied",
+  "greetings": [
+    {
+      "text": "Setz dich zu mir, Kind. Die Flut kommt, und die Geschichten kommen mit ihr."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Als ich klein war, reichte das Riff bis an den Leuchtturm. Man konnte trockenen Fußes hinüber."
+    }
+  ]
+}

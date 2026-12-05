@@ -1,0 +1,15 @@
+{
+  "id": "selka-strandhut",
+  "contentVersion": 1,
+  "npc": "selka-strandhut",
+  "greetings": [
+    {
+      "text": "Der Nordweg führt ins Hügelland. Oben am Steinkreis rate ich dir zur Vorsicht."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Nachts sehe ich blaues Licht zwischen den Steinen. Das war früher nicht so."
+    }
+  ]
+}

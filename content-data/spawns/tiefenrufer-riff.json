@@ -1,0 +1,14 @@
+{
+  "id": "tiefenrufer-riff",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "gezeitenbucht",
+  "creature": "tiefenrufer",
+  "position": {
+    "x": 40,
+    "y": -375,
+    "z": -2
+  },
+  "count": 8,
+  "wanderRadius": 100
+}

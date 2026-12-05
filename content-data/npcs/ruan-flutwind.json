@@ -1,0 +1,11 @@
+{
+  "id": "ruan-flutwind",
+  "contentVersion": 1,
+  "name": "Ruan Flutwind",
+  "title": "Hafenmeister",
+  "zone": "maelis",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Laut, freundlich und immer in Eile. Er kennt jedes Boot im Hafen und jede Krabbe, die ihm je ein Netz zerschnitten hat."
+}

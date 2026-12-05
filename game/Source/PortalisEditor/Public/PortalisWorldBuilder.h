@@ -136,6 +136,25 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
 	static float HoheMarkRiverX(float YMeters);
 
+	// Die Gezeitenbucht (Wasser-Startgebiet der Nerai, St. 1–8, PC 2): Bucht mit Riffstadt Maelis, Steilküste, Delta (PortalisGezeitenbucht.cpp)
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static FString BuildGezeitenbuchtTerrain(const FPortalisTerrainSettings& Settings);
+	/** Meer (eine große Fläche auf 0 m), Fluss oberhalb des Deltas und unsichtbare Grenze (Ring auf r = 600 m). */
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static FString BuildGezeitenbuchtWater(const FString& SeaMaterialPath, const FString& RiverMaterialPath, int32 Seed = 1505);
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static FString BuildGezeitenbuchtForest(const TArray<FString>& TreeMeshes, int32 MaxTrees = 1600, int32 Seed = 1505);
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static float GezeitenbuchtHeight(float XMeters, float YMeters, int32 Seed = 1505);
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static float GezeitenbuchtRoadDistance(float XMeters, float YMeters);
+	/** Mitte des Flusses im Osten (x in m) auf Höhe y. */
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static float GezeitenbuchtRiverX(float YMeters);
+	/** Küstenlinie: y (m) der Wasserkante bei x; nördlich davon ist Land. */
+	UFUNCTION(BlueprintCallable, Category = "Portalis|Welt")
+	static float GezeitenbuchtCoastY(float XMeters);
+
 	/**
 	 * Viele gleiche Bauteile (gleiches Modell + Material) als EINE Instanz-Gruppe in die Karte legen (PC 2, Bildrate in
 	 * Lethwyn: vorher ~19 000 Einzelteile). Transforms in cm. CullDistance in cm (0 = immer sichtbar). Rückgabe: Kurzbericht.

@@ -149,6 +149,30 @@ GEBIETE = {
             [(262, 372), (370, 300), (440, 250)],
         ],
     },
+    "gezeitenbucht": {
+        "titel": "DIE GEZEITENBUCHT", "unter": "Nerai · Stufe 1–8",
+        "farben": ((200, 196, 150), (170, 184, 120), (150, 140, 110), (226, 214, 172)),
+        "orte": [
+            ("Maelis", 0, 0, "stadt", "Pfahlstadt der Nerai auf dem Riff"),
+            ("Hafen", 64, -89, "ort", "Steg, Boote und Portal"),
+            ("Leuchtturmfelsen", -150, -140, "ort", "Leuchtturm der Bucht"),
+            ("Oststrand", 170, 110, "gegner", "Strandkrabben St. 1–2"),
+            ("Weststrand", -95, 140, "gegner", "Strandkrabben St. 1–2"),
+            ("Lagune", 150, -200, "gegner", "Riffhaie St. 3–4"),
+            ("Felsinseln", -280, -250, "gegner", "Gischtgeister St. 4–5"),
+            ("Gezeitentümpel", -215, 75, "gegner", "Gischtgeister St. 4–5"),
+            ("Flussdelta", 300, 190, "gegner", "Schlickkriecher St. 5–6"),
+            ("Grotte der Gezeiten", -380, 155, "gegner", "Tiefenrufer St. 6–7 · Questort"),
+            ("Äußeres Riff", 40, -375, "gegner", "Tiefenrufer St. 6–7"),
+            ("Steinkreis der Gezeiten", -200, 330, "gegner", "Gezeitenwächter St. 8"),
+        ],
+        "wege": [
+            [(0, 62), (10, 200), (0, 350)],
+            [(-30, 66), (-130, 78), (-200, 80)],
+            [(40, 70), (180, 110), (300, 170), (340, 260)],
+            [(-20, 80), (-120, 200), (-200, 330)],
+        ],
+    },
 }
 
 
@@ -177,6 +201,11 @@ def water_masks(gid, xs, ys, h):
         nx, ny = -(by - ay), bx - ax
         side = ((xs - ax) * nx + (ys - ay) * ny) / math.hypot(nx, ny)
         water = (h < 4.05) | ((side > 0) & (h < 20.05) & (np.abs(xs - 300) < 60) & (ys > 400))
+    elif gid == "gezeitenbucht":
+        # Meer auf Höhe 0 m (Lagune, Riff, offene See) plus Fluss nördlich der Küste
+        coast = 55 + 0.0006 * xs ** 2 + 10 * np.sin(xs / 57)
+        river = 340 + 35 * np.sin(ys / 150)
+        water = (h < 0.05) | ((np.abs(xs - river) < 9) & (ys > coast) & (ys < 620))
     return water, ice, lava
 
 
@@ -184,6 +213,8 @@ def draw(gid):
     cfg = GEBIETE[gid]
     raw = open(os.path.join(SRC, f"{gid}_hoehe.bin"), "rb").read()
     h = np.array(struct.unpack(f"<{N * N}f", raw), float).reshape(N, N)   # [j = y, i = x]
+    if gid == "gezeitenbucht":
+        h = np.maximum(h, 0.0)   # Meeresgrund flach zeichnen – sonst Höhenlinien als Kasten am Geländerand
     g = np.linspace(-R, R, N)
     xs, ys = np.meshgrid(g, g)
     water, ice, lava = water_masks(gid, xs, ys, h)

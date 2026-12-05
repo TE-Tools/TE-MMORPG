@@ -1,0 +1,11 @@
+{
+  "id": "alva-sandlied",
+  "contentVersion": 1,
+  "name": "Alva Sandlied",
+  "title": "Großmutter vom Ringsteg",
+  "zone": "maelis",
+  "roles": [
+    "bewohner"
+  ],
+  "description": "Sitzt vor ihrem Haus und erzählt den Kindern Geschichten von der Zeit, als das Riff noch höher war."
+}

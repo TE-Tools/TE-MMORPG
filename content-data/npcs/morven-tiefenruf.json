@@ -1,0 +1,11 @@
+{
+  "id": "morven-tiefenruf",
+  "contentVersion": 1,
+  "name": "Morven Tiefenruf",
+  "title": "Leuchtturmwärter",
+  "zone": "maelis",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Ein stiller, großer Nerai, der nachts das Feuer hütet. Von oben sieht er Lichter, wo keine sein sollten: in der Grotte und am äußeren Riff."
+}

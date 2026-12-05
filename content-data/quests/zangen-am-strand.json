@@ -1,0 +1,34 @@
+{
+  "id": "zangen-am-strand",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-nerai",
+  "prerequisites": [
+    "erste-flut"
+  ],
+  "name": "Zangen am Strand",
+  "level": 2,
+  "giver": "ruan-flutwind",
+  "turnIn": "ruan-flutwind",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "strandkrabbe",
+      "count": 8
+    },
+    {
+      "type": "sammeln",
+      "item": "krabbenschere",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Die Strandkrabben zerschneiden mir die Netze, sobald wir sie zum Trocknen auslegen. Geh an den Strand und lichte die Reihen. Und bring mir Scheren mit – sonst glaubt mir Wenna wieder nicht.",
+    "done": "Fünf Scheren! Ha. Die hänge ich an die Hafentür. Aber sag mal … so viele Krabben hatten wir noch nie. Als ob draußen etwas sie an Land treibt."
+  },
+  "rewards": {
+    "xp": 1500,
+    "copper": 12,
+    "items": []
+  }
+}

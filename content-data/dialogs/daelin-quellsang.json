@@ -1,0 +1,15 @@
+{
+  "id": "daelin-quellsang",
+  "contentVersion": 1,
+  "npc": "daelin-quellsang",
+  "greetings": [
+    {
+      "text": "Komm, setz dich. Wer heilen will, muss erst lernen zuzuhören."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Klares Wasser, ruhige Hände, ein Lied auf den Lippen. Mehr braucht ein Quellheiler nicht."
+    }
+  ]
+}

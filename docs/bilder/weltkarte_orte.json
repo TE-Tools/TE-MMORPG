@@ -458,6 +458,36 @@
       "zoneInDaten": false
     },
     {
+      "id": "gezeitenbucht",
+      "name": "Die Gezeitenbucht",
+      "art": "gebiet",
+      "element": "wasser",
+      "x": 595,
+      "y": 1868,
+      "xRel": 0.155,
+      "yRel": 0.865,
+      "levelRange": [
+        1,
+        8
+      ],
+      "zoneInDaten": true
+    },
+    {
+      "id": "maelis",
+      "name": "Maelis",
+      "art": "stadt",
+      "element": "wasser",
+      "x": 442,
+      "y": 1750,
+      "xRel": 0.115,
+      "yRel": 0.81,
+      "levelRange": [
+        1,
+        8
+      ],
+      "zoneInDaten": true
+    },
+    {
       "id": "kartenlose-warte",
       "name": "Ithmar, die Kartenlose Warte",
       "art": "raid",

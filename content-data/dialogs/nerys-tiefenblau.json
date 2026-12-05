@@ -1,0 +1,15 @@
+{
+  "id": "nerys-tiefenblau",
+  "contentVersion": 1,
+  "npc": "nerys-tiefenblau",
+  "greetings": [
+    {
+      "text": "Wasser ist überall. Man muss es nur rufen."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Ein Flutrufer verschwendet keinen Tropfen."
+    }
+  ]
+}

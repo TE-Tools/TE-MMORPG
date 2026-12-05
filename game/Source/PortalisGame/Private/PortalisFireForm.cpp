@@ -1,4 +1,4 @@
-﻿// Volksgestalt der Spielfigur (docs/design/VOELKER-AUSSEHEN.md; Thomas, 01.12.: „Feuer-Menschen mehr wie Feuer, Wasser mehr Wasser“):
+// Volksgestalt der Spielfigur (docs/design/VOELKER-AUSSEHEN.md; Thomas, 01.12.: „Feuer-Menschen mehr wie Feuer, Wasser mehr Wasser“):
 //  Ezhari  – Aschehaut mit Glutrissen, Flammen in den Händen, warmes Glutlicht
 //  Aeren   – blasse Wolkenhaut mit Windlinien, kühles Licht
 //  Velthari – Rindenhaut mit Leuchtadern, grünes Licht
@@ -8,6 +8,7 @@
 // Alle Völker nutzen das Material M_Portalis_Ezhari_Haut mit seinen Parametern HautFarbe, RissFarbe, Glut.
 #include "PortalisCharacters.h"
 #include "PortalisCombat.h"
+#include "PortalisElementHair.h"
 #include "PortalisLog.h"
 #include "PortalisPlayerInfo.h"
 #include "Engine/World.h"
@@ -16,6 +17,7 @@
 #include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/Pawn.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#include "Misc/CommandLine.h"
 #include "Misc/ConfigCacheIni.h"
 #include "Materials/MaterialInterface.h"
 #include "NiagaraComponent.h"
@@ -156,6 +158,13 @@ void UPortalisCombatSubsystem::UpdateFireForm(APawn* Pawn)
 			{
 				M->SetMaterial(i, PeopleSkin);
 			}
+		}
+		if (bOnlySkin && M->IsVisible())
+		{
+			// Haare im Volks-Element (E71); Test: -PortalisElementVolk=nerai zeigt die Haare eines anderen Volkes
+			FString TestPeople;
+			const bool bTest = FParse::Value(FCommandLine::Get(), TEXT("PortalisElementVolk="), TestPeople) && !TestPeople.IsEmpty();
+			PortalisElementHair::Paint(M, bTest ? FName(*TestPeople) : People);
 		}
 		if (bLogDetails)
 		{

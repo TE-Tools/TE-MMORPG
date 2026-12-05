@@ -281,6 +281,7 @@ void UPortalisQuestUiSubsystem::LoadPlaces()
 		{ TEXT("Glutkessel"), TEXT("glutkessel"), { TEXT("glutkessel"), TEXT("asharra") } },
 		{ TEXT("Falkenrast"), TEXT("falkenrast"), { TEXT("falkenrast"), TEXT("graufichtenwald") } },
 		{ TEXT("HoheMark"), TEXT("hohemark"), { TEXT("hohe-mark") } },
+		{ TEXT("Gezeitenbucht"), TEXT("gezeitenbucht"), { TEXT("gezeitenbucht"), TEXT("maelis") } },
 	};
 	for (const FMapZones& M : All)
 	{
@@ -338,6 +339,13 @@ void UPortalisQuestUiSubsystem::LoadPlaces()
 		{ TEXT("HoheMark"), TEXT("Nordwachturm"), FVector2D(120, 760), 30.f },
 		{ TEXT("HoheMark"), TEXT("Südwachturm"), FVector2D(200, -760), 30.f },
 		{ TEXT("HoheMark"), TEXT("Zollfeste"), FVector2D(600, -640), 40.f },
+		// Die Gezeitenbucht (Nerai-Prolog, P2-24): Meter wie in welt_gezeitenbucht_bauen.py, Mitte = Maelis
+		{ TEXT("Gezeitenbucht"), TEXT("Muschelplatz"), FVector2D(0, -20), 30.f },
+		{ TEXT("Gezeitenbucht"), TEXT("Leuchtturmfelsen"), FVector2D(-150, -140), 30.f },
+		{ TEXT("Gezeitenbucht"), TEXT("Gezeitentümpel"), FVector2D(-215, 75), 40.f },
+		{ TEXT("Gezeitenbucht"), TEXT("Grotte der Gezeiten"), FVector2D(-380, 165), 30.f },
+		{ TEXT("Gezeitenbucht"), TEXT("Flussdelta"), FVector2D(340, 200), 70.f },
+		{ TEXT("Gezeitenbucht"), TEXT("Steinkreis der Gezeiten"), FVector2D(-200, 330), 35.f },
 	};
 	for (const auto& E : Extra)
 	{

@@ -1,0 +1,40 @@
+{
+  "id": "strandkrabbe",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "scharren",
+    "zwicken",
+    "eingraben"
+  ],
+  "loot": [
+    {
+      "item": "krabbenschere",
+      "chance": 0.7,
+      "quest": "zangen-am-strand"
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "item": "amethyst-splitter-3",
+      "chance": 0.3
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "amethyst-splitter-2",
+      "chance": 0.03
+    }
+  ],
+  "name": "Strandkrabbe",
+  "levelRange": [
+    1,
+    2
+  ],
+  "behavior": "neutral",
+  "pack": {
+    "min": 2,
+    "max": 4
+  },
+  "description": "Orangerote Krabben am Sandstrand von Maelis. Sie zerschneiden Netze und zwicken nur, wenn man sie ärgert."
+}

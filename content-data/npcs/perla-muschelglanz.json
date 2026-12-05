@@ -1,0 +1,11 @@
+{
+  "id": "perla-muschelglanz",
+  "contentVersion": 1,
+  "name": "Perla Muschelglanz",
+  "title": "Wirtin der Muschelschale",
+  "zone": "maelis",
+  "roles": [
+    "wirt"
+  ],
+  "description": "Führt das Gasthaus „Zur Muschelschale“ im Strandviertel. Ihre Fischsuppe ist berühmt, ihre Neugier noch mehr."
+}

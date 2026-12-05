@@ -1,0 +1,34 @@
+{
+  "id": "der-steinkreis-erwacht",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-nerai",
+  "prerequisites": [
+    "der-ruf-aus-der-tiefe"
+  ],
+  "name": "Der Steinkreis erwacht",
+  "level": 8,
+  "giver": "gezeitenmutter-ysara",
+  "turnIn": "gezeitenmutter-ysara",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "gezeitenbucht",
+      "place": "Steinkreis der Gezeiten"
+    },
+    {
+      "type": "toeten",
+      "creature": "gezeitenwaechter-golem",
+      "count": 4
+    }
+  ],
+  "text": {
+    "intro": "Oben auf dem Hügel steht der Steinkreis der Gezeiten. Unsere Ahnen sagen, seine Wächter schlafen, solange das Meer ruhig ist. Selka sagt, sie gehen. Geh hinauf und bring sie zur Ruhe.",
+    "done": "Die Wächter stehen wieder still. Aber in ihre Steine ist dieselbe Welle gemeißelt wie auf dem Brunnen von Maelis – und daneben ein Zeichen, das keiner von uns lesen kann. Die Flut war ein Versprechen. Jetzt müssen wir herausfinden, wem wir es gegeben haben."
+  },
+  "rewards": {
+    "xp": 6500,
+    "copper": 50,
+    "items": []
+  }
+}

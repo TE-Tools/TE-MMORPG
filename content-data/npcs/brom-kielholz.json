@@ -1,0 +1,11 @@
+{
+  "id": "brom-kielholz",
+  "contentVersion": 1,
+  "name": "Brom Kielholz",
+  "title": "Bootsbauer",
+  "zone": "maelis",
+  "roles": [
+    "bewohner"
+  ],
+  "description": "Baut die kleinen gelben und blauen Boote von Maelis aus Treibholz, das die Flut ihm bringt."
+}

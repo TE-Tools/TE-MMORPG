@@ -1,0 +1,14 @@
+{
+  "id": "gischtgeister-felsinseln",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "gezeitenbucht",
+  "creature": "gischtgeist",
+  "position": {
+    "x": -280,
+    "y": -250,
+    "z": 3
+  },
+  "count": 8,
+  "wanderRadius": 100
+}

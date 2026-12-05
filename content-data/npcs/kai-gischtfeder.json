@@ -1,0 +1,11 @@
+{
+  "id": "kai-gischtfeder",
+  "contentVersion": 1,
+  "name": "Kai Gischtfeder",
+  "title": "Fischhändler",
+  "zone": "maelis",
+  "roles": [
+    "haendler"
+  ],
+  "description": "Hat den frischesten Fang am Markt und erzählt zu jedem Fisch eine Geschichte, die meistens nicht stimmt."
+}

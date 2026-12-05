@@ -1,0 +1,11 @@
+{
+  "id": "thalia-wellenlied",
+  "contentVersion": 1,
+  "name": "Thalia Wellenlied",
+  "title": "Fischerin",
+  "zone": "maelis",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Fährt jeden Morgen hinaus in die Lagune. Seit die Riffhaie näher kommen, fährt sie mit einem Speer im Boot."
+}

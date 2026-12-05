@@ -1,0 +1,15 @@
+{
+  "id": "korvin-riffschild",
+  "contentVersion": 1,
+  "npc": "korvin-riffschild",
+  "greetings": [
+    {
+      "text": "Willkommen in Maelis. Benimm dich, und die Stadt benimmt sich auch."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Hinter dem Tor beginnt der Strand. Die Krabben dort sind frech, aber nicht gefährlich."
+    }
+  ]
+}

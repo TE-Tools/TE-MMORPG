@@ -1,0 +1,122 @@
+{
+  "gebiet": "gezeitenbucht",
+  "titel": "DIE GEZEITENBUCHT",
+  "groesseBild": 2048,
+  "kantenlaengeMeter": 2030.0,
+  "bildpunkteJeMeter": 1.00887,
+  "umrechnung": "u = 1024 - x * bildpunkteJeMeter, v = 1024 - y * bildpunkteJeMeter (x, y in Bauplan-Metern, gespiegelt wie im Spiel, Norden oben)",
+  "mitteWeltCm": [
+    0,
+    0
+  ],
+  "orte": [
+    {
+      "name": "Maelis",
+      "x": 0,
+      "y": 0,
+      "u": 1024,
+      "v": 1024,
+      "art": "stadt",
+      "info": "Pfahlstadt der Nerai auf dem Riff"
+    },
+    {
+      "name": "Hafen",
+      "x": 64,
+      "y": -89,
+      "u": 959,
+      "v": 1114,
+      "art": "ort",
+      "info": "Steg, Boote und Portal"
+    },
+    {
+      "name": "Leuchtturmfelsen",
+      "x": -150,
+      "y": -140,
+      "u": 1175,
+      "v": 1165,
+      "art": "ort",
+      "info": "Leuchtturm der Bucht"
+    },
+    {
+      "name": "Oststrand",
+      "x": 170,
+      "y": 110,
+      "u": 852,
+      "v": 913,
+      "art": "gegner",
+      "info": "Strandkrabben St. 1–2"
+    },
+    {
+      "name": "Weststrand",
+      "x": -95,
+      "y": 140,
+      "u": 1120,
+      "v": 883,
+      "art": "gegner",
+      "info": "Strandkrabben St. 1–2"
+    },
+    {
+      "name": "Lagune",
+      "x": 150,
+      "y": -200,
+      "u": 873,
+      "v": 1226,
+      "art": "gegner",
+      "info": "Riffhaie St. 3–4"
+    },
+    {
+      "name": "Felsinseln",
+      "x": -280,
+      "y": -250,
+      "u": 1306,
+      "v": 1276,
+      "art": "gegner",
+      "info": "Gischtgeister St. 4–5"
+    },
+    {
+      "name": "Gezeitentümpel",
+      "x": -215,
+      "y": 75,
+      "u": 1241,
+      "v": 948,
+      "art": "gegner",
+      "info": "Gischtgeister St. 4–5"
+    },
+    {
+      "name": "Flussdelta",
+      "x": 300,
+      "y": 190,
+      "u": 721,
+      "v": 832,
+      "art": "gegner",
+      "info": "Schlickkriecher St. 5–6"
+    },
+    {
+      "name": "Grotte der Gezeiten",
+      "x": -380,
+      "y": 155,
+      "u": 1407,
+      "v": 868,
+      "art": "gegner",
+      "info": "Tiefenrufer St. 6–7 · Questort"
+    },
+    {
+      "name": "Äußeres Riff",
+      "x": 40,
+      "y": -375,
+      "u": 984,
+      "v": 1402,
+      "art": "gegner",
+      "info": "Tiefenrufer St. 6–7"
+    },
+    {
+      "name": "Steinkreis der Gezeiten",
+      "x": -200,
+      "y": 330,
+      "u": 1226,
+      "v": 691,
+      "art": "gegner",
+      "info": "Gezeitenwächter St. 8"
+    }
+  ]
+}

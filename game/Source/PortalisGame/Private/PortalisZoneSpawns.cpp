@@ -174,6 +174,7 @@ namespace
 			{TEXT("Frostkamm"), TEXT("HeisseQuellen"), LOCTEXT("GateHeisseQuellen", "Windkamm – Heiße Quellen"), TEXT("frostkamm"), FLinearColor(0.45f, 0.7f, 0.95f)},
 			{TEXT("Gruenschleier"), TEXT("Haendlerlichtung"), LOCTEXT("GateHaendler", "Grünschleier – Händlerlichtung"), TEXT("gruenschleier"), FLinearColor(0.4f, 0.85f, 0.35f)},
 			{TEXT("HoheMark"), nullptr, LOCTEXT("GateHoheMark", "Brückenmarkt (Hohe Mark)"), TEXT("hohemark"), FLinearColor(0.45f, 0.6f, 0.95f)},
+			{TEXT("Gezeitenbucht"), nullptr, LOCTEXT("GateMaelis", "Maelis (Gezeitenbucht)"), TEXT("gezeitenbucht"), FLinearColor(0.2f, 0.75f, 0.95f)},
 		};
 		return G;
 	}
@@ -630,6 +631,106 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			Camp(TEXT("welkling"), FVector2D(-250.f, 120.f), 3, 1800.f);                   // nördlich des Lichtungswegs, St. 4
 			Camp(TEXT("leuchtschnecke"), FVector2D(-300.f, -430.f), 5, 2500.f);            // vor dem Pilzhain, St. 5
 			Camp(TEXT("steinwurzel"), FVector2D(-380.f, 380.f), 3, 1800.f);                // Weg zur Pforte, St. 8
+		}
+	}
+
+	else if (Map.EndsWith(TEXT("Gezeitenbucht")))
+	{
+		// Wasser-Startgebiet der Nerai (P2-24, PC 2): Meter wie in welt_gezeitenbucht_bauen.py, Mitte (0, 0) = Maelis.
+		// Stege, Hauptplatz und Plattformen liegen auf 2,2 m – Figuren dort mit Bodenhöhe (sonst stehen sie im Wasser darunter).
+		constexpr float Deck = 2.2f;
+		// Lysara Gezeitenkreis, Kreismagierin am Ende des Hafenstegs – Tore überall hin (Portalwächter-Netz), zuerst nach Falkenrast
+		// Blick 105° statt 126° (Stegrichtung): wer durch ein Tor ankommt, steht 6,5 m vor und 2,5 m rechts von ihr – so mitten auf dem Steg
+		Network(PortalNpc(FVector(63.5f, -107.4f, 0.f) * 100.f, 105.f,
+			LOCTEXT("Lysara", "Lysara Gezeitenkreis"), LOCTEXT("LysaraTitel", "Kreismagierin von Maelis"),
+			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), false,
+			TEXT("Falkenrast"), LOCTEXT("FalkenrastM", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.2f, 0.75f, 0.95f)), Map, nullptr);
+		{
+			const TCHAR* Echo = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C");
+			const TCHAR* Twinblast = TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C");
+			const TCHAR* Kellan = TEXT("/Game/MetaHumans/Kellan/BP_Kellan.BP_Kellan_C");
+			const EPortalisNpcSkin Nerai = EPortalisNpcSkin::Nerai;
+			UWorld* W = GetWorld();
+			// Questgeber
+			APortalisNpc::SpawnAt(W, TEXT("gezeitenmutter-ysara"), FVector2D(0.f, -32.5f), 90.f, Echo, Nerai, Deck);        // Ältestensitz am Hauptplatz
+			APortalisNpc::SpawnAt(W, TEXT("ruan-flutwind"), FVector2D(40.f, -75.5f), 126.f, Twinblast, Nerai, Deck);         // Hafenmeister am Anfang des Hafenstegs
+			APortalisNpc::SpawnAt(W, TEXT("thalia-wellenlied"), FVector2D(73.5f, -107.5f), -54.f, Echo, Nerai, Deck);        // Fischerin auf dem Hafenkopf
+			APortalisNpc::SpawnAt(W, TEXT("morven-tiefenruf"), FVector2D(-145.6f, -136.8f), 36.f, Kellan, Nerai);             // Leuchtturmwärter vor der Tür
+			APortalisNpc::SpawnAt(W, TEXT("ondra-korallgrund"), FVector2D(296.f, 160.f), 200.f, Echo, Nerai);                // Schilfhütte im Delta
+			// Gasthaus, Händler, Lehrer, Wachen im Strandviertel
+			APortalisNpc::SpawnAt(W, TEXT("perla-muschelglanz"), FVector2D(-22.5f, 88.f), 0.f, Echo, Nerai);                 // vor dem Gasthaus „Zur Muschelschale“
+			APortalisNpc::SpawnAt(W, TEXT("coralie-perlmutt"), FVector2D(38.f, 86.1f), 190.f, Echo, Nerai);                  // Marktstand
+			APortalisNpc::SpawnAt(W, TEXT("kai-gischtfeder"), FVector2D(21.3f, 95.2f), -67.f, Twinblast, Nerai);             // Fischstand
+			APortalisNpc::SpawnAt(W, TEXT("thaleon-gezeitensang"), FVector2D(-40.f, 100.5f), -90.f, Kellan, Nerai);          // Lehrer Gezeitenwächter (Tank)
+			APortalisNpc::SpawnAt(W, TEXT("maren-wellenbrecher"), FVector2D(-14.f, 100.5f), -90.f, Echo, Nerai);             // Lehrerin Wellenklinge (Nahkampf)
+			APortalisNpc::SpawnAt(W, TEXT("nerys-tiefenblau"), FVector2D(14.f, 100.5f), -90.f, Echo, Nerai);                 // Lehrerin Flutrufer (Fernkampf)
+			APortalisNpc::SpawnAt(W, TEXT("daelin-quellsang"), FVector2D(40.f, 100.5f), -90.f, Twinblast, Nerai);            // Lehrer Quellheiler (Heiler)
+			APortalisNpc::SpawnAt(W, TEXT("korvin-riffschild"), FVector2D(3.f, 61.f), 90.f, Twinblast, Nerai);              // Wache am Tor zur Nordbrücke
+			APortalisNpc::SpawnAt(W, TEXT("selka-strandhut"), FVector2D(10.f, 140.f), 90.f, Echo, Nerai);                    // Wache am Wachturm (Nordweg)
+
+			// Bewohner in den Pfahlhäusern: Plätze legt welt_gezeitenbucht_bauen.py als TargetPoint „Bewohnerplatz“ + Platzname an
+			struct FResident { const TCHAR* Slot; const TCHAR* Id; bool bMale; };
+			static const FResident Residents[] = {
+				{TEXT("Haus_Fischer"), TEXT("jorun-netzwurf"), true}, {TEXT("Haus_Fischerin"), TEXT("ilka-netzwurf"), false},
+				{TEXT("Haus_Netzflickerin"), TEXT("wenna-knotenhand"), false}, {TEXT("Haus_Muschelsammler"), TEXT("pell-muschelfund"), true},
+				{TEXT("Haus_Grossmutter"), TEXT("alva-sandlied"), false}, {TEXT("Haus_Bootsbauer"), TEXT("brom-kielholz"), true},
+			};
+			int32 Placed = 0;
+			for (TActorIterator<AActor> It(W); It; ++It)
+			{
+				if (!It->ActorHasTag(TEXT("Bewohnerplatz")) || It->Tags.Num() < 2)
+				{
+					continue;
+				}
+				const FString Slot = It->Tags[1].ToString();
+				for (const FResident& R : Residents)
+				{
+					if (Slot == R.Slot)
+					{
+						const FVector L = It->GetActorLocation();
+						const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(-20.f * 100.f - L.Y, -L.X));   // grob zum Hauptplatz
+						APortalisNpc::SpawnAt(W, R.Id, FVector2D(L.X / 100.f, L.Y / 100.f), Yaw, R.bMale ? Twinblast : Echo, Nerai, L.Z / 100.f);
+						++Placed;
+					}
+				}
+			}
+			UE_LOG(LogPortalis, Display, TEXT("[Gebiet] Maelis: %d Bewohner vor ihren Pfahlhäusern"), Placed);
+		}
+		// Leben in der Stadt (immer): Möwen auf Strand und Stegen
+		Camp(TEXT("moewe"), FVector2D(110.f, 88.f), 4, 2500.f, true);
+		Camp(TEXT("moewe"), FVector2D(-70.f, 66.f), 3, 1500.f, true);
+		Camp(TEXT("moewe"), FVector2D(40.f, -60.f), 3, 1200.f, false);   // auf dem Ringsteg
+		if (bMonsters)
+		{
+			// Viele Lager 150–400 m vor Maelis, entlang der Wege und Ufer (Thomas 05.12.: „viel mehr Monster, nicht so weitläufig“).
+			// Stufen steigen mit dem Weg: Strand → Lagune → Inseln/Tümpel → Delta → Grotte/Riff → Steinkreis
+			Camp(TEXT("strandkrabbe"), FVector2D(130.f, 100.f), 5, 1500.f);        // Oststrand, St. 1
+			Camp(TEXT("strandkrabbe"), FVector2D(190.f, 120.f), 5, 1500.f);        // Oststrand am Deltaweg
+			Camp(TEXT("strandkrabbe"), FVector2D(240.f, 95.f), 4, 1500.f);         // vor dem Delta
+			Camp(TEXT("strandkrabbe"), FVector2D(100.f, 130.f), 4, 1500.f);        // Dünen hinter dem Strand
+			Camp(TEXT("strandkrabbe"), FVector2D(-135.f, 80.f), 5, 1500.f);        // Weststrand am Tümpelweg
+			Camp(TEXT("riffhai"), FVector2D(150.f, -200.f), 4, 2200.f);            // Lagune Südost, St. 3
+			Camp(TEXT("riffhai"), FVector2D(-90.f, -230.f), 4, 2200.f);            // Lagune Süd
+			Camp(TEXT("riffhai"), FVector2D(250.f, -60.f), 4, 2200.f);             // Lagune Ost
+			Camp(TEXT("riffhai"), FVector2D(-240.f, -110.f), 4, 2200.f);           // Lagune West
+			Camp(TEXT("riffhai"), FVector2D(60.f, -250.f), 4, 2200.f);             // vor dem Hafen
+			Camp(TEXT("riffhai"), FVector2D(-40.f, -180.f), 4, 1800.f);            // zwischen Hafen und Leuchtturm
+			Camp(TEXT("gischtgeist"), FVector2D(-215.f, 75.f), 5, 1800.f);         // Gezeitentümpel, St. 4
+			Camp(TEXT("gischtgeist"), FVector2D(-300.f, 112.f), 4, 1500.f);        // Felsband am Klippenfuß
+			Camp(TEXT("gischtgeist"), FVector2D(-280.f, -250.f), 4, 1500.f);       // Felsinsel Südwest
+			Camp(TEXT("gischtgeist"), FVector2D(190.f, -260.f), 4, 1500.f);        // Felsinsel Südost
+			Camp(TEXT("gischtgeist"), FVector2D(330.f, -120.f), 3, 1200.f);        // Felsinsel Ost
+			Camp(TEXT("gischtgeist"), FVector2D(-120.f, -200.f), 3, 1500.f);       // unter dem Leuchtturmfelsen
+			Camp(TEXT("schlickkriecher"), FVector2D(320.f, 200.f), 5, 2000.f);     // Flussdelta, St. 5
+			Camp(TEXT("schlickkriecher"), FVector2D(270.f, 140.f), 4, 1500.f);     // Westarm des Deltas
+			Camp(TEXT("schlickkriecher"), FVector2D(250.f, 210.f), 4, 1500.f);     // Marsch am Deltaweg
+			Camp(TEXT("tiefenrufer"), FVector2D(-380.f, 155.f), 3, 700.f);         // Grotte der Gezeiten, St. 6 (gut 400 m, Questort)
+			Camp(TEXT("tiefenrufer"), FVector2D(-40.f, -380.f), 4, 1500.f);        // äußeres Riff Süd
+			Camp(TEXT("tiefenrufer"), FVector2D(120.f, -370.f), 4, 1500.f);        // äußeres Riff Südost
+			Camp(TEXT("tiefenrufer"), FVector2D(-160.f, -300.f), 3, 1500.f);       // Riff hinter dem Leuchtturm
+			Camp(TEXT("gezeitenwaechter-golem"), FVector2D(-200.f, 330.f), 4, 1200.f);   // Steinkreis der Gezeiten, St. 8
+			Camp(TEXT("gezeitenwaechter-golem"), FVector2D(-130.f, 370.f), 3, 1500.f);   // Hang hinter dem Steinkreis
+			Camp(TEXT("gezeitenwaechter-golem"), FVector2D(-260.f, 280.f), 3, 1500.f);   // Weg zum Steinkreis
 		}
 	}
 

@@ -1,0 +1,33 @@
+{
+  "id": "flossen-in-der-lagune",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-nerai",
+  "prerequisites": [
+    "zangen-am-strand"
+  ],
+  "name": "Flossen in der Lagune",
+  "level": 3,
+  "giver": "ruan-flutwind",
+  "turnIn": "thalia-wellenlied",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "riffhai",
+      "count": 6
+    },
+    {
+      "type": "sprechen",
+      "npc": "thalia-wellenlied"
+    }
+  ],
+  "text": {
+    "intro": "Thalia sagt, in der Lagune schwimmen Riffhaie. In der Lagune! Die gehören ans Riff. Watet hinaus und vertreibt sie, bevor sie ein Boot umwerfen. Thalia wartet auf dem Hafenkopf.",
+    "done": "Danke. Ich habe sie von hier aus gezählt. Aber sie kamen nicht von allein, weißt du. Sie sind geflohen. Vor etwas, das draußen leuchtet."
+  },
+  "rewards": {
+    "xp": 3000,
+    "copper": 20,
+    "items": []
+  }
+}

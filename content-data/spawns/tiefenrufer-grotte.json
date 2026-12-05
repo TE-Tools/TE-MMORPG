@@ -1,0 +1,14 @@
+{
+  "id": "tiefenrufer-grotte",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "gezeitenbucht",
+  "creature": "tiefenrufer",
+  "position": {
+    "x": -380,
+    "y": 155,
+    "z": 0
+  },
+  "count": 3,
+  "wanderRadius": 100
+}

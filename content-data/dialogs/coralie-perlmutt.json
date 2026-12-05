@@ -1,0 +1,18 @@
+{
+  "id": "coralie-perlmutt",
+  "contentVersion": 1,
+  "npc": "coralie-perlmutt",
+  "greetings": [
+    {
+      "text": "Schau dich um! Seile, Netze, Muschelschmuck – alles, was man am Wasser braucht."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Ein Perlmuttkamm hält das Haar, und das Glück gleich mit."
+    },
+    {
+      "text": "Die Händler aus Falkenrast kaufen meine Muscheln in Säcken. Seit es das Tor gibt, kommen sie öfter."
+    }
+  ]
+}

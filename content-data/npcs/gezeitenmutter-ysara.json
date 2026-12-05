@@ -1,0 +1,11 @@
+{
+  "id": "gezeitenmutter-ysara",
+  "contentVersion": 1,
+  "name": "Gezeitenmutter Ysara",
+  "title": "Älteste von Maelis",
+  "zone": "maelis",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Die älteste Nerai der Stadt. Ihre Schuppen sind fast weiß geworden, ihre Stimme ist leise wie Wasser über Sand. Sie hört an der Flut, ob das Meer zufrieden ist."
+}

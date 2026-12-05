@@ -1,0 +1,39 @@
+{
+  "id": "der-ruf-aus-der-tiefe",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-nerai",
+  "prerequisites": [
+    "flossen-in-der-lagune"
+  ],
+  "name": "Der Ruf aus der Tiefe",
+  "level": 6,
+  "giver": "morven-tiefenruf",
+  "turnIn": "gezeitenmutter-ysara",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "gezeitenbucht",
+      "place": "Grotte der Gezeiten"
+    },
+    {
+      "type": "toeten",
+      "creature": "tiefenrufer",
+      "count": 5
+    },
+    {
+      "type": "sammeln",
+      "item": "tiefenkristall",
+      "count": 3
+    }
+  ],
+  "text": {
+    "intro": "Jede Nacht sehe ich Licht in der Grotte der Gezeiten. Blau, wie unser Leuchten, aber falsch. Folge dem Felsband am Klippenfuß bis zur Grotte. Was dort ruft, soll still sein. Und bring Ysara, was dort leuchtet.",
+    "done": "Diese Kristalle … Sie leuchten im Takt der Flut. Wie die Linien auf unserer Haut. Das ist kein Zufall, Kind. Und ich fürchte, die Grotte war nur das Echo."
+  },
+  "rewards": {
+    "xp": 5500,
+    "copper": 35,
+    "items": []
+  }
+}

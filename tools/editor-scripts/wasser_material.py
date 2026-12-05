@@ -17,7 +17,9 @@ tools = unreal.AssetToolsHelpers.get_asset_tools()
 NORMAL = "/Water/Textures/Normals/T_Water_TilingNormal_Waves_02"
 
 
-def build_water(path, shallow, deep, depth_cm=250.0, opacity=0.9, tile_cm=900.0, speed=(18.0, 9.0), emissive=0.0, log=print):
+def build_water(path, shallow, deep, depth_cm=250.0, opacity=0.9, tile_cm=900.0, speed=(18.0, 9.0), emissive=0.0, log=print,
+                foam_cm=0.0):
+    """foam_cm > 0: weißer Gischtsaum dort, wo der Grund näher als foam_cm unter der Fläche liegt (Meeresküste)."""
     folder, name = path.rsplit("/", 1)
     if eal.does_asset_exist(path):
         mat = unreal.load_asset(path)
@@ -26,7 +28,9 @@ def build_water(path, shallow, deep, depth_cm=250.0, opacity=0.9, tile_cm=900.0,
         mat = tools.create_asset(name, folder, unreal.Material, unreal.MaterialFactoryNew())
     mat.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
     mat.set_editor_property("translucency_lighting_mode", unreal.TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING)
-    for prop, val in (("used_with_nanite", False),):
+    # Dunst je Bildpunkt statt je Eckpunkt: große Wasserflächen haben nur 4 Ecken weit draußen – sonst wird
+    # das ganze Wasser so weiß wie der Horizont-Dunst (Gezeitenbucht, 05.12.)
+    for prop, val in (("used_with_nanite", False), ("compute_fog_per_pixel", True)):
         try:
             mat.set_editor_property(prop, val)
         except Exception:
@@ -83,6 +87,38 @@ def build_water(path, shallow, deep, depth_cm=250.0, opacity=0.9, tile_cm=900.0,
     link(expr(unreal.MaterialExpressionConstant3Vector, -900, -500, constant=vec(shallow)), "", col, "A")
     link(expr(unreal.MaterialExpressionConstant3Vector, -900, -380, constant=vec(deep)), "", col, "B")
     link(depth, "", col, "Alpha")
+    foam = None
+    if foam_cm > 0.0:
+        # Gischt an der Küste (Gezeitenbucht): weißer Saum, wo das Wasser flach wird, mit wanderndem Rauschen aufgerissen
+        fdepth = expr(unreal.MaterialExpressionDepthFade, -950, -800)
+        fdepth.set_editor_property("fade_distance_default", foam_cm)
+        link(expr(unreal.MaterialExpressionConstant, -1150, -800, r=1.0), "", fdepth, "Opacity")
+        near = expr(unreal.MaterialExpressionOneMinus, -800, -800)
+        link(fdepth, "", near, "")
+        drift = expr(unreal.MaterialExpressionMultiply, -1600, -1000)
+        link(time, "", drift, "A")
+        link(expr(unreal.MaterialExpressionConstant3Vector, -1800, -1000, constant=unreal.LinearColor(speed[0] * 2.0, speed[1] * 2.0, 0.0, 1.0)), "", drift, "B")
+        fpos = expr(unreal.MaterialExpressionAdd, -1400, -1000)
+        link(wp, "", fpos, "A"); link(drift, "", fpos, "B")
+        noise = expr(unreal.MaterialExpressionNoise, -1200, -1000)
+        noise.set_editor_property("scale", 0.012)
+        noise.set_editor_property("levels", 2)
+        noise.set_editor_property("output_min", 0.0)
+        noise.set_editor_property("output_max", 1.0)
+        link(fpos, "", noise, "Position")
+        amp = expr(unreal.MaterialExpressionMultiply, -650, -800, const_b=1.6)
+        link(near, "", amp, "A")
+        cut = expr(unreal.MaterialExpressionMultiply, -800, -1000, const_b=0.9)
+        link(noise, "", cut, "A")
+        sub = expr(unreal.MaterialExpressionSubtract, -500, -900)
+        link(amp, "", sub, "A"); link(cut, "", sub, "B")
+        foam = expr(unreal.MaterialExpressionSaturate, -350, -900)
+        link(sub, "", foam, "")
+        white = expr(unreal.MaterialExpressionLinearInterpolate, -250, -500)
+        link(col, "", white, "A")
+        link(expr(unreal.MaterialExpressionConstant3Vector, -450, -650, constant=unreal.LinearColor(0.92, 0.96, 0.97, 1.0)), "", white, "B")
+        link(foam, "", white, "Alpha")
+        col = white
     lib.connect_material_property(col, "", unreal.MaterialProperty.MP_BASE_COLOR)
     if emissive > 0.0:
         em = expr(unreal.MaterialExpressionMultiply, -450, -300, const_b=emissive)
@@ -96,6 +132,10 @@ def build_water(path, shallow, deep, depth_cm=250.0, opacity=0.9, tile_cm=900.0,
     link(depth, "", op1, "Alpha")
     op2 = expr(unreal.MaterialExpressionLinearInterpolate, -450, 650, const_b=0.98)
     link(op1, "", op2, "A"); link(fres, "", op2, "Alpha")
+    if foam is not None:
+        op3 = expr(unreal.MaterialExpressionLinearInterpolate, -350, 750, const_b=0.95)   # Gischt ist undurchsichtig
+        link(op2, "", op3, "A"); link(foam, "", op3, "Alpha")
+        op2 = op3
     edge = expr(unreal.MaterialExpressionDepthFade, -250, 650)
     edge.set_editor_property("fade_distance_default", 25.0)   # weiche Uferkante
     link(op2, "", edge, "Opacity")

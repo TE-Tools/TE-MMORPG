@@ -1,0 +1,35 @@
+{
+  "id": "gezeitenwaechter-golem",
+  "contentVersion": 1,
+  "activity": "immer",
+  "idleActions": [
+    "stehen",
+    "knirschen",
+    "leuchten"
+  ],
+  "loot": [
+    {
+      "min": 1,
+      "max": 2,
+      "item": "amethyst-splitter-3",
+      "chance": 0.3
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "item": "amethyst-splitter-2",
+      "chance": 0.03
+    }
+  ],
+  "name": "Gezeitenwächter-Golem",
+  "levelRange": [
+    8,
+    8
+  ],
+  "behavior": "revierhaft",
+  "pack": {
+    "min": 1,
+    "max": 2
+  },
+  "description": "Alte Steinwächter am Steinkreis der Gezeiten. Blau-türkise Linien laufen über ihre Haut wie Wasser über Felsen. Lange standen sie still."
+}

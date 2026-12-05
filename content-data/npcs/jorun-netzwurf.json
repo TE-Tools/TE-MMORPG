@@ -1,0 +1,11 @@
+{
+  "id": "jorun-netzwurf",
+  "contentVersion": 1,
+  "name": "Jorun Netzwurf",
+  "title": "Fischer",
+  "zone": "maelis",
+  "roles": [
+    "bewohner"
+  ],
+  "description": "Wirft sein Netz seit dreißig Jahren in dieselbe Ecke der Lagune und fängt immer noch genug."
+}

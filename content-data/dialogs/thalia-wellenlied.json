@@ -1,0 +1,26 @@
+{
+  "id": "thalia-wellenlied",
+  "contentVersion": 1,
+  "npc": "thalia-wellenlied",
+  "greetings": [
+    {
+      "text": "Leise. Hörst du das? Nein? Ich auch nicht. Und genau das ist das Seltsame."
+    },
+    {
+      "text": "Die Lagune ist ruhiger. Danke. Mein Speer bleibt trotzdem im Boot.",
+      "when": {
+        "after": [
+          "flossen-in-der-lagune"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Riffhaie bleiben sonst draußen am Riff. Irgendetwas treibt sie herein."
+    },
+    {
+      "text": "Morven sagt, er sieht nachts Licht am äußeren Riff. Blaues Licht. Unter Wasser."
+    }
+  ]
+}

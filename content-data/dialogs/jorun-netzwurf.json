@@ -1,0 +1,15 @@
+{
+  "id": "jorun-netzwurf",
+  "contentVersion": 1,
+  "npc": "jorun-netzwurf",
+  "greetings": [
+    {
+      "text": "Gute Flut! Heute beißen sie."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Die beste Stelle in der Lagune verrate ich nicht. Nicht einmal Ilka."
+    }
+  ]
+}

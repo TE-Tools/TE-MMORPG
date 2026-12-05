@@ -1,0 +1,11 @@
+{
+  "id": "korvin-riffschild",
+  "contentVersion": 1,
+  "name": "Korvin Riffschild",
+  "title": "Wache am Brückentor",
+  "zone": "maelis",
+  "roles": [
+    "wache"
+  ],
+  "description": "Steht am Tor zwischen Strand und Stadt und grüßt jeden mit Namen. Fremde Namen merkt er sich besonders gut."
+}

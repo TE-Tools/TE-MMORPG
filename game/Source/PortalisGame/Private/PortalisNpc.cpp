@@ -1,4 +1,5 @@
 #include "PortalisNpc.h"
+#include "PortalisElementHair.h"
 #include "PortalisHUD.h"
 #include "PortalisLog.h"
 #include "PortalisUnit.h"
@@ -266,6 +267,13 @@ void APortalisNpc::Tick(float DeltaSeconds)
 				MID->SetScalarParameterValue(TEXT("Glut"), 7.f);
 				MID->SetVectorParameterValue(TEXT("RissFarbe"), FLinearColor(1.f, 0.42f, 0.06f));
 			}
+			else if (Skin == EPortalisNpcSkin::Nerai)
+			{
+				// Nerai (Wasser, P2-24): blaue Haut mit schimmernden Schuppenlinien in hellem Türkis
+				MID->SetScalarParameterValue(TEXT("Glut"), 3.f);
+				MID->SetVectorParameterValue(TEXT("RissFarbe"), FLinearColor(0.55f, 0.95f, 1.f));
+				MID->SetVectorParameterValue(TEXT("HautFarbe"), FLinearColor(0.10f, 0.38f, 0.55f));
+			}
 			else
 			{
 				// Aeren (Luft, E51/E53; früher Rhimen-Eis): blasse Haut mit feinen, hellen Windlinien in Türkis-Weiß
@@ -320,6 +328,13 @@ void APortalisNpc::Tick(float DeltaSeconds)
 	{
 		MarkerTimer = 0.5f;
 		UpdateMarker();
+		// Haare im Volks-Element (E71): Volk aus der Haut der Figur (Reihenfolge wie EPortalisNpcSkin; 4 = Nerai, P2-24)
+		static const TCHAR* const SkinPeople[] = { TEXT("mensch"), TEXT("rhimen"), TEXT("velthari"), TEXT("ezhari"), TEXT("nerai") };
+		const int32 SkinIndex = (int32)Skin;
+		if (Look && SkinIndex > 0 && SkinIndex < UE_ARRAY_COUNT(SkinPeople))
+		{
+			PortalisElementHair::PaintActor(Look, SkinPeople[SkinIndex]);
+		}
 	}
 
 	// Zum Spieler drehen, wenn er nah ist; sonst zurück in die Ausgangsrichtung

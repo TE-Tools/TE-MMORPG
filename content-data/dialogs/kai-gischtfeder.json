@@ -1,0 +1,18 @@
+{
+  "id": "kai-gischtfeder",
+  "contentVersion": 1,
+  "npc": "kai-gischtfeder",
+  "greetings": [
+    {
+      "text": "Frischer Fang! Heute morgen noch im Meer, jetzt auf meinem Tisch, gleich in deinem Bauch!"
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Dieser Fisch hier hat mit mir gekämpft. Eine ganze Stunde. Na gut, zehn Minuten."
+    },
+    {
+      "text": "Riffhai schmeckt nicht. Ich weiß es, ich hab's probiert."
+    }
+  ]
+}

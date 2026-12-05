@@ -1,0 +1,26 @@
+{
+  "id": "gezeitenmutter-ysara",
+  "contentVersion": 1,
+  "npc": "gezeitenmutter-ysara",
+  "greetings": [
+    {
+      "text": "Die Flut hat dich an Land gebracht, Kind der Welle. Willkommen in Maelis."
+    },
+    {
+      "text": "Die Steine oben am Kreis stehen wieder still. Das Meer atmet ruhiger.",
+      "when": {
+        "after": [
+          "der-steinkreis-erwacht"
+        ]
+      }
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Das Meer gibt, und das Meer nimmt. Aber in letzter Zeit nimmt es mehr, als es gibt."
+    },
+    {
+      "text": "Unsere Ahnen sagen, die Gezeiten seien ein Versprechen. Wer es gegeben hat, sagen sie nicht."
+    }
+  ]
+}

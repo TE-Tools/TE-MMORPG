@@ -1,0 +1,45 @@
+{
+  "id": "prolog-nerai",
+  "contentVersion": 1,
+  "name": "Prolog: Das Versprechen der Gezeiten",
+  "act": "prolog",
+  "levelRange": [
+    1,
+    8
+  ],
+  "zones": [
+    "maelis",
+    "gezeitenbucht"
+  ],
+  "mainQuests": [
+    "erste-flut",
+    "zangen-am-strand",
+    "flossen-in-der-lagune",
+    "der-ruf-aus-der-tiefe",
+    "der-steinkreis-erwacht"
+  ],
+  "chronicleHint": "In die Wächter des Steinkreises ist dieselbe Welle gemeißelt wie auf dem Brunnen von Maelis – und daneben ein Zeichen, das keiner der Nerai lesen kann.",
+  "summary": "In der Gezeitenbucht gerät das Meer aus dem Takt: Krabben drängen an Land, Riffhaie in die Lagune, Gischtgeister tanzen in den Tümpeln und in der Grotte der Gezeiten ruft ein falsches blaues Licht. Der Spieler folgt dem Licht von der Grotte bis zum Steinkreis auf dem Hügel, wo die alten Gezeitenwächter erwacht sind, und erfährt, dass die Gezeiten der Nerai ein Versprechen sind, dessen Herkunft niemand kennt.",
+  "cutscenes": [
+    {
+      "id": "szene-erwachen-in-maelis",
+      "name": "Erwachen in Maelis",
+      "trigger": {
+        "type": "quest-angenommen",
+        "quest": "erste-flut"
+      },
+      "group": false,
+      "summary": "Die Morgenflut steigt an den Pfählen von Maelis hoch. Der Charakter erwacht auf dem Muschelplatz, die Linien auf seiner Haut schimmern im Takt der Wellen. Am Horizont blinkt das Leuchtfeuer ein letztes Mal, bevor die Sonne aufgeht."
+    },
+    {
+      "id": "szene-die-stillen-steine",
+      "name": "Die stillen Steine",
+      "trigger": {
+        "type": "quest-abgeschlossen",
+        "quest": "der-steinkreis-erwacht"
+      },
+      "group": false,
+      "summary": "Der letzte Gezeitenwächter sinkt in den Kreis zurück. Für einen Atemzug leuchten alle Runen zugleich, und die Bucht darunter liegt spiegelglatt. Dann zeigt eine Rune ein Zeichen, das auf keiner Karte der Nerai steht."
+    }
+  ]
+}

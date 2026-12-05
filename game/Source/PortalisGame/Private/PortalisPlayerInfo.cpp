@@ -1,4 +1,5 @@
-﻿#include "PortalisPlayerInfo.h"
+#include "PortalisPlayerInfo.h"
+#include "PortalisElementHair.h"
 
 #include "PortalisCharacters.h"
 #include "PortalisLog.h"
@@ -210,6 +211,7 @@ void APortalisPlayerInfo::PaintSkin()
 	{
 		return;
 	}
+	PortalisElementHair::PaintActor(Look, People);   // Haare im Volks-Element (E71)
 	const FPortalisLookOptions& Opt = PortalisCharacters::LookOptions(People);
 	if (!Opt.bSkinMaterial)
 	{

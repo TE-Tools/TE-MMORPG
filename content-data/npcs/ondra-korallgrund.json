@@ -1,0 +1,11 @@
+{
+  "id": "ondra-korallgrund",
+  "contentVersion": 1,
+  "name": "Ondra Korallgrund",
+  "title": "Schilfsammlerin",
+  "zone": "gezeitenbucht",
+  "roles": [
+    "questgeber"
+  ],
+  "description": "Lebt in einer Hütte im Flussdelta und flicht Körbe und Dächer aus Schilf. Sie redet mit den Reihern und schimpft mit dem Schlick."
+}

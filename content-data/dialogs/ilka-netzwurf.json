@@ -1,0 +1,15 @@
+{
+  "id": "ilka-netzwurf",
+  "contentVersion": 1,
+  "npc": "ilka-netzwurf",
+  "greetings": [
+    {
+      "text": "Hat Jorun wieder geprahlt? Ich hab heute doppelt so viel gefangen."
+    }
+  ],
+  "rumors": [
+    {
+      "text": "Wer früh rausfährt, fängt. Wer spät rausfährt, erzählt."
+    }
+  ]
+}

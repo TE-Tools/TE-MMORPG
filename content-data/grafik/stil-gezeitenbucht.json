@@ -1,0 +1,24 @@
+{
+  "beschreibung": "Bildstimmung Gezeitenbucht (P2-24): helle, sonnige Lagune der Nerai – klares Türkis, warmer Sand, leichter bläulicher Meeresdunst in der Ferne. Abschalten: \"aktiv\": false oder portalis.Stil 0.",
+  "aktiv": true,
+  "nachbearbeitung": {
+    "saettigung": 1.15,
+    "kontrast": 1.06,
+    "weissabgleich": 6300,
+    "schattenAufhellen": 1.2,
+    "schattenSaettigung": 1.1,
+    "lichterDaempfen": 0.9,
+    "gesamtHelligkeit": 1.0,
+    "schattenBereich": 0.2,
+    "bloom": 0.3,
+    "vignette": 0.3
+  },
+  "sonne": 1.0,
+  "himmelslicht": 1.15,
+  "nebel": {
+    "dichte": 0.006,
+    "hoehenabfall": 0.2,
+    "farbe": [0.55, 0.78, 0.88],
+    "startEntfernung": 6000
+  }
+}

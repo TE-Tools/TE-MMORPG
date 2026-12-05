@@ -1,0 +1,10 @@
+{
+  "id": "krabbenschere",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 0,
+  "name": "Krabbenschere",
+  "kind": "quest",
+  "description": "Orangerot und scharf. Ruan will sie als Beweis, dass die Netzschneider weniger werden."
+}

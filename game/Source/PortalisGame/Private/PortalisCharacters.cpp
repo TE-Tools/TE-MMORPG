@@ -174,7 +174,7 @@ namespace PortalisCharacters
 				{ TEXT("heiler"), TEXT("tank"), TEXT("nahkampf"), TEXT("fernkampf") }, { TEXT("Lyth"), TEXT("Aelin"), TEXT("Lisan"), TEXT("Faela"), TEXT("Sirwen") }, { TEXT("Tahren"), TEXT("Kerron"), TEXT("Orinth"), TEXT("Lioren"), TEXT("Saevin") },
 				{ TEXT("Blattgrund"), TEXT("Moosweg"), TEXT("Rankengang"), TEXT("Silberrinde"), TEXT("Wurzelruf"), TEXT("Tauwind"), TEXT("Farnlicht"), TEXT("Hainhüter") }),
 			People(TEXT("nerai"), LOCTEXT("Nerai", "Nerai"), LOCTEXT("Wasser", "Wasser"), LOCTEXT("HeimNerai", "Maelis in der Gezeitenbucht"),
-				TEXT("Gezeitenbucht"), TEXT("gezeitenbucht"), FLinearColor(0.2f, 0.55f, 0.95f), false,
+				TEXT("Gezeitenbucht"), TEXT("gezeitenbucht"), FLinearColor(0.2f, 0.55f, 0.95f), true,   // spielbar seit P2-24 (Gezeitenbucht gebaut)
 				LOCTEXT("DescNerai", "Blaue Haut, Flossenkamm und Schuppen. Sie reiten die Wellen und hüten die Küsten."),
 				{ TEXT("tank"), TEXT("nahkampf"), TEXT("fernkampf"), TEXT("heiler") }, { TEXT("Maren"), TEXT("Nerys"), TEXT("Thalia"), TEXT("Ondra"), TEXT("Coralie") }, { TEXT("Kai"), TEXT("Thaleon"), TEXT("Morven"), TEXT("Ruan"), TEXT("Daelin") },
 				{ TEXT("Wellenlied"), TEXT("Gischtfeder"), TEXT("Tiefenruf"), TEXT("Muschelglanz"), TEXT("Flutwind"), TEXT("Korallgrund"), TEXT("Perlmutt"), TEXT("Gezeitensang") },

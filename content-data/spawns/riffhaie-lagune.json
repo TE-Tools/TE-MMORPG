@@ -1,0 +1,14 @@
+{
+  "id": "riffhaie-lagune",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "gezeitenbucht",
+  "creature": "riffhai",
+  "position": {
+    "x": 150,
+    "y": -200,
+    "z": -2
+  },
+  "count": 12,
+  "wanderRadius": 100
+}

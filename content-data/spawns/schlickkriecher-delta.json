@@ -1,0 +1,14 @@
+{
+  "id": "schlickkriecher-delta",
+  "contentVersion": 1,
+  "respawnSeconds": 300,
+  "zone": "gezeitenbucht",
+  "creature": "schlickkriecher",
+  "position": {
+    "x": 320,
+    "y": 200,
+    "z": 0
+  },
+  "count": 13,
+  "wanderRadius": 100
+}

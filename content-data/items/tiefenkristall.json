@@ -1,0 +1,10 @@
+{
+  "id": "tiefenkristall",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 0,
+  "name": "Tiefenkristall",
+  "kind": "quest",
+  "description": "Ein blauer Kristall aus der Grotte der Gezeiten. Er leuchtet im Takt der Wellen."
+}

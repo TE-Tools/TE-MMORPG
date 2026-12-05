@@ -54,6 +54,13 @@ SETS = {
         "/Game/ElderboomVillage/Landscape/LI_Path": "wood_chip_path",
         "/Game/ElderboomVillage/Landscape/LI_Rock": "mossy_rock",
     }),
+    # Gezeitenbucht (P2-24, PC 2): Dünenwiese, heller Küstensand (Strand und Meeresgrund), Kiesweg, Küstenfels – mit Gras
+    "kueste": ("M_Portalis_Kuestenboden", True, {
+        "/Game/ElderboomVillage/Landscape/LI_Grass": "leafy_grass",
+        "/Game/ElderboomVillage/Landscape/LI_Dirt": "coast_sand_01",
+        "/Game/ElderboomVillage/Landscape/LI_Path": "sandy_gravel",
+        "/Game/ElderboomVillage/Landscape/LI_Rock": "coast_land_rocks_01",
+    }),
 }
 MAT_NAME, WITH_GRASS, LAYERS = SETS[SET]
 # Helligkeit je Schicht (Asche soll dunkel sein, Basalt fast schwarz; Schnee nicht grell; Waldboden schattig)
@@ -63,6 +70,7 @@ TINT = {
     "frost": {"snow_02": 0.9, "snow_floor": 0.8, "rock_face_04": 0.75, "rocky_gravel": 0.8},
     "natur": {"leafy_grass": (0.42, 0.95, 0.22), "mossy_rock": (0.45, 0.8, 0.32), "wood_chip_path": 0.6},   # kräftiges Grün (Thomas: „alles grüne Wiese“)
     "wind": {"aerial_grass_rock": (0.55, 0.78, 0.42), "rocky_gravel": 0.8, "rock_face_04": 0.8, "rocky_trail": 0.5},   # Wiese grüner (Thomas: zu gelb)
+    "kueste": {"leafy_grass": (0.5, 0.9, 0.36), "coast_sand_01": (1.1, 1.05, 0.92), "sandy_gravel": 0.85, "coast_land_rocks_01": (0.85, 0.85, 0.9)},   # heller, warmer Sand
 }.get(SET, {})
 # Schnee nur auf den Gipfeln (E51): ab dieser Höhe in Metern weiß, mit unregelmäßigem Rand
 SNOW_ABOVE_M = {"wind": 250.0}.get(SET)
