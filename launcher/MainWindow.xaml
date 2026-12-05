@@ -55,7 +55,7 @@
         <StackPanel DockPanel.Dock="Bottom">
           <TextBlock x:Name="ServerState" Text="Verbinde …" FontSize="12" Foreground="{StaticResource Leise}" TextWrapping="Wrap" />
           <TextBlock FontSize="12" Margin="0,4,0,0">
-            <Hyperlink x:Name="ServerLink" Click="ChangeServer_Click" Foreground="{StaticResource Gold}">Server ändern</Hyperlink>
+            <Hyperlink x:Name="ServerLink" Click="ChangeServer_Click" Foreground="{StaticResource Gold}">Server / Ordner ändern</Hyperlink>
             <Run Text="  ·  " Foreground="{StaticResource Leise}" />
             <Hyperlink Click="OpenFolder_Click" Foreground="{StaticResource Gold}">Spielordner</Hyperlink>
           </TextBlock>

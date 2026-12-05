@@ -31,7 +31,7 @@ if ($NurDaten) {
 } else {
   $ue  = Split-Path (Split-Path (Split-Path (& (Join-Path $PSScriptRoot '..\engine-finden.ps1'))))
   $uat = Join-Path $ue 'Engine\Build\BatchFiles\RunUAT.bat'
-  $maps = 'Falkenrast','Frostkamm','Glutkessel','Gruenschleier','HoheMark','KalteKammer','Zollfeste' |
+  $maps = 'Falkenrast','Frostkamm','Glutkessel','Gruenschleier','HoheMark','KalteKammer','Zollfeste','Gezeitenbucht' |
           ForEach-Object { "/Game/Portalis/Maps/$_" }
   # Packliste für Assets, die der Code per Pfad lädt (lässt kaputte Animationen aus)
   Write-Host 'Erneuere Packliste (dynamisch geladene Assets) …'
@@ -54,6 +54,13 @@ $daten = Join-Path $neu 'content-data'
 if (Test-Path $daten) { Remove-Item -Recurse -Force $daten }
 robocopy (Join-Path $root 'content-data') $daten /E /NFL /NDL /NJH /NJS /NP /XD launcher | Out-Null
 if ($LASTEXITCODE -ge 8) { throw "Kopieren von content-data fehlgeschlagen (robocopy $LASTEXITCODE)" }
+
+# Microsoft-C++-Laufzeit mitliefern: der Launcher installiert sie selbst, wenn sie fehlt oder zu alt ist (UE 5.8 braucht 14.50+)
+$ueRoot = Split-Path (Split-Path (Split-Path (& (Join-Path $PSScriptRoot '..\engine-finden.ps1'))))
+$redist = Join-Path $ueRoot 'Engine\Extras\Redist\en-us\vc_redist.x64.exe'
+if (-not (Test-Path $redist)) { throw "vc_redist.x64.exe nicht gefunden: $redist" }
+New-Item -ItemType Directory -Force (Join-Path $neu 'Voraussetzungen') | Out-Null
+Copy-Item $redist (Join-Path $neu 'Voraussetzungen\vc_redist.x64.exe') -Force
 
 # Fehlersuch-Dateien (.pdb, ~380 MB) brauchen Spieler nicht – nicht mit ausliefern
 Get-ChildItem $neu -Recurse -Filter *.pdb | Remove-Item -Force

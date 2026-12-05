@@ -19,6 +19,8 @@ namespace Portalis.Launcher
         [DataMember(Name = "installDir")] public string InstallDir;
         [DataMember(Name = "username")] public string Username;
         [DataMember(Name = "refresh")] public string RefreshProtected;
+        /// <summary>true, sobald der Spieler Server und Spielordner selbst bestätigt hat (Fenster beim ersten Start).</summary>
+        [DataMember(Name = "eingerichtet")] public bool Eingerichtet;
 
         static string Dir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Portalis");
         static string File => Path.Combine(Dir, "launcher.json");

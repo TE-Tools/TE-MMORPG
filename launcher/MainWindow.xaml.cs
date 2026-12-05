@@ -31,8 +31,15 @@ namespace Portalis.Launcher
             InitializeComponent();
             UserBox.Text = settings.Username ?? "";
             poll.Tick += async (s, e) => { if (updateCts == null) await CheckServer(); };
-            Loaded += async (s, e) => await Connect();
+            Loaded += async (s, e) =>
+            {
+                // Beim ersten Start wählt der Spieler selbst Server und Spielordner
+                if (!settings.Eingerichtet && !Einrichten(true)) { Close(); return; }
+                await Connect();
+            };
         }
+
+        class VoraussetzungFehlt : Exception { public VoraussetzungFehlt(string m) : base(m) { } }
 
         Updater MakeUpdater() => new Updater(api, settings.InstallDir);
 
@@ -192,6 +199,9 @@ namespace Portalis.Launcher
             try
             {
                 manifest = await updater.Run(progress, updateCts.Token);
+                // Microsoft-C++-Laufzeit prüfen und bei Bedarf selbst installieren
+                var fehler = await Voraussetzungen.SicherstellenAsync(settings.InstallDir, progress, updateCts.Token);
+                if (fehler != null) throw new VoraussetzungFehlt(fehler);
                 // Kurz vor dem Start eine frische Anmeldung holen (der Zugangsschlüssel gilt nur kurze Zeit)
                 await RefreshLogin(settings.RefreshToken ?? tokens.RefreshToken);
                 start = true;
@@ -202,6 +212,7 @@ namespace Portalis.Launcher
                 ProgressText.Text = ex.Message;
                 if (ex.Code == "token_ungueltig") { tokens = null; settings.RefreshToken = null; settings.Save(); ShowAccount(); }
             }
+            catch (VoraussetzungFehlt ex) { ProgressText.Text = ex.Message; MessageBox.Show(this, ex.Message, "Portalis", MessageBoxButton.OK, MessageBoxImage.Warning); }
             catch (IOException ex) { ProgressText.Text = "Datei-Fehler: " + ex.Message + " (Läuft das Spiel noch?)"; }
             catch (Exception ex) { ProgressText.Text = "Fehler: " + ex.Message; }
             finally
@@ -237,12 +248,98 @@ namespace Portalis.Launcher
 
         async void ChangeServer_Click(object sender, RoutedEventArgs e)
         {
-            var value = Ask("Server ändern", "Adresse des Portalis-Servers (z. B. 192.168.178.20:8080 oder meinserver.ddns.net:8080):", settings.Server);
-            if (string.IsNullOrWhiteSpace(value) || value.Trim() == settings.Server) return;
-            settings.Server = value.Trim();
-            settings.RefreshToken = null;   // Anmeldung gilt nur für den alten Server
-            settings.Save();
+            if (updateCts != null) return;   // nicht während des Ladens umstellen
+            var alterServer = settings.Server;
+            if (!Einrichten(false)) return;
+            if (settings.Server != alterServer) { settings.RefreshToken = null; settings.Save(); }   // Anmeldung gilt nur für den alten Server
             await Connect();
+        }
+
+        /// <summary>
+        /// Fenster „Einstellungen“: Server-Adresse und Spielordner wählt der Spieler selbst.
+        /// Gibt true zurück, wenn gespeichert wurde.
+        /// </summary>
+        bool Einrichten(bool ersterStart)
+        {
+            var leise = (System.Windows.Media.Brush)FindResource("Leise");
+            var serverBox = new TextBox { Text = settings.Server, Margin = new Thickness(0, 4, 0, 4) };
+            var ordnerBox = new TextBox { Text = settings.InstallDir, Margin = new Thickness(0, 4, 8, 4) };
+            var suchen = new Button { Content = "Durchsuchen …", Style = (Style)FindResource("Knopf"), Width = 130 };
+            var ok = new Button { Content = ersterStart ? "Weiter" : "Speichern", Style = (Style)FindResource("Knopf"), IsDefault = true, Width = 120 };
+            var abbrechen = new Button { Content = "Abbrechen", Style = (Style)FindResource("Knopf"), IsCancel = true, Width = 120, Margin = new Thickness(10, 0, 0, 0) };
+            var meldung = new TextBlock { Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0xE0, 0x7A, 0x5F)), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 6) };
+
+            var ordnerZeile = new DockPanel();
+            DockPanel.SetDock(suchen, Dock.Right);
+            ordnerZeile.Children.Add(suchen);
+            ordnerZeile.Children.Add(ordnerBox);
+            var knoepfe = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
+            knoepfe.Children.Add(ok);
+            knoepfe.Children.Add(abbrechen);
+
+            var panel = new StackPanel { Margin = new Thickness(18) };
+            if (ersterStart)
+                panel.Children.Add(new TextBlock { Text = "Willkommen! Bitte zuerst einstellen, mit welchem Server du spielst und wohin das Spiel kommt.", TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12) });
+            panel.Children.Add(new TextBlock { Text = "Server-Adresse (z. B. 192.168.178.20:8080 oder meinserver.ddns.net:8080)", TextWrapping = TextWrapping.Wrap });
+            panel.Children.Add(serverBox);
+            panel.Children.Add(new TextBlock { Text = "Spielordner (dorthin wird Portalis installiert, ca. 3 GB)", TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 10, 0, 0) });
+            panel.Children.Add(ordnerZeile);
+            panel.Children.Add(new TextBlock { Text = "Wechselst du den Ordner, wird das Spiel dort neu geladen. Der alte Ordner bleibt liegen (kannst du selbst löschen).", FontSize = 11, Foreground = leise, TextWrapping = TextWrapping.Wrap });
+            panel.Children.Add(meldung);
+            panel.Children.Add(knoepfe);
+
+            var w = new Window
+            {
+                Title = ersterStart ? "Portalis einrichten" : "Einstellungen", Content = panel, Width = 560, SizeToContent = SizeToContent.Height,
+                WindowStartupLocation = IsLoaded ? WindowStartupLocation.CenterOwner : WindowStartupLocation.CenterScreen,
+                ResizeMode = ResizeMode.NoResize, Background = (System.Windows.Media.Brush)FindResource("Flaeche"),
+            };
+            if (IsLoaded) w.Owner = this;
+
+            suchen.Click += (s, a) =>
+            {
+                using (var dlg = new System.Windows.Forms.FolderBrowserDialog
+                {
+                    Description = "Ordner für Portalis wählen",
+                    SelectedPath = Directory.Exists(ordnerBox.Text) ? ordnerBox.Text : "",
+                    ShowNewFolderButton = true,
+                })
+                {
+                    if (dlg.ShowDialog() == System.Windows.Forms.DialogResult.OK)
+                    {
+                        var pfad = dlg.SelectedPath;
+                        // In einen leeren oder fremden Ordner nicht direkt hineinkippen, sondern Unterordner „Portalis“ anlegen
+                        if (!Path.GetFileName(pfad.TrimEnd('\\')).StartsWith("Portalis", StringComparison.OrdinalIgnoreCase))
+                            pfad = Path.Combine(pfad, "Portalis");
+                        ordnerBox.Text = pfad;
+                    }
+                }
+            };
+            ok.Click += (s, a) =>
+            {
+                var server = serverBox.Text.Trim();
+                if (server.StartsWith("http://", StringComparison.OrdinalIgnoreCase)) server = server.Substring(7);
+                server = server.TrimEnd('/');
+                var ordner = ordnerBox.Text.Trim();
+                if (server.Length == 0) { meldung.Text = "Bitte eine Server-Adresse eingeben."; return; }
+                try
+                {
+                    if (!Path.IsPathRooted(ordner)) throw new IOException("Bitte einen vollständigen Ordner wählen (z. B. D:\\Spiele\\Portalis).");
+                    Directory.CreateDirectory(ordner);
+                    var probe = Path.Combine(ordner, ".schreibtest");
+                    File.WriteAllText(probe, "ok");
+                    File.Delete(probe);
+                }
+                catch (Exception ex) { meldung.Text = "In diesen Ordner kann nicht geschrieben werden: " + ex.Message; return; }
+                settings.Server = server;
+                settings.InstallDir = ordner;
+                settings.Eingerichtet = true;
+                settings.Save();
+                w.DialogResult = true;
+            };
+            serverBox.SelectAll();
+            serverBox.Focus();
+            return w.ShowDialog() == true;
         }
 
         void OpenFolder_Click(object sender, RoutedEventArgs e)
