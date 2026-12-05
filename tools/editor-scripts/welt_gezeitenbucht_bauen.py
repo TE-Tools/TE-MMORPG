@@ -21,6 +21,7 @@ GAME_MODE = "/Game/Blueprints/GM_Sandbox.GM_Sandbox_C"
 MAT = "/Game/Portalis/Materialien/"
 EB = "/Game/ElderboomVillage/Meshes/"
 SEED = 1505
+UNSICHTBAR = "__unsichtbar__"   # Kennung für unsichtbare Kollisions-Teile (Sperren an den Stegen)
 DECK = 2.2            # m – Oberkante aller Stege, Plattformen und des Hauptplatzes
 PLAZA = (0.0, -20.0)  # Hauptplatz (Riffplateau)
 RING_R = 62.0         # Ringsteg um den Hauptplatz
@@ -133,10 +134,13 @@ try:
     groups = {}
     count = {"teile": 0}
 
-    def part(mesh, mat, loc_m, rot=(0, 0, 0), scale=(1, 1, 1), label="Teil", collide=True):
-        small = max(abs(v) for v in scale) < 2.0
+    def part(mesh, mat, loc_m, rot=(0, 0, 0), scale=(1, 1, 1), label="Teil", collide=True, far=False):
+        small = max(abs(v) for v in scale) < 2.0 and not far   # far=True: Blickfang (Fahnen), nie ausblenden
         cull = (5000.0 if not collide else 9000.0) if small else 0.0
-        key = (mesh.get_path_name(), mat.get_path_name() if mat else "", collide, cull)
+        if mat == UNSICHTBAR:
+            key = (mesh.get_path_name(), UNSICHTBAR, True, 0.0)
+        else:
+            key = (mesh.get_path_name(), mat.get_path_name() if mat else "", collide, cull)
         groups.setdefault(key, []).append(unreal.Transform(unreal.Vector(loc_m[0] * 100, loc_m[1] * 100, loc_m[2] * 100),
                                                            unreal.Rotator(pitch=rot[0], yaw=rot[1], roll=rot[2]), unreal.Vector(*scale)))
         count["teile"] += 1
@@ -187,7 +191,7 @@ try:
             g = min(H(px, py), 0.0) - 0.6
             part(CYL, M["Treibholz"], (px, py, (g + top - 0.3) / 2), (rnd.uniform(-3, 3), 0, rnd.uniform(-3, 3)), (0.38, 0.38, top - 0.3 - g), f"{label}_Pfahl")
 
-    def walkway(p0, p1, width, label, posts=True, rails=True):
+    def walkway(p0, p1, width, label, posts=True, rails=True, gaps=(), gap_w=5.0):
         """Steg aus Treibholz auf Deckhöhe, mit Pfählen alle 6 m und Seilgeländer (ohne Kollision)."""
         z = DECK - 0.15
         beam((p0[0], p0[1], z), (p1[0], p1[1], z), width, 0.3, M["Treibholz"], f"{label}_Steg")
@@ -206,11 +210,29 @@ try:
                     part(CYL, M["Treibholz"], (px, py, (g + z) / 2), (0, 0, 0), (0.3, 0.3, z - g), f"{label}_Pfahl")
                 if rails:
                     part(CYL, M["Treibholz"], (px, py, DECK + 0.5), (0, 0, 0), (0.14, 0.14, 1.0), f"{label}_Pfosten", collide=False)
-        if rails:
-            for sd in (-1, 1):
-                q0 = (p0[0] + nx * sd * (width / 2 - 0.15), p0[1] + ny * sd * (width / 2 - 0.15), DECK + 0.95)
-                q1 = (p1[0] + nx * sd * (width / 2 - 0.15), p1[1] + ny * sd * (width / 2 - 0.15), DECK + 0.95)
+        ux_, uy_ = (p1[0] - p0[0]) / L, (p1[1] - p0[1]) / L
+        # Lücken für abzweigende Stege und Hauszugänge (Abstand entlang des Stegs, ± halbe Lückenbreite)
+        cuts = sorted(((gx - p0[0]) * ux_ + (gy - p0[1]) * uy_ for gx, gy in gaps))
+        spans, s = [], 0.0
+        for c in cuts:
+            if c - gap_w / 2 > s:
+                spans.append((s, min(c - gap_w / 2, L)))
+            s = max(s, c + gap_w / 2)
+        if s < L:
+            spans.append((s, L))
+        for sd in (-1, 1):
+            ox, oy = nx * sd * (width / 2 - 0.15), ny * sd * (width / 2 - 0.15)
+            if rails:
+                q0 = (p0[0] + ox, p0[1] + oy, DECK + 0.95)
+                q1 = (p1[0] + ox, p1[1] + oy, DECK + 0.95)
                 beam(q0, q1, 0.07, 0.07, M["Netz"], f"{label}_Seil", collide=False)
+            # Unsichtbare Wand am Rand (Thomas 05.12.: man lief durch die Stege) – 1,4 m hoch, damit niemand vom Steg fällt
+            for a_, b_ in spans:
+                if b_ - a_ < 0.3:
+                    continue
+                w0 = (p0[0] + ux_ * a_ + ox, p0[1] + uy_ * a_ + oy, DECK + 0.7)
+                w1 = (p0[0] + ux_ * b_ + ox, p0[1] + uy_ * b_ + oy, DECK + 0.7)
+                beam(w0, w1, 0.2, 1.4, UNSICHTBAR, f"{label}_Sperre")
 
     def lantern(x, y, z, label, glow="Korallenlicht"):
         part(CYL, M["Treibholz"], (x, y, z + 1.4), (0, 0, 0), (0.16, 0.16, 2.8), f"{label}_Laternenpfahl")
@@ -298,7 +320,11 @@ try:
         a = 15.0 + 60.0 * k   # nicht bei 90°: dort stünde ein Mast direkt hinter der Startkamera
         fx, fy = polar(26.5, a)
         part(CYL, M["Treibholz"], (fx, fy, DECK + 4.0), (0, 0, 0), (0.22, 0.22, 8.0), "Platz_Fahnenmast")
-        part(CUBE, M["Fahne_Tuerkis"], (fx + 0.9, fy, DECK + 7.0), (0, rnd.uniform(-20, 20), 0), (1.6, 0.04, 1.1), "Platz_Fahne", collide=False)
+        # Bunte Fahnen (Thomas 05.12.: „Flaggen etwas bunter“): je Mast eine andere Farbe, darunter ein Wimpel in Gegenfarbe
+        FLAG_COLS = ("Koralle", "Boot_Gelb", "Fahne_Tuerkis", "Boot_Blau", "Banner_Gold", "Gezeitenrune")
+        PENNANT_COLS = ("Boot_Gelb", "Koralle", "Boot_Gelb", "Koralle", "Fahne_Tuerkis", "Boot_Gelb")
+        part(CUBE, M[FLAG_COLS[k]], (fx + 0.9, fy, DECK + 7.0), (0, rnd.uniform(-20, 20), 0), (1.6, 0.06, 1.1), "Platz_Fahne", collide=False, far=True)
+        part(CONE, M[PENNANT_COLS[k]], (fx + 0.6, fy, DECK + 5.7), (-90, 0, 0), (0.5, 0.05, 1.2), "Platz_Wimpel", collide=False, far=True)
         lantern(*polar(24.0, a + 30.0), DECK, "Platz")
         if KB:
             for q in range(3):
@@ -316,13 +342,14 @@ try:
     # Ringsteg, Stege zum Platz, Pfahlhäuser
     # ---------------------------------------------------------------------------------
     n_ring = 40
-    for k in range(n_ring):
-        a0, a1 = 360.0 * k / n_ring, 360.0 * (k + 1) / n_ring
-        walkway(polar(RING_R, a0), polar(RING_R, a1), 3.2, "Ringsteg", posts=True, rails=(k % 2 == 0))
     # Speichen zum Platz: Norden (Brücke zum Strand), Osten, Westen, Hafen (−54°), Leuchtturm (−136°)
     SPOKES = (90.0, 0.0, 180.0, -54.0, -136.0)
+    RING_JOINTS = [polar(RING_R, a) for a in SPOKES + (15, 50, 135, 165, 260, 340) + (5, 32, 122, 150, 180, 200, 250, 278, 325)]
+    for k in range(n_ring):
+        a0, a1 = 360.0 * k / n_ring, 360.0 * (k + 1) / n_ring
+        walkway(polar(RING_R, a0), polar(RING_R, a1), 3.2, "Ringsteg", posts=True, rails=(k % 2 == 0), gaps=RING_JOINTS, gap_w=6.0)
     for a in SPOKES:
-        walkway(polar(29.0, a), polar(RING_R, a), 4.0, f"Speiche_{int(a)}")
+        walkway(polar(29.0, a), polar(RING_R, a), 4.0, f"Speiche_{int(a)}", gaps=[polar(RING_R, a)], gap_w=4.4)
     for k in range(8):
         lantern(*polar(RING_R + 1.9, 22.5 + 45 * k), DECK, "Ringsteg")
     for k in range(4):
@@ -357,7 +384,7 @@ try:
     # ---------------------------------------------------------------------------------
     # Brücke zum Strandviertel und Strandviertel (Markt, Gasthaus, Lehrer)
     # ---------------------------------------------------------------------------------
-    walkway((0.0, RING_R + PY), (0.0, 66.0), 4.0, "Nordbruecke")
+    walkway((0.0, RING_R + PY), (0.0, 66.0), 4.0, "Nordbruecke", gaps=[(0.0, RING_R + PY)], gap_w=4.4)
     # Tor am Strand: zwei Pfeiler aus Riffstein, Bogen, Schild „Maelis“
     for sd in (-1, 1):
         part(CYL, M["Riffstein"], (sd * 3.4, 64.0, H(sd * 3.4, 64.0) + 2.8), (0, 0, 0), (1.1, 1.1, 5.6), "Tor_Pfeiler")
@@ -480,9 +507,9 @@ try:
     # Hafen: Steg nach Südosten mit T-Kopf, Boote, Platz der Portalmagierin
     # ---------------------------------------------------------------------------------
     HA = -54.0
-    walkway(polar(RING_R, HA), polar(114.0, HA), 4.5, "Hafensteg")
+    walkway(polar(RING_R, HA), polar(114.0, HA), 4.5, "Hafensteg", gaps=[polar(RING_R, HA), polar(114.0, HA)], gap_w=6.0)
     hx0, hy0 = polar(114.0, HA)
-    walkway(polar(16.0, HA + 90, (hx0, hy0)), polar(16.0, HA - 90, (hx0, hy0)), 5.0, "Hafenkopf")
+    walkway(polar(16.0, HA + 90, (hx0, hy0)), polar(16.0, HA - 90, (hx0, hy0)), 5.0, "Hafenkopf", gaps=[(hx0, hy0)], gap_w=5.0)
     for k in range(4):
         d = 74.0 + k * 11.0
         for sd in (-1, 1):
@@ -527,7 +554,7 @@ try:
     d0 = 0.0
     while d0 < end_d - 0.5:   # Abschnitte zu 12 m, jeder mit eigenem Pfahljoch – sieht nach Brückenkette aus
         d1 = min(d0 + 12.0, end_d)
-        walkway((b0[0] + ux * d0, b0[1] + uy * d0), (b0[0] + ux * d1, b0[1] + uy * d1), 3.4, f"Leuchtturmbruecke{seg}", rails=True)
+        walkway((b0[0] + ux * d0, b0[1] + uy * d0), (b0[0] + ux * d1, b0[1] + uy * d1), 3.4, f"Leuchtturmbruecke{seg}", rails=True, gaps=[b0] if seg == 0 else ())
         seg += 1
         d0 = d1
     be = (b0[0] + ux * end_d, b0[1] + uy * end_d)
@@ -700,6 +727,15 @@ try:
                     n_mat += 1
     n_inst = 0
     for gi, ((mesh_path, mat_path, collide, cull), tfs) in enumerate(sorted(groups.items(), key=lambda kv: -len(kv[1]))):
+        if mat_path == UNSICHTBAR:
+            # Unsichtbare Sperren (Geländer der Stege): nur Kollision, im Spiel ausgeblendet
+            label = f"Gruppe{gi}_Unsichtbare_Sperre"
+            WB.spawn_instanced_parts(mesh_path, "", tfs, True, False, label, 0.0)
+            for a in actor_sub.get_all_level_actors():
+                if a.get_actor_label() == label:
+                    a.set_actor_hidden_in_game(True)
+            n_inst += len(tfs)
+            continue
         name = mesh_path.split(".")[-1] + ("_" + mat_path.split(".")[-1] if mat_path else "")
         WB.spawn_instanced_parts(mesh_path, mat_path, tfs, collide, collide and cull == 0.0, f"Gruppe{gi}_{name}", cull)
         n_inst += len(tfs)

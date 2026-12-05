@@ -219,7 +219,7 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 	{
 		// Magistra Elwine Sternhold (Orden der Sternwacht) öffnet Tore in alle drei anderen Welten – beim Ansprechen fragt sie, wohin
 		if (APortalisPortalNpc* Elwine = PortalNpc(Start + FVector(-150.f, -520.f, 0.f), 90.f,
-			LOCTEXT("Elwine", "Magistra Elwine Sternhold"), LOCTEXT("ElwineTitel", "Orden der Sternwacht"),
+			LOCTEXT("Elwine", "Magistra Elwine Sternhold"), LOCTEXT("ElwineTitel", "Portalwächterin der Sternwacht"),
 			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), false,
 			TEXT("Glutkessel"), LOCTEXT("Asharra", "Asharra"), TEXT("glutkessel"), FLinearColor(1.f, 0.42f, 0.08f)))
 		{
@@ -290,7 +290,7 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 	{
 		// Zahra Glutkreis, Kreismagierin – öffnet das Tor nach Falkenrast (Ezhari: Aschehaut mit Glut)
 		Network(PortalNpc(Start + FVector(420.f, -380.f, 0.f), 180.f,
-			LOCTEXT("Zahra", "Zahra Glutkreis"), LOCTEXT("ZahraTitel", "Kreismagierin am Lavablick"),
+			LOCTEXT("Zahra", "Zahra Glutkreis"), LOCTEXT("ZahraTitel", "Portalwächterin am Lavablick"),
 			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), true,
 			TEXT("Falkenrast"), LOCTEXT("Falkenrast", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.95f, 0.78f, 0.35f)), Map, nullptr);
 		// Zweiter Wächter an den Dampfquellen beim Lager der Fremden (P2-41)
@@ -370,7 +370,7 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 	{
 		// Ylva Frostkreis, Kreismagierin der Galerie (P2-14, PC 2) – öffnet das Tor nach Falkenrast; steht am Markt unter der Galerie
 		Network(PortalNpc(Start + FVector(3200.f, 1600.f, 0.f), 200.f,
-			LOCTEXT("Ylva", "Ylva Frostkreis"), LOCTEXT("YlvaTitel", "Kreismagierin der Galerie"),
+			LOCTEXT("Ylva", "Ylva Frostkreis"), LOCTEXT("YlvaTitel", "Portalwächterin der Galerie"),
 			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), false,
 			TEXT("Falkenrast"), LOCTEXT("FalkenrastF", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.55f, 0.82f, 1.f)), Map, nullptr);
 		// Zweiter Wächter an den Heißen Quellen beim Lager der Fremden (P2-41)
@@ -437,7 +437,7 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 		// Die Hohe Mark (Akt I, St. 10–14; PC 2 02.12.): Brückenmarkt des Bundes der Brücke, Meter wie in welt_hohemark_bauen.py
 		// Ysolde Farn, Kreismagierin des Bundes, an der Westseite der Brücke – Tore überall hin (Portalwächter-Netz)
 		Network(PortalNpc(FVector(-30.f, 9.f, 0.f) * 100.f, 0.f,
-			LOCTEXT("Ysolde", "Ysolde Farn"), LOCTEXT("YsoldeTitel", "Kreismagierin des Bundes"),
+			LOCTEXT("Ysolde", "Ysolde Farn"), LOCTEXT("YsoldeTitel", "Portalwächterin des Bundes"),
 			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), false,
 			TEXT("Falkenrast"), LOCTEXT("FalkenrastY", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.45f, 0.6f, 0.95f)), Map, nullptr);
 		{
@@ -522,7 +522,7 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 	{
 		// Lisan Blattkreis, Kreismagier der oberen Ebene (P2-15, PC 2) – öffnet das Tor nach Falkenrast; steht am Platz bei der Quelle
 		Network(PortalNpc(Start + FVector(1400.f, 1600.f, 0.f), 220.f,
-			LOCTEXT("Lisan", "Lisan Blattkreis"), LOCTEXT("LisanTitel", "Kreismagier der oberen Ebene"),
+			LOCTEXT("Lisan", "Lisan Blattkreis"), LOCTEXT("LisanTitel", "Portalwächter der oberen Ebene"),
 			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Twinblast.BP_Twinblast_C"), false,
 			TEXT("Falkenrast"), LOCTEXT("FalkenrastN", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.5f, 0.95f, 0.45f)), Map, nullptr);
 		// Zweite Wächterin auf der Händlerlichtung am Pass (P2-41)
@@ -642,7 +642,7 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 		// Lysara Gezeitenkreis, Kreismagierin am Ende des Hafenstegs – Tore überall hin (Portalwächter-Netz), zuerst nach Falkenrast
 		// Blick 105° statt 126° (Stegrichtung): wer durch ein Tor ankommt, steht 6,5 m vor und 2,5 m rechts von ihr – so mitten auf dem Steg
 		Network(PortalNpc(FVector(63.5f, -107.4f, 0.f) * 100.f, 105.f,
-			LOCTEXT("Lysara", "Lysara Gezeitenkreis"), LOCTEXT("LysaraTitel", "Kreismagierin von Maelis"),
+			LOCTEXT("Lysara", "Lysara Gezeitenkreis"), LOCTEXT("LysaraTitel", "Portalwächterin von Maelis"),
 			TEXT("/Game/Blueprints/RetargetedCharacters/BP_Echo.BP_Echo_C"), false,
 			TEXT("Falkenrast"), LOCTEXT("FalkenrastM", "Falkenrast"), TEXT("falkenrast"), FLinearColor(0.2f, 0.75f, 0.95f)), Map, nullptr);
 		{

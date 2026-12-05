@@ -2,7 +2,7 @@
   "id": "lisan-blattkreis",
   "contentVersion": 1,
   "name": "Lisan Blattkreis",
-  "title": "Kreismagier der oberen Ebene",
+  "title": "Portalwächter der oberen Ebene",
   "zone": "lethwyn",
   "roles": [
     "teleporter"
