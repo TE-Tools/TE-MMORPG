@@ -35,4 +35,14 @@ namespace PortalisOnline
 
 	/** Löscht auf dem Server und danach lokal. */
 	PORTALISGAME_API void Delete(FName Id, TFunction<void(const FText& Error)> Done);
+
+	/**
+	 * Mehrspieler (E69): mit dem aktiven Charakter ins Gebiet Map reisen. Online fragt das Spiel den Server nach dem
+	 * Zonenserver für diese Karte (POST /world/enter) und verbindet sich mit Einmal-Ticket. Läuft dort keiner (oder offline),
+	 * wird die Karte wie bisher allein geladen. Gibt false zurück, wenn offline (dann lädt der Aufrufer selbst).
+	 */
+	PORTALISGAME_API bool Travel(UWorld* World, const FString& Map);
+
+	/** Hinweis der letzten Reise (z. B. „Kein Server für dieses Gebiet – du spielst allein.“), leer wenn verbunden. Wird beim Abholen gelöscht. */
+	PORTALISGAME_API FText TakeTravelNote();
 }

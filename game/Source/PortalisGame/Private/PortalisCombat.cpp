@@ -3,6 +3,7 @@
 #include "PortalisCharacterSelect.h"
 #include "PortalisQuests.h"
 #include "PortalisLog.h"
+#include "PortalisOnline.h"
 #include "PortalisUnit.h"
 #include "PortalisMonster.h"
 #include "PortalisSettingsMenu.h"
@@ -284,6 +285,12 @@ void UPortalisCombatSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
 	Super::Initialize(Collection);
 	ApplyPlayerFigure();
+	// Mehrspieler (E69): lief für das Gebiet kein Zonenserver, sagen, dass man allein spielt
+	const FText TravelNote = PortalisOnline::TakeTravelNote();
+	if (!TravelNote.IsEmpty())
+	{
+		Banner(TravelNote);
+	}
 	LoadAbilities();
 	LoadBar();
 	LoadProgression();
@@ -341,6 +348,13 @@ void UPortalisCombatSubsystem::ApplyPlayerFigure()
 	// Figur des gewählten Charakters (Charakterauswahl); portalis.Figur kann sie je Charakter überschreiben
 	FString Name = PortalisCharacters::Active().Figure;
 	GConfig->GetString(*PortalisCharacters::Section(), TEXT("Figur"), Name, GGameUserSettingsIni);
+	// Immer eine bekleidete Gestalt (Thomas, 05.12.: Rüstung sehen): die nackten Grundpuppen Quinn/Manny/UE4/Ezhari → Echo bzw. Twinblast.
+	// Die Volkshaut kommt danach nur auf die nackte Haut (PortalisFireForm.cpp).
+	const int32 Index = FigureIndex(Name);
+	if (Index != 0 && Index != 1 && Index != 2)
+	{
+		Name = PortalisCharacters::Active().bFemale ? TEXT("Echo") : TEXT("Twinblast");
+	}
 	SetFigureCVar(FigureIndex(Name));
 	bFireForm = true;   // Volksgestalt für alle Völker (PortalisFireForm.cpp): Haut, Leuchten, Größe aus der Charaktererstellung
 	UE_LOG(LogPortalis, Display, TEXT("[Figur] %s (%d)"), *Name, FigureIndex(Name));

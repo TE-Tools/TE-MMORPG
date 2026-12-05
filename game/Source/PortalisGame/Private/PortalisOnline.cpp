@@ -11,6 +11,8 @@
 #include "Serialization/JsonWriter.h"
 #include "Misc/CommandLine.h"
 #include "HAL/PlatformMisc.h"
+#include "Kismet/GameplayStatics.h"
+#include "Engine/World.h"
 
 #define LOCTEXT_NAMESPACE "PortalisOnline"
 
@@ -215,6 +217,62 @@ namespace PortalisOnline
 			PortalisCharacters::Delete(Id);
 			Done(FText::GetEmpty());
 		});
+	}
+
+	static FText GTravelNote;
+	FText TakeTravelNote() { FText T = GTravelNote; GTravelNote = FText::GetEmpty(); return T; }
+
+	bool Travel(UWorld* World, const FString& Map)
+	{
+		if (!IsOnline() || !World)
+		{
+			return false;
+		}
+		const FPortalisCharacterDef& Char = PortalisCharacters::Active();
+		TSharedRef<FJsonObject> Obj = MakeShared<FJsonObject>();
+		Obj->SetStringField(TEXT("characterId"), Char.Id.ToString());
+		Obj->SetStringField(TEXT("zone"), Map.ToLower());
+		FString Json;
+		FJsonSerializer::Serialize(Obj, TJsonWriterFactory<>::Create(&Json));
+
+		const FPortalisLook Look = PortalisCharacters::GetLook(Char.Id);
+		const FString LookOptions = FString::Printf(TEXT("Haut=%d?Glut=%d?Staerke=%d"), Look.Skin, Look.Glow, Look.Strength);
+		TWeakObjectPtr<UWorld> WeakWorld(World);
+		Send(TEXT("POST"), TEXT("/world/enter"), Json, [WeakWorld, Map, LookOptions](int32 Status, TSharedPtr<FJsonObject> Body)
+		{
+			UWorld* W = WeakWorld.Get();
+			if (!W)
+			{
+				return;
+			}
+			FString Address, Ticket;
+			int32 Port = 0;
+			if (Status == 200 && Body.IsValid() && Body->TryGetStringField(TEXT("address"), Address) && Body->TryGetNumberField(TEXT("port"), Port)
+				&& Body->TryGetStringField(TEXT("ticket"), Ticket))
+			{
+				if (Address.IsEmpty() || Address == TEXT("*"))
+				{
+					// Zonenserver auf demselben Rechner wie der Portalis-Server: dessen Adresse ohne http:// und Port
+					Address = S().Server;
+					Address.RemoveFromStart(TEXT("http://"));
+					Address.RemoveFromStart(TEXT("https://"));
+					Address.Split(TEXT("/"), &Address, nullptr);
+					Address.Split(TEXT(":"), &Address, nullptr);
+				}
+				GTravelNote = FText::GetEmpty();
+				const FString Url = FString::Printf(TEXT("%s:%d"), *Address, Port);
+				UE_LOG(LogPortalis, Display, TEXT("[Online] Reise nach %s über Zonenserver %s"), *Map, *Url);
+				UGameplayStatics::OpenLevel(W, FName(*Url), true, TEXT("Ticket=") + Ticket + TEXT("?") + LookOptions);
+				return;
+			}
+			// Kein Zonenserver für das Gebiet (oder Anmeldung abgelaufen): allein spielen wie bisher
+			GTravelNote = Status == 503
+				? LOCTEXT("KeinZonenserver", "Für dieses Gebiet läuft gerade kein Server – du spielst allein.")
+				: FText::Format(LOCTEXT("ReiseFehler", "{0} Du spielst allein."), ErrorText(Status, Code(Body)));
+			UE_LOG(LogPortalis, Warning, TEXT("[Online] Reise nach %s ohne Zonenserver (%d): %s"), *Map, Status, *GTravelNote.ToString());
+			UGameplayStatics::OpenLevel(W, FName(*Map));
+		});
+		return true;
 	}
 }
 

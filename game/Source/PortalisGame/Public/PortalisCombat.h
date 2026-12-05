@@ -271,6 +271,7 @@ private:
 	// Volksgestalt für alle Völker (Thomas, 01.12.): Haut, Leuchtfarbe, Stärke, Größe aus der Charaktererstellung
 	UPROPERTY() TObjectPtr<class UMaterialInstanceDynamic> PeopleSkin;
 	UPROPERTY() TObjectPtr<class UNiagaraComponent> PeopleAura;   // NS_Portalis_<Element>_Aura (P2-33)
+	UPROPERTY() TObjectPtr<AActor> PlayerDress;   // bekleidete Gestalt der eigenen Figur (Thomas 05.12.: Rüstung sichtbar)
 	TWeakObjectPtr<class USkeletalMeshComponent> ScaledMesh;
 	double ReviveAt = 0.0;
 	FVector PlayerStart = FVector::ZeroVector;

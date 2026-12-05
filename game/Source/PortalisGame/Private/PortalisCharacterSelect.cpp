@@ -154,9 +154,20 @@ namespace
 	FAutoConsoleCommandWithWorldAndArgs CmdPlay(TEXT("portalis.Spielen"), TEXT("Test: Charakter wählen und starten (Kennung, z. B. mensch)"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
+			const FName Id(Args.Num() > 0 ? *Args[0] : TEXT("mensch"));
+			if (PortalisOnline::IsOnline() && !PortalisOnline::IsSynced())
+			{
+				// Online erst die Liste vom Server holen (Startbefehl -ExecCmds kommt vor dem Charaktermenü)
+				TWeakObjectPtr<UWorld> Weak(World);
+				PortalisOnline::Sync([Weak, Id](bool)
+				{
+					if (UPortalisCharacterSelectSubsystem* S = Menu(Weak.Get())) { S->Play(Id); }
+				});
+				return;
+			}
 			if (UPortalisCharacterSelectSubsystem* S = Menu(World))
 			{
-				S->Play(FName(Args.Num() > 0 ? *Args[0] : TEXT("mensch")));
+				S->Play(Id);
 			}
 		}));
 }
@@ -403,6 +414,12 @@ void UPortalisCharacterSelectSubsystem::Play(FName Id)
 	}
 	UE_LOG(LogPortalis, Display, TEXT("[Charaktermenü] spielen: %s → %s%s"), *Def->Name.ToString(), *Map, bRestorePending ? TEXT(" (letzter Ort)") : TEXT(" (Heimat)"));
 	Hide();
+	// Online (Launcher): über den Zonenserver mit den anderen Spielern (E69). Den Ort setzt dann der Server.
+	// Läuft für das Gebiet kein Server, lädt PortalisOnline::Travel die Karte wie bisher allein (dann gilt der letzte Ort).
+	if (PortalisOnline::Travel(GetWorld(), Map))
+	{
+		return;
+	}
 	// Immer neu laden: Figur, Fähigkeiten und Fortschritt gehören zum Charakter
 	UGameplayStatics::OpenLevel(GetWorld(), FName(*Map));
 }

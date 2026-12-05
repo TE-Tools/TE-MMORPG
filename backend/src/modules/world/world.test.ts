@@ -75,6 +75,15 @@ describe("Weltverwaltung", () => {
     expect((await srv("POST", "/tickets/redeem", { ticket: late.ticket, serverId: sid })).status).toBe(401);
   });
 
+  it("Wunschgebiet: der Client nennt die Karte, in die er will", async () => {
+    await srv("POST", "/servers", { zone: "glutkessel", address: "*", port: 7779, capacity: 50 });
+    const res = await player("POST", "/world/enter", { characterId: charId, zone: "glutkessel" });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ zone: "glutkessel", address: "*", port: 7779 });
+    expect((await player("POST", "/world/enter", { characterId: charId, zone: "Böse/Zone" })).status).toBe(400);
+    expect((await player("POST", "/world/enter", { characterId: charId, zone: "zollfeste" })).status).toBe(503);
+  });
+
   it("fremde Charaktere kann man nicht betreten", async () => {
     expect((await player("POST", "/world/enter", { characterId: "00000000-0000-4000-8000-000000000000" })).status).toBe(404);
   });

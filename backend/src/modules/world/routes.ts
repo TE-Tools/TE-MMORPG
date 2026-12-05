@@ -12,17 +12,22 @@ export function worldRoutes(auth: AuthService, db: Db, world: WorldRegistry): Ho
   r.use("*", requireAuth(auth));
 
   r.post("/enter", async (c) => {
-    const body = z.object({ characterId: z.uuid() }).safeParse(await c.req.json().catch(() => null));
+    // zone (optional): Gebiet, in das der Spieler will (Kartenname klein, z. B. „falkenrast“) – sonst sein gespeichertes Gebiet
+    const body = z
+      .object({ characterId: z.uuid(), zone: z.string().regex(/^[a-z0-9-]{1,64}$/).optional() })
+      .safeParse(await c.req.json().catch(() => null));
     if (!body.success) return c.json({ error: "ungueltige_eingabe" }, 400);
     const [ch] = await db.query<{ id: string; zone: string }>(
       "SELECT id, zone FROM characters WHERE id = $1 AND account_id = $2 AND deleted_at IS NULL",
       [body.data.characterId, c.get("accountId")],
     );
     if (!ch) return c.json({ error: "nicht_gefunden" }, 404);
-    const server = world.pick(ch.zone);
-    if (!server) return c.json({ error: "zone_nicht_verfuegbar", zone: ch.zone }, 503);
+    const zone = body.data.zone ?? ch.zone;
+    const server = world.pick(zone);
+    if (!server) return c.json({ error: "zone_nicht_verfuegbar", zone }, 503);
     const t = world.issueTicket(server, c.get("accountId"), ch.id);
-    return c.json({ zone: ch.zone, address: server.address, port: server.port, ticket: t.ticket, expiresIn: 60 });
+    // address „*“: der Zonenserver läuft auf demselben Rechner wie dieser Server – der Client nimmt dieselbe Adresse
+    return c.json({ zone, address: server.address, port: server.port, ticket: t.ticket, expiresIn: 60 });
   });
 
   return r;

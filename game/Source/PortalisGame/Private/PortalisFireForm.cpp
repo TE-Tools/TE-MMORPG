@@ -1,4 +1,4 @@
-// Volksgestalt der Spielfigur (docs/design/VOELKER-AUSSEHEN.md; Thomas, 01.12.: „Feuer-Menschen mehr wie Feuer, Wasser mehr Wasser“):
+﻿// Volksgestalt der Spielfigur (docs/design/VOELKER-AUSSEHEN.md; Thomas, 01.12.: „Feuer-Menschen mehr wie Feuer, Wasser mehr Wasser“):
 //  Ezhari  – Aschehaut mit Glutrissen, Flammen in den Händen, warmes Glutlicht
 //  Aeren   – blasse Wolkenhaut mit Windlinien, kühles Licht
 //  Velthari – Rindenhaut mit Leuchtadern, grünes Licht
@@ -9,6 +9,8 @@
 #include "PortalisCharacters.h"
 #include "PortalisCombat.h"
 #include "PortalisLog.h"
+#include "PortalisPlayerInfo.h"
+#include "Engine/World.h"
 
 #include "Components/PointLightComponent.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -84,6 +86,57 @@ void UPortalisCombatSubsystem::UpdateFireForm(APawn* Pawn)
 		}
 	}
 
+	// Bekleidete Gestalt (Thomas, 05.12.: „die Rüstung der Charaktere sehen, die an ist; Feuer dann nur an Händen und wo keine
+	// Rüstung ist“): Hat die Figur noch keine angehängte Gestalt, Echo/Twinblast/Kellan an die Grundpuppe hängen (wie bei den NPCs).
+	// Normalerweise hängt der Sandkasten-Charakter die Gestalt selbst an (Figurenwahl DDCvar.VisualOverride, nach einigen
+	// Sekunden). Nur wenn das ausbleibt (z. B. im Mehrspieler ohne Sandkasten-Spielmodus), hängen wir sie selbst an.
+	{
+		TArray<AActor*> Attached;
+		Pawn->GetAttachedActors(Attached);
+		bool bHasLook = false;
+		for (AActor* A : Attached)
+		{
+			TArray<USkeletalMeshComponent*> Parts;
+			A->GetComponents(Parts);
+			bHasLook |= A != PlayerDress && Parts.Num() > 0;
+		}
+		if (bHasLook && PlayerDress)
+		{
+			PlayerDress->Destroy();   // die eigene Gestalt des Sandkastens ist doch noch gekommen
+			PlayerDress = nullptr;
+		}
+		if (bHasLook || PlayerDress || FireFormChecks < 8)
+		{
+			bHasLook = true;   // nichts anhängen
+		}
+		USkeletalMeshComponent* Base = nullptr;
+		TArray<USkeletalMeshComponent*> Own;
+		Pawn->GetComponents(Own);
+		for (USkeletalMeshComponent* M : Own)
+		{
+			if (M->GetSkeletalMeshAsset() && (!Base || M->IsVisible()))
+			{
+				Base = M;
+			}
+		}
+		UClass* Cls = LoadClass<AActor>(nullptr, APortalisPlayerInfo::DressedLookClassFor(FigureName, Char.bFemale));
+		if (!bHasLook && Base && Cls)
+		{
+			FActorSpawnParameters P;
+			P.Owner = Pawn;
+			P.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+			PlayerDress = GetWorld()->SpawnActor<AActor>(Cls, Base->GetComponentTransform(), P);
+			if (PlayerDress)
+			{
+				Base->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+				Base->SetVisibility(false, false);
+				PlayerDress->AttachToComponent(Base, FAttachmentTransformRules::SnapToTargetIncludingScale);
+				PlayerDress->SetActorEnableCollision(false);
+				UE_LOG(LogPortalis, Display, TEXT("[Volksgestalt] bekleidete Gestalt %s für %s"), *Cls->GetName(), *Char.Name.ToString());
+			}
+		}
+	}
+
 	TArray<USkeletalMeshComponent*> Meshes;
 	CollectMeshes(Pawn, Meshes);
 	const bool bLogDetails = Meshes.Num() != FireFormLastCount;
@@ -95,9 +148,11 @@ void UPortalisCombatSubsystem::UpdateFireForm(APawn* Pawn)
 		{
 			continue;
 		}
-		for (int32 i = 0; PeopleSkin && i < M->GetNumMaterials(); ++i)
+		// Volkshaut nur auf nackte Haut der Gestalt; ohne angehängte Gestalt (nur Grundpuppe) wie früher überall
+		const bool bOnlySkin = M->GetOwner() != Pawn;
+		for (int32 i = 0; PeopleSkin && M->IsVisible() && i < M->GetNumMaterials(); ++i)
 		{
-			if (M->GetMaterial(i) != PeopleSkin)
+			if (M->GetMaterial(i) != PeopleSkin && (!bOnlySkin || APortalisPlayerInfo::IsSkinSlot(M, i)))
 			{
 				M->SetMaterial(i, PeopleSkin);
 			}
@@ -160,22 +215,14 @@ void UPortalisCombatSubsystem::UpdateFireForm(APawn* Pawn)
 			Comp->SetVariableLinearColor(TEXT("Farbe"), GlowCol);
 		}
 	};
-	if (Look.bEffects)
+	// Dauerflammen an den Händen sind vorerst aus (Thomas 05.12.: Element „nur Hände und wo keine Rüstung ist“). Die vorhandenen
+	// Effekte (NS_Fire_Small_Simple, NS_Portalis_<Element>_Hand) lassen sich nicht verkleinern und brannten als Säule bis über
+	// den Kopf. Hände, Arme und Gesicht zeigen das Element über die Volkshaut. Eigene kleine Handflamme: docs/design/IDEEN.md.
+	(void)Attach;
+	(void)LoadEffect;
+	if (Look.bEffects && false)
 	{
-		UNiagaraSystem* Hand = LoadEffect(TEXT("Hand"));
-		if (Hand)
-		{
-			Attach(FireHandL, Hand, TEXT("hand_l"), 1.f, true);
-			Attach(FireHandR, Hand, TEXT("hand_r"), 1.f, true);
-		}
-		else if (bFire)
-		{
-			// E53 (Vorbild „Bund der vier Elemente“): kleine, dauerhaft brennende Flammen – NS_Fire_Small_Simple (ElderboomVillage) läuft in einer Schleife
-			UNiagaraSystem* Flame = LoadObject<UNiagaraSystem>(nullptr, TEXT("/Game/ElderboomVillage/Particles/NS_Fire_Small_Simple.NS_Fire_Small_Simple"));
-			Attach(FireHandL, Flame, TEXT("hand_l"), 0.055f, true);
-			Attach(FireHandR, Flame, TEXT("hand_r"), 0.055f, true);
-		}
-		Attach(PeopleAura, LoadEffect(TEXT("Aura")), Visible->DoesSocketExist(TEXT("spine_03")) ? TEXT("spine_03") : TEXT("pelvis"), 1.f, true);
+		// Körper-Aura entfällt (Thomas 05.12.: Element „nur Hände und wo keine Rüstung ist“)
 	}
 
 	// Licht in der Brust (bei Menschen: das Amulett) in der gewählten Farbe

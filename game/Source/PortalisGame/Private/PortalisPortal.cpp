@@ -2,6 +2,7 @@
 #include "PortalisHUD.h"
 #include "PortalisQuestUi.h"
 #include "PortalisLog.h"
+#include "PortalisOnline.h"
 #include "PortalisUnit.h"
 
 #include "Animation/AnimSequenceBase.h"
@@ -283,6 +284,11 @@ void APortalisPortal::Travel(APawn* Pawn)
 	UE_LOG(LogPortalis, Display, TEXT("[Portal] Reise nach %s"), *Arrival);
 	GConfig->SetString(TravelSection, TEXT("Ankunft"), *Arrival, GGameUserSettingsIni);
 	GConfig->Flush(false, GGameUserSettingsIni);
+	// Online: zum Zonenserver des Zielgebiets (E69); sonst wie bisher allein
+	if (PortalisOnline::Travel(GetWorld(), Target.Map))
+	{
+		return;
+	}
 	UGameplayStatics::OpenLevel(this, FName(*Target.Map));
 }
 
