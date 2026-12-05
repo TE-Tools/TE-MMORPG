@@ -1,0 +1,420 @@
+{
+  "beschreibung": "Zusätzlicher Wald zur Spielzeit (Thomas 05.12.: dichter, auch in der Stadt). Gelesen von PortalisForest.cpp. Meter in Weltkoordinaten. arten: Modell, gewicht, skala [min,max], hoehe = zusätzlicher Höhenfaktor, neigung in Grad, kollision/schatten (Standard an). gebiete: mitte+radius (+innenRadius = Ring) oder rechteck [[x,y],[x,y]]; dichte = Bäume je Hektar oder anzahl; abstand = m zwischen neuen Bäumen; freiraum = m zu Häusern, Mauern, Bäumen der Karte; stadt: true = wenige Bäume mit großem Abstand; arten = nur diese Ids. ausschluss: Kreis, Rechteck oder linie+radius (Wege, Flüsse). sichtweite [start, ende] in cm. Abschalten: \"aktiv\": false oder portalis.Wald 0.",
+  "aktiv": true,
+  "seed": 1203,
+  "wasserHoehe": 4.5,
+  "minNormaleZ": 0.8,
+  "sichtweite": [
+    12000,
+    18000
+  ],
+  "schatten": true,
+  "arten": [
+    {
+      "id": "erle-wald-1",
+      "mesh": "/Game/ElderboomVillage/Meshes/SM_BlackAlder_Forest_01",
+      "gewicht": 1.2,
+      "skala": [
+        0.75,
+        1.35
+      ],
+      "hoehe": [
+        0.9,
+        1.15
+      ],
+      "neigung": 2
+    },
+    {
+      "id": "erle-wald-5",
+      "mesh": "/Game/ElderboomVillage/Meshes/SM_BlackAlder_Forest_05_PP",
+      "gewicht": 1.2,
+      "skala": [
+        0.7,
+        1.3
+      ],
+      "hoehe": [
+        0.95,
+        1.2
+      ],
+      "neigung": 2
+    },
+    {
+      "id": "erle-feld-2",
+      "mesh": "/Game/ElderboomVillage/Meshes/SM_BlackAlder_Field_02",
+      "gewicht": 0.8,
+      "skala": [
+        0.8,
+        1.4
+      ],
+      "hoehe": [
+        0.85,
+        1.05
+      ],
+      "neigung": 3
+    },
+    {
+      "id": "erle-feld-4",
+      "mesh": "/Game/ElderboomVillage/Meshes/SM_BlackAlder_Field_04",
+      "gewicht": 0.8,
+      "skala": [
+        0.75,
+        1.3
+      ],
+      "hoehe": [
+        0.9,
+        1.1
+      ],
+      "neigung": 3
+    },
+    {
+      "id": "erle-feld-4b",
+      "mesh": "/Game/ElderboomVillage/Meshes/SM_BlackAlder_Field_04_PP",
+      "gewicht": 0.8,
+      "skala": [
+        0.75,
+        1.3
+      ],
+      "hoehe": [
+        0.9,
+        1.1
+      ],
+      "neigung": 3
+    }
+  ],
+  "ausschluss": [
+    {
+      "name": "Weg",
+      "linie": [
+        [
+          -135,
+          0
+        ],
+        [
+          -300,
+          12
+        ],
+        [
+          -440,
+          0
+        ]
+      ],
+      "radius": 8
+    },
+    {
+      "name": "Weg",
+      "linie": [
+        [
+          90,
+          95
+        ],
+        [
+          200,
+          250
+        ],
+        [
+          262,
+          372
+        ]
+      ],
+      "radius": 8
+    },
+    {
+      "name": "Weg",
+      "linie": [
+        [
+          90,
+          -95
+        ],
+        [
+          300,
+          -300
+        ],
+        [
+          490,
+          -455
+        ]
+      ],
+      "radius": 8
+    },
+    {
+      "name": "Weg",
+      "linie": [
+        [
+          -95,
+          -95
+        ],
+        [
+          -250,
+          -350
+        ],
+        [
+          -375,
+          -555
+        ]
+      ],
+      "radius": 8
+    },
+    {
+      "name": "Weg",
+      "linie": [
+        [
+          135,
+          10
+        ],
+        [
+          400,
+          55
+        ],
+        [
+          560,
+          75
+        ],
+        [
+          700,
+          95
+        ],
+        [
+          800,
+          100
+        ],
+        [
+          1010,
+          100
+        ]
+      ],
+      "radius": 8
+    },
+    {
+      "name": "Weg",
+      "linie": [
+        [
+          -95,
+          95
+        ],
+        [
+          -300,
+          300
+        ],
+        [
+          -545,
+          548
+        ]
+      ],
+      "radius": 8
+    },
+    {
+      "name": "Weg",
+      "linie": [
+        [
+          262,
+          372
+        ],
+        [
+          370,
+          300
+        ],
+        [
+          440,
+          250
+        ]
+      ],
+      "radius": 8
+    },
+    {
+      "name": "Fluss oben",
+      "linie": [
+        [
+          300,
+          1030
+        ],
+        [
+          312,
+          860
+        ],
+        [
+          288,
+          700
+        ],
+        [
+          306,
+          540
+        ],
+        [
+          300,
+          403
+        ]
+      ],
+      "radius": 18
+    },
+    {
+      "name": "Fluss unten",
+      "linie": [
+        [
+          300,
+          399
+        ],
+        [
+          326,
+          330
+        ],
+        [
+          420,
+          200
+        ],
+        [
+          560,
+          40
+        ],
+        [
+          700,
+          -150
+        ],
+        [
+          820,
+          -380
+        ],
+        [
+          900,
+          -560
+        ],
+        [
+          990,
+          -720
+        ]
+      ],
+      "radius": 18
+    },
+    {
+      "name": "Quelle und Platz",
+      "mitte": [
+        0,
+        0
+      ],
+      "radius": 22
+    },
+    {
+      "name": "Spielplatz",
+      "mitte": [
+        9.2,
+        20.2
+      ],
+      "radius": 12
+    },
+    {
+      "name": "vor dem Gasthaus",
+      "mitte": [
+        0,
+        45
+      ],
+      "radius": 12
+    },
+    {
+      "name": "Lichtung der Blüten",
+      "mitte": [
+        -500,
+        0
+      ],
+      "radius": 85
+    },
+    {
+      "name": "Händlerlichtung",
+      "mitte": [
+        800,
+        100
+      ],
+      "radius": 60
+    },
+    {
+      "name": "Pilzhain",
+      "mitte": [
+        -400,
+        -600
+      ],
+      "radius": 75
+    },
+    {
+      "name": "Verwurzelte Pforte",
+      "mitte": [
+        -600,
+        600
+      ],
+      "radius": 50
+    },
+    {
+      "name": "Wasserfall",
+      "mitte": [
+        300,
+        401
+      ],
+      "radius": 50
+    },
+    {
+      "name": "Moor",
+      "mitte": [
+        550,
+        -500
+      ],
+      "radius": 150
+    },
+    {
+      "name": "Faela Wasserlied",
+      "mitte": [
+        285,
+        330
+      ],
+      "radius": 12
+    },
+    {
+      "name": "Sirwen Rankengang",
+      "mitte": [
+        470,
+        -440
+      ],
+      "radius": 12
+    }
+  ],
+  "gebiete": [
+    {
+      "name": "Stadt Lethwyn",
+      "mitte": [
+        0,
+        0
+      ],
+      "innenRadius": 25,
+      "radius": 110,
+      "stadt": true,
+      "dichte": 9,
+      "abstand": 12,
+      "freiraum": 4,
+      "arten": [
+        "erle-feld-2",
+        "erle-feld-4",
+        "erle-feld-4b"
+      ]
+    },
+    {
+      "name": "Stadtrand",
+      "mitte": [
+        0,
+        0
+      ],
+      "innenRadius": 110,
+      "radius": 180,
+      "dichte": 40,
+      "abstand": 5,
+      "freiraum": 1.5
+    },
+    {
+      "name": "Unterholz im Riesenwald",
+      "mitte": [
+        0,
+        0
+      ],
+      "innenRadius": 180,
+      "radius": 700,
+      "dichte": 20,
+      "abstand": 5,
+      "freiraum": 1.5
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+﻿{
+  "beschreibung": "Bildstimmung Glutkessel (E70): glühender Vulkankessel – kräftigeres Rot-Orange, mehr Kontrast, rauchiger roter Ferndunst statt blassem Sand. Abschalten: \"aktiv\": false oder portalis.Stil 0.",
+  "aktiv": true,
+  "nachbearbeitung": {
+    "saettigung": 1.2,
+    "kontrast": 1.14,
+    "weissabgleich": 6900,
+    "schattenAufhellen": 1.15,
+    "schattenSaettigung": 1.2,
+    "lichterDaempfen": 0.85,
+    "gesamtHelligkeit": 0.85,
+    "schattenBereich": 0.2,
+    "bloom": 0.35,
+    "vignette": 0.45
+  },
+  "sonne": 0.75,
+  "himmelslicht": 1.2,
+  "nebel": {
+    "dichte": 0.01,
+    "hoehenabfall": 0.15,
+    "farbe": [0.55, 0.22, 0.1],
+    "startEntfernung": 4000
+  }
+}

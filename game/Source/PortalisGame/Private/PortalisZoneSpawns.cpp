@@ -254,17 +254,35 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			Camp(TEXT("reh"), FVector2D(180.f, 120.f), 5, 3000.f);                 // Wiesen östlich, St. 1 (scheu)
 			Camp(TEXT("keiler"), FVector2D(330.f, -120.f), 5, 2500.f);             // Felder am Waldrand, St. 3
 			Camp(TEXT("graufichtenwolf"), FVector2D(-260.f, 380.f), 4, 2200.f);    // Wald im Nordwesten, St. 3
-			Camp(TEXT("schimmerwolf"), FVector2D(520.f, 150.f), 4, 2200.f);        // weiter draußen, St. 5
+			Camp(TEXT("schimmerwolf"), FVector2D(450.f, 130.f), 4, 2200.f);        // jenseits des Flusses, St. 5 (05.12.: näher, vorher 520/150)
 			Camp(TEXT("wegelagerer"), FVector2D(-430.f, -60.f), 4, 1800.f);        // Hohlweg im Westen, St. 5
 			Camp(TEXT("risskriecher"), FVector2D(620.f, -480.f), 4, 2000.f);       // Risse am Ruinenrand, St. 7
 			Camp(TEXT("rissranke"), FVector2D(180.f, 320.f), 5, 1500.f);           // Welke Lichtung, St. 4 („Was die Rehe meiden“, P2-43)
 			// Mehr Gegner (Thomas 01.12.: „dass es viele Gegner gibt“, P2-43): weitere Rudel und Banden
 			Camp(TEXT("graufichtenwolf"), FVector2D(-420.f, 180.f), 5, 2500.f);    // Westwald, St. 3
 			Camp(TEXT("keiler"), FVector2D(420.f, -260.f), 4, 2500.f);             // Feldrand Süd, St. 3
-			Camp(TEXT("graufichtenwolf"), FVector2D(-380.f, -260.f), 4, 1800.f);   // zweiter Hohlweg, St. 3 (vorher Wegelagerer: weniger Menschen-Gegner)
+			Camp(TEXT("graufichtenwolf"), FVector2D(-220.f, -150.f), 4, 1800.f);   // zweiter Hohlweg, St. 3 (05.12.: vorher -380/-260 = mitten im See)
 			Camp(TEXT("schimmerwolf"), FVector2D(560.f, -200.f), 4, 2200.f);       // vor den Ruinen, St. 5
 			Camp(TEXT("risskriecher"), FVector2D(560.f, -560.f), 3, 1500.f);       // Ruinen, St. 7
 			Camp(TEXT("kraehe"), FVector2D(250.f, 50.f), 4, 3000.f);               // Felder
+			// Dichter und näher (Thomas 05.12.: „viel mehr Monster in den Gegenden und nicht ganz so weitläufig“):
+			// zweiter Ring 150–300 m um das Dorf (Mitte ≈ 23/28, Rand ≈ 107 m), an Weg und Waldrand; nicht im Dorf,
+			// nicht an Kolbhof (300/-90), Fuhrhändler (200/60) und Außenposten (-316/324)
+			Camp(TEXT("jungwolf"), FVector2D(-110.f, 200.f), 4, 1500.f);           // Waldrand Nordwest, St. 1
+			Camp(TEXT("jungwolf"), FVector2D(-60.f, -160.f), 4, 1500.f);           // Wiesen im Süden, St. 1
+			Camp(TEXT("frischling"), FVector2D(150.f, -120.f), 4, 1500.f);         // Feldrand Südost, St. 1
+			Camp(TEXT("frischling"), FVector2D(120.f, 200.f), 2, 1200.f);          // Feldgehölz Nordost, St. 1
+			Camp(TEXT("jungfuchs"), FVector2D(120.f, 200.f), 2, 1200.f);           // St. 2
+			Camp(TEXT("jungfuchs"), FVector2D(-140.f, 110.f), 3, 1500.f);          // Wiesen im Westen, St. 2
+			Camp(TEXT("felsling"), FVector2D(-190.f, -40.f), 3, 1200.f);           // Steine am Westhang, St. 2
+			Camp(TEXT("kraehe"), FVector2D(-60.f, 170.f), 3, 2000.f);              // Felder nördlich des Dorfs
+			Camp(TEXT("reh"), FVector2D(-200.f, 250.f), 4, 2500.f);                // Lichtung vor dem Graufichtenwald (scheu)
+			Camp(TEXT("keiler"), FVector2D(200.f, -60.f), 4, 1800.f);              // Wiesen südlich des Wegs, diesseits des Flusses, St. 3
+			Camp(TEXT("graufichtenwolf"), FVector2D(-250.f, 40.f), 4, 2000.f);     // Westwald, St. 3
+			Camp(TEXT("graufichtenwolf"), FVector2D(60.f, 330.f), 4, 2000.f);      // Nordwald, St. 3
+			Camp(TEXT("rissranke"), FVector2D(100.f, 400.f), 4, 1500.f);           // nördlich der Welken Lichtung, St. 4
+			Camp(TEXT("schimmerwolf"), FVector2D(380.f, 40.f), 4, 1800.f);         // am Weg hinter dem Fluss, St. 5
+			Camp(TEXT("risskriecher"), FVector2D(450.f, -380.f), 3, 1500.f);       // Weg zu den Ruinen, St. 7
 		}
 	}
 	else if (Map.EndsWith(TEXT("Glutkessel")))
@@ -333,6 +351,18 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			Camp(TEXT("schlackenkriecher"), FVector2D(380.f, -430.f), 4, 1500.f);       // Obsidianbruch Rand, St. 3
 			Camp(TEXT("funkenhaeher"), FVector2D(-430.f, 320.f), 5, 2500.f);            // Obsidianhain Nord, St. 4
 			Camp(TEXT("rauchpirscher"), FVector2D(380.f, 540.f), 5, 2000.f);            // Ufer der Ahnen West, St. 6
+			// Dichter und näher (Thomas 05.12.): Lager 260–400 m vor der Stadt an Rampen und Straßen, mind. 100 m von Lavarinnen
+			Camp(TEXT("aschekaefer"), FVector2D(250.f, -120.f), 5, 2000.f);             // unter der Ostrampe, St. 1
+			Camp(TEXT("aschekaefer"), FVector2D(-120.f, -260.f), 5, 2000.f);            // neben der Südrampe, St. 1
+			Camp(TEXT("aschekaefer"), FVector2D(60.f, 260.f), 5, 2000.f);               // Ascheebene Nord, St. 1
+			Camp(TEXT("junger-glutling"), FVector2D(300.f, 80.f), 4, 1500.f);           // nördlich der Oststraße, St. 3
+			Camp(TEXT("junger-glutling"), FVector2D(120.f, -330.f), 4, 1500.f);         // Straße zum Obsidianbruch, St. 3
+			Camp(TEXT("junger-glutling"), FVector2D(560.f, -200.f), 4, 1500.f);         // Schlackenfelder Mitte, St. 3
+			Camp(TEXT("schlackenkriecher"), FVector2D(200.f, -470.f), 3, 1000.f);       // vor dem Obsidianbruch, St. 5
+			Camp(TEXT("funkenhaeher"), FVector2D(-300.f, -60.f), 5, 2000.f);            // Weg zum Obsidianhain, St. 4
+			Camp(TEXT("funkenhaeher"), FVector2D(-380.f, 120.f), 4, 2000.f);            // Rand des Obsidianhains, St. 4
+			Camp(TEXT("rauchpirscher"), FVector2D(180.f, 330.f), 4, 1500.f);            // Weg zum Ufer der Ahnen, St. 6
+			Camp(TEXT("rauchpirscher"), FVector2D(-150.f, 330.f), 4, 1500.f);           // vor der Westbrücke, St. 6
 		}
 	}
 	else if (Map.EndsWith(TEXT("Frostkamm")))
@@ -386,6 +416,19 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			Camp(TEXT("erschrockener-reifling"), FVector2D(-520.f, 200.f), 4, 1800.f);      // unter dem Eisfall, St. 4
 			Camp(TEXT("seeschatten"), FVector2D(380.f, 160.f), 3, 2500.f);                  // Seeufer Nord, St. 6
 			Camp(TEXT("spaltenwurm"), FVector2D(-120.f, 640.f), 3, 3000.f);                 // Spaltenfeld West, St. 7
+			// Dichter und näher (Thomas 05.12.): Lager 230–500 m vor Velmhir an den Wegen, nicht an Silja, Joren und Torvik
+			Camp(TEXT("schneehuhn"), FVector2D(40.f, -200.f), 5, 2000.f);                   // Weg zu den Moränen, St. 1
+			Camp(TEXT("schneehuhn"), FVector2D(100.f, -80.f), 4, 2000.f);                   // Wiesen südlich des Seewegs, St. 1
+			Camp(TEXT("kraehe"), FVector2D(60.f, 100.f), 3, 2000.f);                        // zwischen Seeweg und Bach
+			Camp(TEXT("rothirsch"), FVector2D(-30.f, -300.f), 2, 3000.f);                   // Wiesen am Moränenweg
+			Camp(TEXT("hirschkuh"), FVector2D(-60.f, -320.f), 4, 3000.f);
+			Camp(TEXT("schneewolf"), FVector2D(-200.f, -250.f), 4, 2000.f);                 // Weg zum Frostwald, St. 3
+			Camp(TEXT("schneewolf"), FVector2D(150.f, -380.f), 4, 2000.f);                  // Weg zu den Heißen Quellen, St. 3
+			Camp(TEXT("schneewolf"), FVector2D(-520.f, -280.f), 3, 1500.f);                 // Nordrand des Frostwalds, St. 3
+			Camp(TEXT("erschrockener-reifling"), FVector2D(-350.f, 160.f), 4, 1200.f);      // Weg zum Eisfall, St. 4
+			Camp(TEXT("erschrockener-reifling"), FVector2D(-100.f, 280.f), 4, 1500.f);      // Weg zur Gletscherzunge, St. 4
+			Camp(TEXT("seeschatten"), FVector2D(330.f, -120.f), 3, 1500.f);                 // Südufer des Sees, St. 6
+			Camp(TEXT("spaltenwurm"), FVector2D(60.f, 420.f), 3, 2500.f);                   // Gletscherzunge, St. 7
 		}
 	}
 	else if (Map.EndsWith(TEXT("HoheMark")))
@@ -433,6 +476,19 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			Camp(TEXT("hirschkuh"), FVector2D(-300.f, 300.f), 4, 4000.f);
 			Camp(TEXT("wildschwein"), FVector2D(400.f, 500.f), 4, 3000.f);
 			Camp(TEXT("kraehe"), FVector2D(-120.f, 60.f), 4, 3000.f);
+			// Dichter und näher (Thomas 05.12.): Lager 230–570 m vor dem Brückenmarkt an Straßen und Hainen
+			Camp(TEXT("schlickzange"), FVector2D(20.f, -300.f), 5, 1500.f);       // Ostufer südlich des Markts, St. 10
+			Camp(TEXT("rissbrut"), FVector2D(100.f, -380.f), 5, 2200.f);          // Weg zum Südwachturm, St. 11
+			Camp(TEXT("huegelluchs"), FVector2D(350.f, 250.f), 4, 3000.f);        // Hügel nördlich der Oststraße, St. 11
+			Camp(TEXT("huegelluchs"), FVector2D(-350.f, -200.f), 4, 3000.f);      // Hügel südlich der Weststraße
+			Camp(TEXT("huegelluchs"), FVector2D(150.f, 400.f), 4, 3000.f);        // Weg zum Nordwachturm
+			Camp(TEXT("wildschwein"), FVector2D(-300.f, 150.f), 4, 3000.f);       // Weg zur Ruine
+			Camp(TEXT("wildschwein"), FVector2D(250.f, -200.f), 4, 3000.f);       // zwischen Oststraße und Zollweg
+			Camp(TEXT("graubaer"), FVector2D(-380.f, 420.f), 3, 2500.f);          // Weg zur Falkenwehr, St. 13
+			Camp(TEXT("schmuggler"), FVector2D(430.f, -380.f), 4, 1600.f);        // Zollweg, St. 13
+			Camp(TEXT("kraehe"), FVector2D(200.f, 120.f), 3, 3000.f);
+			Camp(TEXT("rothirsch"), FVector2D(-250.f, -120.f), 2, 4000.f);        // Wild vor dem Westtor
+			Camp(TEXT("hirschkuh"), FVector2D(-220.f, -150.f), 3, 4000.f);
 		}
 	}
 	else if (Map.EndsWith(TEXT("Zollfeste")))
@@ -561,6 +617,19 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			Camp(TEXT("leuchtschnecke"), FVector2D(-300.f, -680.f), 5, 2500.f);            // Pilzhain Süd, St. 5
 			Camp(TEXT("erwachter-moorgeist"), FVector2D(640.f, -380.f), 4, 2500.f);        // Moor Nord, St. 6
 			Camp(TEXT("steinwurzel"), FVector2D(-520.f, 480.f), 3, 1800.f);                // vor der Pforte, St. 8
+			// Dichter und näher (Thomas 05.12.): Lager 200–550 m vor Lethwyn an den Wegen, nicht an Aelin, Faela und Sirwen
+			Camp(TEXT("rindenkaefer"), FVector2D(-200.f, 60.f), 5, 2500.f);                // Weg zur Lichtung, St. 1
+			Camp(TEXT("rindenkaefer"), FVector2D(200.f, -120.f), 5, 2500.f);               // zwischen Moorweg und Furtweg, St. 1
+			Camp(TEXT("rindenkaefer"), FVector2D(60.f, -230.f), 4, 2000.f);                // südlich der Stadt, St. 1
+			Camp(TEXT("kraehe"), FVector2D(-120.f, -200.f), 3, 2000.f);
+			Camp(TEXT("dornfuchs"), FVector2D(-250.f, -200.f), 4, 2000.f);                 // Weg zum Pilzhain, St. 3
+			Camp(TEXT("dornfuchs"), FVector2D(-220.f, 250.f), 3, 1800.f);                  // Weg zur Pforte, St. 3
+			Camp(TEXT("wildschwein"), FVector2D(350.f, -260.f), 4, 2500.f);                // Moorweg, St. 3
+			Camp(TEXT("wildschwein"), FVector2D(370.f, 110.f), 4, 2500.f);                 // Furtweg vor dem Fluss, St. 3
+			Camp(TEXT("welkling"), FVector2D(-330.f, -60.f), 4, 1800.f);                   // vor der Lichtung, St. 4
+			Camp(TEXT("welkling"), FVector2D(-250.f, 120.f), 3, 1800.f);                   // nördlich des Lichtungswegs, St. 4
+			Camp(TEXT("leuchtschnecke"), FVector2D(-300.f, -430.f), 5, 2500.f);            // vor dem Pilzhain, St. 5
+			Camp(TEXT("steinwurzel"), FVector2D(-380.f, 380.f), 3, 1800.f);                // Weg zur Pforte, St. 8
 		}
 	}
 

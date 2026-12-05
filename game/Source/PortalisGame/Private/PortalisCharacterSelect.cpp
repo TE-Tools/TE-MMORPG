@@ -18,6 +18,7 @@
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "ImageUtils.h"
+#include "InputCoreTypes.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "Misc/CommandLine.h"
@@ -341,6 +342,7 @@ void UPortalisCharacterSelectSubsystem::Hide()
 		}
 		Widget.Reset();
 		Page.Reset();
+		ListScroll.Reset();
 	}
 	if (bOpen)
 	{
@@ -467,45 +469,65 @@ TSharedRef<SWidget> UPortalisCharacterSelectSubsystem::BuildSelect()
 	}
 
 	// --- Liste links ---
+	// Ein Klick wählt den Charakter und zeigt rechts die Vorschau; Doppelklick (oder „Beitreten“ unten) startet das Spiel.
+	// Die Scrollposition bleibt beim Neuaufbau erhalten, damit die Liste bei einem Klick nicht nach oben springt.
+	const float OldScroll = ListScroll.IsValid() ? ListScroll->GetScrollOffset() : 0.f;
 	TSharedRef<SScrollBox> List = SNew(SScrollBox);
+	ListScroll = List;
+	TSharedPtr<SWidget> SelEntry;
 	for (const FPortalisCharacterDef& C : Chars)
 	{
 		const FName Id = C.Id;
 		const bool bSel = Sel && Sel->Id == Id;
-		List->AddSlot().Padding(0, 3)
-		[
-			SNew(SButton)
-			.ButtonStyle(FCoreStyle::Get(), "NoBorder")
-			.OnClicked_Lambda([Weak, Id]()
+		TSharedRef<SWidget> Entry =
+			SNew(SBorder)
+			.BorderImage(Box(bSel ? FLinearColor(0.42f, 0.30f, 0.13f, 0.95f) : FLinearColor(0.157f, 0.122f, 0.086f, 0.92f), 6.f, bSel ? Gold : C.Color * 0.6f, bSel ? 2.f : 1.f))
+			.Padding(FMargin(12, 8))
+			.ToolTipText(LOCTEXT("EintragTipp", "Klick: Vorschau  ·  Doppelklick: Beitreten"))
+			.OnMouseButtonDown_Lambda([Weak, Id](const FGeometry&, const FPointerEvent& E)
 			{
-				if (Weak.IsValid())
+				if (E.GetEffectingButton() != EKeys::LeftMouseButton) { return FReply::Unhandled(); }
+				// Einfacher Klick: nur auswählen und Vorschau zeigen – nicht starten
+				if (Weak.IsValid() && Weak->Selected != Id && !Weak->bBusy)
 				{
-					// zweiter Klick auf den schon gewählten Charakter = spielen
-					if (Weak->Selected == Id) { Weak->Play(Id); return FReply::Handled(); }
-					Weak->Selected = Id; Weak->bConfirmDelete = false; Weak->Rebuild();
+					Weak->Selected = Id;
+					Weak->bConfirmDelete = false;
+					Weak->Rebuild();
+				}
+				return FReply::Handled();
+			})
+			.OnMouseDoubleClick_Lambda([Weak, Id](const FGeometry&, const FPointerEvent& E)
+			{
+				if (E.GetEffectingButton() != EKeys::LeftMouseButton) { return FReply::Unhandled(); }
+				// Doppelklick: einloggen (Play bleibt der einzige Weg ins Spiel)
+				if (Weak.IsValid() && !Weak->bBusy && !Weak->bConfirmDelete)
+				{
+					Weak->Selected = Id;
+					Weak->Play(Id);
 				}
 				return FReply::Handled();
 			})
 			[
-				SNew(SBorder)
-				.BorderImage(Box(bSel ? FLinearColor(0.42f, 0.30f, 0.13f, 0.95f) : FLinearColor(0.157f, 0.122f, 0.086f, 0.92f), 6.f, bSel ? Gold : C.Color * 0.6f, bSel ? 2.f : 1.f))
-				.Padding(FMargin(12, 8))
+				SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 10, 0)
+				[ SNew(SBox).WidthOverride(6.f)[ SNew(SBorder).BorderImage(Box(C.Color, 3.f)) ] ]
+				+ SHorizontalBox::Slot().FillWidth(1.f)
 				[
-					SNew(SHorizontalBox)
-					+ SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 10, 0)
-					[ SNew(SBox).WidthOverride(6.f)[ SNew(SBorder).BorderImage(Box(C.Color, 3.f)) ] ]
-					+ SHorizontalBox::Slot().FillWidth(1.f)
-					[
-						SNew(SVerticalBox)
-						+ SVerticalBox::Slot().AutoHeight()[ Label(C.Name, 18, bSel ? Gold : TextCol) ]
-						+ SVerticalBox::Slot().AutoHeight()
-						[ Label(FText::Format(LOCTEXT("Zeile", "Stufe {0}  ·  {1}  ·  {2}"), FText::AsNumber(PortalisCharacters::LevelOf(Id)), C.ClassName, C.People), 11, C.Color, false) ]
-						+ SVerticalBox::Slot().AutoHeight()
-						[ Label(!C.bPlayable ? C.NotYet : (LastMap(C.Id).IsEmpty() ? C.Home : FText::Format(LOCTEXT("ZuletztIn", "Zuletzt in: {0}"), FText::FromString(LastMap(C.Id)))), 10, Dim, false) ]
-					]
+					SNew(SVerticalBox)
+					+ SVerticalBox::Slot().AutoHeight()[ Label(C.Name, 18, bSel ? Gold : TextCol) ]
+					+ SVerticalBox::Slot().AutoHeight()
+					[ Label(FText::Format(LOCTEXT("Zeile", "Stufe {0}  ·  {1}  ·  {2}"), FText::AsNumber(PortalisCharacters::LevelOf(Id)), C.ClassName, C.People), 11, C.Color, false) ]
+					+ SVerticalBox::Slot().AutoHeight()
+					[ Label(!C.bPlayable ? C.NotYet : (LastMap(C.Id).IsEmpty() ? C.Home : FText::Format(LOCTEXT("ZuletztIn", "Zuletzt in: {0}"), FText::FromString(LastMap(C.Id)))), 10, Dim, false) ]
 				]
-			]
-		];
+			];
+		if (bSel) { SelEntry = Entry; }
+		List->AddSlot().Padding(0, 3)[ Entry ];
+	}
+	List->SetScrollOffset(OldScroll);
+	if (SelEntry.IsValid())
+	{
+		List->ScrollDescendantIntoView(SelEntry, false);   // vorgewählter (zuletzt gespielter) Charakter sichtbar
 	}
 	const bool bRoom = Chars.Num() < PortalisCharacters::MaxCharacters;
 
@@ -561,24 +583,27 @@ TSharedRef<SWidget> UPortalisCharacterSelectSubsystem::BuildSelect()
 				]
 			]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 0)[ Label(Sel->Name, 32, Gold) ]
+			// Vorschau: Volk, Skillung (Beiname je Volk, E65) und Stufe
 			+ SVerticalBox::Slot().AutoHeight()
-			[ Label(FText::Format(LOCTEXT("KlasseVolk", "{0}  ·  {1}  ·  {2}  ·  Stufe {3}"), Sel->ClassName, Sel->Role, Sel->People, FText::AsNumber(PortalisCharacters::LevelOf(Id))), 15, Sel->Color) ]
+			[ Label(FText::Format(LOCTEXT("VolkSkillung", "{0}  ·  Skillung: {1} ({2})  ·  Stufe {3}"), Sel->People, PortalisCharacters::SpecName(Sel->PeopleId, Sel->ClassId), Sel->Role, FText::AsNumber(PortalisCharacters::LevelOf(Id))), 15, Sel->Color) ]
+			// Heimat und – falls schon gespielt – der letzte Ort
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 4, 0, 0)
-			[ Label(FText::Format(LOCTEXT("Heimat", "Heimat: {0}"), Sel->Home), 12, TextCol, false) ]
+			[
+				Label(LastMap(Id).IsEmpty()
+					? FText::Format(LOCTEXT("HeimatNeu", "Heimat: {0}  ·  noch nicht gespielt"), Sel->Home)
+					: FText::Format(LOCTEXT("HeimatZuletzt", "Heimat: {0}  ·  Zuletzt in: {1}"), Sel->Home, FText::FromString(LastMap(Id))),
+					12, TextCol, false)
+			]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)
 			[ Label(P ? P->Description : FText::GetEmpty(), 12, Dim, false) ]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 2, 0, 0)
 			[ Label(Cl ? Cl->Description : FText::GetEmpty(), 12, Dim, false) ]
-			+ SVerticalBox::Slot().AutoHeight().Padding(0, 16, 0, 0)
+			+ SVerticalBox::Slot().FillHeight(1.f)[ SNullWidget::NullWidget ]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)
 			[
 				SNew(SHorizontalBox)
-				+ SHorizontalBox::Slot().FillWidth(1.f)
-				[
-					SNew(SButton).IsEnabled(Sel->bPlayable).HAlign(HAlign_Center).ContentPadding(FMargin(10, 12))
-					.ButtonColorAndOpacity(FLinearColor(1.5f, 1.1f, 0.35f))
-					.OnClicked_Lambda([Weak, Id]() { if (Weak.IsValid()) { Weak->Play(Id); } return FReply::Handled(); })
-					[ Label(Sel->bPlayable ? LOCTEXT("Spielen", "Spielen") : Sel->NotYet, 18, FLinearColor::White) ]
-				]
+				+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center)
+				[ Label(Sel->bPlayable ? LOCTEXT("Hinweis", "Doppelklick auf den Charakter oder unten „Beitreten“ startet das Spiel.") : Sel->NotYet, 11, Dim, false) ]
 				+ SHorizontalBox::Slot().AutoWidth().Padding(12, 0, 0, 0)
 				[
 					SNew(SButton).HAlign(HAlign_Center).VAlign(VAlign_Center).ContentPadding(FMargin(16, 12))
@@ -658,6 +683,7 @@ TSharedRef<SWidget> UPortalisCharacterSelectSubsystem::BuildSelect()
 		}
 	}
 
+	const bool bCanEnter = Sel && Sel->bPlayable && !bConfirmDelete && !bBusy;
 	return SNew(SVerticalBox)
 		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 0, 0, 20)
 		[ SNew(STextBlock).Font(TitleFont(34)).ColorAndOpacity(Gold).Text(LOCTEXT("TitelAuswahl", "Charakterauswahl")) ]
@@ -673,6 +699,21 @@ TSharedRef<SWidget> UPortalisCharacterSelectSubsystem::BuildSelect()
 			[
 				SNew(SBorder).BorderImage(Box(PanelCol, 10.f, Gold, 1.5f)).Padding(14.f)
 				[ SNew(SBox).WidthOverride(700.f).HeightOverride(640.f)[ Right ] ]
+			]
+		]
+		// „Beitreten“ unten: startet den gewählten Charakter (gesperrt ohne Auswahl, bei „bald spielbar“ und während der Löschfrage)
+		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 16, 0, 0)
+		[
+			SNew(SBox).WidthOverride(380.f)
+			[
+				SNew(SButton).IsEnabled(bCanEnter).HAlign(HAlign_Center).ContentPadding(FMargin(10, 12))
+				.ButtonColorAndOpacity(FLinearColor(1.5f, 1.1f, 0.35f))
+				.OnClicked_Lambda([Weak]()
+				{
+					if (Weak.IsValid() && !Weak->bBusy && !Weak->Selected.IsNone()) { Weak->Play(Weak->Selected); }
+					return FReply::Handled();
+				})
+				[ SNew(STextBlock).Font(TitleFont(20)).ColorAndOpacity(FLinearColor::White).Text(Sel && !Sel->bPlayable ? Sel->NotYet : LOCTEXT("Beitreten", "Beitreten")) ]
 			]
 		];
 }

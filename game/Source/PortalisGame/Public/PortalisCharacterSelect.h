@@ -7,10 +7,12 @@
 
 class SWidget;
 class SBox;
+class SScrollBox;
 class UTexture2D;
 
 /**
  * Menü nach dem Login (Thomas, 01.12.): **Charakterauswahl** (eigene Charaktere, Spielen, Löschen mit Rückfrage)
+ * Auswahl (Thomas, 05.12.): ein Klick zeigt die Vorschau, Doppelklick oder „Beitreten“ unten startet das Spiel.
  * und **Charakter erstellen** (Volk, Klasse, Gestalt, Name). „Spielen“ lädt das Startgebiet des Charakters.
  * Erscheint beim Spielstart; nach Portalreisen und Kartenwechseln nicht noch einmal.
  * Konsole: portalis.Charakterwahl [erstellen], portalis.Spielen <id>. Aus bei -PortalisTour/-PortalisFilm/-PortalisOhneAuswahl.
@@ -55,6 +57,8 @@ private:
 	static bool bOpen;
 	TSharedPtr<SWidget> Widget;
 	TSharedPtr<SBox> Page;
+	/** Liste der Charaktere; die Scrollposition bleibt beim Neuaufbau (Auswahl per Klick) erhalten. */
+	TSharedPtr<SScrollBox> ListScroll;
 	EPage Current = EPage::Select;
 	FName Selected;
 	bool bConfirmDelete = false;
