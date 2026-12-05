@@ -1,0 +1,25 @@
+{
+  "beschreibung": "Bildstimmung Falkenrast (Thomas 05.12.: bunter, klarer, gemütlicher, sparsam). Abschalten: \"aktiv\": false oder im Spiel portalis.Stil 0.",
+  "aktiv": true,
+  "nachbearbeitung": {
+    "saettigung": 1.22,
+    "kontrast": 1.08,
+    "weissabgleich": 6700,
+    "schattenAufhellen": 1.5,
+    "schattenSaettigung": 1.1,
+    "lichterDaempfen": 0.85,
+    "lichterFarbton": [0.94, 1.0, 0.96],
+    "gesamtHelligkeit": 0.85,
+    "schattenBereich": 0.2,
+    "bloom": 0.2,
+    "vignette": 0.35
+  },
+  "sonne": 0.6,
+  "himmelslicht": 2.2,
+  "nebel": {
+    "dichte": 0.012,
+    "hoehenabfall": 0.2,
+    "farbe": [0.42, 0.55, 0.78],
+    "startEntfernung": 2500
+  }
+}

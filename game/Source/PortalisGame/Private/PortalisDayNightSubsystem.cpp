@@ -157,7 +157,7 @@ void UPortalisDayNightSubsystem::Apply()
 	// Licht zeigt von der Sonne zum Boden
 	Sun->SetActorRotation(FRotator(-Elevation, Azimuth + 180.f, 0.f));
 	const float DayFactor = FMath::Clamp((Elevation + 2.f) / 8.f, 0.f, 1.f); // weicher Übergang in der Dämmerung
-	Sun->GetLightComponent()->SetIntensity(SunIntensity * DayFactor);
+	Sun->GetLightComponent()->SetIntensity(SunIntensity * SunScale * DayFactor);
 	// Unsichtbare Lichter kosten keine Schattenberechnung
 	Sun->GetLightComponent()->SetVisibility(DayFactor > 0.f);
 

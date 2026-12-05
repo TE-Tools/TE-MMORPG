@@ -31,6 +31,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Portalis|Zeit")
 	float GetTimeOfDay() const { return TimeOfDay; }
 
+	/** Bildstimmung des Gebiets (PortalisStyle.cpp): Sonne weicher/härter, 1 = wie in der Karte. */
+	float SunScale = 1.f;
+
 	UFUNCTION(BlueprintCallable, Category = "Portalis|Zeit")
 	void SetTimeOfDay(float Hours);
 
