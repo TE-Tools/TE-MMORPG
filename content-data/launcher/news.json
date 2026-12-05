@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "id": "2026-12-05-patch",
+      "kind": "patch",
+      "title": "Patch: lebendigere Städte, Atemluft, Gezeitenbucht",
+      "date": "2026-12-05",
+      "text": "NPCs sehen jetzt verschieden aus (Kleidung, Haare, Größe), Bewohner haben eigene Namen. Alle Portal-NPCs heißen Portalwächter. Unter Wasser reicht die Luft 60 Sekunden, dann ertrinkt man langsam – achte auf den blauen Balken. In der Gezeitenbucht kann man nicht mehr durch die Geländer laufen, Möwen schwimmen auf dem Wasser, die Flaggen sind bunt und das Hafenschild steht auf einer Tafel. Hanne Grauhut in Falkenrast steht nicht mehr in der Wand. Neu im Launcher: der Reiter Website."
+    },
+    {
       "id": "2026-12-04-launcher",
       "kind": "news",
       "title": "Willkommen im Portalis-Launcher",
