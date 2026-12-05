@@ -1,4 +1,5 @@
 #include "PortalisHUD.h"
+#include "PortalisWater.h"
 #include "PortalisCharacters.h"
 #include "PortalisCombat.h"
 #include "PortalisInventory.h"
@@ -172,6 +173,11 @@ namespace
 	UPortalisCombatSubsystem* Combat(const TWeakObjectPtr<UPortalisHUDSubsystem>& Hud)
 	{
 		return Hud.IsValid() && Hud->GetWorld() ? Hud->GetWorld()->GetSubsystem<UPortalisCombatSubsystem>() : nullptr;
+	}
+
+	UPortalisWaterSubsystem* Water(const TWeakObjectPtr<UPortalisHUDSubsystem>& Hud)
+	{
+		return Hud.IsValid() && Hud->GetWorld() ? Hud->GetWorld()->GetSubsystem<UPortalisWaterSubsystem>() : nullptr;
 	}
 
 	FString Number(float V) { return FString::FromInt(FMath::RoundToInt(V)); }
@@ -1528,6 +1534,29 @@ void UPortalisHUDSubsystem::Build()
 				.Fraction_Lambda([Weak]() { UPortalisCombatSubsystem* C = Combat(Weak); return C ? FMath::Max(0.f, C->GetCastProgress()) : 0.f; })
 				.Color(FLinearColor(1.f, 0.5f, 0.1f))
 				.Text_Lambda([Weak]() { UPortalisCombatSubsystem* C = Combat(Weak); return C ? C->GetCastName().ToString() : FString(); })
+			]
+		]
+		// Atemluft unter Wasser (Thomas 05.12.): oben in der Mitte, nur solange die Luft nicht voll ist
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(0, 190, 0, 0)
+		[
+			SNew(SBorder)
+			.Visibility_Lambda([Weak]() { UPortalisWaterSubsystem* W = Water(Weak); return W && W->GetBreath() < 0.999f ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+			.BorderImage(Round(PanelFill, 6.f, PanelEdge, 1.5f))
+			.Padding(4.f)
+			[
+				SNew(SPortalisBar).Width(300.f).Height(18.f).FontSize(10)
+				.Fraction_Lambda([Weak]() { UPortalisWaterSubsystem* W = Water(Weak); return W ? W->GetBreath() : 1.f; })
+				.Color(FLinearColor(0.2f, 0.6f, 1.f))
+				.Text_Lambda([Weak]()
+				{
+					UPortalisWaterSubsystem* W = Water(Weak);
+					if (W && W->IsDrowning())
+					{
+						return LOCTEXT("Ertrinken", "Du ertrinkst! Schnell nach oben!").ToString();
+					}
+					const int32 Sec = W ? FMath::CeilToInt(W->GetBreath() * UPortalisWaterSubsystem::BreathSeconds) : 0;
+					return FText::Format(LOCTEXT("Atem", "Atem: {0} s"), FText::AsNumber(Sec)).ToString();
+				})
 			]
 		]
 		// Weltkarte (M)

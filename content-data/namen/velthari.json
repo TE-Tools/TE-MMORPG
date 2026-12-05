@@ -1,0 +1,6 @@
+{
+  "_hinweis": "Namen für namenlose Bewohner der Velthari (Waldvolk, Lethwyn). Weich klingende Vornamen, Familiennamen aus Wald und Licht.",
+  "maennlich": ["Aelric", "Belan", "Caeron", "Dairen", "Elrin", "Faelan", "Galis", "Ithren", "Lorin", "Maelor", "Nerion", "Orwen", "Phaelis", "Raelan", "Sylvan", "Taerin", "Varis", "Ylen", "Corwyn", "Ennis", "Halvin", "Miren", "Thalin", "Arvel", "Liras"],
+  "weiblich": ["Aeris", "Briala", "Celyn", "Daela", "Elowen", "Faelis", "Gwenna", "Ilsa", "Lethra", "Mira", "Nimue", "Orla", "Rhyna", "Saelis", "Talwen", "Vela", "Wynna", "Yselle", "Aluna", "Ceri", "Eira", "Lisanne", "Maela", "Sirra", "Tavi"],
+  "familien": ["Blattweber", "Moosgrund", "Tauglanz", "Rindenhain", "Lichtfarn", "Wurzelsang", "Silberast", "Eichenlied", "Schattenmoos", "Laubquell", "Dornhag", "Waldtau", "Grünspross", "Mondfarn", "Harzlicht", "Zweigsang", "Efeuhain", "Sonnenblatt", "Nebelfarn", "Kronenlied"]
+}

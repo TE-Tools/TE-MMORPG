@@ -21,6 +21,8 @@
 #include "Misc/Paths.h"
 #include "HAL/IConsoleManager.h"
 #include "UObject/ConstructorHelpers.h"
+#include "PortalisNpcLook.h"
+#include "PortalisWater.h"
 
 #define LOCTEXT_NAMESPACE "PortalisMonster"
 
@@ -700,6 +702,7 @@ void APortalisMonster::BeginPlay()
 		{
 			Look->AttachToComponent(Driver, FAttachmentTransformRules::SnapToTargetIncludingScale);
 			Look->SetActorEnableCollision(false);
+			VaryLook();
 		}
 		if (Look && Type->Weapon)
 		{
@@ -785,6 +788,56 @@ void APortalisMonster::BeginPlay()
 	}
 	DamageHandle = UPortalisUnitComponent::OnDamage.AddUObject(this, &APortalisMonster::OnDamage);
 	SetState(EState::Wait);
+	FVector Start = GetActorLocation();
+	FloatOnWater(Start);
+	if (!Start.Equals(GetActorLocation()))
+	{
+		SetActorLocation(Start, false);   // Möwe über Wasser gesetzt: gleich auf die Oberfläche
+	}
+}
+
+void APortalisMonster::FloatOnWater(FVector& Pos) const
+{
+	if (!Type || Type->Id != FName(TEXT("moewe")))
+	{
+		return;
+	}
+	const float Half = Capsule->GetScaledCapsuleHalfHeight();
+	float WaterZ = 0.f;
+	if (UPortalisWaterSubsystem::SurfaceAt(GetWorld(), Pos, WaterZ) && Pos.Z - Half < WaterZ)
+	{
+		Pos.Z = WaterZ + Half - 6.f;   // Bauch knapp im Wasser
+	}
+}
+
+void APortalisMonster::VaryLook()
+{
+	if (!Look || !Type)
+	{
+		return;
+	}
+	// Fest aus Art und Heimatplatz: gleiche Figur sieht bei jedem Start gleich aus, Nachbarn sehen verschieden aus
+	const FString TypeId = Type->Id.ToString();
+	const bool bChild = Type->Scale < 0.75f;
+	const FString Seed = FString::Printf(TEXT("%s_%d_%d"), *TypeId, FMath::RoundToInt(HomeLocation.X / 100.f), FMath::RoundToInt(HomeLocation.Y / 100.f));
+	const FPortalisNpcLookRoll Roll = PortalisNpcLook::Roll(Seed, bChild);
+	PortalisNpcLook::Apply(Look, Roll, true);
+	if (!Type->bFriendly)
+	{
+		return;
+	}
+	// Friedliche Bewohner: etwas verschieden groß und mit eigenem Namen; die Art („Bürgerin“) steht als Titel darunter
+	SetActorScale3D(FVector(Type->Scale * Roll.Height));
+	Unit->HeightCm = 185.f * Type->Scale * Roll.Height;
+	const bool bFemale = Type->LookClass && FString(Type->LookClass).Contains(TEXT("Echo"));
+	const FName People = (TypeId.StartsWith(TEXT("velthari")) || TypeId.StartsWith(TEXT("sand")) || TypeId.StartsWith(TEXT("waldbewohner"))) ? FName(TEXT("velthari"))
+		: TypeId.StartsWith(TEXT("nerai")) ? FName(TEXT("nerai")) : FName(TEXT("mensch"));
+	const FString Name = PortalisNpcLook::MakeName(People, bFemale, bChild, Seed);
+	if (!Name.IsEmpty())
+	{
+		Unit->Title = Type->Name;
+		Unit->DisplayName = FText::FromString(Name);
+	}
 }
 
 bool APortalisMonster::SetupAnimal()
@@ -1004,6 +1057,7 @@ bool APortalisMonster::MoveTowards(const FVector& Goal, float Speed, float Delta
 			Next.Z = Ground.Location.Z + Half + 2.f;
 		}
 	}
+	FloatOnWater(Next);
 	FHitResult Block;
 	SetActorLocation(Next, true, &Block);
 	if (Block.bBlockingHit && bHunting)

@@ -1,0 +1,6 @@
+{
+  "_hinweis": "Namen für namenlose Bewohner der Ezhari (Feuervolk, Asharra).",
+  "maennlich": ["Adran", "Barik", "Darun", "Emir", "Farrok", "Hakan", "Idris", "Jarek", "Kasim", "Malek", "Navid", "Omar", "Rashan", "Samir", "Tarik", "Varun", "Zafir", "Azim", "Kerim", "Selim"],
+  "weiblich": ["Aisha", "Badra", "Dalia", "Esra", "Farah", "Hana", "Inara", "Jala", "Kira", "Leyla", "Mina", "Nadira", "Rana", "Samira", "Tala", "Yara", "Zaria", "Amira", "Noor", "Suri"],
+  "familien": ["Glutstein", "Aschenhand", "Funkenlauf", "Lavaschritt", "Rauchfeder", "Brandmal", "Kohlenherz", "Sonnenschmied", "Flammenhof", "Zunderhut", "Rotglanz", "Feuerkamm", "Glimmspur", "Schlackenfeld", "Hitzeweber"]
+}

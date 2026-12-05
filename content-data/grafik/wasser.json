@@ -1,0 +1,8 @@
+{
+  "_hinweis": "Wasserflächen je Karte (Name der Karte wie in game/Content/Portalis/Maps). art \"meer\" = überall diese Höhe; sonst Kreis mit mitte [x, y] und radius in Metern. hoehe = Wasseroberfläche in Metern. Genutzt für Atemluft (60 s unter Wasser, dann Ertrinken) und für Möwen, die auf dem Wasser schwimmen (PortalisWater.cpp).",
+  "karten": {
+    "Gezeitenbucht": [
+      { "art": "meer", "hoehe": 0.0 }
+    ]
+  }
+}

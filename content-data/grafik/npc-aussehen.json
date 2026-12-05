@@ -1,0 +1,48 @@
+{
+  "_hinweis": "Abwechslung für NPCs (Thomas 05.12.: viele verschiedene NPC, verschiedenes Aussehen). Jede Figur würfelt aus ihrer Id fest eine Kleidungsfarbe, Haarfarbe, Hauttönung und Größe – sie sieht also immer gleich aus. Einzelne NPCs können das in content-data/npcs/<id>.json mit einem Block \"aussehen\" festlegen (gleiche Namen wie hier, Farben als [r,g,b] von 0 bis 1). Haare und Haut nur bei Menschen; andere Völker haben Element-Haare und Volks-Haut.",
+  "groesse": [0.93, 1.07],
+  "kinderGroesse": [0.9, 1.1],
+  "kleidung": [
+    [0.55, 0.47, 0.36],
+    [0.42, 0.28, 0.17],
+    [0.22, 0.34, 0.20],
+    [0.50, 0.16, 0.12],
+    [0.62, 0.46, 0.16],
+    [0.20, 0.25, 0.45],
+    [0.38, 0.38, 0.40],
+    [0.40, 0.18, 0.30],
+    [0.16, 0.38, 0.40],
+    [0.60, 0.30, 0.12],
+    [0.70, 0.66, 0.55],
+    [0.28, 0.20, 0.14],
+    [0.45, 0.50, 0.28],
+    [0.30, 0.14, 0.12]
+  ],
+  "hose": [
+    [0.25, 0.20, 0.15],
+    [0.32, 0.28, 0.22],
+    [0.18, 0.18, 0.20],
+    [0.40, 0.34, 0.25],
+    [0.22, 0.24, 0.18],
+    [0.20, 0.22, 0.30]
+  ],
+  "haare": [
+    [0.03, 0.025, 0.02],
+    [0.10, 0.06, 0.035],
+    [0.22, 0.13, 0.07],
+    [0.32, 0.17, 0.08],
+    [0.45, 0.18, 0.06],
+    [0.62, 0.46, 0.24],
+    [0.75, 0.62, 0.40],
+    [0.48, 0.44, 0.40],
+    [0.80, 0.78, 0.75]
+  ],
+  "haut": [
+    [1.0, 1.0, 1.0],
+    [1.05, 0.97, 0.92],
+    [0.92, 0.82, 0.72],
+    [0.78, 0.64, 0.52],
+    [0.60, 0.46, 0.36],
+    [0.45, 0.33, 0.25]
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "_hinweis": "Namen für namenlose Bewohner der Nerai (Wasservolk, Maelis).",
+  "maennlich": ["Aquil", "Coralin", "Doran", "Finnar", "Kaelo", "Marin", "Nereo", "Orrin", "Pelag", "Ronan", "Seavan", "Talon", "Undar", "Wello", "Kai", "Lior", "Maron", "Teo", "Varo", "Zeph"],
+  "weiblich": ["Amaya", "Brina", "Coral", "Delphine", "Ondra", "Lysa", "Maris", "Naia", "Perla", "Rhea", "Sali", "Thalassa", "Undine", "Wela", "Kaia", "Lumi", "Meri", "Nalu", "Tia", "Yara"],
+  "familien": ["Gezeitensang", "Muschelgrund", "Perlenfang", "Salzwind", "Riffwacht", "Tanggrün", "Wellenlauf", "Schaumkrone", "Tiefblau", "Strandläufer", "Ebbefeld", "Flutruf", "Korallenhain", "Brandungsstein", "Möwenruf"]
+}

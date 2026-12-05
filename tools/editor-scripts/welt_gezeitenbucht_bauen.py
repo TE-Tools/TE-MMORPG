@@ -177,7 +177,28 @@ try:
         tc.set_text(text)
         tc.set_editor_property("world_size", size)
         tc.set_editor_property("horizontal_alignment", unreal.HorizTextAligment.EHTA_CENTER)
+        tc.set_editor_property("vertical_alignment", unreal.VerticalTextAligment.EVRTA_TEXT_CENTER)
         tc.set_editor_property("text_render_color", unreal.Color(r=color[0], g=color[1], b=color[2], a=255))
+        # Holztafel mit zwei Pfosten hinter der Schrift (Thomas 05.12.: „Hafen steht nur in der Luft statt auf einem Schild“)
+        fx, fy = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+        sx, sy = -fy, fx   # quer zur Blickrichtung
+        w = max(1.2, len(text) * size * 0.62 / 100.0 + 0.5)
+        h = size * 1.7 / 100.0
+        bx, by, bz = loc_m[0] - fx * 0.07, loc_m[1] - fy * 0.07, loc_m[2]
+        part(CUBE, M["Treibholz"], (bx, by, bz), (0, yaw, 0), (0.1, w, h), "Schild_Tafel")
+        bottom = bz - h / 2
+        for s in (-1, 1):
+            px, py = bx + sx * s * (w / 2 - 0.12), by + sy * s * (w / 2 - 0.12)
+            low = -1.0   # bis in den Grund (auf Stegen verschwindet der Rest unter dem Deck)
+            part(CYL, M["Treibholz"], (px, py, (bottom + 0.3 + low) / 2), (0, 0, 0), (0.14, 0.14, bottom + 0.3 - low), "Schild_Pfosten")
+        # Rückseite ebenfalls beschriftet
+        t2 = spawn(unreal.TextRenderActor, ((bx - fx * 0.07) * 100, (by - fy * 0.07) * 100, bz * 100), yaw=yaw + 180.0, label="Schild_" + text[:20] + "_hinten")
+        tc2 = t2.text_render
+        tc2.set_text(text)
+        tc2.set_editor_property("world_size", size)
+        tc2.set_editor_property("horizontal_alignment", unreal.HorizTextAligment.EHTA_CENTER)
+        tc2.set_editor_property("vertical_alignment", unreal.VerticalTextAligment.EVRTA_TEXT_CENTER)
+        tc2.set_editor_property("text_render_color", unreal.Color(r=color[0], g=color[1], b=color[2], a=255))
 
     def spot(x, y, z, slot):
         """Platz für einen Bewohner (PortalisZoneSpawns.cpp stellt dort eine Nerai-Figur hin)."""
@@ -212,7 +233,9 @@ try:
                     part(CYL, M["Treibholz"], (px, py, DECK + 0.5), (0, 0, 0), (0.14, 0.14, 1.0), f"{label}_Pfosten", collide=False)
         ux_, uy_ = (p1[0] - p0[0]) / L, (p1[1] - p0[1]) / L
         # Lücken für abzweigende Stege und Hauszugänge (Abstand entlang des Stegs, ± halbe Lückenbreite)
-        cuts = sorted(((gx - p0[0]) * ux_ + (gy - p0[1]) * uy_ for gx, gy in gaps))
+        # nur Abzweige, die wirklich an diesem Steg liegen (seitlich höchstens Stegbreite + 3 m entfernt)
+        cuts = sorted(((gx - p0[0]) * ux_ + (gy - p0[1]) * uy_ for gx, gy in gaps
+                       if abs((gx - p0[0]) * nx + (gy - p0[1]) * ny) <= width + 3.0))
         spans, s = [], 0.0
         for c in cuts:
             if c - gap_w / 2 > s:
@@ -222,14 +245,15 @@ try:
             spans.append((s, L))
         for sd in (-1, 1):
             ox, oy = nx * sd * (width / 2 - 0.15), ny * sd * (width / 2 - 0.15)
-            if rails:
-                q0 = (p0[0] + ox, p0[1] + oy, DECK + 0.95)
-                q1 = (p1[0] + ox, p1[1] + oy, DECK + 0.95)
-                beam(q0, q1, 0.07, 0.07, M["Netz"], f"{label}_Seil", collide=False)
-            # Unsichtbare Wand am Rand (Thomas 05.12.: man lief durch die Stege) – 1,4 m hoch, damit niemand vom Steg fällt
+            # Unsichtbare Wand am Rand (Thomas 05.12.: man lief durch die Stege) – 1,4 m hoch, damit niemand vom Steg fällt.
+            # Seil und Wand nur zwischen den Abzweigen: an Lücken endet auch das sichtbare Seil.
             for a_, b_ in spans:
                 if b_ - a_ < 0.3:
                     continue
+                if rails:
+                    q0 = (p0[0] + ux_ * a_ + ox, p0[1] + uy_ * a_ + oy, DECK + 0.95)
+                    q1 = (p0[0] + ux_ * b_ + ox, p0[1] + uy_ * b_ + oy, DECK + 0.95)
+                    beam(q0, q1, 0.07, 0.07, M["Netz"], f"{label}_Seil", collide=False)
                 w0 = (p0[0] + ux_ * a_ + ox, p0[1] + uy_ * a_ + oy, DECK + 0.7)
                 w1 = (p0[0] + ux_ * b_ + ox, p0[1] + uy_ * b_ + oy, DECK + 0.7)
                 beam(w0, w1, 0.2, 1.4, UNSICHTBAR, f"{label}_Sperre")

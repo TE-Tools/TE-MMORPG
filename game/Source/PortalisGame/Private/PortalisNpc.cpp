@@ -2,6 +2,7 @@
 #include "PortalisElementHair.h"
 #include "PortalisHUD.h"
 #include "PortalisLog.h"
+#include "PortalisNpcLook.h"
 #include "PortalisUnit.h"
 #include "PortalisQuests.h"
 #include "PortalisQuestUi.h"
@@ -14,6 +15,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Engine/SkeletalMesh.h"
+#include "Engine/OverlapResult.h"
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
@@ -232,6 +234,37 @@ void APortalisNpc::BeginPlay()
 		{
 			Look->AttachToComponent(Driver, FAttachmentTransformRules::SnapToTargetIncludingScale);
 			Look->SetActorEnableCollision(false);
+			// Eigenes Aussehen je Figur (Kleidung, Haare, Haut, Größe), fest aus der Id; Block "aussehen" in der NPC-Datei hat Vorrang
+			TSharedPtr<FJsonObject> Over;
+			const TSharedPtr<FJsonObject>* Aus = nullptr;
+			if (const TSharedPtr<FJsonObject> Npc = ReadJson(FString::Printf(TEXT("npcs/%s.json"), *Id.ToString())); Npc && Npc->TryGetObjectField(TEXT("aussehen"), Aus))
+			{
+				Over = *Aus;
+			}
+			const FPortalisNpcLookRoll Roll = PortalisNpcLook::Roll(Id.ToString(), false, Over);
+			PortalisNpcLook::Apply(Look, Roll, Skin == EPortalisNpcSkin::Normal);
+			Driver->SetRelativeScale3D(FVector(Roll.Height));
+			Unit->HeightCm *= Roll.Height;
+		}
+	}
+	// Steckt die Figur in einem Haus oder einer Wand? (Thomas 05.12.: NPC stand im Haus, Quest nicht annehmbar) → Warnung im Protokoll
+	{
+		TArray<FOverlapResult> Overlaps;
+		FCollisionQueryParams Q(SCENE_QUERY_STAT(PortalisNpcInWall), false, this);
+		if (Look)
+		{
+			Q.AddIgnoredActor(Look);
+		}
+		static UClass* LandscapeClass = FindObject<UClass>(nullptr, TEXT("/Script/Landscape.LandscapeProxy"));
+		GetWorld()->OverlapMultiByChannel(Overlaps, GetActorLocation() + FVector(0, 0, 20.f), FQuat::Identity, ECC_WorldStatic, FCollisionShape::MakeCapsule(25.f, 60.f), Q);
+		for (const FOverlapResult& O : Overlaps)
+		{
+			const AActor* A = O.GetActor();
+			if (A && !(LandscapeClass && A->IsA(LandscapeClass)) && O.Component.IsValid() && O.Component->GetCollisionResponseToChannel(ECC_Pawn) == ECR_Block)
+			{
+				UE_LOG(LogPortalis, Warning, TEXT("[Figur] %s steckt in %s (%s) – Platz verschieben!"), *Id.ToString(), *A->GetName(), *O.Component->GetName());
+				break;
+			}
 		}
 	}
 	InteractHandle = UPortalisUnitComponent::OnInteract.AddUObject(this, &APortalisNpc::OnInteract);

@@ -240,7 +240,7 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			UWorld* W = GetWorld();
 			const FVector2D S(Start.X / 100.f, Start.Y / 100.f);   // Dorfmitte am Startpunkt
 			APortalisNpc::SpawnAt(W, TEXT("rudger-falk"), S + FVector2D(3.f, -7.f), 120.f, Twinblast, EPortalisNpcSkin::Normal);     // Wache am Platz
-			APortalisNpc::SpawnAt(W, TEXT("hanne-grauhut"), S + FVector2D(-5.f, -8.f), 70.f, Echo, EPortalisNpcSkin::Normal);        // vor dem Gasthaus
+			APortalisNpc::SpawnAt(W, TEXT("hanne-grauhut"), S + FVector2D(-4.5f, -5.3f), 70.f, Echo, EPortalisNpcSkin::Normal);      // vor dem Gasthaus (Thomas 05.12.: stand halb in der Hauswand, Quest nicht annehmbar)
 			APortalisNpc::SpawnAt(W, TEXT("fenna-lautwind"), S + FVector2D(-7.5f, -5.f), 30.f, Quinn, EPortalisNpcSkin::Normal);     // Spielfrau am Gasthaus
 			APortalisNpc::SpawnAt(W, TEXT("mira-holler"), S + FVector2D(5.5f, -10.f), 150.f, Quinn, EPortalisNpcSkin::Normal);          // Kräuterstand am Markt
 			APortalisNpc::SpawnAt(W, TEXT("merten-kolb"), FVector2D(300.f, -90.f), 120.f, Kellan, EPortalisNpcSkin::Normal);          // Kolbhof am Waldrand (Keiler)
@@ -659,8 +659,8 @@ void UPortalisZoneSpawnSubsystem::Spawn(const FVector& Start)
 			APortalisNpc::SpawnAt(W, TEXT("ondra-korallgrund"), FVector2D(296.f, 160.f), 200.f, Echo, Nerai);                // Schilfhütte im Delta
 			// Gasthaus, Händler, Lehrer, Wachen im Strandviertel
 			APortalisNpc::SpawnAt(W, TEXT("perla-muschelglanz"), FVector2D(-22.5f, 88.f), 0.f, Echo, Nerai);                 // vor dem Gasthaus „Zur Muschelschale“
-			APortalisNpc::SpawnAt(W, TEXT("coralie-perlmutt"), FVector2D(38.f, 86.1f), 190.f, Echo, Nerai);                  // Marktstand
-			APortalisNpc::SpawnAt(W, TEXT("kai-gischtfeder"), FVector2D(21.3f, 95.2f), -67.f, Twinblast, Nerai);             // Fischstand
+			APortalisNpc::SpawnAt(W, TEXT("coralie-perlmutt"), FVector2D(38.8f, 86.2f), 190.f, Echo, Nerai);                  // Marktstand
+			APortalisNpc::SpawnAt(W, TEXT("kai-gischtfeder"), FVector2D(20.9f, 96.0f), -67.f, Twinblast, Nerai);             // Fischstand
 			APortalisNpc::SpawnAt(W, TEXT("thaleon-gezeitensang"), FVector2D(-40.f, 100.5f), -90.f, Kellan, Nerai);          // Lehrer Gezeitenwächter (Tank)
 			APortalisNpc::SpawnAt(W, TEXT("maren-wellenbrecher"), FVector2D(-14.f, 100.5f), -90.f, Echo, Nerai);             // Lehrerin Wellenklinge (Nahkampf)
 			APortalisNpc::SpawnAt(W, TEXT("nerys-tiefenblau"), FVector2D(14.f, 100.5f), -90.f, Echo, Nerai);                 // Lehrerin Flutrufer (Fernkampf)

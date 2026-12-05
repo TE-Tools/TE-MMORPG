@@ -24,5 +24,13 @@
   <ItemGroup>
     <!-- Nur zum Bauen (Verweise auf .NET Framework 4.8), wird nicht mitgeliefert. -->
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <!-- Website-Reiter (Thomas 05.12.): Edge-WebView2. Die DLLs stecken in der .exe (WebView2Host.cs), damit es eine Datei bleibt. -->
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" GeneratePathProperty="true" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="$(PkgMicrosoft_Web_WebView2)\lib\net462\Microsoft.Web.WebView2.Core.dll" LogicalName="wv2.Microsoft.Web.WebView2.Core.dll" />
+    <EmbeddedResource Include="$(PkgMicrosoft_Web_WebView2)\lib\net462\Microsoft.Web.WebView2.Wpf.dll" LogicalName="wv2.Microsoft.Web.WebView2.Wpf.dll" />
+    <EmbeddedResource Include="$(PkgMicrosoft_Web_WebView2)\runtimes\win-x64\native\WebView2Loader.dll" LogicalName="wv2.x64.WebView2Loader.dll" />
+    <EmbeddedResource Include="$(PkgMicrosoft_Web_WebView2)\runtimes\win-x86\native\WebView2Loader.dll" LogicalName="wv2.x86.WebView2Loader.dll" />
   </ItemGroup>
 </Project>

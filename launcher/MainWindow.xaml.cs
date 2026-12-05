@@ -30,6 +30,10 @@ namespace Portalis.Launcher
         {
             InitializeComponent();
             UserBox.Text = settings.Username ?? "";
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "--website") > 0)
+            {
+                Loaded += (s, e) => TabWeb_Click(null, null);   // Test/Verknüpfung: gleich mit der Website starten
+            }
             poll.Tick += async (s, e) => { if (updateCts == null) await CheckServer(); };
             Loaded += async (s, e) =>
             {
@@ -346,6 +350,46 @@ namespace Portalis.Launcher
         {
             Directory.CreateDirectory(settings.InstallDir);
             Process.Start("explorer.exe", settings.InstallDir);
+        }
+
+        // Website-Reiter (Thomas 05.12.: „im Launcher auch die Website unterbringen als Seite“)
+        const string WebsiteUrl = "https://te-tools.github.io/TE-MMORPG/";
+        bool webStarted;
+
+        void SelectTab(bool web)
+        {
+            NewsPanel.Visibility = web ? Visibility.Collapsed : Visibility.Visible;
+            WebPanel.Visibility = web ? Visibility.Visible : Visibility.Collapsed;
+            TabNews.Foreground = (System.Windows.Media.Brush)FindResource(web ? "Leise" : "Gold");
+            TabWeb.Foreground = (System.Windows.Media.Brush)FindResource(web ? "Gold" : "Leise");
+        }
+
+        void TabNews_Click(object sender, MouseButtonEventArgs e) => SelectTab(false);
+
+        async void TabWeb_Click(object sender, MouseButtonEventArgs e)
+        {
+            SelectTab(true);
+            if (webStarted)
+            {
+                return;
+            }
+            webStarted = true;
+            try
+            {
+                await WebView2Host.ShowAsync(WebHost, WebsiteUrl);
+                WebFallback.Visibility = Visibility.Collapsed;
+            }
+            catch (Exception ex)
+            {
+                WebFallbackText.Text = "Die Website kann hier nicht angezeigt werden (Microsoft Edge WebView2 fehlt auf diesem PC). "
+                    + "Du kannst sie im normalen Browser öffnen.";
+                Debug.WriteLine(ex);
+            }
+        }
+
+        void OpenWebsite_Click(object sender, RoutedEventArgs e)
+        {
+            try { Process.Start(new ProcessStartInfo(WebsiteUrl) { UseShellExecute = true }); } catch { }
         }
 
         string Ask(string title, string question, string value)

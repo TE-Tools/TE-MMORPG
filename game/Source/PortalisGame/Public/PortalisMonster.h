@@ -105,6 +105,10 @@ private:
 	APawn* GetPlayerPawn() const;
 	void Respawn();
 	bool SetupAnimal();
+	/** Menschengestalt: eigene Farben (Kleidung, Haare, Haut); friedliche Bewohner zusätzlich Größe und eigener Name (PortalisNpcLook). */
+	void VaryLook();
+	/** Schwimmende Tiere (Möwe): über Wasser auf die Oberfläche heben statt über den Grund laufen (PortalisWater). */
+	void FloatOnWater(FVector& Pos) const;
 
 	// Wesen aus Teilen (E67, PortalisMonsterParts.cpp): Teile an der Kapsel, Bewegung per Code (Gehen, Schlag, Treffer, Zerfallen)
 	enum class EPart : uint8 { Body, Head, Leg, Arm, Orbit, Core, Claw, Stem, Leaf, Shell, Feeler };

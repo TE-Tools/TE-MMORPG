@@ -1,0 +1,6 @@
+{
+  "_hinweis": "Namen für namenlose Bewohner (Bürger, Kinder …) der Menschen aus Aldren. Jede Figur bekommt fest einen Vornamen und Familiennamen.",
+  "maennlich": ["Anselm", "Bertold", "Konrad", "Dietmar", "Egon", "Falko", "Gernot", "Hartwig", "Ingo", "Jost", "Kuno", "Lothar", "Matthis", "Nikolaus", "Otmar", "Rupert", "Severin", "Till", "Ulrich", "Volker", "Wendel", "Alwin", "Bodo", "Friedel", "Hannes", "Jorin", "Lenz", "Mattes", "Ruben", "Wilm"],
+  "weiblich": ["Adele", "Berta", "Clara", "Dora", "Elsbeth", "Frieda", "Gerlinde", "Hedwig", "Irma", "Jutta", "Klara", "Lene", "Margit", "Nele", "Ottilie", "Petra", "Resi", "Selma", "Thea", "Ute", "Wanda", "Agnes", "Bente", "Gesa", "Hilde", "Imke", "Mareike", "Rieke", "Swantje", "Wiebke"],
+  "familien": ["Ackermann", "Brunner", "Eichel", "Fassbinder", "Graumann", "Hollerbach", "Kessler", "Lindner", "Mahler", "Nussbaum", "Ofterding", "Pfeiffer", "Rautenberg", "Sattler", "Tannhof", "Uhlig", "Vogt", "Weidner", "Zimmerer", "Bachmann", "Dornbusch", "Feldhaus", "Hagedorn", "Kornblum", "Mühlbach", "Rothenstein", "Steinhauer", "Wiesner", "Brückner", "Haberland"]
+}

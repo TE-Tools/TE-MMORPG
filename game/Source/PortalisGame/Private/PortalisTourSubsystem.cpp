@@ -94,6 +94,7 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		{TEXT("28_tor_frostkamm"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},
 		{TEXT("38_sturz"), FVector::ZeroVector, FRotator::ZeroRotator, false, 10.0f},   // Fallschaden (P2-31, PC 2)
 		{TEXT("37_dorfbewohner"), FVector(500, 300, 350), FRotator(-14, -115, 0), false, 10.0f},   // neue Figuren am Platz (PC 2)
+		{TEXT("37b_figuren_nah"), FVector(-150, -250, 40), FRotator(-6, -98, 0), false, 10.0f},   // Aussehen der NPCs aus der Nähe (Farben, Größe)
 		{TEXT("36_hieb_a"), FVector(40, 260, 110), FRotator::ZeroRotator, true, 10.0f},   // Schwerthieb von der Seite (PC 2)
 		{TEXT("36_hieb_b"), FVector(40, 260, 110), FRotator::ZeroRotator, true, 10.0f},
 		{TEXT("36_hieb_c"), FVector(40, 260, 110), FRotator::ZeroRotator, true, 10.0f},
@@ -551,6 +552,32 @@ bool UPortalisTourSubsystem::Tick(float DeltaSeconds)
 			{
 				Anchor = Pawn->GetActorLocation();
 				Report(FString::Printf(TEXT("Spieler bei %s, Figur %s"), *Anchor.ToCompactString(), *Pawn->GetClass()->GetName()));
+				// Wegetest (-PortalisWegeTest=<Datei>): je Zeile „Name;x0;y0;x1;y1;z“ in Metern. Eine Figur in Spielergröße wird
+				// die Strecke entlang geschoben; Ergebnis FREI oder SPERRT im Protokoll (prüft z. B. Lücken in Steg-Sperren).
+				FString TestFile;
+				if (FParse::Value(FCommandLine::Get(), TEXT("PortalisWegeTest="), TestFile))
+				{
+					TArray<FString> Rows;
+					FFileHelper::LoadFileToStringArray(Rows, *TestFile);
+					FCollisionQueryParams Q(SCENE_QUERY_STAT(PortalisWegeTest), false, Pawn);
+					for (const FString& Row : Rows)
+					{
+						TArray<FString> F;
+						Row.ParseIntoArray(F, TEXT(";"));
+						if (F.Num() < 6)
+						{
+							continue;
+						}
+						const float Z = FCString::Atof(*F[5]) * 100.f;
+						const FVector A(FCString::Atof(*F[1]) * 100.f, FCString::Atof(*F[2]) * 100.f, Z);
+						const FVector B(FCString::Atof(*F[3]) * 100.f, FCString::Atof(*F[4]) * 100.f, Z);
+						FHitResult Hit;
+						const bool bBlocked = World->SweepSingleByChannel(Hit, A, B, FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(34.f, 80.f), Q);
+						Report(bBlocked
+							? FString::Printf(TEXT("[Wegetest] SPERRT %s bei (%.1f, %.1f) durch %s"), *F[0], Hit.Location.X / 100.f, Hit.Location.Y / 100.f, Hit.GetActor() ? *Hit.GetActor()->GetName() : TEXT("?"))
+							: FString::Printf(TEXT("[Wegetest] FREI %s"), *F[0]));
+					}
+				}
 			}
 			else
 			{

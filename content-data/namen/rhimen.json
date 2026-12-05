@@ -1,0 +1,6 @@
+{
+  "_hinweis": "Namen für namenlose Bewohner der Aeren (Luftvolk, Velmhir; Id rhimen).",
+  "maennlich": ["Arvid", "Björ", "Eskil", "Finn", "Halvar", "Ivar", "Jarl", "Knut", "Leif", "Magne", "Njal", "Orm", "Ragnar", "Sten", "Torvald", "Ulf", "Vidar", "Aske", "Egil", "Soren"],
+  "weiblich": ["Alva", "Brynja", "Dagny", "Eira", "Frida", "Gudrun", "Hedda", "Ingrid", "Jorunn", "Kari", "Liv", "Malin", "Nora", "Ragna", "Sigrun", "Tove", "Ylva", "Astrid", "Saga", "Runa"],
+  "familien": ["Wolkengang", "Windbrecher", "Frostkreis", "Sturmfeder", "Himmelsstieg", "Nebelhorn", "Schneewehe", "Böenruf", "Eisgrat", "Lufthauch", "Gipfelwacht", "Hagelstein", "Weißfels", "Kaltwind", "Sternhöh"]
+}
