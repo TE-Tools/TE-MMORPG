@@ -1,0 +1,12 @@
+{
+  "id": "nerai",
+  "contentVersion": 1,
+  "name": "Nerai",
+  "faction": "nerai",
+  "startZone": "maelis",
+  "classes": [
+    "krieger",
+    "priester"
+  ],
+  "description": "Das Wasservolk aus der Gezeitenbucht: blaue Haut, Flossenkamm und Schuppen, Pfahlstadt Maelis auf dem Riff. Kann jede Skillung spielen (E65); das Element ist Wasser."
+}

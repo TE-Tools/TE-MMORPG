@@ -67,6 +67,50 @@
         "gruppe",
         "dungeon"
       ]
+    },
+    {
+      "a": "nerai",
+      "b": "aldren",
+      "stance": "feindlich",
+      "allow": [
+        "chat",
+        "handel",
+        "gruppe",
+        "dungeon"
+      ]
+    },
+    {
+      "a": "nerai",
+      "b": "velthari",
+      "stance": "feindlich",
+      "allow": [
+        "chat",
+        "handel",
+        "gruppe",
+        "dungeon"
+      ]
+    },
+    {
+      "a": "nerai",
+      "b": "ezhari",
+      "stance": "feindlich",
+      "allow": [
+        "chat",
+        "handel",
+        "gruppe",
+        "dungeon"
+      ]
+    },
+    {
+      "a": "nerai",
+      "b": "rhimen",
+      "stance": "feindlich",
+      "allow": [
+        "chat",
+        "handel",
+        "gruppe",
+        "dungeon"
+      ]
     }
   ]
 }
