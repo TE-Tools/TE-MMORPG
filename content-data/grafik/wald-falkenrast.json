@@ -1,5 +1,5 @@
 {
-  "beschreibung": "Zusätzlicher Wald zur Spielzeit (Thomas 05.12.: dichter, auch in der Stadt). Gelesen von PortalisForest.cpp. Meter in Weltkoordinaten. arten: Modell, gewicht, skala [min,max], hoehe = zusätzlicher Höhenfaktor, neigung in Grad, kollision/schatten (Standard an). gebiete: mitte+radius (+innenRadius = Ring) oder rechteck [[x,y],[x,y]]; dichte = Bäume je Hektar oder anzahl; abstand = m zwischen neuen Bäumen; freiraum = m zu Häusern, Mauern, Bäumen der Karte; stadt: true = wenige Bäume mit großem Abstand; arten = nur diese Ids. ausschluss: Kreis, Rechteck oder linie+radius (Wege, Flüsse). sichtweite [start, ende] in cm. Abschalten: \"aktiv\": false oder portalis.Wald 0.",
+  "beschreibung": "Zusätzlicher Wald zur Spielzeit (Thomas 05.12.: dichter, auch in der Stadt). Gelesen von PortalisForest.cpp. Meter in Weltkoordinaten. arten: Modell, gewicht, skala [min,max], hoehe = zusätzlicher Höhenfaktor, neigung in Grad, kollision/schatten (Standard an). gebiete: mitte+radius (+innenRadius = Ring) oder rechteck [[x,y],[x,y]]; dichte = Bäume je Hektar oder anzahl; abstand = m zwischen neuen Bäumen; freiraum = m zu Häusern, Mauern, Bäumen der Karte; stadt: true = wenige Bäume mit großem Abstand; arten = nur diese Ids. ausschluss: Kreis, Rechteck oder linie+radius (Wege, Flüsse). sichtweite [start, ende] in cm. Abschalten: \"aktiv\": false oder portalis.Wald 0. laub: Material-Werte für alle Baum-Materialien (Farbe [r,g,b,a] oder Zahl).",
   "aktiv": true,
   "seed": 5121,
   "wasserHoehe": -1,
@@ -15,12 +15,12 @@
       "mesh": "/Game/ElderboomVillage/Meshes/SM_BlackAlder_Forest_01",
       "gewicht": 1.2,
       "skala": [
-        0.75,
-        1.35
+        0.9,
+        1.69
       ],
       "hoehe": [
-        0.9,
-        1.15
+        0.85,
+        1.0
       ],
       "neigung": 2
     },
@@ -29,54 +29,54 @@
       "mesh": "/Game/ElderboomVillage/Meshes/SM_BlackAlder_Forest_05_PP",
       "gewicht": 1.2,
       "skala": [
-        0.7,
-        1.3
+        0.84,
+        1.62
       ],
       "hoehe": [
-        0.95,
-        1.2
+        0.85,
+        1.0
       ],
       "neigung": 2
     },
     {
       "id": "erle-feld-2",
       "mesh": "/Game/ElderboomVillage/Meshes/SM_BlackAlder_Field_02",
-      "gewicht": 0.8,
+      "gewicht": 1.4,
       "skala": [
-        0.8,
-        1.4
+        0.96,
+        1.75
       ],
       "hoehe": [
         0.85,
-        1.05
+        1.0
       ],
       "neigung": 3
     },
     {
       "id": "erle-feld-4",
       "mesh": "/Game/ElderboomVillage/Meshes/SM_BlackAlder_Field_04",
-      "gewicht": 0.8,
+      "gewicht": 1.4,
       "skala": [
-        0.75,
-        1.3
+        0.9,
+        1.62
       ],
       "hoehe": [
-        0.9,
-        1.1
+        0.85,
+        1.0
       ],
       "neigung": 3
     },
     {
       "id": "erle-feld-4b",
       "mesh": "/Game/ElderboomVillage/Meshes/SM_BlackAlder_Field_04_PP",
-      "gewicht": 0.8,
+      "gewicht": 1.4,
       "skala": [
-        0.75,
-        1.3
+        0.9,
+        1.62
       ],
       "hoehe": [
-        0.9,
-        1.1
+        0.85,
+        1.0
       ],
       "neigung": 3
     },
@@ -85,12 +85,12 @@
       "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Forest_01",
       "gewicht": 0.9,
       "skala": [
-        0.85,
-        1.25
+        1.02,
+        1.56
       ],
       "hoehe": [
-        0.95,
-        1.1
+        0.85,
+        1.0
       ],
       "neigung": 2
     },
@@ -99,12 +99,12 @@
       "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Forest_02",
       "gewicht": 0.7,
       "skala": [
-        0.85,
-        1.2
+        1.02,
+        1.5
       ],
       "hoehe": [
-        0.95,
-        1.1
+        0.85,
+        1.0
       ],
       "neigung": 2
     },
@@ -113,12 +113,12 @@
       "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Forest_03",
       "gewicht": 0.9,
       "skala": [
-        0.85,
-        1.25
+        1.02,
+        1.56
       ],
       "hoehe": [
-        0.95,
-        1.1
+        0.85,
+        1.0
       ],
       "neigung": 2
     },
@@ -127,12 +127,12 @@
       "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Forest_04",
       "gewicht": 0.9,
       "skala": [
-        0.85,
-        1.25
+        1.02,
+        1.56
       ],
       "hoehe": [
-        0.95,
-        1.1
+        0.85,
+        1.0
       ],
       "neigung": 2
     },
@@ -141,12 +141,12 @@
       "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Forest_05",
       "gewicht": 0.9,
       "skala": [
-        0.9,
-        1.3
+        1.08,
+        1.62
       ],
       "hoehe": [
-        0.95,
-        1.1
+        0.85,
+        1.0
       ],
       "neigung": 2
     },
@@ -155,12 +155,12 @@
       "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Forest_06",
       "gewicht": 0.8,
       "skala": [
-        0.9,
-        1.3
+        1.08,
+        1.62
       ],
       "hoehe": [
-        0.95,
-        1.1
+        0.85,
+        1.0
       ],
       "neigung": 2
     },
@@ -169,12 +169,12 @@
       "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Forest_07",
       "gewicht": 0.8,
       "skala": [
-        0.9,
-        1.3
+        1.08,
+        1.62
       ],
       "hoehe": [
-        0.95,
-        1.1
+        0.85,
+        1.0
       ],
       "neigung": 2
     },
@@ -183,12 +183,12 @@
       "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Forest_08",
       "gewicht": 0.6,
       "skala": [
-        0.9,
-        1.3
+        1.08,
+        1.62
       ],
       "hoehe": [
-        0.95,
-        1.1
+        0.85,
+        1.0
       ],
       "neigung": 2
     },
@@ -223,28 +223,28 @@
     {
       "id": "hainbuche-feld-1",
       "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Field_01",
-      "gewicht": 0.5,
+      "gewicht": 1.4,
       "skala": [
-        0.8,
-        1.1
+        0.96,
+        1.38
       ],
       "hoehe": [
-        0.95,
-        1.1
+        0.85,
+        1.0
       ],
       "neigung": 2
     },
     {
       "id": "hainbuche-feld-3",
       "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Field_03",
-      "gewicht": 0.5,
+      "gewicht": 1.4,
       "skala": [
-        0.8,
-        1.1
+        0.96,
+        1.38
       ],
       "hoehe": [
-        0.95,
-        1.1
+        0.85,
+        1.0
       ],
       "neigung": 2
     },
@@ -1388,5 +1388,16 @@
       "unterholz": true
     }
   ],
-  "dichterStufe": 2
+  "dichterStufe": 2,
+  "laub": {
+    "_hinweis": "Laubfarbe der Waldbäume: Liste = Farbe [r,g,b,Stärke], Zahl = Wert. Parameter der Megascans-Pflanzen",
+    "Albedo Tint Leaves": [
+      0.92,
+      1.0,
+      0.42,
+      0.5
+    ],
+    "Season Brightness": 1.3,
+    "Season Saturation": 1.2
+  }
 }

@@ -7,6 +7,7 @@
 #include "Components/HierarchicalInstancedStaticMeshComponent.h"
 #include "Components/SceneComponent.h"
 #include "Engine/StaticMesh.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "HAL/IConsoleManager.h"
@@ -533,6 +534,36 @@ void UPortalisForestSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 	FVector2D Cull(12000.0, 18000.0);   // cm: ab 120 m ausblenden, ab 180 m weg
 	PairField(Json, TEXT("sichtweite"), Cull);
 
+	// Laubfarbe (Thomas 05.12.: kräftigere, wärmere Kronen): "laub": { "Albedo Tint Leaves": [r,g,b], "Season Saturation": 1.2 }
+	// Zahl → Skalar, Liste → Farbe. Gilt für alle Material-Plätze der Bäume; Namen, die ein Material nicht kennt, bleiben wirkungslos.
+	TArray<TPair<FName, float>> LeafScalars;
+	TArray<TPair<FName, FLinearColor>> LeafColors;
+	const TSharedPtr<FJsonObject>* LeafJson = nullptr;
+	if (Json->TryGetObjectField(TEXT("laub"), LeafJson) && LeafJson && LeafJson->IsValid())
+	{
+		for (const TPair<FString, TSharedPtr<FJsonValue>>& P : (*LeafJson)->Values)
+		{
+			if (!P.Value.IsValid())
+			{
+				continue;
+			}
+			if (P.Value->Type == EJson::Number)
+			{
+				LeafScalars.Emplace(FName(*P.Key), (float)P.Value->AsNumber());
+			}
+			else if (P.Value->Type == EJson::Array)
+			{
+				const TArray<TSharedPtr<FJsonValue>>& A = P.Value->AsArray();
+				if (A.Num() >= 3)
+				{
+					LeafColors.Emplace(FName(*P.Key), FLinearColor((float)A[0]->AsNumber(), (float)A[1]->AsNumber(), (float)A[2]->AsNumber(),
+						A.Num() > 3 ? (float)A[3]->AsNumber() : 1.f));
+				}
+			}
+		}
+	}
+	TMap<UMaterialInterface*, UMaterialInstanceDynamic*> LeafMids;   // je Grundmaterial nur eine Instanz
+
 	int32 Kinds = 0;
 	for (FSpecies& S : Species)
 	{
@@ -558,6 +589,25 @@ void UPortalisForestSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		else
 		{
 			C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		}
+		if (LeafScalars.Num() + LeafColors.Num() > 0)
+		{
+			for (int32 Slot = 0; Slot < C->GetNumMaterials(); ++Slot)
+			{
+				UMaterialInterface* Base = C->GetMaterial(Slot);
+				if (!Base)
+				{
+					continue;
+				}
+				UMaterialInstanceDynamic*& Mid = LeafMids.FindOrAdd(Base);
+				if (!Mid)
+				{
+					Mid = UMaterialInstanceDynamic::Create(Base, Holder);
+					for (const TPair<FName, float>& P : LeafScalars) { Mid->SetScalarParameterValue(P.Key, P.Value); }
+					for (const TPair<FName, FLinearColor>& P : LeafColors) { Mid->SetVectorParameterValue(P.Key, P.Value); }
+				}
+				C->SetMaterial(Slot, Mid);
+			}
 		}
 		C->SetupAttachment(Root);
 		C->RegisterComponent();
