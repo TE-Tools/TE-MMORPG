@@ -2,7 +2,7 @@
   "beschreibung": "Zusätzlicher Wald zur Spielzeit (Thomas 05.12.: dichter, auch in der Stadt). Gelesen von PortalisForest.cpp. Meter in Weltkoordinaten. arten: Modell, gewicht, skala [min,max], hoehe = zusätzlicher Höhenfaktor, neigung in Grad, kollision/schatten (Standard an). gebiete: mitte+radius (+innenRadius = Ring) oder rechteck [[x,y],[x,y]]; dichte = Bäume je Hektar oder anzahl; abstand = m zwischen neuen Bäumen; freiraum = m zu Häusern, Mauern, Bäumen der Karte; stadt: true = wenige Bäume mit großem Abstand; arten = nur diese Ids. ausschluss: Kreis, Rechteck oder linie+radius (Wege, Flüsse). sichtweite [start, ende] in cm. Abschalten: \"aktiv\": false oder portalis.Wald 0.",
   "aktiv": true,
   "seed": 5121,
-  "wasserHoehe": -1.0,
+  "wasserHoehe": -1,
   "minNormaleZ": 0.8,
   "sichtweite": [
     12000,
@@ -79,6 +79,334 @@
         1.1
       ],
       "neigung": 3
+    },
+    {
+      "id": "hainbuche-wald-1",
+      "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Forest_01",
+      "gewicht": 0.9,
+      "skala": [
+        0.85,
+        1.25
+      ],
+      "hoehe": [
+        0.95,
+        1.1
+      ],
+      "neigung": 2
+    },
+    {
+      "id": "hainbuche-wald-2",
+      "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Forest_02",
+      "gewicht": 0.7,
+      "skala": [
+        0.85,
+        1.2
+      ],
+      "hoehe": [
+        0.95,
+        1.1
+      ],
+      "neigung": 2
+    },
+    {
+      "id": "hainbuche-wald-3",
+      "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Forest_03",
+      "gewicht": 0.9,
+      "skala": [
+        0.85,
+        1.25
+      ],
+      "hoehe": [
+        0.95,
+        1.1
+      ],
+      "neigung": 2
+    },
+    {
+      "id": "hainbuche-wald-4",
+      "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Forest_04",
+      "gewicht": 0.9,
+      "skala": [
+        0.85,
+        1.25
+      ],
+      "hoehe": [
+        0.95,
+        1.1
+      ],
+      "neigung": 2
+    },
+    {
+      "id": "hainbuche-wald-5",
+      "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Forest_05",
+      "gewicht": 0.9,
+      "skala": [
+        0.9,
+        1.3
+      ],
+      "hoehe": [
+        0.95,
+        1.1
+      ],
+      "neigung": 2
+    },
+    {
+      "id": "hainbuche-wald-6",
+      "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Forest_06",
+      "gewicht": 0.8,
+      "skala": [
+        0.9,
+        1.3
+      ],
+      "hoehe": [
+        0.95,
+        1.1
+      ],
+      "neigung": 2
+    },
+    {
+      "id": "hainbuche-wald-7",
+      "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Forest_07",
+      "gewicht": 0.8,
+      "skala": [
+        0.9,
+        1.3
+      ],
+      "hoehe": [
+        0.95,
+        1.1
+      ],
+      "neigung": 2
+    },
+    {
+      "id": "hainbuche-wald-8",
+      "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Forest_08",
+      "gewicht": 0.6,
+      "skala": [
+        0.9,
+        1.3
+      ],
+      "hoehe": [
+        0.95,
+        1.1
+      ],
+      "neigung": 2
+    },
+    {
+      "id": "hainbuche-jung-9",
+      "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Forest_09",
+      "gewicht": 0.6,
+      "skala": [
+        0.9,
+        1.3
+      ],
+      "hoehe": [
+        0.95,
+        1.1
+      ],
+      "neigung": 2
+    },
+    {
+      "id": "hainbuche-jung-10",
+      "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Forest_10",
+      "gewicht": 0.5,
+      "skala": [
+        0.9,
+        1.3
+      ],
+      "hoehe": [
+        0.95,
+        1.1
+      ],
+      "neigung": 2
+    },
+    {
+      "id": "hainbuche-feld-1",
+      "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Field_01",
+      "gewicht": 0.5,
+      "skala": [
+        0.8,
+        1.1
+      ],
+      "hoehe": [
+        0.95,
+        1.1
+      ],
+      "neigung": 2
+    },
+    {
+      "id": "hainbuche-feld-3",
+      "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Field_03",
+      "gewicht": 0.5,
+      "skala": [
+        0.8,
+        1.1
+      ],
+      "hoehe": [
+        0.95,
+        1.1
+      ],
+      "neigung": 2
+    },
+    {
+      "id": "jung-hainbuche-1",
+      "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Sapling_01",
+      "gewicht": 1,
+      "skala": [
+        1.1,
+        2
+      ],
+      "hoehe": [
+        0.9,
+        1.15
+      ],
+      "neigung": 4,
+      "kollision": false,
+      "schatten": false
+    },
+    {
+      "id": "jung-hainbuche-2",
+      "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Sapling_02",
+      "gewicht": 1,
+      "skala": [
+        1.1,
+        2
+      ],
+      "hoehe": [
+        0.9,
+        1.15
+      ],
+      "neigung": 4,
+      "kollision": false,
+      "schatten": false
+    },
+    {
+      "id": "jung-hainbuche-3",
+      "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Sapling_03",
+      "gewicht": 1,
+      "skala": [
+        1.1,
+        2
+      ],
+      "hoehe": [
+        0.9,
+        1.15
+      ],
+      "neigung": 4,
+      "kollision": false,
+      "schatten": false
+    },
+    {
+      "id": "jung-hainbuche-5",
+      "mesh": "/Game/Megascans/3D_Plants/EuropeanHornbeam/Geometry/SimpleWind/SM_EuropeanHornbeam_Sapling_05",
+      "gewicht": 1,
+      "skala": [
+        1.1,
+        2
+      ],
+      "hoehe": [
+        0.9,
+        1.15
+      ],
+      "neigung": 4,
+      "kollision": false,
+      "schatten": false
+    },
+    {
+      "id": "holunder-5",
+      "mesh": "/Game/Megascans/3D_Plants/Elderberry/SM_Elderberry_05",
+      "gewicht": 1,
+      "skala": [
+        1.6,
+        2.6
+      ],
+      "hoehe": [
+        0.9,
+        1.15
+      ],
+      "neigung": 4,
+      "kollision": false,
+      "schatten": false
+    },
+    {
+      "id": "holunder-6",
+      "mesh": "/Game/Megascans/3D_Plants/Elderberry/SM_Elderberry_06",
+      "gewicht": 1,
+      "skala": [
+        1.6,
+        2.6
+      ],
+      "hoehe": [
+        0.9,
+        1.15
+      ],
+      "neigung": 4,
+      "kollision": false,
+      "schatten": false
+    },
+    {
+      "id": "holunder-7",
+      "mesh": "/Game/Megascans/3D_Plants/Elderberry/SM_Elderberry_07",
+      "gewicht": 1,
+      "skala": [
+        1.6,
+        2.6
+      ],
+      "hoehe": [
+        0.9,
+        1.15
+      ],
+      "neigung": 4,
+      "kollision": false,
+      "schatten": false
+    },
+    {
+      "id": "holunder-8",
+      "mesh": "/Game/Megascans/3D_Plants/Elderberry/SM_Elderberry_08",
+      "gewicht": 1,
+      "skala": [
+        1.6,
+        2.6
+      ],
+      "hoehe": [
+        0.9,
+        1.15
+      ],
+      "neigung": 4,
+      "kollision": false,
+      "schatten": false
+    },
+    {
+      "id": "holunder-9",
+      "mesh": "/Game/Megascans/3D_Plants/Elderberry/SM_Elderberry_09",
+      "gewicht": 1,
+      "skala": [
+        1.6,
+        2.6
+      ],
+      "hoehe": [
+        0.9,
+        1.15
+      ],
+      "neigung": 4,
+      "kollision": false,
+      "schatten": false
+    },
+    {
+      "id": "holunder-10",
+      "mesh": "/Game/Megascans/3D_Plants/Elderberry/SM_Elderberry_10",
+      "gewicht": 1,
+      "skala": [
+        1.6,
+        2.6
+      ],
+      "hoehe": [
+        0.9,
+        1.15
+      ],
+      "neigung": 4,
+      "kollision": false,
+      "schatten": false
     }
   ],
   "ausschluss": [
@@ -94,7 +422,7 @@
           -951.7
         ],
         [
-          295.0,
+          295,
           -931.7
         ],
         [
@@ -114,15 +442,15 @@
           -851.7
         ],
         [
-          330.0,
+          330,
           -831.7
         ],
         [
-          339.0,
+          339,
           -811.7
         ],
         [
-          347.0,
+          347,
           -791.7
         ],
         [
@@ -150,7 +478,7 @@
           -671.7
         ],
         [
-          334.0,
+          334,
           -651.7
         ],
         [
@@ -166,7 +494,7 @@
           -591.7
         ],
         [
-          287.0,
+          287,
           -571.7
         ],
         [
@@ -182,7 +510,7 @@
           -511.7
         ],
         [
-          261.0,
+          261,
           -491.7
         ],
         [
@@ -194,7 +522,7 @@
           -451.7
         ],
         [
-          261.0,
+          261,
           -431.7
         ],
         [
@@ -262,7 +590,7 @@
           -111.7
         ],
         [
-          234.0,
+          234,
           -91.7
         ],
         [
@@ -282,7 +610,7 @@
           -11.7
         ],
         [
-          295.0,
+          295,
           8.3
         ],
         [
@@ -298,7 +626,7 @@
           68.3
         ],
         [
-          319.0,
+          319,
           88.3
         ],
         [
@@ -314,7 +642,7 @@
           148.3
         ],
         [
-          314.0,
+          314,
           168.3
         ],
         [
@@ -402,7 +730,7 @@
           588.3
         ],
         [
-          247.0,
+          247,
           608.3
         ],
         [
@@ -410,7 +738,7 @@
           628.3
         ],
         [
-          237.0,
+          237,
           648.3
         ],
         [
@@ -529,7 +857,7 @@
         ],
         [
           183.3,
-          32.0
+          32
         ],
         [
           198.3,
@@ -636,13 +964,17 @@
       ],
       "radius": 95,
       "stadt": true,
-      "dichte": 10,
-      "abstand": 11,
+      "dichte": 40,
+      "abstand": 6,
       "freiraum": 3.5,
       "arten": [
         "erle-feld-2",
         "erle-feld-4",
-        "erle-feld-4b"
+        "erle-feld-4b",
+        "hainbuche-feld-1",
+        "hainbuche-feld-3",
+        "hainbuche-jung-9",
+        "hainbuche-jung-10"
       ]
     },
     {
@@ -653,9 +985,28 @@
       ],
       "innenRadius": 95,
       "radius": 190,
-      "dichte": 45,
-      "abstand": 5,
-      "freiraum": 1.5
+      "dichte": 81,
+      "abstand": 3,
+      "freiraum": 1.5,
+      "arten": [
+        "erle-wald-1",
+        "erle-wald-5",
+        "erle-feld-2",
+        "erle-feld-4",
+        "erle-feld-4b",
+        "hainbuche-wald-1",
+        "hainbuche-wald-2",
+        "hainbuche-wald-3",
+        "hainbuche-wald-4",
+        "hainbuche-wald-5",
+        "hainbuche-wald-6",
+        "hainbuche-wald-7",
+        "hainbuche-wald-8",
+        "hainbuche-jung-9",
+        "hainbuche-jung-10",
+        "hainbuche-feld-1",
+        "hainbuche-feld-3"
+      ]
     },
     {
       "name": "Graufichtenwald Nordwest",
@@ -664,9 +1015,28 @@
         330
       ],
       "radius": 230,
-      "dichte": 110,
-      "abstand": 3.5,
-      "freiraum": 1.0
+      "dichte": 198,
+      "abstand": 3,
+      "freiraum": 1,
+      "arten": [
+        "erle-wald-1",
+        "erle-wald-5",
+        "erle-feld-2",
+        "erle-feld-4",
+        "erle-feld-4b",
+        "hainbuche-wald-1",
+        "hainbuche-wald-2",
+        "hainbuche-wald-3",
+        "hainbuche-wald-4",
+        "hainbuche-wald-5",
+        "hainbuche-wald-6",
+        "hainbuche-wald-7",
+        "hainbuche-wald-8",
+        "hainbuche-jung-9",
+        "hainbuche-jung-10",
+        "hainbuche-feld-1",
+        "hainbuche-feld-3"
+      ]
     },
     {
       "name": "Westwald",
@@ -680,9 +1050,28 @@
           150
         ]
       ],
-      "dichte": 80,
-      "abstand": 4,
-      "freiraum": 1.2
+      "dichte": 144,
+      "abstand": 3,
+      "freiraum": 1.2,
+      "arten": [
+        "erle-wald-1",
+        "erle-wald-5",
+        "erle-feld-2",
+        "erle-feld-4",
+        "erle-feld-4b",
+        "hainbuche-wald-1",
+        "hainbuche-wald-2",
+        "hainbuche-wald-3",
+        "hainbuche-wald-4",
+        "hainbuche-wald-5",
+        "hainbuche-wald-6",
+        "hainbuche-wald-7",
+        "hainbuche-wald-8",
+        "hainbuche-jung-9",
+        "hainbuche-jung-10",
+        "hainbuche-feld-1",
+        "hainbuche-feld-3"
+      ]
     },
     {
       "name": "Nordwald",
@@ -696,9 +1085,28 @@
           650
         ]
       ],
-      "dichte": 70,
-      "abstand": 4,
-      "freiraum": 1.2
+      "dichte": 126,
+      "abstand": 3,
+      "freiraum": 1.2,
+      "arten": [
+        "erle-wald-1",
+        "erle-wald-5",
+        "erle-feld-2",
+        "erle-feld-4",
+        "erle-feld-4b",
+        "hainbuche-wald-1",
+        "hainbuche-wald-2",
+        "hainbuche-wald-3",
+        "hainbuche-wald-4",
+        "hainbuche-wald-5",
+        "hainbuche-wald-6",
+        "hainbuche-wald-7",
+        "hainbuche-wald-8",
+        "hainbuche-jung-9",
+        "hainbuche-jung-10",
+        "hainbuche-feld-1",
+        "hainbuche-feld-3"
+      ]
     },
     {
       "name": "Südwald",
@@ -712,9 +1120,28 @@
           -200
         ]
       ],
-      "dichte": 60,
-      "abstand": 4,
-      "freiraum": 1.2
+      "dichte": 108,
+      "abstand": 3,
+      "freiraum": 1.2,
+      "arten": [
+        "erle-wald-1",
+        "erle-wald-5",
+        "erle-feld-2",
+        "erle-feld-4",
+        "erle-feld-4b",
+        "hainbuche-wald-1",
+        "hainbuche-wald-2",
+        "hainbuche-wald-3",
+        "hainbuche-wald-4",
+        "hainbuche-wald-5",
+        "hainbuche-wald-6",
+        "hainbuche-wald-7",
+        "hainbuche-wald-8",
+        "hainbuche-jung-9",
+        "hainbuche-jung-10",
+        "hainbuche-feld-1",
+        "hainbuche-feld-3"
+      ]
     },
     {
       "name": "Ostufer",
@@ -728,9 +1155,28 @@
           450
         ]
       ],
-      "dichte": 45,
-      "abstand": 4.5,
-      "freiraum": 1.2
+      "dichte": 81,
+      "abstand": 3,
+      "freiraum": 1.2,
+      "arten": [
+        "erle-wald-1",
+        "erle-wald-5",
+        "erle-feld-2",
+        "erle-feld-4",
+        "erle-feld-4b",
+        "hainbuche-wald-1",
+        "hainbuche-wald-2",
+        "hainbuche-wald-3",
+        "hainbuche-wald-4",
+        "hainbuche-wald-5",
+        "hainbuche-wald-6",
+        "hainbuche-wald-7",
+        "hainbuche-wald-8",
+        "hainbuche-jung-9",
+        "hainbuche-jung-10",
+        "hainbuche-feld-1",
+        "hainbuche-feld-3"
+      ]
     },
     {
       "name": "Feldgehölz an den Wiesen",
@@ -739,14 +1185,208 @@
         150
       ],
       "radius": 70,
-      "dichte": 30,
-      "abstand": 6,
+      "dichte": 54,
+      "abstand": 3,
       "freiraum": 1.5,
       "arten": [
         "erle-feld-2",
         "erle-feld-4",
-        "erle-feld-4b"
+        "erle-feld-4b",
+        "hainbuche-feld-1",
+        "hainbuche-feld-3",
+        "hainbuche-jung-9",
+        "hainbuche-jung-10"
       ]
+    },
+    {
+      "name": "Dorfrand – Unterholz",
+      "mitte": [
+        23.3,
+        28.3
+      ],
+      "innenRadius": 95,
+      "radius": 190,
+      "dichte": 81,
+      "abstand": 2.5,
+      "freiraum": 1.5,
+      "arten": [
+        "jung-hainbuche-1",
+        "jung-hainbuche-2",
+        "jung-hainbuche-3",
+        "jung-hainbuche-5",
+        "holunder-5",
+        "holunder-6",
+        "holunder-7",
+        "holunder-8",
+        "holunder-9",
+        "holunder-10"
+      ],
+      "unterholz": true
+    },
+    {
+      "name": "Graufichtenwald Nordwest – Unterholz",
+      "mitte": [
+        -330,
+        330
+      ],
+      "radius": 230,
+      "dichte": 198,
+      "abstand": 2.5,
+      "freiraum": 1.5,
+      "arten": [
+        "jung-hainbuche-1",
+        "jung-hainbuche-2",
+        "jung-hainbuche-3",
+        "jung-hainbuche-5",
+        "holunder-5",
+        "holunder-6",
+        "holunder-7",
+        "holunder-8",
+        "holunder-9",
+        "holunder-10"
+      ],
+      "unterholz": true
+    },
+    {
+      "name": "Westwald – Unterholz",
+      "rechteck": [
+        [
+          -700,
+          -120
+        ],
+        [
+          -200,
+          150
+        ]
+      ],
+      "dichte": 144,
+      "abstand": 2.5,
+      "freiraum": 1.5,
+      "arten": [
+        "jung-hainbuche-1",
+        "jung-hainbuche-2",
+        "jung-hainbuche-3",
+        "jung-hainbuche-5",
+        "holunder-5",
+        "holunder-6",
+        "holunder-7",
+        "holunder-8",
+        "holunder-9",
+        "holunder-10"
+      ],
+      "unterholz": true
+    },
+    {
+      "name": "Nordwald – Unterholz",
+      "rechteck": [
+        [
+          -150,
+          230
+        ],
+        [
+          230,
+          650
+        ]
+      ],
+      "dichte": 126,
+      "abstand": 2.5,
+      "freiraum": 1.5,
+      "arten": [
+        "jung-hainbuche-1",
+        "jung-hainbuche-2",
+        "jung-hainbuche-3",
+        "jung-hainbuche-5",
+        "holunder-5",
+        "holunder-6",
+        "holunder-7",
+        "holunder-8",
+        "holunder-9",
+        "holunder-10"
+      ],
+      "unterholz": true
+    },
+    {
+      "name": "Südwald – Unterholz",
+      "rechteck": [
+        [
+          -180,
+          -650
+        ],
+        [
+          220,
+          -200
+        ]
+      ],
+      "dichte": 108,
+      "abstand": 2.5,
+      "freiraum": 1.5,
+      "arten": [
+        "jung-hainbuche-1",
+        "jung-hainbuche-2",
+        "jung-hainbuche-3",
+        "jung-hainbuche-5",
+        "holunder-5",
+        "holunder-6",
+        "holunder-7",
+        "holunder-8",
+        "holunder-9",
+        "holunder-10"
+      ],
+      "unterholz": true
+    },
+    {
+      "name": "Ostufer – Unterholz",
+      "rechteck": [
+        [
+          340,
+          -100
+        ],
+        [
+          750,
+          450
+        ]
+      ],
+      "dichte": 81,
+      "abstand": 2.5,
+      "freiraum": 1.5,
+      "arten": [
+        "jung-hainbuche-1",
+        "jung-hainbuche-2",
+        "jung-hainbuche-3",
+        "jung-hainbuche-5",
+        "holunder-5",
+        "holunder-6",
+        "holunder-7",
+        "holunder-8",
+        "holunder-9",
+        "holunder-10"
+      ],
+      "unterholz": true
+    },
+    {
+      "name": "Feldgehölz an den Wiesen – Unterholz",
+      "mitte": [
+        170,
+        150
+      ],
+      "radius": 70,
+      "dichte": 54,
+      "abstand": 2.5,
+      "freiraum": 1.5,
+      "arten": [
+        "jung-hainbuche-1",
+        "jung-hainbuche-2",
+        "jung-hainbuche-3",
+        "jung-hainbuche-5",
+        "holunder-5",
+        "holunder-6",
+        "holunder-7",
+        "holunder-8",
+        "holunder-9",
+        "holunder-10"
+      ],
+      "unterholz": true
     }
-  ]
+  ],
+  "dichterStufe": 2
 }

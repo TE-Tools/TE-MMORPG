@@ -96,3 +96,8 @@ game/Content/Portalis/Maps/Zollfeste.umap
 # Launcher (C#): Bauergebnisse
 launcher/bin/
 launcher/obj/
+
+# Bäume aus dem Epic-Beispiel Electric Dreams (zu groß fürs Repo, Quelle: docs/credits.md)
+game/Content/Megascans/
+game/Content/MSPresets/
+game/Content/Custom/

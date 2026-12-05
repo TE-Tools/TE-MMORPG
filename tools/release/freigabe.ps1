@@ -55,10 +55,25 @@ if (Test-Path $daten) { Remove-Item -Recurse -Force $daten }
 robocopy (Join-Path $root 'content-data') $daten /E /NFL /NDL /NJH /NJS /NP /XD launcher | Out-Null
 if ($LASTEXITCODE -ge 8) { throw "Kopieren von content-data fehlgeschlagen (robocopy $LASTEXITCODE)" }
 
+# Fehlersuch-Dateien (.pdb, ~380 MB) brauchen Spieler nicht – nicht mit ausliefern
+Get-ChildItem $neu -Recurse -Filter *.pdb | Remove-Item -Force
+
 & node (Join-Path $PSScriptRoot 'manifest.mjs') $neu $version 'Portalis.exe'
 if ($LASTEXITCODE -ne 0) { throw 'manifest.json konnte nicht erstellt werden.' }
 
 if (Test-Path $vorher) { Remove-Item -Recurse -Force $vorher }
-if (Test-Path $current) { Rename-Item $current 'vorher' }
-Rename-Item $neu 'current'
+$getauscht = $false
+if (Test-Path $current) {
+  # Der laufende Server hält release\current offen – Umbenennen klappt dann nicht. Dann Inhalt spiegeln.
+  try { Rename-Item $current 'vorher' -ErrorAction Stop }
+  catch {
+    Write-Host 'release\current ist in Benutzung – spiegle den Inhalt statt umzubenennen …'
+    robocopy $current $vorher /E /NFL /NDL /NJH /NJS /NP | Out-Null
+    robocopy $neu $current /MIR /NFL /NDL /NJH /NJS /NP | Out-Null
+    if ($LASTEXITCODE -ge 8) { throw "Spiegeln nach release\current fehlgeschlagen (robocopy $LASTEXITCODE)" }
+    Remove-Item -Recurse -Force $neu
+    $getauscht = $true
+  }
+}
+if (-not $getauscht) { Rename-Item $neu 'current' }
 Write-Host "Freigegeben: Fassung $version in $current"

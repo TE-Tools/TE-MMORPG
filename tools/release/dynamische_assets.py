@@ -51,6 +51,17 @@ def code_paths():
                     p = p.split(".")[0]
                     if not p.startswith(SKIP_PREFIXES):
                         found.add(p)
+    # Auch Pfade aus content-data (z. B. Baumarten in grafik/wald-<karte>.json, P2-60)
+    data_dir = os.path.join(ROOT, "content-data")
+    for base, _, files in os.walk(data_dir):
+        for f in files:
+            if not f.endswith(".json"):
+                continue
+            with open(os.path.join(base, f), encoding="utf-8", errors="ignore") as fh:
+                for m in pat.finditer(fh.read()):
+                    p = m.group(1).split(".")[0]
+                    if "%" not in p and not p.endswith("/") and not p.startswith(SKIP_PREFIXES):
+                        found.add(p)
     return found
 
 
