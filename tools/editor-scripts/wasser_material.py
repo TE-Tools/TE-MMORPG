@@ -30,6 +30,9 @@ def build_water(path, shallow, deep, depth_cm=250.0, opacity=0.9, tile_cm=900.0,
     mat.set_editor_property("translucency_lighting_mode", unreal.TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING)
     # Dunst je Bildpunkt statt je Eckpunkt: große Wasserflächen haben nur 4 Ecken weit draußen – sonst wird
     # das ganze Wasser so weiß wie der Horizont-Dunst (Gezeitenbucht, 05.12.)
+    # beidseitig: auch von unten sichtbar – sonst verschwindet das ganze Wasser, sobald die Kamera unter die
+    # Oberfläche rutscht (Kamera nach unten geneigt, schwimmende Figur; Thomas 06.12.)
+    mat.set_editor_property("two_sided", True)
     for prop, val in (("used_with_nanite", False), ("compute_fog_per_pixel", True)):
         try:
             mat.set_editor_property(prop, val)

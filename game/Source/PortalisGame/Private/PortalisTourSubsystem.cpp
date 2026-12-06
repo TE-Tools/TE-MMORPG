@@ -258,6 +258,10 @@ void UPortalisTourSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 			{TEXT("M14_lehrer"), FVector(0, 8600, 150), FRotator(-3, 90, 0), false, 10.0f},
 			{TEXT("M15_abend"), FVector(-6000, 9000, 6000), FRotator::ZeroRotator, true, 19.5f},
 			{TEXT("M16_nacht"), FVector(-6000, 9000, 6000), FRotator::ZeroRotator, true, 22.5f},
+			// Blick schräg nach unten aufs Meer (Thomas 06.12.: „wenn man das Bild nach unten neigt, ist das Wasser weg“)
+			{TEXT("M17_meer_schraeg"), FVector(3000, -6200, 600), FRotator(-35, 270, 0), false, 10.0f},
+			{TEXT("M18_meer_steil"), FVector(3000, -6200, 900), FRotator(-70, 270, 0), false, 10.0f},
+			{TEXT("M19_kamera_unter_wasser"), FVector(3000, -6200, -360), FRotator(5, 270, 0), false, 10.0f},   // Start-Figur auf 3,2 m → Kamera 40 cm unter Wasser
 		};
 	}
 	// -PortalisTourNur=18+19 macht nur die Bilder, deren Name so beginnt (schneller Test)

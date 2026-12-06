@@ -47,5 +47,6 @@ private:
 	mutable bool bLoaded = false;
 	float Breath = 1.f;
 	bool bUnderwater = false;
+	bool bSwimming = false;
 	double NextDrown = 0.0;
 };
