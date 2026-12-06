@@ -107,3 +107,4 @@ game/Content/Custom/
 
 # Paket-Einteilung (P2-63) – erzeugt tools/release/pakete_einteilen.py bei jeder Freigabe
 **/PAL_Paket*.uasset
+game/Build/Windows/ChunkLayerInfo/
