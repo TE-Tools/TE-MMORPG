@@ -38,6 +38,13 @@ if ($NurDaten) {
   & (Join-Path $ue 'Engine\Binaries\Win64\UnrealEditor-Cmd.exe') $project -run=pythonscript `
       "-script=$(Join-Path $PSScriptRoot 'dynamische_assets.py')" -unattended -nosplash -nopause *> (Join-Path $root 'game\Saved\Logs\dynamische_assets_editor.log')
   Get-Content (Join-Path $root 'game\Saved\Logs\dynamische_assets.log') -Encoding UTF8 -ErrorAction SilentlyContinue | Select-Object -Last 1
+  # Aufteilung in mehrere Pakete (P2-63): große Fremd-Pakete getrennt von den eigenen Inhalten
+  Write-Host 'Teile das Spiel in Pakete ein …'
+  & (Join-Path $ue 'Engine\Binaries\Win64\UnrealEditor-Cmd.exe') $project -run=pythonscript `
+      "-script=$(Join-Path $PSScriptRoot 'pakete_einteilen.py')" -unattended -nosplash -nopause *> (Join-Path $root 'game\Saved\Logs\pakete_einteilen_editor.log')
+  if (-not (Select-String -Path (Join-Path $root 'game\Saved\Logs\pakete_einteilen.log') -Pattern 'FERTIG' -Quiet -ErrorAction SilentlyContinue)) {
+    throw 'Paket-Einteilung fehlgeschlagen (game\Saved\Logs\pakete_einteilen_editor.log).'
+  }
   $archiv = Join-Path $release 'packen'
   if (Test-Path $archiv) { Remove-Item -Recurse -Force $archiv }
   Write-Host "Packe Portalis $version (das dauert) …"
