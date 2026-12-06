@@ -53,6 +53,8 @@ public:
 	bool TargetNearestEnemy();
 
 	const FPortalisAbility* GetSlotAbility(int32 Slot) const;
+	/** Zwei Plätze der Aktionsleiste tauschen (Ziehen mit der Maus) und die Belegung speichern. */
+	void SwapSlots(int32 A, int32 B);
 	float GetCooldownRemaining(int32 Slot) const;
 	float GetCooldownFraction(int32 Slot) const;
 	bool IsSlotUsable(int32 Slot) const;

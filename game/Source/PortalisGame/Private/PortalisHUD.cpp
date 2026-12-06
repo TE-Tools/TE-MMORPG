@@ -18,6 +18,7 @@
 #include "Framework/Application/SlateApplication.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
+#include "Input/DragAndDrop.h"
 #include "Misc/ConfigCacheIni.h"
 #include "Rendering/DrawElements.h"
 #include "Styling/CoreStyle.h"
@@ -658,6 +659,125 @@ namespace
 			];
 	}
 
+	/** Ziehen einer Fähigkeit aus der Aktionsleiste auf einen anderen Platz (Thomas 06.12.: „anklicken, gedrückt halten,
+	 *  woanders hinziehen – Anordnung wechseln“). */
+	class FPortalisBarDragOp : public FDragDropOperation
+	{
+	public:
+		DRAG_DROP_OPERATOR_TYPE(FPortalisBarDragOp, FDragDropOperation)
+		int32 FromSlot = 0;
+		const FSlateBrush* Icon = nullptr;
+		FLinearColor Color = FLinearColor::Gray;
+		FString Glyph;
+
+		static TSharedRef<FPortalisBarDragOp> New(int32 InSlot, const FPortalisAbility& A)
+		{
+			TSharedRef<FPortalisBarDragOp> Op = MakeShared<FPortalisBarDragOp>();
+			Op->FromSlot = InSlot;
+			Op->Icon = A.Icon.IsValid() ? A.Icon.Get() : nullptr;
+			Op->Color = A.Color;
+			Op->Glyph = A.Glyph;
+			Op->Construct();
+			return Op;
+		}
+
+		virtual TSharedPtr<SWidget> GetDefaultDecorator() const override
+		{
+			return SNew(SBox).WidthOverride(ButtonSize).HeightOverride(ButtonSize)
+				[
+					SNew(SBorder).BorderImage(Round(Color, 6.f, FLinearColor(1.f, 0.82f, 0.35f), 2.f)).Padding(3.f)
+					.HAlign(HAlign_Center).VAlign(VAlign_Center)
+					[
+						Icon ? StaticCastSharedRef<SWidget>(SNew(SImage).Image(Icon))
+						     : StaticCastSharedRef<SWidget>(SNew(STextBlock).Font(Font(22)).Text(FText::FromString(Glyph)))
+					]
+				];
+		}
+	};
+
+	/** Ein Platz der Aktionsleiste: kurzer Klick = Fähigkeit benutzen (beim Loslassen), gedrückt halten und ziehen = verschieben.
+	 *  Auf einen anderen Platz fallen lassen tauscht die beiden. */
+	class SPortalisActionSlot : public SCompoundWidget
+	{
+	public:
+		SLATE_BEGIN_ARGS(SPortalisActionSlot) {}
+			SLATE_ARGUMENT(TWeakObjectPtr<UPortalisHUDSubsystem>, Hud)
+			SLATE_ARGUMENT(int32, Slot)
+			SLATE_DEFAULT_SLOT(FArguments, Content)
+		SLATE_END_ARGS()
+
+		void Construct(const FArguments& Args)
+		{
+			Hud = Args._Hud;
+			Slot = Args._Slot;
+			ChildSlot
+			[
+				SNew(SOverlay)
+				+ SOverlay::Slot()[ Args._Content.Widget ]
+				// goldener Rahmen, solange eine gezogene Fähigkeit über diesem Platz schwebt
+				+ SOverlay::Slot()
+				[
+					SNew(SBorder).Visibility_Lambda([this]() { return bHover ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+					.BorderImage(Round(FLinearColor(1.f, 0.82f, 0.35f, 0.25f), 6.f, FLinearColor(1.f, 0.82f, 0.35f), 2.5f))
+				]
+			];
+		}
+		virtual FReply OnMouseButtonDown(const FGeometry&, const FPointerEvent& E) override
+		{
+			if (UPortalisHUDSubsystem::IsEditing() || E.GetEffectingButton() != EKeys::LeftMouseButton)
+			{
+				return FReply::Unhandled();
+			}
+			bPressed = true;
+			return FReply::Handled().DetectDrag(SharedThis(this), EKeys::LeftMouseButton);
+		}
+		virtual FReply OnMouseButtonUp(const FGeometry&, const FPointerEvent& E) override
+		{
+			if (!bPressed || E.GetEffectingButton() != EKeys::LeftMouseButton)
+			{
+				return FReply::Unhandled();
+			}
+			bPressed = false;   // ohne Ziehen losgelassen: ganz normal benutzen
+			if (UPortalisCombatSubsystem* C = Combat(Hud))
+			{
+				C->UseSlot(Slot);
+			}
+			return FReply::Handled().ReleaseMouseCapture();
+		}
+		virtual FReply OnDragDetected(const FGeometry&, const FPointerEvent&) override
+		{
+			bPressed = false;
+			UPortalisCombatSubsystem* C = Combat(Hud);
+			const FPortalisAbility* A = C ? C->GetSlotAbility(Slot) : nullptr;
+			if (!A)
+			{
+				return FReply::Unhandled();   // leerer Platz: nichts zu ziehen
+			}
+			return FReply::Handled().BeginDragDrop(FPortalisBarDragOp::New(Slot, *A));
+		}
+		virtual void OnDragEnter(const FGeometry&, const FDragDropEvent& E) override { bHover = E.GetOperationAs<FPortalisBarDragOp>().IsValid(); }
+		virtual void OnDragLeave(const FDragDropEvent&) override { bHover = false; }
+		virtual FReply OnDrop(const FGeometry&, const FDragDropEvent& E) override
+		{
+			bHover = false;
+			if (TSharedPtr<FPortalisBarDragOp> Op = E.GetOperationAs<FPortalisBarDragOp>())
+			{
+				if (UPortalisCombatSubsystem* C = Combat(Hud))
+				{
+					C->SwapSlots(Op->FromSlot, Slot);
+				}
+				return FReply::Handled();
+			}
+			return FReply::Unhandled();
+		}
+
+	private:
+		TWeakObjectPtr<UPortalisHUDSubsystem> Hud;
+		int32 Slot = 0;
+		bool bPressed = false;
+		bool bHover = false;
+	};
+
 	TSharedRef<SWidget> MakeActionButton(TWeakObjectPtr<UPortalisHUDSubsystem> Hud, int32 Slot)
 	{
 		auto Ability = [Hud, Slot]() -> const FPortalisAbility*
@@ -667,21 +787,11 @@ namespace
 		};
 		return SNew(SBox).WidthOverride(ButtonSize).HeightOverride(ButtonSize)
 			[
+				SNew(SPortalisActionSlot).Hud(Hud).Slot(Slot)
+				[
 				SNew(SBorder)
 				.BorderImage(Round(FLinearColor(0.f, 0.f, 0.f, 0.7f), 6.f, PanelEdge, 1.5f))
 				.Padding(3.f)
-				.OnMouseButtonDown_Lambda([Hud, Slot](const FGeometry&, const FPointerEvent& E)
-				{
-					if (UPortalisHUDSubsystem::IsEditing())
-					{
-						return FReply::Unhandled();
-					}
-					if (UPortalisCombatSubsystem* C = Combat(Hud))
-					{
-						C->UseSlot(Slot);
-					}
-					return FReply::Handled();
-				})
 				.ToolTipText_Lambda([Ability, Slot]()
 				{
 					const FPortalisAbility* A = Ability();
@@ -755,6 +865,7 @@ namespace
 						SNew(STextBlock).Font(Font(10)).ColorAndOpacity(FLinearColor(0.95f, 0.95f, 0.95f))
 						.Text(UPortalisCombatSubsystem::GetSlotKeyLabel(Slot))
 					]
+				]
 				]
 			];
 	}

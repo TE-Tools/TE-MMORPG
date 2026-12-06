@@ -497,6 +497,24 @@ void UPortalisCombatSubsystem::LoadBar()
 	}
 }
 
+void UPortalisCombatSubsystem::SwapSlots(int32 A, int32 B)
+{
+	// Thomas 06.12.: Fähigkeiten in der Leiste per Ziehen umsortieren – zwei Plätze tauschen und speichern
+	if (A == B || A < 0 || B < 0 || A >= NumSlots || B >= NumSlots)
+	{
+		return;
+	}
+	Swap(Bar[A], Bar[B]);
+	TArray<FString> Ids;
+	for (int32 i = 0; i < NumSlots; ++i)
+	{
+		Ids.Add(Bar[i].IsNone() ? FString() : Bar[i].ToString());
+	}
+	const FPortalisCharacterDef& Char = PortalisCharacters::Active();
+	GConfig->SetString(*PortalisCharacters::Section(), *(TEXT("Leiste_") + Char.ClassId.ToString()), *FString::Join(Ids, TEXT(",")), GGameUserSettingsIni);
+	GConfig->Flush(false, GGameUserSettingsIni);
+}
+
 FText UPortalisCombatSubsystem::GetSlotKeyLabel(int32 Slot)
 {
 	return FText::AsNumber((Slot + 1) % 10);
