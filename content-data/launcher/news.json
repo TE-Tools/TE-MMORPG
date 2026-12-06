@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "id": "2026-12-06-patch",
+      "kind": "patch",
+      "title": "Patch: Schwimmen und 24 neue Quests",
+      "date": "2026-12-06",
+      "text": "Im tiefen Wasser schwimmt deine Figur jetzt von selbst, Kopf über Wasser – im Flachen läufst du wieder. Das Meer verschwindet nicht mehr, wenn du die Kamera nach unten neigst. 24 neue Quests in den Startgebieten: Nerai (9), Ezhari, Aeren und Velthari (je 5). Jedes Volk erreicht jetzt allein mit Quests Stufe 10."
+    },
+    {
       "id": "2026-12-05-patch",
       "kind": "patch",
       "title": "Patch: lebendigere Städte, Atemluft, Gezeitenbucht",
