@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "tsx watch src/main.ts",
-    "start": "node dist/main.js",
+    "start": "node --import tsx dist/main.js",
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
@@ -20,11 +20,14 @@
     "@node-rs/argon2": "^2.2.2",
     "hono": "^4.13.23",
     "zod": "^4.6.7",
+    "tsx": "^4.23.15",
     "@portalis/content": "*"
+  },
+  "optionalDependencies": {
+    "@node-rs/argon2-linux-x64-gnu": "2.2.2"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
-    "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   }
