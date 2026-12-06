@@ -11,8 +11,9 @@
 
   Aufruf:   powershell -File tools\release\freigabe.ps1            (packen + freigeben, dauert lange)
             powershell -File tools\release\freigabe.ps1 -NurDaten  (nur content-data erneuern, ohne neu zu packen)
+            powershell -File tools\release\freigabe.ps1 -NurHochladen  (nur release\current auf den Linux-Server laden)
 #>
-param([switch]$NurDaten)
+param([switch]$NurDaten, [switch]$NurHochladen)
 $ErrorActionPreference = 'Stop'
 $root    = Resolve-Path (Join-Path $PSScriptRoot '..\..')
 $project = Join-Path $root 'game\Portalis.uproject'
@@ -23,6 +24,50 @@ $vorher  = Join-Path $release 'vorher'
 $version = Get-Date -Format 'yyyy.MM.dd-HHmm'
 New-Item -ItemType Directory -Force $release | Out-Null
 if (Test-Path $neu) { Remove-Item -Recurse -Force $neu }
+
+# Auf den Linux-Server hochladen (WAS-LAEUFT-WO.md vom Server-Stick, Teil 2). Erst in <fassung>.upload, dann umbenennen
+# und die Verknüpfung „current“ in einem Schritt umlegen – Spieler sehen nie eine halbe Fassung. Ist der Server nicht
+# erreichbar oder fehlt der Schlüssel, bleibt es bei der Freigabe hier auf diesem PC.
+function Send-ZumServer {
+  $serverIp = if ($env:PORTALIS_SERVER_IP) { $env:PORTALIS_SERVER_IP } else { '192.168.0.200' }
+  $schluessel = Join-Path $env:USERPROFILE '.ssh\portalis_deploy'
+  if (-not ((Test-Path $schluessel) -and (Test-NetConnection $serverIp -Port 22 -WarningAction SilentlyContinue).TcpTestSucceeded)) {
+    Write-Host "Server $serverIp nicht erreichbar oder kein Schlüssel – nur hier freigegeben."
+    return
+  }
+  Write-Host "Lade Fassung $version auf den Server $serverIp hoch …"
+  $lokal = (Resolve-Path $current).Path -replace '\\', '/'
+  $basis = '/var/lib/portalis/release'
+  # sftp übernimmt die Windows-Rechte (nur Eigentümer) – der Dienst „portalis“ muss aber lesen dürfen: danach
+  # jeden Ordner auf 755 und jede Datei auf 644 setzen (eine Zeile je Eintrag, läuft in derselben Verbindung)
+  $ziel = "$basis/fassungen/$version.upload"
+  $wurzel = (Resolve-Path $current).Path
+  $rechte = @("chmod 755 `"$ziel`"") + @(Get-ChildItem $wurzel -Recurse | ForEach-Object {
+    $rel = $_.FullName.Substring($wurzel.Length).TrimStart('\') -replace '\\', '/'
+    if ($_.PSIsContainer) { "chmod 755 `"$ziel/$rel`"" } else { "chmod 644 `"$ziel/$rel`"" }
+  })
+  $batch = @"
+put -r "$lokal" "$ziel"
+$($rechte -join "`n")
+rename "$ziel" "$basis/fassungen/$version"
+-rm "$basis/current.neu"
+ln -s "$basis/fassungen/$version" "$basis/current.neu"
+rename "$basis/current.neu" "$basis/current"
+"@
+  $datei = New-TemporaryFile
+  Set-Content -Path $datei -Value $batch -Encoding ascii
+  sftp -q -b $datei -i $schluessel -o StrictHostKeyChecking=accept-new "portalis-deploy@$serverIp"
+  $ok = $LASTEXITCODE -eq 0
+  Remove-Item $datei
+  if ($ok) { Write-Host "Server: Fassung $version ist aktiv (http://${serverIp}:8080/launcher/info)" }
+  else { Write-Warning 'Hochladen auf den Server fehlgeschlagen – die Freigabe hier auf diesem PC gilt trotzdem.' }
+}
+
+if ($NurHochladen) {
+  $version = (Get-Content (Join-Path $current 'manifest.json') -Raw | ConvertFrom-Json).version
+  Send-ZumServer
+  return
+}
 
 if ($NurDaten) {
   if (-not (Test-Path (Join-Path $current 'Portalis.exe'))) { throw 'Noch keine gepackte Fassung in release\current – erst ohne -NurDaten aufrufen.' }
@@ -91,30 +136,4 @@ if (Test-Path $current) {
 }
 if (-not $getauscht) { Rename-Item $neu 'current' }
 Write-Host "Freigegeben: Fassung $version in $current"
-
-# Auf den Linux-Server hochladen (WAS-LAEUFT-WO.md vom Server-Stick, Teil 2). Erst in <fassung>.upload, dann umbenennen
-# und die Verknüpfung „current“ in einem Schritt umlegen – Spieler sehen nie eine halbe Fassung. Ist der Server nicht
-# erreichbar oder fehlt der Schlüssel, bleibt es bei der Freigabe hier auf diesem PC.
-$serverIp = if ($env:PORTALIS_SERVER_IP) { $env:PORTALIS_SERVER_IP } else { '192.168.0.200' }
-$schluessel = Join-Path $env:USERPROFILE '.ssh\portalis_deploy'
-if ((Test-Path $schluessel) -and (Test-NetConnection $serverIp -Port 22 -WarningAction SilentlyContinue).TcpTestSucceeded) {
-  Write-Host "Lade Fassung $version auf den Server $serverIp hoch …"
-  $lokal = (Resolve-Path $current).Path -replace '\\', '/'
-  $basis = '/var/lib/portalis/release'
-  $batch = @"
-put -r "$lokal" "$basis/fassungen/$version.upload"
-rename "$basis/fassungen/$version.upload" "$basis/fassungen/$version"
--rm "$basis/current.neu"
-ln -s "$basis/fassungen/$version" "$basis/current.neu"
-rename "$basis/current.neu" "$basis/current"
-"@
-  $datei = New-TemporaryFile
-  Set-Content -Path $datei -Value $batch -Encoding ascii
-  sftp -q -b $datei -i $schluessel -o StrictHostKeyChecking=accept-new "portalis-deploy@$serverIp"
-  $ok = $LASTEXITCODE -eq 0
-  Remove-Item $datei
-  if ($ok) { Write-Host "Server: Fassung $version ist aktiv (http://${serverIp}:8080/launcher/info)" }
-  else { Write-Warning 'Hochladen auf den Server fehlgeschlagen – die Freigabe hier auf diesem PC gilt trotzdem.' }
-} else {
-  Write-Host "Server $serverIp nicht erreichbar oder kein Schlüssel – nur hier freigegeben."
-}
+Send-ZumServer
