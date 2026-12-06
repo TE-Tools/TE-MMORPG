@@ -21,7 +21,10 @@
 param(
   [string[]]$Karten = @('Falkenrast'),
   [switch]$Autostart, [switch]$AutostartAus, [switch]$Stopp,
-  [string]$Engine = 'C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe'
+  [string]$Engine = 'C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe',
+  # Interne Schnittstelle des Portalis-Servers. Linux-Server im Heimnetz: -Backend http://192.168.0.200:8081
+  # (Schlüssel vorher mit tools\server\serverschluessel-holen.ps1 übernehmen)
+  [string]$Backend = $(if ($env:PORTALIS_INTERN) { $env:PORTALIS_INTERN } else { 'http://127.0.0.1:8081' })
 )
 $ErrorActionPreference = 'Stop'
 $root    = Resolve-Path (Join-Path $PSScriptRoot '..\..')
@@ -52,7 +55,7 @@ if ($AutostartAus) {
 }
 if ($Autostart) {
   $action  = New-ScheduledTaskAction -Execute 'powershell.exe' `
-             -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Minimized -File `"$PSCommandPath`" -Karten $($Karten -join ',')"
+             -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Minimized -File `"$PSCommandPath`" -Karten $($Karten -join ',') -Backend $Backend"
   $trigger = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
   $trigger.Delay = 'PT1M'   # eine Minute nach der Anmeldung: der Portalis-Server soll zuerst laufen
   $set     = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit 0
@@ -77,7 +80,7 @@ function Start-Gebiet([string]$Karte, [int]$Port) {
     "`"$project`"",
     "/Game/Portalis/Maps/$Karte`?game=/Game/Blueprints/GM_Sandbox.GM_Sandbox_C",
     '-server', '-nosteam', '-unattended', '-nosplash', "-port=$Port",
-    "-PortalisZone=$zone", '-PortalisAdresse=*', '-PortalisIntern=http://127.0.0.1:8081',
+    "-PortalisZone=$zone", '-PortalisAdresse=*', "-PortalisIntern=$Backend",
     "`"-abslog=$log`""
   )
   $p = Start-Process -FilePath $Engine -ArgumentList $args_ -WindowStyle Hidden -PassThru
@@ -91,6 +94,7 @@ foreach ($k in $Karten) {
   if ($schon) { Write-Host "Gebiet $k läuft schon."; $laufend[$k] = Get-Process -Id @($schon)[0].ProcessId; continue }
   $laufend[$k] = Start-Gebiet $k $plan[$k]
 }
+Write-Host "Backend: $Backend"
 Write-Host 'Gebiets-Server laufen. Dieses Fenster offen lassen – es startet abgestürzte Gebiete neu.'
 Write-Host 'Beenden: Fenster schließen und  powershell -File tools\server\zonenserver-starten.ps1 -Stopp'
 while ($true) {
