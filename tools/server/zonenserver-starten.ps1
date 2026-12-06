@@ -63,6 +63,15 @@ if ($Autostart) {
   Write-Host "Autostart eingerichtet: $($Karten -join ', ') starten bei jeder Anmeldung an Windows."
 }
 
+# Adresse, unter der Spieler diese Gebiete erreichen: Läuft der Portalis-Server auf diesem PC, reicht * (= seine Adresse).
+# Läuft er woanders (Linux-Server), die Heimnetz-Adresse dieses PCs auf dem Weg zum Server melden.
+$backendHost = ([Uri]$Backend).Host
+$adresse = '*'
+if ($backendHost -notin @('127.0.0.1', 'localhost')) {
+  $adresse = (Find-NetRoute -RemoteIPAddress $backendHost -ErrorAction Stop | Where-Object IPAddress | Select-Object -First 1).IPAddress
+  if (-not $adresse) { throw "Keine Netzwerk-Verbindung zu $backendHost gefunden." }
+}
+
 if (-not (Test-Path $Engine)) { throw "Unreal Engine nicht gefunden: $Engine" }
 if (-not (Test-Path $envFile)) { throw 'Zuerst den Portalis-Server einmal starten (server-starten.ps1) – er legt die Schlüssel an.' }
 foreach ($line in Get-Content $envFile) {
@@ -80,7 +89,7 @@ function Start-Gebiet([string]$Karte, [int]$Port) {
     "`"$project`"",
     "/Game/Portalis/Maps/$Karte`?game=/Game/Blueprints/GM_Sandbox.GM_Sandbox_C",
     '-server', '-nosteam', '-unattended', '-nosplash', "-port=$Port",
-    "-PortalisZone=$zone", '-PortalisAdresse=*', "-PortalisIntern=$Backend",
+    "-PortalisZone=$zone", "-PortalisAdresse=$adresse", "-PortalisIntern=$Backend",
     "`"-abslog=$log`""
   )
   $p = Start-Process -FilePath $Engine -ArgumentList $args_ -WindowStyle Hidden -PassThru
@@ -94,7 +103,7 @@ foreach ($k in $Karten) {
   if ($schon) { Write-Host "Gebiet $k läuft schon."; $laufend[$k] = Get-Process -Id @($schon)[0].ProcessId; continue }
   $laufend[$k] = Start-Gebiet $k $plan[$k]
 }
-Write-Host "Backend: $Backend"
+Write-Host "Backend: $Backend - Spieler erreichen die Gebiete unter $adresse"
 Write-Host 'Gebiets-Server laufen. Dieses Fenster offen lassen – es startet abgestürzte Gebiete neu.'
 Write-Host 'Beenden: Fenster schließen und  powershell -File tools\server\zonenserver-starten.ps1 -Stopp'
 while ($true) {
