@@ -1,0 +1,29 @@
+{
+  "id": "wuermer-im-spaltenfeld",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-rhimen",
+  "prerequisites": [
+    "in-der-spalte"
+  ],
+  "name": "Würmer im Spaltenfeld",
+  "level": 7,
+  "giver": "torvik-spaltengaenger",
+  "turnIn": "torvik-spaltengaenger",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "spaltenwurm",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Meine Leute können keinen Schritt ins Spaltenfeld setzen, ohne dass ein Wurm aus dem Eis bricht. Wir brauchen einen sicheren Weg zum Lager. Mach die Würmer weniger.",
+    "done": "Acht Würmer? Dann markiere ich den Weg mit Fahnen, solange er noch frei ist. Gut gemacht."
+  },
+  "rewards": {
+    "xp": 3600,
+    "copper": 32,
+    "items": []
+  }
+}

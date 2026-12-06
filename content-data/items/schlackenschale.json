@@ -1,0 +1,10 @@
+{
+  "id": "schlackenschale",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 0,
+  "name": "Schlackenschale",
+  "kind": "quest",
+  "description": "Ein Stück Rückenschale eines Schlackenkriechers, hart wie gebrannter Ton."
+}

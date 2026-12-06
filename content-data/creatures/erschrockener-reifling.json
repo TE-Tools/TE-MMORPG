@@ -9,6 +9,11 @@
   ],
   "loot": [
     {
+      "item": "reifhauch",
+      "chance": 0.6,
+      "quest": "reiflinge-im-frostwald"
+    },
+    {
       "item": "reiflingssplitter",
       "chance": 0.6,
       "quest": "splitter-fuer-neyla"

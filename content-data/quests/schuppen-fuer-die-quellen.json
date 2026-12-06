@@ -1,0 +1,34 @@
+{
+  "id": "schuppen-fuer-die-quellen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-rhimen",
+  "prerequisites": [
+    "was-unter-dem-see-liegt"
+  ],
+  "name": "Schuppen für die Quellen",
+  "level": 6,
+  "giver": "oswin-haller",
+  "turnIn": "oswin-haller",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "frostkamm",
+      "place": "Heiße Quellen"
+    },
+    {
+      "type": "sammeln",
+      "item": "schattenschuppe",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Die Leute aus dem Tal zahlen gut für Schattenschuppen – im warmen Wasser werden sie weich wie Leder. Fang mir fünf von den Seeschatten und prüf an den Heißen Quellen, ob sie wirklich weich werden.",
+    "done": "Weich wie ein Handschuh! Das wird ein gutes Geschäft für den Bund – und für dich ein guter Lohn."
+  },
+  "rewards": {
+    "xp": 3000,
+    "copper": 26,
+    "items": []
+  }
+}

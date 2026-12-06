@@ -1,0 +1,34 @@
+{
+  "id": "farben-aus-dem-kronenwald",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-velthari",
+  "prerequisites": [
+    "welkende-blueten"
+  ],
+  "name": "Farben aus dem Kronenwald",
+  "level": 4,
+  "giver": "maelis-laubwind",
+  "turnIn": "maelis-laubwind",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "gruenschleier",
+      "place": "Kronenwald"
+    },
+    {
+      "type": "toeten",
+      "creature": "welkling",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Im Kronenwald wachsen die Blüten, aus denen ich mein schönstes Rot mache. Aber die Welklinge lassen alles verdorren, was sie berühren. Treib sie fort, bevor keine Blüte mehr übrig ist.",
+    "done": "Die Blüten richten sich schon wieder auf. Dafür färbe ich dir ein Tuch – in jeder Farbe, die du willst."
+  },
+  "rewards": {
+    "xp": 2500,
+    "copper": 20,
+    "items": []
+  }
+}

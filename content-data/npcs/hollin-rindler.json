@@ -5,7 +5,8 @@
   "title": "Schreiner von Lethwyn",
   "zone": "gruenschleier",
   "roles": [
-    "bewohner"
+    "bewohner",
+    "questgeber"
   ],
   "description": "Hat die meisten Brücken zwischen den Bäumen gebaut. Sitzt nach der Arbeit gern in der Goldenen Blüte."
 }

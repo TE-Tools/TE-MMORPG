@@ -5,7 +5,8 @@
   "title": "Feenhüterin",
   "zone": "gruenschleier",
   "roles": [
-    "bewohner"
+    "bewohner",
+    "questgeber"
   ],
   "description": "Kümmert sich um die kleinen Lichtfeen, die um Lethwyn fliegen. Auf ihrer Schulter sitzt fast immer eine."
 }

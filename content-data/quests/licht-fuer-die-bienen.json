@@ -1,0 +1,29 @@
+{
+  "id": "licht-fuer-die-bienen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-velthari",
+  "prerequisites": [
+    "blaue-pilze"
+  ],
+  "name": "Licht für die Bienen",
+  "level": 6,
+  "giver": "oren-tauglanz",
+  "turnIn": "oren-tauglanz",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "leuchtschleim",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Meine Bienen finden nachts nicht mehr heim, seit die Lichtfeen unruhig sind. Mit Leuchtschleim der Schnecken aus dem Pilzhain markiere ich die Stöcke. Sechs Tropfen reichen.",
+    "done": "Seht nur, wie die Stöcke leuchten! Heute Nacht kommt jede Biene heim. Nimm etwas Honig mit, wenn du gehst."
+  },
+  "rewards": {
+    "xp": 3200,
+    "copper": 26,
+    "items": []
+  }
+}

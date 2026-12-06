@@ -1,0 +1,29 @@
+{
+  "id": "der-raureif-erwacht",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-rhimen",
+  "prerequisites": [
+    "die-gefrorene-stadt"
+  ],
+  "name": "Der Raureif erwacht",
+  "level": 9,
+  "giver": "brann-kaltschmied",
+  "turnIn": "brann-kaltschmied",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "raureifkern",
+      "count": 3
+    }
+  ],
+  "text": {
+    "intro": "In den Raureifwächtern sitzen Eiskerne, die nicht einmal in meiner Esse schmelzen. Ich will wissen, warum. Drei Kerne, und ich zeige dir, was man daraus schmieden kann.",
+    "done": "Kalt, sogar in der Glut … Daraus wird eine Klinge, die nie stumpf wird. Wenn ich herausfinde, wie. Danke dir."
+  },
+  "rewards": {
+    "xp": 5400,
+    "copper": 45,
+    "items": []
+  }
+}

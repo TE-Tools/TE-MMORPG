@@ -9,6 +9,11 @@
   ],
   "loot": [
     {
+      "item": "rindenkaeferpanzer",
+      "chance": 0.6,
+      "quest": "kaefer-im-gebaelk"
+    },
+    {
       "item": "blaetterschirm",
       "chance": 0.6
     },

@@ -9,6 +9,11 @@
   ],
   "loot": [
     {
+      "item": "glutwaechterkern",
+      "chance": 0.5,
+      "quest": "die-glut-der-waechter"
+    },
+    {
       "item": "vareshs-herdzeichen",
       "chance": 0.3,
       "quest": "vareshs-spur"

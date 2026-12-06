@@ -1,0 +1,34 @@
+{
+  "id": "woelfe-an-den-moraenen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-rhimen",
+  "prerequisites": [
+    "eisloecher"
+  ],
+  "name": "Wölfe an den Moränen",
+  "level": 3,
+  "giver": "joren-eisbruch",
+  "turnIn": "joren-eisbruch",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "frostkamm",
+      "place": "Moränen"
+    },
+    {
+      "type": "toeten",
+      "creature": "schneewolf",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "An den Moränen jagt ein Rudel Schneewölfe die Händler, die über den Pass kommen. Ohne Händler kein Salz, ohne Salz kein Fisch für den Winter. Dünn das Rudel aus.",
+    "done": "Die Händler können wieder ruhig schlafen. Und ich auch, wenn ich ehrlich bin."
+  },
+  "rewards": {
+    "xp": 1800,
+    "copper": 14,
+    "items": []
+  }
+}

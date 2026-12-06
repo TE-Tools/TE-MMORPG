@@ -1,0 +1,29 @@
+{
+  "id": "schlacke-fuer-die-mauern",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-ezhari",
+  "prerequisites": [
+    "die-inschrift"
+  ],
+  "name": "Schlacke für die Mauern",
+  "level": 6,
+  "giver": "tavor-obsidianbrecher",
+  "turnIn": "tavor-obsidianbrecher",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "schlackenschale",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Das Lager der Fremden braucht eine Mauer, die Glut und Asche standhält. Die Schalen der Schlackenkriecher halten mehr aus als jeder Stein. Sechs Stück, und ich setze die erste Reihe.",
+    "done": "Hart wie gebrannter Ton und leicht wie Holz. Wer hätte gedacht, dass diese Kriecher einmal Mauern bauen."
+  },
+  "rewards": {
+    "xp": 3000,
+    "copper": 24,
+    "items": []
+  }
+}

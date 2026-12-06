@@ -1,0 +1,34 @@
+{
+  "id": "feen-im-moor",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-velthari",
+  "prerequisites": [
+    "moorgeister"
+  ],
+  "name": "Feen im Moor",
+  "level": 7,
+  "giver": "tamsin-flimmerblatt",
+  "turnIn": "tamsin-flimmerblatt",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "gruenschleier",
+      "place": "Moor"
+    },
+    {
+      "type": "toeten",
+      "creature": "erwachter-moorgeist",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Drei meiner Lichtfeen sind ins Moor geflogen und nicht zurückgekommen. Die Moorgeister halten sie fest, das spüre ich. Befreie das Moor, dann finden sie den Weg nach Hause.",
+    "done": "Da sind sie! Alle drei, und sie sitzen schon wieder auf meiner Schulter. Sie mögen dich, weißt du?"
+  },
+  "rewards": {
+    "xp": 4000,
+    "copper": 32,
+    "items": []
+  }
+}

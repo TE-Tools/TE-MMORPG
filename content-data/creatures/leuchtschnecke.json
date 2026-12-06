@@ -9,6 +9,11 @@
   ],
   "loot": [
     {
+      "item": "leuchtschleim",
+      "chance": 0.6,
+      "quest": "licht-fuer-die-bienen"
+    },
+    {
       "item": "blauer-pilz",
       "chance": 0.5,
       "quest": "blaue-pilze"

@@ -1,0 +1,33 @@
+{
+  "id": "die-glut-der-waechter",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-ezhari",
+  "prerequisites": [
+    "vareshs-spur"
+  ],
+  "name": "Die Glut der Wächter",
+  "level": 9,
+  "giver": "mirun-aschenstimme",
+  "turnIn": "herdmutter-sarekh",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "glutwaechterkern",
+      "count": 3
+    },
+    {
+      "type": "sprechen",
+      "npc": "herdmutter-sarekh"
+    }
+  ],
+  "text": {
+    "intro": "Die Glutwächter an der Pforte tragen glühende Kerne in der Brust. Die Alten sagen, darin brennt die Glut der ersten Ezhari. Bring drei davon zur Herdmutter – sie soll entscheiden, was wir damit tun.",
+    "done": "Ahnenglut … Mirun hatte recht. Ich lege die Kerne in den Herdstein, dann wärmen die Ersten wieder unser Volk. Du hast uns mehr gebracht als Steine, Kind der Glut."
+  },
+  "rewards": {
+    "xp": 5200,
+    "copper": 45,
+    "items": []
+  }
+}

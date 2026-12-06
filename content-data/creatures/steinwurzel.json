@@ -9,6 +9,11 @@
   ],
   "loot": [
     {
+      "item": "steinwurzelherz",
+      "chance": 0.5,
+      "quest": "steinwurzelherzen"
+    },
+    {
       "item": "steinsplitter-mit-zeichen",
       "chance": 0.4,
       "quest": "hinter-dem-wasserfall"

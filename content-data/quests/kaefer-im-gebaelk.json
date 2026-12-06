@@ -1,0 +1,34 @@
+{
+  "id": "kaefer-im-gebaelk",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-velthari",
+  "prerequisites": [
+    "erstes-laub"
+  ],
+  "name": "Käfer im Gebälk",
+  "level": 2,
+  "giver": "hollin-rindler",
+  "turnIn": "hollin-rindler",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "rindenkaefer",
+      "count": 8
+    },
+    {
+      "type": "sammeln",
+      "item": "rindenkaeferpanzer",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Die Rindenkäfer fressen sich durch meine Brücken. Wenn das so weitergeht, fällt der nächste Händler samt Karren ins Moos. Mach Jagd auf sie und bring mir ihre Panzer – ich will sehen, welche Art es ist.",
+    "done": "Rindenkäfer aus dem Süden, das dachte ich mir. Jetzt weiß ich, mit welchem Harz ich die Brücken streichen muss."
+  },
+  "rewards": {
+    "xp": 1500,
+    "copper": 12,
+    "items": []
+  }
+}

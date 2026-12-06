@@ -1,0 +1,34 @@
+{
+  "id": "rauch-ueber-den-quellen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-ezhari",
+  "prerequisites": [
+    "schutz-fuer-das-lager"
+  ],
+  "name": "Rauch über den Quellen",
+  "level": 7,
+  "giver": "haldis-wegemann",
+  "turnIn": "haldis-wegemann",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "glutkessel",
+      "place": "Dampfquellen"
+    },
+    {
+      "type": "toeten",
+      "creature": "rauchpirscher",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Bei den Dampfquellen schleichen wieder Rauchpirscher. Meine Träger trauen sich nicht mehr hin, und ohne das heiße Wasser wäscht hier keiner mehr die Asche ab. Räum die Quellen frei.",
+    "done": "Die Träger sind schon unterwegs. Und du – nimm dir ein Bad, du hast es dir verdient. Du riechst nach Rauchpirscher."
+  },
+  "rewards": {
+    "xp": 3800,
+    "copper": 30,
+    "items": []
+  }
+}

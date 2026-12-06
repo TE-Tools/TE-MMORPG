@@ -1,0 +1,34 @@
+{
+  "id": "reiflinge-im-frostwald",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-rhimen",
+  "prerequisites": [
+    "splitter-fuer-neyla"
+  ],
+  "name": "Reiflinge im Frostwald",
+  "level": 4,
+  "giver": "silja-reifhand",
+  "turnIn": "silja-reifhand",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "erschrockener-reifling",
+      "count": 6
+    },
+    {
+      "type": "sammeln",
+      "item": "reifhauch",
+      "count": 4
+    }
+  ],
+  "text": {
+    "intro": "Die Reiflinge sind ganz außer sich, seit das Eis bricht. Wer einen beruhigt, findet danach seinen Reifhauch – damit halte ich meine Beute frisch. Vier Schalen bitte, und sei nicht zu grob.",
+    "done": "Vier Schalen voller Kälte. Damit hält mein Fleisch bis zum Frühjahr. Danke, und grüß den kleinen Reifling von mir, falls du ihn siehst."
+  },
+  "rewards": {
+    "xp": 2400,
+    "copper": 18,
+    "items": []
+  }
+}

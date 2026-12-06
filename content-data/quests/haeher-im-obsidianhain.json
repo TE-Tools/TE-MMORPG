@@ -1,0 +1,34 @@
+{
+  "id": "haeher-im-obsidianhain",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-ezhari",
+  "prerequisites": [
+    "blaues-ahnenfeuer"
+  ],
+  "name": "Häher im Obsidianhain",
+  "level": 5,
+  "giver": "ishka-russwind",
+  "turnIn": "ishka-russwind",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "glutkessel",
+      "place": "Obsidianhain"
+    },
+    {
+      "type": "toeten",
+      "creature": "funkenhaeher",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Im Obsidianhain nisten Funkenhäher, die alles Glänzende stehlen – sogar die Opfergaben an den Ahnenfeuern. Geh hin und vertreib sie, bevor sie auch noch das Feuer selbst holen.",
+    "done": "Der Hain ist still? Gut. Ein Häher, der Ahnengaben stiehlt, bringt Unglück über das ganze Lager."
+  },
+  "rewards": {
+    "xp": 2600,
+    "copper": 20,
+    "items": []
+  }
+}

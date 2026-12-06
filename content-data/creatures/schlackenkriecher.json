@@ -9,6 +9,11 @@
   ],
   "loot": [
     {
+      "item": "schlackenschale",
+      "chance": 0.55,
+      "quest": "schlacke-fuer-die-mauern"
+    },
+    {
       "item": "obsidianbrocken",
       "chance": 0.5
     },

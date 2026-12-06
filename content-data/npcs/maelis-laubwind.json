@@ -5,7 +5,8 @@
   "title": "Blütenfärberin",
   "zone": "gruenschleier",
   "roles": [
-    "bewohner"
+    "bewohner",
+    "questgeber"
   ],
   "description": "Färbt Stoffe mit Blütenfarben in allen Farben des Waldes. Die Frau von Ilvar."
 }

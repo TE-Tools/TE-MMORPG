@@ -5,7 +5,8 @@
   "title": "Heilkundige",
   "zone": "gruenschleier",
   "roles": [
-    "bewohner"
+    "bewohner",
+    "questgeber"
   ],
   "description": "Eine alte Heilkundige, die Kerron Pilzhand das Heilen beigebracht hat."
 }

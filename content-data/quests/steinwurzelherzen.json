@@ -1,0 +1,29 @@
+{
+  "id": "steinwurzelherzen",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-velthari",
+  "prerequisites": [
+    "hinter-dem-wasserfall"
+  ],
+  "name": "Steinwurzelherzen",
+  "level": 9,
+  "giver": "ylva-rindenruh",
+  "turnIn": "kerron-pilzhand",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "steinwurzelherz",
+      "count": 3
+    }
+  ],
+  "text": {
+    "intro": "Die Steinwurzeln am Wasserfall waren einst Bäume wie wir. In ihrem Innern pocht noch ein Rest Leben. Bring drei ihrer Herzen zu Kerron – vielleicht kann er damit heilen, was die Wurzeln krank macht.",
+    "done": "Ylva schickt dich? Dann hat sie Hoffnung, und das will etwas heißen. Ich werde aus diesen Herzen eine Salbe machen – für den Wald selbst."
+  },
+  "rewards": {
+    "xp": 5400,
+    "copper": 45,
+    "items": []
+  }
+}

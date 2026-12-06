@@ -1,0 +1,34 @@
+{
+  "id": "funken-fuer-die-esse",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-ezhari",
+  "prerequisites": [
+    "wilde-glutlinge"
+  ],
+  "name": "Funken für die Esse",
+  "level": 3,
+  "giver": "kesh-funkenschlag",
+  "turnIn": "kesh-funkenschlag",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "junger-glutling",
+      "count": 8
+    },
+    {
+      "type": "sammeln",
+      "item": "glutlingsfunke",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Meine Esse frisst gewöhnliche Kohle wie nichts. Glutlingsfunken dagegen brennen tagelang. Die jungen Glutlinge auf den Schlackenfeldern tragen sie in sich – hol mir fünf.",
+    "done": "Sieh nur, wie sie tanzen! Damit schmiede ich eine Woche ohne neue Kohle. Komm wieder, wenn du eine Klinge brauchst."
+  },
+  "rewards": {
+    "xp": 1800,
+    "copper": 14,
+    "items": []
+  }
+}

@@ -47,14 +47,19 @@ alias = {"soeldner": "graufichtenwolf"}
 zone_of_map = {z: m for m, zl in maps.items() for z in zl}
 # Orte je Karte: Karten-JSON + Zusatzorte in QuestUi
 places = defaultdict(set)
+def simple(s):  # wie Simplify() in PortalisQuestUi.cpp: „Die/Der/Das“ vorne zählt nicht
+    for p in ("Die ", "Der ", "Das "):
+        if s.startswith(p):
+            s = s[len(p):]
+    return s.lower()
 for m, f in (("Falkenrast", "falkenrast"), ("Glutkessel", "glutkessel"), ("Frostkamm", "frostkamm"), ("Gruenschleier", "gruenschleier"),
              ("Gezeitenbucht", "gezeitenbucht")):
     kp = os.path.join(root, "game", "Content", "Slate", "Karte", f + ".json")
     if os.path.exists(kp):
         with open(kp, encoding="utf-8") as h:
-            places[m] |= {o["name"] for o in json.load(h).get("orte", [])}
+            places[m] |= {simple(o["name"]) for o in json.load(h).get("orte", [])}
 for m, n in re.findall(r'\{ TEXT\("(\w+)"\), TEXT\("([^"]+)"\)', qui):
-    places[m].add(n)
+    places[m].add(simple(n))
 # Questbeute: Gegenstand → Arten, die ihn fallen lassen
 drops = defaultdict(set)
 for c in creatures.values():
@@ -84,7 +89,7 @@ for q in sorted(quests.values(), key=lambda q: q["level"]):
                 probs.append(f"Art {c} ohne Lager")
         elif o["type"] == "sprechen" and o["npc"] not in spawned_npcs:
             probs.append(f"Figur {o['npc']} fehlt")
-        elif o["type"] == "erreichen" and o.get("place") and o["place"] not in places[m]:
+        elif o["type"] == "erreichen" and o.get("place") and simple(o["place"]) not in places[m]:
             probs.append(f"Ort '{o['place']}' fehlt")
         elif o["type"] == "sammeln":
             gather = open(os.path.join(src, "PortalisGather.cpp"), encoding="utf-8").read()

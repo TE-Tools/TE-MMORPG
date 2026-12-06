@@ -9,6 +9,11 @@
   ],
   "loot": [
     {
+      "item": "schattenschuppe",
+      "chance": 0.6,
+      "quest": "schuppen-fuer-die-quellen"
+    },
+    {
       "item": "seeherz",
       "chance": 0.4,
       "quest": "was-unter-dem-see-liegt"

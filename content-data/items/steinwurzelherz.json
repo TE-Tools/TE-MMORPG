@@ -1,0 +1,10 @@
+{
+  "id": "steinwurzelherz",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 0,
+  "name": "Steinwurzelherz",
+  "kind": "quest",
+  "description": "Ein Knoten aus Holz und Stein aus dem Innern einer Steinwurzel. Darin pocht noch etwas Leben."
+}
