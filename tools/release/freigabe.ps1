@@ -91,3 +91,30 @@ if (Test-Path $current) {
 }
 if (-not $getauscht) { Rename-Item $neu 'current' }
 Write-Host "Freigegeben: Fassung $version in $current"
+
+# Auf den Linux-Server hochladen (WAS-LAEUFT-WO.md vom Server-Stick, Teil 2). Erst in <fassung>.upload, dann umbenennen
+# und die Verknüpfung „current“ in einem Schritt umlegen – Spieler sehen nie eine halbe Fassung. Ist der Server nicht
+# erreichbar oder fehlt der Schlüssel, bleibt es bei der Freigabe hier auf diesem PC.
+$serverIp = if ($env:PORTALIS_SERVER_IP) { $env:PORTALIS_SERVER_IP } else { '192.168.0.200' }
+$schluessel = Join-Path $env:USERPROFILE '.ssh\portalis_deploy'
+if ((Test-Path $schluessel) -and (Test-NetConnection $serverIp -Port 22 -WarningAction SilentlyContinue).TcpTestSucceeded) {
+  Write-Host "Lade Fassung $version auf den Server $serverIp hoch …"
+  $lokal = (Resolve-Path $current).Path -replace '\\', '/'
+  $basis = '/var/lib/portalis/release'
+  $batch = @"
+put -r "$lokal" "$basis/fassungen/$version.upload"
+rename "$basis/fassungen/$version.upload" "$basis/fassungen/$version"
+-rm "$basis/current.neu"
+ln -s "$basis/fassungen/$version" "$basis/current.neu"
+rename "$basis/current.neu" "$basis/current"
+"@
+  $datei = New-TemporaryFile
+  Set-Content -Path $datei -Value $batch -Encoding ascii
+  sftp -q -b $datei -i $schluessel -o StrictHostKeyChecking=accept-new "portalis-deploy@$serverIp"
+  $ok = $LASTEXITCODE -eq 0
+  Remove-Item $datei
+  if ($ok) { Write-Host "Server: Fassung $version ist aktiv (http://${serverIp}:8080/launcher/info)" }
+  else { Write-Warning 'Hochladen auf den Server fehlgeschlagen – die Freigabe hier auf diesem PC gilt trotzdem.' }
+} else {
+  Write-Host "Server $serverIp nicht erreichbar oder kein Schlüssel – nur hier freigegeben."
+}
