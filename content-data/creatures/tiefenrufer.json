@@ -9,6 +9,11 @@
   ],
   "loot": [
     {
+      "item": "tiefenmuschel",
+      "chance": 0.55,
+      "quest": "das-lied-der-tiefe"
+    },
+    {
       "item": "tiefenkristall",
       "chance": 0.6,
       "quest": "der-ruf-aus-der-tiefe"

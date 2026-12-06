@@ -1,0 +1,34 @@
+{
+  "id": "das-lied-der-tiefe",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-nerai",
+  "prerequisites": [
+    "der-ruf-aus-der-tiefe"
+  ],
+  "name": "Das Lied der Tiefe",
+  "level": 7,
+  "giver": "thalia-wellenlied",
+  "turnIn": "thalia-wellenlied",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "tiefenmuschel",
+      "count": 5
+    },
+    {
+      "type": "erreichen",
+      "zone": "gezeitenbucht",
+      "place": "Gezeitentümpel"
+    }
+  ],
+  "text": {
+    "intro": "Die Tiefenrufer tragen Muscheln bei sich, die ein Lied summen. Ich will es aufschreiben, bevor es verklingt. Bring mir fünf davon und lausche damit an den Gezeitentümpeln – dort klingt es am klarsten.",
+    "done": "Du hast es auch gehört? Dieses tiefe, lange Summen … Es ist dieselbe Weise, die meine Großmutter gesungen hat. Das Meer erinnert sich an uns."
+  },
+  "rewards": {
+    "xp": 5500,
+    "copper": 35,
+    "items": []
+  }
+}

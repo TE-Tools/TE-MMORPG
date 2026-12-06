@@ -5,7 +5,8 @@
   "title": "Wirtin der Muschelschale",
   "zone": "maelis",
   "roles": [
-    "wirt"
+    "wirt",
+    "questgeber"
   ],
   "description": "Führt das Gasthaus „Zur Muschelschale“ im Strandviertel. Ihre Fischsuppe ist berühmt, ihre Neugier noch mehr."
 }

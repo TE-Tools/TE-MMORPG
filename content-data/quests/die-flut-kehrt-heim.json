@@ -1,0 +1,38 @@
+{
+  "id": "die-flut-kehrt-heim",
+  "contentVersion": 1,
+  "kind": "haupt",
+  "chapter": "prolog-nerai",
+  "prerequisites": [
+    "der-steinkreis-erwacht"
+  ],
+  "name": "Die Flut kehrt heim",
+  "level": 9,
+  "giver": "gezeitenmutter-ysara",
+  "turnIn": "gezeitenmutter-ysara",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "gezeitenbucht",
+      "place": "Steinkreis der Gezeiten"
+    },
+    {
+      "type": "sammeln",
+      "item": "gezeitenkern",
+      "count": 3
+    },
+    {
+      "type": "sprechen",
+      "npc": "morven-tiefenruf"
+    }
+  ],
+  "text": {
+    "intro": "Der Steinkreis ist erwacht, aber seine Wächter folgen keinem Ruf mehr. In jedem von ihnen schlägt ein Gezeitenkern. Bring mir drei davon – und zeig sie vorher Morven, sein Feuer soll sehen, was wir gefunden haben.",
+    "done": "Drei Kerne, und Morvens Feuer brennt blau, sagst du? Dann ist es wahr: Die Pforte unter dem Kreis ruft nach uns. Ruh dich aus, Kind der Flut. Bald musst du weiter als jeder Nerai vor dir."
+  },
+  "rewards": {
+    "xp": 7500,
+    "copper": 60,
+    "items": []
+  }
+}

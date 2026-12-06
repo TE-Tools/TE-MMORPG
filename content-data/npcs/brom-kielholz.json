@@ -5,7 +5,8 @@
   "title": "Bootsbauer",
   "zone": "maelis",
   "roles": [
-    "bewohner"
+    "bewohner",
+    "questgeber"
   ],
   "description": "Baut die kleinen gelben und blauen Boote von Maelis aus Treibholz, das die Flut ihm bringt."
 }

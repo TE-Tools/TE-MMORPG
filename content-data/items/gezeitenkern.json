@@ -1,0 +1,10 @@
+{
+  "id": "gezeitenkern",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 0,
+  "name": "Gezeitenkern",
+  "kind": "quest",
+  "description": "Ein glatter, nasser Stein aus dem Innern eines Gezeitenwächters. Er wird schwerer, wenn die Flut steigt."
+}

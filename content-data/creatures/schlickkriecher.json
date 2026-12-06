@@ -9,6 +9,11 @@
   ],
   "loot": [
     {
+      "item": "delta-kriecherfleisch",
+      "chance": 0.6,
+      "quest": "suppe-fuer-die-muschelschale"
+    },
+    {
       "item": "schlickmuschel",
       "chance": 0.65,
       "quest": "schlick-im-delta"

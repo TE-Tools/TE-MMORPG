@@ -1,0 +1,34 @@
+{
+  "id": "suppe-fuer-die-muschelschale",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-nerai",
+  "prerequisites": [
+    "schlick-im-delta"
+  ],
+  "name": "Suppe für die Muschelschale",
+  "level": 5,
+  "giver": "perla-muschelglanz",
+  "turnIn": "perla-muschelglanz",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "gezeitenbucht",
+      "place": "Flussdelta"
+    },
+    {
+      "type": "sammeln",
+      "item": "delta-kriecherfleisch",
+      "count": 6
+    }
+  ],
+  "text": {
+    "intro": "Seit die Kriecher im Delta wühlen, bringt mir niemand mehr Fisch von dort. Dabei ist ihr Fleisch, richtig gekocht, das Beste für meine Suppe. Sechs Stücke, dann gibt es heute Abend Delta-Topf!",
+    "done": "Wunderbar! Riecht nach Schlick, ich weiß – warte ab, bis es im Topf war. Komm heute Abend, die erste Schale geht auf mich."
+  },
+  "rewards": {
+    "xp": 3500,
+    "copper": 25,
+    "items": []
+  }
+}

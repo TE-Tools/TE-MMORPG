@@ -9,6 +9,11 @@
   ],
   "loot": [
     {
+      "item": "gezeitenkern",
+      "chance": 0.5,
+      "quest": "die-flut-kehrt-heim"
+    },
+    {
       "min": 1,
       "max": 2,
       "item": "amethyst-splitter-3",

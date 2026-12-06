@@ -1,0 +1,29 @@
+{
+  "id": "wache-am-steinkreis",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-nerai",
+  "prerequisites": [
+    "der-ruf-aus-der-tiefe"
+  ],
+  "name": "Wache am Steinkreis",
+  "level": 8,
+  "giver": "korvin-riffschild",
+  "turnIn": "korvin-riffschild",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "gezeitenwaechter-golem",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Die Steinwächter oben am Kreis wandern jede Nacht ein Stück näher an die Brücke. Ich darf meinen Posten nicht verlassen. Schlag fünf von ihnen nieder, bevor sie vor meinem Tor stehen.",
+    "done": "Fünf? Dann bleibt das Tor heute Nacht zu – und ich kann zum ersten Mal seit Tagen die Augen zumachen. Danke, Freund."
+  },
+  "rewards": {
+    "xp": 6500,
+    "copper": 45,
+    "items": []
+  }
+}

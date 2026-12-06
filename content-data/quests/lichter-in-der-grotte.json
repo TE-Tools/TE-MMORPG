@@ -1,0 +1,34 @@
+{
+  "id": "lichter-in-der-grotte",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-nerai",
+  "prerequisites": [
+    "flossen-in-der-lagune"
+  ],
+  "name": "Lichter in der Grotte",
+  "level": 6,
+  "giver": "alva-sandlied",
+  "turnIn": "alva-sandlied",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "gezeitenbucht",
+      "place": "Grotte der Gezeiten"
+    },
+    {
+      "type": "toeten",
+      "creature": "tiefenrufer",
+      "count": 8
+    }
+  ],
+  "text": {
+    "intro": "Als ich ein Mädchen war, haben wir in der Grotte der Gezeiten Lichter für die Toten schwimmen lassen. Jetzt hausen dort die Tiefenrufer. Vertreib sie, damit die alten Lichter wieder Ruhe haben.",
+    "done": "Die Grotte ist wieder still? Dann lasse ich heute Nacht ein Licht schwimmen. Für meinen Mann – und eins für dich, damit du heil zurückkommst."
+  },
+  "rewards": {
+    "xp": 4500,
+    "copper": 30,
+    "items": []
+  }
+}

@@ -5,7 +5,8 @@
   "title": "Großmutter vom Ringsteg",
   "zone": "maelis",
   "roles": [
-    "bewohner"
+    "bewohner",
+    "questgeber"
   ],
   "description": "Sitzt vor ihrem Haus und erzählt den Kindern Geschichten von der Zeit, als das Riff noch höher war."
 }

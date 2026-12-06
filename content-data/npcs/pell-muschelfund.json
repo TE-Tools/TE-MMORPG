@@ -5,7 +5,8 @@
   "title": "Muschelsammler",
   "zone": "maelis",
   "roles": [
-    "bewohner"
+    "bewohner",
+    "questgeber"
   ],
   "description": "Taucht bei Ebbe nach Muscheln und sortiert sie auf seiner Plattform nach Farbe."
 }

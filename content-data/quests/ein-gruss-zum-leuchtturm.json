@@ -1,0 +1,33 @@
+{
+  "id": "ein-gruss-zum-leuchtturm",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-nerai",
+  "prerequisites": [
+    "erste-flut"
+  ],
+  "name": "Ein Gruß zum Leuchtturm",
+  "level": 2,
+  "giver": "pell-muschelfund",
+  "turnIn": "morven-tiefenruf",
+  "objectives": [
+    {
+      "type": "erreichen",
+      "zone": "gezeitenbucht",
+      "place": "Leuchtturmfelsen"
+    },
+    {
+      "type": "sprechen",
+      "npc": "morven-tiefenruf"
+    }
+  ],
+  "text": {
+    "intro": "Morven oben am Leuchtturm hat mir eine Muschel versprochen, die singt. Ich trau mich aber nicht an den Klippen vorbei. Gehst du hoch und sagst ihm, dass Pell noch wartet?",
+    "done": "Pell, der Kleine? Sag ihm, die singende Muschel muss erst noch das Singen lernen. Aber schön, dass du hier oben bist – ich kann Hilfe brauchen."
+  },
+  "rewards": {
+    "xp": 1000,
+    "copper": 6,
+    "items": []
+  }
+}

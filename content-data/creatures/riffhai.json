@@ -9,6 +9,16 @@
   ],
   "loot": [
     {
+      "item": "zerrissenes-netz",
+      "chance": 0.5,
+      "quest": "jorun-und-die-netze"
+    },
+    {
+      "item": "riffhaizahn",
+      "chance": 0.6,
+      "quest": "zaehne-fuer-den-kiel"
+    },
+    {
       "min": 1,
       "max": 2,
       "item": "amethyst-splitter-3",

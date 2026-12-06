@@ -5,7 +5,8 @@
   "title": "Netzflickerin",
   "zone": "maelis",
   "roles": [
-    "bewohner"
+    "bewohner",
+    "questgeber"
   ],
   "description": "Kein Netz in Maelis, das sie nicht schon einmal geflickt hat. Kennt dreihundert Knoten und zu jedem ein Lied."
 }

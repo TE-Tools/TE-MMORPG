@@ -5,7 +5,8 @@
   "title": "Wache am Brückentor",
   "zone": "maelis",
   "roles": [
-    "wache"
+    "wache",
+    "questgeber"
   ],
   "description": "Steht am Tor zwischen Strand und Stadt und grüßt jeden mit Namen. Fremde Namen merkt er sich besonders gut."
 }

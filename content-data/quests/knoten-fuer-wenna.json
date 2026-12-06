@@ -1,0 +1,29 @@
+{
+  "id": "knoten-fuer-wenna",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-nerai",
+  "prerequisites": [
+    "erste-flut"
+  ],
+  "name": "Knoten für Wenna",
+  "level": 2,
+  "giver": "wenna-knotenhand",
+  "turnIn": "wenna-knotenhand",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "krabbenpanzer",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Die Krabben schneiden schneller, als ich flicken kann. Aber ihr Panzer ist zu etwas gut: Zerstoßen macht er das Garn steif und salzfest. Bring mir fünf leere Panzer vom Strand.",
+    "done": "Schön zäh. Daraus wird ein Garn, das selbst eine Krabbe nicht so leicht durchbeißt. Ich bring dir dafür einen Knoten bei – irgendwann."
+  },
+  "rewards": {
+    "xp": 1400,
+    "copper": 10,
+    "items": []
+  }
+}

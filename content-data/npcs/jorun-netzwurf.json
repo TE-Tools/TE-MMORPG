@@ -5,7 +5,8 @@
   "title": "Fischer",
   "zone": "maelis",
   "roles": [
-    "bewohner"
+    "bewohner",
+    "questgeber"
   ],
   "description": "Wirft sein Netz seit dreißig Jahren in dieselbe Ecke der Lagune und fängt immer noch genug."
 }

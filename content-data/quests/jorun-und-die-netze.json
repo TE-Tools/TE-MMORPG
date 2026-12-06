@@ -1,0 +1,29 @@
+{
+  "id": "jorun-und-die-netze",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-nerai",
+  "prerequisites": [
+    "zangen-am-strand"
+  ],
+  "name": "Jorun und die Netze",
+  "level": 4,
+  "giver": "jorun-netzwurf",
+  "turnIn": "ilka-netzwurf",
+  "objectives": [
+    {
+      "type": "sammeln",
+      "item": "zerrissenes-netz",
+      "count": 4
+    }
+  ],
+  "text": {
+    "intro": "Die Haie haben mir die halben Netze aus dem Wasser gerissen und mitgeschleppt. Wenn du welche erwischst – die Stücke hängen ihnen noch im Maul. Bring sie zu Ilka, sie kann sie wieder zusammensetzen.",
+    "done": "Jorun hat dich geschickt? Typisch, er selbst traut sich nicht ins tiefe Wasser. Danke – mit Wennas Garn wird daraus wieder ein ganzes Netz."
+  },
+  "rewards": {
+    "xp": 3000,
+    "copper": 22,
+    "items": []
+  }
+}

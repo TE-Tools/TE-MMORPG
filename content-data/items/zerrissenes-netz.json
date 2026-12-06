@@ -1,0 +1,10 @@
+{
+  "id": "zerrissenes-netz",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 0,
+  "name": "Zerrissenes Netzstück",
+  "kind": "quest",
+  "description": "Ein Stück Fischernetz mit eingeknüpften Muschelschwimmern. Irgendwer hat es im Maul mitgenommen."
+}

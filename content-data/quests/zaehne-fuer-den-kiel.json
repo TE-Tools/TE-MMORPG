@@ -1,0 +1,34 @@
+{
+  "id": "zaehne-fuer-den-kiel",
+  "contentVersion": 1,
+  "kind": "neben",
+  "chapter": "prolog-nerai",
+  "prerequisites": [
+    "zangen-am-strand"
+  ],
+  "name": "Zähne für den Kiel",
+  "level": 3,
+  "giver": "brom-kielholz",
+  "turnIn": "brom-kielholz",
+  "objectives": [
+    {
+      "type": "toeten",
+      "creature": "riffhai",
+      "count": 6
+    },
+    {
+      "type": "sammeln",
+      "item": "riffhaizahn",
+      "count": 5
+    }
+  ],
+  "text": {
+    "intro": "Die Riffhaie in der Lagune verscheuchen meine Kunden. Und ich brauche Bohrer für das harte Treibholz. Zwei Fliegen, eine Klappe: Mach die Lagune sicher und bring mir ihre Zähne.",
+    "done": "Gute, scharfe Zähne. Damit bohre ich die Spanten für das neue Boot. Und die Lagune ist wieder ein Ort für Kinder statt für Haie."
+  },
+  "rewards": {
+    "xp": 2800,
+    "copper": 20,
+    "items": []
+  }
+}

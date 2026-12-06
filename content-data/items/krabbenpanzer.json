@@ -1,0 +1,10 @@
+{
+  "id": "krabbenpanzer",
+  "contentVersion": 1,
+  "quality": "normal",
+  "stack": 10,
+  "vendorPrice": 0,
+  "name": "Krabbenpanzer",
+  "kind": "quest",
+  "description": "Ein leerer, zäher Panzer einer Strandkrabbe. Zerstoßen hält er Netzgarn steif und salzfest."
+}

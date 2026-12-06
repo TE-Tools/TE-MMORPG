@@ -9,6 +9,11 @@
   ],
   "loot": [
     {
+      "item": "krabbenpanzer",
+      "chance": 0.6,
+      "quest": "knoten-fuer-wenna"
+    },
+    {
       "item": "krabbenschere",
       "chance": 0.7,
       "quest": "zangen-am-strand"
